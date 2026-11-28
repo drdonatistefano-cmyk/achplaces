@@ -136,7 +136,7 @@ CSS = (
     "html body.verdi-aperti #facets{animation:verdiGiu .18s ease}"
     "@keyframes verdiGiu{from{opacity:0;transform:translateY(-6px)}}}"
     # gli elementi portati in vista (tastiera, link interni) non finiscono sotto le parti ferme in alto (WCAG 2.4.11)
-    "@media (max-width:759px){html{scroll-padding-top:150px}}"
+    "@media (max-width:759px){html{scroll-padding-top:150px;scroll-padding-bottom:96px}html main#guide{padding-bottom:96px}}"
     "@media (min-width:760px){html{scroll-padding-top:calc(var(--barh,240px) + 80px)}}"
     # piè di pagina
     "html footer.mini{border-top:0!important;color:var(--mute)!important}html footer.mini p{color:var(--mute)!important}"
