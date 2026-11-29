@@ -17,7 +17,9 @@ I luoghi di Events senza scheda finiscono in fondo alla stampa, così si vede ch
 
 Uso: python3 sorgenti/eventi_qui.py [--events CARTELLA] [--oggi AAAA-MM-GG] [--prova]
   --events  cartella di una copia di eventi-bologna; senza, i file si leggono da GitHub (repository pubblico).
-  --prova   stampa soltanto, non scrive eventi-qui.json.
+  --prova   stampa soltanto, non scrive eventi-qui.json né link-da-fare.json.
+Scrive anche /link-da-fare.json: i luoghi di Events con mostre e senza scheda, che la chat Places vede all'avvio
+(strumenti/avvio.py di ristoranti-archivio) finché non li sistema.
 """
 import json, os, re, sys, glob, unicodedata, urllib.request, datetime
 
@@ -157,6 +159,43 @@ def main():
         f = os.path.join(CASA, "eventi-qui.json")
         open(f, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, separators=(",", ":"), sort_keys=True))
         print("scritto", os.path.relpath(f, CASA), os.path.getsize(f), "byte")
+        scrivi_da_fare(senza, oggi)
+
+
+DA_FARE = os.path.join(CASA, "link-da-fare.json")
+
+
+def voci_da_fare(senza, prima, oggi):
+    """29/11/2026 (Stefano: «un meccanismo che possa aggiornare Places quando entrano nuove location in Events … vale
+    per tutti i link incrociati tra i siti»). Ogni luogo di Events con mostre in corso o future e senza scheda su Places
+    diventa una voce «da fare» per la chat Places; «dal» resta la data in cui la voce è comparsa la prima volta.
+    I luoghi con soli spettacoli (teatri, locali) non entrano: sono tanti e si decidono a parte.
+    Formato comune a tutti i link incrociati (coordinamento/REGOLE.md, «Link incrociati tra i siti»)."""
+    dal = {v["chiave"]: v.get("dal", oggi) for v in prima if v.get("link") == "events-places"}
+    voci = []
+    for cart, com, luogo, nm, ns in senza:
+        if not nm:
+            continue
+        chiave = f"{com}|{luogo}"
+        voci.append({"link": "events-places", "chat": "places", "cosa": "luogo di Events senza scheda su Places",
+                     "chiave": chiave, "dettaglio": f"{nm} mostra/e" + (f", {ns} spettacolo/i" if ns else ""),
+                     "dal": dal.get(chiave, oggi),
+                     "vedi": "https://achevents.com/" + ("" if cart == "bologna" else cart + "/") + "?luogo="
+                             + urllib.request.quote(luogo) + "&modo=m",
+                     "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json "
+                             "(id della scheda, o lista vuota se non è un luogo da Places)"})
+    return voci
+
+
+def scrivi_da_fare(senza, oggi):
+    try:
+        prima = json.load(open(DA_FARE, encoding="utf-8")).get("voci", [])
+    except Exception:
+        prima = []
+    altre = [v for v in prima if v.get("link") != "events-places"]   # le voci degli altri link restano come sono
+    voci = altre + voci_da_fare(senza, prima, oggi)
+    open(DA_FARE, "w", encoding="utf-8").write(json.dumps({"voci": voci}, ensure_ascii=False, indent=1) + "\n")
+    print("scritto link-da-fare.json:", len(voci), "voci")
 
 
 if __name__ == "__main__":

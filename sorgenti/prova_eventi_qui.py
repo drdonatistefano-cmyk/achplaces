@@ -31,6 +31,23 @@ for p in (os.path.join(CASA, "index.html"), os.path.join(QUI, "template.html")):
     t = open(p, encoding="utf-8").read()
     for pezzo in ("function evqBtn(", "${evqBtn(p)}", "${evqRow(p)}", "const IC={cal:"):
         if t.count(pezzo) != 1: male.append(f"{os.path.relpath(p, CASA)}: «{pezzo}» c'è {t.count(pezzo)} volte")
+# link-da-fare.json (29/11/2026): la voce resta con la sua data, i luoghi di soli spettacoli non entrano,
+# le voci degli altri link incrociati non si toccano
+prima = [{"link": "events-places", "chiave": "Milano|X", "dal": "2026-11-01"}, {"link": "altro", "chiave": "z"}]
+v = eq.voci_da_fare([("milano", "Milano", "X", 1, 0), ("milano", "Milano", "Y", 2, 1), ("bologna", "Bologna", "Teatro T", 0, 3)],
+                    prima, "2026-11-29")
+if [(x["chiave"], x["dal"], x["chat"]) for x in v] != [("Milano|X", "2026-11-01", "places"), ("Milano|Y", "2026-11-29", "places")]:
+    male.append(f"voci_da_fare sbagliate: {v}")
+if not v[1]["vedi"].startswith("https://achevents.com/milano/?luogo=Y"):
+    male.append(f"voci_da_fare: indirizzo sbagliato {v[1]['vedi']}")
+fd = os.path.join(CASA, "link-da-fare.json")
+if os.path.exists(fd):
+    try:
+        for x in json.load(open(fd, encoding="utf-8"))["voci"]:
+            if not all(isinstance(x.get(k), str) and x[k] for k in ("link", "chat", "cosa", "chiave", "dal")):
+                male.append(f"link-da-fare.json: voce incompleta {x}")
+    except Exception as e:
+        male.append(f"link-da-fare.json non leggibile: {e}")
 print(f"prova eventi qui: {len(E)} schede con il pulsante, {len(male)} problemi")
 for m in male[:30]: print("  -", m)
 sys.exit(1 if male else 0)
