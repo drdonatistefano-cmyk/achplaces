@@ -17,7 +17,7 @@ const PLACES = [
  sources:[["Bologna Welcome, pagina prenotazione Torre Asinelli (avviso di chiusura)","https://www.bolognawelcome.com/it/esperienze/112542/Le-due-Torri---Prenotazione-salita-alla-Torre-degli-Asinelli","uff"],
           ["Guida turistica con prezzi (fonte secondaria, giugno 2026)","https://bolognastationsuites-com.pages.dev/en/blog/due-torri-bologna-come-visitarle/","sec"],["il Resto del Carlino, conti di Bologna Welcome e ipotesi di riapertura (2026)","https://www.ilrestodelcarlino.it/bologna/cronaca/bologna-welcome-in-rosso-buco-c6811727","sec"],["Finestre sull'Arte, piazza delle Due Torri chiusa per anni","https://finestresullarte.info/en/news/bologna-the-two-towers-square-will-be-closed-for-a-few-years","sec"]]},
 
-{id:"torre-orologio",name:"Torre dell'Orologio e Collezioni Comunali d'Arte",cat:"storia",sub:"Torri",lat:44.49405,lng:11.34233,
+{id:"torre-orologio",name:"Torre dell'Orologio e Collezioni Comunali d'Arte",mic:"DBUnico.101936",cat:"storia",sub:"Torri",lat:44.49405,lng:11.34233,
  desc:"Dentro Palazzo d'Accursio: si sale tra il meccanismo dell'orologio fino a due terrazze con vista a 360° su Piazza Maggiore e i tetti. Il biglietto include le Collezioni Comunali d'Arte.",
  why:"Oggi è il panorama più bello del centro, con la Torre Asinelli chiusa.",
  address:"Palazzo d'Accursio, Piazza Maggiore 6 (ingresso da Sala Farnese, 2° piano)",price:"€10 intero · €7 ridotto · gratis con Bologna Welcome Card (prenotando)",free:false,card:true,unesco:false,view:true,indoor:false,status:"ok",
@@ -66,7 +66,7 @@ const PLACES = [
           ["Bologna Welcome, scheda San Petronio","https://www.bolognawelcome.com/home/scopri/luoghi/architettura-e-monumenti/edifici-religiosi/basilica-di-san-petronio/","uff"],
           ["Idealista News, prezzi 2026 delle cappelle","https://www.idealista.it/news/node/446245","sec"]]},
 
-{id:"santo-stefano",name:"Complesso di Santo Stefano (Sette Chiese)",cat:"sacro",sub:"Complessi monumentali",lat:44.49178,lng:11.34865,
+{id:"santo-stefano",name:"Complesso di Santo Stefano (Sette Chiese)",mic:"DBUnico.101962",cat:"sacro",sub:"Complessi monumentali",lat:44.49178,lng:11.34865,
  desc:"Un insieme di chiese, chiostri e cortili sorti in epoche diverse, il più antico nucleo religioso della città, con il Cortile di Pilato e il chiostro benedettino.",
  why:"La piazza triangolare davanti è uno dei luoghi più belli di Bologna.",
  address:"Via Santo Stefano 24, 40125 Bologna",price:"Accesso libero con offerta",free:true,card:false,unesco:true,view:false,indoor:true,status:"ok",
@@ -82,7 +82,7 @@ const PLACES = [
  official:"https://genusbononiae.it/palazzi/santa-maria-della-vita/",
  sources:[["Bologna Welcome, scheda Santa Maria della Vita","https://www.bolognawelcome.com/it/luoghi/edifici-religiosi/chiesa-di-santa-maria-della-vita","uff"]]},
 
-{id:"san-domenico",name:"Basilica di San Domenico",cat:"sacro",sub:"Basiliche",lat:44.48955,lng:11.34385,
+{id:"san-domenico",name:"Basilica di San Domenico",mic:"DBUnico.101946",cat:"sacro",sub:"Basiliche",lat:44.48955,lng:11.34385,
  desc:"Custodisce l'Arca di San Domenico, iniziata da Nicola Pisano e completata da Niccolò dell'Arca, con tre statue scolpite da un giovane Michelangelo.",
  why:"L'unico luogo di Bologna dove vedere sculture di Michelangelo.",
  address:"Piazza San Domenico 13, 40124 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:true,status:"warn",
@@ -135,7 +135,7 @@ const PLACES = [
  official:"https://www.museibologna.it/medievale/",
  sources:[["Bologna Welcome, scheda Museo Civico Medievale","https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-civico-medievale","uff"]]},
 
-{id:"mambo",name:"MAMbo e Museo Morandi",mic:"DBUnico.101935",cat:"musei",sub:"Arte moderna",lat:44.50230,lng:11.34390,
+{id:"mambo",name:"MAMbo e Museo Morandi",mic:"DBUnico.101935 MiBAC.7116",cat:"musei",sub:"Arte moderna",lat:44.50230,lng:11.34390,
  desc:"Nell'ex Forno del Pane: arte italiana dal dopoguerra a oggi e la più ampia collezione pubblica al mondo dedicata a Giorgio Morandi.",
  why:"Morandi è il pittore di Bologna: qui si capisce perché.",
  address:"Via Don Minzoni 14, 40121 Bologna",price:"€6 intero / €4 ridotto, Museo Morandi incluso. Gratis con BW Card e Card Cultura",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
@@ -178,7 +178,7 @@ const PLACES = [
  sources:[["Italia.it, orari","https://www.italia.it/it/emilia-romagna/bologna/museo-della-musica","uff"],
           ["Bologna Welcome, scheda (circuito BW Card)","https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/museo-internazionale-e-biblioteca-della-musica","uff"]]},
 
-{id:"ebraico",name:"Museo Ebraico e antico ghetto",cat:"musei",sub:"Storia della città",lat:44.49580,lng:11.34720,
+{id:"ebraico",name:"Museo Ebraico e antico ghetto",mic:"DBUnico.101948",cat:"musei",sub:"Storia della città",lat:44.49580,lng:11.34720,
  desc:"Racconta la presenza ebraica a Bologna; da qui si esplorano i vicoli dell'antico ghetto, a pochi passi dalle Due Torri.",
  why:"Un quartiere medievale raccolto e silenzioso, spesso trascurato.",
  address:"Via Valdonica 1/5, 40126 Bologna",price:"€7 intero / €5 ridotto",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
