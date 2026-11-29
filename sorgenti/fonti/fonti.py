@@ -16,6 +16,7 @@ Uso:
   python3 sorgenti/fonti/fonti.py --novita [--tutte] [--regione X]   pagine cambiate all'ultima sentinella (prima le
                                                   importanti: orari, prezzi, chiusure) con le schede da ricontrollare
   python3 sorgenti/fonti/fonti.py --url [...]     come --novita ma solo gli indirizzi, uno per riga (per leggi_online.py)
+  python3 sorgenti/fonti/fonti.py --officina      pagine che GitHub non legge (bloccate o senza testo), per l'officina
   python3 sorgenti/fonti/fonti.py --scadenze      schede con avviso da ricontrollare (rev=AAAA-MM arrivato)
   python3 sorgenti/fonti/fonti.py --md            riscrive sorgenti/fonti/FONTI.md (la mappa da leggere)
   python3 sorgenti/fonti/fonti.py --controlla     mappa in ordine (famiglie valide, ogni pagina in una famiglia); c'è nelle prove
@@ -203,9 +204,10 @@ def leggi_ramo(nome):
 
 def novita():
     """Unisce novita-<gruppo>.json del ramo fonti: [{u, tipo, giorno}]; None se il ramo non c'è ancora."""
-    subprocess.run(["git", "-C", CASA, "fetch", "-q", "--depth", "1", "origin", "fonti:refs/remotes/origin/fonti"],
+    subprocess.run(["git", "-C", CASA, "fetch", "-q", "--depth", "1", "origin", "+fonti:refs/remotes/origin/fonti"],
                    capture_output=True, timeout=120)
     tutto, trovato, giro = [], False, set()
+    NOVITA_ALTRO.clear()
     for g in range(5):
         n = leggi_ramo(f"novita-{g}.json")
         if n is None:
@@ -213,7 +215,12 @@ def novita():
         trovato = True
         giro.add(n.get("settimana", "?"))
         tutto += n.get("cambiate", [])
+        for k in ("non_lette", "senza_testo"):
+            NOVITA_ALTRO.setdefault(k, []).extend(n.get(k, []))
     return (tutto, sorted(giro)) if trovato else (None, [])
+
+
+NOVITA_ALTRO = {}   # pagine che GitHub non ha letto (non_lette) o lette senza testo (senza_testo): restano all'officina
 
 
 # ---------- stampa ----------
@@ -260,7 +267,7 @@ def riepilogo(voci, F, a):
 def stampa_novita(voci, F, a, solo_url=False):
     cam, giro = novita()
     if cam is None:
-        print("La sentinella non ha ancora scritto il ramo «fonti» (primo giro: mercoledì notte, o a mano dal flusso "
+        print("Nel ramo «fonti» non ci sono ancora risultati della sentinella (primo giro: mercoledì notte, o a mano dal flusso "
               "«Sentinella delle fonti»).")
         return
     U = per_url(voci)
@@ -277,9 +284,18 @@ def stampa_novita(voci, F, a, solo_url=False):
         for _, c, _ in righe:
             print(c["u"])
         return
+    if "--officina" in a:
+        for k, nome in (("non_lette", "non lette da GitHub"), ("senza_testo", "senza testo nemmeno col browser")):
+            us = [u for u in NOVITA_ALTRO.get(k, []) if u in U]
+            print(f"\n{nome}: {len(us)}")
+            for u in sorted(us, key=lambda u: -len(U[u])):
+                print(f"  {len(U[u]):3d} schede  {u}")
+        return
     nimp = sum(1 for c in cam if c["tipo"] == "importante")
-    print(f"Sentinella {', '.join(giro)}: {len(cam)} pagine cambiate o nuove, {nimp} su orari, prezzi o chiusure."
-          + ("" if tutte else " Qui solo quelle importanti (tutte: --tutte)."))
+    print(f"Sentinella {', '.join(giro)}: {len(cam)} pagine cambiate, {nimp} su orari, prezzi o chiusure."
+          + ("" if tutte else " Qui solo quelle importanti (tutte: --tutte).")
+          + f" Non lette da GitHub: {len(NOVITA_ALTRO.get('non_lette', []))}, senza testo: "
+          f"{len(NOVITA_ALTRO.get('senza_testo', []))} (elenco per l'officina: --officina).")
     for _, c, vs in righe:
         fam = famiglia_di(urlparse(c["u"]).hostname, F)
         print(f"\n[{c['tipo']}] {c['u']}  ({fam}, {c.get('giorno', '')})")
@@ -400,7 +416,7 @@ def main():
             if famiglia_di(urlparse(u).hostname, F) == x:
                 print(f"{len(vs):4d} schede  {u}")
         return
-    if "--novita" in a or "--url" in a:
+    if "--novita" in a or "--url" in a or "--officina" in a:
         return stampa_novita(voci, F, a, solo_url="--url" in a)
     riepilogo(voci, F, a)
 

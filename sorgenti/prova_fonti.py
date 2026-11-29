@@ -5,7 +5,8 @@ server locale. Controlla:
   2. l'impronta non cambia per script, cookie, menu, spazi; cambia «importante» sugli orari, «testo» sul resto;
   3. una pagina non letta tiene l'impronta vecchia; la prima lettura non è una novità;
   4. ogni sito sta in un solo gruppo e ogni pagina in un gruppo;
-  5. un giro vero della sentinella su un server locale: primo giro nessuna novità, poi orari cambiati → «importante»,
+  5. un giro vero della sentinella su un server locale (anche una pagina costruita dal browser, riletta con Playwright):
+     primo giro nessuna novità, poi orari cambiati → «importante»,
      altro testo → «testo», pagina sparita (404) → «non_lette», nessuna scrittura nelle schede."""
 import functools, http.server, json, os, subprocess, sys, tempfile, threading
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -66,6 +67,12 @@ if t != "letta" or v.get("d") != "2026-11-29": male.append("prima lettura sbagli
 v2, t2 = S.aggiorna(v, dict(a, c=200), "2026-12-06")
 if t2 is not None or v2["d"] != "2026-11-29" or v2["v"] != "2026-12-06": male.append("pagina uguale: date sbagliate")
 
+# 3 bis. scelta fra lettura del programma e del browser
+gz, bz = {"t": "g", "k": [], "n": 1}, {"t": "b", "k": [], "n": 5}
+if S.scegli(gz, bz, None).get("t") != "b": male.append("scegli: il browser con più testo non vince")
+if S.scegli(dict(gz, n=9), bz, None).get("t") != "g": male.append("scegli: il browser con meno testo vince")
+if S.scegli(gz, None, {"b": 1}) is not None: male.append("scegli: pagina del browser riletta senza browser")
+if not S.poco_testo({"t": "x", "n": 1}) or S.poco_testo({"t": "x", "n": 1, "p": 1}): male.append("poco_testo sbagliato")
 # 4. gruppi
 urls = sorted({x["url"] for x in voci})[:3000]
 gr = [S.dividi(urls, g) for g in range(S.GRUPPI)]
@@ -78,7 +85,11 @@ for i in range(S.GRUPPI):
 
 # 5. giro vero su un server locale
 cart = tempfile.mkdtemp()
-pag = {"a.html": BASE % (1, ORARI1, ALTRO1, 1), "b.html": BASE % (1, ORARI1, ALTRO1, 1), "c.html": BASE % (1, ORARI1, ALTRO1, 1)}
+JS = """<html><body><div id="app">Caricamento in corso della pagina, attendere</div><script>
+document.getElementById("app").innerHTML="<h1>Villa Reale</h1><p>%s</p><p>La villa ospita la quadreria e il parco storico all'inglese con il laghetto.</p>"
+</script></body></html>"""
+pag = {"a.html": BASE % (1, ORARI1, ALTRO1, 1), "b.html": BASE % (1, ORARI1, ALTRO1, 1), "c.html": BASE % (1, ORARI1, ALTRO1, 1),
+       "d.html": JS % ORARI1}
 def scrivi():
     for n, t in pag.items():
         open(os.path.join(cart, n), "w", encoding="utf-8").write(t)
@@ -110,12 +121,16 @@ def giro(giorno):
 scrivi()
 n1 = giro("2026-12-02")
 if n1["cambiate"] or n1["non_lette"]: male.append(f"primo giro: novità inattese {n1}")
+imp1 = json.load(open(os.path.join(lavoro, "out", f"impronte-{g}.json")))
+dd = imp1.get(U[3], {})
+if not (dd.get("b") == 1 and dd.get("n", 0) >= 2): male.append(f"pagina costruita dal browser non letta col browser: {dd}")
+pag["d.html"] = JS % ORARI2
 pag["a.html"] = BASE % (1, ORARI2, ALTRO1, 1)
 pag["b.html"] = BASE % (1, ORARI1, ALTRO2, 1)
 scrivi(); os.remove(os.path.join(cart, "c.html"))
 n2 = giro("2026-12-09")
 tipi = {x["u"].rsplit("/", 1)[1]: x["tipo"] for x in n2["cambiate"]}
-if tipi != {"a.html": "importante", "b.html": "testo"}: male.append(f"secondo giro: cambiate {tipi}")
+if tipi != {"a.html": "importante", "b.html": "testo", "d.html": "importante"}: male.append(f"secondo giro: cambiate {tipi}")
 if [u.rsplit("/", 1)[1] for u in n2["non_lette"]] != ["c.html"]: male.append(f"secondo giro: non lette {n2['non_lette']}")
 imp = json.load(open(os.path.join(lavoro, "out", f"impronte-{g}.json")))
 if imp.get(U[2], {}).get("t") is None: male.append("pagina sparita: impronta vecchia persa")

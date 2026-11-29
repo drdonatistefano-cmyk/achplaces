@@ -33,15 +33,19 @@ jobs:
             git worktree add -B fonti out origin/fonti
           else
             # primo giro: il ramo «fonti» non c'è ancora, si crea vuoto (solo i file della sentinella)
+            # 29/11/2026: indice svuotato con read-tree (git rm lasciava i file fuori dalla copia leggera)
             git worktree add --detach out
-            cd out && git checkout -q --orphan fonti && git rm -rfq . && git clean -fdq
+            cd out && git sparse-checkout disable 2>/dev/null; git checkout -q --orphan fonti && git read-tree --empty && git clean -fdxq
             printf '%s\n' "# Ramo della Sentinella delle fonti di Places" "" "Scritto dal flusso sentinella-fonti.yml: impronte-<gruppo>.json e novita-<gruppo>.json." "Non si corregge a mano. Le novità: python3 sorgenti/fonti/fonti.py --novita" > LEGGIMI.md
             git add LEGGIMI.md && git commit -qm "Ramo della Sentinella delle fonti"
             git push -q origin HEAD:fonti || { git fetch -q origin fonti && git reset -q --hard origin/fonti; }
           fi
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install requests
+      - name: Programmi (con un browser vero per le pagine che si costruiscono nel browser)
+        run: |
+          pip install -q requests playwright
+          python -m playwright install --with-deps chromium >/dev/null 2>&1 || echo "browser non installato: le pagine quasi vuote restano «senza testo»"
       - name: Leggi le pagine e confronta le impronte
         run: python sorgenti/fonti/sentinella.py ${{ matrix.gruppo }} ${{ github.event.inputs.max && format('--max {0}', github.event.inputs.max) || '' }}
       - name: Salva

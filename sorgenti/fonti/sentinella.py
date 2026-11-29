@@ -7,7 +7,9 @@ Per ogni pagina fonte delle famiglie «sentinella» e «officina» (sorgenti/fon
 l'impronta (sorgenti/fonti/fonti.py, impronta()): tutto il testo e, a parte, i paragrafi su orari, prezzi e chiusure.
 Confronta con l'impronta della settimana prima e scrive nel ramo «fonti» (cartella out/ del flusso):
   impronte-<gruppo>.json  {url: {t, k, n, c: codice HTTP, v: giorno dell'ultima lettura, d: giorno dell'ultimo cambiamento}}
-  novita-<gruppo>.json    {settimana, giorno, cambiate: [{u, tipo, giorno}], non_lette: [url, ...]}
+  novita-<gruppo>.json    {settimana, giorno, cambiate: [{u, tipo, giorno}], non_lette: [url, ...], senza_testo: [url, ...]}
+Le pagine che arrivano quasi senza testo (si costruiscono nel browser, per esempio in-lombardia.it) si rileggono con un
+browser vero (Playwright, gratis su GitHub); «b»: 1 nell'impronta. senza_testo = nemmeno il browser trova testo.
 tipo: «importante» (cambiati i paragrafi su orari, prezzi, chiusure) o «testo» (altro testo); la prima lettura di una
 pagina non è una novità e si conta soltanto.
 Una pagina che non si legge tiene la sua impronta vecchia e finisce in «non_lette» (si rilegge dall'officina se serve).
@@ -53,7 +55,7 @@ def impronta_risposta(contenuto, tipo):
     """Impronta da un contenuto scaricato (byte). Un PDF (orari, tariffe) si confronta per intero: ogni cambiamento conta."""
     if "pdf" in (tipo or "").lower() or contenuto[:5] == b"%PDF-":
         t = FO.h(contenuto.decode("latin-1"))
-        return {"t": t, "k": [t[:8]], "n": 1}
+        return {"t": t, "k": [t[:8]], "n": 1, "p": 1}
     for cod in ("utf-8", "latin-1"):
         try:
             testo = contenuto.decode(cod)
@@ -74,7 +76,54 @@ def aggiorna(prima, letto, oggi):
     tipo = FO.confronta(prima, letto)
     voce = {"t": letto["t"], "k": letto["k"], "n": letto["n"], "c": letto.get("c", 200), "v": oggi,
             "d": oggi if tipo else (prima or {}).get("d", oggi)}
+    for x in ("b", "p"):
+        if letto.get(x):
+            voce[x] = 1
     return voce, tipo
+
+
+def poco_testo(letto):
+    """Pagina letta ma quasi senza testo (si costruisce nel browser): va riletta con un browser vero. I PDF no."""
+    return bool(letto) and letto.get("t") is not None and not letto.get("p") and (letto.get("n") or 0) <= 1
+
+
+def scegli(grezza, browser, prima):
+    """29/11/2026: quale lettura tenere fra quella del programma (grezza) e quella del browser.
+    - se la volta prima la pagina era stata letta col browser, vale solo il browser (altrimenti l'impronta cambierebbe per
+      il solo cambio di lettore); se il browser non ce la fa, la pagina resta «non letta» con l'impronta vecchia;
+    - altrimenti vale il browser solo se trova più testo."""
+    if (prima or {}).get("b"):
+        return dict(browser, b=1) if browser and browser.get("t") is not None else None
+    if browser and browser.get("t") is not None and browser.get("n", 0) > (grezza or {}).get("n", 0):
+        return dict(browser, b=1)
+    return grezza
+
+
+def apri_browser():
+    """Un browser vero (Playwright, gratis), se c'è; altrimenti None e la seconda lettura si salta."""
+    try:
+        from playwright.sync_api import sync_playwright
+        pw = sync_playwright().start()
+        br = pw.chromium.launch()
+        pg = br.new_page(user_agent=UA["User-Agent"], locale="it-IT")
+        return pw, br, pg
+    except Exception as e:
+        print("browser non disponibile, seconda lettura saltata:", type(e).__name__, flush=True)
+        return None
+
+
+def leggi_browser(pg, u):
+    try:
+        r = pg.goto(u, wait_until="domcontentloaded", timeout=30000)
+        pg.wait_for_timeout(2500)
+        c = r.status if r else 200
+        if c >= 400:
+            return {"t": None, "c": c}
+        imp = FO.impronta(pg.content())
+        imp["c"] = c
+        return imp
+    except Exception:
+        return None
 
 
 def main():
@@ -149,22 +198,53 @@ def main():
                 time.sleep(5 + 5 * k)
 
     conta = collections.Counter()
+    nov.setdefault("senza_testo", [])
+
+    def registra(u, letto):
+        voce, tipo = aggiorna(vecchie.get(u), letto, oggi)
+        if voce:
+            vecchie[u] = voce
+        if letto is None or letto.get("t") is None:
+            nov["non_lette"].append(u); conta["non lette"] += 1
+            return
+        if letto.get("n", 0) == 0 and not letto.get("p"):
+            nov["senza_testo"].append(u); conta["senza testo"] += 1
+        if tipo == "letta":
+            conta["prima lettura"] += 1      # la prima volta non è una novità: si conta e basta
+        elif tipo:
+            nov["cambiate"].append({"u": u, "tipo": tipo, "giorno": oggi}); conta[tipo] += 1
+        else:
+            conta["uguali"] += 1
+
+    rinviate = {}   # pagine quasi senza testo, o lette col browser la volta prima: seconda lettura col browser
     with ThreadPoolExecutor(12) as ex:
         for i, (u, letto) in enumerate(ex.map(leggi, lav)):
-            voce, tipo = aggiorna(vecchie.get(u), letto, oggi)
-            if voce:
-                vecchie[u] = voce
-            if letto is None or letto.get("t") is None:
-                nov["non_lette"].append(u); conta["non lette"] += 1
-            elif tipo == "letta":
-                conta["prima lettura"] += 1      # la prima volta non è una novità: si conta e basta
-            elif tipo:
-                nov["cambiate"].append({"u": u, "tipo": tipo, "giorno": oggi}); conta[tipo] += 1
+            if poco_testo(letto) or (vecchie.get(u, {}).get("b") and letto is not None and letto.get("t") is not None):
+                rinviate[u] = letto
             else:
-                conta["uguali"] += 1
+                registra(u, letto)
             if i % 200 == 0:
-                print(i, dict(conta), flush=True)
+                print(i, dict(conta), "col browser dopo:", len(rinviate), flush=True)
             salva()
+    if rinviate:
+        print("seconda lettura col browser:", len(rinviate), flush=True)
+        b = apri_browser()
+        for i, (u, grezza) in enumerate(sorted(rinviate.items())):
+            host = urlparse(u).hostname or ""
+            attesa = PAUSA_SITO - (time.time() - ultimo.get(host, 0))
+            if attesa > 0:
+                time.sleep(attesa)
+            letto_b = leggi_browser(b[2], u) if b else None
+            ultimo[host] = time.time()
+            registra(u, scegli(grezza, letto_b, vecchie.get(u)))
+            if i % 100 == 0:
+                print("browser", i, dict(conta), flush=True)
+            salva()
+        if b:
+            try:
+                b[1].close(); b[0].stop()
+            except Exception:
+                pass
     # le pagine che non sono più nelle schede si tolgono dalle impronte
     tutte = set(mie)
     for u in [u for u in vecchie if u not in tutte]:
