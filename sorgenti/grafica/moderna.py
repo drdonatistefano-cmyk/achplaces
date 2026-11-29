@@ -97,7 +97,7 @@ CSS = (
     # barra in basso (Filtri e conteggio) e tasti tondi: vetro verde scuro
     "html #nAm{background:linear-gradient(180deg,rgba(38,94,71,.92),rgba(29,74,56,.94))!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);"
     "box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 30px -10px rgba(16,40,28,.55)!important;border:1px solid rgba(255,255,255,.1)!important}"
-    "html .aggfl,html #giu{background:var(--paper)!important;border:1px solid rgba(16,40,28,.08)!important;box-shadow:var(--luce),var(--ril-2)!important}"
+    # (.aggfl e #giu, i tasti che compaiono in basso, restano come sono: verdi con la scritta bianca. 29/11)
     # pannello dei filtri e scheda aperta: fogli bianchi arrotondati
     "html #qbar.fpanel{border-radius:24px 24px 0 0!important;box-shadow:0 -20px 50px -20px rgba(16,40,28,.35)!important;border:0!important}"
     "html .qc,html .aw,html .fbtn,html #qbar .chip{background:var(--paper)!important;border:1px solid rgba(16,40,28,.08)!important;border-radius:16px!important;"
@@ -138,7 +138,9 @@ CSS = (
     "@keyframes verdiGiu{from{opacity:0;transform:translateY(-6px)}}}"
     # gli elementi portati in vista (tastiera, link interni) non finiscono sotto le parti ferme in alto (WCAG 2.4.11)
     "@media (max-width:759px){html{scroll-padding-top:150px;scroll-padding-bottom:96px}html main#guide{padding-bottom:96px}}"
-    "@media (min-width:760px){html{scroll-padding-top:calc(var(--barh,240px) + 80px)}}"
+    # iPad e computer: la fascia con ricerca, categorie e filtri scorre via con la pagina (Stefano 29/11 08:31: con un filtro
+    # restava bloccata in alto con tutti i menu, mezza pagina); fermi in alto restano solo numero e aggregatore, come sul telefono
+    "@media (min-width:760px){html #bar.bar{position:static!important}html .status.conta{top:0!important;z-index:6!important}html{scroll-padding-top:130px}html #nAm{display:inline-flex!important}}"   # la barra «Filtri» in basso anche su iPad orizzontale e computer, ora che la fascia in alto scorre via
     # piè di pagina
     "html footer.mini{border-top:0!important;color:var(--mute)!important}html footer.mini p{color:var(--mute)!important}"
     # chi ha chiesto meno movimento
@@ -155,6 +157,12 @@ JS_VERDI = ("(function(){var f=document.getElementById('facets');if(!f||document
       "b.querySelector('.nv').textContent=n?String(n):''}"
       "b.addEventListener('click',function(){var a=!document.body.classList.contains('verdi-aperti');document.body.classList.toggle('verdi-aperti',a);b.setAttribute('aria-expanded',a?'true':'false')});"
       "document.addEventListener('click',function(){setTimeout(conta,60)});setTimeout(conta,800)})();")
+
+# Computer e iPad orizzontale (da 1024 px): la barra «Filtri» in basso riporta alla fascia dei filtri in alto (sotto i 1024 px
+# lo fa già la pagina). 29/11/2026.
+JS_BARRA = ("(function(){var n=document.getElementById('nAm'),b=document.getElementById('bar');if(!n||!b)return;"
+      "n.addEventListener('click',function(){if(matchMedia('(min-width:1024px)').matches)"
+      "window.scrollTo({top:Math.max(0,b.getBoundingClientRect().top+window.scrollY-8),behavior:'smooth'})})})();")
 
 # Telefono: la pagina tiene l'aggregatore nella barra in alto (che scorre via); qui lo si porta nel blocco del numero,
 # che resta fermo, come la pagina fa già da sola su iPad e computer (posto() in min-width:760px). Gira dopo posto().
@@ -174,7 +182,7 @@ def main():
         t = open(p, encoding="utf-8").read()
         t2 = re.sub(re.escape(INIZIO) + r".*?" + re.escape(FINE), "", t, flags=re.S)
         if not togli:
-            blocco = f'{INIZIO}<style id="moderna">{CSS}</style><script id="moderna-js">{JS}{JS_VERDI}</script>{FINE}'
+            blocco = f'{INIZIO}<style id="moderna">{CSS}</style><script id="moderna-js">{JS}{JS_VERDI}{JS_BARRA}</script>{FINE}'
             # in fondo alla pagina, così a parità di regola vince sugli altri fogli
             if t2.count("</body>") != 1:
                 raise SystemExit(f"FERMO: </body> non è uno solo in {p}")
