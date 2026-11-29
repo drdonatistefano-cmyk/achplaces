@@ -35,7 +35,10 @@ def descrivi(s, livelli=2):
     for b in q(f"SELECT ?p ?o WHERE {{ {s} ?p ?o }} LIMIT 400"):
         p, o = b["p"]["value"], b["o"]
         v = o["value"]
-        if o["type"] == "uri" and livelli > 1 and "beniculturali.it" in v:
+        if p.endswith(("#type", "/type", "subClassOf", "sameAs", "hasCity", "hasProvince", "hasRegion", "hasCountry",
+                       "hasStreetToponym", "hasNumber", "hasGeometryType", "hasTelephoneType", "hasEmailType", "depiction")):
+            pass                                        # definizioni dello schema e rimandi: basta l'indirizzo
+        elif o["type"] == "uri" and livelli > 1 and "beniculturali.it" in v:
             v = {"@": v, **descrivi("<" + v + ">", livelli - 1)}
         out.setdefault(p, []).append(v)
     return out
@@ -44,7 +47,7 @@ def descrivi(s, livelli=2):
 def main():
     os.makedirs("out", exist_ok=True)
     if sys.argv[1] == "struttura":
-        ris = {i: descrivi(soggetto(i), 3) for i in sys.argv[2:]}
+        ris = {i: descrivi(soggetto(i), 4) for i in sys.argv[2:]}
         json.dump(ris, open("out/mic-struttura.json", "w"), ensure_ascii=False, indent=1)
         print("struttura:", {k: len(v) for k, v in ris.items()})
     elif sys.argv[1] == "provincia":
@@ -54,7 +57,7 @@ def main():
                if r["Provincia"].strip().lower() == prov.lower()]
         ris = {}
         for n, i in enumerate(ids):
-            ris[i] = descrivi(soggetto(i), 3)
+            ris[i] = descrivi(soggetto(i), 4)
             time.sleep(0.3)
             if n % 20 == 0: print(n, "di", len(ids), flush=True)
         nome = "".join(c for c in prov.lower() if c.isalnum())
