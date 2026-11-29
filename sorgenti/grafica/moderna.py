@@ -118,7 +118,8 @@ CSS = (
     # telefono: aggregatore e numero restano fermi in alto insieme, in un blocco di vetro (Stefano 28/11 19:38)
     "@media (max-width:759px){html .status.conta{background:var(--bg)!important;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);"
     "margin:0 -16px!important;padding:10px 16px 10px!important;z-index:6!important;box-shadow:0 10px 24px -18px rgba(16,40,28,.45)}"
-    "html .status.conta #aggpm{display:flex!important;width:100%!important;gap:8px;margin:8px 0 0!important;height:40px}html .status.conta #aggpm .aggliv{flex:1 1 auto!important;min-width:0}html .status.conta #aggpm .pm{width:40px!important;height:40px!important;border-radius:13px!important}"
+    "html .status.conta{flex-wrap:wrap!important}html .status.conta #count{flex:1 1 auto!important;min-width:9em;white-space:nowrap;overflow:visible!important}"
+    "html .status.conta #aggpm{display:flex!important;flex:0 0 100%!important;width:100%!important;gap:8px;margin:8px 0 0!important;height:40px}html .status.conta #aggpm .aggliv{flex:1 1 auto!important;min-width:0}html .status.conta #aggpm .pm{width:40px!important;height:40px!important;border-radius:13px!important}"
     "html .status.conta #aggpm .aggliv{height:40px!important}html .status.conta #count{font-size:1.2rem!important}}"
     # iPad e computer: i 7 tasti verdi (Ingresso, Ideale per, Tempo, UNESCO, Beni FAI, Borghi, Bandiere) in un sottomenu
     # sotto un solo tasto «Filtri» (Stefano 28/11 19:48); sul telefono stanno già nel pannello Filtri

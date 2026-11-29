@@ -9,7 +9,7 @@ copia dell'Internet Archive). Propone solo le correzioni NUOVE, divise in gruppi
   altro sito la pagina ora sta su un altro sito (spesso un ente che ha cambiato dominio): una per una
   sparite    404 o 410, oppure il sito rimanda alla sua pagina iniziale: si toglie il link, e se c'è una copia
              dell'Internet Archive la si usa al suo posto
-  da guardare  il sito non risponde: niente proposta finché non succede due settimane di fila
+  da guardare  il sito non risponde: nessuna proposta, mai (dal 29/11/2026: non rispondere non vuol dire sparita)
 
 Uso: python3 sorgenti/link/proposte.py RISULTATI_DIR [--archivio]   (--archivio chiede le copie a archive.org)
 Scrive RISULTATI_DIR/proposte-link.json e RISULTATI_DIR/proposte-link.md (il testo della segnalazione su GitHub).
@@ -103,10 +103,10 @@ def main():
             nuove["sparite"][u] = None
         elif codice == 0:
             # due settimane di fila irraggiungibile prima di proporre qualcosa
-            if u in (prima.get("da_guardare") or {}) and prima.get("settimana", "") <= time.strftime("%Y-%m-%d", time.localtime(time.time() - 6 * 86400)):
-                nuove["sparite"][u] = None
-            else:
-                da_guardare[u] = err or "non risponde"
+            # 29/11/2026 (Stefano: «Non togliere cose che esistono»): un sito che non risponde al nostro controllo non è
+            # una pagina sparita (visittuscany.com, parmawelcome.it e altri respingono i lettori automatici ma esistono:
+            # il 29/11 erano 365 link). Resta «da guardare» per sempre: si toglie solo ciò che risponde 404 o 410.
+            da_guardare[u] = err or "non risponde"
     if "--archivio" in sys.argv:
         for u in list(nuove["sparite"]):
             nuove["sparite"][u] = copia_archivio(u)
