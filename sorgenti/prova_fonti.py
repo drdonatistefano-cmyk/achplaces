@@ -110,12 +110,19 @@ JS = """<html><body><div id="app">Caricamento in corso della pagina, attendere</
 document.getElementById("app").innerHTML="<h1>Villa Reale</h1><p>%s</p><p>La villa ospita la quadreria e il parco storico all'inglese con il laghetto.</p>"
 </script></body></html>"""
 pag = {"a.html": BASE % (1, ORARI1, ALTRO1, 1), "b.html": BASE % (1, ORARI1, ALTRO1, 1), "c.html": BASE % (1, ORARI1, ALTRO1, 1),
-       "d.html": JS % ORARI1, "e.html": BASE % (1, ORARI1, ALTRO1, 1) + "".join(f"<p>Paragrafo numero {i} della pagina lunga del museo civico.</p>" for i in range(12))}
+       "d.html": JS % ORARI1, "f.html": "", "e.html": BASE % (1, ORARI1, ALTRO1, 1) + "".join(f"<p>Paragrafo numero {i} della pagina lunga del museo civico.</p>" for i in range(12))}
 def scrivi():
     for n, t in pag.items():
         open(os.path.join(cart, n), "w", encoding="utf-8").write(t)
+import random
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *x): pass
+    def do_GET(self):
+        if self.path.endswith("/f.html"):   # pagina che cambia da sola a ogni lettura (contatore nel paragrafo degli orari)
+            corpo = (BASE % (1, ORARI1 + f" Visitatori oggi: {random.randint(1, 10**9)}", ALTRO1, 1)).encode("utf-8")
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(corpo))); self.end_headers(); self.wfile.write(corpo); return
+        return super().do_GET()
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory=cart))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = [f"http://127.0.0.1:{srv.server_port}/{n}" for n in sorted(pag)]
@@ -153,10 +160,11 @@ scrivi(); os.remove(os.path.join(cart, "c.html"))
 n2 = giro("2026-12-09")
 tipi = {x["u"].rsplit("/", 1)[1]: x["tipo"] for x in n2["cambiate"]}
 if tipi != {"a.html": "importante", "b.html": "testo", "d.html": "importante"}: male.append(f"secondo giro: cambiate {tipi}")
+if [u.rsplit("/", 1)[1] for u in n2.get("instabili", [])] != ["f.html"]: male.append(f"pagina che cambia da sola: instabili {n2.get('instabili')}")
 if sorted(u.rsplit("/", 1)[1] for u in n2["non_lette"]) != ["c.html", "e.html"]: male.append(f"secondo giro: non lette {n2['non_lette']}")
 imp = json.load(open(os.path.join(lavoro, "out", f"impronte-{g}.json")))
 if imp.get(U[2], {}).get("t") is None: male.append("pagina sparita: impronta vecchia persa")
-if imp.get(U[4], {}).get("n", 0) < 10: male.append("pagina anti-robot: l'impronta buona è stata sostituita")
+if imp.get(U[4], {}).get("n", 0) < 10 or not imp.get(U[5], {}).get("i"): male.append("pagina anti-robot sostituita o pagina instabile non segnata")
 dopo = {f: os.path.getmtime(f) for f in prima}
 if dopo != prima: male.append("la sentinella ha toccato le schede")
 srv.shutdown()

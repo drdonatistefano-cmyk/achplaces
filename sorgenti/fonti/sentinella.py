@@ -10,6 +10,7 @@ Confronta con l'impronta della settimana prima e scrive nel ramo «fonti» (cart
   novita-<gruppo>.json    {settimana, giorno, cambiate: [{u, tipo, giorno}], non_lette: [url, ...], senza_testo: [url, ...]}
 Le pagine che arrivano quasi senza testo (si costruiscono nel browser, per esempio in-lombardia.it) si rileggono con un
 browser vero (Playwright, gratis su GitHub); «b»: 1 nell'impronta. senza_testo = nemmeno il browser trova testo.
+Ogni pagina cambiata si rilegge una seconda volta a fine giro: se è di nuovo diversa va in «instabili» (cambia da sola).
 tipo: «importante» (cambiati i paragrafi su orari, prezzi, chiusure) o «testo» (altro testo); la prima lettura di una
 pagina non è una novità e si conta soltanto.
 Una pagina che non si legge tiene la sua impronta vecchia e finisce in «non_lette» (si rilegge dall'officina se serve).
@@ -112,6 +113,8 @@ def aggiorna(prima, letto, oggi):
     for x in ("b", "p"):
         if letto.get(x):
             voce[x] = 1
+    if (prima or {}).get("i"):
+        voce["i"] = 1
     return voce, tipo
 
 
@@ -229,7 +232,7 @@ def main():
             return
         ult_salvo[0] = time.time()
         json.dump(vecchie, open(FI, "w"), sort_keys=True, separators=(",", ":"))
-        for k in ("non_lette", "senza_testo"):
+        for k in ("non_lette", "senza_testo", "instabili"):
             nov[k] = list(dict.fromkeys(nov.get(k, [])))
         viste = {}
         for c in nov["cambiate"]:
@@ -291,6 +294,35 @@ def main():
             if i % 100 == 0:
                 print("browser", i, dict(conta), flush=True)
             salva()
+        if b:
+            try:
+                b[1].close(); b[0].stop()
+            except Exception:
+                pass
+    # 29/11/2026 (rilettura di prova): alcune pagine cambiano da sole a ogni lettura (contatori, PDF rifatti, liste del
+    # giorno). Ogni pagina che risulta cambiata si rilegge una seconda volta, alla fine: se è di nuovo diversa è
+    # «instabile» (lista a parte, non è una novità); se è uguale alla prima lettura il cambiamento è vero.
+    da_confermare = [c for c in nov["cambiate"] if c["giorno"] == oggi and c["u"] in set(lav)]
+    if da_confermare:
+        print("conferma dei cambiamenti:", len(da_confermare), flush=True)
+        nov.setdefault("instabili", [])
+        b = None
+        for c in da_confermare:
+            u = c["u"]; voce = vecchie.get(u, {})
+            host = urlparse(u).hostname or ""
+            attesa = PAUSA_SITO - (time.time() - ultimo.get(host, 0))
+            if attesa > 0:
+                time.sleep(attesa)
+            if voce.get("b"):
+                b = b or apri_browser()
+                seconda = leggi_browser(b[2], u) if b else None
+            else:
+                seconda = leggi(u)[1]
+            ultimo[host] = time.time()
+            if seconda and seconda.get("t") is not None and seconda["t"] != voce.get("t") and not povera(voce, seconda):
+                nov["cambiate"] = [x for x in nov["cambiate"] if x["u"] != u]
+                nov["instabili"].append(u); voce["i"] = 1
+                conta["instabile, non contata"] += 1; conta[c["tipo"]] -= 1
         if b:
             try:
                 b[1].close(); b[0].stop()

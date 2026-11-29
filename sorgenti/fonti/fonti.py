@@ -215,7 +215,7 @@ def novita():
         trovato = True
         giro.add(n.get("settimana", "?"))
         tutto += n.get("cambiate", [])
-        for k in ("non_lette", "senza_testo"):
+        for k in ("non_lette", "senza_testo", "instabili"):
             NOVITA_ALTRO.setdefault(k, []).extend(n.get(k, []))
     return (tutto, sorted(giro)) if trovato else (None, [])
 
@@ -285,7 +285,8 @@ def stampa_novita(voci, F, a, solo_url=False):
             print(c["u"])
         return
     if "--officina" in a:
-        for k, nome in (("non_lette", "non lette da GitHub"), ("senza_testo", "senza testo nemmeno col browser")):
+        for k, nome in (("non_lette", "non lette da GitHub"), ("senza_testo", "senza testo nemmeno col browser"),
+                        ("instabili", "cambiano da sole a ogni lettura (contatori, liste del giorno): si guardano solo se serve")):
             us = [u for u in NOVITA_ALTRO.get(k, []) if u in U]
             print(f"\n{nome}: {len(us)}")
             for u in sorted(us, key=lambda u: -len(U[u])):
@@ -295,7 +296,8 @@ def stampa_novita(voci, F, a, solo_url=False):
     print(f"Sentinella {', '.join(giro)}: {len(cam)} pagine cambiate, {nimp} su orari, prezzi o chiusure."
           + ("" if tutte else " Qui solo quelle importanti (tutte: --tutte).")
           + f" Non lette da GitHub: {len(NOVITA_ALTRO.get('non_lette', []))}, senza testo: "
-          f"{len(NOVITA_ALTRO.get('senza_testo', []))} (elenco per l'officina: --officina).")
+          f"{len(NOVITA_ALTRO.get('senza_testo', []))}, instabili: {len(NOVITA_ALTRO.get('instabili', []))} "
+          "(elenchi: --officina).")
     for _, c, vs in righe:
         fam = famiglia_di(urlparse(c["u"]).hostname, F)
         print(f"\n[{c['tipo']}] {c['u']}  ({fam}, {c.get('giorno', '')})")
