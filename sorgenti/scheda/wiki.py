@@ -60,6 +60,9 @@ def get(url, dati=None, prove=5):
 def pulisci(t):
     """Le prime frasi, senza pronuncia, note fonetiche e parentesi vuote; tagliate a fine frase."""
     t = re.sub(r"\s*\((?:AFI|IPA|pronuncia|listen|ascolta)[^()]*(?:\([^()]*\)[^()]*)*\)", "", t or "", flags=re.I)
+    # inglese: pronuncia fra parentesi quadre e nomi in altre lingue «(Italian: …; Latin: …)»
+    t = re.sub(r"\s*\[[^\[\]]*\]", "", t)
+    t = re.sub(r"\s*\((?:[^()]*\b(?:Italian|Latin|pronounced|dialect|local)\b[^()]*:[^()]*|[^()]*:\s*\[?[^()]*)\)", "", t)
     t = re.sub(r"\(\s*[;,]?\s*\)", "", t)
     t = re.sub(r"\s+", " ", t).strip()
     if len(t) <= MAX_TESTO:
