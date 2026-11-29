@@ -15,7 +15,7 @@ pagina non è una novità e si conta soltanto.
 Una pagina che non si legge tiene la sua impronta vecchia e finisce in «non_lette» (si rilegge dall'officina se serve).
 Non scrive mai nelle schede: le novità si guardano con  python3 sorgenti/fonti/fonti.py --novita.
 
-Uso nel flusso:  python3 sorgenti/fonti/sentinella.py <gruppo 0-4> [--max N]
+Uso nel flusso:  python3 sorgenti/fonti/sentinella.py <gruppo 0-4> [--max N] [--rileggi]
 Prova senza rete:  sorgenti/prova_fonti.py (usa le funzioni con pagine finte).
 """
 import collections, datetime, json, os, subprocess, sys, threading, time
@@ -73,13 +73,26 @@ def aggiorna(prima, letto, oggi):
         if letto is not None:
             voce["c"] = letto.get("c", 0)
         return voce, None
-    tipo = FO.confronta(prima, letto)
+    # 29/11/2026 (prova vera): alcuni siti a volte rispondono con una pagina quasi vuota (controllo anti-robot, errore
+    # temporaneo) e la volta dopo con quella vera. Una lettura molto più povera della precedente non vale: la pagina
+    # resta «non letta» con l'impronta buona. Una prima lettura povera seguita da quella vera non è una novità.
+    if povera(prima, letto):
+        return dict(prima), "sospetta"
+    tipo = "letta" if (prima and not prima.get("p") and (prima.get("n") or 0) <= 1 and (letto.get("n") or 0) >= 5) else FO.confronta(prima, letto)
     voce = {"t": letto["t"], "k": letto["k"], "n": letto["n"], "c": letto.get("c", 200), "v": oggi,
             "d": oggi if tipo else (prima or {}).get("d", oggi)}
     for x in ("b", "p"):
         if letto.get(x):
             voce[x] = 1
     return voce, tipo
+
+
+def povera(prima, letto):
+    """Vero se la lettura nuova ha molto meno testo di quella buona di prima (meno di un terzo, almeno 5 paragrafi prima)."""
+    if not prima or prima.get("p") or letto.get("p") or "t" not in prima:
+        return False
+    n0, n1 = prima.get("n") or 0, letto.get("n") or 0
+    return n0 >= 5 and n1 < max(2, n0 / 3)
 
 
 def poco_testo(letto):
@@ -141,7 +154,8 @@ def main():
         nov = {"settimana": settimana, "giorno": oggi, "cambiate": [], "non_lette": []}
     fatti = {c["u"] for c in nov["cambiate"]} | set(nov["non_lette"]) | {u for u, v in vecchie.items() if v.get("v", "")[:10] >= nov["giorno"]}
     mie = dividi(pagine_da_leggere(), g)
-    lav = [u for u in mie if u not in fatti][: mx]
+    # --rileggi (prova): rilegge le prime pagine anche se già lette questa settimana, per misurare i falsi cambiamenti
+    lav = (mie if "--rileggi" in sys.argv else [u for u in mie if u not in fatti])[: mx]
     print(f"gruppo {g}: {len(mie)} pagine, da leggere {len(lav)}", flush=True)
     blocchi, ultimo, falliti, bloccati = collections.defaultdict(threading.Lock), {}, collections.Counter(), set()
 
@@ -204,6 +218,9 @@ def main():
         voce, tipo = aggiorna(vecchie.get(u), letto, oggi)
         if voce:
             vecchie[u] = voce
+        if tipo == "sospetta":
+            nov["non_lette"].append(u); conta["lettura povera, non contata"] += 1
+            return
         if letto is None or letto.get("t") is None:
             nov["non_lette"].append(u); conta["non lette"] += 1
             return

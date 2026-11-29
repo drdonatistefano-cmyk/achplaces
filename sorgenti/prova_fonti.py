@@ -67,6 +67,13 @@ if t != "letta" or v.get("d") != "2026-11-29": male.append("prima lettura sbagli
 v2, t2 = S.aggiorna(v, dict(a, c=200), "2026-12-06")
 if t2 is not None or v2["d"] != "2026-11-29" or v2["v"] != "2026-12-06": male.append("pagina uguale: date sbagliate")
 
+ricca = {"t": "r", "k": ["aa"], "n": 50, "v": "2026-11-01", "d": "2026-10-01"}
+v, t = S.aggiorna(ricca, {"t": "z", "k": [], "n": 1, "c": 200}, "2026-12-09")
+if t != "sospetta" or v.get("t") != "r": male.append(f"lettura povera dopo una ricca: {t} {v}")
+v, t = S.aggiorna({"t": "z", "k": [], "n": 1, "v": "2026-11-01"}, {"t": "r", "k": ["aa"], "n": 50, "c": 200}, "2026-12-09")
+if t != "letta": male.append(f"prima lettura povera e poi quella vera: {t} invece di «letta»")
+v, t = S.aggiorna(ricca, {"t": "r2", "k": ["bb"], "n": 45, "c": 200}, "2026-12-09")
+if t != "importante": male.append(f"pagina ricca cambiata sugli orari: {t}")
 # 3 bis. scelta fra lettura del programma e del browser
 gz, bz = {"t": "g", "k": [], "n": 1}, {"t": "b", "k": [], "n": 5}
 if S.scegli(gz, bz, None).get("t") != "b": male.append("scegli: il browser con più testo non vince")
@@ -89,7 +96,7 @@ JS = """<html><body><div id="app">Caricamento in corso della pagina, attendere</
 document.getElementById("app").innerHTML="<h1>Villa Reale</h1><p>%s</p><p>La villa ospita la quadreria e il parco storico all'inglese con il laghetto.</p>"
 </script></body></html>"""
 pag = {"a.html": BASE % (1, ORARI1, ALTRO1, 1), "b.html": BASE % (1, ORARI1, ALTRO1, 1), "c.html": BASE % (1, ORARI1, ALTRO1, 1),
-       "d.html": JS % ORARI1}
+       "d.html": JS % ORARI1, "e.html": BASE % (1, ORARI1, ALTRO1, 1) + "".join(f"<p>Paragrafo numero {i} della pagina lunga del museo civico.</p>" for i in range(12))}
 def scrivi():
     for n, t in pag.items():
         open(os.path.join(cart, n), "w", encoding="utf-8").write(t)
@@ -125,15 +132,17 @@ imp1 = json.load(open(os.path.join(lavoro, "out", f"impronte-{g}.json")))
 dd = imp1.get(U[3], {})
 if not (dd.get("b") == 1 and dd.get("n", 0) >= 2): male.append(f"pagina costruita dal browser non letta col browser: {dd}")
 pag["d.html"] = JS % ORARI2
+pag["e.html"] = "<html><body><p>Verifica in corso: attendere qualche secondo prego.</p></body></html>"  # controllo anti-robot
 pag["a.html"] = BASE % (1, ORARI2, ALTRO1, 1)
 pag["b.html"] = BASE % (1, ORARI1, ALTRO2, 1)
 scrivi(); os.remove(os.path.join(cart, "c.html"))
 n2 = giro("2026-12-09")
 tipi = {x["u"].rsplit("/", 1)[1]: x["tipo"] for x in n2["cambiate"]}
 if tipi != {"a.html": "importante", "b.html": "testo", "d.html": "importante"}: male.append(f"secondo giro: cambiate {tipi}")
-if [u.rsplit("/", 1)[1] for u in n2["non_lette"]] != ["c.html"]: male.append(f"secondo giro: non lette {n2['non_lette']}")
+if sorted(u.rsplit("/", 1)[1] for u in n2["non_lette"]) != ["c.html", "e.html"]: male.append(f"secondo giro: non lette {n2['non_lette']}")
 imp = json.load(open(os.path.join(lavoro, "out", f"impronte-{g}.json")))
 if imp.get(U[2], {}).get("t") is None: male.append("pagina sparita: impronta vecchia persa")
+if imp.get(U[4], {}).get("n", 0) < 10: male.append("pagina anti-robot: l'impronta buona è stata sostituita")
 dopo = {f: os.path.getmtime(f) for f in prima}
 if dopo != prima: male.append("la sentinella ha toccato le schede")
 srv.shutdown()

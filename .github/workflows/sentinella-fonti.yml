@@ -12,6 +12,10 @@ on:
         description: "Pagine al massimo per lavoro (vuoto = tutte; per una prova, per esempio 30)"
         required: false
         default: ""
+      rileggi:
+        description: "Prova: rileggi le prime pagine anche se già lette questa settimana (per misurare i falsi cambiamenti)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: { group: sentinella-fonti, cancel-in-progress: false }
@@ -47,7 +51,7 @@ jobs:
           pip install -q requests playwright
           python -m playwright install --with-deps chromium >/dev/null 2>&1 || echo "browser non installato: le pagine quasi vuote restano «senza testo»"
       - name: Leggi le pagine e confronta le impronte
-        run: python sorgenti/fonti/sentinella.py ${{ matrix.gruppo }} ${{ github.event.inputs.max && format('--max {0}', github.event.inputs.max) || '' }}
+        run: python sorgenti/fonti/sentinella.py ${{ matrix.gruppo }} ${{ github.event.inputs.max && format('--max {0}', github.event.inputs.max) || '' }} ${{ github.event.inputs.rileggi == 'true' && '--rileggi' || '' }}
       - name: Salva
         run: |
           cd out
