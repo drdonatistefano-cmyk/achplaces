@@ -18,11 +18,6 @@
 "giorno": "2026-11-29"
 },
 {
-"u": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26627",
-"tipo": "importante",
-"giorno": "2026-11-29"
-},
-{
 "u": "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26867",
 "tipo": "importante",
 "giorno": "2026-11-29"
@@ -46,5 +41,8 @@
 "https://alexala.it/it/risorsa/comune-conzano/7215d7e05d80c92938f7ac71ab61e1b8/fd8857bed68bcf954a6ae7b6175d4d48/8c9dd3434c40b9b1d2b803f7cf6595c0",
 "https://alexala.it/it/risorsa/comune-pozzolo-formigaro/82ecbc97f28923ce8c787e763484be4a/fd8857bed68bcf954a6ae7b6175d4d48/8c9dd3434c40b9b1d2b803f7cf6595c0"
 ],
-"senza_testo": []
+"senza_testo": [],
+"instabili": [
+"https://bbcc.regione.emilia-romagna.it/samira/api/print/card/26627"
+]
 }
