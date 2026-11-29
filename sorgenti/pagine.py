@@ -359,6 +359,25 @@ def scrivi(percorso, testo, url=None):
 # ---------------------------------------------------------------- generazione
 url_comune = lambda c: f"{SITO}/comune/{c['slug']}/"
 url_luogo = lambda p: f"{SITO}/luogo/{p['id']}/"
+
+# 29/11/2026 (Stefano: «nella scheda di Palazzo Reale a Milano non sono segnalati eventi»): il pulsante «Eventi qui» c'era
+# solo nella scheda della Guida. Anche le pagine dei luoghi (quelle di Google e dei link condivisi, italiane e inglesi) leggono
+# /eventi-qui.json (sorgenti/eventi_qui.py, aggiornato ogni notte) e mostrano il pulsante se il luogo ha eventi su Ach's Events.
+# Si legge all'apertura e non si scrive nella pagina: così è sempre aggiornato anche se le pagine non si rigenerano.
+EVQ_PAGINA = ('<div id="evq" data-id="__ID__"></div><style>#evq a{display:inline-flex;align-items:center;gap:10px;margin:4px 0 14px;'
+              'padding:8px 16px 8px 8px;border-radius:999px;background:#3d5f7d;color:#fff;font-weight:700;text-decoration:none}'
+              '#evq a:hover{background:#2c4860}#evq svg{display:block;flex:none}#evq small{display:block;font-weight:400;opacity:.85}</style>'
+              '<script>(function(){var b=document.getElementById("evq");if(!b||!window.fetch)return;var id=b.getAttribute("data-id"),'
+              'en=location.pathname.indexOf("/en/")===0;fetch("/eventi-qui.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}})'
+              '.then(function(j){var L=j[id]||j[id.replace(/^bologna-bo--/,"")];if(!L||!L.length)return;'
+              'var x=L.slice().sort(function(a,c){return(c[2]+c[3])-(a[2]+a[3])})[0],m=x[2]>=x[3]?"m":"s",'
+              'u="https://achevents.com/"+(x[0]?x[0]+"/":"")+"?luogo="+encodeURIComponent(x[1])+"&modo="+m,a=document.createElement("a");'
+              'a.href=u;a.target="_blank";a.rel="noopener";a.setAttribute("data-goatcounter-click","eventi-qui-pagina");'
+              'a.innerHTML=\'<svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f6efe4"/>'
+              '<g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+              '<path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg>\''
+              '+"<span>"+(en?"Events here":"Eventi qui")+"<small>"+(en?"exhibitions and shows on Ach\\u2019s Events":'
+              '"mostre e spettacoli su Ach\\u2019s Events")+"</small></span>";b.appendChild(a)}).catch(function(){})})()</script>')
 url_reg = lambda r: f"{SITO}/regione/{r}/"
 urls = []
 nluo = 0
@@ -403,6 +422,7 @@ for c in sorted(comuni, key=lambda c: (c["regione"], c["prov"], c["name"])):
             b = [f'<p class="briciole"><a href="/">Italia</a> › <a href="/regione/{e(c["regione"])}/">{e(reg)}</a> › '
                  f'<a href="/comune/{e(c["slug"])}/">{e(c["name"])}</a></p>',
                  "<h1>" + e(p["name"]) + "</h1>",
+                 EVQ_PAGINA.replace("__ID__", e(p["id"])),
                  blocco_pieno(p, c),
                  f'<a class="apri" href="/#{e(c["slug"])}">Vedi {e(c["name"])} sulla mappa della guida</a>']
             altri = [x for x in pl if x["id"] != p["id"]][:10]

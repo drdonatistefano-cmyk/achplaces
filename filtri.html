@@ -24,7 +24,7 @@ if("serviceWorker" in navigator&&/(^|\.)achplaces\.com$|^localhost$/.test(locati
 <style id="en-boot-css">html.en-wait body{opacity:0}
 #langbtn{font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:30px;padding:0 10px;margin-left:6px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.85}
 #langbtn:hover{opacity:1}#langbtn.lb-map{position:relative;z-index:6;height:40px;min-width:44px;background:var(--panel,#fff);color:var(--ink,#1d1b18);border:1px solid var(--ln,rgba(0,0,0,.12));box-shadow:0 2px 10px rgba(0,0,0,.08);margin-left:8px}
-#langbtn.lb-float{position:fixed;top:10px;right:10px;z-index:99;background:#fff;color:#222}</style>
+#langbtn.lb-float{position:fixed;top:10px;right:10px;z-index:99;background:#fff;color:#222}.act.evq{background:#3d5f7d!important;border-color:#3d5f7d!important;color:#fff!important}.act.evq:hover{background:#2c4860!important}</style>
 
 
 
@@ -641,6 +641,8 @@ function testata(p){const c=C[p.ci],g=G[p.g];return `<div class="grab2" aria-hid
   <div class="top"><span class="gtag">${g.em} ${esc(g.long)}</span><span>${esc(p.t.join(', '))}</span></div>
   <h2 class="title" id="s-title">${esc(p.n)}</h2>`;}
 /*naviga*/function navM(pi){const L=window.LISTA||[],i=L.indexOf(pi);if(i<0||L.length<2)return '';return `<nav class="gnav" aria-label="Luoghi dell'elenco"><button type="button" data-nav="${L[i-1]??''}"${i?'':' disabled'}>‹ Precedente</button><span>${i+1} di ${L.length}</span><button type="button" data-nav="${L[i+1]??''}"${i<L.length-1?'':' disabled'}>Successivo ›</button></nav>`;}
+/* 29/11/2026 «Eventi qui» anche nella Mappa (sorgenti/eventi_qui_tasto.py) */let EVQ={};try{fetch("/eventi-qui.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{EVQ=j||{}}).catch(()=>{})}catch(e){}
+function evqAct(d){const id=d.id||"",L=EVQ[id]||EVQ[id.replace(/^bologna-bo--/,"")];if(!L||!L.length)return"";const x=L.slice().sort((a,b)=>(b[2]+b[3])-(a[2]+a[3]))[0],m=x[2]>=x[3]?"m":"s",u="https://achevents.com/"+(x[0]?x[0]+"/":"")+"?luogo="+encodeURIComponent(x[1])+"&modo="+m;return`<a class="act evq" href="${esc(u)}" target="_blank" rel="noopener" data-goatcounter-click="eventi-qui-mappa"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg>Eventi qui</a>`}
 function apri(pi){aperta=pi;lastFocus=document.activeElement;const p=P[pi],c=C[p.ci],g=G[p.g],sh=$('gs');sh.style.setProperty('--g',g.c);
   sh.innerHTML=testata(p)+navM(pi)+`<div class="ctag">${esc(c.n)} (${esc(c.pr)})</div><div class="skel" style="width:96%"></div><div class="skel" style="width:84%"></div><div class="skel" style="width:66%"></div>`;
   sh.scrollTop=0;sh.classList.remove('off');$('gsscrim').classList.remove('off');$('sclose').onclick=chiudi;setTimeout(()=>$('sclose')&&$('sclose').focus({preventScroll:true}),40);
@@ -661,7 +663,7 @@ function apri(pi){aperta=pi;lastFocus=document.activeElement;const p=P[pi],c=C[p
       <div class="fact"><span class="ic" aria-hidden="true">♿</span><small>Accessibilità</small><div>${esc(d.ac)}</div></div>
       <div class="fact"><span class="ic" aria-hidden="true">🗺️</span><small>Indirizzo</small><div>${esc(d.ad)}</div></div>
     </div>
-    <div class="acts">
+    <div class="acts">${evqAct(d)}
       <button class="act map" type="button" id="vedi">${ic('pin')}Vedi sulla mappa</button>
       <a class="act pri" href="${gm}" target="_blank" rel="noopener">${ic('nav')}Come arrivare</a>
       <a class="act" href="${esc(d.of)}" target="_blank" rel="noopener">${ic('ext')}${d.os===false?'Scheda sul portale turistico':'Sito ufficiale'}</a>

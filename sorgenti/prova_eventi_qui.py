@@ -31,6 +31,20 @@ for p in (os.path.join(CASA, "index.html"), os.path.join(QUI, "template.html")):
     t = open(p, encoding="utf-8").read()
     for pezzo in ("function evqBtn(", "${evqBtn(p)}", "${evqRow(p)}", "const IC={cal:"):
         if t.count(pezzo) != 1: male.append(f"{os.path.relpath(p, CASA)}: «{pezzo}» c'è {t.count(pezzo)} volte")
+    # 29/11/2026: dopo la pubblicazione delle 12:05 index.html aveva perso gli stili del pulsante tondo
+    if ".sgb.evq .evqlogo{" not in t: male.append(f"{os.path.relpath(p, CASA)}: mancano gli stili del pulsante tondo")
+# 29/11/2026 (Stefano: Palazzo Reale di Milano senza eventi): il pulsante anche nella Mappa e nelle pagine dei luoghi
+for p in (os.path.join(CASA, "filtri.html"), os.path.join(QUI, "mappa_tpl.html")):
+    t = open(p, encoding="utf-8").read()
+    for pezzo in ("function evqAct(", '<div class="acts">${evqAct(d)}', ".act.evq{"):
+        if t.count(pezzo) != 1: male.append(f"{os.path.relpath(p, CASA)}: «{pezzo}» c'è {t.count(pezzo)} volte")
+if 'EVQ_PAGINA.replace("__ID__"' not in open(os.path.join(QUI, "pagine.py"), encoding="utf-8").read():
+    male.append("pagine.py: le pagine dei luoghi non hanno il pulsante «Eventi qui»")
+for d in ("luogo", os.path.join("en", "luogo")):
+    for pid in ("milano-mi--palazzo-reale", "bologna-bo--mambo"):
+        f = os.path.join(CASA, d, pid, "index.html")
+        if os.path.exists(f) and f'id="evq" data-id="{pid}"' not in open(f, encoding="utf-8").read():
+            male.append(f"{os.path.relpath(f, CASA)}: manca il pulsante «Eventi qui»")
 # link-da-fare.json (29/11/2026): la voce resta con la sua data, i luoghi di soli spettacoli non entrano,
 # le voci degli altri link incrociati non si toccano
 prima = [{"link": "events-places", "chiave": "Milano|X", "dal": "2026-11-01"}, {"link": "altro", "chiave": "z"}]

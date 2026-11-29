@@ -32,11 +32,27 @@ PEZZI = [  # (pezzo che c'è oggi, pezzo nuovo); il nuovo contiene sempre «evq�
 ]
 
 
-def applica(percorso, prova):
+# 29/11/2026 (Stefano: «nella scheda di Palazzo Reale a Milano non sono segnalati eventi»): il pulsante c'era solo nella
+# Guida; ora anche nella scheda della Mappa (filtri.html, da mappa_tpl.html), primo fra i tasti in basso. Nella Mappa l'id
+# di Bologna ha davanti «bologna-bo--», in eventi-qui.json no: si provano tutti e due.
+FUNZ_M = r"""/* 29/11/2026 «Eventi qui» anche nella Mappa (sorgenti/eventi_qui_tasto.py) */let EVQ={};try{fetch("/eventi-qui.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{EVQ=j||{}}).catch(()=>{})}catch(e){}
+function evqAct(d){const id=d.id||"",L=EVQ[id]||EVQ[id.replace(/^bologna-bo--/,"")];if(!L||!L.length)return"";const x=L.slice().sort((a,b)=>(b[2]+b[3])-(a[2]+a[3]))[0],m=x[2]>=x[3]?"m":"s",u="https://achevents.com/"+(x[0]?x[0]+"/":"")+"?luogo="+encodeURIComponent(x[1])+"&modo="+m;return`<a class="act evq" href="${esc(u)}" target="_blank" rel="noopener" data-goatcounter-click="eventi-qui-mappa"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg>Eventi qui</a>`}
+"""
+CSS_M = '.act.evq{background:#3d5f7d!important;border-color:#3d5f7d!important;color:#fff!important}.act.evq:hover{background:#2c4860!important}'
+PEZZI_M = [
+    ("function apri(pi){", FUNZ_M + "function apri(pi){"),
+    ('<div class="acts">', '<div class="acts">${evqAct(d)}'),
+    ("</style>", CSS_M + "</style>"),
+]
+
+
+def applica(percorso, prova, pezzi=None):
+    pezzi = pezzi or PEZZI
+    css = CSS if pezzi is PEZZI else CSS_M
     t = open(percorso, encoding="utf-8").read()
     n = 0
-    for vecchio, nuovo in PEZZI:
-        segno = nuovo.replace(vecchio, "", 1)[:40] if vecchio != "</style>" else CSS
+    for vecchio, nuovo in pezzi:
+        segno = nuovo.replace(vecchio, "", 1)[:40] if vecchio != "</style>" else css
         if segno in t:
             continue  # già fatto
         if t.count(vecchio) < 1 or (vecchio != "</style>" and t.count(vecchio) != 1):
@@ -51,6 +67,8 @@ def main():
     prova = "--prova" in sys.argv
     for p in (os.path.join(QUI, "template.html"), os.path.join(CASA, "index.html")):
         applica(p, prova)
+    for p in (os.path.join(QUI, "mappa_tpl.html"), os.path.join(CASA, "filtri.html")):
+        applica(p, prova, PEZZI_M)
 
 
 if __name__ == "__main__":
