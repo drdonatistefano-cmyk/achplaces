@@ -1,0 +1,30 @@
+name: Foto, nona ricerca (coordinate OpenStreetMap)
+# 29/11/2026 (Stefano: «voglio le foto su tutta Places»). Gira sul ramo claude/foto-cerca9, gratis: per i luoghi che hanno
+# solo la foto del comune cerca il punto su OpenStreetMap e da lì la foto libera (Commons, Wikidata). Non cambia la guida:
+# i risultati restano in sorgenti/foto/r9/ finché non si controllano e Stefano dice «pubblica».
+on:
+  push:
+    branches: [claude/foto-cerca9]
+    paths: ["sorgenti/foto/actions_foto9.py", ".github/workflows/foto9.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: foto9-${{ github.ref }}, cancel-in-progress: false }
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: { gruppo: [0, 1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pillow
+      - name: Cerca
+        env: { MINUTI: '300', RAMO: 'claude/foto-cerca9' }
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          python sorgenti/foto/actions_foto9.py ${{ matrix.gruppo }}
