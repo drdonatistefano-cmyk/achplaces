@@ -3,11 +3,6 @@
 "giorno": "2026-11-29",
 "cambiate": [
 {
-"u": "https://antiquariumportotorres.cultura.gov.it/it/",
-"tipo": "testo",
-"giorno": "2026-11-29"
-},
-{
 "u": "https://WWW.in-lombardia.it/sites/default/files/public_download/city_map/City_Map_A3_Como.pdf",
 "tipo": "importante",
 "giorno": "2026-11-29"
@@ -86,13 +81,12 @@
 "u": "https://admin-istituzionale.touringclub.it/uploads/venosa_def.pdf",
 "tipo": "importante",
 "giorno": "2026-11-29"
-},
-{
-"u": "https://atlantearchitetturacontemporanea.cultura.gov.it/tag/potenza/",
-"tipo": "testo",
-"giorno": "2026-11-29"
 }
 ],
 "non_lette": [],
-"senza_testo": []
+"senza_testo": [],
+"instabili": [
+"https://antiquariumportotorres.cultura.gov.it/it/",
+"https://atlantearchitetturacontemporanea.cultura.gov.it/tag/potenza/"
+]
 }
