@@ -3,8 +3,9 @@
 o nessuna. Uso: python actions_foto9.py <gruppo 0-4>. Eseguito da GitHub Actions (foto9.yml) sul ramo claude/foto-cerca9.
 Le otto ricerche precedenti cercavano per nome (Wikipedia, Commons, Wikidata): nessuno dei luoghi rimasti ha le sue
 coordinate. Via nuova: OpenStreetMap.
- 1) per ogni comune, UNA richiesta a Overpass (dati OSM, licenza ODbL): tutti i luoghi con un nome (storici, turistici,
-    chiese, musei, teatri, parchi, torri, fari, grotte, cascate…) dentro il confine del comune (codice ISTAT);
+ 1) i luoghi d'interesse con un nome di tutta Italia (storici, turistici, chiese, musei, teatri, parchi, torri, fari,
+    grotte, cascate…) dall'estratto OSM di Geofabrik (licenza ODbL), filtrato con osmium nel flusso; per ogni comune
+    quelli entro 12 km dal suo centro;
  2) il luogo della guida prende il punto OSM il cui nome ha tutte le sue parole distintive (stesse regole dell'ottava);
     se i punti che combaciano sono lontani fra loro (oltre 300 m) è ambiguo e si salta;
  3) foto, in quest'ordine: etichetta OSM «image» o «wikimedia_commons» (file o categoria), elemento Wikidata collegato
@@ -125,6 +126,57 @@ def osm_comune(istat):
             return out
         time.sleep(int(r.headers.get('retry-after', 0) or 0) + 10 * (k + 1))
     return None
+
+
+# 29/11/2026 (prima prova): Overpass pubblico risponde in 2-3 minuti per comune e frena le richieste: con 2.490 comuni
+# servirebbero giorni. Ora il flusso scarica una volta l'Italia intera (Geofabrik, gratuita), tiene con osmium solo i luoghi
+# d'interesse (stessi filtri della richiesta qui sopra) e li passa qui come file: sorgenti/foto/r9/luoghi.geojsonseq.
+# Per ogni comune si prendono i punti entro RAGGIO km dal centro del comune (nessun confine: niente richieste in rete).
+OSM_FILE = os.environ.get('OSM_FILE', 'luoghi.geojsonseq')
+RAGGIO = 12.0
+_GRIGLIA = None
+
+
+def carica_osm(percorso=None):
+    """Indice a griglia (0,1 gradi) dei luoghi OSM con un nome dal file di osmium export (GeoJSON, una riga per luogo)."""
+    global _GRIGLIA
+    import collections
+    _GRIGLIA = collections.defaultdict(list)
+    n = 0
+    for riga in open(percorso or OSM_FILE, encoding='utf-8'):
+        riga = riga.strip().lstrip('\x1e')
+        if not riga: continue
+        try: f = json.loads(riga)
+        except Exception: continue
+        t = f.get('properties') or {}
+        if not t.get('name'): continue
+        g = f.get('geometry') or {}
+        pts = []
+        def giu(c):
+            if isinstance(c, (list, tuple)) and c and isinstance(c[0], (int, float)): pts.append(c)
+            elif isinstance(c, (list, tuple)):
+                for y in c: giu(y)
+        giu(g.get('coordinates'))
+        if not pts: continue
+        lon = sum(p[0] for p in pts) / len(pts); lat = sum(p[1] for p in pts) / len(pts)
+        nomi = [t[k2] for k2 in ('name', 'name:it', 'alt_name', 'official_name', 'old_name', 'short_name') if t.get(k2)]
+        oid = f"{t.get('@type', f.get('type', '?'))}/{t.get('@id', f.get('id', '?'))}"
+        _GRIGLIA[(int(lat * 10), int(lon * 10))].append({'n': t['name'], 'nomi': nomi, 'lat': lat, 'lon': lon, 'id': oid, 'tags': t})
+        n += 1
+    print('luoghi OSM caricati:', n, flush=True)
+    return n
+
+
+def osm_vicino(lat, lon, raggio=None):
+    """Luoghi OSM entro «raggio» km dal punto (centro del comune)."""
+    raggio = raggio or RAGGIO
+    if _GRIGLIA is None or lat is None: return []
+    out = []
+    for i in range(int(lat * 10) - 2, int(lat * 10) + 3):
+        for j in range(int(lon * 10) - 3, int(lon * 10) + 4):
+            for o in _GRIGLIA.get((i, j), []):
+                if km(lat, lon, o['lat'], o['lon']) <= raggio: out.append(o)
+    return out
 
 
 def abbina(x, osm):
@@ -255,11 +307,11 @@ if __name__ == '__main__':
     for x in coda:
         per_comune.setdefault(x['istat'], []).append(x)
     vie = collections.Counter(); ultimo = time.time(); n = 0
+    if not carica_osm():
+        print('file dei luoghi OSM vuoto o mancante: mi fermo', flush=True); sys.exit(1)
     for istat, luoghi in per_comune.items():
         if time.time() > LIM: break
-        osm = osm_comune(istat) if istat else []
-        if osm is None:
-            print('Overpass non risponde per', istat, flush=True); continue   # non segnati «provati»: si riprova al giro dopo
+        osm = osm_vicino(luoghi[0].get('clat'), luoghi[0].get('clng'))
         for x in luoghi:
             try: cerca(x, osm)
             except Exception as e: print('errore', x['p'], e, flush=True)
@@ -269,7 +321,7 @@ if __name__ == '__main__':
         for x in luoghi:
             provati.add(x['p'])
             if x['p'] in meta: vie[x['via']] += 1
-        n += 1; time.sleep(1.5)
+        n += 1
         if time.time() - ultimo > 600:
             salva(f'{n} comuni'); ultimo = time.time(); print(n, 'comuni', dict(vie), len(coord), 'coordinate', flush=True)
     salva('fine'); print('fine gruppo', G, dict(vie), 'coordinate', len(coord), flush=True)

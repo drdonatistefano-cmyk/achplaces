@@ -46,5 +46,17 @@ ok('foto vicina col nome del luogo', f9b.vicine(44.92, 10.12, dict(x0)) == 'Sora
 f9b.get = lambda url, **kw: R({'query': {'geosearch': [{'title': 'File:Piazza Garibaldi.jpg'}]}})
 ok('foto vicina senza il nome del luogo scartata', f9b.vicine(44.92, 10.12, dict(x0)) is None)
 ok('luogo dal nome generico: niente foto vicina', f9b.vicine(44.92, 10.12, dict(x0, n='Chiesa parrocchiale')) is None)
+# estratto OSM locale (osmium export, GeoJSON una riga per luogo): punto, poligono, senza nome
+fo = os.path.join(tempfile.mkdtemp(), 'luoghi.geojsonseq')
+with open(fo, 'w') as f:
+    f.write('\x1e' + json.dumps({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [10.12, 44.92]}, 'properties': {'@type': 'node', '@id': 1, 'name': 'Rocca Meli Lupi', 'historic': 'castle'}}) + '\n')
+    f.write('\x1e' + json.dumps({'type': 'Feature', 'geometry': {'type': 'Polygon', 'coordinates': [[[10.13, 44.93], [10.14, 44.93], [10.14, 44.94], [10.13, 44.93]]]}, 'properties': {'@type': 'way', '@id': 2, 'name': 'Parco della Rocca', 'leisure': 'park'}}) + '\n')
+    f.write('\x1e' + json.dumps({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [12.5, 41.9]}, 'properties': {'@type': 'node', '@id': 3, 'name': 'Colosseo', 'historic': 'yes'}}) + '\n')
+    f.write('\x1e' + json.dumps({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [10.12, 44.92]}, 'properties': {'@type': 'node', '@id': 4, 'historic': 'yes'}}) + '\n')
+ok('estratto OSM: 3 luoghi con nome caricati', f9.carica_osm(fo) == 3)
+vic = f9.osm_vicino(44.926, 10.122)
+ok('vicini entro 12 km: Rocca e Parco, non il Colosseo', sorted(o['n'] for o in vic) == ['Parco della Rocca', 'Rocca Meli Lupi'])
+ok('id e centro del poligono', any(o['id'] == 'way/2' and abs(o['lat'] - 44.9325) < 0.01 for o in vic))
+ok('abbinamento dal file locale', (f9.abbina(dict(x0), vic) or {}).get('id') == 'node/1')
 print(f'{sum(CASI)} su {len(CASI)} casi giusti')
 sys.exit(0 if all(CASI) else 1)
