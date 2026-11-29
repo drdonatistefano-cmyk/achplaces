@@ -364,11 +364,12 @@ url_luogo = lambda p: f"{SITO}/luogo/{p['id']}/"
 # solo nella scheda della Guida. Anche le pagine dei luoghi (quelle di Google e dei link condivisi, italiane e inglesi) leggono
 # /eventi-qui.json (sorgenti/eventi_qui.py, aggiornato ogni notte) e mostrano il pulsante se il luogo ha eventi su Ach's Events.
 # Si legge all'apertura e non si scrive nella pagina: così è sempre aggiornato anche se le pagine non si rigenerano.
+# Il file si cerca a partire dall'indirizzo della pagina (prima di /luogo/), così funziona anche nell'anteprima dei rami.
 EVQ_PAGINA = ('<div id="evq" data-id="__ID__"></div><style>#evq a{display:inline-flex;align-items:center;gap:10px;margin:4px 0 14px;'
               'padding:8px 16px 8px 8px;border-radius:999px;background:#3d5f7d;color:#fff;font-weight:700;text-decoration:none}'
               '#evq a:hover{background:#2c4860}#evq svg{display:block;flex:none}#evq small{display:block;font-weight:400;opacity:.85}</style>'
               '<script>(function(){var b=document.getElementById("evq");if(!b||!window.fetch)return;var id=b.getAttribute("data-id"),'
-              'en=location.pathname.indexOf("/en/")===0;fetch("/eventi-qui.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}})'
+              'pa=location.pathname.split("/luogo/")[0],en=/\\/en$/.test(pa);fetch(pa.replace(/\\/en$/,"")+"/eventi-qui.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}})'
               '.then(function(j){var L=j[id]||j[id.replace(/^bologna-bo--/,"")];if(!L||!L.length)return;'
               'var x=L.slice().sort(function(a,c){return(c[2]+c[3])-(a[2]+a[3])})[0],m=x[2]>=x[3]?"m":"s",'
               'u="https://achevents.com/"+(x[0]?x[0]+"/":"")+"?luogo="+encodeURIComponent(x[1])+"&modo="+m,a=document.createElement("a");'

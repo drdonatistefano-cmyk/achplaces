@@ -38,6 +38,10 @@ for p in (os.path.join(CASA, "filtri.html"), os.path.join(QUI, "mappa_tpl.html")
     t = open(p, encoding="utf-8").read()
     for pezzo in ("function evqAct(", '<div class="acts">${evqAct(d)}', ".act.evq{"):
         if t.count(pezzo) != 1: male.append(f"{os.path.relpath(p, CASA)}: «{pezzo}» c'è {t.count(pezzo)} volte")
+# 29/11/2026: nell'anteprima dei rami il sito sta in una sottocartella: niente indirizzo assoluto per eventi-qui.json
+for p in ("index.html", "filtri.html", "sorgenti/template.html", "sorgenti/mappa_tpl.html", "sorgenti/pagine.py"):
+    if 'fetch("/eventi-qui.json"' in open(os.path.join(CASA, p), encoding="utf-8").read():
+        male.append(f"{p}: eventi-qui.json con indirizzo assoluto (nell'anteprima il pulsante non compare)")
 if 'EVQ_PAGINA.replace("__ID__"' not in open(os.path.join(QUI, "pagine.py"), encoding="utf-8").read():
     male.append("pagine.py: le pagine dei luoghi non hanno il pulsante «Eventi qui»")
 for d in ("luogo", os.path.join("en", "luogo")):
