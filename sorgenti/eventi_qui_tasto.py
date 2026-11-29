@@ -21,7 +21,7 @@ const evqUrl=(x,m)=>"https://achevents.com/"+(x[0]?x[0]+"/":"")+"?luogo="+encode
 function evqBtn(p){const L=EVQ[p.id];if(!L||!L.length)return"";const tot=L.reduce((s,x)=>s+x[2]+x[3],0),x=L.slice().sort((a,b)=>(b[2]+b[3])-(a[2]+a[3]))[0],m=x[2]>=x[3]?"m":"s";return`<a class="sgb evq" href="${esc(evqUrl(x,m))}" target="_blank" rel="noopener" data-goatcounter-click="eventi-qui" aria-label="Eventi in questo luogo su Ach's Events: ${tot}">${ic("cal")}<span>Eventi qui · ${tot}</span></a>`}
 function evqRow(p){const L=EVQ[p.id];if(!L||!L.length)return"";const v=L.map(x=>[x[2]?`<a class="flink" href="${esc(evqUrl(x,"m"))}" target="_blank" rel="noopener" data-goatcounter-click="eventi-qui-mostre">${x[2]} ${x[2]===1?"mostra":"mostre"} ↗</a>`:"",x[3]?`<a class="flink" href="${esc(evqUrl(x,"s"))}" target="_blank" rel="noopener" data-goatcounter-click="eventi-qui-spettacoli">${x[3]} ${x[3]===1?"spettacolo":"spettacoli"} ↗</a>`:""].filter(Boolean).join(" · ")+(L.length>1?` <span class="evqn">(${esc(x[1])})</span>`:"")).join("<br>");return`<div class="srow"><span>Eventi</span><div>${v}<br><span class="evqn">su Ach's Events, da oggi in poi</span></div></div>`}
 """
-CSS = ".evqn{color:var(--muted,#6b6b6b);font-size:.92em}"
+CSS = ".evqn{color:var(--muted,#6b6b6b);font-size:.92em}html body .sheet .sgb.evq,html body .sheet .sgb.evq span{background:#1f5fae!important;border-color:#1f5fae!important;color:#fff!important}html body .sheet .sgb.evq:hover{background:#174a88!important;border-color:#174a88!important}html body .sheet .sgb.evq svg{stroke:#fff!important;color:#fff!important}"
 
 PEZZI = [  # (pezzo che c'è oggi, pezzo nuovo); il nuovo contiene sempre «evq»
     ("const esc=s=>", FUNZ + "const esc=s=>"),  # dentro lo stesso blocco di esc() e della scheda
