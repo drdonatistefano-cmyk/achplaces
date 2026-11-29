@@ -1,0 +1,37 @@
+name: Dati del Ministero (luoghi della cultura)
+# 29/11/2026 (Stefano: «trova fonti che completino la scheda», «Ok»): legge la banca dati aperta del Ministero della
+# Cultura (dati.beniculturali.it) e salva in out/mic-*.json sul ramo «foto». A mano. Gratuito. Non cambia la guida.
+on:
+  workflow_dispatch:
+    inputs:
+      comando:
+        description: 'struttura DBUnico.100000 … oppure provincia "Bologna"'
+        required: true
+permissions:
+  contents: write
+concurrency: { group: foto, cancel-in-progress: false }
+jobs:
+  mic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/mic\nsorgenti/data/archivio/raw-mic-luoghi.csv\n.github", sparse-checkout-cone-mode: false, fetch-depth: 1 }
+      - name: Ramo foto
+        run: |
+          git fetch origin foto
+          git worktree add -B foto out origin/foto
+          cd out && git sparse-checkout disable || true
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Leggi
+        env: { COMANDO: '${{ github.event.inputs.comando }}' }
+        run: python3 sorgenti/mic/mic_leggi.py $COMANDO
+      - name: Salva
+        run: |
+          cd out
+          git add mic-*.json
+          git commit -q -m "Dati del Ministero: ${{ github.event.inputs.comando }}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin foto && git push -q origin HEAD:foto && exit 0; sleep 7; done
+          exit 1
