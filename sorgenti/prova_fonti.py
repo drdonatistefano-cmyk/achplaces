@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Prova della mappa delle fonti e della sentinella (29/11/2026). Senza rete esterna: le pagine «fonte» le serve un piccolo
+server locale. Controlla:
+  1. la mappa è in ordine (fonti.py --controlla) e ogni pagina sta in una famiglia;
+  2. l'impronta non cambia per script, cookie, menu, spazi; cambia «importante» sugli orari, «testo» sul resto;
+  3. una pagina non letta tiene l'impronta vecchia; la prima lettura non è una novità;
+  4. ogni sito sta in un solo gruppo e ogni pagina in un gruppo;
+  5. un giro vero della sentinella su un server locale: primo giro nessuna novità, poi orari cambiati → «importante»,
+     altro testo → «testo», pagina sparita (404) → «non_lette», nessuna scrittura nelle schede."""
+import functools, http.server, json, os, subprocess, sys, tempfile, threading
+QUI = os.path.dirname(os.path.abspath(__file__))
+CASA = os.path.dirname(QUI)
+sys.path.insert(0, os.path.join(QUI, "fonti"))
+import fonti as FO  # noqa: E402
+import sentinella as S  # noqa: E402
+
+male = []
+# 1. mappa
+r = subprocess.run([sys.executable, os.path.join(QUI, "fonti", "fonti.py"), "--controlla"], capture_output=True, text=True)
+if r.returncode != 0:
+    male.append("fonti.py --controlla: " + r.stdout.strip())
+F = FO.famiglie()
+for host, att in (("www.italia.it", "italia-it"), ("cultura.gov.it", "mic"), ("museitoscana.cultura.gov.it", "mic"),
+                  ("www.comune.jesi.an.it", "comuni"), ("www.visittuscany.com", "portali-regionali"),
+                  ("www.visitcuneese.it", "portali-locali"), ("sistemairpinia.provincia.avellino.it", "portali-locali"),
+                  ("www.parchilazio.it", "parchi"), ("fondoambiente.it", "fai"), ("www.museostibbert.it", "siti-ufficiali"),
+                  ("it.wikipedia.org", "wikipedia"), ("www.tiqets.com", "partner")):
+    if FO.famiglia_di(host, F) != att:
+        male.append(f"{host}: famiglia {FO.famiglia_di(host, F)} invece di {att}")
+voci, rev = FO.inventario()
+if not any(v["scheda"] == "milano-mi--palazzo-reale" and "cultura.gov.it" in v["url"] for v in voci):
+    male.append("inventario: manca la fonte MiC di Palazzo Reale (Milano)")
+if not any(v["scheda"] == "pepoli" for v in voci):
+    male.append("inventario: mancano le fonti di Bologna (places-bologna.js)")
+
+# 2. impronta
+BASE = """<html><head><script>var x=%d</script><style>p{}</style></head><body><nav>Menu Home Visita Contatti del museo</nav>
+<header>Testata del sito con il logo grande</header><main><h1>Museo Civico della Città</h1>
+<p>Il museo conserva la collezione di dipinti del Quattrocento donata dal Comune nel 1890 e restaurata.</p>
+<p>%s</p><p>%s</p><div>Questo sito usa i cookie per migliorare la tua esperienza di navigazione %d</div></main>
+<footer>© 2026 Comune - tutti i diritti riservati - piè di pagina</footer></body></html>"""
+ORARI1 = "Orari: dal martedì alla domenica 9-18, chiuso il lunedì. Biglietto intero 8 euro."
+ORARI2 = "Orari: dal martedì alla domenica 10-19, chiuso il lunedì. Biglietto intero 10 euro."
+ALTRO1 = "La sala grande ospita le tele di grande formato provenienti dalle chiese soppresse della città."
+ALTRO2 = "La sala grande ospita le tele di grande formato e la nuova sezione dedicata alla scultura lignea."
+a = FO.impronta(BASE % (1, ORARI1, ALTRO1, 1))
+b = FO.impronta(BASE % (2, ORARI1, ALTRO1, 99))            # cambiano solo script e banner dei cookie
+c = FO.impronta(BASE % (1, ORARI2, ALTRO1, 1))
+d = FO.impronta(BASE % (1, ORARI1, ALTRO2, 1))
+if FO.confronta(a, b) is not None: male.append("impronta: cambia con script o banner dei cookie")
+if FO.confronta(a, c) != "importante": male.append(f"impronta: orari cambiati dà {FO.confronta(a, c)}")
+if FO.confronta(a, d) != "testo": male.append(f"impronta: altro testo cambiato dà {FO.confronta(a, d)}")
+for s, att in (("martedì-domenica 9-18 ultimo accesso mezz'ora prima", True), ("sabato 6 dicembre il concerto di natale", False),
+               ("ingresso gratuito la prima domenica del mese", True)):
+    if bool(FO.CHIAVE.search(s)) != att: male.append(f"paragrafo su orari/prezzi riconosciuto male: «{s}»")
+if FO.confronta(None, a) != "letta": male.append("impronta: la prima lettura non risulta «letta»")
+p1 = S.impronta_risposta(b"%PDF-1.4 orari 9-18", "application/pdf")
+p2 = S.impronta_risposta(b"%PDF-1.4 orari 10-19", "application/pdf")
+if FO.confronta(p1, p2) != "importante": male.append("PDF cambiato non risulta «importante»")
+
+# 3. aggiorna
+v, t = S.aggiorna({"t": "x", "k": [], "n": 1, "v": "2026-11-01", "d": "2026-10-01"}, None, "2026-11-29")
+if v.get("t") != "x" or t is not None: male.append("pagina non letta: impronta vecchia persa")
+v, t = S.aggiorna(None, dict(a, c=200), "2026-11-29")
+if t != "letta" or v.get("d") != "2026-11-29": male.append("prima lettura sbagliata")
+v2, t2 = S.aggiorna(v, dict(a, c=200), "2026-12-06")
+if t2 is not None or v2["d"] != "2026-11-29" or v2["v"] != "2026-12-06": male.append("pagina uguale: date sbagliate")
+
+# 4. gruppi
+urls = sorted({x["url"] for x in voci})[:3000]
+gr = [S.dividi(urls, g) for g in range(S.GRUPPI)]
+if sorted(sum(gr, [])) != urls: male.append("gruppi: pagine perse o doppie")
+from urllib.parse import urlparse
+siti = [{urlparse(u).hostname for u in x} for x in gr]
+for i in range(S.GRUPPI):
+    for j in range(i + 1, S.GRUPPI):
+        if siti[i] & siti[j]: male.append(f"gruppi {i} e {j} hanno siti in comune"); break
+
+# 5. giro vero su un server locale
+cart = tempfile.mkdtemp()
+pag = {"a.html": BASE % (1, ORARI1, ALTRO1, 1), "b.html": BASE % (1, ORARI1, ALTRO1, 1), "c.html": BASE % (1, ORARI1, ALTRO1, 1)}
+def scrivi():
+    for n, t in pag.items():
+        open(os.path.join(cart, n), "w", encoding="utf-8").write(t)
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *x): pass
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory=cart))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+U = [f"http://127.0.0.1:{srv.server_port}/{n}" for n in sorted(pag)]
+S.pagine_da_leggere = lambda: U
+S.PAUSA_SITO = 0
+g = [i for i in range(S.GRUPPI) if S.dividi(U, i)][0]
+lavoro = tempfile.mkdtemp()
+prima = {f: os.path.getmtime(f) for f in __import__("glob").glob(os.path.join(QUI, "data", "spec-*.txt"))}
+def giro(giorno):
+    import datetime as DT
+    class FD(DT.date):
+        @classmethod
+        def today(cls): return DT.date.fromisoformat(giorno)
+    S.datetime.date = FD
+    sys.argv = ["sentinella.py", str(g)]
+    cwd = os.getcwd(); os.chdir(lavoro)
+    try:
+        import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()):
+            S.main()
+    finally:
+        os.chdir(cwd)
+    return json.load(open(os.path.join(lavoro, "out", f"novita-{g}.json")))
+scrivi()
+n1 = giro("2026-12-02")
+if n1["cambiate"] or n1["non_lette"]: male.append(f"primo giro: novità inattese {n1}")
+pag["a.html"] = BASE % (1, ORARI2, ALTRO1, 1)
+pag["b.html"] = BASE % (1, ORARI1, ALTRO2, 1)
+scrivi(); os.remove(os.path.join(cart, "c.html"))
+n2 = giro("2026-12-09")
+tipi = {x["u"].rsplit("/", 1)[1]: x["tipo"] for x in n2["cambiate"]}
+if tipi != {"a.html": "importante", "b.html": "testo"}: male.append(f"secondo giro: cambiate {tipi}")
+if [u.rsplit("/", 1)[1] for u in n2["non_lette"]] != ["c.html"]: male.append(f"secondo giro: non lette {n2['non_lette']}")
+imp = json.load(open(os.path.join(lavoro, "out", f"impronte-{g}.json")))
+if imp.get(U[2], {}).get("t") is None: male.append("pagina sparita: impronta vecchia persa")
+dopo = {f: os.path.getmtime(f) for f in prima}
+if dopo != prima: male.append("la sentinella ha toccato le schede")
+srv.shutdown()
+
+print(f"prova fonti: {len(male)} problemi")
+for m in male: print("  -", m)
+sys.exit(1 if male else 0)

@@ -1,0 +1,274 @@
+{
+ "_nota": "Mappa delle fonti di Places (29/11/2026, Stefano: «come per Events fai una mappa delle fonti affinché sia possibile fare aggiornamenti incrementali o per differenza senza spendere con officina»). Elenco unico, scritto a mano, delle FAMIGLIE di fonti: ogni pagina citata nelle schede (src=, off=, orari, biglietti, src: dei comuni) finisce nella prima famiglia il cui modello combacia con il nome del sito; quelle che non combaciano con nessuno vanno in «siti-ufficiali». Le pagine non si scrivono qui: stanno nelle schede (sorgenti/data/spec-*.txt e places-bologna.js) e sorgenti/fonti/fonti.py le raccoglie. Una famiglia nuova si aggiunge solo qui. Campo «lettura»: sentinella = la controlla gratis il flusso «Sentinella delle fonti» su GitHub; officina = GitHub non la raggiunge, si rilegge dall'officina (strumenti/leggi_online.py) solo quando serve; esclusa = non si sorveglia (cambia sempre o ha un suo flusso).",
+ "famiglie": [
+  {
+   "id": "italia-it",
+   "nome": "Italia.it (portale nazionale del turismo)",
+   "tipo": "portale nazionale",
+   "siti": [
+    "^(www\\.)?italia\\.it$"
+   ],
+   "lettura": "sentinella",
+   "note": "Fonte principale delle schede dei comuni e dei luoghi della cultura."
+  },
+  {
+   "id": "mic",
+   "nome": "Ministero della Cultura (luoghi della cultura e musei statali)",
+   "tipo": "ente pubblico",
+   "siti": [
+    "(^|\\.)cultura\\.gov\\.it$",
+    "(^|\\.)beniculturali\\.it$",
+    "^dati\\.beniculturali\\.it$",
+    "(^|\\.)pompeiisites\\.org$"
+   ],
+   "lettura": "officina",
+   "note": "cultura.gov.it chiude la porta ai server di GitHub (11/11/2026): la sentinella prova, ma le pagine non raggiunte si rileggono dall'officina. Per i luoghi nuovi o chiusi c'è il flusso «Dati del Ministero» (mic.yml, banca dati DBUnico), che si confronta per differenza con i codici mic= delle schede."
+  },
+  {
+   "id": "touring",
+   "nome": "Touring Club Italiano e Bandiere arancioni",
+   "tipo": "ente",
+   "siti": [
+    "(^|\\.)touringclub\\.it$",
+    "(^|\\.)bandierearancioni\\.it$"
+   ],
+   "lettura": "sentinella"
+  },
+  {
+   "id": "borghi",
+   "nome": "I Borghi più belli d'Italia",
+   "tipo": "associazione",
+   "siti": [
+    "(^|\\.)borghipiubelliditalia\\.it$"
+   ],
+   "lettura": "sentinella",
+   "note": "L'elenco dei borghi certificati ha il suo flusso mensile «Link Borghi e UNESCO» (borghi-unesco.yml)."
+  },
+  {
+   "id": "unesco",
+   "nome": "UNESCO, Patrimonio mondiale",
+   "tipo": "ente internazionale",
+   "siti": [
+    "(^|\\.)unesco\\.org$",
+    "(^|\\.)unesco\\.it$"
+   ],
+   "lettura": "sentinella"
+  },
+  {
+   "id": "fai",
+   "nome": "FAI, Fondo per l'Ambiente Italiano",
+   "tipo": "fondazione",
+   "siti": [
+    "(^|\\.)fondoambiente\\.it$",
+    "(^|\\.)faiplatform\\.it$"
+   ],
+   "lettura": "sentinella",
+   "note": "Beni FAI: sorgenti/fai.py; giornate FAI non sono luoghi."
+  },
+  {
+   "id": "portali-regionali",
+   "nome": "Portali turistici delle Regioni",
+   "tipo": "portale regionale",
+   "siti": [
+    "(^|\\.)visittuscany\\.com$",
+    "(^|\\.)visitlazio\\.com$",
+    "(^|\\.)sardegnaturismo\\.it$",
+    "(^|\\.)in-lombardia\\.it$",
+    "(^|\\.)letsmarche\\.it$",
+    "^eventi\\.turismo\\.marche\\.it$",
+    "(^|\\.)emiliaromagnaturismo\\.it$",
+    "(^|\\.)umbriatourism\\.it$",
+    "(^|\\.)visitsicily\\.info$",
+    "(^|\\.)visittrentino\\.info$",
+    "(^|\\.)lovevda\\.it$",
+    "(^|\\.)suedtirol\\.info$",
+    "(^|\\.)turismofvg\\.it$",
+    "(^|\\.)regione\\.puglia\\.it$",
+    "(^|\\.)viaggiareinpuglia\\.it$",
+    "(^|\\.)visitmolise\\.eu$",
+    "(^|\\.)abruzzoturismo\\.it$",
+    "^turismo\\.abruzzo\\.it$",
+    "(^|\\.)basilicataturistica\\.it$",
+    "(^|\\.)lamialiguria\\.it$",
+    "(^|\\.)visitpiemonte\\.com$",
+    "(^|\\.)visitpiemonte-dmo\\.org$",
+    "(^|\\.)calabriastraordinaria\\.it$",
+    "(^|\\.)visitcalabria\\.com$",
+    "(^|\\.)incampania\\.com$",
+    "(^|\\.)campania\\.info$",
+    "(^|\\.)veneto\\.eu$",
+    "(^|\\.)visitemilia\\.com$",
+    "(^|\\.)visitromagna\\.it$"
+   ],
+   "lettura": "sentinella",
+   "note": "letsmarche.it e turismofvg.it bloccano spesso la lettura automatica: le pagine non raggiunte vanno all'officina."
+  },
+  {
+   "id": "cataloghi-regionali",
+   "nome": "Cataloghi regionali dei beni culturali",
+   "tipo": "ente pubblico",
+   "siti": [
+    "(^|\\.)sardegnacultura\\.it$",
+    "(^|\\.)lombardiabeniculturali\\.it$",
+    "^patrimonioculturale\\.regione\\.fvg\\.it$",
+    "^parchiarcheologici\\.regione\\.sicilia\\.it$",
+    "(^|\\.)regione\\.[a-z-]+\\.it$",
+    "^www\\.cultura\\.trentino\\.it$",
+    "(^|\\.)cultura\\.trentino\\.it$"
+   ],
+   "lettura": "sentinella"
+  },
+  {
+   "id": "parchi",
+   "nome": "Parchi e aree protette",
+   "tipo": "ente parco",
+   "siti": [
+    "(^|\\.)parchilazio\\.it$",
+    "(^|\\.)parcomajella\\.it$",
+    "(^|\\.)sibillini\\.net$",
+    "(^|\\.)gransassolagapark\\.it$",
+    "(^|[.-])parco[a-z0-9-]*\\.(it|eu|org)$",
+    "(^|\\.)parks\\.it$"
+   ],
+   "lettura": "sentinella"
+  },
+  {
+   "id": "portali-locali",
+   "nome": "Portali turistici locali (province, ATL, APT, consorzi)",
+   "tipo": "portale locale",
+   "siti": [
+    "(^|[.-])visit[a-z0-9-]*\\.[a-z.]+$",
+    "(^|[.-])turismo[a-z0-9-]*\\.[a-z.]+$",
+    "(^|[.-])[a-z0-9-]*turismo\\.[a-z.]+$",
+    "(^|[.-])[a-z0-9-]*welcome\\.[a-z.]+$",
+    "(^|\\.)turismotorino\\.org$",
+    "(^|\\.)sistemairpinia\\.provincia\\.avellino\\.it$",
+    "(^|\\.)distrettolaghi\\.it$",
+    "(^|\\.)alexala\\.it$",
+    "(^|\\.)valseriana\\.eu$",
+    "(^|\\.)terredipisa\\.it$",
+    "(^|\\.)feelflorence\\.it$",
+    "(^|\\.)merano-suedtirol\\.it$",
+    "(^|\\.)fuorigenova\\.cittametropolitana\\.genova\\.it$",
+    "(^|\\.)cittametropolitana\\.[a-z0-9.-]+\\.it$",
+    "(^|\\.)provincia\\.[a-z0-9.-]+\\.it$",
+    "(^|\\.)anconatourism\\.it$",
+    "(^|\\.)valtellina\\.it$",
+    "(^|\\.)terredisiena\\.it$",
+    "(^|\\.)gardatrentino\\.it$",
+    "(^|\\.)dolomitiprealpi\\.it$",
+    "(^|\\.)valchiavenna\\.com$",
+    "(^|\\.)vinschgau\\.net$",
+    "(^|\\.)klausen\\.it$",
+    "(^|\\.)viviverbania\\.it$",
+    "(^|\\.)cilentoediano\\.it$"
+   ],
+   "lettura": "sentinella"
+  },
+  {
+   "id": "comuni",
+   "nome": "Siti dei Comuni",
+   "tipo": "ente pubblico",
+   "siti": [
+    "(^|\\.)comune\\.[a-z0-9.-]+\\.it$",
+    "^comune[a-z0-9-]*\\.[a-z0-9.-]+$",
+    "(^|\\.)comuni\\.[a-z0-9.-]+\\.it$",
+    "(^|\\.)citta[a-z0-9-]*\\.it$"
+   ],
+   "lettura": "sentinella",
+   "note": "Molti siti dei Comuni stanno sulla piattaforma comune.<nome>.<sigla>.it; quelli non raggiungibili da GitHub vanno all'officina."
+  },
+  {
+   "id": "wikipedia",
+   "nome": "Wikipedia e Wikimedia",
+   "tipo": "enciclopedia",
+   "siti": [
+    "(^|\\.)wikipedia\\.org$",
+    "(^|\\.)wikimedia\\.org$",
+    "(^|\\.)wikidata\\.org$"
+   ],
+   "lettura": "esclusa",
+   "note": "Non è una fonte dei fatti delle schede (regole: solo fonti ufficiali): serve per il link «Wikipedia» e le foto, con i flussi wiki.yml, wiki-controllo.yml, foto.yml e foto6.yml."
+  },
+  {
+   "id": "partner",
+   "nome": "Biglietterie partner (TicketOne, Tiqets, GetYourGuide, Vivaticket)",
+   "tipo": "commerciale",
+   "siti": [
+    "(^|\\.)ticketone\\.it$",
+    "(^|\\.)tiqets\\.com$",
+    "(^|\\.)getyourguide\\.[a-z.]+$",
+    "(^|\\.)vivaticket\\.[a-z.]+$",
+    "(^|\\.)awin1\\.com$"
+   ],
+   "lettura": "esclusa",
+   "note": "Cataloghi letti per differenza dai flussi mensili tiqets.yml, gyg.yml, ticketone.yml."
+  },
+  {
+   "id": "siti-ufficiali",
+   "nome": "Siti ufficiali dei luoghi (musei, fondazioni, diocesi, gestori)",
+   "tipo": "gestore",
+   "siti": [],
+   "lettura": "sentinella",
+   "note": "Tutto ciò che non sta in un'altra famiglia."
+  }
+ ],
+ "flussi": [
+  {
+   "nome": "Sentinella delle fonti",
+   "file": ".github/workflows/sentinella-fonti.yml",
+   "quando": "mercoledì notte, gratis su GitHub",
+   "che_cosa": "impronta di ogni pagina fonte delle famiglie «sentinella»: dice quali pagine sono cambiate e se il cambiamento tocca orari, prezzi o chiusure",
+   "differenza": "python3 sorgenti/fonti/fonti.py --novita"
+  },
+  {
+   "nome": "Controllo di tutti i link",
+   "file": ".github/workflows/link.yml",
+   "quando": "lunedì, gratis su GitHub",
+   "che_cosa": "pagine rotte (404) o spostate",
+   "differenza": "link-proposte.yml e link-applica.yml"
+  },
+  {
+   "nome": "Dati del Ministero (DBUnico)",
+   "file": ".github/workflows/mic.yml",
+   "quando": "a mano, per provincia",
+   "che_cosa": "luoghi della cultura del Ministero con sito, orari, chiusura",
+   "differenza": "confronto dei codici mic= delle schede con mic-<provincia>.json del ramo foto"
+  },
+  {
+   "nome": "Biglietti e ingressi gratuiti dalle pagine ufficiali",
+   "file": ".github/workflows/biglietti.yml",
+   "quando": "lunedì",
+   "che_cosa": "link ai biglietti e ingressi gratuiti",
+   "differenza": "risultato nel ramo foto"
+  },
+  {
+   "nome": "Link Borghi e UNESCO",
+   "file": ".github/workflows/borghi-unesco.yml",
+   "quando": "il 3 di ogni mese",
+   "che_cosa": "borghi certificati e siti UNESCO",
+   "differenza": "sorgenti/link/borghi_unesco.py"
+  },
+  {
+   "nome": "Voci di Wikipedia e foto",
+   "file": ".github/workflows/wiki.yml, foto.yml, foto6.yml",
+   "quando": "lunedì",
+   "che_cosa": "link a Wikipedia, foto e coordinate",
+   "differenza": "solo i luoghi nuovi o cambiati"
+  },
+  {
+   "nome": "Cataloghi partner",
+   "file": ".github/workflows/tiqets.yml, gyg.yml, ticketone.yml",
+   "quando": "il primo del mese",
+   "che_cosa": "prodotti nuovi dei partner",
+   "differenza": "solo i prodotti nuovi"
+  },
+  {
+   "nome": "Eventi qui (Ach's Events)",
+   "file": ".github/workflows/eventi-qui.yml",
+   "quando": "ogni notte",
+   "che_cosa": "luoghi con eventi e sedi nuove di Events senza scheda",
+   "differenza": "link-da-fare.json, visto da strumenti/avvio.py places"
+  }
+ ]
+}

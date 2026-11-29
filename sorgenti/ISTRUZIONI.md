@@ -76,3 +76,12 @@ già mandate, dai biglietti e dalle foto. Per cambiare il nome che si vede si ag
 (esempio: Collezione Maserati Umberto Panini → `nome=Collezione Maserati Umberto Panini APS`).
 `build.py` controlla da solo: se un luogo che ha già la pagina pubblicata non esce più dalla costruzione si ferma con
 «ERRORE INDIRIZZI» e dice che cosa fare. Un luogo tolto davvero si scrive in `data/indirizzi-tolti.txt` con il motivo.
+
+## Mappa delle fonti e aggiornamenti per differenza (29/11/2026, Stefano)
+- Elenco unico delle famiglie di fonti: `sorgenti/fonti/famiglie.json` (una famiglia nuova si aggiunge solo lì). Le pagine
+  restano nelle schede; `python3 sorgenti/fonti/fonti.py` le raccoglie (riepilogo, `--regione`, `--provincia`, `--comune`,
+  `--famiglia`, `--scheda`, `--scadenze`, `--md` per `sorgenti/fonti/FONTI.md`, `--controlla` che c'è nelle prove).
+- Il mercoledì notte il flusso «Sentinella delle fonti» (`sentinella-fonti.yml`, gratis) salva l'impronta di ogni pagina nel
+  ramo `fonti`. Giro di aggiornamento: prima `fonti.py --novita` (pagine cambiate su orari, prezzi, chiusure, con le schede),
+  poi si rileggono **solo quelle** (`--url` per la lista), poi si corregge la scheda su un ramo `claude/…`. Niente giri
+  completi dall'officina: l'officina solo per le pagine che GitHub non raggiunge e quando una scheda lo chiede.

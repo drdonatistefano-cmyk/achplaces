@@ -1,0 +1,53 @@
+name: Sentinella delle fonti
+# 29/11/2026 (Stefano: «mappa delle fonti … aggiornamenti incrementali o per differenza senza spendere con officina»).
+# Ogni mercoledì notte legge le pagine fonte delle schede e ne salva l'impronta nel ramo «fonti»: dice quali pagine sono
+# cambiate (orari, prezzi, chiusure) senza toccare le schede. Novità: python3 sorgenti/fonti/fonti.py --novita.
+# Gratuito (repository pubblico). Cinque lavori: ogni sito in un solo lavoro, una pagina al secondo per sito.
+on:
+  schedule:
+    - cron: '13 1 * * 3'
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Pagine al massimo per lavoro (vuoto = tutte; per una prova, per esempio 30)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency: { group: sentinella-fonti, cancel-in-progress: false }
+jobs:
+  sentinella:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: { gruppo: [0, 1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/fonti\nsorgenti/data\n.github", fetch-depth: 1 }
+      - name: Ramo fonti
+        run: |
+          git config --global user.name "achplaces-bot"; git config --global user.email "actions@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git fetch -q origin fonti; then
+            git worktree add -B fonti out origin/fonti
+          else
+            # primo giro: il ramo «fonti» non c'è ancora, si crea vuoto (solo i file della sentinella)
+            git worktree add --detach out
+            cd out && git checkout -q --orphan fonti && git rm -rfq . && git clean -fdq
+            printf '%s\n' "# Ramo della Sentinella delle fonti di Places" "" "Scritto dal flusso sentinella-fonti.yml: impronte-<gruppo>.json e novita-<gruppo>.json." "Non si corregge a mano. Le novità: python3 sorgenti/fonti/fonti.py --novita" > LEGGIMI.md
+            git add LEGGIMI.md && git commit -qm "Ramo della Sentinella delle fonti"
+            git push -q origin HEAD:fonti || { git fetch -q origin fonti && git reset -q --hard origin/fonti; }
+          fi
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install requests
+      - name: Leggi le pagine e confronta le impronte
+        run: python sorgenti/fonti/sentinella.py ${{ matrix.gruppo }} ${{ github.event.inputs.max && format('--max {0}', github.event.inputs.max) || '' }}
+      - name: Salva
+        run: |
+          cd out
+          git add impronte-${{ matrix.gruppo }}.json novita-${{ matrix.gruppo }}.json
+          git commit -q -m "Sentinella, gruppo ${{ matrix.gruppo }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin fonti && git push -q origin HEAD:fonti && exit 0; sleep $((RANDOM % 15 + 5)); done
+          exit 1
