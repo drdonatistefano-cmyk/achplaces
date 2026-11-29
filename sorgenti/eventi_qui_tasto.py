@@ -28,7 +28,7 @@ PEZZI = [  # (pezzo che c'è oggi, pezzo nuovo); il nuovo contiene sempre «evq�
     ("const IC={", "const IC={cal:'<rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16M8.5 3.5v4M15.5 3.5v4\"/>',"),
     ('<div class="sgrid">${tk}', '<div class="sgrid">${evqBtn(p)}${tk}'),
     ('${p.fai?`<div class="srow"><span>FAI</span>', '${evqRow(p)}${p.fai?`<div class="srow"><span>FAI</span>'),
-    ("</style>", CSS + "</style>"),
+    ("</head>", '<style id="evq-css">' + CSS + "</style></head>"),
 ]
 
 
@@ -42,8 +42,13 @@ CSS_M = '.act.evq{background:#3d5f7d!important;border-color:#3d5f7d!important;co
 PEZZI_M = [
     ("function apri(pi){", FUNZ_M + "function apri(pi){"),
     ('<div class="acts">', '<div class="acts">${evqAct(d)}'),
-    ("</style>", CSS_M + "</style>"),
+    ("</head>", '<style id="evq-css">' + CSS_M + "</style></head>"),
 ]
+
+
+# 29/11/2026: gli stili stavano dentro il PRIMO blocco <style> della pagina, che è quello della lingua (en-boot-css):
+# sorgenti/traduci/en_build.py lo riscrive da capo a ogni costruzione dell'inglese e gli stili sparivano (pulsante tondo
+# scomposto dalle 12:05). Ora hanno un blocco loro, <style id="evq-css">, prima di </head>; quelli vecchi si tolgono.
 
 
 def applica(percorso, prova, pezzi=None):
@@ -51,11 +56,13 @@ def applica(percorso, prova, pezzi=None):
     css = CSS if pezzi is PEZZI else CSS_M
     t = open(percorso, encoding="utf-8").read()
     n = 0
+    if '<style id="evq-css">' not in t and css in t:
+        t = t.replace(css, "", 1); n += 1          # stili vecchi, dentro un altro blocco: si spostano
     for vecchio, nuovo in pezzi:
-        segno = nuovo.replace(vecchio, "", 1)[:40] if vecchio != "</style>" else css
+        segno = nuovo.replace(vecchio, "", 1)[:40] if vecchio != "</head>" else '<style id="evq-css">'
         if segno in t:
             continue  # già fatto
-        if t.count(vecchio) < 1 or (vecchio != "</style>" and t.count(vecchio) != 1):
+        if t.count(vecchio) != 1:
             raise SystemExit(f"FERMO: in {os.path.relpath(percorso, CASA)} il pezzo atteso c'è {t.count(vecchio)} volte: {vecchio[:60]}…")
         t = t.replace(vecchio, nuovo, 1); n += 1
     if n and not prova:

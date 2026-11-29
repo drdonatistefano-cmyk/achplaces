@@ -54,6 +54,20 @@ const PAT=[
  [/^(\d[\d.]*) luoghi in (\d[\d.]*) comuni di (\d+) province, in (.+)$/,(m,a,b,c,l)=>`${a} places in ${b} towns across ${c} provinces, in ${l.replace(/\.$/,"").split(/, | e /).map(T).join(", ")}`],
  [/^Monumenti, chiese, musei, natura e angoli nascosti del comune di (.+) \((Città metropolitana di|provincia di) (.+)\), con biglietti, orari e come arrivare\. Ogni scheda cita le sue fonti\.$/,(m,a,k,p)=>`Monuments, churches, museums, nature and hidden corners of ${T(a)} (${k==="provincia di"?"province of":"metropolitan city of"} ${T(p)}), with tickets, opening hours and directions. Every entry cites its sources.`],
  [/^Foto: (.+)$/,(m,a)=>`Photo: ${a}`],
+ /* 29/11/2026: scheda del luogo (Precedente/Successivo, fonti) e Scheda di comune, provincia, zona, regione */
+ [/^(\d[\d.]*) di (\d[\d.]*)$/,(m,a,b)=>`${a} of ${b}`],
+ [/^· (\d+) · verificat[ei] il (\d+) (\w+) (\d{4})$/,(m,a,g,me,y)=>`· ${a} · checked on ${g} ${MESI[me]||me} ${y}`],
+ [/^Voce di Wikipedia: (.+)$/,(m,a)=>`Wikipedia article: ${a}`],
+ [/^Eventi a (.+)$/,(m,a)=>`Events in ${T(a)}`],
+ [/^Vedi tutti i (\d[\d.]*) luoghi$/,(m,a)=>`See all ${a} places`],
+ [/^Scheda di (.+)$/,(m,a)=>`Overview of ${T(a)}`],
+ [/^Città metropolitana di (.+)$/,(m,a)=>`Metropolitan City of ${T(a)}`],
+ [/^provincia di (.+)$/,(m,a)=>`province of ${T(a)}`],
+ [/^(\d[\d.]*) (Borgo più bello|Borghi più belli)$/,(m,a,b)=>`${a} most beautiful ${PL(a,"village","villages")}`],
+ [/^(\d[\d.]*) (Bandiera arancione|Bandiere arancioni)$/,(m,a)=>`${a} Orange ${PL(a,"Flag","Flags")}`],
+ [/^(\d[\d.]*) (comune|comuni)$/,(m,a)=>`${a} ${PL(a,"town","towns")}`],
+ [/^Da vedere soprattutto (.+?)\.(?: Zona tradizionale: (.+)\.)?$/,(m,a,z)=>{const C={archeologia:"archaeology",monumenti:"monuments","luoghi sacri":"sacred places",musei:"museums",natura:"nature","tradizioni locali":"local traditions"};
+   return "Mostly "+a.split(" e ").map(x=>C[x]||x).join(" and ")+"."+(z?" Traditional area: "+z.split(", ").map(T).join(", ")+".":"")}],
  [/^(.+?)(\s*[↗›»→]+)$/,(m,a,b)=>{const x=tr(a);return x!==a?x+b:null;}]
 ];
 /* prefissi: emoji o simboli davanti al testo (🗺️ Lazio, 📍 Bologna) */

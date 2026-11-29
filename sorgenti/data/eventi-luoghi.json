@@ -1,5 +1,5 @@
 {
- "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py.",
+ "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale.",
  "Bologna|Palazzo d’Accursio": [
   "torre-orologio"
  ],
@@ -264,5 +264,8 @@
  ],
  "Modena|Museo della Figurina – Palazzo Santa Margherita": [
   "modena-mo--palazzo-santa-margherita-fmav"
- ]
+ ],
+ "Ferrara|Galleria Lacerba": [],
+ "Milano|Galleria Area\\B": [],
+ "Milano|Studio d'Arte Del Lauro": []
 }

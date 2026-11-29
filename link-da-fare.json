@@ -1,34 +1,3 @@
 {
- "voci": [
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Ferrara|Galleria Lacerba",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-11-29",
-   "vedi": "https://achevents.com/ferrara/?luogo=Galleria%20Lacerba&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Milano|Galleria Area\\B",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-11-29",
-   "vedi": "https://achevents.com/milano/?luogo=Galleria%20Area%5CB&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Milano|Studio d'Arte Del Lauro",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-11-29",
-   "vedi": "https://achevents.com/milano/?luogo=Studio%20d%27Arte%20Del%20Lauro&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  }
- ]
+ "voci": []
 }

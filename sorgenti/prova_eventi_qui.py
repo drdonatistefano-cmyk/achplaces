@@ -33,11 +33,17 @@ for p in (os.path.join(CASA, "index.html"), os.path.join(QUI, "template.html")):
         if t.count(pezzo) != 1: male.append(f"{os.path.relpath(p, CASA)}: «{pezzo}» c'è {t.count(pezzo)} volte")
     # 29/11/2026: dopo la pubblicazione delle 12:05 index.html aveva perso gli stili del pulsante tondo
     if ".sgb.evq .evqlogo{" not in t: male.append(f"{os.path.relpath(p, CASA)}: mancano gli stili del pulsante tondo")
+    # 29/11/2026: gli stili stanno nel loro blocco: dentro quello della lingua (en-boot-css) en_build.py li cancellava
+    if t.count('<style id="evq-css">') != 1: male.append(f"{os.path.relpath(p, CASA)}: blocco evq-css {t.count('<style id=\"evq-css\">')} volte")
+    import re as _re
+    for b in _re.findall(r'<style id="en-boot-css">(.*?)</style>', t, _re.S):
+        if "evq" in b: male.append(f"{os.path.relpath(p, CASA)}: stili di «Eventi qui» dentro il blocco della lingua (li cancella en_build.py)")
 # 29/11/2026 (Stefano: Palazzo Reale di Milano senza eventi): il pulsante anche nella Mappa e nelle pagine dei luoghi
 for p in (os.path.join(CASA, "filtri.html"), os.path.join(QUI, "mappa_tpl.html")):
     t = open(p, encoding="utf-8").read()
     for pezzo in ("function evqAct(", '<div class="acts">${evqAct(d)}', ".act.evq{"):
         if t.count(pezzo) != 1: male.append(f"{os.path.relpath(p, CASA)}: «{pezzo}» c'è {t.count(pezzo)} volte")
+    if t.count('<style id="evq-css">') != 1: male.append(f"{os.path.relpath(p, CASA)}: blocco evq-css mancante o doppio")
 # 29/11/2026: nell'anteprima dei rami il sito sta in una sottocartella: niente indirizzo assoluto per eventi-qui.json
 for p in ("index.html", "filtri.html", "sorgenti/template.html", "sorgenti/mappa_tpl.html", "sorgenti/pagine.py"):
     if 'fetch("/eventi-qui.json"' in open(os.path.join(CASA, p), encoding="utf-8").read():
