@@ -19,7 +19,31 @@ M = {}
 for f in sorted(glob.glob(R + 'meta-*.json')): M.update(json.load(open(f)))
 C = {x['p']: x for x in json.load(open('sorgenti/foto/coda9.json'))}
 # Scartate a vista il 22/11/2026 (fogli di controllo): dipinti, oggetti e reperti, un cartello, una foto di un altro posto.
-A_VISTA = {}   # 29/11/2026: si riempie dopo il controllo a vista dei fogli di prova
+# Scartate a vista il 29/11/2026 (fogli di controllo di tutte le 297 foto): dipinti, statue, cartelli, oggetti, altri posti.
+A_VISTA = {
+ "apricale-im--piazza-vittorio-emanuele": "busto, non la piazza",
+ "bagolino-bs--chiesa-parrocchiale-di-san-giorgio": "cartello stradale",
+ "castel-san-niccolo-ar--castello-dei-conti-guidi": "statua, non il castello",
+ "castellaneta-ta--cattedrale": "statua, non la cattedrale",
+ "catanzaro-cz--marca-museo-delle-arti": "dipinto",
+ "clusone-bg--mat-museo-arte-tempo-e-parco-nastro-azzu": "ritratto dipinto",
+ "cornuda-tv--monumento-ossario-ai-caduti-del-1848": "dipinto",
+ "genazzano-rm--basilica-santuario-della-madre-del-buon-": "dipinto",
+ "limone-sul-garda-bs--museo-del-turismo": "targa",
+ "modigliana-fc--pinacoteca-comunale-silvestro-lega": "dipinto",
+ "napoli-na--museo-della-ceramica-duca-di-martina": "dipinto",
+ "noli-sv--torre-della-marina-e-palazzo-viale-salva": "nave, non la torre",
+ "padova-pd--palazzo-moroni": "presentazione, non il palazzo",
+ "palu-del-fersina-tn--lago-di-erdemolo": "miniera, non il lago",
+ "piano-di-sorrento-na--parco-di-villa-fondi": "decorazione, non il parco",
+ "ponte-gardena-bz--castel-trostburg-e-museo-dei-castelli-de": "dipinto",
+ "roma-rm--la-nuvola": "busto, non la Nuvola",
+ "santena-to--parco-del-castello-cavour": "stucco, non il parco",
+ "selva-di-cadore-bl--museo-civico-vittorino-cazzetta": "reperto (scheletro)",
+ "settimo-torinese-to--parco-del-po-piemontese": "confezione di videogioco",
+ "torremaggiore-fg--parco-archeologico-di-castel-fiorentino": "disegno antico",
+ "venezia-ve--museo-di-storia-naturale-di-venezia": "reperto (fossile)"
+}
 uso = collections.Counter(v[5] for v in M.values())
 tolti = collections.Counter(); buoni = {}
 for p, v in sorted(M.items()):
