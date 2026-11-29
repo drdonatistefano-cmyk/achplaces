@@ -141,6 +141,9 @@ CSS = (
     # iPad e computer: la fascia con ricerca, categorie e filtri scorre via con la pagina (Stefano 29/11 08:31: con un filtro
     # restava bloccata in alto con tutti i menu, mezza pagina); fermi in alto restano solo numero e aggregatore, come sul telefono
     "@media (min-width:760px){html #bar.bar{position:static!important}html .status.conta{top:0!important;z-index:6!important}html{scroll-padding-top:130px}html #nAm{display:inline-flex!important}}"   # la barra «Filtri» in basso anche su iPad orizzontale e computer, ora che la fascia in alto scorre via
+    # con una scheda aperta i comandi fissi in basso (barra «Filtri», − +, «Azzera») non coprono i tasti della scheda (29/11)
+    "html body:has(#sheet.open) :is(#nAm,.aggfl,#giu){opacity:0!important;pointer-events:none!important;transform:translate(-50%,160%)!important}"
+    "html body:has(#sheet.open) .aggfl{transform:translateY(160%)!important}"
     # piè di pagina
     "html footer.mini{border-top:0!important;color:var(--mute)!important}html footer.mini p{color:var(--mute)!important}"
     # chi ha chiesto meno movimento
