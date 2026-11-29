@@ -55,7 +55,7 @@ const PLACES = [
  sources:[["Bologna Welcome, scheda Salaborsa","https://www.bolognawelcome.com/it/luoghi/biblioteche/salaborsa-","uff"],
           ["Italia.it, Biblioteca Salaborsa","https://www.italia.it/it/emilia-romagna/bologna/sala-borsa","uff"]]},
 
-{id:"san-petronio",name:"Basilica di San Petronio",cat:"sacro",sub:"Basiliche",lat:44.49305,lng:11.34343,
+{id:"san-petronio",name:"Basilica di San Petronio",mic:"DBUnico.101966",cat:"sacro",sub:"Basiliche",lat:44.49305,lng:11.34343,
  desc:"Gotica, iniziata nel 1390 e mai finita in facciata. Dentro la meridiana di Cassini, 67,27 m, la più lunga al mondo, e la Cappella dei Re Magi.",
  why:"La chiesa simbolo della città, gratuita, su Piazza Maggiore.",
  address:"Piazza Galvani 5, 40124 Bologna",price:"Basilica gratuita. Percorso delle tre cappelle (Re Magi, San Sebastiano, San Vincenzo Ferrer) a pagamento: €5 intero / €3 ridotto secondo fonti 2026. Gratis con BW Card",free:true,card:true,unesco:false,view:false,indoor:true,status:"warn",
@@ -101,7 +101,7 @@ const PLACES = [
           ["FAI, Santuario della Beata Vergine di San Luca (misure del portico)","https://fondoambiente.it/luoghi/santuario-della-beata-vergine-di-san-luca","uff"],
           ["Bologna Welcome, il tratto UNESCO di San Luca","https://www.bolognawelcome.com/it/blog/allombra-dei-portici-san-luca","uff"]]},
 
-{id:"certosa",name:"Certosa di Bologna, cimitero monumentale",cat:"sacro",sub:"Cimiteri monumentali",lat:44.49608,lng:11.31105,
+{id:"certosa",name:"Certosa di Bologna, cimitero monumentale",mic:"DBUnico.108009",cat:"sacro",sub:"Cimiteri monumentali",lat:44.49608,lng:11.31105,
  desc:"Necropoli etrusca, poi monastero certosino, cimitero dal 1801: chiostri, sculture e monumenti dell'Ottocento. Collegata a San Luca da un portico.",
  why:"Un museo all'aperto poco conosciuto dai turisti, con visite guidate a tema.",
  address:"Via della Certosa 18, 40133 Bologna",price:"Gratuito (visite guidate a pagamento in calendario)",free:true,card:false,unesco:true,view:false,indoor:false,status:"ok",
@@ -110,7 +110,7 @@ const PLACES = [
  sources:[["Ministero della Cultura, Certosa monumentale","https://cultura.gov.it/luogo/certosa-monumentale","uff"],
           ["Bologna Welcome, visite guidate in Certosa 2026","https://www.bolognawelcome.com/it/esperienze/330751/La-Certosa-di-Bologna---Visite-guidate","uff"]]},
 
-{id:"pinacoteca",name:"Pinacoteca Nazionale di Bologna",cat:"musei",sub:"Arte antica",lat:44.49745,lng:11.35425,
+{id:"pinacoteca",name:"Pinacoteca Nazionale di Bologna",mic:"DBUnico.20150",cat:"musei",sub:"Arte antica",lat:44.49745,lng:11.35425,
  desc:"La grande scuola pittorica bolognese dal Trecento al Settecento: Vitale da Bologna, Raffaello (Estasi di Santa Cecilia), i Carracci, Guido Reni, Guercino.",
  why:"Il museo d'arte più importante della città.",
  address:"Via delle Belle Arti 56, 40126 Bologna",price:"€10 intero · €6 convenzionati · €2 dai 18 ai 25 anni · gratis under 18, prima domenica del mese e con Bologna Welcome Card o Card Cultura. Durante le mostre il prezzo può cambiare. Il biglietto vale anche per Palazzo Pepoli Campogrande entro tre mesi",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
@@ -118,7 +118,7 @@ const PLACES = [
  official:"https://pinacotecabologna.cultura.gov.it/en/visita-e-orari-en",
  sources:[["Pinacoteca Nazionale, orari e biglietti","https://pinacotecabologna.cultura.gov.it/en/visita-e-orari-en","uff"],["Ministero della Cultura, scheda Pinacoteca","https://cultura.gov.it/luogo/musei-nazionali-di-bologna-gia-pinacoteca-nazionale-di-bologna-1","uff"]]},
 
-{id:"archeologico",name:"Museo Civico Archeologico",cat:"musei",sub:"Storia della città",lat:44.49290,lng:11.34400,
+{id:"archeologico",name:"Museo Civico Archeologico",mic:"DBUnico.101941",cat:"musei",sub:"Storia della città",lat:44.49290,lng:11.34400,
  desc:"Nel quattrocentesco Palazzo Galvani: dalla preistoria alla Bologna etrusca e romana, con una collezione egizia di oltre 3.500 oggetti tra le più importanti d'Europa.",
  why:"La sezione egizia sorprende anche chi non ama l'archeologia.",
  address:"Via dell'Archiginnasio 2, 40124 Bologna",price:"Circa €6 intero (dato 2026 del Ministero); gratis con BW Card e prima domenica del mese",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
@@ -127,7 +127,7 @@ const PLACES = [
  sources:[["Ministero della Cultura, evento GEP 2026 (tariffa €6)","https://cultura.gov.it/evento/ritorno-al-passato-missione-museo","uff"],
           ["MuseiOnline, scheda (2023, dato da ricontrollare)","https://www.museionline.info/bologna-musei-e-monumenti/museo-civico-archeologico-di-bologna","sec"]]},
 
-{id:"medievale",name:"Museo Civico Medievale",cat:"musei",sub:"Arte antica",lat:44.49669,lng:11.34204,
+{id:"medievale",name:"Museo Civico Medievale",mic:"DBUnico.101937",cat:"musei",sub:"Arte antica",lat:44.49669,lng:11.34204,
  desc:"In Palazzo Ghisilardi, età dei Bentivoglio: tombe dei dottori dello Studio, armi, avori e la grande statua in rame dorato di Bonifacio VIII (1301).",
  why:"Racconta la Bologna universitaria del Medioevo meglio di qualsiasi libro.",
  address:"Via Manzoni 4, 40121 Bologna",price:"€6 intero · €3/€2 ridotto · gratis con BW Card e Card Cultura",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
@@ -135,7 +135,7 @@ const PLACES = [
  official:"https://www.museibologna.it/medievale/",
  sources:[["Bologna Welcome, scheda Museo Civico Medievale","https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-civico-medievale","uff"]]},
 
-{id:"mambo",name:"MAMbo e Museo Morandi",cat:"musei",sub:"Arte moderna",lat:44.50230,lng:11.34390,
+{id:"mambo",name:"MAMbo e Museo Morandi",mic:"DBUnico.101935",cat:"musei",sub:"Arte moderna",lat:44.50230,lng:11.34390,
  desc:"Nell'ex Forno del Pane: arte italiana dal dopoguerra a oggi e la più ampia collezione pubblica al mondo dedicata a Giorgio Morandi.",
  why:"Morandi è il pittore di Bologna: qui si capisce perché.",
  address:"Via Don Minzoni 14, 40121 Bologna",price:"€6 intero / €4 ridotto, Museo Morandi incluso. Gratis con BW Card e Card Cultura",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
@@ -143,7 +143,7 @@ const PLACES = [
  official:"https://www.museibologna.it/mambo/",
  sources:[["Bologna Welcome, scheda MAMbo","https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/mambo---museo-darte-moderna-di-bologna","uff"]]},
 
-{id:"casa-morandi",name:"Casa Morandi",cat:"musei",sub:"Arte moderna",lat:44.48930,lng:11.35350,
+{id:"casa-morandi",name:"Casa Morandi",mic:"MiBAC.7115",cat:"musei",sub:"Arte moderna",lat:44.48930,lng:11.35350,
  desc:"La casa di via Fondazza dove Giorgio Morandi visse e lavorò dal 1933 al 1964, con lo studio ricostruito, la biblioteca e i documenti dell'artista.",
  why:"Complemento intimo alla visita del Museo Morandi.",
  address:"Via Fondazza 36, 40125 Bologna",price:"Gratuito (consigliato prenotare il biglietto gratuito online)",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
@@ -160,7 +160,7 @@ const PLACES = [
  sources:[["Bologna Welcome, biglietto Museo della Storia di Bologna","https://www.bolognawelcome.com/it/esperienze/332932/Palazzo-Pepoli---Visita-al-Museo-della-Storia-di-Bologna","uff"],
           ["Ministero della Cultura, tariffe ridotte (2025)","https://cultura.gov.it/evento/alla-scoperta-del-museo-della-storia-di-bologna","uff"]]},
 
-{id:"poggi",name:"Museo di Palazzo Poggi",cat:"musei",sub:"Scienza e università",lat:44.49652,lng:11.35113,
+{id:"poggi",name:"Museo di Palazzo Poggi",mic:"DBUnico.104569",cat:"musei",sub:"Scienza e università",lat:44.49652,lng:11.35113,
  desc:"Le collezioni settecentesche dell'Istituto delle Scienze: cere anatomiche e ostetriche, carte nautiche, fisica e il museo di Ulisse Aldrovandi, tra affreschi di Pellegrino Tibaldi.",
  why:"La 'camera delle meraviglie' dell'università più antica del mondo occidentale.",
  address:"Via Zamboni 33, 40126 Bologna",price:"€10 intero / €6 ridotto. Al piano terra Sala Alma Mater gratuita",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
@@ -169,7 +169,7 @@ const PLACES = [
  sources:[["Bologna Welcome, scheda Palazzo Poggi","https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/musei-di-palazzo-poggi","uff"],
           ["Italia.it, orari","https://www.italia.it/it/emilia-romagna/bologna/musei/museo-di-palazzo-poggi","uff"]]},
 
-{id:"musica",name:"Museo internazionale e biblioteca della musica",cat:"musei",sub:"Tematici",lat:44.49260,lng:11.35060,
+{id:"musica",name:"Museo internazionale e biblioteca della musica",mic:"DBUnico.101963",cat:"musei",sub:"Tematici",lat:44.49260,lng:11.35060,
  desc:"In Palazzo Sanguinetti, sei secoli di musica: strumenti antichi, partiture autografe, il ritratto di Bach di Gainsborough, la bottega del liutaio Otello Bignami.",
  why:"Bologna è Città creativa UNESCO della musica: qui si tocca con mano.",
  address:"Strada Maggiore 34, 40125 Bologna",price:"Circa €5 intero / €3 ridotto (dato da ricontrollare). Gratis con BW Card",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
@@ -186,7 +186,7 @@ const PLACES = [
  official:"https://www.museoebraicobo.it/",
  sources:[["Bologna Welcome, biglietto Museo Ebraico","https://www.bolognawelcome.com/it/esperienze/297242/Visita-al-Museo-Ebraico","uff"]]},
 
-{id:"orto",name:"Orto Botanico ed Erbario dell'Università",cat:"natura",sub:"Giardini botanici",lat:44.49911,lng:11.35277,
+{id:"orto",name:"Orto Botanico ed Erbario dell'Università",mic:"DBUnico.107961",cat:"natura",sub:"Giardini botanici",lat:44.49911,lng:11.35277,
  desc:"Fondato nel 1568 da Ulisse Aldrovandi, tra i più antichi d'Italia: circa 2 ettari nella zona universitaria fino alle antiche mura, con serre e alberi monumentali.",
  why:"Un'oasi verde gratuita dentro il centro storico.",
  address:"Via Irnerio 42, 40126 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
@@ -228,7 +228,7 @@ const PLACES = [
  official:"https://www.bolognawelcome.com/it/luoghi/vie-e-cammini/finestrella-di-via-piella",
  sources:[["Bologna Welcome, scheda Finestrella di via Piella","https://www.bolognawelcome.com/it/luoghi/vie-e-cammini/finestrella-di-via-piella","uff"]]},
 
-{id:"ducati",name:"Museo Ducati (Borgo Panigale)",cat:"locale",sub:"Motori",lat:44.51080,lng:11.26960,
+{id:"ducati",name:"Museo Ducati (Borgo Panigale)",mic:"DBUnico.106191",cat:"locale",sub:"Motori",lat:44.51080,lng:11.26960,
  desc:"Dentro lo stabilimento storico del 1936: la storia Ducati e le moto delle vittorie. Su prenotazione si può aggiungere il tour della fabbrica.",
  why:"Tappa della Motor Valley emiliana, dentro i confini comunali.",
  address:"Via Antonio Cavalieri Ducati 3, 40132 Bologna",price:"€18 intero. Tour fabbrica a parte, su prenotazione",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
@@ -237,7 +237,7 @@ const PLACES = [
  sources:[["Ducati, Borgo Panigale Experience: tariffe e orari","https://www.ducati.com/it/it/borgo-panigale-experience","uff"]]},
 
 /* 29/11/2026: sedi delle mostre di Achs Events che mancavano (Stefano 29/11 10:16) */
-{id:"palazzo-fava",name:"Palazzo Fava – Palazzo delle Esposizioni",cat:"musei",sub:"Arte antica",lat:44.49659,lng:11.341709,
+{id:"palazzo-fava",name:"Palazzo Fava – Palazzo delle Esposizioni",mic:"DBUnico.111087",cat:"musei",sub:"Arte antica",lat:44.49659,lng:11.341709,
  desc:"Palazzo del Cinquecento in via Manzoni, restaurato dalla Fondazione Carisbo e aperto nel 2011 come sede di grandi mostre temporanee.",
  why:"Al piano nobile ci sono i primi affreschi dei tre Carracci (1584): le storie di Giasone e Medea e di Enea.",
  address:"Via Manzoni 2, 40121 Bologna",price:"Secondo la mostra in corso",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
@@ -269,7 +269,7 @@ const PLACES = [
  official:"https://www.mast.org/",
  sources:[["Città metropolitana di Bologna, guida ai musei: MAST", "https://www.cittametropolitana.bo.it/cultura/guidaMusei/Guida_Musei_Distretti_culturali/MAST_Manifattura_di_Arti_Sperimentazione_e_Tecnologia", "uff"], ["Bologna Welcome, Fondazione MAST", "https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/fondazione-mast", "uff"]]},
 
-{id:"casa-carducci",name:"Casa Carducci e Museo civico del Risorgimento",cat:"musei",sub:"Case museo",lat:44.48967,lng:11.357647,
+{id:"casa-carducci",name:"Casa Carducci e Museo civico del Risorgimento",mic:"DBUnico.101940 DBUnico.101968",cat:"musei",sub:"Case museo",lat:44.48967,lng:11.357647,
  desc:"La casa dove Giosue Carducci visse dal 1890 alla morte, nel 1907: l'appartamento e la biblioteca sono rimasti com'erano; al piano terra c'è il Museo del Risorgimento.",
  why:"La biblioteca del poeta, circa quarantamila volumi, e nel giardino il monumento di Leonardo Bistolfi.",
  address:"Piazza Carducci 5, 40125 Bologna",price:"Musei: intero €5, ridotto €3; biblioteca gratuita",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
@@ -277,7 +277,7 @@ const PLACES = [
  official:"https://www.casacarducci.it/",
  sources:[["Bologna Welcome, Casa Carducci", "https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/casa-carducci", "uff"], ["Ministero della Cultura, Casa Carducci", "https://cultura.gov.it/luogo/casa-carducci", "uff"]]},
 
-{id:"museo-lercaro",name:"Museo d'arte Lercaro",cat:"musei",sub:"Arte moderna",lat:44.498802,lng:11.337702,
+{id:"museo-lercaro",name:"Museo d'arte Lercaro",mic:"DBUnico.101953 DBUnico.111126",cat:"musei",sub:"Arte moderna",lat:44.498802,lng:11.337702,
  desc:"Museo della Fondazione Lercaro in via Riva di Reno, nato dal dono di opere al cardinale Giacomo Lercaro nel 1971 e poi cresciuto in una collezione.",
  why:"Opere di Balla, Morandi, Manzù, Wildt e di artisti contemporanei, a ingresso libero.",
  address:"Via Riva di Reno 57, 40122 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
