@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Zone tradizionali in Places (Stefano, 23/11/2026: «introdurre il concetto di zona di Dinners e Recipes»). ANTEPRIMA.
-Le zone sono le 41 di AchDishes, già AchRecipes (sorgenti/zone/zone-recipes.json, copia: id, nome, tipo, province, comuni); come nel
+Le zone sono quelle di AchDishes (41, più la Tuscia dal 29/11), già AchRecipes (sorgenti/zone/zone-recipes.json, copia: id, nome, tipo, province, comuni); come nel
 prototipo di Dinners, Romagna = province FC, RA, RN e Salento = provincia LE, le altre per i comuni elencati.
 Mette nella guida il livello «Zone» (fra Province e Regioni, come Dinners) con una tabellina di pochi KB dentro la
 pagina: nessun file in più da scaricare. Un luogo di un comune che sta in più zone va nella prima.
@@ -8,7 +8,7 @@ Scrive modello e pagina: blocco dati fra <!--ZONE-->…<!--/ZONE--> e poche sost
 (rilanciabile: se il codice è già cambiato non lo tocca).  python3 sorgenti/zone.py"""
 import os, re, json, unicodedata
 RAD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INTERE = {"romagna": ["FC", "RA", "RN"], "salento": ["LE"]}
+INTERE = {"romagna": ["FC", "RA", "RN"], "salento": ["LE"], "tuscia": ["VT"]}   # Tuscia = provincia di Viterbo (Stefano 29/11)
 def slug(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
@@ -73,7 +73,7 @@ SOST += [
 ]
 for P_ in (os.path.join(RAD, 'sorgenti', 'template.html'), os.path.join(RAD, 'index.html')):
     t = open(P_, encoding='utf-8').read()
-    t = re.sub(r'<!--ZONE-->.*?<!--/ZONE-->', '', t, flags=re.S)
+    t = re.sub(r'<!--ZONE-->.*?<!--/ZONE-->', '<!--ZONE-POSTO-->', t, count=1, flags=re.S)   # 29/11: rilanciato, il blocco resta dov'era
     if 'id="zon-btn"' not in t:
         assert t.count(MSEL_COM) == 1 and t.count(POP_COM_FINE) == 1, P_
         t = t.replace(MSEL_COM, MSEL_ZON + MSEL_COM.replace('<div class="msel">', '<div class="msel">'), 1)
@@ -86,8 +86,10 @@ for P_ in (os.path.join(RAD, 'sorgenti', 'template.html'), os.path.join(RAD, 'in
         if b in t: continue
         assert t.count(a) == 1, (P_, a[:50], t.count(a))
         t = t.replace(a, b)
-    i = t.index('<script')  # i dati prima del codice dell'app
-    t = t[:i] + BLOCCO + t[i:]
+    if '<!--ZONE-POSTO-->' in t: t = t.replace('<!--ZONE-POSTO-->', BLOCCO, 1)
+    else:
+        i = t.index('<script')  # i dati prima del codice dell'app
+        t = t[:i] + BLOCCO + t[i:]
     open(P_, 'w', encoding='utf-8').write(t)
     print('zone messe in', os.path.relpath(P_, RAD))
 print('zone', len(N), '· comuni assegnati', len(C), '· province intere', sorted(P), '· comuni delle zone senza luoghi in guida', len(manca), '· dati', len(DATI), 'byte')
