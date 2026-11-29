@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths: ["manifest.json", "sorgenti/pagine.py", "sorgenti/traduci/pagine_en.py", "sorgenti/traduci/en_diz.json", ".github/workflows/pagine.yml"]
   schedule:
-    - cron: "41 4 * * 2"   # martedì notte, rete di sicurezza
+    - cron: "53 4 * * 2"   # martedì notte, rete di sicurezza (29/11/2026: era alle 4:41 con «Eventi qui» e si pestavano sul push)
   workflow_dispatch:
 permissions:
   contents: write

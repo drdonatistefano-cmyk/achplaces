@@ -5,7 +5,7 @@ name: Catalogo TicketOne da Awin
 on:
   workflow_dispatch:
   schedule:
-    - cron: '41 3 1 * *'   # il primo di ogni mese
+    - cron: '53 3 1 * *'   # il primo di ogni mese (29/11/2026: era alle 3:41 con «Numeri della Scheda» e si pestavano sul push)
   push:
     branches: [main]
     paths: ['sorgenti/ticketone/avvia.txt', 'sorgenti/ticketone/scarica_awin.py']
