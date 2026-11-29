@@ -1,0 +1,1379 @@
+{
+ "DBUnico.101935": {
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+   {
+    "@": "http://dati.beniculturali.it/cis/CulturalInstituteOrSite",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "http://www.w3.org/2002/07/owl#Class",
+     "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+     {
+      "@": "http://dati.beniculturali.it/cis/CulturalEntity",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class",
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "http://www.w3.org/2002/07/owl#Thing",
+       "https://w3id.org/italia/onto/l0/Entity",
+       "nodeID://b12849"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Cultural Entity",
+       "Entità culturale"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "Class that provides a generalization of three classes; that is , cultural institute or site, collection and cultural heritage object. It does not correspond to a concept used typically in the cultural domain but it is used in order to model properties and property restrictions that are common to all the these three classes. The class will never be directly instanziated.",
+       "Classe che fornisce una generalizzazione per le tre classi di istituto e luogo della cultura,  collezione e oggetto culturale. Non corrisponde ad un concetto usato normalmente nel linguaggio del dominio, ma risponde all'esigenza di modellare proprietà e assiomi di property-restriction comuni ad ognuna di queste tre classi. La classe CulturalEntity non sarà mai istanziata direttamente"
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ]
+     },
+     "https://w3id.org/italia/onto/POI/PointOfInterest",
+     "https://w3id.org/italia/onto/l0/Agent",
+     "nodeID://b12073",
+     "nodeID://b12075",
+     "nodeID://b12076",
+     "nodeID://b12077",
+     "nodeID://b12083",
+     "nodeID://b12090",
+     "nodeID://b12091",
+     "nodeID://b12096",
+     "nodeID://b12097",
+     "nodeID://b12099",
+     "nodeID://b12100",
+     "nodeID://b12426",
+     "nodeID://b12766",
+     "nodeID://b12831",
+     "nodeID://b12833",
+     "nodeID://b12853",
+     "nodeID://b12854",
+     "nodeID://b12863",
+     "nodeID://b12871"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Cultural Institute or Site",
+     "Istituto e Luogo Della Cultura"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+     {
+      "@": "http://dati.beniculturali.it/cis/"
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+     "The class Cultural Institute or Site represents museums, libraries, archive holders, archaeologic areas and parks, monumental areas. The cultural institutes of sites that are owned by public bodies are meant to offer public services. The cultural institutes or sites that are owned by private subjects, and are open to the public, offer a public and societal service.",
+     "Sono istituti e luoghi della cultura i musei, le biblioteche e gli archivi, le aree e i parchi archeologici, i complessi monumentali. Gli istituti e luoghi e della cultura che appartengono a soggetti pubblici sono destinati alla pubblica fruizione ed espletano un servizio pubblico. Le strutture espositive e di consultazione nonché i luoghi della cultura che appartengono a soggetti privati e sono aperti al pubblico espletano un servizio privato di utilità sociale."
+    ],
+    "http://www.w3.org/2002/07/owl#versionInfo": [
+     "stabile",
+     "stable"
+    ],
+    "http://purl.org/dc/elements/1.1/description": [
+     "An example of usage of the class 'Cultural Institute or Site' is the following:\n\n<pre>\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite , poiapit:PointOfInterest ;\n      l0:description \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it\n  rdfs:comment \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it ;\n      rdfs:label \"Biblioteca nazionale centrale\"@it ;\n      cis:istitutionalCISName \"Biblioteca nazionale centrale\"@it ;\n      poiapit:POIofficialName Biblioteca nazionale centrale\"@it ;\n      poiapit:POIID \"29387\" ;\n     poiapit:POICategory  <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> ;\n      clvapit:hasGeometry geometry_Biblioteca_nazionale_centrale ;\n      cis:ISILIdentifier \"IT-RM0267\"^^xsd:string ;\n      acapit:hasAccessCondition\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_mercoledi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_lunedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_martedi> , <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_venerdi> ;\n      cis:hasCatalogue <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28topografico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28titoli%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28autore%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28sistematico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28soggetto%29> ;\n      cis:hasCollectionCultEnt collezioni:Patrimonio_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:hasCISNameInTime CISNameInTime:Biblioteca_Nazionale_Centrale ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:providesService service:Connessione_WI-FI , service:Visite_guidate , service:ala_per_la_didattica ;\n      owl:sameAs   <http://it.dbpedia.org/resource/Biblioteca_Nazionale_Centrale_di_Roma> .\n\ngeometry_Biblioteca_nazionale_centrale\n     a clvapit:Geometry , locn:Geometry ;\n      clvapit:lat \"AAA\" ;\n      clvapit:long \"BBB\" ;\n      clvapit:hasGeometryType  clvapit:Point .\n\n<http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi>\n     a acapit:AccessCondition , acapit:OpeningHoursSpecification ;\n     acapit:opens \"11:00\"^^xsd:time ;\n     acapit:closes \"18:00\"^^xsd:time ;\n     acapit:hasAdmissionType at:daily ;\n     ti:hasDayOfWeek  <https://w3id.org/italia/onto/TI/Thursday> .\n\nat:daily\n   a acapit:AdmissionType ;\n   l0:name \"daily\"@en , \"giornaliera\"@it ;\n   l0:description \"apertura prevista ogni giorno in determinate fasce orarie\"@it .\n\ncontactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma\n      a smapit:OnlineContactPoint ;\n      smapit:hasEmail email:email_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasTelephoneNumber phone:phone_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasWebSite website:web_Biblioteca_nazionale_centrale_di_roma .\n\nemail:email_Biblioteca_nazionale_centrale_di_roma\n     a smapit:Email ;\n     smapit:emailAddress \"mailto:XXX@YYY.it\"^^xsd:anyURI ;\n     smapit:hasEmailType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/042> ;\n      smapit:isEmailOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma .\n\nphone:phone_Biblioteca_nazionale_centrale_di_roma\n      a smapit:Telephone ;\n      smapit:telephoneNumber \"051 347397\" ;\n      smapit:hasTelephoneType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/032> ;\n      smapit:isTelephoneOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n\n\nwebsite:web_Biblioteca_nazionale_centrale_di_roma\n       a smapit:WebSite ;\n       smapit:URL \"https://example.itr^^xsd:anyURI\" ;\n       smapit:isWebiteOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n</pre>",
+     "Un esempio di utilizzo della classe \"Istituto e Luogo della Cultura\" è il seguente:\n\n<pre>\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite , poiapit:PointOfInterest ;\n      l0:description \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it\n  rdfs:comment \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it ;\n      rdfs:label \"Biblioteca nazionale centrale\"@it ;\n      cis:istitutionalCISName \"Biblioteca nazionale centrale\"@it ;\n      poiapit:POIofficialName Biblioteca nazionale centrale\"@it ;\n      poiapit:POIID \"29387\" ;\n     poiapit:POICategory  <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> ;\n      clvapit:hasGeometry geometry_Biblioteca_nazionale_centrale ;\n      cis:ISILIdentifier \"IT-RM0267\"^^xsd:string ;\n      acapit:hasAccessCondition\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_mercoledi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_lunedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_martedi> , <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_venerdi> ;\n      cis:hasCatalogue <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28topografico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28titoli%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28autore%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28sistematico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28soggetto%29> ;\n      cis:hasCollectionCultEnt collezioni:Patrimonio_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:hasCISNameInTime CISNameInTime:Biblioteca_Nazionale_Centrale ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:providesService service:Connessione_WI-FI , service:Visite_guidate , service:ala_per_la_didattica ;\n      owl:sameAs   <http://it.dbpedia.org/resource/Biblioteca_Nazionale_Centrale_di_Roma> .\n\ngeometry_Biblioteca_nazionale_centrale\n     a clvapit:Geometry , locn:Geometry ;\n      clvapit:lat \"AAA\" ;\n      clvapit:long \"BBB\" ;\n      clvapit:hasGeometryType  clvapit:Point .\n\n<http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi>\n     a acapit:AccessCondition , acapit:OpeningHoursSpecification ;\n     acapit:opens \"11:00\"^^xsd:time ;\n     acapit:closes \"18:00\"^^xsd:time ;\n     acapit:hasAdmissionType at:daily ;\n     ti:hasDayOfWeek  <https://w3id.org/italia/onto/TI/Thursday> .\n\nat:daily\n   a acapit:AdmissionType ;\n   l0:name \"daily\"@en , \"giornaliera\"@it ;\n   l0:description \"apertura prevista ogni giorno in determinate fasce orarie\"@it .\n\ncontactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma\n      a smapit:OnlineContactPoint ;\n      smapit:hasEmail email:email_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasTelephoneNumber phone:phone_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasWebSite website:web_Biblioteca_nazionale_centrale_di_roma .\n\nemail:email_Biblioteca_nazionale_centrale_di_roma\n     a smapit:Email ;\n     smapit:emailAddress \"mailto:XXX@YYY.it\"^^xsd:anyURI ;\n     smapit:hasEmailType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/042> ;\n      smapit:isEmailOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma .\n\nphone:phone_Biblioteca_nazionale_centrale_di_roma\n      a smapit:Telephone ;\n      smapit:telephoneNumber \"051 347397\" ;\n      smapit:hasTelephoneType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/032> ;\n      smapit:isTelephoneOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n\n\nwebsite:web_Biblioteca_nazionale_centrale_di_roma\n       a smapit:WebSite ;\n       smapit:URL \"https://example.itr^^xsd:anyURI\" ;\n       smapit:isWebiteOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n</pre>"
+    ]
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   "MAMbo - Museo d'Arte Moderna di Bologna"
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   "http://www.wikidata.org/entity/Q3867868",
+   "http://dati.emilia-romagna.it/id/ibc/IT-ER-BO128"
+  ],
+  "http://dati.beniculturali.it/cis/hasCISNameInTime": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/CISNameInTime/101935",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     {
+      "@": "http://dati.beniculturali.it/cis/CISNameInTime",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "https://w3id.org/italia/onto/POI/NameInTime",
+       "https://w3id.org/italia/onto/l0/EventOrSituation",
+       "nodeID://b12098",
+       "nodeID://b12832",
+       "nodeID://b12845"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Cultural Site Name in Time",
+       "Nome Luogo Cultura Nel Tempo"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "Permits to represent a situation in which a name of the Cultural Institute or Site change in time.",
+       "Permette di rappresentare una situazione relativa alla denominazione di un istituto e luogo della cultura che cambia nel tempo."
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ],
+      "http://purl.org/dc/elements/1.1/description": [
+       "Un esempio di utilizzo della classe cis:CISNameInTime è il seguente:\n\n<pre>\n\ncissite:Museo_di_Capodimonte\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    l0:name \"Museo di Capodimonte\" ;\n    cis:institutionalCISName \"Museo di Capodimonte\" ;\n    cis:ISILIdentifier \"IT-EX0008\" ;\n    cis:hasCISNameInTime nit:Museo_di_Capodimonte ;\n    cis:hasSite site:Museo_di_Capodimonte .\n\nnit:Museo_di_Capodimonte\n    a cis:CISNameInTime ;\n    rdfs:label \"Denominazione nel tempo 'Museo di Capodimonte'\"@it ;\n    cis:institutionalCISName \"Museo di Capodimonte\"@it ;\n    cis:altCISName \"Museo Nazionale di Capodimonte\"@it ;\n    cis:isValidDuring ti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte  .\n\nti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte\n    a ti:TimeInterval ;\n    ti:startTime \"1957-01-01\"^^xsd:date .\n\n</pre>",
+       "An example of usage of the class cis:CISNameInTime is the following:\n\n<pre>\n\ncissite:Museo_di_Capodimonte\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    l0:name \"Museo di Capodimonte\" ;\n    cis:institutionalCISName \"Museo di Capodimonte\" ;\n    cis:ISILIdentifier \"IT-EX0008\" ;\n    cis:hasCISNameInTime nit:Museo_di_Capodimonte ;\n    cis:hasSite site:Museo_di_Capodimonte .\n\nnit:Museo_di_Capodimonte\n    a cis:CISNameInTime ;\n    rdfs:label \"Denominazione nel tempo 'Museo di Capodimonte'\"@it ;\n    cis:institutionalCISName \"Museo di Capodimonte\"@it ;\n    cis:altCISName \"Museo Nazionale di Capodimonte\"@it ;\n    cis:isValidDuring ti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte  .\n\nti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte\n    a ti:TimeInterval ;\n    ti:startTime \"1957-01-01\"^^xsd:date .\n\n</pre>"
+      ]
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Denominazione nel tempo 'MAMbo - Museo d'Arte Moderna di Bologna'"
+    ],
+    "http://dati.beniculturali.it/cis/institutionalCISName": [
+     "MAMbo - Museo d'Arte Moderna di Bologna"
+    ]
+   }
+  ],
+  "http://dati.beniculturali.it/cis/hasDiscipline": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/SubjectDiscipline/Istituti_di_Restauro",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     {
+      "@": "http://dati.beniculturali.it/cis/SubjectDiscipline",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class",
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "https://w3id.org/italia/onto/l0/Topic"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Categoria prevalente",
+       "Subject Discipline"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "It represents a a field of knowledge or human activity. This can be defined in a controlled vocabulary. Examples can be: Modern Art, Ancient History, Ethnografy, etc.",
+       "Rappresenta un certo ambito della conoscenza o dell'attività umana. Tale ambito è preferibilmente modellato mediante un vocabolario controllato. Esempi: arte contemporanea, storia antica, etnografia, ecc."
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ],
+      "http://purl.org/dc/elements/1.1/description": [
+       "Un esempio di utilizzo della classe cis:SubjectDiscipline è il seguente:\n<pre>\n\n<pre>\n\ncissite:Museo_archeologico_statale\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    rdfs:label \"Museo archeologico statale\" ;\n    cis:institutionalName\"Museo archeologico statale\" ;\n    cis:ISILIdentifier \"T-EX0010\" ;\n    cis:hasDiscipline <https://w3id.org/italia/controlled-vocabulary/classifications-for-culture/subject-disciplines/013-013> ;\n    cis:hasSite site:Museo_archeologico_statale .\n\n</pre>",
+       "An example of usage of the class cis:SubjectDiscipline is the following:\n\n<pre>\n\ncissite:Museo_archeologico_statale\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    rdfs:label \"Museo archeologico statale\" ;\n    cis:institutionalName\"Museo archeologico statale\" ;\n    cis:ISILIdentifier \"T-EX0010\" ;\n    cis:hasDiscipline <https://w3id.org/italia/controlled-vocabulary/classifications-for-culture/subject-disciplines/013-013> ;\n    cis:hasSite site:Museo_archeologico_statale .\n\n</pre>"
+      ],
+      "https://w3id.org/italia/onto/l0/controlledVocabulary": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-culture/subject-disciplines"
+      ]
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Istituti di Restauro"
+    ],
+    "https://w3id.org/italia/onto/l0/name": [
+     "Istituti di Restauro"
+    ]
+   }
+  ],
+  "http://dati.beniculturali.it/cis/hasSite": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Site/Sede_di_101935",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     {
+      "@": "http://dati.beniculturali.it/cis/Site",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class",
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "https://w3id.org/italia/onto/CLV/Feature",
+       "https://w3id.org/italia/onto/POI/PointOfInterest",
+       "https://w3id.org/italia/onto/l0/Location",
+       "nodeID://b12074",
+       "nodeID://b12092",
+       "nodeID://b12101",
+       "nodeID://b12767",
+       "nodeID://b12848",
+       "nodeID://b12864",
+       "nodeID://b12872"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Site",
+       "Sede"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "It represents a georeferenced physical site related to the Cultural Institute or Site. A Cultural Institute or Site can be located in more than one physical site. For instance, a Site can be \"Palazzo Venezia\" which is the site of the \"Museum of Palazzo Venezia\" and of \"Library of Archaelogy and Art History\".",
+       "Rappresenta un luogo fisico georeferenziato relativo all'Istituto e luogo della Cultura. Un Istituto e Luogo della Cultura può avere più di un luogo fisico associato. Nell'ambito dell'Istituto Centrale per il Catalogo e la Documentazione (ICC)D) tale concetto rappresenta il contenitore fisico. Per esempio, un luogo fisico può essere \"Palazzo Venezia\" dove ha sede il \"Museo Nazionale di Palazzo Venezia\" o la \"Biblioteca di Archeologia e Storia dell'Arte\"."
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ],
+      "http://www.w3.org/2002/07/owl#disjointWith": [
+       "https://w3id.org/italia/onto/CLV/Address"
+      ],
+      "http://purl.org/dc/elements/1.1/description": [
+       "Una sede è sempre associata agli individui della classe \"Istituto e Luogo della Cultura\" attraverso la proprietà ha sede.\n\nUna sede è caratterizzata dalle seguenti proprietà:\n * ha indirizzo nel tempo: consente di associare una sede con un individuo della classe indirizzo nel tempo che fornisce la descrizione dell'indirizzo che varia nel tempo.;\n * ha punto di contatto: consente di associare una sede con un individuo che identifica un punto di contatto online;\n * ha copertura geografica: consente di associare la sede con la descrizione dell'area geografica\n* è sede di: la proprietà inversa di ha sede\n* ospita evento culturale: consente di associare una sede a un evento culturale ospitato in quel luogo fisico.\n\nIl seguente esempio in turle mostra una sede associata a un istituto e luogo della cultura:\n\n\n<pre>\nsite:Sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a       cis:Site , poiapit:PointOfInterest ;\n      rdfs:label \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIofficialName \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIID \"1\" ;\n      cis:siteAddress address:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      clvapit:hasSpatialCoverage        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/058091-(1992-04-04)> ;\n      cis:isSiteOf cissite:Biblioteca_nazionale_centrale ;\n      clvapit:hasGeometry geo_sede_biblioteca_nazionale ;\n      poiapit:hasPOICategory <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_2_recreation> , <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> .\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite  , ;poiapit:PointOfInterest ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma .\n\naddress:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a clvapit:Address ;\n      clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>  ;\n    clvapit:hasStreetToponym <https://w3id.org/italia/data/street-toponym/pippo> ;\n    clvapit:hasNumber <https://w3id.org/italia/data/civic-numbering/24> ;\n    clvapit:hasCity <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/18110-(2005-02-19)>  .\n\n\n<https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>\n     a clvapit:Identifier ;\n     clvapit:identifierType \"Progressivo nazionale accesso\"@it ;\n     l0:identifier \"1\"  .\n\n<https://w3id.org/italia/data/civic-numbering/24>\n    a clvapit:CivicNumbering ;\n    clvapit:streetNumber \"24\" .\n\n<https://w3id.org/italia/data/street-toponym/pippo> ;\n    a clvapit:StreetToponym ;\n    clvapit:officialStreetName \"PIPPO\"@it ;\n    clvapit:toponymQualifier \"VIA\"@it ;\n    clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/progressivo-nazionale-area/105382> , <https://w3id.org/italia/data/identifiers/cod-com/C228> , <https://w3id.org/italia/data/identifiers/codice-istat/098013> .\n\n</pre>",
+       "A site is always associated with an individual of the class 'Cultural Institute or Site' (CIS) by means of the object property hasSite.\n\nA site, which is a subclass of the PointOfInterest class of the POI ontology is additionally characterised by the following properties:\n\n * siteAddress (subproperty of hasAddress of the Location ontology) that allows associating the site with an address;\n * hasOnlineContactPoint that associates the site with an individual identifying an online contact point;\n * hasSpatialCoverage for relating the site to the description of its AdminUnitComponent (City, Country, District, Province, Region)';\n * isSiteOf that is the inverse property of hasSite.\n * hasSiteDescription for relating the site to its general description ;\n * hostsCulturalEvent for associating the site with a possible cultural event that hosts.\n\nThe following is an example of a Site and its association with a CIS\n\n<pre>\nsite:Sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a       cis:Site , poiapit:PointOfInterest ;\n      rdfs:label \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIofficialName \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIID \"1\" ;\n      cis:siteAddress address:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      clvapit:hasSpatialCoverage        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/058091-(1992-04-04)> ;\n      cis:isSiteOf cissite:Biblioteca_nazionale_centrale ;\n      clvapit:hasGeometry geo_sede_biblioteca_nazionale ;\n      poiapit:hasPOICategory <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_2_recreation> , <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> .\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite  , ;poiapit:PointOfInterest ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma .\n\naddress:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a clvapit:Address ;\n      clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>  ;\n    clvapit:hasStreetToponym <https://w3id.org/italia/data/street-toponym/pippo> ;\n    clvapit:hasNumber <https://w3id.org/italia/data/civic-numbering/24> ;\n    clvapit:hasCity <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/18110-(2005-02-19)>  .\n\n\n<https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>\n     a clvapit:Identifier ;\n     clvapit:identifierType \"Progressivo nazionale accesso\"@it ;\n     l0:identifier \"1\"  .\n\n<https://w3id.org/italia/data/civic-numbering/24>\n    a clvapit:CivicNumbering ;\n    clvapit:streetNumber \"24\" .\n\n<https://w3id.org/italia/data/street-toponym/pippo> ;\n    a clvapit:StreetToponym ;\n    clvapit:officialStreetName \"PIPPO\"@it ;\n    clvapit:toponymQualifier \"VIA\"@it ;\n    clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/progressivo-nazionale-area/105382> , <https://w3id.org/italia/data/identifiers/cod-com/C228> , <https://w3id.org/italia/data/identifiers/codice-istat/098013> .\n\n</pre>"
+      ]
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+    ],
+    "http://www.w3.org/2002/07/owl#sameAs": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/eventi/resource/Site/Sede_di_1122",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://dati.beniculturali.it/cis/Site"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+      ],
+      "http://www.w3.org/2002/07/owl#sameAs": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Site/Sede_di_101935"
+      ],
+      "http://dati.beniculturali.it/cis/siteAddress": [
+       "http://dati.beniculturali.it/mibact/eventi/resource/Address/Indirizzo_della_sede_di_MAMbo_-_Museo_d_Arte_Moderna_di_Bologna1122"
+      ],
+      "https://w3id.org/italia/onto/l0/name": [
+       "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+      ]
+     },
+     {
+      "@": "http://dati.beniculturali.it/mibact/eventi/resource/Site/Sede_di_11372",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://dati.beniculturali.it/cis/Site"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+      ],
+      "http://www.w3.org/2002/07/owl#sameAs": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Site/Sede_di_101935"
+      ],
+      "http://dati.beniculturali.it/cis/siteAddress": [
+       "http://dati.beniculturali.it/mibact/eventi/resource/Address/Indirizzo_della_sede_di_MAMbo_-_Museo_d_Arte_Moderna_di_Bologna11372"
+      ],
+      "https://w3id.org/italia/onto/l0/name": [
+       "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+      ]
+     },
+     {
+      "@": "http://dati.beniculturali.it/mibact/eventi/resource/Site/Sede_di_5134",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://dati.beniculturali.it/cis/Site"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+      ],
+      "http://www.w3.org/2002/07/owl#sameAs": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Site/Sede_di_101935"
+      ],
+      "http://dati.beniculturali.it/cis/siteAddress": [
+       "http://dati.beniculturali.it/mibact/eventi/resource/Address/Indirizzo_della_sede_di_MAMbo_-_Museo_d_Arte_Moderna_di_Bologna5134"
+      ],
+      "https://w3id.org/italia/onto/l0/name": [
+       "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+      ]
+     },
+     {
+      "@": "http://dati.beniculturali.it/mibact/eventi/resource/Site/Sede_di_527",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://dati.beniculturali.it/cis/Site"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+      ],
+      "http://www.w3.org/2002/07/owl#sameAs": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Site/Sede_di_101935"
+      ],
+      "http://dati.beniculturali.it/cis/siteAddress": [
+       "http://dati.beniculturali.it/mibact/eventi/resource/Address/Indirizzo_della_sede_di_MAMbo_-_Museo_d_Arte_Moderna_di_Bologna527"
+      ],
+      "https://w3id.org/italia/onto/l0/name": [
+       "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+      ]
+     },
+     {
+      "@": "http://dati.beniculturali.it/mibact/eventi/resource/Site/Sede_di_9136",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://dati.beniculturali.it/cis/Site"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+      ],
+      "http://www.w3.org/2002/07/owl#sameAs": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Site/Sede_di_101935"
+      ],
+      "http://dati.beniculturali.it/cis/siteAddress": [
+       "http://dati.beniculturali.it/mibact/eventi/resource/Address/Indirizzo_della_sede_di_MAMbo_-_Museo_d_Arte_Moderna_di_Bologna9136"
+      ],
+      "https://w3id.org/italia/onto/l0/name": [
+       "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+      ]
+     }
+    ],
+    "http://dati.beniculturali.it/cis/siteAddress": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Address/Indirizzo_della_sede_di_MAMbo_-_Museo_d_Arte_Moderna_di_Bologna_101935",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/CLV/Address"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Indirizzo della Sede di: MAMbo - Museo d'Arte Moderna di Bologna"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasProvince": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Province/Bologna"
+      ],
+      "https://w3id.org/italia/onto/CLV/postCode": [
+       "40121"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasCity": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/City/Bologna"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasNumber": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Number/101935"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasRegion": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Region/Emilia-Romagna"
+      ],
+      "https://w3id.org/italia/onto/CLV/fullAddress": [
+       "Via Don Minzoni, 14 - Bologna"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasStreetToponym": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/StreetToponym/101935"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasCountry": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Country/Italia"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/CLV/hasGeometry": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Geometry/Coordinate_geografiche_della_sede_di_MAMbo_-_Museo_d_Arte_Moderna_di_Bologna_101935",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/CLV/Geometry"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Coordinate geografiche della Sede di: MAMbo - Museo d'Arte Moderna di Bologna"
+      ],
+      "https://w3id.org/italia/onto/CLV/lat": [
+       "44.502773"
+      ],
+      "https://w3id.org/italia/onto/CLV/long": [
+       "11.33703"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasGeometryType": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/GeometryType/Point"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/l0/name": [
+     "Sede di MAMbo - Museo d'Arte Moderna di Bologna"
+    ]
+   }
+  ],
+  "http://dati.beniculturali.it/cis/institutionalCISName": [
+   "MAMbo - Museo d'Arte Moderna di Bologna"
+  ],
+  "https://w3id.org/italia/onto/CLV/hasGeometry": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Geometry/Coordinate_geografiche_della_sede_di_MAMbo_-_Museo_d_Arte_Moderna_di_Bologna_101935",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/CLV/Geometry"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Coordinate geografiche della Sede di: MAMbo - Museo d'Arte Moderna di Bologna"
+    ],
+    "https://w3id.org/italia/onto/CLV/lat": [
+     "44.502773"
+    ],
+    "https://w3id.org/italia/onto/CLV/long": [
+     "11.33703"
+    ],
+    "https://w3id.org/italia/onto/CLV/hasGeometryType": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/GeometryType/Point",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/CLV/GeometryType"
+      ]
+     }
+    ]
+   }
+  ],
+  "https://w3id.org/italia/onto/POT/hasTicket": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Ticket/101935_Base",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/POT/Ticket"
+    ]
+   },
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Ticket/101935_Riduzione",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/POT/Ticket"
+    ]
+   }
+  ],
+  "https://w3id.org/italia/onto/SM/hasOnlineContactPoint": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/OnlineContactPoint/Biglietteria/_39_0516496611-infoMAMbo_comune_bologna_it-Martedi__14_00_19_00__Mercoledi__14_00_19_00__Giovedi__14_00_20_00__Venerdi__10_00_19_00__Sabato__10_00_19_00__Domenica__10_00_19_00_",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/SM/OnlineContactPoint"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Biglietteria di: MAMbo - Museo d'Arte Moderna di Bologna"
+    ],
+    "https://w3id.org/italia/onto/AccessCondition/hasAccessCondition": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/OpeningHoursSpecification/Orari_di_apertura_biglietteria_101935",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/AccessCondition/OpeningHoursSpecification"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Orari di apertura biglietteria di: MAMbo - Museo d'Arte Moderna di Bologna"
+      ],
+      "https://w3id.org/italia/onto/l0/description": [
+       "Martedì (14:00,19:00)|Mercoledì (14:00,19:00)|Giovedì (14:00,20:00)|Venerdì (10:00,19:00)|Sabato (10:00,19:00)|Domenica (10:00,19:00)"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/SM/hasTelephone": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Telephone/_39_0516496611",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/SM/Telephone"
+      ],
+      "https://w3id.org/italia/onto/SM/hasTelephoneType": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/031"
+      ],
+      "https://w3id.org/italia/onto/SM/telephoneNumber": [
+       "+39 0516496611"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/SM/hasEmail": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Email/infoMAMbo_comune_bologna_it",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/SM/Email"
+      ],
+      "https://w3id.org/italia/onto/SM/emailAddress": [
+       "mailto:infoMAMbo@comune.bologna.it"
+      ],
+      "https://w3id.org/italia/onto/SM/hasEmailType": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/042"
+      ]
+     }
+    ]
+   },
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/OnlineContactPoint/www_museibologna_it_mambo_-infoMAMbo_comune_bologna_it-_39_0516496611",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/SM/OnlineContactPoint"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Contatti di: MAMbo - Museo d'Arte Moderna di Bologna"
+    ],
+    "https://w3id.org/italia/onto/SM/hasWebSite": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/WebSite/www_museibologna_it_mambo_",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/SM/WebSite"
+      ],
+      "https://w3id.org/italia/onto/SM/URL": [
+       "www.museibologna.it/mambo/"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/SM/hasTelephone": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Telephone/_39_0516496611",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/SM/Telephone"
+      ],
+      "https://w3id.org/italia/onto/SM/hasTelephoneType": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/031"
+      ],
+      "https://w3id.org/italia/onto/SM/telephoneNumber": [
+       "+39 0516496611"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/SM/hasEmail": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Email/infoMAMbo_comune_bologna_it",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/SM/Email"
+      ],
+      "https://w3id.org/italia/onto/SM/emailAddress": [
+       "mailto:infoMAMbo@comune.bologna.it"
+      ],
+      "https://w3id.org/italia/onto/SM/hasEmailType": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/042"
+      ]
+     }
+    ]
+   }
+  ],
+  "https://w3id.org/italia/onto/l0/description": [
+   "Il MAMbo è il Museo d’Arte Moderna di Bologna.Con i suoi 9.500 mq dedicati alla cultura visiva e alla sperimentazione, la sede dell'ex forno del pane si qualifica come centro di produzione e  laboratorio critico della cultura contemporanea interdisciplinare.Il museo MAMbo fa parte del circuito della Bologna Welcome Card. Per i possessori della Card l'accesso è gratuito. La Collezione Permanente del museo ripercorre la storia dell'arte italiana dal secondo dopoguerra a oggi vista attraverso l'esperienza dell'ex Galleria d'Arte Moderna di Bologna. Attraverso un costante incremento del patrimonio garantito da restauri, nuove acquisizioni, donazioni e prestiti in comodato, la Collezione continua ad essere oggetto di ricerca e rinnovamento. Da ottobre 2012 il percorso espositivo si articola in nove aree tematiche che documentano alcuni tra gli aspetti più innovativi della pratica artistica dalla seconda metà del Novecento fino a oggi: Arte e ideologia; 1977 – Arte e Azione; 1968. I – Nuove Prospettive; 1968. II - Arte Povera e dintorni; Forma 1; L'Informale; Arcangeli, l'Ultimo Naturalismo; Focus on Contemporary Italian Art e Nuove acquisizioni.Il MAMbo è la sede principale dell'Istituzione Galleria d'Arte Moderna di Bologna, che comprende anche Museo Morandi e Casa Morandi, Museo per la Memoria di Ustica, Villa delle Rose e Residenza per artisti Sandra Natali. Da novembre 2012 la sede di MAMbo ospita temporaneamente anche le collezioni del Museo Morandi. Il nuovo progetto espositivo analizza i temi e le stagioni che hanno caratterizzato l'attività di Giorgio Morandi e offre una rilettura del suo percorso anche attraverso i lavori di autori contemporanei che, in un inedito dialogo, enfatizzano l'importanza e la straordinaria attualità della sua ricerca.Il museo dedica a importanti artisti italiani e internazionali ampie mostre monografiche, in una prospettiva aperta alla ricerca e alla dialettica tra le opere e il contesto espositivo. La sua attività ha inaugurato il 5 maggio 2007 con “Vertigo. Il secolo di arte off-media dal Futurismo al web”, a cura di Germano Celant con Gianfranco Maraniello: una mostra di metodo che ha inteso documentare gli sconfinamenti e le contaminazioni stilistiche e tecnologiche dalle avanguardie storiche ai giorni nostri. Significative esposizioni hanno fatto seguito all’apertura, si pensi a quelle dedicate a Luigi Ontani, Jeroen de Rijke e Willem de Rooij, Giuseppe Penone, Giorgio Morandi (coprodotta con il Metropolitan Museum of Art di New York), Trisha Donnelly, Sarah Morris e Seth Price, Gilberto Zorio, Matthew Day Jackson, Marcel Broodthaers, Plamen Dejanoff.MAMbo è introduzione e didattica alle pratiche culturali più aggiornate: il Dipartimento educativo del museo ha l’obiettivo di avvicinare i visitatori di ogni genere ed età alle forme espressive del nostro tempo, dando strumenti adeguati per la loro comprensione. Il Museo d’Arte Moderna di Bologna collabora con istituzioni culturali e accademiche al fine di promuovere occasioni di riflessione che coinvolgono pubblico e studiosi, stimolando il dibattito sulla cultura del presente.Prima di  programmare una visita consultare il sito ufficiale"
+  ],
+  "https://w3id.org/italia/onto/l0/identifier": [
+   "DBUnico.101935"
+  ],
+  "https://w3id.org/italia/onto/AccessCondition/hasAccessCondition": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Booking/None",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/AccessCondition/Booking"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Ingresso libero"
+    ]
+   },
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/OpeningHoursSpecification/Chiusura_101935",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/AccessCondition/OpeningHoursSpecification"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Chiusura di: MAMbo - Museo d'Arte Moderna di Bologna"
+    ],
+    "https://w3id.org/italia/onto/l0/description": [
+     "Lunedì"
+    ]
+   },
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/OpeningHoursSpecification/Orari_di_apertura_101935",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/AccessCondition/OpeningHoursSpecification"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Orari di apertura di: MAMbo - Museo d'Arte Moderna di Bologna"
+    ],
+    "https://w3id.org/italia/onto/l0/description": [
+     "Martedì (14:00,19:00)|Mercoledì (14:00,19:00)|Giovedì (14:00,20:00)|Venerdì (10:00,19:00)|Sabato (10:00,19:00)|Domenica (10:00,19:00)"
+    ]
+   }
+  ],
+  "http://www.w3.org/2003/01/geo/wgs84_pos#long": [
+   "11.33703"
+  ],
+  "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
+   "44.502773"
+  ],
+  "http://purl.org/dc/elements/1.1/type": [
+   "Museo, Galleria e/o raccolta"
+  ],
+  "http://xmlns.com/foaf/0.1/depiction": [
+   {
+    "@": "http://media.beniculturali.it/mibac/files/boards/bec8803f226b6c1f1d4be3ed98d36b8e/Emilia%20Romagna/MAMbo%20-%20Museo%20d'Arte%20Moderna%20di%20Bologna.jpg"
+   }
+  ]
+ },
+ "DBUnico.108135": {
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+   {
+    "@": "http://dati.beniculturali.it/cis/CulturalInstituteOrSite",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "http://www.w3.org/2002/07/owl#Class",
+     "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+     {
+      "@": "http://dati.beniculturali.it/cis/CulturalEntity",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class",
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "http://www.w3.org/2002/07/owl#Thing",
+       "https://w3id.org/italia/onto/l0/Entity",
+       "nodeID://b12849"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Cultural Entity",
+       "Entità culturale"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "Class that provides a generalization of three classes; that is , cultural institute or site, collection and cultural heritage object. It does not correspond to a concept used typically in the cultural domain but it is used in order to model properties and property restrictions that are common to all the these three classes. The class will never be directly instanziated.",
+       "Classe che fornisce una generalizzazione per le tre classi di istituto e luogo della cultura,  collezione e oggetto culturale. Non corrisponde ad un concetto usato normalmente nel linguaggio del dominio, ma risponde all'esigenza di modellare proprietà e assiomi di property-restriction comuni ad ognuna di queste tre classi. La classe CulturalEntity non sarà mai istanziata direttamente"
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ]
+     },
+     "https://w3id.org/italia/onto/POI/PointOfInterest",
+     "https://w3id.org/italia/onto/l0/Agent",
+     "nodeID://b12073",
+     "nodeID://b12075",
+     "nodeID://b12076",
+     "nodeID://b12077",
+     "nodeID://b12083",
+     "nodeID://b12090",
+     "nodeID://b12091",
+     "nodeID://b12096",
+     "nodeID://b12097",
+     "nodeID://b12099",
+     "nodeID://b12100",
+     "nodeID://b12426",
+     "nodeID://b12766",
+     "nodeID://b12831",
+     "nodeID://b12833",
+     "nodeID://b12853",
+     "nodeID://b12854",
+     "nodeID://b12863",
+     "nodeID://b12871"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Cultural Institute or Site",
+     "Istituto e Luogo Della Cultura"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+     {
+      "@": "http://dati.beniculturali.it/cis/"
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+     "The class Cultural Institute or Site represents museums, libraries, archive holders, archaeologic areas and parks, monumental areas. The cultural institutes of sites that are owned by public bodies are meant to offer public services. The cultural institutes or sites that are owned by private subjects, and are open to the public, offer a public and societal service.",
+     "Sono istituti e luoghi della cultura i musei, le biblioteche e gli archivi, le aree e i parchi archeologici, i complessi monumentali. Gli istituti e luoghi e della cultura che appartengono a soggetti pubblici sono destinati alla pubblica fruizione ed espletano un servizio pubblico. Le strutture espositive e di consultazione nonché i luoghi della cultura che appartengono a soggetti privati e sono aperti al pubblico espletano un servizio privato di utilità sociale."
+    ],
+    "http://www.w3.org/2002/07/owl#versionInfo": [
+     "stabile",
+     "stable"
+    ],
+    "http://purl.org/dc/elements/1.1/description": [
+     "An example of usage of the class 'Cultural Institute or Site' is the following:\n\n<pre>\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite , poiapit:PointOfInterest ;\n      l0:description \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it\n  rdfs:comment \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it ;\n      rdfs:label \"Biblioteca nazionale centrale\"@it ;\n      cis:istitutionalCISName \"Biblioteca nazionale centrale\"@it ;\n      poiapit:POIofficialName Biblioteca nazionale centrale\"@it ;\n      poiapit:POIID \"29387\" ;\n     poiapit:POICategory  <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> ;\n      clvapit:hasGeometry geometry_Biblioteca_nazionale_centrale ;\n      cis:ISILIdentifier \"IT-RM0267\"^^xsd:string ;\n      acapit:hasAccessCondition\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_mercoledi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_lunedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_martedi> , <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_venerdi> ;\n      cis:hasCatalogue <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28topografico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28titoli%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28autore%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28sistematico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28soggetto%29> ;\n      cis:hasCollectionCultEnt collezioni:Patrimonio_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:hasCISNameInTime CISNameInTime:Biblioteca_Nazionale_Centrale ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:providesService service:Connessione_WI-FI , service:Visite_guidate , service:ala_per_la_didattica ;\n      owl:sameAs   <http://it.dbpedia.org/resource/Biblioteca_Nazionale_Centrale_di_Roma> .\n\ngeometry_Biblioteca_nazionale_centrale\n     a clvapit:Geometry , locn:Geometry ;\n      clvapit:lat \"AAA\" ;\n      clvapit:long \"BBB\" ;\n      clvapit:hasGeometryType  clvapit:Point .\n\n<http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi>\n     a acapit:AccessCondition , acapit:OpeningHoursSpecification ;\n     acapit:opens \"11:00\"^^xsd:time ;\n     acapit:closes \"18:00\"^^xsd:time ;\n     acapit:hasAdmissionType at:daily ;\n     ti:hasDayOfWeek  <https://w3id.org/italia/onto/TI/Thursday> .\n\nat:daily\n   a acapit:AdmissionType ;\n   l0:name \"daily\"@en , \"giornaliera\"@it ;\n   l0:description \"apertura prevista ogni giorno in determinate fasce orarie\"@it .\n\ncontactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma\n      a smapit:OnlineContactPoint ;\n      smapit:hasEmail email:email_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasTelephoneNumber phone:phone_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasWebSite website:web_Biblioteca_nazionale_centrale_di_roma .\n\nemail:email_Biblioteca_nazionale_centrale_di_roma\n     a smapit:Email ;\n     smapit:emailAddress \"mailto:XXX@YYY.it\"^^xsd:anyURI ;\n     smapit:hasEmailType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/042> ;\n      smapit:isEmailOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma .\n\nphone:phone_Biblioteca_nazionale_centrale_di_roma\n      a smapit:Telephone ;\n      smapit:telephoneNumber \"051 347397\" ;\n      smapit:hasTelephoneType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/032> ;\n      smapit:isTelephoneOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n\n\nwebsite:web_Biblioteca_nazionale_centrale_di_roma\n       a smapit:WebSite ;\n       smapit:URL \"https://example.itr^^xsd:anyURI\" ;\n       smapit:isWebiteOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n</pre>",
+     "Un esempio di utilizzo della classe \"Istituto e Luogo della Cultura\" è il seguente:\n\n<pre>\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite , poiapit:PointOfInterest ;\n      l0:description \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it\n  rdfs:comment \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it ;\n      rdfs:label \"Biblioteca nazionale centrale\"@it ;\n      cis:istitutionalCISName \"Biblioteca nazionale centrale\"@it ;\n      poiapit:POIofficialName Biblioteca nazionale centrale\"@it ;\n      poiapit:POIID \"29387\" ;\n     poiapit:POICategory  <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> ;\n      clvapit:hasGeometry geometry_Biblioteca_nazionale_centrale ;\n      cis:ISILIdentifier \"IT-RM0267\"^^xsd:string ;\n      acapit:hasAccessCondition\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_mercoledi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_lunedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_martedi> , <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_venerdi> ;\n      cis:hasCatalogue <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28topografico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28titoli%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28autore%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28sistematico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28soggetto%29> ;\n      cis:hasCollectionCultEnt collezioni:Patrimonio_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:hasCISNameInTime CISNameInTime:Biblioteca_Nazionale_Centrale ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:providesService service:Connessione_WI-FI , service:Visite_guidate , service:ala_per_la_didattica ;\n      owl:sameAs   <http://it.dbpedia.org/resource/Biblioteca_Nazionale_Centrale_di_Roma> .\n\ngeometry_Biblioteca_nazionale_centrale\n     a clvapit:Geometry , locn:Geometry ;\n      clvapit:lat \"AAA\" ;\n      clvapit:long \"BBB\" ;\n      clvapit:hasGeometryType  clvapit:Point .\n\n<http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi>\n     a acapit:AccessCondition , acapit:OpeningHoursSpecification ;\n     acapit:opens \"11:00\"^^xsd:time ;\n     acapit:closes \"18:00\"^^xsd:time ;\n     acapit:hasAdmissionType at:daily ;\n     ti:hasDayOfWeek  <https://w3id.org/italia/onto/TI/Thursday> .\n\nat:daily\n   a acapit:AdmissionType ;\n   l0:name \"daily\"@en , \"giornaliera\"@it ;\n   l0:description \"apertura prevista ogni giorno in determinate fasce orarie\"@it .\n\ncontactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma\n      a smapit:OnlineContactPoint ;\n      smapit:hasEmail email:email_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasTelephoneNumber phone:phone_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasWebSite website:web_Biblioteca_nazionale_centrale_di_roma .\n\nemail:email_Biblioteca_nazionale_centrale_di_roma\n     a smapit:Email ;\n     smapit:emailAddress \"mailto:XXX@YYY.it\"^^xsd:anyURI ;\n     smapit:hasEmailType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/042> ;\n      smapit:isEmailOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma .\n\nphone:phone_Biblioteca_nazionale_centrale_di_roma\n      a smapit:Telephone ;\n      smapit:telephoneNumber \"051 347397\" ;\n      smapit:hasTelephoneType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/032> ;\n      smapit:isTelephoneOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n\n\nwebsite:web_Biblioteca_nazionale_centrale_di_roma\n       a smapit:WebSite ;\n       smapit:URL \"https://example.itr^^xsd:anyURI\" ;\n       smapit:isWebiteOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n</pre>"
+    ]
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   "Bosco di San Francesco"
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   "http://www.wikidata.org/entity/Q55673184"
+  ],
+  "http://dati.beniculturali.it/cis/hasCISNameInTime": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/CISNameInTime/108135",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     {
+      "@": "http://dati.beniculturali.it/cis/CISNameInTime",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "https://w3id.org/italia/onto/POI/NameInTime",
+       "https://w3id.org/italia/onto/l0/EventOrSituation",
+       "nodeID://b12098",
+       "nodeID://b12832",
+       "nodeID://b12845"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Cultural Site Name in Time",
+       "Nome Luogo Cultura Nel Tempo"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "Permits to represent a situation in which a name of the Cultural Institute or Site change in time.",
+       "Permette di rappresentare una situazione relativa alla denominazione di un istituto e luogo della cultura che cambia nel tempo."
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ],
+      "http://purl.org/dc/elements/1.1/description": [
+       "Un esempio di utilizzo della classe cis:CISNameInTime è il seguente:\n\n<pre>\n\ncissite:Museo_di_Capodimonte\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    l0:name \"Museo di Capodimonte\" ;\n    cis:institutionalCISName \"Museo di Capodimonte\" ;\n    cis:ISILIdentifier \"IT-EX0008\" ;\n    cis:hasCISNameInTime nit:Museo_di_Capodimonte ;\n    cis:hasSite site:Museo_di_Capodimonte .\n\nnit:Museo_di_Capodimonte\n    a cis:CISNameInTime ;\n    rdfs:label \"Denominazione nel tempo 'Museo di Capodimonte'\"@it ;\n    cis:institutionalCISName \"Museo di Capodimonte\"@it ;\n    cis:altCISName \"Museo Nazionale di Capodimonte\"@it ;\n    cis:isValidDuring ti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte  .\n\nti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte\n    a ti:TimeInterval ;\n    ti:startTime \"1957-01-01\"^^xsd:date .\n\n</pre>",
+       "An example of usage of the class cis:CISNameInTime is the following:\n\n<pre>\n\ncissite:Museo_di_Capodimonte\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    l0:name \"Museo di Capodimonte\" ;\n    cis:institutionalCISName \"Museo di Capodimonte\" ;\n    cis:ISILIdentifier \"IT-EX0008\" ;\n    cis:hasCISNameInTime nit:Museo_di_Capodimonte ;\n    cis:hasSite site:Museo_di_Capodimonte .\n\nnit:Museo_di_Capodimonte\n    a cis:CISNameInTime ;\n    rdfs:label \"Denominazione nel tempo 'Museo di Capodimonte'\"@it ;\n    cis:institutionalCISName \"Museo di Capodimonte\"@it ;\n    cis:altCISName \"Museo Nazionale di Capodimonte\"@it ;\n    cis:isValidDuring ti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte  .\n\nti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte\n    a ti:TimeInterval ;\n    ti:startTime \"1957-01-01\"^^xsd:date .\n\n</pre>"
+      ]
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Denominazione nel tempo 'Bosco di San Francesco'"
+    ],
+    "http://dati.beniculturali.it/cis/institutionalCISName": [
+     "Bosco di San Francesco"
+    ]
+   }
+  ],
+  "http://dati.beniculturali.it/cis/hasDiscipline": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/SubjectDiscipline/Istituti_di_Restauro",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     {
+      "@": "http://dati.beniculturali.it/cis/SubjectDiscipline",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class",
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "https://w3id.org/italia/onto/l0/Topic"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Categoria prevalente",
+       "Subject Discipline"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "It represents a a field of knowledge or human activity. This can be defined in a controlled vocabulary. Examples can be: Modern Art, Ancient History, Ethnografy, etc.",
+       "Rappresenta un certo ambito della conoscenza o dell'attività umana. Tale ambito è preferibilmente modellato mediante un vocabolario controllato. Esempi: arte contemporanea, storia antica, etnografia, ecc."
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ],
+      "http://purl.org/dc/elements/1.1/description": [
+       "Un esempio di utilizzo della classe cis:SubjectDiscipline è il seguente:\n<pre>\n\n<pre>\n\ncissite:Museo_archeologico_statale\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    rdfs:label \"Museo archeologico statale\" ;\n    cis:institutionalName\"Museo archeologico statale\" ;\n    cis:ISILIdentifier \"T-EX0010\" ;\n    cis:hasDiscipline <https://w3id.org/italia/controlled-vocabulary/classifications-for-culture/subject-disciplines/013-013> ;\n    cis:hasSite site:Museo_archeologico_statale .\n\n</pre>",
+       "An example of usage of the class cis:SubjectDiscipline is the following:\n\n<pre>\n\ncissite:Museo_archeologico_statale\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    rdfs:label \"Museo archeologico statale\" ;\n    cis:institutionalName\"Museo archeologico statale\" ;\n    cis:ISILIdentifier \"T-EX0010\" ;\n    cis:hasDiscipline <https://w3id.org/italia/controlled-vocabulary/classifications-for-culture/subject-disciplines/013-013> ;\n    cis:hasSite site:Museo_archeologico_statale .\n\n</pre>"
+      ],
+      "https://w3id.org/italia/onto/l0/controlledVocabulary": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-culture/subject-disciplines"
+      ]
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Istituti di Restauro"
+    ],
+    "https://w3id.org/italia/onto/l0/name": [
+     "Istituti di Restauro"
+    ]
+   }
+  ],
+  "http://dati.beniculturali.it/cis/hasSite": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Site/Sede_di_108135",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     {
+      "@": "http://dati.beniculturali.it/cis/Site",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class",
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "https://w3id.org/italia/onto/CLV/Feature",
+       "https://w3id.org/italia/onto/POI/PointOfInterest",
+       "https://w3id.org/italia/onto/l0/Location",
+       "nodeID://b12074",
+       "nodeID://b12092",
+       "nodeID://b12101",
+       "nodeID://b12767",
+       "nodeID://b12848",
+       "nodeID://b12864",
+       "nodeID://b12872"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Site",
+       "Sede"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "It represents a georeferenced physical site related to the Cultural Institute or Site. A Cultural Institute or Site can be located in more than one physical site. For instance, a Site can be \"Palazzo Venezia\" which is the site of the \"Museum of Palazzo Venezia\" and of \"Library of Archaelogy and Art History\".",
+       "Rappresenta un luogo fisico georeferenziato relativo all'Istituto e luogo della Cultura. Un Istituto e Luogo della Cultura può avere più di un luogo fisico associato. Nell'ambito dell'Istituto Centrale per il Catalogo e la Documentazione (ICC)D) tale concetto rappresenta il contenitore fisico. Per esempio, un luogo fisico può essere \"Palazzo Venezia\" dove ha sede il \"Museo Nazionale di Palazzo Venezia\" o la \"Biblioteca di Archeologia e Storia dell'Arte\"."
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ],
+      "http://www.w3.org/2002/07/owl#disjointWith": [
+       "https://w3id.org/italia/onto/CLV/Address"
+      ],
+      "http://purl.org/dc/elements/1.1/description": [
+       "Una sede è sempre associata agli individui della classe \"Istituto e Luogo della Cultura\" attraverso la proprietà ha sede.\n\nUna sede è caratterizzata dalle seguenti proprietà:\n * ha indirizzo nel tempo: consente di associare una sede con un individuo della classe indirizzo nel tempo che fornisce la descrizione dell'indirizzo che varia nel tempo.;\n * ha punto di contatto: consente di associare una sede con un individuo che identifica un punto di contatto online;\n * ha copertura geografica: consente di associare la sede con la descrizione dell'area geografica\n* è sede di: la proprietà inversa di ha sede\n* ospita evento culturale: consente di associare una sede a un evento culturale ospitato in quel luogo fisico.\n\nIl seguente esempio in turle mostra una sede associata a un istituto e luogo della cultura:\n\n\n<pre>\nsite:Sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a       cis:Site , poiapit:PointOfInterest ;\n      rdfs:label \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIofficialName \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIID \"1\" ;\n      cis:siteAddress address:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      clvapit:hasSpatialCoverage        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/058091-(1992-04-04)> ;\n      cis:isSiteOf cissite:Biblioteca_nazionale_centrale ;\n      clvapit:hasGeometry geo_sede_biblioteca_nazionale ;\n      poiapit:hasPOICategory <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_2_recreation> , <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> .\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite  , ;poiapit:PointOfInterest ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma .\n\naddress:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a clvapit:Address ;\n      clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>  ;\n    clvapit:hasStreetToponym <https://w3id.org/italia/data/street-toponym/pippo> ;\n    clvapit:hasNumber <https://w3id.org/italia/data/civic-numbering/24> ;\n    clvapit:hasCity <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/18110-(2005-02-19)>  .\n\n\n<https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>\n     a clvapit:Identifier ;\n     clvapit:identifierType \"Progressivo nazionale accesso\"@it ;\n     l0:identifier \"1\"  .\n\n<https://w3id.org/italia/data/civic-numbering/24>\n    a clvapit:CivicNumbering ;\n    clvapit:streetNumber \"24\" .\n\n<https://w3id.org/italia/data/street-toponym/pippo> ;\n    a clvapit:StreetToponym ;\n    clvapit:officialStreetName \"PIPPO\"@it ;\n    clvapit:toponymQualifier \"VIA\"@it ;\n    clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/progressivo-nazionale-area/105382> , <https://w3id.org/italia/data/identifiers/cod-com/C228> , <https://w3id.org/italia/data/identifiers/codice-istat/098013> .\n\n</pre>",
+       "A site is always associated with an individual of the class 'Cultural Institute or Site' (CIS) by means of the object property hasSite.\n\nA site, which is a subclass of the PointOfInterest class of the POI ontology is additionally characterised by the following properties:\n\n * siteAddress (subproperty of hasAddress of the Location ontology) that allows associating the site with an address;\n * hasOnlineContactPoint that associates the site with an individual identifying an online contact point;\n * hasSpatialCoverage for relating the site to the description of its AdminUnitComponent (City, Country, District, Province, Region)';\n * isSiteOf that is the inverse property of hasSite.\n * hasSiteDescription for relating the site to its general description ;\n * hostsCulturalEvent for associating the site with a possible cultural event that hosts.\n\nThe following is an example of a Site and its association with a CIS\n\n<pre>\nsite:Sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a       cis:Site , poiapit:PointOfInterest ;\n      rdfs:label \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIofficialName \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIID \"1\" ;\n      cis:siteAddress address:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      clvapit:hasSpatialCoverage        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/058091-(1992-04-04)> ;\n      cis:isSiteOf cissite:Biblioteca_nazionale_centrale ;\n      clvapit:hasGeometry geo_sede_biblioteca_nazionale ;\n      poiapit:hasPOICategory <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_2_recreation> , <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> .\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite  , ;poiapit:PointOfInterest ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma .\n\naddress:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a clvapit:Address ;\n      clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>  ;\n    clvapit:hasStreetToponym <https://w3id.org/italia/data/street-toponym/pippo> ;\n    clvapit:hasNumber <https://w3id.org/italia/data/civic-numbering/24> ;\n    clvapit:hasCity <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/18110-(2005-02-19)>  .\n\n\n<https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>\n     a clvapit:Identifier ;\n     clvapit:identifierType \"Progressivo nazionale accesso\"@it ;\n     l0:identifier \"1\"  .\n\n<https://w3id.org/italia/data/civic-numbering/24>\n    a clvapit:CivicNumbering ;\n    clvapit:streetNumber \"24\" .\n\n<https://w3id.org/italia/data/street-toponym/pippo> ;\n    a clvapit:StreetToponym ;\n    clvapit:officialStreetName \"PIPPO\"@it ;\n    clvapit:toponymQualifier \"VIA\"@it ;\n    clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/progressivo-nazionale-area/105382> , <https://w3id.org/italia/data/identifiers/cod-com/C228> , <https://w3id.org/italia/data/identifiers/codice-istat/098013> .\n\n</pre>"
+      ]
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Sede di Bosco di San Francesco"
+    ],
+    "http://dati.beniculturali.it/cis/siteAddress": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Address/Indirizzo_della_sede_di_Bosco_di_San_Francesco_108135",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/CLV/Address"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Indirizzo della Sede di: Bosco di San Francesco"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasProvince": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Province/Perugia"
+      ],
+      "https://w3id.org/italia/onto/CLV/postCode": [
+       "06081"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasCity": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/City/Assisi"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasRegion": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Region/Umbria"
+      ],
+      "https://w3id.org/italia/onto/CLV/fullAddress": [
+       "Piazza Superiore di San Francesco - Assisi"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasStreetToponym": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/StreetToponym/108135"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasCountry": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Country/Italia"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/CLV/hasGeometry": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Geometry/Coordinate_geografiche_della_sede_di_Bosco_di_San_Francesco_108135",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/CLV/Geometry"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Coordinate geografiche della Sede di: Bosco di San Francesco"
+      ],
+      "https://w3id.org/italia/onto/CLV/lat": [
+       "43.074333"
+      ],
+      "https://w3id.org/italia/onto/CLV/long": [
+       "12.606879"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasGeometryType": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/GeometryType/Point"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/l0/name": [
+     "Sede di Bosco di San Francesco"
+    ]
+   }
+  ],
+  "http://dati.beniculturali.it/cis/institutionalCISName": [
+   "Bosco di San Francesco"
+  ],
+  "https://w3id.org/italia/onto/CLV/hasGeometry": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Geometry/Coordinate_geografiche_della_sede_di_Bosco_di_San_Francesco_108135",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/CLV/Geometry"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Coordinate geografiche della Sede di: Bosco di San Francesco"
+    ],
+    "https://w3id.org/italia/onto/CLV/lat": [
+     "43.074333"
+    ],
+    "https://w3id.org/italia/onto/CLV/long": [
+     "12.606879"
+    ],
+    "https://w3id.org/italia/onto/CLV/hasGeometryType": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/GeometryType/Point",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/CLV/GeometryType"
+      ]
+     }
+    ]
+   }
+  ],
+  "https://w3id.org/italia/onto/SM/hasOnlineContactPoint": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/OnlineContactPoint/-faiboscoassisi_fondoambiente_it-075_813157",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/SM/OnlineContactPoint"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Contatti di: Bosco di San Francesco"
+    ],
+    "https://w3id.org/italia/onto/SM/hasTelephone": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Telephone/075_813157",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/SM/Telephone"
+      ],
+      "https://w3id.org/italia/onto/SM/hasTelephoneType": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/031"
+      ],
+      "https://w3id.org/italia/onto/SM/telephoneNumber": [
+       "075 813157"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/SM/hasEmail": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Email/faiboscoassisi_fondoambiente_it",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/SM/Email"
+      ],
+      "https://w3id.org/italia/onto/SM/emailAddress": [
+       "mailto:faiboscoassisi@fondoambiente.it"
+      ],
+      "https://w3id.org/italia/onto/SM/hasEmailType": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/042"
+      ]
+     }
+    ]
+   }
+  ],
+  "https://w3id.org/italia/onto/l0/description": [
+   "Il  Bosco di San Francesco di Assisi  è uno splendido esempio di paesaggio rurale italiano di 64 ettari e oltre 800 anni di storia, un vero e proprio cammino interiore alla scoperta del messaggio di perfetta armonia tra Uomo e Creato che San Francesco insegnò al mondo. I visitatori possono percorrere lo stretto sentiero che, partendo dalla Basilica di San Francesco e passando per la Selva di San Francesco (di proprietà della Basilica Papale - Sacro Convento di San Francesco d’Assisi), attraversa terreni boschivi e campi coltivati, radure e oliveti. Giunti a fondovalle, si possono scoprire le testimonianze di un microcosmo abitato, a cavallo tra il XIII e XIV secolo, da monache benedettine che comprende una chiesa, un mulino, i resti di un ospedale e di un monastero  e, più avanti, un’antica torre-opificio dalla quale è possibile ammirare il “Terzo Paradiso”, straordinaria opera di Land Art di Michelangelo Pistoletto. \nDal 2008, l'area è di proprietà del FAI, che ne sta curando il restauro e ne assicura la fruizione."
+  ],
+  "https://w3id.org/italia/onto/l0/identifier": [
+   "DBUnico.108135"
+  ],
+  "https://w3id.org/italia/onto/AccessCondition/hasAccessCondition": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Booking/None",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/AccessCondition/Booking"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Ingresso libero"
+    ]
+   },
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/OpeningHoursSpecification/Chiusura_108135",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/AccessCondition/OpeningHoursSpecification"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Chiusura di: Bosco di San Francesco"
+    ],
+    "https://w3id.org/italia/onto/l0/description": [
+     "Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica"
+    ]
+   }
+  ],
+  "http://www.w3.org/2003/01/geo/wgs84_pos#long": [
+   "12.606879"
+  ],
+  "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
+   "43.074333"
+  ],
+  "http://purl.org/dc/elements/1.1/type": [
+   "Parco Archeologico"
+  ],
+  "http://xmlns.com/foaf/0.1/depiction": [
+   {
+    "@": "http://media.beniculturali.it/mibac/files/boards/388a5474724a15af0ace7a40ab3301de/Umbria/Perugia/Assisi,%20Bosco%20di%20San%20Francesco4.jpg"
+   }
+  ]
+ },
+ "DBUnico.100000": {
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+   {
+    "@": "http://dati.beniculturali.it/cis/CulturalInstituteOrSite",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "http://www.w3.org/2002/07/owl#Class",
+     "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+     {
+      "@": "http://dati.beniculturali.it/cis/CulturalEntity",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class",
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "http://www.w3.org/2002/07/owl#Thing",
+       "https://w3id.org/italia/onto/l0/Entity",
+       "nodeID://b12849"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Cultural Entity",
+       "Entità culturale"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "Class that provides a generalization of three classes; that is , cultural institute or site, collection and cultural heritage object. It does not correspond to a concept used typically in the cultural domain but it is used in order to model properties and property restrictions that are common to all the these three classes. The class will never be directly instanziated.",
+       "Classe che fornisce una generalizzazione per le tre classi di istituto e luogo della cultura,  collezione e oggetto culturale. Non corrisponde ad un concetto usato normalmente nel linguaggio del dominio, ma risponde all'esigenza di modellare proprietà e assiomi di property-restriction comuni ad ognuna di queste tre classi. La classe CulturalEntity non sarà mai istanziata direttamente"
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ]
+     },
+     "https://w3id.org/italia/onto/POI/PointOfInterest",
+     "https://w3id.org/italia/onto/l0/Agent",
+     "nodeID://b12073",
+     "nodeID://b12075",
+     "nodeID://b12076",
+     "nodeID://b12077",
+     "nodeID://b12083",
+     "nodeID://b12090",
+     "nodeID://b12091",
+     "nodeID://b12096",
+     "nodeID://b12097",
+     "nodeID://b12099",
+     "nodeID://b12100",
+     "nodeID://b12426",
+     "nodeID://b12766",
+     "nodeID://b12831",
+     "nodeID://b12833",
+     "nodeID://b12853",
+     "nodeID://b12854",
+     "nodeID://b12863",
+     "nodeID://b12871"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Cultural Institute or Site",
+     "Istituto e Luogo Della Cultura"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+     {
+      "@": "http://dati.beniculturali.it/cis/"
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+     "The class Cultural Institute or Site represents museums, libraries, archive holders, archaeologic areas and parks, monumental areas. The cultural institutes of sites that are owned by public bodies are meant to offer public services. The cultural institutes or sites that are owned by private subjects, and are open to the public, offer a public and societal service.",
+     "Sono istituti e luoghi della cultura i musei, le biblioteche e gli archivi, le aree e i parchi archeologici, i complessi monumentali. Gli istituti e luoghi e della cultura che appartengono a soggetti pubblici sono destinati alla pubblica fruizione ed espletano un servizio pubblico. Le strutture espositive e di consultazione nonché i luoghi della cultura che appartengono a soggetti privati e sono aperti al pubblico espletano un servizio privato di utilità sociale."
+    ],
+    "http://www.w3.org/2002/07/owl#versionInfo": [
+     "stabile",
+     "stable"
+    ],
+    "http://purl.org/dc/elements/1.1/description": [
+     "An example of usage of the class 'Cultural Institute or Site' is the following:\n\n<pre>\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite , poiapit:PointOfInterest ;\n      l0:description \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it\n  rdfs:comment \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it ;\n      rdfs:label \"Biblioteca nazionale centrale\"@it ;\n      cis:istitutionalCISName \"Biblioteca nazionale centrale\"@it ;\n      poiapit:POIofficialName Biblioteca nazionale centrale\"@it ;\n      poiapit:POIID \"29387\" ;\n     poiapit:POICategory  <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> ;\n      clvapit:hasGeometry geometry_Biblioteca_nazionale_centrale ;\n      cis:ISILIdentifier \"IT-RM0267\"^^xsd:string ;\n      acapit:hasAccessCondition\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_mercoledi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_lunedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_martedi> , <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_venerdi> ;\n      cis:hasCatalogue <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28topografico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28titoli%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28autore%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28sistematico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28soggetto%29> ;\n      cis:hasCollectionCultEnt collezioni:Patrimonio_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:hasCISNameInTime CISNameInTime:Biblioteca_Nazionale_Centrale ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:providesService service:Connessione_WI-FI , service:Visite_guidate , service:ala_per_la_didattica ;\n      owl:sameAs   <http://it.dbpedia.org/resource/Biblioteca_Nazionale_Centrale_di_Roma> .\n\ngeometry_Biblioteca_nazionale_centrale\n     a clvapit:Geometry , locn:Geometry ;\n      clvapit:lat \"AAA\" ;\n      clvapit:long \"BBB\" ;\n      clvapit:hasGeometryType  clvapit:Point .\n\n<http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi>\n     a acapit:AccessCondition , acapit:OpeningHoursSpecification ;\n     acapit:opens \"11:00\"^^xsd:time ;\n     acapit:closes \"18:00\"^^xsd:time ;\n     acapit:hasAdmissionType at:daily ;\n     ti:hasDayOfWeek  <https://w3id.org/italia/onto/TI/Thursday> .\n\nat:daily\n   a acapit:AdmissionType ;\n   l0:name \"daily\"@en , \"giornaliera\"@it ;\n   l0:description \"apertura prevista ogni giorno in determinate fasce orarie\"@it .\n\ncontactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma\n      a smapit:OnlineContactPoint ;\n      smapit:hasEmail email:email_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasTelephoneNumber phone:phone_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasWebSite website:web_Biblioteca_nazionale_centrale_di_roma .\n\nemail:email_Biblioteca_nazionale_centrale_di_roma\n     a smapit:Email ;\n     smapit:emailAddress \"mailto:XXX@YYY.it\"^^xsd:anyURI ;\n     smapit:hasEmailType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/042> ;\n      smapit:isEmailOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma .\n\nphone:phone_Biblioteca_nazionale_centrale_di_roma\n      a smapit:Telephone ;\n      smapit:telephoneNumber \"051 347397\" ;\n      smapit:hasTelephoneType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/032> ;\n      smapit:isTelephoneOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n\n\nwebsite:web_Biblioteca_nazionale_centrale_di_roma\n       a smapit:WebSite ;\n       smapit:URL \"https://example.itr^^xsd:anyURI\" ;\n       smapit:isWebiteOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n</pre>",
+     "Un esempio di utilizzo della classe \"Istituto e Luogo della Cultura\" è il seguente:\n\n<pre>\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite , poiapit:PointOfInterest ;\n      l0:description \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it\n  rdfs:comment \"\"\"La Biblioteca Nazionale Centrale di Roma fu inaugurata il 14 marzo 1876 in un'ala del\n      monumentale Palazzo cinquecentesco del Collegio Romano, sede dell'antica Bibliotheca Secreta o Major dei Gesuiti,\n      che costituì il nucleo originario della nuova istituzione, cui si aggiunsero i fondi manoscritti e a stampa di 69\n      biblioteche conventuali devolute al Regno d'Italia dopo la soppressione delle corporazioni religiose di Roma\n      nel 1873. Cento anni dopo la Biblioteca venne trasferita nella nuova sede, all'interno della zona archeologica del\n\t  Castro Pretorio, fra la Città universitaria e la Stazione Termini, realizzata su progetto degli architetti Massimo\n      Castellazzi, Tullio Dell'Anese e Annibale Vitellozzi.\"\"\"@it ;\n      rdfs:label \"Biblioteca nazionale centrale\"@it ;\n      cis:istitutionalCISName \"Biblioteca nazionale centrale\"@it ;\n      poiapit:POIofficialName Biblioteca nazionale centrale\"@it ;\n      poiapit:POIID \"29387\" ;\n     poiapit:POICategory  <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> ;\n      clvapit:hasGeometry geometry_Biblioteca_nazionale_centrale ;\n      cis:ISILIdentifier \"IT-RM0267\"^^xsd:string ;\n      acapit:hasAccessCondition\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_mercoledi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_lunedi> ,\n              <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_martedi> , <http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_venerdi> ;\n      cis:hasCatalogue <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28topografico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28titoli%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28autore%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28sistematico%29> , <http://dati.beniculturali.it/cis/resource/Catalogue/Catalogo_Generale_%28soggetto%29> ;\n      cis:hasCollectionCultEnt collezioni:Patrimonio_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:hasCISNameInTime CISNameInTime:Biblioteca_Nazionale_Centrale ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      cis:providesService service:Connessione_WI-FI , service:Visite_guidate , service:ala_per_la_didattica ;\n      owl:sameAs   <http://it.dbpedia.org/resource/Biblioteca_Nazionale_Centrale_di_Roma> .\n\ngeometry_Biblioteca_nazionale_centrale\n     a clvapit:Geometry , locn:Geometry ;\n      clvapit:lat \"AAA\" ;\n      clvapit:long \"BBB\" ;\n      clvapit:hasGeometryType  clvapit:Point .\n\n<http://dati.beniculturali.it/cis/resource/OpeningHoursSpecification/Orari_di_apertura_di_Biblioteca_nazionale_centrale_di_Roma_giovedi>\n     a acapit:AccessCondition , acapit:OpeningHoursSpecification ;\n     acapit:opens \"11:00\"^^xsd:time ;\n     acapit:closes \"18:00\"^^xsd:time ;\n     acapit:hasAdmissionType at:daily ;\n     ti:hasDayOfWeek  <https://w3id.org/italia/onto/TI/Thursday> .\n\nat:daily\n   a acapit:AdmissionType ;\n   l0:name \"daily\"@en , \"giornaliera\"@it ;\n   l0:description \"apertura prevista ogni giorno in determinate fasce orarie\"@it .\n\ncontactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma\n      a smapit:OnlineContactPoint ;\n      smapit:hasEmail email:email_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasTelephoneNumber phone:phone_Biblioteca_nazionale_centrale_di_roma ;\n      smapit:hasWebSite website:web_Biblioteca_nazionale_centrale_di_roma .\n\nemail:email_Biblioteca_nazionale_centrale_di_roma\n     a smapit:Email ;\n     smapit:emailAddress \"mailto:XXX@YYY.it\"^^xsd:anyURI ;\n     smapit:hasEmailType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/042> ;\n      smapit:isEmailOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma .\n\nphone:phone_Biblioteca_nazionale_centrale_di_roma\n      a smapit:Telephone ;\n      smapit:telephoneNumber \"051 347397\" ;\n      smapit:hasTelephoneType <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/032> ;\n      smapit:isTelephoneOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n\n\nwebsite:web_Biblioteca_nazionale_centrale_di_roma\n       a smapit:WebSite ;\n       smapit:URL \"https://example.itr^^xsd:anyURI\" ;\n       smapit:isWebiteOf contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma  .\n</pre>"
+    ]
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   "Museo civico aufidenate \"Antonio De Nino\""
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   "http://www.wikidata.org/entity/Q21552085"
+  ],
+  "http://dati.beniculturali.it/cis/hasCISNameInTime": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/CISNameInTime/100000",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     {
+      "@": "http://dati.beniculturali.it/cis/CISNameInTime",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "https://w3id.org/italia/onto/POI/NameInTime",
+       "https://w3id.org/italia/onto/l0/EventOrSituation",
+       "nodeID://b12098",
+       "nodeID://b12832",
+       "nodeID://b12845"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Cultural Site Name in Time",
+       "Nome Luogo Cultura Nel Tempo"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "Permits to represent a situation in which a name of the Cultural Institute or Site change in time.",
+       "Permette di rappresentare una situazione relativa alla denominazione di un istituto e luogo della cultura che cambia nel tempo."
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ],
+      "http://purl.org/dc/elements/1.1/description": [
+       "Un esempio di utilizzo della classe cis:CISNameInTime è il seguente:\n\n<pre>\n\ncissite:Museo_di_Capodimonte\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    l0:name \"Museo di Capodimonte\" ;\n    cis:institutionalCISName \"Museo di Capodimonte\" ;\n    cis:ISILIdentifier \"IT-EX0008\" ;\n    cis:hasCISNameInTime nit:Museo_di_Capodimonte ;\n    cis:hasSite site:Museo_di_Capodimonte .\n\nnit:Museo_di_Capodimonte\n    a cis:CISNameInTime ;\n    rdfs:label \"Denominazione nel tempo 'Museo di Capodimonte'\"@it ;\n    cis:institutionalCISName \"Museo di Capodimonte\"@it ;\n    cis:altCISName \"Museo Nazionale di Capodimonte\"@it ;\n    cis:isValidDuring ti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte  .\n\nti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte\n    a ti:TimeInterval ;\n    ti:startTime \"1957-01-01\"^^xsd:date .\n\n</pre>",
+       "An example of usage of the class cis:CISNameInTime is the following:\n\n<pre>\n\ncissite:Museo_di_Capodimonte\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    l0:name \"Museo di Capodimonte\" ;\n    cis:institutionalCISName \"Museo di Capodimonte\" ;\n    cis:ISILIdentifier \"IT-EX0008\" ;\n    cis:hasCISNameInTime nit:Museo_di_Capodimonte ;\n    cis:hasSite site:Museo_di_Capodimonte .\n\nnit:Museo_di_Capodimonte\n    a cis:CISNameInTime ;\n    rdfs:label \"Denominazione nel tempo 'Museo di Capodimonte'\"@it ;\n    cis:institutionalCISName \"Museo di Capodimonte\"@it ;\n    cis:altCISName \"Museo Nazionale di Capodimonte\"@it ;\n    cis:isValidDuring ti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte  .\n\nti:Intervallo_di_tempo_per_denominazione_nel_tempo_Museo_di_Capodimonte\n    a ti:TimeInterval ;\n    ti:startTime \"1957-01-01\"^^xsd:date .\n\n</pre>"
+      ]
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Denominazione nel tempo 'Museo civico aufidenate \"Antonio De Nino\"'"
+    ],
+    "http://dati.beniculturali.it/cis/institutionalCISName": [
+     "Museo civico aufidenate \"Antonio De Nino\""
+    ]
+   }
+  ],
+  "http://dati.beniculturali.it/cis/hasDiscipline": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/SubjectDiscipline/Contenuti_Editoriali",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     {
+      "@": "http://dati.beniculturali.it/cis/SubjectDiscipline",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class",
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "https://w3id.org/italia/onto/l0/Topic"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Categoria prevalente",
+       "Subject Discipline"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "It represents a a field of knowledge or human activity. This can be defined in a controlled vocabulary. Examples can be: Modern Art, Ancient History, Ethnografy, etc.",
+       "Rappresenta un certo ambito della conoscenza o dell'attività umana. Tale ambito è preferibilmente modellato mediante un vocabolario controllato. Esempi: arte contemporanea, storia antica, etnografia, ecc."
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ],
+      "http://purl.org/dc/elements/1.1/description": [
+       "Un esempio di utilizzo della classe cis:SubjectDiscipline è il seguente:\n<pre>\n\n<pre>\n\ncissite:Museo_archeologico_statale\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    rdfs:label \"Museo archeologico statale\" ;\n    cis:institutionalName\"Museo archeologico statale\" ;\n    cis:ISILIdentifier \"T-EX0010\" ;\n    cis:hasDiscipline <https://w3id.org/italia/controlled-vocabulary/classifications-for-culture/subject-disciplines/013-013> ;\n    cis:hasSite site:Museo_archeologico_statale .\n\n</pre>",
+       "An example of usage of the class cis:SubjectDiscipline is the following:\n\n<pre>\n\ncissite:Museo_archeologico_statale\n    a cis:CulturalInstituteOrSite, cis:Museum ;\n    rdfs:label \"Museo archeologico statale\" ;\n    cis:institutionalName\"Museo archeologico statale\" ;\n    cis:ISILIdentifier \"T-EX0010\" ;\n    cis:hasDiscipline <https://w3id.org/italia/controlled-vocabulary/classifications-for-culture/subject-disciplines/013-013> ;\n    cis:hasSite site:Museo_archeologico_statale .\n\n</pre>"
+      ],
+      "https://w3id.org/italia/onto/l0/controlledVocabulary": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-culture/subject-disciplines"
+      ]
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Contenuti Editoriali"
+    ],
+    "https://w3id.org/italia/onto/l0/name": [
+     "Contenuti Editoriali"
+    ]
+   }
+  ],
+  "http://dati.beniculturali.it/cis/hasSite": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Site/Sede_di_100000",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     {
+      "@": "http://dati.beniculturali.it/cis/Site",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "http://www.w3.org/2002/07/owl#Class",
+       "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+       "https://w3id.org/italia/onto/CLV/Feature",
+       "https://w3id.org/italia/onto/POI/PointOfInterest",
+       "https://w3id.org/italia/onto/l0/Location",
+       "nodeID://b12074",
+       "nodeID://b12092",
+       "nodeID://b12101",
+       "nodeID://b12767",
+       "nodeID://b12848",
+       "nodeID://b12864",
+       "nodeID://b12872"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Site",
+       "Sede"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+       "http://dati.beniculturali.it/cis/"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#comment": [
+       "It represents a georeferenced physical site related to the Cultural Institute or Site. A Cultural Institute or Site can be located in more than one physical site. For instance, a Site can be \"Palazzo Venezia\" which is the site of the \"Museum of Palazzo Venezia\" and of \"Library of Archaelogy and Art History\".",
+       "Rappresenta un luogo fisico georeferenziato relativo all'Istituto e luogo della Cultura. Un Istituto e Luogo della Cultura può avere più di un luogo fisico associato. Nell'ambito dell'Istituto Centrale per il Catalogo e la Documentazione (ICC)D) tale concetto rappresenta il contenitore fisico. Per esempio, un luogo fisico può essere \"Palazzo Venezia\" dove ha sede il \"Museo Nazionale di Palazzo Venezia\" o la \"Biblioteca di Archeologia e Storia dell'Arte\"."
+      ],
+      "http://www.w3.org/2002/07/owl#versionInfo": [
+       "stabile",
+       "stable"
+      ],
+      "http://www.w3.org/2002/07/owl#disjointWith": [
+       "https://w3id.org/italia/onto/CLV/Address"
+      ],
+      "http://purl.org/dc/elements/1.1/description": [
+       "Una sede è sempre associata agli individui della classe \"Istituto e Luogo della Cultura\" attraverso la proprietà ha sede.\n\nUna sede è caratterizzata dalle seguenti proprietà:\n * ha indirizzo nel tempo: consente di associare una sede con un individuo della classe indirizzo nel tempo che fornisce la descrizione dell'indirizzo che varia nel tempo.;\n * ha punto di contatto: consente di associare una sede con un individuo che identifica un punto di contatto online;\n * ha copertura geografica: consente di associare la sede con la descrizione dell'area geografica\n* è sede di: la proprietà inversa di ha sede\n* ospita evento culturale: consente di associare una sede a un evento culturale ospitato in quel luogo fisico.\n\nIl seguente esempio in turle mostra una sede associata a un istituto e luogo della cultura:\n\n\n<pre>\nsite:Sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a       cis:Site , poiapit:PointOfInterest ;\n      rdfs:label \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIofficialName \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIID \"1\" ;\n      cis:siteAddress address:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      clvapit:hasSpatialCoverage        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/058091-(1992-04-04)> ;\n      cis:isSiteOf cissite:Biblioteca_nazionale_centrale ;\n      clvapit:hasGeometry geo_sede_biblioteca_nazionale ;\n      poiapit:hasPOICategory <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_2_recreation> , <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> .\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite  , ;poiapit:PointOfInterest ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma .\n\naddress:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a clvapit:Address ;\n      clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>  ;\n    clvapit:hasStreetToponym <https://w3id.org/italia/data/street-toponym/pippo> ;\n    clvapit:hasNumber <https://w3id.org/italia/data/civic-numbering/24> ;\n    clvapit:hasCity <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/18110-(2005-02-19)>  .\n\n\n<https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>\n     a clvapit:Identifier ;\n     clvapit:identifierType \"Progressivo nazionale accesso\"@it ;\n     l0:identifier \"1\"  .\n\n<https://w3id.org/italia/data/civic-numbering/24>\n    a clvapit:CivicNumbering ;\n    clvapit:streetNumber \"24\" .\n\n<https://w3id.org/italia/data/street-toponym/pippo> ;\n    a clvapit:StreetToponym ;\n    clvapit:officialStreetName \"PIPPO\"@it ;\n    clvapit:toponymQualifier \"VIA\"@it ;\n    clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/progressivo-nazionale-area/105382> , <https://w3id.org/italia/data/identifiers/cod-com/C228> , <https://w3id.org/italia/data/identifiers/codice-istat/098013> .\n\n</pre>",
+       "A site is always associated with an individual of the class 'Cultural Institute or Site' (CIS) by means of the object property hasSite.\n\nA site, which is a subclass of the PointOfInterest class of the POI ontology is additionally characterised by the following properties:\n\n * siteAddress (subproperty of hasAddress of the Location ontology) that allows associating the site with an address;\n * hasOnlineContactPoint that associates the site with an individual identifying an online contact point;\n * hasSpatialCoverage for relating the site to the description of its AdminUnitComponent (City, Country, District, Province, Region)';\n * isSiteOf that is the inverse property of hasSite.\n * hasSiteDescription for relating the site to its general description ;\n * hostsCulturalEvent for associating the site with a possible cultural event that hosts.\n\nThe following is an example of a Site and its association with a CIS\n\n<pre>\nsite:Sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a       cis:Site , poiapit:PointOfInterest ;\n      rdfs:label \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIofficialName \"Sede Biblioteca nazionale centrale di Roma\"@it ;\n      poiapit:POIID \"1\" ;\n      cis:siteAddress address:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma ;\n      smapit:hasOnlineContactPoint contactPoint:Contatti_di_Biblioteca_nazionale_centrale_di_Roma ;\n      clvapit:hasSpatialCoverage        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/058091-(1992-04-04)> ;\n      cis:isSiteOf cissite:Biblioteca_nazionale_centrale ;\n      clvapit:hasGeometry geo_sede_biblioteca_nazionale ;\n      poiapit:hasPOICategory <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_2_recreation> , <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_6_travel> .\n\ncissite:Biblioteca_nazionale_centrale\n      a       cis:Library , cis:CulturalInstituteOrSite  , ;poiapit:PointOfInterest ;\n      cis:hasSite site:Sede_di_Biblioteca_nazionale_centrale_di_Roma .\n\naddress:Indirizzo_della_sede_di_Biblioteca_nazionale_centrale_di_Roma\n      a clvapit:Address ;\n      clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>  ;\n    clvapit:hasStreetToponym <https://w3id.org/italia/data/street-toponym/pippo> ;\n    clvapit:hasNumber <https://w3id.org/italia/data/civic-numbering/24> ;\n    clvapit:hasCity <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/18110-(2005-02-19)>  .\n\n\n<https://w3id.org/italia/data/identifiers/national-access-incremental-number/1>\n     a clvapit:Identifier ;\n     clvapit:identifierType \"Progressivo nazionale accesso\"@it ;\n     l0:identifier \"1\"  .\n\n<https://w3id.org/italia/data/civic-numbering/24>\n    a clvapit:CivicNumbering ;\n    clvapit:streetNumber \"24\" .\n\n<https://w3id.org/italia/data/street-toponym/pippo> ;\n    a clvapit:StreetToponym ;\n    clvapit:officialStreetName \"PIPPO\"@it ;\n    clvapit:toponymQualifier \"VIA\"@it ;\n    clvapit:hasIdentifier <https://w3id.org/italia/data/identifiers/progressivo-nazionale-area/105382> , <https://w3id.org/italia/data/identifiers/cod-com/C228> , <https://w3id.org/italia/data/identifiers/codice-istat/098013> .\n\n</pre>"
+      ]
+     }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Sede di Museo civico aufidenate \"Antonio De Nino\""
+    ],
+    "http://dati.beniculturali.it/cis/siteAddress": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Address/Indirizzo_della_sede_di_Museo_civico_aufidenate__Antonio_De_Nino__100000",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/CLV/Address"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Indirizzo della Sede di: Museo civico aufidenate \"Antonio De Nino\""
+      ],
+      "https://w3id.org/italia/onto/CLV/hasProvince": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Province/L_Aquila"
+      ],
+      "https://w3id.org/italia/onto/CLV/postCode": [
+       "67030"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasCity": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/City/Alfedena"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasRegion": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Region/Abruzzo"
+      ],
+      "https://w3id.org/italia/onto/CLV/fullAddress": [
+       "Viale Mansueto De Amicis - Alfedena"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasStreetToponym": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/StreetToponym/100000"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasCountry": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/Country/Italia"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/CLV/hasGeometry": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Geometry/Coordinate_geografiche_della_sede_di_Museo_civico_aufidenate__Antonio_De_Nino__100000",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/CLV/Geometry"
+      ],
+      "http://www.w3.org/2000/01/rdf-schema#label": [
+       "Coordinate geografiche della Sede di: Museo civico aufidenate \"Antonio De Nino\""
+      ],
+      "https://w3id.org/italia/onto/CLV/lat": [
+       "41.734238"
+      ],
+      "https://w3id.org/italia/onto/CLV/long": [
+       "14.032534"
+      ],
+      "https://w3id.org/italia/onto/CLV/hasGeometryType": [
+       "http://dati.beniculturali.it/mibact/luoghi/resource/GeometryType/Point"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/l0/name": [
+     "Sede di Museo civico aufidenate \"Antonio De Nino\""
+    ]
+   }
+  ],
+  "http://dati.beniculturali.it/cis/institutionalCISName": [
+   "Museo civico aufidenate \"Antonio De Nino\""
+  ],
+  "https://w3id.org/italia/onto/CLV/hasGeometry": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Geometry/Coordinate_geografiche_della_sede_di_Museo_civico_aufidenate__Antonio_De_Nino__100000",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/CLV/Geometry"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Coordinate geografiche della Sede di: Museo civico aufidenate \"Antonio De Nino\""
+    ],
+    "https://w3id.org/italia/onto/CLV/lat": [
+     "41.734238"
+    ],
+    "https://w3id.org/italia/onto/CLV/long": [
+     "14.032534"
+    ],
+    "https://w3id.org/italia/onto/CLV/hasGeometryType": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/GeometryType/Point",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/CLV/GeometryType"
+      ]
+     }
+    ]
+   }
+  ],
+  "https://w3id.org/italia/onto/SM/hasOnlineContactPoint": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/OnlineContactPoint/http___www_comune_alfedena_aq_it-protocollo_comune_alfedena_aq_it-0864_87114",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/SM/OnlineContactPoint"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Contatti di: Museo civico aufidenate \"Antonio De Nino\""
+    ],
+    "https://w3id.org/italia/onto/SM/hasWebSite": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/WebSite/http___www_comune_alfedena_aq_it",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/SM/WebSite"
+      ],
+      "https://w3id.org/italia/onto/SM/URL": [
+       "http://www.comune.alfedena.aq.it"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/SM/hasTelephone": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Telephone/0864_87114",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/SM/Telephone"
+      ],
+      "https://w3id.org/italia/onto/SM/hasTelephoneType": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/031"
+      ],
+      "https://w3id.org/italia/onto/SM/telephoneNumber": [
+       "0864 87114"
+      ]
+     }
+    ],
+    "https://w3id.org/italia/onto/SM/hasEmail": [
+     {
+      "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Email/protocollo_comune_alfedena_aq_it",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+       "https://w3id.org/italia/onto/SM/Email"
+      ],
+      "https://w3id.org/italia/onto/SM/emailAddress": [
+       "mailto:protocollo@comune.alfedena.aq.it"
+      ],
+      "https://w3id.org/italia/onto/SM/hasEmailType": [
+       "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/042"
+      ]
+     }
+    ]
+   }
+  ],
+  "https://w3id.org/italia/onto/l0/description": [
+   "Il museo, fondato nel 1897, conserva i reperti più importanti degli scavi effettuati nella necropoli sannita di Alfedena-Campo Consolino. Le campagne di scavo, avviate da Lucio Mariani alla fine del XIX secolo, hanno portato alla luce sepolture a inumazione dal VI al IV secolo a.C. e ricchi corredi funerari; di particolare interesse un cinturone in bronzo, una corazza sannitica a tre dischi e due kardiophylakes."
+  ],
+  "https://w3id.org/italia/onto/l0/identifier": [
+   "DBUnico.100000"
+  ],
+  "https://w3id.org/italia/onto/AccessCondition/hasAccessCondition": [
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/OpeningHoursSpecification/Chiusura_100000",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/AccessCondition/OpeningHoursSpecification"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Chiusura di: Museo civico aufidenate \"Antonio De Nino\""
+    ],
+    "https://w3id.org/italia/onto/l0/description": [
+     "Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica"
+    ]
+   },
+   {
+    "@": "http://dati.beniculturali.it/mibact/luoghi/resource/Booking/None",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+     "https://w3id.org/italia/onto/AccessCondition/Booking"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+     "Ingresso libero"
+    ]
+   }
+  ],
+  "http://www.w3.org/2003/01/geo/wgs84_pos#long": [
+   "14.032534"
+  ],
+  "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
+   "41.734238"
+  ],
+  "http://purl.org/dc/elements/1.1/type": [
+   "Museo, Galleria e/o raccolta"
+  ],
+  "http://xmlns.com/foaf/0.1/depiction": [
+   {
+    "@": "http://media.beniculturali.it/mibac/files/boards/388a5474724a15af0ace7a40ab3301de/museo%20civico2.JPG"
+   }
+  ]
+ }
+}
