@@ -1,0 +1,31 @@
+name: Eventi qui (ogni giorno)
+# 29/11/2026: aggiorna /eventi-qui.json, il file che accende il pulsante «Eventi qui» nelle schede di Places.
+# Legge i dati pubblici di Ach's Events (repository eventi-bologna) e scrive solo eventi-qui.json; poi la prova.
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eventi-qui
+  cancel-in-progress: false
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            sorgenti
+            eventi-qui.json
+            index.html
+      - run: python3 sorgenti/eventi_qui.py
+      - run: python3 sorgenti/prova_eventi_qui.py
+      - name: Salva se cambiato
+        run: |
+          if git diff --quiet -- eventi-qui.json; then echo "niente di nuovo"; exit 0; fi
+          git config user.name "places-bot"; git config user.email "places-bot@users.noreply.github.com"
+          git add eventi-qui.json
+          git commit -m "Eventi qui: aggiornato dai dati di Ach's Events"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

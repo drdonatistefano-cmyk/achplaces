@@ -1,0 +1,241 @@
+{
+ "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py.",
+ "Bologna|Palazzo d’Accursio": [
+  "torre-orologio"
+ ],
+ "Bologna|MAMbo – Museo d'Arte Moderna di Bologna": [
+  "mambo"
+ ],
+ "Bologna|CUBO Unipol in Porta Europa": [
+  "cubo-porta-europa"
+ ],
+ "Bologna|CUBO in Torre Unipol": [
+  "cubo-torre-unipol"
+ ],
+ "Bologna|MUBIT – Museo del Basket Italiano (PalaDozza)": [
+  "mubit"
+ ],
+ "Bologna|Biblioteca e Officina San Francesco": [
+  "biblioteca-san-francesco"
+ ],
+ "Bologna|Galleria Modernissimo": [
+  "galleria-modernissimo"
+ ],
+ "Bologna|Casa Carducci": [
+  "casa-carducci"
+ ],
+ "Bologna|Palazzo Fava": [
+  "palazzo-fava"
+ ],
+ "Bologna|Fondazione MAST": [
+  "fondazione-mast"
+ ],
+ "Bologna|Museo d'Arte Lercaro": [
+  "museo-lercaro"
+ ],
+ "Bologna|Palazzo Pallavicini": [
+  "palazzo-pallavicini"
+ ],
+ "Bologna|Palazzo Albergati": [
+  "palazzo-albergati"
+ ],
+ "Bologna|Palazzo Bentivoglio": [
+  "palazzo-bentivoglio"
+ ],
+ "Bologna|Museo Ottocento Bologna": [
+  "museo-ottocento-bologna"
+ ],
+ "Bologna|Galleria Wikiarte": [
+  "galleria-wikiarte"
+ ],
+ "Bologna|Galleria Studio G7": [
+  "studio-g7"
+ ],
+ "Bologna|OTTO Gallery": [
+  "otto-gallery"
+ ],
+ "Bologna|Millenium Gallery – Palazzo Gnudi": [
+  "millenium-gallery"
+ ],
+ "Bologna|Spazio e Immagini": [
+  "spazio-e-immagini"
+ ],
+ "Milano|Veneranda Biblioteca Ambrosiana": [
+  "milano-mi--biblioteca-e-pinacoteca-ambrosiana"
+ ],
+ "Milano|Palazzo Citterio": [
+  "milano-mi--palazzo-citterio"
+ ],
+ "Milano|PAC – Padiglione d'Arte Contemporanea": [
+  "milano-mi--pac-padiglione-d-arte-contemporanea"
+ ],
+ "Milano|Fondazione Luigi Rovati": [
+  "milano-mi--fondazione-luigi-rovati-museo-d-arte"
+ ],
+ "Milano|Fabbrica del Vapore": [
+  "milano-mi--fabbrica-del-vapore"
+ ],
+ "Milano|Cripta di San Sepolcro": [
+  "milano-mi--cripta-di-san-sepolcro"
+ ],
+ "Milano|Biblioteca Nazionale Braidense": [
+  "milano-mi--biblioteca-nazionale-braidense"
+ ],
+ "Milano|Centro Culturale di Milano": [
+  "milano-mi--centro-culturale-di-milano"
+ ],
+ "Milano|Galleria San Fedele": [
+  "milano-mi--galleria-san-fedele"
+ ],
+ "Milano|Casa Museo Spazio Tadini": [
+  "milano-mi--casa-museo-spazio-tadini"
+ ],
+ "Milano|Fondazione Luciana Matalon": [
+  "milano-mi--fondazione-luciana-matalon"
+ ],
+ "Milano|Leica Galerie Milano": [
+  "milano-mi--leica-galerie-milano"
+ ],
+ "Milano|Bottegantica": [
+  "milano-mi--bottegantica"
+ ],
+ "Milano|Tornabuoni Arte Milano": [
+  "milano-mi--tornabuoni-arte"
+ ],
+ "Milano|Lorenzelli Arte": [
+  "milano-mi--lorenzelli-arte"
+ ],
+ "Milano|Gió Marconi": [
+  "milano-mi--gi-marconi"
+ ],
+ "Milano|Galleria Monica De Cardenas": [
+  "milano-mi--galleria-monica-de-cardenas"
+ ],
+ "Milano|Cardi Gallery": [
+  "milano-mi--cardi-gallery"
+ ],
+ "Milano|Building Gallery": [
+  "milano-mi--building-gallery"
+ ],
+ "Milano|Building Box": [
+  "milano-mi--building-gallery"
+ ],
+ "Milano|Galleria M77": [
+  "milano-mi--galleria-m77"
+ ],
+ "Milano|Museo Nazionale di Fotografia": [
+  "cinisello-balsamo-mi--munaf-museo-nazionale-di-fotografia"
+ ],
+ "Ferrara|Piazza del Municipio": [
+  "ferrara-fe--palazzo-municipale"
+ ],
+ "Ferrara|Musei nazionali di Ferrara": [
+  "ferrara-fe--pinacoteca-nazionale-di-ferrara",
+  "ferrara-fe--museo-archeologico-nazionale-palazzo-cos",
+  "ferrara-fe--casa-romei"
+ ],
+ "Ferrara|Spazio Antonioni": [
+  "ferrara-fe--spazio-antonioni"
+ ],
+ "Ferrara|Palazzo Barbantini-Koch": [
+  "ferrara-fe--palazzo-barbantini-koch-la-galleria-bper"
+ ],
+ "Ferrara|Galleria del Carbone": [
+  "ferrara-fe--galleria-del-carbone"
+ ],
+ "Comacchio|Comacchio, centro storico": [
+  "comacchio-fe--centro-storico-canali-e-trepponti"
+ ],
+ "Modena|Palazzo dei Musei": [
+  "modena-mo--museo-civico-di-modena"
+ ],
+ "Firenze|Cattedrale dell’Immagine": [
+  "firenze-fi--cattedrale-dell-immagine-santo-stefano-a"
+ ],
+ "Firenze|Palazzo Corsini Suarez": [
+  "firenze-fi--palazzo-corsini-suarez"
+ ],
+ "Firenze|Palazzo Guadagni Strozzi Sacrati": [
+  "firenze-fi--palazzo-guadagni-strozzi-sacrati"
+ ],
+ "Firenze|Galleria Poggiali Firenze": [
+  "firenze-fi--galleria-poggiali"
+ ],
+ "Castelfiorentino|OPEN CAMBIO Centro Culturale": [
+  "castelfiorentino-fi--cambio-centro-culturale"
+ ],
+ "Modigliana|Pinacoteca Comunale": [
+  "modigliana-fc--pinacoteca-comunale-silvestro-lega"
+ ],
+ "Ravenna|Musei Byron e del Risorgimento": [
+  "ravenna-ra--musei-byron-e-del-risorgimento-palazzo-g"
+ ],
+ "Ravenna|Casa Museo Olindo Guerrini": [
+  "ravenna-ra--casa-museo-olindo-guerrini"
+ ],
+ "Ravenna|Biblioteca Oriani": [
+  "ravenna-ra--biblioteca-di-storia-contemporanea-alfre"
+ ],
+ "Ravenna|Torrione della Polveriera": [
+  "ravenna-ra--torrione-della-polveriera"
+ ],
+ "Ravenna|niArt Gallery": [
+  "ravenna-ra--niart-gallery"
+ ],
+ "Faenza|ISIA Faenza": [
+  "faenza-ra--isia-palazzo-mazzolani"
+ ],
+ "Soliera|Castello Campori": [
+  "soliera-mo--castello-campori"
+ ],
+ "Firenze|Sedi varie": [],
+ "Milano|Sedi varie": [],
+ "Ravenna|Bagno Mèr Amor": [],
+ "Milano|Camera di commercio di Milano": [],
+ "Milano|City Oval": [],
+ "Milano|Superstudio Più": [],
+ "Milano|Spazio Varesina 204": [],
+ "Sesto San Giovanni|MilanoSesto": [],
+ "Ferrara|Art Gallery by Hotel Annunziata": [],
+ "Ferrara|Laboratorio Aperto Ex Teatro Verdi": [],
+ "Firenze|Società Dante Alighieri": [],
+ "Bologna|Palazzo Pepoli – Museo della Storia di Bologna": [
+  "pepoli"
+ ],
+ "Bondeno|Museo Civico Archeologico": [
+  "bondeno-fe--casa-ariosto-e-museo-archeologico-g-ferr"
+ ],
+ "Cento|Pinacoteca Civica": [
+  "cento-fe--civica-pinacoteca-il-guercino"
+ ],
+ "Firenze|Museo della Moda e del Costume di Palazzo Pitti": [
+  "firenze-fi--palazzo-pitti"
+ ],
+ "Firenze|Palazzo Vecchio": [
+  "firenze-fi--museo-di-palazzo-vecchio"
+ ],
+ "Firenze|Galleria Il Ponte": [
+  "firenze-fi--galleria-il-ponte"
+ ],
+ "Forlì|Museo Civico San Domenico": [
+  "forli-fc--musei-san-domenico"
+ ],
+ "Milano|Triennale Milano": [
+  "milano-mi--triennale-di-milano"
+ ],
+ "Milano|MIC – Museo Interattivo del Cinema": [
+  "milano-mi--mic-museo-interattivo-del-cinema"
+ ],
+ "Milano|Museo della Permanente": [
+  "milano-mi--museo-della-permanente"
+ ],
+ "Milano|Fondazione Arnaldo Pomodoro": [
+  "milano-mi--fondazione-arnaldo-pomodoro"
+ ],
+ "Milano|Osservatorio Fondazione Prada": [
+  "milano-mi--osservatorio-fondazione-prada"
+ ],
+ "Carpi|Musei di Palazzo dei Pio - Sala dei Mori": [
+  "carpi-mo--palazzo-dei-pio"
+ ]
+}

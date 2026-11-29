@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""«Eventi qui» (29/11/2026, Stefano: «su Places un bottone dentro la scheda che riconduca direttamente agli eventi
+presenti per quel luogo»).
+
+Legge i dati pubblici di Achs Events (spettacoli e mostre di tutte le città), trova per ogni luogo di Events la scheda
+di Places che gli corrisponde e scrive /eventi-qui.json nella radice del sito:
+    {"<id della scheda>": [["<cartella città>", "<nome del luogo in Events>", <mostre>, <spettacoli>], ...], ...}
+Contano solo gli eventi in corso o futuri (fine >= oggi). La pagina di Places legge questo file all'avvio e, se la scheda
+aperta ci compare, mostra il pulsante «Eventi qui» che apre Events già filtrato su quel luogo
+(https://achevents.com/<città>/?luogo=<nome>&modo=m|s).
+
+Come si abbina un luogo di Events a una scheda:
+  1. data/eventi-luoghi.json, scritto a mano: "Comune|Luogo di Events": ["id", ...] (lista vuota = non ha una scheda);
+  2. altrimenti da solo, nello stesso comune: nome uguale (senza accenti, maiuscole, punteggiatura) oppure uno dei due nomi
+     è l'inizio dell'altro seguito da « e », « – », « - », « (» o «,» (es. «MAMbo» → «MAMbo e Museo Morandi»).
+I luoghi di Events senza scheda finiscono in fondo alla stampa, così si vede che cosa manca.
+
+Uso: python3 sorgenti/eventi_qui.py [--events CARTELLA] [--oggi AAAA-MM-GG] [--prova]
+  --events  cartella di una copia di eventi-bologna; senza, i file si leggono da GitHub (repository pubblico).
+  --prova   stampa soltanto, non scrive eventi-qui.json.
+"""
+import json, os, re, sys, glob, unicodedata, urllib.request, datetime
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+CASA = os.path.dirname(QUI)
+D = os.path.join(QUI, "data")
+RAW = "https://raw.githubusercontent.com/drdonatistefano-cmyk/eventi-bologna/main/"
+CITTA = ["", "milano", "ferrara", "firenze", "modena", "ravenna", "forli-cesena"]  # "" = Bologna (radice di Events)
+
+
+def arg(nome, val=None):
+    return sys.argv[sys.argv.index(nome) + 1] if nome in sys.argv else val
+
+
+def slugify(s):  # come build.py
+    s = s.lower().replace("'", "-").replace("à", "a").replace("è", "e").replace("é", "e").replace("ì", "i").replace("ò", "o").replace("ù", "u")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def n(s):
+    s = unicodedata.normalize("NFD", (s or "").lower().replace("’", "'"))
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def leggi_js(testo):
+    i = testo.index("=")
+    return json.loads(testo[i + 1:].rstrip().rstrip(";"))
+
+
+def carica(cartella, nome):
+    rel = (cartella + "/" if cartella else "") + nome
+    try:
+        if arg("--events"):
+            p = os.path.join(arg("--events"), rel)
+            if not os.path.exists(p):
+                return {}
+            return leggi_js(open(p, encoding="utf-8").read())
+        with urllib.request.urlopen(RAW + rel, timeout=60) as r:
+            return leggi_js(r.read().decode("utf-8"))
+    except Exception as e:
+        print(f"  (non letto {rel}: {e})")
+        return {}
+
+
+def schede():
+    """Indice per comune: {comune normalizzato: [(id, nomi normalizzati)]}."""
+    idx = {}
+    for f in glob.glob(os.path.join(D, "spec-*.txt")):
+        com = prov = None
+        for l in open(f, encoding="utf-8"):
+            if l.startswith("@ "):
+                c = [x.strip() for x in l[2:].split("|")]
+                com, prov = c[0], c[2]
+            elif l.startswith("- ") and com:
+                c = [x.strip() for x in l[2:].split(" | ")]
+                ex = c[8] if len(c) > 8 else ""
+                alt = re.search(r"(?:^| ; )nome=([^;]+)", ex)
+                pid = slugify(com) + "-" + prov.lower() + "--" + slugify(c[0])[:40]
+                idx.setdefault(n(com), []).append((pid, {n(c[0])} | ({n(alt.group(1))} if alt else set())))
+    t = open(os.path.join(D, "places-bologna.js"), encoding="utf-8").read()
+    for m in re.finditer(r'\{id:"([^"]+)",name:"([^"]+)"', t):
+        idx.setdefault("bologna", []).append((m.group(1), {n(m.group(2))}))
+    return idx
+
+
+SEP = (" e ", " ", "  ")
+
+
+def auto(luogo, cand):
+    v = n(luogo)
+    if len(v) < 4:
+        return []
+    uguali = [pid for pid, nomi in cand if v in nomi]
+    if uguali:
+        return uguali
+    out = []
+    for pid, nomi in cand:
+        for x in nomi:
+            corto, lungo = (v, x) if len(v) <= len(x) else (x, v)
+            if len(corto) >= 6 and lungo.startswith(corto + " ") and corto.count(" ") >= 0:
+                # «palazzo» da solo non basta: il pezzo corto deve avere almeno una parola oltre a quelle generiche
+                if set(corto.split()) - GENERICHE:
+                    out.append(pid)
+                    break
+    return out if len(out) == 1 else []
+
+
+GENERICHE = set("palazzo museo musei chiesa teatro galleria spazio sala casa villa piazza centro biblioteca castello parco "
+                "torre fondazione civico comunale nazionale di del della dei delle e la il lo le".split())
+
+
+def main():
+    oggi = arg("--oggi") or datetime.date.today().isoformat()
+    mano = json.load(open(os.path.join(D, "eventi-luoghi.json"), encoding="utf-8"))
+    mano = {k: v for k, v in mano.items() if not k.startswith("_")}
+    idx = schede()
+    tutti = {pid for v in idx.values() for pid, _ in v}
+    for k, v in mano.items():
+        for pid in v:
+            if pid not in tutti:
+                raise SystemExit(f"FERMO: in eventi-luoghi.json «{k}» punta a una scheda che non c'è: {pid}")
+    conta = {}  # (cartella, comune, luogo) -> [mostre, spettacoli]
+    for cart in CITTA:
+        md = carica(cart, "mostre.js").get("mostre", [])
+        ed = carica(cart, "eventi.js").get("eventi", [])
+        for m in md:
+            if (m.get("fine") or "") >= oggi and m.get("sede"):
+                conta.setdefault((cart, m.get("citta") or "", m["sede"].strip()), [0, 0])[0] += 1
+        for e in ed:
+            if (e.get("fino") or e.get("data") or "") >= oggi and e.get("luogo"):
+                conta.setdefault((cart, e.get("citta") or "", e["luogo"].strip()), [0, 0])[1] += 1
+    out, senza = {}, []
+    for (cart, com, luogo), (nm, ns) in sorted(conta.items()):
+        chiave = f"{com}|{luogo}"
+        if chiave in mano:
+            ids = mano[chiave]
+            if not ids:
+                continue  # luogo senza scheda per scelta (eventi-luoghi.json)
+        else:
+            ids = auto(luogo, idx.get(n(com), []))
+        if not ids:
+            senza.append((cart or "bologna", com, luogo, nm, ns))
+            continue
+        for pid in ids:
+            out.setdefault(pid, []).append([cart, luogo, nm, ns])
+    print(f"eventi qui: {sum(1 for _ in conta)} luoghi di Events con eventi da oggi ({oggi}); {len(out)} schede di Places con il pulsante")
+    mostre_senza = [s for s in senza if s[3]]
+    print(f"  luoghi con mostre senza scheda: {len(mostre_senza)}")
+    for s in mostre_senza:
+        print("   M", s)
+    if "--tutti" in sys.argv:
+        for s in senza:
+            if not s[3]:
+                print("   S", s)
+    if "--prova" not in sys.argv:
+        f = os.path.join(CASA, "eventi-qui.json")
+        open(f, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, separators=(",", ":"), sort_keys=True))
+        print("scritto", os.path.relpath(f, CASA), os.path.getsize(f), "byte")
+
+
+if __name__ == "__main__":
+    main()
