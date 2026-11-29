@@ -1,0 +1,32 @@
+name: Foto, giro largo (foto più vicina al punto OSM)
+# 29/11/2026 sera (Stefano: più foto). Per i luoghi di cui la nona ricerca ha il punto OSM ma non la foto: la foto libera di
+# Commons scattata più vicino (entro 40 m). Gira sul ramo claude/foto-cerca10, gratis; la guida non cambia finché le foto non
+# si controllano a vista e Stefano dice «pubblica».
+on:
+  push:
+    branches: [claude/foto-cerca10]
+    paths: ["sorgenti/foto/coda10.json", ".github/workflows/foto10.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: foto10
+  cancel-in-progress: false
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { gruppo: [0, 1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pillow
+      - name: Cerca
+        env: { MINUTI: '100', LARGO: '1', CODA: 'sorgenti/foto/coda10.json', OUT_FOTO: 'sorgenti/foto/r10/', RAMO: 'claude/foto-cerca10' }
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          python sorgenti/foto/actions_foto9.py ${{ matrix.gruppo }}

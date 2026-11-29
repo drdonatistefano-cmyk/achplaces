@@ -25,7 +25,7 @@ GRUPPI = [['piemonte', 'valle-d-aosta', 'liguria', 'sardegna'],
           ['puglia', 'basilicata', 'calabria', 'sicilia']]
 CODA = os.environ.get('CODA', 'sorgenti/foto/coda9.json')
 UA = {'User-Agent': "AchsPlacesGuide/0.5 (https://achplaces.com; guida turistica non commerciale) python-requests"}
-OUT = 'sorgenti/foto/r9/'; os.makedirs(OUT + 'img', exist_ok=True)
+OUT = os.environ.get('OUT_FOTO', 'sorgenti/foto/r9/'); os.makedirs(OUT + 'img', exist_ok=True)
 FM = OUT + f'meta-{G}.json'; FP = OUT + f'provati-{G}.json'; FC = OUT + f'coord-{G}.json'
 meta = json.load(open(FM)) if os.path.exists(FM) else {}
 provati = set(json.load(open(FP))) if os.path.exists(FP) else set()
@@ -224,7 +224,29 @@ def vicine(lat, lon, x):
     return sorted(fs, key=lambda f: bool(STORICHE.search(f)))[0] if fs else None
 
 
+# 29/11/2026 sera, giro «largo» (Stefano: più foto): per i luoghi di cui la nona ricerca ha trovato il punto OSM ma non la
+# foto, la foto di Commons scattata più vicino (entro LARGO_M metri), anche senza il nome del luogo nel titolo. Scarti come
+# sempre (stemmi, mappe, dipinti, cartoline, svg) e controllo a vista prima della guida. Si attiva con LARGO=1.
+LARGO_M = 40
+
+
+def vicina_largo(lat, lon):
+    r = get(CAPI, params={'action': 'query', 'format': 'json', 'list': 'geosearch', 'gscoord': f'{lat}|{lon}', 'gsradius': LARGO_M,
+                          'gsnamespace': 6, 'gslimit': 20, 'maxlag': 5})
+    gs = sorted((r.json().get('query', {}).get('geosearch', []) if r else []), key=lambda g: g.get('dist', 1e9))
+    for g in gs:
+        f = g['title'][5:]
+        if re.search(r'\.(jpe?g|png|webp)$', f, re.I) and not BRUTTI.search(f) and not STORICHE.search(f):
+            return f
+    return None
+
+
 def cerca(x, osm):
+    if os.environ.get('LARGO') and x.get('lat') is not None:
+        f = vicina_largo(x['lat'], x['lng'])
+        if f: x['file'] = f; x['via'] = 'commons-vicino-largo'
+        x['_osm'] = {'lat': x['lat'], 'lon': x['lng'], 'id': x.get('osm', '?')}
+        return
     o = abbina(x, osm)
     if not o: return
     x['_osm'] = o
@@ -307,11 +329,11 @@ if __name__ == '__main__':
     for x in coda:
         per_comune.setdefault(x['istat'], []).append(x)
     vie = collections.Counter(); ultimo = time.time(); n = 0
-    if not carica_osm():
+    if not os.environ.get('LARGO') and not carica_osm():
         print('file dei luoghi OSM vuoto o mancante: mi fermo', flush=True); sys.exit(1)
     for istat, luoghi in per_comune.items():
         if time.time() > LIM: break
-        osm = osm_vicino(luoghi[0].get('clat'), luoghi[0].get('clng'))
+        osm = [] if os.environ.get('LARGO') else osm_vicino(luoghi[0].get('clat'), luoghi[0].get('clng'))
         for x in luoghi:
             try: cerca(x, osm)
             except Exception as e: print('errore', x['p'], e, flush=True)

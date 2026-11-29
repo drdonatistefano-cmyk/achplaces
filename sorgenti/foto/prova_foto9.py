@@ -46,6 +46,12 @@ ok('foto vicina col nome del luogo', f9b.vicine(44.92, 10.12, dict(x0)) == 'Sora
 f9b.get = lambda url, **kw: R({'query': {'geosearch': [{'title': 'File:Piazza Garibaldi.jpg'}]}})
 ok('foto vicina senza il nome del luogo scartata', f9b.vicine(44.92, 10.12, dict(x0)) is None)
 ok('luogo dal nome generico: niente foto vicina', f9b.vicine(44.92, 10.12, dict(x0, n='Chiesa parrocchiale')) is None)
+# giro largo: la foto più vicina che non sia stemma, mappa o foto storica
+f9b.get = lambda url, **kw: R({'query': {'geosearch': [{'title': 'File:Stemma Vecchio.svg', 'dist': 3}, {'title': 'File:IMG 1234.jpg', 'dist': 12},
+                                                       {'title': 'File:Altra.jpg', 'dist': 30}]}})
+ok('giro largo: la più vicina utile', f9b.vicina_largo(44.92, 10.12) == 'IMG 1234.jpg')
+f9b.get = lambda url, **kw: R({'query': {'geosearch': [{'title': 'File:Mappa del borgo.jpg', 'dist': 5}]}})
+ok('giro largo: solo mappe, niente foto', f9b.vicina_largo(44.92, 10.12) is None)
 # estratto OSM locale (osmium export, GeoJSON una riga per luogo): punto, poligono, senza nome
 fo = os.path.join(tempfile.mkdtemp(), 'luoghi.geojsonseq')
 with open(fo, 'w') as f:
