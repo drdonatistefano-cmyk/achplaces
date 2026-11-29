@@ -249,6 +249,7 @@ def main():
                 time.sleep(5 + 5 * k)
 
     conta = collections.Counter()
+    cambiate_ora = []   # solo le pagine cambiate in questo giro: sono quelle da confermare
     nov.setdefault("senza_testo", [])
 
     def registra(u, letto):
@@ -267,6 +268,7 @@ def main():
             conta["prima lettura"] += 1      # la prima volta non è una novità: si conta e basta
         elif tipo:
             nov["cambiate"].append({"u": u, "tipo": tipo, "giorno": oggi}); conta[tipo] += 1
+            cambiate_ora.append({"u": u, "tipo": tipo})
         else:
             conta["uguali"] += 1
 
@@ -302,7 +304,7 @@ def main():
     # 29/11/2026 (rilettura di prova): alcune pagine cambiano da sole a ogni lettura (contatori, PDF rifatti, liste del
     # giorno). Ogni pagina che risulta cambiata si rilegge una seconda volta, alla fine: se è di nuovo diversa è
     # «instabile» (lista a parte, non è una novità); se è uguale alla prima lettura il cambiamento è vero.
-    da_confermare = [c for c in nov["cambiate"] if c["giorno"] == oggi and c["u"] in set(lav)]
+    da_confermare = list({c["u"]: c for c in cambiate_ora}.values())
     if da_confermare:
         print("conferma dei cambiamenti:", len(da_confermare), flush=True)
         nov.setdefault("instabili", [])

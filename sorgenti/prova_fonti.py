@@ -162,6 +162,18 @@ tipi = {x["u"].rsplit("/", 1)[1]: x["tipo"] for x in n2["cambiate"]}
 if tipi != {"a.html": "importante", "b.html": "testo", "d.html": "importante"}: male.append(f"secondo giro: cambiate {tipi}")
 if [u.rsplit("/", 1)[1] for u in n2.get("instabili", [])] != ["f.html"]: male.append(f"pagina che cambia da sola: instabili {n2.get('instabili')}")
 if sorted(u.rsplit("/", 1)[1] for u in n2["non_lette"]) != ["c.html", "e.html"]: male.append(f"secondo giro: non lette {n2['non_lette']}")
+# terzo giro lo stesso giorno, con --rileggi e niente di cambiato: nessuna conferma, contatori mai sotto zero
+import contextlib, io as _io
+sys.argv = ["sentinella.py", str(g), "--rileggi"]
+cwd = os.getcwd(); os.chdir(lavoro); buf = _io.StringIO()
+try:
+    with contextlib.redirect_stdout(buf):
+        S.main()
+finally:
+    os.chdir(cwd)
+if "conferma dei cambiamenti" in buf.getvalue() or ": -" in buf.getvalue().split("fine gruppo")[-1]:
+    if "conferma dei cambiamenti: 1" not in buf.getvalue():   # solo la pagina instabile può risultare di nuovo cambiata
+        male.append("terzo giro: conferma di pagine già controllate o contatori negativi: " + buf.getvalue().strip().splitlines()[-1])
 imp = json.load(open(os.path.join(lavoro, "out", f"impronte-{g}.json")))
 if imp.get(U[2], {}).get("t") is None: male.append("pagina sparita: impronta vecchia persa")
 if imp.get(U[4], {}).get("n", 0) < 10 or not imp.get(U[5], {}).get("i"): male.append("pagina anti-robot sostituita o pagina instabile non segnata")
