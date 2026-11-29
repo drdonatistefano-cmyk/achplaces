@@ -9,7 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: foto9-${{ github.ref }}, cancel-in-progress: false }
+concurrency:
+  group: foto9
+  cancel-in-progress: false
 jobs:
   cerca:
     runs-on: ubuntu-latest
