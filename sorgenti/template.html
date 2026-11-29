@@ -1666,7 +1666,7 @@ function openSheet(id,from){
   $("favsheet").onclick=e=>{favToggle(p.id);e.currentTarget.innerHTML=ic("heart",FAV.has(p.id))+`<span>${FAV.has(p.id)?"Salvato":"Salva"}</span>`;renderXtra();};
   $("copyaddr").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(p.address);b.innerHTML=ic("check")+"<span>Copiato</span>";b.classList.add("copied");}catch(err){b.innerHTML="<span>Copia non riuscita</span>";}};
 }
-window.APRI_LUOGO=(id,f)=>openSheet(id,f);window.NOME_COM=s=>{const c=COMUNI.find(x=>x.slug===s);return c?c.name:s};/*scheda*/
+window.APRI_LUOGO=(id,f)=>openSheet(id,f);window.CAT_SCHEDA=k=>{S.cat.clear();S.sub.clear();S.cat.add(k)};window.NOME_COM=s=>{const c=COMUNI.find(x=>x.slug===s);return c?c.name:s};/*scheda*/
 function closeSheet(){$("scrim").classList.remove("open");$("sheet").classList.remove("open");document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
 $("scrim").onclick=closeSheet;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sheet").classList.contains("open"))closeSheet();});
@@ -2146,7 +2146,7 @@ function apri(b,liv,k,n,ps,da){torna=da||null;var sub=(b.querySelector(".as")||{
  v.innerHTML='<div class="schb">'+h+'</div>';v.hidden=false;document.documentElement.style.overflow="hidden";
  v.querySelector("[data-vai]").onclick=function(x){x.preventDefault();torna=null;chiudi();b.click()};
  /* 29/11/2026 (Stefano: «fai in modo che si possa andare su cosa trovi»): un tocco apre i luoghi del gruppo con quella categoria */
- v.querySelectorAll("[data-cat]").forEach(function(q){q.onclick=function(){var c=q.getAttribute("data-cat");torna=null;chiudi();try{S.cat.clear();S.sub.clear();S.cat.add(c)}catch(x){}b.click()}});
+ v.querySelectorAll("[data-cat]").forEach(function(q){q.onclick=function(){var c=q.getAttribute("data-cat");torna=null;chiudi();if(window.CAT_SCHEDA)CAT_SCHEDA(c);b.click()}});
  v.querySelectorAll("[data-luogo]").forEach(function(q){q.onclick=function(){var id=q.getAttribute("data-luogo");torna=null;chiudi();if(window.APRI_LUOGO)APRI_LUOGO(id,b);else b.click()}});
  v.querySelector(".sx button").focus();
  /* 29/11/2026 (Stefano: «recuperiamo quello spazio per una descrizione e il link a Wikipedia»): l'inizio della voce di

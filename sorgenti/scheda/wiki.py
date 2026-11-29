@@ -62,7 +62,14 @@ def pulisci(t):
     t = re.sub(r"\s*\((?:AFI|IPA|pronuncia|listen|ascolta)[^()]*(?:\([^()]*\)[^()]*)*\)", "", t or "", flags=re.I)
     # inglese: pronuncia fra parentesi quadre e nomi in altre lingue «(Italian: …; Latin: …)»
     t = re.sub(r"\s*\[[^\[\]]*\]", "", t)
-    t = re.sub(r"\s*\((?:[^()]*\b(?:Italian|Latin|pronounced|dialect|local)\b[^()]*:[^()]*|[^()]*:\s*\[?[^()]*)\)", "", t)
+    # parentesi di pronuncia, anche annidate («( TUSS-ee-ə, TUSH-(ee-)ə, Italian:)»): dalla più interna, finché ce ne sono
+    PRON = re.compile(r"[əˈˌːʃʒθðŋɛɔʎɲ]|\b(?:Italian|Latin|pronounced|pronunciation|dialect|US also|UK also)\b|:\s*$|ee-|^[a-z-]{1,4}$")
+    while True:
+        n = re.sub(r"\s*\(([^()]*)\)", lambda m: "" if PRON.search(m.group(1)) or not m.group(1).strip(" ;,") else m.group(0), t)
+        if n == t:
+            break
+        t = n
+    t = re.sub(r"\s+([,.;])", r"\1", t)
     t = re.sub(r"\(\s*[;,]?\s*\)", "", t)
     t = re.sub(r"\s+", " ", t).strip()
     if len(t) <= MAX_TESTO:

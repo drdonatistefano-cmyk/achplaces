@@ -8,6 +8,8 @@ import wiki as W  # noqa: E402
 assert W.pulisci("Viterbo (AFI: /viˈtɛrbo/) è un comune italiano.") == "Viterbo è un comune italiano."
 assert W.pulisci("Viterbo (Italian: [viˈtɛrbo] ; Viterbese: Veterbe) is a city in Lazio.") == "Viterbo is a city in Lazio.", W.pulisci("Viterbo (Italian: [viˈtɛrbo] ; Viterbese: Veterbe) is a city in Lazio.")
 assert W.pulisci("La Romagna (Rumãgna in romagnolo) è una regione storica.") == "La Romagna (Rumãgna in romagnolo) è una regione storica."
+assert W.pulisci("Tuscia ( TUSS-ee-ə, TUSH-(ee-)ə, Italian: [ˈtuʃʃa]) is a historical region of central Italy.") == "Tuscia is a historical region of central Italy."
+assert W.pulisci("Lazio or Latium ( LAY-shee-əm, US also -shəm; from the original Italian name) is a region.") == "Lazio or Latium is a region."
 lungo = "Prima frase abbastanza lunga da contare davvero qualcosa nel testo della scheda. " * 12
 t = W.pulisci(lungo)
 assert len(t) <= W.MAX_TESTO and t.endswith("."), t

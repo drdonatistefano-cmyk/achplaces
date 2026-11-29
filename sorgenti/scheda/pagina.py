@@ -117,7 +117,7 @@ function apri(b,liv,k,n,ps,da){torna=da||null;var sub=(b.querySelector(".as")||{
  v.innerHTML='<div class="schb">'+h+'</div>';v.hidden=false;document.documentElement.style.overflow="hidden";
  v.querySelector("[data-vai]").onclick=function(x){x.preventDefault();torna=null;chiudi();b.click()};
  /* 29/11/2026 (Stefano: «fai in modo che si possa andare su cosa trovi»): un tocco apre i luoghi del gruppo con quella categoria */
- v.querySelectorAll("[data-cat]").forEach(function(q){q.onclick=function(){var c=q.getAttribute("data-cat");torna=null;chiudi();try{S.cat.clear();S.sub.clear();S.cat.add(c)}catch(x){}b.click()}});
+ v.querySelectorAll("[data-cat]").forEach(function(q){q.onclick=function(){var c=q.getAttribute("data-cat");torna=null;chiudi();if(window.CAT_SCHEDA)CAT_SCHEDA(c);b.click()}});
  v.querySelectorAll("[data-luogo]").forEach(function(q){q.onclick=function(){var id=q.getAttribute("data-luogo");torna=null;chiudi();if(window.APRI_LUOGO)APRI_LUOGO(id,b);else b.click()}});
  v.querySelector(".sx button").focus();
  /* 29/11/2026 (Stefano: «recuperiamo quello spazio per una descrizione e il link a Wikipedia»): l'inizio della voce di
@@ -154,6 +154,11 @@ for nome in ('sorgenti/template.html', 'index.html'):
     if 'window.APRI_LUOGO=' not in t:
         assert t.count('function closeSheet(){') == 1, nome
         t = t.replace('function closeSheet(){', 'window.APRI_LUOGO=(id,f)=>openSheet(id,f);window.NOME_COM=s=>{const c=COMUNI.find(x=>x.slug===s);return c?c.name:s};/*scheda*/\nfunction closeSheet(){')
+    # 29/11/2026: «Cosa trovi» della Scheda filtra per categoria; lo stato dei filtri (S) non è visibile da fuori, quindi un
+    # aggancio accanto ad APRI_LUOGO, dentro lo stesso blocco del programma della guida
+    if 'window.CAT_SCHEDA=' not in t:
+        assert t.count('window.APRI_LUOGO=(id,f)=>openSheet(id,f);') == 1, nome
+        t = t.replace('window.APRI_LUOGO=(id,f)=>openSheet(id,f);', 'window.APRI_LUOGO=(id,f)=>openSheet(id,f);window.CAT_SCHEDA=k=>{S.cat.clear();S.sub.clear();S.cat.add(k)};', 1)
     if AGG_B + AGG_A not in t:
         assert t.count(AGG_A) == 1, nome
         t = t.replace(AGG_A, AGG_B + AGG_A)
