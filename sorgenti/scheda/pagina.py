@@ -30,6 +30,7 @@ CSS = ('.asch{display:inline-flex;align-items:center;gap:5px;margin-top:8px;heig
        '.schb h3{font:700 24px/1.15 var(--head,var(--sans));letter-spacing:-.02em;margin:4px 50px 10px 0}'
        '.schb .sd{color:var(--mute);line-height:1.55;margin:0 0 10px}.schb .sw{color:var(--terra-ink);font-weight:600}'
        '.schb .sx{position:absolute;right:14px;top:12px}'
+       '.swt{margin:0 0 4px;line-height:1.55;color:var(--ink);font-size:15px}.swc{margin:0 0 8px;font-size:11.5px;color:var(--mute)}'
        '.schb .sx button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}'
        '.schr{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:8px 0 0;border:1px solid var(--line);border-radius:14px;'
        'text-decoration:none;color:var(--ink);background:var(--paper)}.schr:hover{border-color:var(--terra)}'
@@ -46,8 +47,8 @@ CSS = ('.asch{display:inline-flex;align-items:center;gap:5px;margin-top:8px;heig
        '.stop li+li{border-top:1px solid var(--line)}.stop button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;background:none;text-align:left;color:var(--ink);cursor:pointer;font:inherit}'
        '.stop button:hover{background:var(--bg)}.stop i{font-style:normal;font-size:20px;width:28px;text-align:center}.stop span{flex:1;min-width:0}'
        '.stop b{display:block;font-size:15px;line-height:1.25}.stop small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.stop em{font-style:normal;color:var(--mute);font-size:18px}'
-       '.scat{display:flex;flex-wrap:wrap;gap:6px}.scat span{padding:5px 10px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--g) 45%,var(--line));color:color-mix(in srgb,var(--g) 55%,#1A120C);font-weight:700;font-size:13px}'
-       '.scat b{color:var(--ink)}'
+       '.scat{display:flex;flex-wrap:wrap;gap:6px}.scat button{cursor:pointer;background:var(--paper);font-family:inherit;line-height:1.3;padding:5px 10px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--g) 45%,var(--line));color:color-mix(in srgb,var(--g) 55%,#1A120C);font-weight:700;font-size:13px}'
+       '.scat b{color:var(--ink)}.scat button:hover{background:color-mix(in srgb,var(--g) 12%,var(--paper))}.scat button:focus-visible{outline:3px solid #2F7A5C;outline-offset:2px}'
        '.scta{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;height:48px;border-radius:14px;background:var(--terra);color:var(--on,#fff);font-weight:700;font-size:15.5px;text-decoration:none}'
        '.scta:hover{filter:brightness(1.08)}'
        '.stls{display:grid;grid-template-columns:1fr 1fr;gap:8px}'
@@ -62,7 +63,7 @@ CSS = ('.asch{display:inline-flex;align-items:center;gap:5px;margin-top:8px;heig
        'color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px}.sdov a:hover{border-color:var(--terra)}.sdov b{color:var(--terra-ink)}'
        '.schc{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.schc a{padding:5px 10px;border-radius:999px;border:1px solid var(--line2);'
        'color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}.schc a:hover{border-color:var(--terra)}')
-JS = r'''(function(){var CAR=null,v=document.createElement("div");v.className="schv";v.hidden=true;v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","schtit");
+JS = r'''(function(){var CAR=null,WIKI={},v=document.createElement("div");v.className="schv";v.hidden=true;v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-labelledby","schtit");
 document.body.appendChild(v);var torna=null;v.addEventListener("click",function(e){if(e.target===v||e.target.closest(".sx"))chiudi()});
 addEventListener("keydown",function(e){if(e.key==="Escape"&&!v.hidden)chiudi()});
 function chiudi(){v.hidden=true;document.documentElement.style.overflow="";if(torna&&torna.focus)try{torna.focus()}catch(x){}}
@@ -102,21 +103,32 @@ function apri(b,liv,k,n,ps,da){torna=da||null;var sub=(b.querySelector(".as")||{
 ;
  var h='<div class="sx"><button type="button" aria-label="Chiudi">×</button></div>'
   +'<div class="sk">'+TIPO[liv]+(dove?' · <span>'+e(dove)+'</span>':'')+'</div><h3 id="schtit">'+e(n)+'</h3>'
-  +'<p class="sd">'+e(desc)+'</p><a class="swk" href="'+w+'" target="_blank" rel="noopener"><span aria-hidden="true">W</span>Storia e curiosità su Wikipedia <i aria-hidden="true">↗</i></a>'
-  +'<div class="sst"><div><b>'+nf(N)+'</b><small>'+(N===1?"luogo":"luoghi")+'</small></div><div><b>'+nf(gr)+'</b><small>gratis</small></div><div><b>'+nf(co)+'</b><small>se piove</small></div>'+(liv!=="c"?'<div><b>'+nf(nc)+'</b><small>'+(nc===1?"comune":"comuni")+'</small></div>':'')+'</div>'
+  +'<p class="sd">'+e(desc)+'</p><div id="swiki" data-noen></div><a class="swk" href="'+w+'" target="_blank" rel="noopener"><span aria-hidden="true">W</span>Storia e curiosità su Wikipedia <i aria-hidden="true">↗</i></a>'
+  /* 29/11/2026 (Stefano: «togli i numeri inutili… tutti quelli nei riquadri»): niente più riquadri luoghi/gratis/se piove/comuni */
   +((un||bo||ar)?'<div class="sbd">'+(un?'<span>🌍 Patrimonio UNESCO</span>':'')
    +(bo?'<span>🏘️ '+(liv==="c"?"Borgo più bello d'Italia":nf(bo)+(bo===1?" Borgo più bello":" Borghi più belli"))+'</span>':'')
    +(ar?'<span>🟠 '+(liv==="c"?"Bandiera arancione":nf(ar)+(ar===1?" Bandiera arancione":" Bandiere arancioni"))+'</span>':'')+'</div>':'')
   +(top.length?'<h4>Da non perdere</h4><ol class="stop">'+top.map(function(p){var g=(FVM.find(function(m){return m.k===FVG(p)[0]})||{});return '<li><button type="button" data-luogo="'+e(p.id)+'"><i aria-hidden="true">'+(g.e||"•")+'</i><span><b>'+e(p.name)+'</b><small>'+e((g.l||"")+(p.sub?" · "+p.sub:"")+(liv!=="c"?" · "+p.com:""))+'</small></span><em aria-hidden="true">›</em></button></li>'}).join("")+'</ol>':'')
-  +(cats.length>1?'<h4>Cosa trovi</h4><div class="scat">'+cats.map(function(x){return '<span style="--g:'+x[0].c+'">'+x[0].e+' '+x[0].l+' <b>'+nf(x[1])+'</b></span>'}).join("")+'</div>':'')
+  +(cats.length>1?'<h4>Cosa trovi</h4><div class="scat">'+cats.map(function(x){return '<button type="button" data-cat="'+e(x[0].k)+'" style="--g:'+x[0].c+'">'+x[0].e+' '+x[0].l+' <b>'+nf(x[1])+'</b></button>'}).join("")+'</div>':'')
   +(liv!=="c"&&ncom.length>1?'<h4>Dove andare</h4><div class="sdov">'+ncom.map(function(x){return '<a href="#'+e(x[0])+'">'+e(x[1])+' <b>'+nf(x[2])+'</b></a>'}).join("")+'</div>':'')
   +(liv==="c"?'<div id="svic"></div>':'')
   +'<a class="scta" href="#" data-vai="1">Vedi '+(N===1?"il luogo":"tutti i "+nf(N)+" luoghi")+' <i aria-hidden="true">›</i></a>'
   +'<h4>Da gustare e da fare</h4><div class="stls">'+tiles+'</div>';
  v.innerHTML='<div class="schb">'+h+'</div>';v.hidden=false;document.documentElement.style.overflow="hidden";
  v.querySelector("[data-vai]").onclick=function(x){x.preventDefault();torna=null;chiudi();b.click()};
+ /* 29/11/2026 (Stefano: «fai in modo che si possa andare su cosa trovi»): un tocco apre i luoghi del gruppo con quella categoria */
+ v.querySelectorAll("[data-cat]").forEach(function(q){q.onclick=function(){var c=q.getAttribute("data-cat");torna=null;chiudi();try{S.cat.clear();S.sub.clear();S.cat.add(c)}catch(x){}b.click()}});
  v.querySelectorAll("[data-luogo]").forEach(function(q){q.onclick=function(){var id=q.getAttribute("data-luogo");torna=null;chiudi();if(window.APRI_LUOGO)APRI_LUOGO(id,b);else b.click()}});
  v.querySelector(".sx button").focus();
+ /* 29/11/2026 (Stefano: «recuperiamo quello spazio per una descrizione e il link a Wikipedia»): l'inizio della voce di
+    Wikipedia (wiki/<sigla>.json per comuni e province, wiki/g.json per regioni e zone, scritti da sorgenti/scheda/wiki.py)
+    e il link diretto alla voce; senza voce resta il link di ricerca. Testo CC BY-SA, con la fonte. */
+ (function(){var f=(liv==="c"||liv==="v")?"wiki/"+pv.toLowerCase()+".json":"wiki/g.json";WIKI[f]=WIKI[f]||fetch(f).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});
+  WIKI[f].then(function(W){var x=liv==="c"?(W.c||{})[k]:liv==="v"?W.v:liv==="r"?(W.r||{})[k]:(W.z||{})[k],en=window.ACH_LANG==="en",box=v.querySelector("#swiki");
+   if(!x||!box)return;var ti=en?x[2]:x[0],tx=en?x[3]:x[1];if(!ti||!tx)return;
+   var u="https://"+(en?"en":"it")+".wikipedia.org/wiki/"+encodeURIComponent(ti.replace(/ /g,"_"));
+   box.innerHTML='<p class="swt">'+e(tx)+'</p><p class="swc">'+(en?"From Wikipedia, licence CC BY-SA":"Da Wikipedia, licenza CC BY-SA")+'</p>';
+   var a=v.querySelector(".swk");if(a)a.href=u})})();
  if(liv==="c"){(window.VIC||(window.VIC=fetch("vicini.json").then(function(r){return r.json()}))).then(function(V){var l=(V[k]||[]).slice(0,6),box=v.querySelector("#svic");if(!box||!l.length)return;
   box.innerHTML='<h4>Nei dintorni</h4><div class="sdov">'+l.map(function(x){var nm=window.NOME_COM?NOME_COM(x[0]):x[0];return '<a href="#'+e(x[0])+'">'+e(nm)+' <b>'+String(Math.round(x[1])).replace(".",",")+' km</b></a>'}).join("")+'</div>';
   box.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){torna=null;chiudi()})})}).catch(function(){})}
