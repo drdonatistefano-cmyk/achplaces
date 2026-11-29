@@ -98,7 +98,7 @@ def schede(sigla):
                 if m:
                     scartati[m.group(1)] = (com, m.group(2).strip())
             elif prov == sigla and riga.startswith("- "):
-                c = [x.strip() for x in riga[2:].split(" | ")]
+                c = [x.strip() for x in riga[2:].split("|")]   # come build.py
                 ex = c[8] if len(c) > 8 else ""
                 g = lambda k: (re.search(rf"(?:^| ; ){k}=([^;]+)", ex) or [None, ""])[1].strip()
                 out.append(dict(id=slugify(com) + "-" + sigla.lower() + "--" + slugify(c[0])[:40], nome=c[0], comune=com,
@@ -137,7 +137,7 @@ def main():
     S, scartati = schede(sigla)
     C = centri()
     comuni = sorted({s["comune"] for s in S})
-    percod = {s["mic"]: s for s in S if s["mic"]}
+    percod = {c: s for s in S for c in (s["mic"] or "").split()}   # una scheda può avere più codici
     import collections
     df = collections.Counter(w for s in S for w in parole(s["nome"]))   # solo i nomi: «Morandi» non è comune per Grizzana Morandi
     rare = lambda nome: {w for w in parole(nome) if df[w] <= 2}

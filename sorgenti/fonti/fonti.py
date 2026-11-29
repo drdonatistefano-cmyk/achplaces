@@ -81,7 +81,7 @@ def inventario():
                 if len(p) > 1 and p[1].strip().startswith("http"):
                     voci.append(dict(url=p[1].strip(), scheda="comune:" + cslug, nome=com, comune=com, prov=prov, campo="comune"))
             elif riga.startswith("- ") and com:
-                c = [x.strip() for x in riga[2:].split(" | ")]
+                c = [x.strip() for x in riga[2:].split("|")]   # come build.py
                 pid = cslug + "--" + slugify(c[0])[:40]
                 if len(c) <= 8:
                     continue
