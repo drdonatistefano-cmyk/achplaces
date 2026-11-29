@@ -144,6 +144,9 @@ CSS = (
     # con una scheda aperta i comandi fissi in basso (barra «Filtri», − +, «Azzera») non coprono i tasti della scheda (29/11)
     "html body:has(#sheet.open) :is(#nAm,.aggfl,#giu){opacity:0!important;pointer-events:none!important;transform:translate(-50%,160%)!important}"
     "html body:has(#sheet.open) .aggfl{transform:translateY(160%)!important}"
+    # la pillola «Azzera i filtri» in basso (#giu) finiva sotto la barra «Filtri» (Stefano 29/11 09:05, iPad): quando la barra
+    # c'è, la pillola non serve («Azzera i filtri» resta nel blocco fermo in alto)
+    "html body:has(#nAm.vis) #giu{display:none!important}"
     # piè di pagina
     "html footer.mini{border-top:0!important;color:var(--mute)!important}html footer.mini p{color:var(--mute)!important}"
     # chi ha chiesto meno movimento
