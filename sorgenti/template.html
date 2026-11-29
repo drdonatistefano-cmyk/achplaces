@@ -888,7 +888,9 @@ tocca il tasto Mappa, si scaricano in sottofondo la pagina della mappa e i suoi 
 Niente con «risparmio dati» attivo o rete 2G. Una volta sola per visita. */
 (function(){var fatto=0;function va(){if(fatto)return;fatto=1;try{var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;}catch(e){}
 fetch("manifest.json").then(function(r){return r.json()}).then(function(m){["filtri.html",m.mappa,m.mappan,m.mappax].forEach(function(u){if(u)fetch(u,{priority:"low"}).catch(function(){})})}).catch(function(){});}
-addEventListener("load",function(){setTimeout(function(){(window.requestIdleCallback||function(f){setTimeout(f,0)})(va)},3000)});
+/* 29/11/2026 (Stefano: «velocizza il sito»): il sottofondo parte solo dopo i colori delle foto (fotom), che servono alla Guida; prima si dividevano la rete e su un telefono lento le foto delle schede arrivavano circa 2,5 s dopo. Al massimo si aspetta 20 s. */
+function dopoFoto(n){var f=window.FOTOM_NOME,ok=!f||performance.getEntriesByType("resource").some(function(e){return e.name.indexOf(f)>=0});if(ok||n>20)(window.requestIdleCallback||function(g){setTimeout(g,0)})(va);else setTimeout(function(){dopoFoto(n+1)},1000)}
+addEventListener("load",function(){setTimeout(function(){dopoFoto(0)},3000)});
 addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("#nav-luoghi"))va()},{capture:true,passive:true});})();
 </script>
 <style>/* 17/11 (approvato da Stefano): grigi dei testi piccoli alla soglia di leggibilità, bordo della ricerca visibile, pulsanti delle schede alti 44 px sul telefono */
