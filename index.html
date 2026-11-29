@@ -2695,7 +2695,7 @@ function apri(b,liv,k,n,ps,da){torna=da||null;var sub=(b.querySelector(".as")||{
   +((un||bo||ar)?'<div class="sbd">'+(un?'<span>🌍 Patrimonio UNESCO</span>':'')
    +(bo?'<span>🏘️ '+(liv==="c"?"Borgo più bello d'Italia":nf(bo)+(bo===1?" Borgo più bello":" Borghi più belli"))+'</span>':'')
    +(ar?'<span>🟠 '+(liv==="c"?"Bandiera arancione":nf(ar)+(ar===1?" Bandiera arancione":" Bandiere arancioni"))+'</span>':'')+'</div>':'')
-  +(top.length?'<h4>Da non perdere</h4><ol class="stop">'+top.map(function(p){var g=(FVM.find(function(m){return m.k===FVG(p)[0]})||{});return '<li><button type="button" data-luogo="'+e(p.id)+'"><i aria-hidden="true">'+(g.e||"•")+'</i><span><b>'+e(p.name)+'</b><small>'+e((g.l||"")+(p.sub?" · "+p.sub:"")+(liv!=="c"?" · "+p.com:""))+'</small></span><em aria-hidden="true">›</em></button></li>'}).join("")+'</ol>':'')
+  +(top.length?'<h4>Da non perdere</h4><ol class="stop">'+top.map(function(p){var g=(FVM.find(function(m){return m.k===FVG(p)[0]})||{});return '<li><button type="button" data-luogo="'+e(p.id)+'"><i aria-hidden="true">'+(g.e||"•")+'</i><span><b>'+e(p.name)+'</b><small>'+e((g.l||"")+(p.sub&&p.sub!==g.l?" · "+p.sub:"")+(liv!=="c"?" · "+p.com:""))+'</small></span><em aria-hidden="true">›</em></button></li>'}).join("")+'</ol>':'')
   +(cats.length>1?'<h4>Cosa trovi</h4><div class="scat">'+cats.map(function(x){return '<button type="button" data-cat="'+e(x[0].k)+'" style="--g:'+x[0].c+'">'+x[0].e+' '+x[0].l+' <b>'+nf(x[1])+'</b></button>'}).join("")+'</div>':'')
   +(liv!=="c"&&ncom.length>1?'<h4>Dove andare</h4><div class="sdov">'+ncom.map(function(x){return '<a href="#'+e(x[0])+'">'+e(x[1])+' <b>'+nf(x[2])+'</b></a>'}).join("")+'</div>':'')
   +(liv==="c"?'<div id="svic"></div>':'')
