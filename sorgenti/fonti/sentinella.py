@@ -18,7 +18,7 @@ Non scrive mai nelle schede: le novità si guardano con  python3 sorgenti/fonti/
 Uso nel flusso:  python3 sorgenti/fonti/sentinella.py <gruppo 0-4> [--max N] [--rileggi]
 Prova senza rete:  sorgenti/prova_fonti.py (usa le funzioni con pagine finte).
 """
-import collections, datetime, json, os, subprocess, sys, threading, time
+import collections, datetime, json, os, re, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
@@ -51,10 +51,38 @@ def dividi(urls, g, n=GRUPPI):
     return [u for u in urls if gruppo[urlparse(u).hostname or ""] == g]
 
 
+STAMPA = re.compile(r"\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\D{0,12}\d{1,2}[:.]\d{2}|\b(stampat[oa]|generat[oa] il|printed|"
+                    r"data di stampa)\b|^\s*(pag(ina)?\.?|page)\s*\d+\s*(di|/|of)\s*\d+\s*$", re.I)
+
+
+def testo_pdf(contenuto):
+    """Righe di testo di un PDF, senza quelle con data e ora di stampa (29/11/2026: i PDF che i siti rifanno a ogni
+    richiesta, come le schede del catalogo dell'Emilia-Romagna, cambiano solo per quelle). None se non si legge."""
+    try:
+        import io, logging
+        logging.getLogger("pypdf").setLevel(logging.CRITICAL)   # niente avvisi sui PDF rotti nel registro
+        from pypdf import PdfReader
+        righe = []
+        for pg in PdfReader(io.BytesIO(contenuto)).pages[:40]:
+            for r in (pg.extract_text() or "").splitlines():
+                r = re.sub(r"\s+", " ", r).strip().lower()
+                if r and not STAMPA.search(r):
+                    righe.append(r)
+        return righe
+    except Exception:
+        return None
+
+
 def impronta_risposta(contenuto, tipo):
-    """Impronta da un contenuto scaricato (byte). Un PDF (orari, tariffe) si confronta per intero: ogni cambiamento conta."""
+    """Impronta da un contenuto scaricato (byte). Un PDF (orari, tariffe) si confronta sul testo, per intero: ogni
+    cambiamento del testo conta come importante. Se il testo non si estrae, sul file senza date e identificativi interni."""
     if "pdf" in (tipo or "").lower() or contenuto[:5] == b"%PDF-":
-        t = FO.h(contenuto.decode("latin-1"))
+        righe = testo_pdf(contenuto)
+        if righe:
+            t = FO.h("\n".join(righe))
+            return {"t": t, "k": [t[:8]], "n": len(righe), "p": 1}
+        grezzo = re.sub(rb"/(CreationDate|ModDate)\s*\([^)]*\)|/ID\s*\[[^\]]*\]|<xmp:[A-Za-z]*Date>[^<]*<", b"", contenuto)
+        t = FO.h(grezzo.decode("latin-1"))
         return {"t": t, "k": [t[:8]], "n": 1, "p": 1}
     for cod in ("utf-8", "latin-1"):
         try:
@@ -201,6 +229,12 @@ def main():
             return
         ult_salvo[0] = time.time()
         json.dump(vecchie, open(FI, "w"), sort_keys=True, separators=(",", ":"))
+        for k in ("non_lette", "senza_testo"):
+            nov[k] = list(dict.fromkeys(nov.get(k, [])))
+        viste = {}
+        for c in nov["cambiate"]:
+            viste[c["u"]] = c          # una pagina una volta sola: vale l'ultimo cambiamento
+        nov["cambiate"] = list(viste.values())
         json.dump(nov, open(FN, "w"), ensure_ascii=False, indent=0)
         if os.path.isdir("out/.git") or os.path.exists("out/.git"):
             sh = lambda *a: subprocess.run(["git", "-C", "out"] + list(a), capture_output=True, text=True)

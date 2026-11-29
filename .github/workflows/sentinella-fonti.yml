@@ -48,7 +48,7 @@ jobs:
         with: { python-version: '3.12' }
       - name: Programmi (con un browser vero per le pagine che si costruiscono nel browser)
         run: |
-          pip install -q requests playwright
+          pip install -q requests playwright pypdf
           python -m playwright install --with-deps chromium >/dev/null 2>&1 || echo "browser non installato: le pagine quasi vuote restano «senza testo»"
       - name: Leggi le pagine e confronta le impronte
         run: python sorgenti/fonti/sentinella.py ${{ matrix.gruppo }} ${{ github.event.inputs.max && format('--max {0}', github.event.inputs.max) || '' }} ${{ github.event.inputs.rileggi == 'true' && '--rileggi' || '' }}

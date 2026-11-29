@@ -55,9 +55,23 @@ for s, att in (("martedì-domenica 9-18 ultimo accesso mezz'ora prima", True), (
                ("ingresso gratuito la prima domenica del mese", True)):
     if bool(FO.CHIAVE.search(s)) != att: male.append(f"paragrafo su orari/prezzi riconosciuto male: «{s}»")
 if FO.confronta(None, a) != "letta": male.append("impronta: la prima lettura non risulta «letta»")
-p1 = S.impronta_risposta(b"%PDF-1.4 orari 9-18", "application/pdf")
-p2 = S.impronta_risposta(b"%PDF-1.4 orari 10-19", "application/pdf")
-if FO.confronta(p1, p2) != "importante": male.append("PDF cambiato non risulta «importante»")
+def pdf(righe):
+    import io
+    from reportlab.pdfgen import canvas
+    b = io.BytesIO(); c = canvas.Canvas(b)
+    for i, r in enumerate(righe):
+        c.drawString(50, 800 - 20 * i, r)
+    c.save(); return b.getvalue()
+st1 = pdf(["Scheda del bene: Rocca di Vignola", "Orari: sabato e domenica 10-18", "Stampato il 29/11/2026 15:12"])
+st2 = pdf(["Scheda del bene: Rocca di Vignola", "Orari: sabato e domenica 10-18", "Stampato il 29/11/2026 15:19"])
+st3 = pdf(["Scheda del bene: Rocca di Vignola", "Orari: sabato e domenica 9-19", "Stampato il 30/11/2026 08:00"])
+p1, p2, p3 = (S.impronta_risposta(x, "application/pdf") for x in (st1, st2, st3))
+if FO.confronta(p1, p2) is not None: male.append("PDF rifatto con un'altra ora di stampa risulta cambiato")
+if FO.confronta(p1, p3) != "importante": male.append("PDF con orari cambiati non risulta «importante»")
+if not (p1.get("p") and p1.get("n", 0) >= 2): male.append(f"testo del PDF non estratto: {p1}")
+g1 = S.impronta_risposta(b"%PDF-1.4 rotto /CreationDate (D:20261129) orari 9-18", "application/pdf")
+g2 = S.impronta_risposta(b"%PDF-1.4 rotto /CreationDate (D:20261130) orari 9-18", "application/pdf")
+if FO.confronta(g1, g2) is not None: male.append("PDF illeggibile: cambia solo la data di creazione ma risulta cambiato")
 
 # 3. aggiorna
 v, t = S.aggiorna({"t": "x", "k": [], "n": 1, "v": "2026-11-01", "d": "2026-10-01"}, None, "2026-11-29")
