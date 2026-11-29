@@ -1,35 +1,21 @@
-Proposte di correzione dei link di Places, controllo della settimana del 2026-11-23.
+Proposte di correzione dei link di Places, controllo della settimana del 2026-11-29.
 Spunta i gruppi da applicare: le correzioni vanno in `sorgenti/data/link_correzioni.json` e si vedono sul sito alla prossima costruzione di Places, dopo il «pubblica». Non spuntare = non cambia nulla.
 
-- [ ] **Pagine spostate nello stesso sito**: 23 <!-- gruppo:spostate -->
-  - https://www.comune.ala.tn.it/Vivere-il-comune/Luoghi/Chiesa-Parrocchiale-di-Santa-Maria-Assunta → https://www.comune.ala.tn.it/Vivere-il-Comune/Luoghi/Chiesa-Parrocchiale-di-Santa-Maria-Assunta
-  - https://www.comune.ala.tn.it/Vivere-il-comune/Luoghi/Santuario-di-San-Valentino → https://www.comune.ala.tn.it/Vivere-il-Comune/Luoghi/Santuario-di-San-Valentino
-  - https://www.comune.comiso.rg.it/teatro-naselli → https://www.comune.comiso.rg.it/vivere-il-comune/luoghi/teatro-naselli/
-  - https://www.comune.desenzano.brescia.it/Vivere-il-comune/Luoghi/Il-Parco-del-Risorgimento-la-torre-e-l-ossario-di-S.Martino → https://www.comune.desenzano.brescia.it/Vivere-il-Comune/Luoghi/Il-Parco-del-Risorgimento-la-torre-e-l-ossario-di-S.Martino
-  - https://www.comune.desenzano.brescia.it/Vivere-il-comune/Luoghi/Museo-Civico-Archeologico-G.-Rambotti → https://www.comune.desenzano.brescia.it/Vivere-il-Comune/Luoghi/Museo-Civico-Archeologico-G.-Rambotti
-  - https://www.comune.levico-terme.tn.it/Vivere-il-comune/Luoghi/Chiesetta-di-San-Biagio → https://www.comune.levico-terme.tn.it/Vivere-il-Comune/Luoghi/Chiesetta-di-San-Biagio
-  - https://www.comune.tenno.tn.it/Vivere-il-comune/Luoghi/Borgo-medioevale-di-Canale → https://www.comune.tenno.tn.it/Vivere-il-Comune/Luoghi/Borgo-medioevale-di-Canale
-  - https://www.fassa.com/it/servizi/la-sia-la-segheria-veneziana → https://www.fassa.com/it/punti-di-interesse/la-sia-la-segheria-veneziana
-  - https://www.fassa.com/it/servizi/mostra-su-pei-monti-a-guerreggiar-guerra-1914-1918 → https://www.fassa.com/it/punti-di-interesse/mostra-su-pei-monti-a-guerreggiar-guerra-1914-1918
-  - https://www.fassa.com/it/servizi/museo-1915-1918-dolomiten → https://www.fassa.com/it/punti-di-interesse/museo-1915-1918-dolomiten
-  - https://www.fassa.com/it/servizi/qc-terme-dolomiti → https://www.fassa.com/it/punti-di-interesse/qc-terme-dolomiti
-  - https://www.tiqets.com/it/attrazioni-roma-c71631/biglietti-per-case-romane-del-celio-biglietto-d-ingresso-p994802/ → https://www.tiqets.com/it/case-romane-del-celio-biglietti-l163268/
-  - … e altre 11 (elenco completo in `proposte-link.json` sul ramo «foto»)
-- [ ] **Pagine sparite (si tolgono; copia d'archivio se c'è)**: 107, 102 con copia d'archivio <!-- gruppo:sparite -->
-  - https://sabapaqte.cultura.gov.it/presentato-il-rendering-3d-della-villa-romana-le-muracche-a-tortoreto/ → si toglie
-  - https://www.basilicataturistica.it/en/turismi/the-regional-nature-reserve-of-calanchi-in-montalbano-ionico/ → https://web.archive.org/web/20210423150400/https://www.basilicataturistica.it/en/turismi/the-regional-nature-reserve-of-calanchi-in-montalbano-ionico/
-  - https://www.lombardiafacile.regione.lombardia.it/wps/portal/site/Lombardia-Facile/DettaglioRedazionale/turismo+in+lombardia/parchi+lombardi/red-riserva-pian-di-spagna-lfa → https://web.archive.org/web/20260514162900/https://www.lombardiafacile.regione.lombardia.it/wps/portal/site/Lombardia-Facile/DettaglioRedazionale/turismo+in+lombardia/parchi+lombardi/red-riserva-pian-di-spagna-lfa
-  - https://www.magnanirocca.it/en/come-arrivare-alla-fondazione-magnani-rocca/ → https://web.archive.org/web/20240228161507/https://www.magnanirocca.it/en/come-arrivare-alla-fondazione-magnani-rocca/
-  - https://www.museomuta.it/en/ → https://web.archive.org/web/20261024183821/https://www.museomuta.it/en/
-  - https://www.podeltatourism.it/en/experiences-1/comacchio-museum-pass → si toglie
-  - https://www.riservagenzana.it/ → https://web.archive.org/web/20260827225345/https://www.riservagenzana.it/
-  - https://www.riservagenzana.it/pagina.php?id=26 → https://web.archive.org/web/20240901125257/https://www.riservagenzana.it/pagina.php?id=26
-  - https://www.tiqets.com/it/attrazioni-sutri-c104711/biglietti-per-anfiteatro-romano-di-sutri-biglietto-d-ingresso-p1125499/ → si toglie
-  - https://www.touringclub.it/destinazioni/adro/vedere/211745-museo-della-seta-della-canapa-e-del-lino-marta-pozzobon-in-girotto → https://web.archive.org/web/20250809145056/https://www.touringclub.it/destinazioni/adro/vedere/211745-museo-della-seta-della-canapa-e-del-lino-marta-pozzobon-in-girotto
-  - https://www.touringclub.it/destinazioni/alessano/vedere/251140-mimac-museo-internazionale-mariano-darte-contemporanea → https://web.archive.org/web/20250625083229/https://www.touringclub.it/destinazioni/alessano/vedere/251140-mimac-museo-internazionale-mariano-darte-contemporanea
-  - https://www.touringclub.it/destinazioni/ascea/vedere/99468-antiquaria-dellacropoli-di-velia → https://web.archive.org/web/20250324131921/https://www.touringclub.it/destinazioni/ascea/vedere/99468-antiquaria-dellacropoli-di-velia
-  - … e altre 95 (elenco completo in `proposte-link.json` sul ramo «foto»)
+- [ ] **Pagine sparite (si tolgono; copia d'archivio se c'è)**: 365, 272 con copia d'archivio <!-- gruppo:sparite -->
+  - https://aqp.it/sites/default/files/2021-09/com%20AQP_riapertura%20Palazzo%2014%2009.pdf → https://web.archive.org/web/20260710082357/https://aqp.it/sites/default/files/2021-09/com%20AQP_riapertura%20Palazzo%2014%2009.pdf
+  - https://bm.bncrm.beniculturali.it/en/the-11-national-library-monuments/abbey-of-farfa/ → https://web.archive.org/web/20210511185659/http://bm.bncrm.beniculturali.it/en/the-11-national-library-monuments/abbey-of-farfa/
+  - https://bur.regione.veneto.it/BurvServices/pubblica/burvGalleryDettaglio.aspx?id=276 → si toglie
+  - https://complessopilotta.it/ → https://web.archive.org/web/20261104085323/https://complessopilotta.it/
+  - https://complessopilotta.it/en/opening-times/ → https://web.archive.org/web/20260124194634/https://complessopilotta.it/en/opening-times/
+  - https://complessopilotta.it/en/tickets-fares/ → https://web.archive.org/web/20250930012146/https://complessopilotta.it/en/tickets-fares/
+  - https://comune.amantea.cs.it/i-monumenti/ → https://web.archive.org/web/20250428115700/https://comune.amantea.cs.it/i-monumenti/
+  - https://comune.corleone.pa.it/canyon-e-cascata-delle-due-rocche/ → si toglie
+  - https://comune.corleone.pa.it/directory/le-rocche-di-corleone/ → https://web.archive.org/web/20250522123452/https://comune.corleone.pa.it/directory/le-rocche-di-corleone/
+  - https://comune.corleone.pa.it/la-storia/ → https://web.archive.org/web/20250522123131/https://comune.corleone.pa.it/la-storia/
+  - https://comune.filattiera.ms.it/vivere-il-comune/luoghi/comune-di-filattiera/ → https://web.archive.org/web/20251028201844/https://comune.filattiera.ms.it/vivere-il-comune/luoghi/comune-di-filattiera/
+  - https://comune.linguaglossa.ct.it/ente/la-chiesa-madre/ → https://web.archive.org/web/20231210093631/https://comune.linguaglossa.ct.it/ente/la-chiesa-madre/
+  - … e altre 353 (elenco completo in `proposte-link.json` sul ramo «foto»)
 
-Da guardare (non rispondono, nessuna proposta prima della seconda settimana): 388.
+Da guardare (non rispondono, nessuna proposta prima della seconda settimana): 0.
 
 _Scritto da `sorgenti/link/proposte.py`. Lo applica `sorgenti/link/applica.py` quando una casella è spuntata._
