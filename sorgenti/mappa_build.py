@@ -129,4 +129,7 @@ if os.path.isfile(os.path.join(HERE, 'mappa_carta.py')):
     subprocess.run([sys.executable, os.path.join(HERE, 'mappa_carta.py'), os.path.join(HERE, 'filtri.html'), 'places'], check=True)
 else:
     print("ATTENZIONE: manca mappa_carta.py accanto a mappa_build.py: filtri.html resta con la mappa disegnata")
+# 30/11/2026 sera (Stefano: «si vede la precedente per un momento … va a scatti»): il nuovo aspetto dal primo istante
+if os.path.isfile(os.path.join(HERE, 'mappa_veloce.py')):
+    subprocess.run([sys.executable, os.path.join(HERE, 'mappa_veloce.py'), os.path.join(HERE, 'filtri.html')], check=True)
 print('mappa:', nome, len(t) // 1024, 'KB +', nomen, len(tn) // 1024, 'KB,', len(C), 'comuni,', len(P), 'luoghi,', len(U), 'link')

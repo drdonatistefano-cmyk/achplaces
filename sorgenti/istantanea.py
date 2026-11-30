@@ -47,6 +47,11 @@ def mappa(pg, base):
     if "MAPPA_PRIMA" not in t:
         print("istantanea: la mappa non sa usare MAPPA_PRIMA, salto")
         return
+    # 30/11/2026 sera: con la carta di OpenStreetMap la vecchia Italia disegnata non va mostrata nemmeno per un attimo
+    # (Stefano: «quando metto su mappa si vede la precedente per un momento»)
+    if "CARTA_VERA" in t:
+        print("istantanea: la mappa usa la carta vera, niente istantanea della vecchia mappa")
+        return
     m = re.search(r'const NOME="(mappa\.[0-9a-f]+\.json)"', t)
     if not m or not os.path.exists(os.path.join(RADICE, m.group(1))):
         print("istantanea: file della mappa non trovato, salto")
