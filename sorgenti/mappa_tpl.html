@@ -316,7 +316,7 @@ html[data-t=carta] .gl{box-shadow:0 10px 30px rgba(60,40,20,.12)}
 <div id="gsscrim" class="off"></div>
 <aside id="gs" class="off" role="dialog" aria-modal="true" aria-labelledby="s-title"></aside>
 <script>/* 13/11/2026: prima che arrivino i dati, l'Italia con le bolle delle regioni si disegna da MAPPA_PRIMA (in testa alla pagina, la scrive sorgenti/istantanea.py); poi la mappa vera ridisegna lo stesso foglio */
-(function(){try{const D=window.MAPPA_PRIMA;if(!D||!D.R||!D.B)return;const map=document.getElementById('map'),layer=document.getElementById('layer'),cv=document.getElementById('cv');
+(function(){try{const D=window.MAPPA_PRIMA;if(!D||!D.R||!D.B||window.CARTA_VERA)return;const map=document.getElementById('map'),layer=document.getElementById('layer'),cv=document.getElementById('cv');
 let tk='carta';try{tk=localStorage.getItem('tema2')||'carta';}catch(e){}const TH=D.T[tk]||D.T.carta;if(!TH)return;
 if(TH.css){document.documentElement.dataset.t=tk;for(const [a,b] of Object.entries(TH.css))document.documentElement.style.setProperty(a,b);}
 if(innerWidth<700){for(const id of ['filt','veil']){const e=document.getElementById(id);if(e)e.classList.add('off');}const l=document.getElementById('list');if(l)l.style.transform=`translate3d(0,${Math.max(0,map.offsetHeight-18-l.offsetTop)}px,0)`;}
@@ -453,8 +453,8 @@ function completo(){clearTimeout(timer);R={cx:S.cx,cy:S.cy,k:S.k};
   GR=keep;LEV=lev;
   const g=cx2;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W+2*MG,H+2*MG);
   g.save();g.translate(MG-v.x0*z,MG-v.y0*z);g.scale(z,z);g.lineJoin='round';
-  g.fillStyle=TH.land;g.strokeStyle=TH.edge;g.lineWidth=1.1/z;for(const p of PR){g.fill(p);}for(const p of PR)g.stroke(p);
-  if(lev){g.strokeStyle=TH.prov;g.lineWidth=.7/z;for(const p of PV)g.stroke(p);}
+  if(!window.CARTA_VERA){g.fillStyle=TH.land;g.strokeStyle=TH.edge;g.lineWidth=1.1/z;for(const p of PR){g.fill(p);}for(const p of PR)g.stroke(p);}
+  if(lev&&!window.CARTA_VERA){g.strokeStyle=TH.prov;g.lineWidth=.7/z;for(const p of PV)g.stroke(p);}
   g.restore();
   g.textAlign='center';g.textBaseline='middle';const HF=TH.fill.replace(/[\d.]+\)$/,'0.08)');
   const CW=W+2*MG,CH=H+2*MG;
@@ -467,7 +467,7 @@ function completo(){clearTimeout(timer);R={cx:S.cx,cy:S.cy,k:S.k};
     if(o.many&&lev===2)o.lab=C[o.cs[0]].n+' e dintorni';
     const lab=lev===0?(W<700?false:r>21):lev===1?(S.k>3.4&&r>15):(!o.many&&(S.k>14||o.n>10));
     if(lab){const LB=window.ENL?ENL(o.lab):o.lab;g.font='700 11px Inter,sans-serif';g.lineWidth=3;g.strokeStyle=TH.halo;g.strokeText(LB,x,y+r+13);g.fillStyle=TH.lab;g.fillText(LB,x,y+r+13);}};
-  const BORDO=[];for(let i=keep.length-1;i>=0;i--){const o=keep[i];if(dentro(o))bolla(o);else BORDO.push(o);}
+  const BORDO=[];if(!window.CARTA_VERA)for(let i=keep.length-1;i>=0;i--){const o=keep[i];if(dentro(o))bolla(o);else BORDO.push(o);}
   if(S.pin){const x=(S.pin[0]-v.x0)*z+MG,y=(S.pin[1]-v.y0)*z+MG;g.beginPath();g.arc(x,y,13,0,6.2832);g.fillStyle='rgba(255,184,107,.25)';g.fill();g.beginPath();g.arc(x,y,7,0,6.2832);g.fillStyle='#FFB86B';g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();}
   layer.style.transform='';
   const gen=++GEN;requestAnimationFrame(()=>setTimeout(()=>{if(gen!==GEN)return;
@@ -529,7 +529,7 @@ const fine=e=>{ptr.delete(e.pointerId);if(ptr.size===1){const [a]=[...ptr.values
     setTimeout(()=>trascinato=false,0);}};
 map.addEventListener('pointerup',fine);map.addEventListener('pointercancel',fine);
 let wacc=0,wpt=null,wraf=0;
-map.addEventListener('mousemove',e=>{if(drag)return;const [px,py]=pt(e);map.style.cursor=GR.some(q=>{const dx=q.px-px,dy=q.py-py;return dx*dx+dy*dy<=q.r*q.r;})?'pointer':'';});
+map.addEventListener('mousemove',e=>{if(drag||window.CARTA_VERA)return;const [px,py]=pt(e);map.style.cursor=GR.some(q=>{const dx=q.px-px,dy=q.py-py;return dx*dx+dy*dy<=q.r*q.r;})?'pointer':'';});
 map.addEventListener('wheel',e=>{e.preventDefault();wacc+=e.deltaY*(e.ctrlKey?6:1);wpt=pt(e);if(wraf)return;wraf=requestAnimationFrame(()=>{wraf=0;const f=Math.exp(-wacc*.0018);wacc=0;zoomAt(f,wpt[0],wpt[1]);});},{passive:false});
 map.addEventListener('dblclick',e=>{const p=pt(e),v=vista();vai(v.x0+p[0]/v.z,v.y0+p[1]/v.z,S.k*2);});
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
