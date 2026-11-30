@@ -122,4 +122,11 @@ M['mappa'] = nome; M['mappan'] = nomen; M['mappax'] = nomex
 json.dump(M, open(os.path.join(HERE, 'manifest.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 tpl = open(os.path.join(HERE, 'mappa_tpl.html')).read()
 open(os.path.join(HERE, 'filtri.html'), 'w').write(tpl.replace('/*MAPPA*/', json.dumps(nome)).replace('/*MAPPAN*/', json.dumps(nomen)).replace('/*MAPPAX*/', json.dumps(nomex)).replace('__MAPPA_NOME__', nome).replace('__MAPPAN_NOME__', nomen))
+# 30/11/2026 («Pubblica» di Stefano): mappa come Events, carta di OpenStreetMap (mappa_carta.py, copia gemella di
+# ristoranti-archivio/guida_trasparente/mappa_carta.py; i file della carta stanno in lib/mappa del sito)
+import subprocess, sys
+if os.path.isfile(os.path.join(HERE, 'mappa_carta.py')):
+    subprocess.run([sys.executable, os.path.join(HERE, 'mappa_carta.py'), os.path.join(HERE, 'filtri.html'), 'places'], check=True)
+else:
+    print("ATTENZIONE: manca mappa_carta.py accanto a mappa_build.py: filtri.html resta con la mappa disegnata")
 print('mappa:', nome, len(t) // 1024, 'KB +', nomen, len(tn) // 1024, 'KB,', len(C), 'comuni,', len(P), 'luoghi,', len(U), 'link')
