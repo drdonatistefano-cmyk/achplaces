@@ -1,3 +1,54 @@
 {
- "voci": []
+ "voci": [
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Bologna|Labs Contemporary Art",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-01",
+   "vedi": "https://achevents.com/?luogo=Labs%20Contemporary%20Art&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Comacchio|Viale Ugo Bassi sino al Bagno Paradiso",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-01",
+   "vedi": "https://achevents.com/ferrara/?luogo=Viale%20Ugo%20Bassi%20sino%20al%20Bagno%20Paradiso&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Firenze|Complesso Monumentale degli Angeli",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-01",
+   "vedi": "https://achevents.com/firenze/?luogo=Complesso%20Monumentale%20degli%20Angeli&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Milano|Cinema Anteo",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-01",
+   "vedi": "https://achevents.com/milano/?luogo=Cinema%20Anteo&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Milano|Gruppo Gattinoni",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-01",
+   "vedi": "https://achevents.com/milano/?luogo=Gruppo%20Gattinoni&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  }
+ ]
 }
