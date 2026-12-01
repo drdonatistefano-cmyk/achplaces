@@ -2014,6 +2014,11 @@ window.__T={S,update:()=>update(),setComune:x=>setComune(x),det:pr=>caricaDet(pr
 window.addEventListener("hashchange",()=>route(true));
 await PAUSA();
 route(true);
+/* 1/12/2026 (Stefano: presentare la guida «già filtrata per sottocategoria» a università e istituzioni): la guida si apre
+   con i filtri scritti nell'indirizzo, es. /?cat=arch&tipo=Nuragici&tipo=Romani oppure /?cat=musei&tipo=Archeologici.
+   Valgono solo categorie e tipi che esistono; tutto il resto si ignora. Va DOPO route(): setComune() azzera i filtri. */
+(function(){try{const u=new URLSearchParams(location.search),k=u.get("cat");if(!k||!FVMM[k])return;S.cat.add(k);for(const t of u.getAll("tipo"))if(FVMM[k].s[t])S.sub.add(k+"|"+t);update();}catch(e){}})();
+
 </script>
 <button class="giu via" id="giu" type="button" hidden data-goatcounter-click="filtri/azzera-places" data-goatcounter-title="Azzera i filtri (in fondo)">✕ Azzera i filtri <span class="n">0</span></button>
 <script src="/installa.js" data-colore="#2f7a5b" data-icona="/icona-192.png" data-sw="" defer></script>
