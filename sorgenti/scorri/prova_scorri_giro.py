@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Giro di prova del prototipo «Scorri» di Places (MODELLO-SCORRI 5.4): apre scorri/index.html in un browser vero su
+telefono, iPad e PC, tocca le parti principali e cerca errori JavaScript, «undefined», «NaN», «null» e link vuoti.
+Salva le foto in /tmp/scorri-*.png.
+
+Uso: avviare prima un server nella cartella di achplaces (python3 -m http.server 8765), poi
+     python3 sorgenti/scorri/prova_scorri_giro.py [URL]
+"""
+import asyncio
+import json
+import sys
+
+from playwright.async_api import async_playwright
+
+import mimetypes
+import pathlib
+RADICE = pathlib.Path(__file__).resolve().parent.parent.parent
+# senza argomento il browser legge i file dalla cartella di achplaces (nessun server): http://prova.locale/…
+URL = sys.argv[1] if len(sys.argv) > 1 else "http://prova.locale/scorri/index.html"
+
+
+async def dal_disco(route):
+    u = route.request.url
+    if not u.startswith("http://prova.locale/"):
+        if "tile.openstreetmap.org" in u:
+            return await route.fulfill(status=204, body=b"")
+        return await route.continue_()
+    rel = u.split("http://prova.locale/", 1)[1].split("?")[0].split("#")[0] or "index.html"
+    f = RADICE / rel
+    if f.is_dir():
+        f = f / "index.html"
+    if not f.exists():
+        return await route.fulfill(status=404, body=b"")
+    await route.fulfill(status=200, body=f.read_bytes(), content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
+MISURE = {"telefono": (390, 844), "ipad": (820, 1180), "pc": (1440, 900)}
+SPIE = r"/\bundefined\b|\bNaN\b|\bnull\b/"
+
+
+async def giro(b, nome, w, h, errori):
+    pg = await b.new_page(viewport={"width": w, "height": h})
+    if URL.startswith("http://prova.locale/"):
+        await pg.route("**/*", dal_disco)
+    pg.on("pageerror", lambda e: errori.append(f"{nome}: errore JS {e}"))
+    pg.on("console", lambda m: errori.append(f"{nome}: console {m.text}") if m.type == "error" and "favicon" not in m.text and "404" not in m.text else None)
+    # le foto mancanti si tolgono da sole (onerror); gli altri 404 sono errori
+    pg.on("response", lambda r: errori.append(f"{nome}: 404 {r.url}") if r.status == 404 and "/f/" not in r.url else None)
+    await pg.goto(URL)
+    await pg.wait_for_function("window.SCORRI&&window.SCORRI.V0&&window.SCORRI.V0()", timeout=40000)
+    await pg.wait_for_timeout(2500)
+
+    async def spia(dove):
+        t = await pg.evaluate(f"()=>{{const m=document.body.innerText.match({SPIE});return m?m[0]:''}}")
+        if t:
+            errori.append(f"{nome} {dove}: scritta «{t}» nella pagina")
+        vuoti = await pg.evaluate("()=>[...document.querySelectorAll('a[href]')].filter(a=>!a.getAttribute('href')||a.getAttribute('href')==='#').length")
+        if vuoti:
+            errori.append(f"{nome} {dove}: {vuoti} link vuoti")
+
+    await spia("elenco")
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-1-elenco.png")
+    # ogni categoria: il numero della linguetta deve essere quello dell'elenco
+    tabs = await pg.evaluate("()=>[...document.querySelectorAll('#sezioni button')].length")
+    for i in range(tabs):
+        await pg.click(f"#sezioni button >> nth={i}")
+        await pg.wait_for_timeout(250)
+        r = await pg.evaluate("()=>{const b=document.querySelector('#sezioni button.on'),n=(b.querySelector('small')||{}).textContent||'0';return [b.textContent,+n.replace(/\\./g,''),SCORRI.lista().length]}")
+        if r[1] != r[2]:
+            errori.append(f"{nome}: la linguetta {r[0]!r} dice {r[1]} ma l'elenco ne ha {r[2]}")
+        await spia(f"categoria {r[0]}")
+    await pg.click("#sezioni button >> nth=0")
+    # scorrimento
+    await pg.click("#avvia")
+    await pg.wait_for_timeout(1200)
+    await spia("scorri")
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-2-scorri.png")
+    await pg.keyboard.press("ArrowDown")
+    await pg.wait_for_timeout(700)
+    await pg.keyboard.press("Escape")
+    # dentro il comune
+    await pg.click(".voce .vl >> nth=0")
+    await pg.wait_for_timeout(1500)
+    await spia("comune")
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-3-comune.png")
+    await pg.click("#lind")
+    # filtri
+    await pg.click(".filtrib")
+    await pg.wait_for_timeout(400)
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-4-filtri.png")
+    await pg.keyboard.press("Escape")
+    # zona: una provincia e tutta la guida
+    await pg.click("#zonab")
+    await pg.wait_for_timeout(300)
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-5-zona.png")
+    await pg.keyboard.press("Escape")
+    await pg.evaluate("SCORRI.cambiaZona('provincia-fi')")
+    await pg.wait_for_timeout(800)
+    await spia("Firenze")
+    await pg.evaluate("SCORRI.cambiaZona('tutti')")
+    await pg.wait_for_timeout(1500)
+    await spia("tutta la guida")
+    # mappa, che resta ferma cambiando categoria
+    await pg.evaluate("SCORRI.cambiaZona('bologna-bo')")
+    await pg.click("nav.basso button[data-v=mappa]")
+    await pg.wait_for_timeout(2500)
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-6-mappa.png")
+    c1 = await pg.evaluate("()=>document.querySelector('.leaflet-map-pane').style.transform")
+    await pg.click("#sezioni button >> nth=3")
+    await pg.wait_for_timeout(800)
+    c2 = await pg.evaluate("()=>document.querySelector('.leaflet-map-pane').style.transform")
+    if c1 != c2:
+        errori.append(f"{nome}: la mappa si è spostata cambiando categoria")
+    await pg.click("nav.basso button[data-v=comuni]")
+    await pg.wait_for_timeout(500)
+    await spia("comuni")
+    await pg.click("nav.basso button[data-v=cerca]")
+    await pg.fill("#q", "castello")
+    await pg.wait_for_timeout(600)
+    await spia("cerca")
+    await pg.close()
+
+
+async def main():
+    errori = []
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for nome, (w, h) in MISURE.items():
+            await giro(b, nome, w, h, errori)
+        await b.close()
+    for e in errori:
+        print("KO", e)
+    print(f"giro di prova: {len(errori)} problemi su {len(MISURE)} misure")
+    return 1 if errori else 0
+
+
+if __name__ == "__main__":
+    sys.exit(asyncio.run(main()))
