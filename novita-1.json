@@ -3,11 +3,6 @@
 "giorno": "2026-12-02",
 "cambiate": [
 {
-"u": "https://comune.acri.cs.it/it/sezione/cultura-e-turismo/page/acri-terra-di-santi-di-poeti-e-di-pastori",
-"tipo": "testo",
-"giorno": "2026-12-02"
-},
-{
 "u": "https://finestresullarte.info/en/news/bologna-the-two-towers-square-will-be-closed-for-a-few-years",
 "tipo": "importante",
 "giorno": "2026-12-02"
@@ -1586,8 +1581,17 @@
 "https://www.parmawelcome.it/it/scheda/esplora-il-territorio/musei-e-luoghi-di-interesse/musei/museo-di-storia-e-civilta/",
 "https://www.vinilavalle.it/",
 "https://www.visitlmr.it/en/pois/cultural-heritage/museo-della-seta",
-"https://www.visitlmr.it/it/esperienze/montiglio-monferrato-walking-tour"
+"https://www.visitlmr.it/it/esperienze/montiglio-monferrato-walking-tour",
+"https://yesmilano-test.ecaas.comune.milano.it/en/see-and-do/itineraries/house-museums",
+"https://yesmilano-test.ecaas.comune.milano.it/en/see-and-do/venues/fabbrica-del-vapore",
+"https://yesmilano-test.ecaas.comune.milano.it/en/see-and-do/venues/fondazione-luigi-rovati-art-museum",
+"https://yesmilano-test.ecaas.comune.milano.it/en/see-and-do/venues/galleria-arte-moderna"
 ],
-"senza_testo": [],
-"instabili": []
+"senza_testo": [
+"https://www.cardigallery.com/",
+"https://www.comune.rora.to.it/Luoghi"
+],
+"instabili": [
+"https://comune.acri.cs.it/it/sezione/cultura-e-turismo/page/acri-terra-di-santi-di-poeti-e-di-pastori"
+]
 }
