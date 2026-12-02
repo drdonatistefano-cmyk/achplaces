@@ -38,26 +38,6 @@
 "giorno": "2026-12-02"
 },
 {
-"u": "https://www.dreizinnen.com/en/indulgence-relaxation/cultural-offers",
-"tipo": "testo",
-"giorno": "2026-12-02"
-},
-{
-"u": "https://www.dreizinnen.com/en/indulgence-relaxation/cultural-offers/churches-chapels",
-"tipo": "testo",
-"giorno": "2026-12-02"
-},
-{
-"u": "https://www.dreizinnen.com/en/region/villages/innichen-san-candido",
-"tipo": "testo",
-"giorno": "2026-12-02"
-},
-{
-"u": "https://www.dreizinnen.com/en/region/villages/sexten-sesto",
-"tipo": "testo",
-"giorno": "2026-12-02"
-},
-{
 "u": "https://www.sardegnaturismo.it/en/explore/cannigione",
 "tipo": "testo",
 "giorno": "2026-12-02"
@@ -445,6 +425,26 @@
 {
 "u": "https://www.veneto.eu/it/node/1056",
 "tipo": "importante",
+"giorno": "2026-12-02"
+},
+{
+"u": "https://www.visitfiemme.it/en/activity/cima-cauriol-a-symbol-of-the-first-world-war_9702",
+"tipo": "testo",
+"giorno": "2026-12-02"
+},
+{
+"u": "https://www.visitfiemme.it/en/activity/open-air-museum_9842",
+"tipo": "testo",
+"giorno": "2026-12-02"
+},
+{
+"u": "https://www.visitfiemme.it/en/activity/the-fluvial-park-along-the-avisio_9641",
+"tipo": "testo",
+"giorno": "2026-12-02"
+},
+{
+"u": "https://www.visitfiemme.it/en/info/the-geological-museum-of-the-dolomites_5546",
+"tipo": "testo",
 "giorno": "2026-12-02"
 }
 ],
@@ -879,8 +879,27 @@
 "https://www.villamonastero.eu/en/la-villa_en/",
 "https://www.villamonastero.eu/wp-content/uploads/2024/12/itinerario-1.pdf",
 "https://www.visitbergamo.net/en/?p=80501",
-"https://www.visitbergamo.net/en/object-details/6076-andrea-bonicelli-mining-park/"
+"https://www.visitbergamo.net/en/object-details/6076-andrea-bonicelli-mining-park/",
+"https://www.visitbergamo.net/en/object-details/6110-gandino-basilica-museum-–-section-nati/",
+"https://www.visitbergamo.net/en/object-details/8040-%D0%B1%D0%B0%D0%B7%D0%B8%D0%BB%D0%B8%D0%BA%D0%B0-%D1%81%D0%B0%D0%BD-%D0%BC%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BE-/",
+"https://www.visitbergamo.net/it/dettagli-oggetto/8325-parra-oppidum-degli-orobi/",
+"https://www.visitbergamo.net/it/dettagli-oggetto/944-museo-del-presepio/",
+"https://www.visitbergamo.net/rfile/ORG9jc0RvY3VtZW50O2ZpbGU7MjQ2O2RlZmF1bHQ%3D___0cfab983.pdf",
+"https://www.visitemilia.com/eventi/20011/reggio-emilia-teatro-valli-stagione-concerti",
+"https://www.visitemilia.com/itinerari/andare-per-cupole-a-piacenza/",
+"https://www2.comune.roccadipapa.rm.it/pagina/itinerari"
 ],
-"senza_testo": [],
-"instabili": []
+"senza_testo": [
+"https://www.comune.atella.pz.it/schedaluogo/16",
+"https://www.comune.genzano.pz.it/schedaLuogo/30",
+"https://www.comune.genzano.pz.it/schedaLuogo/39",
+"https://www.comune.prunetto.cn.it/Dettaglionews?IDNews=343182",
+"https://www.comune.trino.vc.it/Luoghi"
+],
+"instabili": [
+"https://www.dreizinnen.com/en/indulgence-relaxation/cultural-offers",
+"https://www.dreizinnen.com/en/indulgence-relaxation/cultural-offers/churches-chapels",
+"https://www.dreizinnen.com/en/region/villages/innichen-san-candido",
+"https://www.dreizinnen.com/en/region/villages/sexten-sesto"
+]
 }
