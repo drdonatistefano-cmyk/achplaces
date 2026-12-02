@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f1ea">
+<title>Ach's Places · Scorri (prototipo)</title>
+<link rel="stylesheet" href="../lib/mappa/leaflet.css">
+<!-- 3/12/2026. Stefano 00:18: «Vedi le regole per fare il nuovo prototipo su events e procedi al prototipo».
+     Regole: coordinamento/MODELLO-SCORRI.md (ristoranti-archivio), punto 4.1 Places. Partenza: scorri/index.html di Events v14
+     (eventi-bologna, ramo claude/events-scorri, 31ea56c). Pagina GENERATA da sorgenti/scorri/costruisci.py + modello.html:
+     le regole della guida (categorie, filtri, zone, dati) sono copiate tali e quali dall'index.html di Places. -->
+<style>
+:root{
+ --bg:#f4f1ea;--paper:#fffdf9;--ink:#1f2420;--mute:#6c7068;--faint:#9fa39a;--line:#e2ddd2;
+ --terra:#3a6a48;--terra-soft:#e8efe6;--terra-ink:#2e5a3b;
+ --c-arch:#a0603a;--c-storia:#8a7356;--c-sacro:#4f5fb0;--c-musei:#7d4f9a;--c-natura:#3f7a4c;--c-locale:#2a7f7a;
+ --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+ --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+ --alto:150px;--basso:64px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* ---------- testata ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.riga1{display:flex;align-items:center;gap:8px;padding:8px 12px 4px}
+.marchio{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--terra-ink);white-space:nowrap}
+.marchio .sig{width:34px;height:34px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
+.marchio i{font-style:normal;color:var(--terra)}
+.zonab{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#fff;background:var(--terra);border-radius:999px;padding:5px 11px;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guide{margin-left:auto;display:flex;gap:6px;align-items:center}
+.tondo{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mute);font-size:9.5px;font-weight:700}
+.tondo svg{width:30px;height:30px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.15));transition:transform .15s}.tondo:hover svg{transform:scale(1.08)}
+@media (max-width:379px){.tondo span{display:none}.tondo svg{width:28px;height:28px}.marchio span{font-size:17px}}
+@media (max-width:420px){.marchio span{display:none}}
+@media (min-width:700px){.guide{gap:12px}.tondo{font-size:11px}.tondo svg{width:36px;height:36px}}
+.timbro{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;color:#fff;font-family:var(--serif);font-weight:700;font-size:24px;text-shadow:0 2px 10px rgba(0,0,0,.45);pointer-events:none;z-index:3;white-space:nowrap}.timbro .sig{width:46px;height:46px}.timbro i{font-style:normal;opacity:.85}
+.sezioni{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 8px 6px}
+.sezioni::-webkit-scrollbar{display:none}
+.sezioni button{flex:0 0 auto;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--mute);padding:6px 10px;border-radius:999px}
+.sezioni button small{font-size:11px;font-weight:700;color:var(--faint)}
+.sezioni button.on{background:var(--terra);color:#fff}
+.sezioni button.on small{color:rgba(255,255,255,.8)}
+.filtri{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 10px 8px}
+.filtri::-webkit-scrollbar{display:none}
+.tempo{padding-bottom:6px}.tempo .chip{background:none;border-color:transparent;font-weight:750;color:var(--mute);padding:5px 9px}
+.tempo .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tempo .vic{color:var(--terra-ink)}
+.chip{flex:0 0 auto;font-size:12.5px;font-weight:650;padding:6px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.chip.on{background:var(--terra-soft);border-color:var(--terra);color:var(--terra-ink)}
+.chip small{font-size:11px;color:var(--mute);font-weight:700}
+.chip.on small{color:var(--terra-ink)}
+.filtrib{background:var(--terra)!important;color:#fff!important;border-color:var(--terra)!important}
+.filtrib .nb{background:#fff;color:var(--terra-ink);border-radius:999px;padding:0 5px;margin-left:3px}
+.chip .pt{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+/* ---------- viste ---------- */
+#vista{position:fixed;left:0;right:0;top:var(--alto);bottom:calc(var(--basso) + env(safe-area-inset-bottom))}
+.pagina{position:absolute;inset:0;overflow-y:auto;background:var(--bg);padding:12px 12px 24px}
+.pagina h3{font-family:var(--serif);font-size:20px;color:var(--terra-ink);margin:4px 2px 10px}
+.elenco-pag{padding:8px 10px 96px}
+.testa{font-size:13px;color:var(--mute);margin:2px 4px 2px}
+.testa b{color:var(--terra-ink)}
+.gruppo{font-family:var(--serif);font-size:20px;color:var(--terra-ink);margin:12px 0 0;position:sticky;top:-8px;background:var(--bg);padding:8px 4px 6px;z-index:2;display:flex;align-items:baseline;gap:8px}
+.gruppo small{font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:650}
+.gruppo button{margin-left:auto;font-family:var(--sans);font-size:12.5px;font-weight:750;color:var(--terra)}
+/* scheda dell'elenco */
+.voce{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:10px;box-shadow:0 1px 2px rgba(40,50,30,.06),0 4px 14px rgba(40,50,30,.06);cursor:pointer}
+.voce:active{transform:scale(.99)}
+.cop{position:relative;flex:0 0 96px;aspect-ratio:9/14;border-radius:12px;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;align-self:flex-start;background:#556}
+.cop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.cop *{position:relative;z-index:1}
+.cop img{position:absolute;z-index:0}
+.cop .em{position:absolute;top:6px;left:7px;font-size:17px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.cop .nr{position:absolute;top:6px;right:6px;font-size:11px;font-weight:800;background:rgba(255,255,255,.92);color:var(--ink);padding:1px 6px;border-radius:6px}
+.cop .tt{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:24px;text-align:center;padding:0 4px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.cop .play{position:absolute;bottom:6px;right:6px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+.cop .play svg{width:13px;height:13px;fill:#fff}
+.corpo{flex:1;min-width:0}
+.vq{font-size:12.5px;font-weight:750;margin-bottom:3px}
+.voce h4{font-family:var(--serif);font-size:18px;line-height:1.15;color:var(--ink);margin-bottom:4px}
+.vl{font-size:13px;color:var(--ink);margin-bottom:5px;cursor:pointer}
+.vl b{font-weight:700}.vl .entra{font-size:12px;font-weight:750;color:var(--terra);white-space:nowrap}
+.vd{font-size:13px;line-height:1.42;color:#41463f;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vd.aperta{-webkit-line-clamp:unset}
+.vd.attesa{color:var(--faint);font-style:italic}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--terra-soft);color:var(--terra-ink);white-space:nowrap}
+.pill.verde{background:#e3f1e6;color:#2f6b3f}.pill.arancio{background:#fbe8d6;color:#a2531c}.pill.grigio{background:#ece7df;color:var(--mute)}.pill.blu{background:#e4ecf6;color:#2f4d78}
+.vazioni{display:flex;align-items:center;gap:6px;margin-top:9px}
+.va{width:34px;height:34px;flex:none;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.va svg{width:17px;height:17px;fill:var(--terra)}
+.va.salvato svg{fill:#e0405f}
+.va.scheda{font-family:var(--serif);font-weight:800;font-size:17px;color:var(--terra)}
+.va.link{width:auto;margin-left:auto;padding:0 12px;white-space:nowrap;border-radius:999px;background:var(--terra);border-color:var(--terra);color:#fff;font-weight:750;font-size:13px}
+.avvia{position:absolute;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:6px;background:#2f6fb7;color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:12px 18px 12px 14px;box-shadow:0 6px 20px rgba(30,70,120,.45)}
+.avvia svg{width:20px;height:20px;fill:#fff}
+.piede{grid-column:1/-1;margin:26px 4px 0;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--mute)}
+.piede a{color:var(--terra-ink);font-weight:650}.piede .legale{display:block;margin-top:6px}
+.vuoto{height:100%;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:30px;color:#e9e2d6;scroll-snap-align:start;font-size:15px}
+.vuoto button{background:var(--terra);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700}
+.vuoto.chiaro{color:var(--mute);height:auto;padding:60px 20px}
+.altri{display:block;margin:18px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:750;color:var(--terra-ink);grid-column:1/-1}
+/* ---------- scorrimento a tutto schermo ---------- */
+#schermo{position:fixed;inset:0;z-index:30;background:#111}
+#schermo[hidden]{display:none}
+#flusso{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;background:#111}
+#flusso::-webkit-scrollbar{display:none}
+.carta{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:flex-end;color:#fff}
+.sfondo{position:absolute;inset:0;transform:scale(1.12);transition:transform 6s ease-out;background-size:cover;background-position:center}
+.carta.viva .sfondo{transform:scale(1)}
+.sfondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.86) 100%)}
+.archi{position:absolute;right:-12%;top:6%;width:70%;opacity:.13;pointer-events:none}
+.testo{position:relative;z-index:2;padding:0 76px calc(22px + env(safe-area-inset-bottom)) 16px;width:100%;max-height:100%;overflow:hidden}
+.genere{display:inline-flex;gap:5px;align-items:center;font-size:14px;font-weight:700;letter-spacing:.03em;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px;margin-bottom:9px}
+.carta h2{font-family:var(--serif);font-size:clamp(28px,8vw,40px);line-height:1.06;font-weight:700;margin-bottom:7px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.chiS{font-size:16px;font-weight:600;color:rgba(255,255,255,.92);margin-bottom:4px;line-height:1.3}
+/* blocco Visita (al posto del blocco Data di Events) */
+.visS{display:flex;gap:12px;align-items:stretch;margin:12px 0 8px}
+.visT{flex:none;width:68px;border-radius:14px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0;box-shadow:0 4px 16px rgba(0,0,0,.25);text-align:center}
+.visT span{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--terra)}.visT b{font-family:var(--serif);font-size:28px;line-height:1}
+.visD{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.visQ{font-size:20px;font-weight:800;line-height:1.15}.visN{font-size:14.5px;opacity:.9;line-height:1.35}
+.visE{display:flex;flex-wrap:wrap;gap:8px}.visE span,.visE a{font-size:15px;font-weight:800;background:#fff;color:var(--ink);padding:4px 10px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.visE .chiuso{background:#ffb48a;color:#5a1d00}
+.luogoS{display:flex;align-items:center;gap:10px;text-align:left;color:#fff;margin:6px 0 10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);width:100%}
+.lIc{font-size:22px}.lT{flex:1;min-width:0}
+.lS1{display:block;font-size:19px;font-weight:750;line-height:1.25}.lS2{display:block;font-size:14.5px;opacity:.9;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lEntra{flex:none;background:#fff;color:var(--ink);font-weight:800;font-size:14px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.prezzoS{display:inline-block;font-size:15px;font-weight:800;background:rgba(255,255,255,.92);color:var(--ink);padding:5px 12px;border-radius:999px;margin:0 6px 10px 0}.prezzoS.verde{background:#3f9a5c;color:#fff}
+.descrS{font-size:17px;line-height:1.5;color:#fff;max-height:26vh;overflow-y:auto;padding-right:4px;text-shadow:0 1px 8px rgba(0,0,0,.45);overscroll-behavior:contain}
+.descrS i{display:block;font-style:normal;opacity:.85;margin-top:6px;font-size:15.5px}
+.rotaia{position:absolute;right:8px;bottom:calc(28px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;gap:14px;align-items:center}
+.tasto{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:11.5px;font-weight:650;text-decoration:none}
+.tasto .icona{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.tasto .icona.ii{font-family:var(--serif);font-weight:800;font-size:24px}
+.tasto:active .icona{transform:scale(.86)}
+.tasto svg{width:24px;height:24px;fill:#fff}
+.tasto.salvato svg{fill:#ff5a7a}
+.cuore{position:absolute;z-index:5;width:110px;height:110px;fill:#ff5a7a;pointer-events:none;animation:cuore .8s ease-out forwards}
+@keyframes cuore{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-120%) scale(1);opacity:0}}
+.barra{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);z-index:4}
+.barra i{display:block;height:100%;width:0;background:#fff}
+.carta.viva .barra i{animation:avanza 9s linear forwards}
+@keyframes avanza{to{width:100%}}
+.foto-cr{position:absolute;z-index:3;left:12px;top:calc(70px + env(safe-area-inset-top));font-size:10.5px;color:rgba(255,255,255,.7);max-width:60%;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.sugg{position:absolute;left:50%;top:42%;transform:translateX(-50%);z-index:12;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(8px);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;animation:su 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes su{0%,100%{margin-top:0}50%{margin-top:-10px}}
+.chiudi{position:absolute;z-index:31;left:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);color:#fff;font-size:18px;font-weight:700}
+/* ---------- dentro il comune ---------- */
+body.inluogo #sezioni,body.inluogo #tempo,body.inluogo #filtri{display:none}
+.luogo-pag{padding:0 10px 96px}
+.lbarra{display:flex;align-items:center;gap:10px;padding:10px 2px}
+.lbarra span{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-left:auto}
+.lindietro{font-weight:800;color:var(--terra);font-size:15px;padding:6px 10px 6px 4px}
+.lcopertina{position:relative;overflow:hidden;border-radius:20px;color:#fff;padding:22px 16px 16px;box-shadow:0 6px 22px rgba(40,50,30,.18);background-size:cover;background-position:center}
+.lcopertina::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.65))}
+.lcopertina .archi{top:-10%;right:-10%;width:75%;opacity:.16}
+.ltipo{position:relative;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.92}
+.lcopertina h2{position:relative;font-family:var(--serif);font-size:30px;line-height:1.05;margin:6px 0 8px}
+.ldove{position:relative;font-size:14px;opacity:.95;margin-bottom:10px;line-height:1.4}
+.lnum{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.lnum span{font-size:12.5px;background:rgba(255,255,255,.18);padding:4px 9px;border-radius:999px}
+.lazioni{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lazioni button,.lazioni a{font-size:13.5px;font-weight:750;color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:9px 13px;text-decoration:none}
+.lazioni .lpr{background:#fff;color:var(--terra-ink)}
+.lguide{position:relative;display:flex;gap:10px;align-items:center;margin-top:12px;font-size:12.5px}
+.lguide a{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;background:rgba(0,0,0,.25);border-radius:999px;padding:4px 10px 4px 4px;font-weight:700}
+.lguide svg{width:26px;height:26px}
+.lavviso{position:relative;font-size:13px;background:rgba(255,200,120,.25);border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.4}
+.ltit{font-family:var(--serif);font-size:19px;color:var(--terra-ink);margin:18px 4px 0}
+/* ---------- luoghi (comuni), mappa, cerca ---------- */
+.luogo{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(40,50,30,.06)}
+.luogo b{font-family:var(--serif);font-size:16px;display:block}
+.luogo span{font-size:12.5px;color:var(--mute)}
+.luogo em{margin-left:auto;font-style:normal;font-weight:800;color:#fff;background:var(--terra);border-radius:999px;min-width:28px;text-align:center;padding:3px 8px;font-size:13px}
+#carta{position:absolute;inset:0}
+.mseg{position:absolute;z-index:500;left:10px;right:10px;top:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.mtm{flex:none;background:#fff;color:var(--ink);font-weight:700;font-size:14px;border-radius:999px;padding:8px 13px;box-shadow:0 3px 12px rgba(0,0,0,.18);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mtm small{color:var(--mute);font-weight:600}.mtm.on{background:var(--terra);color:#fff}.mtm.on small{color:rgba(255,255,255,.8)}
+.vicino{position:absolute;z-index:500;right:12px;bottom:84px;background:var(--terra);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.avviso{position:absolute;z-index:500;left:12px;right:70px;top:60px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px}
+.cerca{display:flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 14px;margin-bottom:12px}
+.cerca input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink)}
+.risultato{display:block;width:100%;text-align:left;padding:10px 2px;border-bottom:1px solid var(--line)}
+.risultato b{font-family:var(--serif);font-size:15.5px;display:block}
+.risultato span{font-size:12.5px;color:var(--mute)}
+.leaflet-popup-content{font-family:var(--sans);font-size:13px}
+.leaflet-popup-content b{font-family:var(--serif);font-size:15px}
+.leaflet-popup-content button{margin-top:6px;background:var(--terra);color:#fff;border-radius:999px;padding:5px 10px;font-weight:700;font-size:12px}
+/* ---------- barra in basso ---------- */
+nav.basso{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(var(--basso) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:1px solid var(--line);display:flex}
+nav.basso button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--mute)}
+nav.basso svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.basso button.on{color:var(--terra)}
+nav.basso small{font-size:10px;background:var(--terra);color:#fff;border-radius:999px;padding:0 5px;margin-left:2px}
+.lato-piede{display:none}
+/* ---------- fogli ---------- */
+.foglio{position:fixed;inset:0;z-index:40;background:rgba(30,35,28,.35);display:flex;align-items:flex-end}
+.foglio[hidden]{display:none}
+.foglio>div{width:100%;background:var(--paper);border-radius:20px 20px 0 0;max-height:86dvh;display:flex;flex-direction:column}
+.ftesta{display:flex;align-items:center;gap:8px;padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+.ftesta h4{font-family:var(--serif);font-size:18px;color:var(--terra-ink)}
+.fx{margin-left:auto;font-size:18px;color:var(--mute);padding:4px 8px}
+.findietro{font-weight:800;color:var(--terra);font-size:15px;padding:4px 6px 4px 0}
+.fcorpo{overflow-y:auto;padding:4px 14px 10px}
+.fgr{padding:10px 0;border-bottom:1px solid var(--line)}
+.fgr:not(.aperto) .fchips{display:none}
+.fgr h5{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--terra-ink);margin-bottom:8px;display:flex;align-items:center;cursor:pointer}
+.fsel{margin-left:auto;margin-right:8px;font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--mute);max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcaret{color:var(--terra);transition:transform .15s}.fgr.aperto .fcaret{transform:rotate(180deg)}
+.fz{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:700;color:var(--terra);font-size:12.5px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fpiede{display:flex;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.fpiede button{flex:1;text-align:center;border-radius:999px;padding:12px;font-weight:800;border:1px solid var(--line)}
+.fpiede .fvedi{background:var(--terra);color:#fff;border-color:var(--terra)}
+.zcerca{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 12px;margin:8px 0}
+.zcerca input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px}
+.zvoce{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:12px 6px;border-bottom:1px solid var(--line);font-size:16px;font-weight:650}
+.zvoce small{margin-left:auto;font-size:12.5px;color:var(--mute);font-weight:650}
+.zvoce.on{color:var(--terra)}
+.zvoce .zfr{color:var(--terra);font-weight:800}
+.ztutta{font-weight:800;color:var(--terra-ink)}
+/* ================= iPad (da 700 px) ================= */
+@media (min-width:700px){
+ .riga1{padding:12px 20px 6px}.marchio{font-size:22px}.marchio .sig{width:40px;height:40px}.zonab{font-size:14px;padding:6px 14px}
+ .sezioni,.filtri{padding-left:16px;padding-right:16px}.sezioni button{font-size:15.5px;padding:8px 14px}.chip{font-size:13.5px;padding:7px 13px}
+ .elenco-pag{padding:10px 20px 110px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start;grid-auto-rows:max-content}
+ .elenco-pag>.testa,.elenco-pag>.gruppo,.elenco-pag>.vuoto,.elenco-pag>.altri{grid-column:1/-1}
+ .voce{padding:12px}.cop{flex-basis:112px}.voce h4{font-size:20px}.vd{font-size:14px}
+ .pagina{padding:16px 20px 110px}.luogo-pag{padding:0 20px 110px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start;grid-auto-rows:max-content}
+ .luogo-pag>.lbarra,.luogo-pag>.lcopertina,.luogo-pag>.ltit,.luogo-pag>.gruppo,.luogo-pag>.vuoto,.luogo-pag>.piede{grid-column:1/-1}
+ .lcopertina{padding:34px 26px 22px;min-height:260px}.lcopertina h2{font-size:40px}
+ .foglio{align-items:center;justify-content:center}.foglio>div{max-width:560px;border-radius:20px;max-height:80dvh}
+ #schermo .testo{max-width:680px;padding:0 120px 40px 40px}
+ #schermo .carta h2{font-size:clamp(40px,5vw,58px)}.descrS{font-size:19px;max-height:28vh}.visQ{font-size:25px}.lS1{font-size:22px}.visT{width:82px}.visT b{font-size:34px}
+ #schermo .rotaia{right:28px;gap:18px}.tasto .icona{width:56px;height:56px}.tasto svg{width:27px;height:27px}.tasto{font-size:13px}
+ .avvia{right:24px;bottom:22px;font-size:17px;padding:14px 22px 14px 18px}
+ .vicino{bottom:24px}
+}
+/* ================= PC (da 1100 px) ================= */
+@media (min-width:1100px){
+ :root{--lato:228px}
+ .riga1{padding:14px 24px 8px}
+ .sezioni,.filtri{padding-left:calc(var(--lato) + 8px);padding-right:24px}
+ nav.basso{top:var(--alto);bottom:0;left:0;right:auto;width:var(--lato);height:auto;flex-direction:column;justify-content:flex-start;gap:4px;padding:16px 12px;border-top:0;border-right:1px solid var(--line);background:var(--bg)}
+ nav.basso button{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;font-size:16px;padding:12px 14px;border-radius:12px}
+ nav.basso button:hover{background:var(--paper)}nav.basso button.on{background:var(--terra-soft);color:var(--terra-ink)}
+ .lato-piede{display:block;margin-top:auto;padding:14px 6px 4px;font-size:12px;line-height:1.7;color:var(--mute)}.lato-piede a{color:var(--terra-ink);font-weight:650;text-decoration:none}
+ #vista{left:var(--lato);bottom:0}
+ .elenco-pag{padding:12px 28px 100px;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));column-gap:18px}
+ .voce{transition:box-shadow .15s,transform .15s}.voce:hover{box-shadow:0 2px 4px rgba(40,50,30,.08),0 10px 28px rgba(40,50,30,.12);transform:translateY(-1px)}
+ .gruppo{top:-12px}
+ .pagina{padding:20px 28px 60px}
+ .luogo-pag{max-width:1300px;padding:0 28px 60px;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));column-gap:18px}
+ .lcopertina{min-height:300px;padding:44px 36px 28px}.lcopertina h2{font-size:48px}
+ .avvia{right:32px;bottom:28px}
+ .vicino{bottom:28px;right:20px}
+ #schermo{background:#121512}
+ #flusso{width:min(calc((100dvh - 40px) * .62),640px);height:calc(100dvh - 40px);margin:20px auto;border-radius:18px;background:#111;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+ #schermo .carta{height:calc(100dvh - 40px)}
+ #schermo .testo{max-width:none;padding:0 96px 34px 28px}
+ #schermo .carta h2{font-size:clamp(32px,3.2vw,46px)}
+ #schermo .rotaia{right:18px}
+ .chiudi{left:24px;top:24px;width:48px;height:48px;background:rgba(255,255,255,.12)}
+ .frecce{position:fixed;z-index:32;right:32px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+ .frecce button{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;font-weight:800}
+ .frecce button:hover,.chiudi:hover{background:rgba(255,255,255,.24)}
+ .aiuto{position:fixed;z-index:32;left:24px;bottom:24px;color:rgba(255,255,255,.55);font-size:13px;line-height:1.6}
+ .aiuto kbd{font-family:inherit;border:1px solid rgba(255,255,255,.3);border-radius:5px;padding:0 6px;margin:0 2px}
+ .sugg{display:none}
+}
+@media (min-width:1600px){.elenco-pag,.luogo-pag{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="riga1">
+    <a class="marchio" href="../" aria-label="Ach's Places, torna alla guida"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Ach's <i>Places</i></span></a>
+    <button class="zonab" id="zonab" aria-label="Cambia zona">Bologna ▾</button>
+    <nav class="guide" aria-label="Le altre guide di Ach"><a class="tondo" href="https://achevents.com/" title="Ach's Events: spettacoli, mostre, cinema" aria-label="Ach's Events"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg><span>Events</span></a><a class="tondo" href="https://achdinners.com/" title="Ach's Dinners: dove mangiare" aria-label="Ach's Dinners"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe3" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg><span>Dinners</span></a><a class="tondo" href="https://achdishes.com/" title="Ach's Dishes: cosa cucinare" aria-label="Ach's Dishes"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/><path d="M30 71 H70"/></g></svg><span>Dishes</span></a></nav>
+  </div>
+  <nav class="sezioni" id="sezioni" role="tablist" aria-label="Categoria"></nav>
+  <div class="filtri tempo" id="tempo" role="group" aria-label="Raggruppa e vicino a te"></div>
+  <div class="filtri" id="filtri" role="group" aria-label="Tipi e filtri"></div>
+</header>
+<div id="vista"><div class="pagina"><p class="vuoto chiaro" id="carico">Caricamento dei luoghi…</p></div></div>
+<div id="schermo" hidden></div>
+<nav class="basso" aria-label="Viste">
+  <button data-v="elenco" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg>Elenco</button>
+  <button data-v="comuni"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Comuni</button>
+  <button data-v="mappa"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Mappa</button>
+  <button data-v="cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Cerca</button>
+  <button data-v="salvati"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.4 4.5c2 0 3.3 1.1 4.1 2.2h3c.8-1.1 2.1-2.2 4.1-2.2 3.4 0 5.2 3.5 3.7 6.7C19 15.6 12 20 12 20z"/></svg><span>Salvati<small id="nSalvati" hidden></small></span></button>
+  <div class="lato-piede"><a href="/chi-siamo/">Chi siamo</a> · <a href="/privacy/">Privacy</a><br><a href="/sostenitori/">Sostenitori</a></div>
+</nav>
+<div class="foglio" id="filtrifoglio" hidden><div></div></div>
+<div class="foglio" id="zonafoglio" hidden><div></div></div>
+<div class="foglio" id="foglio" hidden><div></div></div>
+<script src="../lib/mappa/leaflet.js"></script>
+<script>
+/* ===== da qui: pezzi copiati tali e quali dall'index.html di Places (costruisci.py) ===== */
+const CATS={
+  storia:{label:"Monumenti",long:"Storia e monumenti",em:"🏛️",subs:{"Piazze e centro storico":"🏙️","Borghi":"🏘️","Torri":"🗼","Castelli e fortezze":"🏯","Palazzi e ville":"🏰","Portici UNESCO":"🌍","Archeologia":"🏺","Monumenti e memoriali":"🗿","Teatri storici":"🎭","Borghi abbandonati":"🏚️"}},
+  sacro:{label:"Sacro",long:"Luoghi sacri",em:"⛪",subs:{"Basiliche":"⛪","Cattedrali e duomi":"⛪","Complessi monumentali":"🔔","Abbazie e monasteri":"📿","Santuari":"🙏","Cimiteri monumentali":"🕯️","Chiese e pievi":"⛪"}},
+  musei:{label:"Musei",long:"Musei",em:"🖼️",subs:{"Arte antica":"🖼️","Arte moderna":"🎨","Storia della città":"📜","Scienza e università":"🔬","Archeologici":"🏺","Tematici":"🎻","Case museo":"🏠"}},
+  natura:{label:"Natura",long:"Natura",em:"🌳",subs:{"Parchi urbani":"🌳","Colline e sentieri":"🥾","Montagna":"🏔️","Mare e spiagge":"🏖️","Laghi e fiumi":"🏞️","Parchi e riserve naturali":"🦌","Grotte e geositi":"🪨","Giardini botanici":"🌿","Paesaggi e zone d'interesse":"🗺️"}},
+  locale:{label:"Tradizioni",long:"Vita locale e curiosità",em:"🧀",subs:{"Mercati storici":"🧀","Enogastronomia":"🍷","Terme":"♨️","Artigianato":"🧵","Angoli nascosti":"🔍","Motori":"🏍️"}}
+};
+/* 12/11/2026: categorie e tipi uguali alla pagina Luoghi (Archeologia per civiltà, Monumenti, Sacro, Musei, Natura, Tradizioni) */
+const FVM=[
+ {k:"arch",l:"Archeologia",e:"🏺",c:"var(--c-arch)",s:{"Preistoria":"🦴","Nuragici":"🗿","Etruschi":"⚱️","Greci":"🏛️","Fenici":"⛵","Italici":"🛡️","Romani":"🏟️","Tardoantichi":"✝️","Medievali":"🏰","Altro":"❔"}},
+ {k:"mon",l:"Monumenti",e:"🏰",c:"var(--c-storia)",s:{"Castelli":"🏰","Fortezze":"🛡️","Mura":"🧱","Torri":"🗼","Palazzi":"🏛️","Ville":"🏡","Piazze":"⛲","Centri":"🏙️","Borghi":"🏘️","Abbandonati":"🏚️","Portici":"🏛️","Teatri":"🎭","Ponti":"🌉","Fontane":"⛲","Monumenti":"🗽","Memoriali":"🕯️"}},
+ {k:"sacro",l:"Sacro",e:"⛪",c:"var(--c-sacro)",s:{"Chiese":"⛪","Pievi":"⛪","Basiliche":"⛪","Duomi":"⛪","Abbazie":"📿","Conventi":"📿","Santuari":"🙏","Oratori":"🕍","Battisteri":"💧","Sinagoghe":"🕎","Monti sacri":"⛰️","Complessi":"🔔","Cimiteri":"🕯️"}},
+ {k:"musei",l:"Musei",e:"🖼️",c:"var(--c-musei)",s:{"Pittura":"🖼️","Moderna":"🎨","Ceramica":"🏺","Archeologici":"⚱️","Scienza":"🔭","Storia":"📜","Dimore":"🏠","Diocesani":"✝️","Etnografici":"🧺","Tecnica":"⚙️","Militari":"🎖️","Tematici":"🗂️"}},
+ {k:"nat",l:"Natura",e:"🌿",c:"var(--c-natura)",s:{"Parchi":"🌲","Riserve":"🦅","Giardini":"🌷","Orti":"🌱","Laghi":"🏞️","Fiumi":"🌊","Cascate":"💦","Spiagge":"🏖️","Montagna":"⛰️","Vulcani":"🌋","Grotte":"🕳️","Geositi":"🪨","Sentieri":"🥾","Panorami":"🌄"}},
+ {k:"trad",l:"Tradizioni",e:"🧺",c:"var(--c-locale)",s:{"Mercati":"🧺","Terme":"♨️","Sapori":"🍷","Ceramica":"🏺","Botteghe":"🧵","Motori":"🏎️","Curiosità":"✨"}}];
+const FVMM=Object.fromEntries(FVM.map(m=>[m.k,m]));
+const FVA=[["Preistoria",/preistor|paleolit|neolit|età del (bronzo|ferro)|rupestr|palafitt|dolmen|menhir|neanderthal/],["Nuragici",/nurag|tomb[ae] dei giganti|pozzo sacro|domus de janas/],["Etruschi",/etrusc/],["Greci",/\bgrec|magna grecia|ellenist/],["Fenici",/fenic|punic/],["Italici",/sannit|messap|picen|\bvolsc|camun|dauni|celt|\bitalic/],["Romani",/roman|anfiteatr|domus|\bforo\b|augusto|imperial/],["Tardoantichi",/paleocrist|bizantin|longobard|tardoantic|catacomb/],["Medievali",/medieval|castrum/]];
+function fvTag(p){
+  const t=(p.name+" "+(p.desc||"")).toLowerCase(),s=p.sub,c=p.cat,h=r=>r.test(t);
+  if(s==="Archeologia"){const a=FVA.filter(x=>x[1].test(t)).map(x=>x[0]);return ["arch",a.length?a:["Altro"]];}
+  if(c==="storia"){
+    if(s==="Castelli e fortezze")return ["mon",[h(/fort|rocca|cittadella|bastion/)&&!h(/castell/)?"Fortezze":"Castelli",...(h(/\bmura|porta /)?["Mura"]:[])]];
+    if(s==="Palazzi e ville")return ["mon",[h(/^villa|\bvilla /)?"Ville":"Palazzi"]];
+    if(s==="Piazze e centro storico")return ["mon",[h(/piazza/)?"Piazze":"Centri",...(h(/portic/)?["Portici"]:[])]];
+    if(s==="Portici UNESCO")return ["mon",["Portici"]];
+    if(s==="Monumenti e memoriali")return ["mon",[h(/\bponte/)?"Ponti":h(/fontan/)?"Fontane":h(/memorial|caduti|sacrario|guerra|resistenza|shoah/)?"Memoriali":h(/\barco|porta /)?"Mura":"Monumenti"]];
+    return ["mon",[{"Borghi":"Borghi","Torri":"Torri","Teatri storici":"Teatri","Borghi abbandonati":"Abbandonati"}[s]||"Monumenti"]];}
+  if(c==="sacro"){
+    if(s==="Chiese e pievi")return ["sacro",[h(/oratori/)?"Oratori":h(/\bpieve/)?"Pievi":h(/battister/)?"Battisteri":h(/sinagog/)?"Sinagoghe":"Chiese"]];
+    if(s==="Abbazie e monasteri")return ["sacro",[h(/convent/)&&!h(/abbazi/)?"Conventi":"Abbazie"]];
+    if(s==="Santuari")return ["sacro",[h(/sacro monte/)?"Monti sacri":"Santuari"]];
+    return ["sacro",[{"Cattedrali e duomi":"Duomi","Basiliche":"Basiliche","Complessi monumentali":"Complessi","Cimiteri monumentali":"Cimiteri"}[s]||"Chiese"]];}
+  if(c==="musei"){let o;
+    if(s==="Tematici")o=[h(/diocesan|arte sacra/)?"Diocesani":h(/etnograf|civiltà contadina|tradizion/)?"Etnografici":h(/militar|guerra|armi/)?"Militari":h(/industria|tecnic|ferrovi|\bauto|moto|macchin/)?"Tecnica":"Tematici"];
+    else o=[{"Arte antica":"Pittura","Arte moderna":"Moderna","Archeologici":"Archeologici","Case museo":"Dimore","Scienza e università":"Scienza","Storia della città":"Storia"}[s]||"Tematici"];
+    if(s==="Arte antica"||s==="Arte moderna"||h(/pittur|pittor|dipint|pinacotec|quadr|affresc|\btel[ae]\b/))o.push("Pittura");
+    if(h(/ceramic|maiolic|porcellan|terracott/))o.push("Ceramica");
+    return ["musei",[...new Set(o)]];}
+  if(c==="natura"){
+    if(s==="Parchi e riserve naturali")return ["nat",[h(/riserva|oasi/)&&!h(/parco/)?"Riserve":"Parchi"]];
+    if(s==="Laghi e fiumi")return ["nat",[h(/cascat/)?"Cascate":h(/lago|laghi/)?"Laghi":"Fiumi"]];
+    if(s==="Grotte e geositi")return ["nat",[h(/grott/)?"Grotte":"Geositi"]];
+    if(s==="Montagna")return ["nat",[h(/vulcan|etna|vesuvio/)?"Vulcani":"Montagna"]];
+    if(s==="Giardini botanici")return ["nat",[h(/orto botanic/)?"Orti":"Giardini"]];
+    return ["nat",[{"Parchi urbani":"Giardini","Colline e sentieri":"Sentieri","Paesaggi e zone d'interesse":"Panorami","Mare e spiagge":"Spiagge"}[s]||"Panorami"]];}
+  const o=[{"Mercati storici":"Mercati","Terme":"Terme","Enogastronomia":"Sapori","Artigianato":"Botteghe","Motori":"Motori","Angoli nascosti":"Curiosità"}[s]||"Curiosità"];
+  if(h(/ceramic|maiolic/))o.push("Ceramica");return ["trad",o];}
+const FVG=p=>p._fv||(p._fv=fvTag(p));
+const PRICE=[["free","🆓","Gratis","Gratuito"],["paid","🎟️","A pagamento","A pagamento"],["unk","❔","Da verificare sul sito","Da verificare"],["card","💳","Gratis con Card","Card"]];
+const IDEAL=[["rain","☔","Se piove","Al coperto"],["view","🌅","Panorama","Panorama"],["unesco","🌍","UNESCO","UNESCO"],["fai","🛡️","Beni FAI","FAI"],["borghi","🏘️","Borghi più belli","Borghi"],["arancione","🟠","Bandiera Arancione","Arancione"]];
+const AWARDS={unesco:["🌍","Patrimonio UNESCO nel comune","https://www.unesco.it/it/"],borghi:["🏘️","I Borghi più belli d'Italia","https://borghipiubelliditalia.it/"],arancione:["🟠","Bandiera Arancione TCI","https://www.bandierearancioni.it/"],creative:["🎨","Città creativa UNESCO","https://www.unesco.it/it/"]};
+const idealOk=(p,x)=>x==="fai"?!!p.fai:x==="rain"?p.indoor:x==="view"?p.view:x==="unesco"?p.unesco:(p.aw||[]).includes(x);
+const TIME=[["short","⚡","Fino a 45 min","Breve"],["mid","⏱️","1-1,5 ore","Medio"],["long","🥾","2 ore e oltre","Lungo"]];
+
+const PLACES = [
+{id:"piazza-maggiore",name:"Piazza Maggiore e Fontana del Nettuno",cat:"storia",sub:"Piazze e centro storico",lat:44.49381,lng:11.34265,
+ desc:"Il cuore civico di Bologna dal Duecento: San Petronio, Palazzo d'Accursio, Palazzo del Podestà e, a fianco, il Nettuno del Giambologna.",
+ why:"Punto di partenza naturale: da qui tutto il centro si gira a piedi sotto i portici.",
+ address:"Piazza Maggiore / Piazza del Nettuno, 40124 Bologna",price:"Gratuito, sempre accessibile",free:true,card:false,unesco:true,view:false,indoor:false,status:"ok",
+ hours:"Sempre aperta",booking:"No",duration:"30 min",access:"Area pedonale in piano",
+ official:"https://www.bolognawelcome.com/it/blog/tre-ore-nel-cuore-della-citta",
+ sources:[["Bologna Welcome, Cosa vedere in 3 ore (agg. luglio 2026)","https://www.bolognawelcome.com/it/blog/tre-ore-nel-cuore-della-citta","uff"]]},
+
+{id:"due-torri",name:"Le Due Torri: Asinelli e Garisenda",cat:"storia",sub:"Torri",lat:44.49412,lng:11.34662,
+ desc:"Simbolo della città turrita. L'Asinelli (1109-1119) è alta 97,20 m; la Garisenda, più bassa e inclinata, non si visita all'interno.",
+ why:"Da vedere da Piazza di Porta Ravegnana anche senza salire.",
+ address:"Piazza di Porta Ravegnana, 40126 Bologna",price:"Salita normalmente a pagamento (indicati €5 intero / €3 ridotto da fonte secondaria). Ora sospesa.",free:false,card:false,unesco:false,view:true,indoor:false,status:"closed",
+ statusNote:"Asinelli chiusa da fine 2023 per i lavori di messa in sicurezza della Garisenda. La riapertura non ha una data certa: la stampa locale indica come ipotesi il 2028. Alternativa: Torre dell'Orologio.",
+ hours:"Salita sospesa",booking:"Obbligatoria, quando riaprirà",duration:"45 min (salita)",access:"498 gradini, non accessibile a disabili motori",
+ official:"https://www.bolognawelcome.com/it/esperienze/112542/Le-due-Torri---Prenotazione-salita-alla-Torre-degli-Asinelli",
+ sources:[["Bologna Welcome, pagina prenotazione Torre Asinelli (avviso di chiusura)","https://www.bolognawelcome.com/it/esperienze/112542/Le-due-Torri---Prenotazione-salita-alla-Torre-degli-Asinelli","uff"],
+          ["Guida turistica con prezzi (fonte secondaria, giugno 2026)","https://bolognastationsuites-com.pages.dev/en/blog/due-torri-bologna-come-visitarle/","sec"],["il Resto del Carlino, conti di Bologna Welcome e ipotesi di riapertura (2026)","https://www.ilrestodelcarlino.it/bologna/cronaca/bologna-welcome-in-rosso-buco-c6811727","sec"],["Finestre sull'Arte, piazza delle Due Torri chiusa per anni","https://finestresullarte.info/en/news/bologna-the-two-towers-square-will-be-closed-for-a-few-years","sec"]]},
+
+{id:"torre-orologio",name:"Torre dell'Orologio e Collezioni Comunali d'Arte",cat:"storia",sub:"Torri",lat:44.49405,lng:11.34233,
+ desc:"Dentro Palazzo d'Accursio: si sale tra il meccanismo dell'orologio fino a due terrazze con vista a 360° su Piazza Maggiore e i tetti. Il biglietto include le Collezioni Comunali d'Arte.",
+ why:"Oggi è il panorama più bello del centro, con la Torre Asinelli chiusa.",
+ address:"Palazzo d'Accursio, Piazza Maggiore 6 (ingresso da Sala Farnese, 2° piano)",price:"€10 intero · €7 ridotto · gratis con Bologna Welcome Card (prenotando)",free:false,card:true,unesco:false,view:true,indoor:false,status:"ok",
+ hours:"Torre: tutti i giorni, ingressi alle :00, :20, :40. Dal 7/9 al 31/12/2026 primo ingresso 10:00, ultimo 18:20; 24 e 31/12 ultimo 16:20; chiusa il 25/12. Collezioni: mar e gio 14-19, mer e ven 10-19, sab-dom-festivi 10-18:30.",
+ booking:"Sì, a fasce orarie (online o all'Infopoint di Piazza Maggiore)",duration:"40 min torre + 1 h collezioni",access:"Torre non accessibile a disabili motori (scale ripide)",
+ official:"https://www.bolognawelcome.com/it/esperienze/300685/Visita-alla-Torre-dell-Orologio-e-alle-Collezioni-Comunali-d-Arte",
+ sources:[["Bologna Welcome, prenotazione Torre dell'Orologio (orari 2026)","https://www.bolognawelcome.com/it/esperienze/300685/Visita-alla-Torre-dell-Orologio-e-alle-Collezioni-Comunali-d-Arte","uff"],
+          ["Bologna Welcome, prezzi intero/ridotto (agg. luglio 2026)","https://www.bolognawelcome.com/it/blog/tre-ore-nel-cuore-della-citta","uff"]]},
+
+{id:"archiginnasio",name:"Archiginnasio e Teatro Anatomico",cat:"storia",sub:"Palazzi e ville",lat:44.49231,lng:11.34354,
+ desc:"Antica sede dell'Università, con cortile e logge coperti di stemmi. Al primo piano il Teatro Anatomico in legno intagliato (1637) e la Sala dello Stabat Mater.",
+ why:"Uno degli interni più sorprendenti d'Italia, in pochi minuti di visita.",
+ address:"Piazza Luigi Galvani 1, 40124 Bologna",price:"Cortile gratuito. Teatro Anatomico: visita guidata €12 / €10 ridotto, oppure audioguida €10 / €8 ridotto",free:false,card:false,unesco:true,view:false,indoor:true,status:"ok",
+ hours:"Palazzo lun-sab 9-19, domenica chiuso. Fasce del Teatro Anatomico sulla pagina di prenotazione.",
+ booking:"Obbligatoria per Teatro Anatomico e Stabat Mater",duration:"45 min",access:"Primo piano accessibile senza barriere",
+ official:"https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/archiginnasio",
+ sources:[["Bologna Welcome, scheda Archiginnasio","https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/archiginnasio","uff"],
+          ["Biblioteca dell'Archiginnasio","https://archiginnasio.it/","uff"]]},
+
+{id:"portici",name:"Portici di Bologna (UNESCO): il Pavaglione",cat:"storia",sub:"Portici UNESCO",lat:44.49245,lng:11.34380,
+ desc:"Dal 28 luglio 2021 i portici sono Patrimonio Mondiale: 12 tratti scelti tra i 62 km della città. Il Pavaglione, accanto a San Petronio, è il tratto più centrale.",
+ why:"Percorrerli è il modo migliore di vivere Bologna, con il sole e con la pioggia.",
+ address:"Portico del Pavaglione, via dell'Archiginnasio, 40124 Bologna",price:"Gratuito",free:true,card:false,unesco:true,view:false,indoor:false,status:"ok",
+ hours:"Sempre accessibili",booking:"No",duration:"Libera",access:"In gran parte in piano",
+ official:"https://portici.comune.bologna.it/",
+ sources:[["Comune di Bologna, Portici patrimonio mondiale","https://comune.bologna.it/portici-patrimonio-mondiale/en","uff"],
+          ["Bologna Welcome, comunicato UNESCO (luglio 2021)","https://www.bolognawelcome.com/it/area-stampa/porticoes-of-bologna-in-the-unesco-world-heritage-list","uff"]]},
+
+{id:"salaborsa",name:"Biblioteca Salaborsa e scavi archeologici",cat:"storia",sub:"Archeologia",lat:44.49440,lng:11.34200,
+ desc:"Sotto il pavimento di cristallo della Piazza coperta si vedono i resti dall'età villanoviana alla Bononia romana, fino all'orto botanico di Aldrovandi.",
+ why:"Archeologia gratuita in pieno centro, perfetta in una giornata di pioggia.",
+ address:"Piazza del Nettuno 3, 40124 Bologna",price:"Ingresso libero (scavi con offerta libera; visite guidate su prenotazione)",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Lun 14:30-20 · mar-ven 10-20 · sab 10-19 · domenica chiuso",booking:"No (sì per le visite guidate)",duration:"30 min",access:"Accessibile; discese all'ingresso un po' ripide",
+ official:"https://www.bolognawelcome.com/it/luoghi/biblioteche/salaborsa-",
+ sources:[["Bologna Welcome, scheda Salaborsa","https://www.bolognawelcome.com/it/luoghi/biblioteche/salaborsa-","uff"],
+          ["Italia.it, Biblioteca Salaborsa","https://www.italia.it/it/emilia-romagna/bologna/sala-borsa","uff"]]},
+
+{id:"san-petronio",name:"Basilica di San Petronio",cat:"sacro",sub:"Basiliche",lat:44.49305,lng:11.34343,
+ desc:"Gotica, iniziata nel 1390 e mai finita in facciata. Dentro la meridiana di Cassini, 67,27 m, la più lunga al mondo, e la Cappella dei Re Magi.",
+ why:"La chiesa simbolo della città, gratuita, su Piazza Maggiore.",
+ address:"Piazza Galvani 5, 40124 Bologna",price:"Basilica gratuita. Percorso delle tre cappelle (Re Magi, San Sebastiano, San Vincenzo Ferrer) a pagamento: €5 intero / €3 ridotto secondo fonti 2026. Gratis con BW Card",free:true,card:true,unesco:false,view:false,indoor:true,status:"warn",
+ statusNote:"La terrazza panoramica è chiusa definitivamente dopo i restauri.",
+ hours:"Vedi sito della basilica (varia con le funzioni)",booking:"Solo per gruppi da 15 persone",duration:"45 min",access:"Ingresso con rampa da via de' Pignattari",
+ official:"https://www.basilicadisanpetronio.org/en/info-and-opening-hours/",
+ sources:[["Basilica di San Petronio, info e orari (chiusura terrazza)","https://www.basilicadisanpetronio.org/en/info-and-opening-hours/","uff"],
+          ["Bologna Welcome, scheda San Petronio","https://www.bolognawelcome.com/home/scopri/luoghi/architettura-e-monumenti/edifici-religiosi/basilica-di-san-petronio/","uff"],
+          ["Idealista News, prezzi 2026 delle cappelle","https://www.idealista.it/news/node/446245","sec"]]},
+
+{id:"santo-stefano",name:"Complesso di Santo Stefano (Sette Chiese)",cat:"sacro",sub:"Complessi monumentali",lat:44.49178,lng:11.34865,
+ desc:"Un insieme di chiese, chiostri e cortili sorti in epoche diverse, il più antico nucleo religioso della città, con il Cortile di Pilato e il chiostro benedettino.",
+ why:"La piazza triangolare davanti è uno dei luoghi più belli di Bologna.",
+ address:"Via Santo Stefano 24, 40125 Bologna",price:"Accesso libero con offerta",free:true,card:false,unesco:true,view:false,indoor:true,status:"ok",
+ hours:"Lun 18-19:30 (solo basilica). Mar-dom 9:30-12:30 e 14:30-19 (verificare in sito, variazioni nei festivi)",booking:"Solo gruppi",duration:"45 min",access:"Parziale, pavimentazioni antiche",
+ official:"https://www.santostefanobologna.it/",
+ sources:[["Bologna Welcome, scheda Complesso di Santo Stefano","https://www.bolognawelcome.com/it/luoghi/edifici-religiosi/complesso-di-santo-stefano","uff"]]},
+
+{id:"santa-maria-vita",name:"Santa Maria della Vita: il Compianto di Niccolò dell'Arca",cat:"sacro",sub:"Complessi monumentali",lat:44.49331,lng:11.34437,
+ desc:"Nel Quadrilatero, la chiesa barocca custodisce il Compianto sul Cristo morto in terracotta (seconda metà del Quattrocento), sette figure a grandezza naturale.",
+ why:"Un'opera di forza drammatica unica, a due passi dalla piazza.",
+ address:"Via Clavature 10, 40124 Bologna",price:"Compianto €8 intero / €5 ridotto. Gratis con BW Card e Card Cultura",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Mar-dom 10-18:30, lunedì chiuso",booking:"No, biglietto all'ingresso o online",duration:"40 min",access:"Complesso accessibile tranne la cappella del Compianto",
+ official:"https://genusbononiae.it/palazzi/santa-maria-della-vita/",
+ sources:[["Bologna Welcome, scheda Santa Maria della Vita","https://www.bolognawelcome.com/it/luoghi/edifici-religiosi/chiesa-di-santa-maria-della-vita","uff"]]},
+
+{id:"san-domenico",name:"Basilica di San Domenico",cat:"sacro",sub:"Basiliche",lat:44.48955,lng:11.34385,
+ desc:"Custodisce l'Arca di San Domenico, iniziata da Nicola Pisano e completata da Niccolò dell'Arca, con tre statue scolpite da un giovane Michelangelo.",
+ why:"L'unico luogo di Bologna dove vedere sculture di Michelangelo.",
+ address:"Piazza San Domenico 13, 40124 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:true,status:"warn",
+ statusNote:"Bologna Welcome segnala lavori di restauro con fine prevista a luglio 2026: controllare se il cantiere è concluso.",
+ hours:"Indicativamente mattina e pomeriggio, con pausa; visita limitata durante le funzioni",booking:"No",duration:"30 min",access:"Ingresso in piano",
+ official:"https://sandomenicobologna.it/",
+ sources:[["Bologna Welcome, scheda San Domenico (avviso lavori)","https://www.bolognawelcome.com/it/luoghi/edifici-religiosi/basilica-di-san-domenico","uff"]]},
+
+{id:"san-luca",name:"Santuario di San Luca e il suo portico",cat:"sacro",sub:"Santuari",lat:44.47870,lng:11.29790,
+ desc:"Sul Colle della Guardia, raggiungibile da Porta Saragozza con il portico più lungo del mondo: 3.796 m e 666 arcate, tratto dei Portici UNESCO.",
+ why:"La passeggiata classica dei bolognesi, con vista su città e colli all'arrivo.",
+ address:"Via di San Luca 36, 40135 Bologna (partenza a piedi da Porta Saragozza)",price:"Gratuito, sia il portico sia il santuario",free:true,card:false,unesco:true,view:true,indoor:false,status:"ok",
+ hours:"Portico sempre percorribile. Chiesa indicativamente 7-19 (verificare sul sito del santuario)",booking:"No",duration:"3-4 h a piedi andata e ritorno",access:"Tratto collinare con gradini; si arriva anche in auto o con il trenino San Luca Express",
+ official:"https://portici.comune.bologna.it/en/node/165",
+ sources:[["Comune di Bologna, Portico di San Luca","https://portici.comune.bologna.it/en/node/165","uff"],
+          ["FAI, Santuario della Beata Vergine di San Luca (misure del portico)","https://fondoambiente.it/luoghi/santuario-della-beata-vergine-di-san-luca","uff"],
+          ["Bologna Welcome, il tratto UNESCO di San Luca","https://www.bolognawelcome.com/it/blog/allombra-dei-portici-san-luca","uff"]]},
+
+{id:"certosa",name:"Certosa di Bologna, cimitero monumentale",cat:"sacro",sub:"Cimiteri monumentali",lat:44.49608,lng:11.31105,
+ desc:"Necropoli etrusca, poi monastero certosino, cimitero dal 1801: chiostri, sculture e monumenti dell'Ottocento. Collegata a San Luca da un portico.",
+ why:"Un museo all'aperto poco conosciuto dai turisti, con visite guidate a tema.",
+ address:"Via della Certosa 18, 40133 Bologna",price:"Gratuito (visite guidate a pagamento in calendario)",free:true,card:false,unesco:true,view:false,indoor:false,status:"ok",
+ hours:"Dal 3 novembre al 28 febbraio tutti i giorni 8-17. In estate orario più lungo.",booking:"Solo per le visite guidate",duration:"1-2 h",access:"Ingresso consigliato per carrozzine: via della Certosa 18",
+ official:"https://www.storiaememoriadibologna.it/certosa",
+ sources:[["Ministero della Cultura, Certosa monumentale","https://cultura.gov.it/luogo/certosa-monumentale","uff"],
+          ["Bologna Welcome, visite guidate in Certosa 2026","https://www.bolognawelcome.com/it/esperienze/330751/La-Certosa-di-Bologna---Visite-guidate","uff"]]},
+
+{id:"pinacoteca",name:"Pinacoteca Nazionale di Bologna",cat:"musei",sub:"Arte antica",lat:44.49745,lng:11.35425,
+ desc:"La grande scuola pittorica bolognese dal Trecento al Settecento: Vitale da Bologna, Raffaello (Estasi di Santa Cecilia), i Carracci, Guido Reni, Guercino.",
+ why:"Il museo d'arte più importante della città.",
+ address:"Via delle Belle Arti 56, 40126 Bologna",price:"€10 intero · €6 convenzionati · €2 dai 18 ai 25 anni · gratis under 18, prima domenica del mese e con Bologna Welcome Card o Card Cultura. Durante le mostre il prezzo può cambiare. Il biglietto vale anche per Palazzo Pepoli Campogrande entro tre mesi",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Mar-dom e festivi 9-19, lunedì chiuso. Ultimo ingresso 30 min prima",booking:"Obbligatoria solo per gruppi (app PinBoBooking)",duration:"1,5-2 h",access:"Accessibile",
+ official:"https://pinacotecabologna.cultura.gov.it/en/visita-e-orari-en",
+ sources:[["Pinacoteca Nazionale, orari e biglietti","https://pinacotecabologna.cultura.gov.it/en/visita-e-orari-en","uff"],["Ministero della Cultura, scheda Pinacoteca","https://cultura.gov.it/luogo/musei-nazionali-di-bologna-gia-pinacoteca-nazionale-di-bologna-1","uff"]]},
+
+{id:"archeologico",name:"Museo Civico Archeologico",cat:"musei",sub:"Storia della città",lat:44.49290,lng:11.34400,
+ desc:"Nel quattrocentesco Palazzo Galvani: dalla preistoria alla Bologna etrusca e romana, con una collezione egizia di oltre 3.500 oggetti tra le più importanti d'Europa.",
+ why:"La sezione egizia sorprende anche chi non ama l'archeologia.",
+ address:"Via dell'Archiginnasio 2, 40124 Bologna",price:"Circa €6 intero (dato 2026 del Ministero); gratis con BW Card e prima domenica del mese",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Verificare su museibologna.it (chiusura settimanale da controllare)",booking:"No",duration:"1,5 h",access:"Accessibile",
+ official:"https://www.museibologna.it/archeologico/",
+ sources:[["Ministero della Cultura, evento GEP 2026 (tariffa €6)","https://cultura.gov.it/evento/ritorno-al-passato-missione-museo","uff"],
+          ["MuseiOnline, scheda (2023, dato da ricontrollare)","https://www.museionline.info/bologna-musei-e-monumenti/museo-civico-archeologico-di-bologna","sec"]]},
+
+{id:"medievale",name:"Museo Civico Medievale",cat:"musei",sub:"Arte antica",lat:44.49669,lng:11.34204,
+ desc:"In Palazzo Ghisilardi, età dei Bentivoglio: tombe dei dottori dello Studio, armi, avori e la grande statua in rame dorato di Bonifacio VIII (1301).",
+ why:"Racconta la Bologna universitaria del Medioevo meglio di qualsiasi libro.",
+ address:"Via Manzoni 4, 40121 Bologna",price:"€6 intero · €3/€2 ridotto · gratis con BW Card e Card Cultura",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Lunedì chiuso; orari giornalieri sul sito dei Musei Civici",booking:"No",duration:"1 h",access:"Accessibile",
+ official:"https://www.museibologna.it/medievale/",
+ sources:[["Bologna Welcome, scheda Museo Civico Medievale","https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-civico-medievale","uff"]]},
+
+{id:"mambo",name:"MAMbo e Museo Morandi",cat:"musei",sub:"Arte moderna",lat:44.50230,lng:11.34390,
+ desc:"Nell'ex Forno del Pane: arte italiana dal dopoguerra a oggi e la più ampia collezione pubblica al mondo dedicata a Giorgio Morandi.",
+ why:"Morandi è il pittore di Bologna: qui si capisce perché.",
+ address:"Via Don Minzoni 14, 40121 Bologna",price:"€6 intero / €4 ridotto, Museo Morandi incluso. Gratis con BW Card e Card Cultura",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Lun chiuso · mar-mer 14-19 · gio 14-20 · ven-dom: vedi sito",booking:"No",duration:"1,5 h",access:"Sostanzialmente accessibile",
+ official:"https://www.museibologna.it/mambo/",
+ sources:[["Bologna Welcome, scheda MAMbo","https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/mambo---museo-darte-moderna-di-bologna","uff"]]},
+
+{id:"casa-morandi",name:"Casa Morandi",cat:"musei",sub:"Arte moderna",lat:44.48930,lng:11.35350,
+ desc:"La casa di via Fondazza dove Giorgio Morandi visse e lavorò dal 1933 al 1964, con lo studio ricostruito, la biblioteca e i documenti dell'artista.",
+ why:"Complemento intimo alla visita del Museo Morandi.",
+ address:"Via Fondazza 36, 40125 Bologna",price:"Gratuito (consigliato prenotare il biglietto gratuito online)",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Solo weekend. Inverno: sab 14-17, dom 10-13 e 14-17",booking:"Consigliata",duration:"30 min",access:"Verificare con il museo",
+ official:"https://cultura.gov.it/luogo/casa-morandi",
+ sources:[["Bologna Welcome, scheda Casa Morandi","https://www.bolognawelcome.com/it/luoghi/casa-museo/casa-morandi","uff"]]},
+
+{id:"pepoli",name:"Museo della Storia di Bologna (Palazzo Pepoli)",cat:"musei",sub:"Storia della città",lat:44.49243,lng:11.34649,
+ desc:"Nel trecentesco Palazzo Pepoli, un percorso multimediale dalla Felsina etrusca ai giorni nostri, pensato anche per famiglie.",
+ why:"Ideale il primo giorno, per avere il quadro della città.",
+ address:"Via Castiglione 10, 40124 Bologna",price:"€10 intero (con audioguida se prenotato online); riduzioni per over 65, studenti e residenti",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Lunedì chiuso; orari sul sito del museo",booking:"Consigliata per gruppi",duration:"1,5 h",access:"Accessibile",
+ official:"https://palazzopepoli.it",
+ sources:[["Bologna Welcome, biglietto Museo della Storia di Bologna","https://www.bolognawelcome.com/it/esperienze/332932/Palazzo-Pepoli---Visita-al-Museo-della-Storia-di-Bologna","uff"],
+          ["Ministero della Cultura, tariffe ridotte (2025)","https://cultura.gov.it/evento/alla-scoperta-del-museo-della-storia-di-bologna","uff"]]},
+
+{id:"poggi",name:"Museo di Palazzo Poggi",cat:"musei",sub:"Scienza e università",lat:44.49652,lng:11.35113,
+ desc:"Le collezioni settecentesche dell'Istituto delle Scienze: cere anatomiche e ostetriche, carte nautiche, fisica e il museo di Ulisse Aldrovandi, tra affreschi di Pellegrino Tibaldi.",
+ why:"La 'camera delle meraviglie' dell'università più antica del mondo occidentale.",
+ address:"Via Zamboni 33, 40126 Bologna",price:"€10 intero / €6 ridotto. Al piano terra Sala Alma Mater gratuita",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Lun chiuso · mar-ven 10-16 · sab-dom-festivi 10-18",booking:"No",duration:"1,5 h",access:"Accessibile",
+ official:"https://sma.unibo.it/it/il-sistema-museale/museo-di-palazzo-poggi",
+ sources:[["Bologna Welcome, scheda Palazzo Poggi","https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/musei-di-palazzo-poggi","uff"],
+          ["Italia.it, orari","https://www.italia.it/it/emilia-romagna/bologna/musei/museo-di-palazzo-poggi","uff"]]},
+
+{id:"musica",name:"Museo internazionale e biblioteca della musica",cat:"musei",sub:"Tematici",lat:44.49260,lng:11.35060,
+ desc:"In Palazzo Sanguinetti, sei secoli di musica: strumenti antichi, partiture autografe, il ritratto di Bach di Gainsborough, la bottega del liutaio Otello Bignami.",
+ why:"Bologna è Città creativa UNESCO della musica: qui si tocca con mano.",
+ address:"Strada Maggiore 34, 40125 Bologna",price:"Circa €5 intero / €3 ridotto (dato da ricontrollare). Gratis con BW Card",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Lun chiuso · mar-gio 11-13:30 e 14:30-18:30 · ven 10-13:30 e 14:30-19 · sab-dom 10-19",booking:"No",duration:"1 h",access:"Verificare sul sito",
+ official:"https://www.museibologna.it/musica/",
+ sources:[["Italia.it, orari","https://www.italia.it/it/emilia-romagna/bologna/museo-della-musica","uff"],
+          ["Bologna Welcome, scheda (circuito BW Card)","https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/museo-internazionale-e-biblioteca-della-musica","uff"]]},
+
+{id:"ebraico",name:"Museo Ebraico e antico ghetto",cat:"musei",sub:"Storia della città",lat:44.49580,lng:11.34720,
+ desc:"Racconta la presenza ebraica a Bologna; da qui si esplorano i vicoli dell'antico ghetto, a pochi passi dalle Due Torri.",
+ why:"Un quartiere medievale raccolto e silenzioso, spesso trascurato.",
+ address:"Via Valdonica 1/5, 40126 Bologna",price:"€7 intero / €5 ridotto",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Lun-gio 10-19:30 · ven 10-16 · dom 10-18 · chiuso sabato e festività ebraiche",booking:"No",duration:"1 h",access:"Verificare con il museo",
+ official:"https://www.museoebraicobo.it/",
+ sources:[["Bologna Welcome, biglietto Museo Ebraico","https://www.bolognawelcome.com/it/esperienze/297242/Visita-al-Museo-Ebraico","uff"]]},
+
+{id:"orto",name:"Orto Botanico ed Erbario dell'Università",cat:"natura",sub:"Giardini botanici",lat:44.49911,lng:11.35277,
+ desc:"Fondato nel 1568 da Ulisse Aldrovandi, tra i più antichi d'Italia: circa 2 ettari nella zona universitaria fino alle antiche mura, con serre e alberi monumentali.",
+ why:"Un'oasi verde gratuita dentro il centro storico.",
+ address:"Via Irnerio 42, 40126 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Orari estivi e invernali diversi: verificare sul sito del Sistema Museale di Ateneo",booking:"No",duration:"45 min",access:"Cancello d'ingresso stretto (65 cm) con gradino di 8 cm",
+ official:"https://sma.unibo.it/it/il-sistema-museale/orto-botanico-ed-erbario",
+ sources:[["Bologna Welcome, scheda Orto Botanico","https://bolognawelcome.com/it/luoghi/parchi-e-giardini/orto-botanico","uff"]]},
+
+{id:"margherita",name:"Giardini Margherita",cat:"natura",sub:"Parchi urbani",lat:44.48350,lng:11.35330,
+ desc:"Il parco più grande e frequentato della città: 26 ettari all'inglese inaugurati nel 1879, con laghetto e una tomba etrusca ritrovata durante i lavori.",
+ why:"Pausa verde a dieci minuti a piedi da Santo Stefano.",
+ address:"Viale Giovanni Gozzadini, 40136 Bologna (ingressi da Porta Santo Stefano e Porta Castiglione)",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Parco pubblico",booking:"No",duration:"1 h",access:"Viali in piano",
+ official:"https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/giardini-margherita",
+ sources:[["Bologna Welcome, scheda Giardini Margherita","https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/giardini-margherita","uff"]]},
+
+{id:"villa-ghigi",name:"Parco di Villa Ghigi",cat:"natura",sub:"Colline e sentieri",lat:44.47550,lng:11.33400,
+ desc:"Quasi 28 ettari sulle prime colline fuori Porta San Mamolo: prati, boschi, frutteti e uno dei belvedere più belli sulla città. Da qui parte il sentiero CAI 904 verso Ronzano e Gaibola.",
+ why:"La collina bolognese a mezz'ora a piedi dal centro.",
+ address:"Ingressi in via San Mamolo, via Martucci e via Gaibola (parcheggio), 40136 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:true,indoor:false,status:"ok",
+ hours:"Parco pubblico",booking:"No (passeggiate guidate della Fondazione in calendario)",duration:"1,5-3 h",access:"Collinare, sentieri sterrati in salita",
+ official:"http://www.fondazionevillaghigi.it",
+ sources:[["Bologna Welcome, scheda Parco di Villa Ghigi","https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-di-villa-ghigi","uff"],
+          ["Bologna Welcome, Camminando per i colli bolognesi","https://www.bolognawelcome.com/it/blog/camminando-per-i-colli-bolognesi","uff"]]},
+
+{id:"quadrilatero",name:"Quadrilatero e Mercato di Mezzo",cat:"locale",sub:"Mercati storici",lat:44.49360,lng:11.34480,
+ desc:"Le vie del mercato medievale dietro Piazza Maggiore portano ancora i nomi delle corporazioni: Pescherie Vecchie, Drapperie, Orefici, Clavature. Botteghe di salumi, formaggi, pasta fresca.",
+ why:"Il posto per assaggiare Bologna, a pranzo o all'aperitivo.",
+ address:"Via Pescherie Vecchie, via Drapperie, via Clavature, 40124 Bologna",price:"Accesso libero",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Botteghe in orario diurno; locali fino a sera",booking:"No",duration:"1 h",access:"Vie strette e affollate nelle ore di punta",
+ official:"https://www.italia.it/it/emilia-romagna/bologna/cosa-fare/quadrilatero-del-gusto-di-bologna",
+ sources:[["Italia.it, Quadrilatero del Gusto","https://www.italia.it/it/emilia-romagna/bologna/cosa-fare/quadrilatero-del-gusto-di-bologna","uff"],
+          ["Emilia-Romagna Turismo, itinerario Tasty quarter","https://emiliaromagnaturismo.it/en/itineraries/tasty-quarter","uff"]]},
+
+{id:"finestrella",name:"Finestrella di via Piella",cat:"locale",sub:"Angoli nascosti",lat:44.49770,lng:11.34470,
+ desc:"Una piccola finestra nel muro si apre sul Canale delle Moline, uno dei pochi tratti d'acqua rimasti scoperti: la 'piccola Venezia' bolognese.",
+ why:"Il segreto più fotografato della città. Vicino ci sono anche gli affacci di via Oberdan e via Malcontenti.",
+ address:"Via Piella 16/a-18/a, 40126 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Sempre accessibile dalla strada",booking:"No",duration:"15 min",access:"Su strada",
+ official:"https://www.bolognawelcome.com/it/luoghi/vie-e-cammini/finestrella-di-via-piella",
+ sources:[["Bologna Welcome, scheda Finestrella di via Piella","https://www.bolognawelcome.com/it/luoghi/vie-e-cammini/finestrella-di-via-piella","uff"]]},
+
+{id:"ducati",name:"Museo Ducati (Borgo Panigale)",cat:"locale",sub:"Motori",lat:44.51080,lng:11.26960,
+ desc:"Dentro lo stabilimento storico del 1936: la storia Ducati e le moto delle vittorie. Su prenotazione si può aggiungere il tour della fabbrica.",
+ why:"Tappa della Motor Valley emiliana, dentro i confini comunali.",
+ address:"Via Antonio Cavalieri Ducati 3, 40132 Bologna",price:"€18 intero. Tour fabbrica a parte, su prenotazione",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Tutti i giorni 9-18, chiuso il mercoledì e in alcune date (vedi sito)",booking:"Obbligatoria online",duration:"1-2 h",access:"Scarpe chiuse obbligatorie per la fabbrica",
+ official:"https://www.ducati.com/it/it/borgo-panigale-experience",
+ sources:[["Ducati, Borgo Panigale Experience: tariffe e orari","https://www.ducati.com/it/it/borgo-panigale-experience","uff"]]},
+
+/* 29/11/2026: sedi delle mostre di Achs Events che mancavano (Stefano 29/11 10:16) */
+{id:"palazzo-fava",name:"Palazzo Fava – Palazzo delle Esposizioni",cat:"musei",sub:"Arte antica",lat:44.49659,lng:11.341709,
+ desc:"Palazzo del Cinquecento in via Manzoni, restaurato dalla Fondazione Carisbo e aperto nel 2011 come sede di grandi mostre temporanee.",
+ why:"Al piano nobile ci sono i primi affreschi dei tre Carracci (1584): le storie di Giasone e Medea e di Enea.",
+ address:"Via Manzoni 2, 40121 Bologna",price:"Secondo la mostra in corso",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Durante le mostre di solito da martedì a domenica 10-19; lunedì chiuso",booking:"Di norma no",duration:"1-2 h",access:"Da verificare",
+ official:"https://genusbononiae.it/palazzo-fava/",
+ sources:[["Genus Bononiae, Palazzo Fava", "https://genusbononiae.it/palazzo-fava/", "uff"], ["Ministero della Cultura, Palazzo Fava - Palazzo delle esposizioni", "https://cultura.gov.it/luogo/palazzo-fava-palazzo-delle-esposizioni", "uff"], ["Bologna Welcome, Palazzo Fava", "https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/palazzo-fava-palazzo-delle-esposizioni", "uff"]]},
+
+{id:"palazzo-pallavicini",name:"Palazzo Pallavicini",cat:"storia",sub:"Palazzi e ville",lat:44.49662,lng:11.33439,
+ desc:"Palazzo del Quattrocento in via San Felice, con sale affrescate e decorate a stucco, oggi sede di mostre temporanee.",
+ why:"Nel salone della musica, il 26 marzo 1770, suonò il quattordicenne Mozart.",
+ address:"Via San Felice 24, 40122 Bologna",price:"Secondo la mostra in corso",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Aperto durante le mostre: orari sul sito",booking:"Di norma no",duration:"1 h",access:"Da verificare",
+ official:"https://www.palazzopallavicini.com/",
+ sources:[["Bologna Welcome, Palazzo Pallavicini", "https://www.bolognawelcome.com/en/places/towers-historic-buildings/palazzo-pallavicini-en", "uff"], ["Palazzo Pallavicini, sito ufficiale", "https://www.palazzopallavicini.com/", "uff"]]},
+
+{id:"palazzo-albergati",name:"Palazzo Albergati",cat:"storia",sub:"Palazzi e ville",lat:44.48994,lng:11.33441,
+ desc:"Palazzo rinascimentale di via Saragozza, iniziato nel 1519 e restaurato dopo l'incendio del 2008: oggi ospita grandi mostre.",
+ why:"Sale barocche con affreschi del Sei e Settecento, tra cui il fregio di Bartolomeo Cesi con le storie di Annibale.",
+ address:"Via Saragozza 28, 40123 Bologna",price:"A pagamento durante le mostre",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Aperto solo durante le mostre: orari sul sito",booking:"Di norma no",duration:"1-2 h",access:"Da verificare",
+ official:"https://www.palazzoalbergati.com",
+ sources:[["Bologna Welcome, Palazzo Albergati", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-albergati", "uff"]]},
+
+{id:"fondazione-mast",name:"Fondazione MAST",cat:"musei",sub:"Arte moderna",lat:44.50516,lng:11.29646,
+ desc:"Centro culturale della Fondazione MAST, nato nel 2013, con mostre di fotografia dell'industria e del lavoro.",
+ why:"Grandi fotografi a ingresso gratuito; organizza anche la biennale Foto/Industria.",
+ address:"Via Speranza 42, 40133 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Da martedì a domenica 10-19; lunedì chiuso",booking:"Di norma no",duration:"1-2 h",access:"Da verificare",
+ official:"https://www.mast.org/",
+ sources:[["Città metropolitana di Bologna, guida ai musei: MAST", "https://www.cittametropolitana.bo.it/cultura/guidaMusei/Guida_Musei_Distretti_culturali/MAST_Manifattura_di_Arti_Sperimentazione_e_Tecnologia", "uff"], ["Bologna Welcome, Fondazione MAST", "https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/fondazione-mast", "uff"]]},
+
+{id:"casa-carducci",name:"Casa Carducci e Museo civico del Risorgimento",cat:"musei",sub:"Case museo",lat:44.48967,lng:11.357647,
+ desc:"La casa dove Giosue Carducci visse dal 1890 alla morte, nel 1907: l'appartamento e la biblioteca sono rimasti com'erano; al piano terra c'è il Museo del Risorgimento.",
+ why:"La biblioteca del poeta, circa quarantamila volumi, e nel giardino il monumento di Leonardo Bistolfi.",
+ address:"Piazza Carducci 5, 40125 Bologna",price:"Musei: intero €5, ridotto €3; biblioteca gratuita",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Orari diversi per casa museo e biblioteca, con chiusura estiva: vedi sito",booking:"Di norma no",duration:"1 h",access:"Da verificare",
+ official:"https://www.casacarducci.it/",
+ sources:[["Bologna Welcome, Casa Carducci", "https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/casa-carducci", "uff"], ["Ministero della Cultura, Casa Carducci", "https://cultura.gov.it/luogo/casa-carducci", "uff"]]},
+
+{id:"museo-lercaro",name:"Museo d'arte Lercaro",cat:"musei",sub:"Arte moderna",lat:44.498802,lng:11.337702,
+ desc:"Museo della Fondazione Lercaro in via Riva di Reno, nato dal dono di opere al cardinale Giacomo Lercaro nel 1971 e poi cresciuto in una collezione.",
+ why:"Opere di Balla, Morandi, Manzù, Wildt e di artisti contemporanei, a ingresso libero.",
+ address:"Via Riva di Reno 57, 40122 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Da martedì a domenica; lunedì chiuso (orari sul sito)",booking:"Di norma no",duration:"1 h",access:"Da verificare",
+ official:"https://www.museolercaro.it/",
+ sources:[["Ministero della Cultura, Raccolta Lercaro", "https://cultura.gov.it/luogo/raccolta-d-arte-moderna-raccolta-lercaro", "uff"], ["Bologna Welcome, Museo d'arte Lercaro", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/raccolta-lercaro", "uff"]]},
+
+{id:"museo-ottocento-bologna",name:"Museo Ottocento Bologna",cat:"musei",sub:"Arte moderna",lat:44.49322,lng:11.34946,
+ desc:"Museo privato aperto nel 2023 in piazza San Michele, davanti a Corte Isolani, dedicato alla pittura bolognese dell'Ottocento e del primo Novecento.",
+ why:"Una collezione permanente di 85 opere in 12 sezioni, più mostre temporanee.",
+ address:"Piazza San Michele 4/C, 40125 Bologna",price:"Intero €12; ridotto Card Cultura €10",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Orari sul sito",booking:"Di norma no",duration:"1 h",access:"Da verificare",
+ official:"https://mobologna.it/",
+ sources:[["Bologna Welcome, Museo Ottocento Bologna", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-ottocento-bologna", "uff"]]},
+
+{id:"palazzo-bentivoglio",name:"Palazzo Bentivoglio",cat:"storia",sub:"Palazzi e ville",lat:44.49818,lng:11.34791,
+ desc:"Palazzo del Cinquecento tra via del Borgo di San Pietro e via Belle Arti; dal 2019 i sotterranei ospitano mostre legate alla collezione del palazzo.",
+ why:"Mostre gratuite in sotterranei suggestivi, e una vetrina d'arte sulla strada, il «garage Bentivoglio».",
+ address:"Via del Borgo di San Pietro 1, 40126 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Aperto solo durante mostre ed eventi",booking:"Di norma no",duration:"1 h",access:"Da verificare",
+ official:"https://www.palazzobentivoglio.org/",
+ sources:[["Bologna Welcome, Palazzo Bentivoglio", "https://www.bolognawelcome.com/it/luoghi/palazzi/palazzo-bentivoglio", "uff"]]},
+
+{id:"galleria-modernissimo",name:"Galleria Modernissimo",cat:"musei",sub:"Tematici",lat:44.49452,lng:11.34395,
+ desc:"Lo spazio per le mostre della Cineteca di Bologna nell'ex sottopasso di piazza Re Enzo, accanto al Cinema Modernissimo; durante gli scavi vi sono emersi tratti del decumano romano.",
+ why:"Mostre di cinema e di fotografia su Bologna, a due passi da piazza Maggiore.",
+ address:"Piazza Re Enzo, 40125 Bologna",price:"Secondo la mostra (biglietti online o al Bookshop della Cineteca)",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Di solito lunedì e da mercoledì a venerdì 14-20, sabato e festivi 10-20; martedì chiuso",booking:"Di norma no",duration:"1 h",access:"Da verificare",
+ official:"https://cinetecadibologna.it/",
+ sources:[["Bologna Welcome, Sottopasso di Piazza Re Enzo", "https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/sottopasso-di-piazza-re-enzo", "uff"], ["Cineteca di Bologna", "https://cinetecadibologna.it/", "uff"]]},
+
+{id:"cubo-porta-europa",name:"CUBO in Porta Europa – Museo d'impresa Unipol",cat:"musei",sub:"Arte moderna",lat:44.51167,lng:11.3576,
+ desc:"Il museo d'impresa del Gruppo Unipol, aperto nel 2013 nella sede di Porta Europa: mostre d'arte contemporanea, opere della collezione Unipol e percorsi multimediali.",
+ why:"Mostre a ingresso libero e, d'estate, concerti nei giardini pensili.",
+ address:"Piazza Sergio Vieira de Mello 3, 40128 Bologna",price:"Ingresso libero",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Orari sul sito; domenica di solito chiuso",booking:"Di norma no",duration:"1 h",access:"Da verificare",
+ official:"https://www.cubounipol.it/",
+ sources:[["Regione Emilia-Romagna, scheda CUBO", "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/174260", "uff"], ["Ministero della Cultura, visita al museo CUBO in Porta Europa", "https://cultura.gov.it/evento/visita-guidata-al-museo-cubo-in-porta-europa", "uff"]]},
+
+{id:"cubo-torre-unipol",name:"CUBO in Torre Unipol",cat:"musei",sub:"Arte moderna",lat:44.49607,lng:11.3913,
+ desc:"La seconda sede di CUBO, aperta nel 2021 agli ultimi piani della Torre Unipol, con mostre ed eventi.",
+ why:"Mostre gratuite in alto sulla città.",
+ address:"Via Larga 8, 40138 Bologna",price:"Ingresso libero",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Di solito da lunedì a venerdì; orari sul sito",booking:"Di norma no",duration:"1 h",access:"Da verificare",
+ official:"https://www.cubounipol.it/",
+ sources:[["Ministero della Cultura, CUBO e la cura del patrimonio (Torre Unipol)", "https://cultura.gov.it/evento/cubo-e-la-cura-del-patrimonio-rinnovare-cio-che-evolve-custodire-cio-che-conta-valorizzare-cio-che-ispira-visite-guidate-tra-mostre-e-valorizzazione-del-patrimonio", "uff"], ["Regione Emilia-Romagna, scheda CUBO", "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/174260", "uff"]]},
+
+{id:"mubit",name:"MUBIT – Museo del Basket Italiano",cat:"musei",sub:"Tematici",lat:44.49983,lng:11.33268,
+ desc:"Il primo museo permanente dedicato al basket italiano, aperto nell'aprile 2026 dentro il PalaDozza, voluto dal Comune di Bologna e dalla Federazione Italiana Pallacanestro.",
+ why:"La storia della pallacanestro in Italia nel suo palazzetto più storico.",
+ address:"PalaDozza, Piazza Manfredi Azzarita 3, 40122 Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Orari sul sito",booking:"Di norma no",duration:"1 h",access:"Da verificare",
+ official:"https://mubit.it/",
+ sources:[["Bologna Welcome, MUBIT", "https://www.bolognawelcome.com/en/places/museums-and-private-collections/mubit-italian-basket-museum", "uff"], ["Emilia-Romagna Turismo, MUBIT", "https://emiliaromagnaturismo.it/en/events/bologna-italbasket-oltre-100-anni-di-infinito-azzurro-mubit", "uff"]]},
+
+{id:"biblioteca-san-francesco",name:"Biblioteca e Officina San Francesco",cat:"sacro",sub:"Complessi monumentali",lat:44.49481,lng:11.33498,
+ desc:"La biblioteca del complesso monumentale di San Francesco, dove l'Officina San Francesco organizza incontri, visite guidate alla basilica e mostre.",
+ why:"Mostre gratuite dentro il convento della basilica duecentesca.",
+ address:"Complesso di San Francesco, Piazza Malpighi 9, 40123 Bologna",price:"Ingresso libero alle mostre",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Secondo le mostre",booking:"Di norma no",duration:"30 min",access:"Da verificare",
+ official:"https://www.sanfrancescobologna.org/",
+ sources:[["Bologna Welcome, mostra alla Biblioteca e Officina San Francesco", "https://www.bolognawelcome.com/en/events/exhibitions/si-me-trae-tutto-tanto-e-bello-en", "uff"]]},
+
+{id:"galleria-wikiarte",name:"Galleria Wikiarte",cat:"musei",sub:"Arte moderna",lat:44.4963,lng:11.33532,
+ desc:"Galleria d'arte contemporanea di Deborah Petroni e Rubens Fogacci, con due sedi in centro: Galleria Falcone e Borsellino 2/D e via San Felice 18/A.",
+ why:"Mostre di artisti contemporanei, a ingresso libero, a due passi da piazza Maggiore.",
+ address:"Via San Felice 18/A, 40122 Bologna",price:"Ingresso libero",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Da martedì a sabato; la sede di via San Felice anche su appuntamento",booking:"Di norma no",duration:"30 min",access:"Da verificare",
+ official:"https://www.wikiarte.com",
+ sources:[["Bologna Welcome, Galleria Wikiarte", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/galleria-wikiarte", "uff"]]},
+
+{id:"studio-g7",name:"Galleria Studio G7",cat:"musei",sub:"Arte moderna",lat:44.49207,lng:11.34031,
+ desc:"Galleria fondata da Ginevra Grigolo il 13 ottobre 1973, che ha ospitato grandi nomi dell'arte internazionale.",
+ why:"Una delle gallerie storiche dell'arte contemporanea a Bologna, a ingresso libero.",
+ address:"Via Val d'Aposa 4/A, 40123 Bologna",price:"Ingresso libero",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Da martedì a sabato 15.30-19.30; mattina su appuntamento",booking:"Di norma no",duration:"30 min",access:"Da verificare",
+ official:"https://www.galleriastudiog7.it",
+ sources:[["Bologna Welcome, Galleria Studio G7", "https://www.bolognawelcome.com/it/luoghi/gallerie-darte/galleria-studio-g7", "uff"]]},
+
+{id:"otto-gallery",name:"OTTO Gallery",cat:"musei",sub:"Arte moderna",lat:44.48822,lng:11.33958,
+ desc:"Galleria d'arte contemporanea aperta da Giuseppe Lufrano nel 1992; dal 2002 è in Palazzo Montalto, in via d'Azeglio.",
+ why:"Mostre pensate apposta per i suoi spazi, a ingresso libero.",
+ address:"Via d'Azeglio 55, 40123 Bologna",price:"Ingresso libero",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Orari sul sito",booking:"Di norma no",duration:"30 min",access:"Da verificare",
+ official:"https://www.otto-gallery.it",
+ sources:[["Bologna Welcome, Otto Gallery", "https://www.bolognawelcome.com/it/luoghi/gallerie-darte/otto-gallery", "uff"]]},
+
+{id:"millenium-gallery",name:"Millenium Gallery – Palazzo Gnudi",cat:"musei",sub:"Arte moderna",lat:44.49875,lng:11.34093,
+ desc:"Galleria d'arte in Palazzo Gnudi, in via Riva di Reno, con mostre di artisti contemporanei.",
+ why:"Mostre a ingresso libero nel centro storico.",
+ address:"Via Riva di Reno 77, 40121 Bologna",price:"Ingresso libero",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Secondo le mostre",booking:"Di norma no",duration:"30 min",access:"Da verificare",
+ official:"https://www.facebook.com/millenium.gallery/",
+ sources:[["Bologna Welcome, mostra alla Millenium Gallery", "https://www.bolognawelcome.com/en/events/exhibitions/crossmedia-90-frequenze-da-bologna-en", "uff"]]},
+
+{id:"spazio-e-immagini",name:"Spazio e Immagini",cat:"musei",sub:"Arte moderna",lat:44.48833,lng:11.34065,
+ desc:"Studio-galleria nato nel 2017 e dedicato alla fotografia, con un grande archivio di fotografie vernacolari dalla fine dell'Ottocento agli anni Novanta.",
+ why:"Una piccola galleria per chi ama la fotografia, a ingresso libero.",
+ address:"Via Solferino 6/A, Bologna",price:"Ingresso libero",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Orari sul sito",booking:"Di norma no",duration:"30 min",access:"Da verificare",
+ official:"https://www.spazioeimmagini.com",
+ sources:[["Bologna Welcome, Spazio e Immagini", "https://www.bolognawelcome.com/en/places/museums-and-private-collections/spazio-e-immagini-2", "uff"]]}
+];
+function DECODIFICA(D){const Z=D.dz,sl=s=>(/[^\x00-\x7f]/.test(s)?s.normalize("NFD").replace(/[\u0300-\u036f]/g,""):s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40).replace(/-+$/,"");
+  for(const c of D.c){for(const k of ["regione","provName","provKind","verified"])c[k]=Z[k][c[k]];for(const a of c.places){if(a[0]===0)a[0]=sl(a[1]);a[3]=Z.sub[a[3]];a[7]=Z.t[a[7]];}}return D;}
+function COLONNE(D){if(!D.k)return D;const K=D.k,C=[],ks=Object.keys(K.ck);let g=0;
+  for(let i=0;i<K.n.length;i++){const c={};for(const k of ks){const m=K.cm[k];if(m&&m.includes(i))continue;c[k]=K.ck[k][i];}
+    const pl=new Array(K.n[i]);for(let j=0;j<K.n[i];j++,g++){const a=[K.p[0][g],K.p[1][g],K.p[2][g],K.p[3][g],K.p[4][g],K.p[5][g],K.p[6][g],K.p[7][g],K.p[8][g]];const x=K.x[g];if(x)a.push(x);pl[j]=a;}
+    c.places=pl;C.push(c);}D.c=C;D.k=undefined;return D;}
+/* cornice: il primo blocco di AVVIO(D), che trasforma le righe dei dati in luoghi */
+async function AVVIO_LUOGHI(D){
+{const CK=["storia","musei","sacro","natura","locale"];let _t=performance.now();for(const c of D.c){if(performance.now()-_t>8){await PAUSA();_t=performance.now();}c.places=c.places.map(a=>{const f=a[5],o={id:c.slug+"--"+a[0],name:a[1],cat:CK[a[2]],sub:a[3],desc:a[4],free:f.includes("F")?true:f.includes("P")?false:null,card:f.includes("c"),unesco:f.includes("u"),view:f.includes("v"),indoor:f.includes("i"),status:a[6]||"ok",t:a[7],r:a[8],address:"",price:"",duration:"",sources:[]};if(a[9])Object.assign(o,a[9]);return o;});}
+ if(D.fv){let g=0;const Z=D.fv.z.map(z=>{const [a,b]=z.split("|");return [a,b.split(",")];});for(const c of D.c)for(const p of c.places)p._fv=Z[D.fv.v[g++]];}
+ for(const c of D.c){if(c.lede==null)c.lede="";if(c.notice==null)c.notice="";if(!c.sources)c.sources=[];}}
+}
+/* cornice: l'ordine della guida (rk), dall'avvio */
+function ORDINA(D,COMUNI_EXTRA){let RKALL=null;
+{const sc=p=>{let s=0;const u=(p.sources||[]).map(x=>x[1]||"").join(" ");if(p.unesco)s+=12;if(u.includes("touringclub.it"))s+=6;if(u.includes("italia.it"))s+=8;
+  s+=Math.min(2,Math.max(0,(p.sources||[]).length-1))*2;if(p.status==="closed")s-=10;return Math.max(0,s+((D.pb||{})[p.id]||0));};
+ const tutti=[...PLACES];for(const c of COMUNI_EXTRA)for(const p of c.places)tutti.push(p);
+ if(D.rk&&D.rk.length===tutti.length){PLACES.forEach((p,i)=>{if(p.r==null)p.r=D.rb[i];});RKALL=new Array(tutti.length);tutti.forEach((p,i)=>{p.rk=D.rk[i];RKALL[p.rk-1]=p;});}
+ else{PLACES.forEach(p=>{if(p.r==null)p.r=sc(p);});const CO=new Intl.Collator("it");tutti.sort((a,b)=>b.r-a.r||CO.compare(a.name,b.name));tutti.forEach((p,i)=>p.rk=i+1);RKALL=tutti;}}
+return RKALL;}
+/* cornice: comuni e zone, con i comuni dei dati */
+function COSTRUISCI(COMUNI_EXTRA,BO_GEO,RKALL){
+const REGIONI=[["abruzzo","Abruzzo"],["basilicata","Basilicata"],["calabria","Calabria"],["campania","Campania"],["emilia-romagna","Emilia-Romagna"],["friuli-venezia-giulia","Friuli-Venezia Giulia"],["lazio","Lazio"],["liguria","Liguria"],["lombardia","Lombardia"],["marche","Marche"],["molise","Molise"],["piemonte","Piemonte"],["puglia","Puglia"],["sardegna","Sardegna"],["sicilia","Sicilia"],["toscana","Toscana"],["trentino-alto-adige","Trentino-Alto Adige"],["umbria","Umbria"],["valle-d-aosta","Valle d'Aosta"],["veneto","Veneto"]];
+const COMUNI=[
+ {slug:"bologna-bo",name:"Bologna",aw:["unesco"],istat:"037006",regione:"emilia-romagna",prov:"BO",provName:"Bologna",provKind:"Città metropolitana",
+  verified:"6 novembre 2026",cardName:"Bologna Welcome Card o Card Cultura",
+  lede:"Monumenti, chiese, musei, parchi e angoli nascosti del comune di Bologna, con biglietti, orari e come arrivare. Ogni scheda cita le sue fonti ufficiali.",
+  notice:"la salita alla Torre degli Asinelli è sospesa da fine 2023 e non ha ancora una data di riapertura (la stampa locale ipotizza il 2028): l'alternativa ufficiale è la Torre dell'Orologio. La terrazza di San Petronio è chiusa in modo definitivo.",
+  sources:[["Bologna Welcome, ufficio turistico ufficiale","https://www.bolognawelcome.com/"],["Musei Civici di Bologna","https://www.museibologna.it/"],["Musei dell'Università di Bologna","https://sma.unibo.it/"],["Pinacoteca Nazionale","https://pinacotecabologna.beniculturali.it/it/orari-e-biglietti"],["Ministero della Cultura","https://cultura.gov.it/"],["Comune di Bologna, Portici UNESCO","https://portici.comune.bologna.it/"],["Wikipedia, Bologna (fonte secondaria)","https://it.wikipedia.org/wiki/Bologna"]],
+  places:PLACES}
+];
+
+/* fascia di tempo per il filtro "Tempo" */
+const TBAND={ "piazza-maggiore":"short","due-torri":"short","torre-orologio":"long","archiginnasio":"short","portici":"short","salaborsa":"short",
+ "san-petronio":"short","santo-stefano":"short","santa-maria-vita":"short","san-domenico":"short","san-luca":"long","certosa":"mid",
+ "pinacoteca":"long","archeologico":"mid","medievale":"mid","mambo":"mid","casa-morandi":"short","pepoli":"mid","poggi":"mid",
+ "musica":"mid","ebraico":"mid","orto":"short","margherita":"mid","villa-ghigi":"long","quadrilatero":"mid","finestrella":"short","ducati":"mid"};
+COMUNI.push(...COMUNI_EXTRA);
+if(COMUNI[0].lat==null&&typeof BO_GEO!=="undefined"){COMUNI[0].lat=BO_GEO[0];COMUNI[0].lng=BO_GEO[1];}
+COMUNI.forEach(c=>c.places.forEach(p=>{if(p.lat==null&&c.lat!=null){p.clat=c.lat;p.clng=c.lng;}if(!p.t)p.t=TBAND[p.id]||"mid";p.com=c.name;p.comSlug=c.slug;p.aw=c.aw||[];}));
+const provKey=c=>"provincia-"+c.prov.toLowerCase();
+const provLong=f=>(f.provKind==="Città metropolitana"?"Città metropolitana di ":"Provincia di ")+f.provName;
+const listIt=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
+/* vista multipla: una o più province, eventualmente ristrette ad alcuni comuni */
+const ALLP=()=>[...new Set(COMUNI.map(c=>c.prov))];
+const REGN=r=>(REGIONI.find(x=>x[0]===r)||[r,r])[1];
+const regProvs=r=>[...new Set(COMUNI.filter(c=>c.regione===r).map(c=>c.prov))];
+const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function multiView(provs,coms){
+  const cs=coms.length?COMUNI.filter(c=>coms.includes(c.slug)):COMUNI.filter(c=>provs.includes(c.prov));
+  const regs=[...new Set(cs.map(c=>c.regione))];
+  const all=!coms.length&&sameSet(provs,ALLP());
+  const wholeReg=!coms.length&&regs.length===1&&provs.length>1&&sameSet(provs,regProvs(regs[0]));
+  const f=COMUNI.find(c=>c.prov===provs[0]);
+  const pn=provs.map(p=>COMUNI.find(c=>c.prov===p).provName);
+  const name=all?"Tutta la guida":wholeReg?REGN(regs[0]):coms.length?(cs.length<=3?listIt(cs.map(c=>c.name)):`${cs.length} comuni scelti`):(provs.length===1?provLong(f):"Province di "+listIt(pn));
+  const slug=all?"tutti":[...provs.map(p=>"provincia-"+p.toLowerCase()),...coms].join("+");
+  const nPl=cs.reduce((a,c)=>a+c.places.length,0);
+  return {slug,isProv:true,all,provs,coms,name,regione:regs.length===1?regs[0]:"tutte",prov:provs[0],provName:f.provName,provKind:f.provKind,verified:f.verified,cardName:"",aw:[],
+    lede:all?`${nPl} luoghi in ${cs.length} comuni di ${provs.length} province, in ${listIt(regs.map(REGN))}. Scegli cosa vedere o dove, oppure tocca 📍 per i luoghi vicino a te.`:coms.length?`I luoghi di ${listIt(cs.map(c=>c.name))}, insieme. Ogni scheda indica il suo comune.`:`Tutti i luoghi dei ${cs.length} comuni${provs.length>1?" delle province scelte":""}, insieme. Ogni scheda indica il suo comune; usa i filtri o scegli uno o più comuni per restringere.`,notice:"",
+    sources:[...new Map(cs.flatMap(c=>c.sources).filter(s=>!/^Wikipedia/.test(s[0])&&!/scheda di/.test(s[0])).map(s=>[s[1],s])).values()],places:all&&typeof RKALL!=="undefined"&&RKALL?RKALL:cs.flatMap(c=>c.places),n:cs.length};}
+function parseView(slug){
+  const toks=(slug||"").split("+").filter(Boolean);
+  if(!toks.length||toks.includes("tutti"))return multiView(ALLP(),[]);
+  const provs=[],coms=[];
+  for(const k of toks){const m=/^provincia-([a-z]{2})$/.exec(k);
+    if(m&&COMUNI.some(c=>c.prov===m[1].toUpperCase())){if(!provs.includes(m[1].toUpperCase()))provs.push(m[1].toUpperCase());}
+    else{const c=COMUNI.find(x=>x.slug===k);if(c&&!coms.includes(c.slug))coms.push(c.slug);}}
+  for(const s of coms){const p=COMUNI.find(c=>c.slug===s).prov;if(!provs.includes(p))provs.push(p);}
+  if(!provs.length)return multiView(ALLP(),[]);
+  if(coms.length===1&&toks.length===1)return COMUNI.find(c=>c.slug===coms[0]);
+  if(coms.length===1&&provs.length===1)return COMUNI.find(c=>c.slug===coms[0]);
+  return multiView(provs,coms);
+}
+return {COMUNI,REGIONI,ALLP,REGN,regProvs,provLong,listIt,multiView,parseView};}
+const priceOk=(p,k)=>k==="free"?p.free===true:k==="paid"?p.free===false:k==="unk"?p.free===null:p.card;
+/* Dentro un gruppo i filtri si sommano (O), tra gruppi diversi si combinano (E). "Ideale per" richiede tutte le voci scelte. */
+function pass(p,skip){
+  if(skip!=="cat"&&S.cat.size&&!S.cat.has(FVG(p)[0]))return false;
+  if(skip!=="sub"&&S.sub.size){const [g,ts]=FVG(p);if([...S.sub].some(x=>x.startsWith(g+"|"))&&!ts.some(t=>S.sub.has(g+"|"+t)))return false;}
+  if(skip!=="price"&&S.price.size&&![...S.price].some(k=>priceOk(p,k)))return false;
+  if(skip!=="ideal"&&S.ideal.size&&![...S.ideal].some(k=>idealOk(p,k)))return false;
+  if(skip!=="time"&&S.time.size&&!S.time.has(p.t))return false;
+  if(S.alerts&&p.status==="ok")return false;
+  if(skip!=="near"&&S.near&&distOf(p,S.near)>S.near.km)return false;
+  if(S.q){if(p._qq!==S.q||p._qo!==(typeof CERCA!=="undefined"&&CERCA.ok)){p._qq=S.q;p._qo=(typeof CERCA!=="undefined"&&CERCA.ok);p._qr=QOK(p);}if(!p._qr)return false;}/* 12/11: esito della ricerca calcolato una volta per luogo e per parola cercata */
+  return true;
+}
+const fold=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function contaFiltri(){
+  const qok=typeof CERCA!=="undefined"&&CERCA.ok,subG=new Set([...S.sub].map(x=>x.split("|")[0]));
+  const R={cat:{},sub:{},price:{},ideal:{},time:{}};
+  for(const p of CUR){
+    if(S.alerts&&p.status==="ok")continue;
+    if(S.near&&distOf(p,S.near)>S.near.km)continue;
+    if(S.q){if(p._qq!==S.q||p._qo!==qok){p._qq=S.q;p._qo=qok;p._qr=QOK(p);}if(!p._qr)continue;}
+    const fv=FVG(p),g=fv[0];let f=0;
+    if(S.cat.size&&!S.cat.has(g))f|=1;
+    if(S.sub.size&&subG.has(g)&&!fv[1].some(t=>S.sub.has(g+"|"+t)))f|=2;
+    if(S.price.size&&![...S.price].some(k=>priceOk(p,k)))f|=4;
+    if(S.ideal.size&&![...S.ideal].some(k=>idealOk(p,k)))f|=8;
+    if(S.time.size&&!S.time.has(p.t))f|=16;
+    if(!(f&~1))R.cat[g]=(R.cat[g]||0)+1;
+    if(!(f&~2)&&S.cat.has(g))for(const t of fv[1]){const k=g+"|"+t;R.sub[k]=(R.sub[k]||0)+1;}
+    if(!(f&~4))for(const [k] of PRICE)if(priceOk(p,k))R.price[k]=(R.price[k]||0)+1;
+    if(!(f&~8))for(const [k] of IDEAL)if(idealOk(p,k))R.ideal[k]=(R.ideal[k]||0)+1;
+    if(!(f&~16))R.time[p.t]=(R.time[p.t]||0)+1;
+  }
+  return R;}
+const fmtKm=x=>x<10?x.toLocaleString("it-IT",{maximumFractionDigits:1}):Math.round(x).toLocaleString("it-IT");
+function hav(a,b,c,d){const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+const ptOf=p=>p.lat!=null?[p.lat,p.lng,true]:p.clat!=null?[p.clat,p.clng,false]:null;
+function distOf(p,o){const q=ptOf(p);return q?hav(o.lat,o.lng,q[0],q[1]):Infinity;}
+function QOK(p){if(!CERCA.ok){if(!p._t)p._t=fold(p.name+" "+p.desc+" "+p.sub+" "+p.address+" "+p.com+" "+CATS[p.cat].long);return fold(S.q).split(/\s+/).every(w=>p._t.includes(w));}
+  if(QOK_Q!==S.q){QOK_Q=S.q;QOK_W=fold(S.q).split(/\s+/).map(w=>[w,cercaParola(w)]);}
+  return QOK_W.every(([w,r])=>r.ids.has(p.id)||qf(p).includes(w));}
+/* ===== fine dei pezzi copiati ===== */
+</script>
+<script>
+(function(){
+"use strict";
+/* ---------- piccoli aiuti ---------- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pianoT(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+var PAUSA=window.PAUSA=function(){return new Promise(function(r){setTimeout(r,0)})};
+/* nella guida S.q, CERCA e S.near vivono nella pagina: qui gli stessi oggetti, vuoti finché non servono */
+window.S={cat:new Set(),sub:new Set(),price:new Set(),ideal:new Set(),time:new Set(),q:"",near:null};
+window.CERCA={ok:false};window.QOK_Q=null;window.QOK_W=null;
+var CUR=[];window.CUR=CUR;
+var CS=getComputedStyle(document.documentElement);
+function colCat(k){var m=FVMM[k];if(!m)return "#3a6a48";var v=/var\((--[a-z-]+)\)/.exec(m.c);return v?(CS.getPropertyValue(v[1]).trim()||"#3a6a48"):m.c}
+function sfondoCol(c){return "radial-gradient(110% 70% at 15% 10%,"+c+" 0%,transparent 70%),linear-gradient(165deg,"+c+" 0%,#171a16 115%)"}
+/* ---------- dati: gli stessi file della guida (manifest → dati, det per provincia, fotom, crediti) ---------- */
+var MAN=null,G=null,FOTOM={},DETOK={},DETP={},CR={},SCHEDE=null;
+function carica(){
+  return fetch("../manifest.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(m){MAN=m;
+    return Promise.all([fetch("../"+m.dati).then(function(r){return r.json()}),fetch("../"+(m.fotom||m.foto)).then(function(r){return r.json()}).catch(function(){return {}})])})
+  .then(function(a){var D=a[0];FOTOM=a[1]||{};
+    COLONNE(D);DECODIFICA(D);
+    return AVVIO_LUOGHI(D).then(function(){
+      var RKALL=ORDINA(D,D.c);
+      G=COSTRUISCI(D.c,D.g,RKALL);
+      var L=D.l||{};G.COMUNI.forEach(function(c){c.places.forEach(function(p){var l=L[p.id];if(l){p.hoursUrl=l.orari||"";p.ticketUrl=l.biglietti||"";if(l.off)p.official=l.off}
+        if(D.tb&&D.tb[p.id])p.tq=D.tb[p.id];if(D.gb&&D.gb[p.id])p.gy=D.gb[p.id]})});
+      fetch("/biglietti-partner.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(B){if(!B)return;var I={};
+        G.COMUNI.forEach(function(c){c.places.forEach(function(p){(I[p.id]=I[p.id]||[]).push(p)})});
+        ["t1","tq","gy"].forEach(function(k){var T=B[k]||{};for(var id in T)if(T[id])(I[id]||[]).forEach(function(p){p[k]=T[id]})})}).catch(function(){});
+    })});
+}
+/* la descrizione, il perché, l'indirizzo, il prezzo: nel file della provincia, come nella guida (caricaDet) */
+function caricaDet(pr){if(!pr||DETOK[pr])return Promise.resolve();if(DETP[pr])return DETP[pr];
+  var n=MAN&&MAN.det&&MAN.det[pr];if(!n){DETOK[pr]=1;return Promise.resolve()}
+  return DETP[pr]=fetch("../"+n).then(function(r){return r.json()}).then(function(d){
+    G.COMUNI.forEach(function(c){var dc=c.prov===pr&&d[c.slug];if(dc){if(dc._c)Object.assign(c,dc._c);c.places.forEach(function(p){if(dc[p.id])Object.assign(p,dc[p.id])})}});DETOK[pr]=1;riempiDesc()}).catch(function(){DETOK[pr]=1})}
+function provDi(p){var c=G.COMUNI.find(function(x){return x.slug===p.comSlug});return c?c.prov:"BO"}
+function riempiDesc(){document.querySelectorAll("[data-desc]").forEach(function(el){var p=PID[el.dataset.desc];if(p&&p.desc){el.textContent=p.desc;el.classList.remove("attesa");el.removeAttribute("data-desc")}});
+  document.querySelectorAll("[data-why]").forEach(function(el){var p=PID[el.dataset.why];if(p)el.innerHTML=testoScorri(p)})}
+/* le pagine vere (luogo/ e comune/) che esistono, dalla mappa del sito: si aprono sul dominio vero */
+function schede(){if(SCHEDE)return Promise.resolve(SCHEDE);
+  return fetch("../sitemap-1.xml").then(function(r){return r.text()}).then(function(t){SCHEDE={l:{},c:{}};var re=/achplaces\.com\/(luogo|comune)\/([^/<]+)\//g,m;
+    while((m=re.exec(t)))SCHEDE[m[1]==="luogo"?"l":"c"][m[2]]=1;return SCHEDE}).catch(function(){SCHEDE={l:{},c:{}};return SCHEDE})}
+function urlScheda(p){return SCHEDE&&SCHEDE.l[p.id]?"https://achplaces.com/luogo/"+p.id+"/":""}
+function urlComune(slug){return SCHEDE&&SCHEDE.c[slug]?"https://achplaces.com/comune/"+slug+"/":"https://achplaces.com/#"+slug}
+/* foto: la stessa regola della guida (fotoSrc): la foto del luogo o, in mancanza, quella del comune */
+function fotoSrc(id){var m=FOTOM[id];if(!m)return "";return "../f/"+(m.split(" ")[1]||id)+".webp"}
+function fotoCol(id){var m=FOTOM[id];return m?m.split(" ")[0]:""}
+function fotoComune(c){return c&&c.istat&&Object.keys(FOTOM).length?"../f/@"+c.istat+".webp":""}
+/* ---------- stato ---------- */
+var stato={zona:"bologna-bo",vista:"elenco",grp:"p",mt:"",tanti:60};
+try{var mem=JSON.parse(localStorage.getItem("ach-places-scorri")||"{}");if(mem.zona)stato.zona=mem.zona}catch(e){}
+function ricorda(){try{localStorage.setItem("ach-places-scorri",JSON.stringify({zona:stato.zona}))}catch(e){}}
+var V0=null,PID={};
+function vista0(){V0=G.parseView(stato.zona);if(V0.slug!==stato.zona&&!V0.isProv)stato.zona=V0.slug;CUR=V0.places;window.CUR=CUR;
+  PID={};G.COMUNI.forEach(function(c){c.places.forEach(function(p){PID[p.id]=p})})}
+/* ---------- l'elenco: gli stessi filtri e lo stesso ordine della guida ---------- */
+function lista(){var l=CUR.filter(function(p){return pass(p)});
+  if(S.near)l.sort(function(a,b){return distOf(a,S.near)-distOf(b,S.near)});
+  else l.sort(function(a,b){return (a.rk||1e9)-(b.rk||1e9)});return l}
+function nFiltri(){return S.sub.size+S.price.size+S.ideal.size+S.time.size}
+function catSola(){return S.cat.size===1?[].concat(Array.from(S.cat))[0]:""}
+/* ---------- testata ---------- */
+function disegnaSezioni(){
+  var N=contaFiltri(),el=document.getElementById("sezioni"),tot=0;el.innerHTML="";
+  FVM.forEach(function(m){tot+=N.cat[m.k]||0});
+  function tab(k,em,nome,n){var b=document.createElement("button");b.setAttribute("role","tab");b.className=(k?S.cat.has(k)&&S.cat.size===1:!S.cat.size)?"on":"";
+    b.innerHTML=em+" "+esc(nome)+(n?" <small>"+n.toLocaleString("it-IT")+"</small>":"");
+    b.onclick=function(){S.cat.clear();S.sub.clear();if(k)S.cat.add(k);if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=60;tutto()};el.appendChild(b)}
+  tab("","✨","Tutto",tot);
+  FVM.forEach(function(m){tab(m.k,m.e,m.l,N.cat[m.k]||0)});
+}
+var GRP={p:"📍 Luoghi",c:"🏘️ Comuni",v:"🗺️ Province",r:"🇮🇹 Regioni"};
+function disegnaRighe(){
+  var T=document.getElementById("tempo"),el=document.getElementById("filtri");T.innerHTML="";el.innerHTML="";
+  function chip(dove,t,on,fn,cls){var b=document.createElement("button");b.className="chip"+(on?" on":"")+(cls?" "+cls:"");b.innerHTML=t;b.onclick=fn;dove.appendChild(b);return b}
+  /* riga 3, al posto di «Quando»: il raggruppamento della guida e «Vicino a te» */
+  Object.keys(GRP).forEach(function(k){if((k==="v"||k==="r")&&!V0.isProv)return;if(k==="r"&&!V0.all)return;
+    chip(T,GRP[k],stato.grp===k,function(){stato.grp=k;tutto()})});
+  if(S.near)chip(T,"📍 Entro "+fmtKm(S.near.km)+" km · "+esc(S.near.label)+" ✕",true,function(){S.near=null;tutto()},"vic");
+  else [5,10,25,50].forEach(function(km,i){chip(T,(i?"":"📍 Vicino a te · ")+km+" km",false,function(){vicinoA(km)},"vic")});
+  /* riga 4: Filtri, poi i tipi della categoria scelta (o «Ideale per» quando le categorie sono tutte) */
+  var n=nFiltri();chip(el,"☰ Filtri"+(n?' <small class="nb">'+n+"</small>":""),n>0,apriFiltri,"filtrib");
+  var N=contaFiltri(),k=catSola();
+  if(k){var m=FVMM[k],sel=Array.from(S.sub).filter(function(x){return x.indexOf(k+"|")===0});
+    chip(el,"Tutti",!sel.length,function(){sel.forEach(function(x){S.sub.delete(x)});tutto()});
+    Object.keys(m.s).map(function(t){return [t,N.sub[k+"|"+t]||0]}).filter(function(a){return a[1]||S.sub.has(k+"|"+a[0])})
+      .sort(function(a,b){return (a[0]==="Altro")-(b[0]==="Altro")||b[1]-a[1]})
+      .forEach(function(a){chip(el,m.s[a[0]]+" "+esc(a[0])+" <small>"+a[1]+"</small>",S.sub.has(k+"|"+a[0]),function(){tog(S.sub,k+"|"+a[0]);tutto()})})}
+  else IDEAL.forEach(function(x){var c=N.ideal[x[0]]||0;if(!c&&!S.ideal.has(x[0]))return;
+    chip(el,x[1]+" "+esc(x[3])+" <small>"+c+"</small>",S.ideal.has(x[0]),function(){tog(S.ideal,x[0]);tutto()})});
+  if(n||S.near||S.q)chip(el,"✕ Azzera",false,function(){azzera();tutto()});
+}
+function tog(set,k){set.has(k)?set.delete(k):set.add(k)}
+function azzera(){S.sub.clear();S.price.clear();S.ideal.clear();S.time.clear();S.near=null;S.q=""}
+function vicinoA(km){
+  if(!navigator.geolocation)return avviso("Questo dispositivo non dà la posizione.");
+  navigator.geolocation.getCurrentPosition(function(p){S.near={lat:p.coords.latitude,lng:p.coords.longitude,km:km,label:"la tua posizione"};
+    stato.zona="tutti";vista0();tutto()},function(){avviso("Posizione non disponibile: puoi scegliere un comune dalla zona.")},{enableHighAccuracy:true,timeout:8000})}
+/* il foglio dei filtri: tutti i gruppi della guida, a fisarmonica, con i numeri */
+var apertiF={tipo:1};
+function apriFiltri(){
+  var F=document.getElementById("filtrifoglio");F.hidden=false;
+  function disegna(){
+    var N=contaFiltri(),k=catSola(),h='<div class="ftesta"><h4>☰ Filtri · '+esc(V0.name)+'</h4><button class="fx" data-chiudi>✕</button></div><div class="fcorpo">';
+    function gruppo(id,tit,voci,sel){if(!voci.length)return;var ap=apertiF[id]||sel.length;
+      h+='<section class="fgr'+(ap?" aperto":"")+'"><h5 data-g="'+id+'">'+esc(tit)+'<span class="fsel">'+(sel.length?esc(sel.join(", ")):voci.length+" scelte")+'</span><span class="fcaret">▾</span></h5><div class="fchips">'+voci.join("")+"</div></section>"}
+    function c(dove,chiave,em,t,n,on){return '<button class="chip'+(on?" on":"")+'" data-s="'+dove+'" data-k="'+esc(chiave)+'">'+em+" "+esc(t)+" <small>"+n+"</small></button>"}
+    gruppo("cat","Categoria",FVM.map(function(m){return c("cat",m.k,m.e,m.l,N.cat[m.k]||0,S.cat.has(m.k))}),FVM.filter(function(m){return S.cat.has(m.k)}).map(function(m){return m.l}));
+    var tipi=[];FVM.forEach(function(m){if(!S.cat.has(m.k))return;Object.keys(m.s).forEach(function(t){var n=N.sub[m.k+"|"+t]||0;if(n||S.sub.has(m.k+"|"+t))tipi.push(c("sub",m.k+"|"+t,m.s[t],t,n,S.sub.has(m.k+"|"+t)))})});
+    if(S.cat.size)gruppo("tipo","Tipo",tipi,Array.from(S.sub).map(function(x){return x.split("|")[1]}));
+    gruppo("price","Ingresso",PRICE.filter(function(x){return N.price[x[0]]||S.price.has(x[0])||x[0]==="free"||x[0]==="paid"}).map(function(x){return c("price",x[0],x[1],x[2],N.price[x[0]]||0,S.price.has(x[0]))}),PRICE.filter(function(x){return S.price.has(x[0])}).map(function(x){return x[2]}));
+    gruppo("ideal","Ideale per",IDEAL.filter(function(x){return !((x[0]==="borghi"||x[0]==="arancione")&&!CUR.some(function(p){return p.aw.indexOf(x[0])>=0}))}).map(function(x){return c("ideal",x[0],x[1],x[2],N.ideal[x[0]]||0,S.ideal.has(x[0]))}),IDEAL.filter(function(x){return S.ideal.has(x[0])}).map(function(x){return x[2]}));
+    gruppo("time","Tempo",TIME.map(function(x){return c("time",x[0],x[1],x[2],N.time[x[0]]||0,S.time.has(x[0]))}),TIME.filter(function(x){return S.time.has(x[0])}).map(function(x){return x[2]}));
+    h+='<section class="fgr aperto"><h5>📍 Dove</h5><div class="fchips"><button class="chip on" data-zona>'+esc(V0.name)+' · cambia ›</button></div></section>';
+    var n=lista().length;
+    h+='</div><div class="fpiede"><button data-azz>Azzera tutto</button><button class="fvedi" data-chiudi>Mostra '+n.toLocaleString("it-IT")+"</button></div>";
+    var sc=F.querySelector(".fcorpo"),pos=sc?sc.scrollTop:0;F.firstElementChild.innerHTML=h;F.querySelector(".fcorpo").scrollTop=pos;
+  }
+  F.onclick=function(e){
+    if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;tutto();return}
+    var hh=e.target.closest("h5[data-g]");if(hh){apertiF[hh.dataset.g]=!hh.parentNode.classList.contains("aperto");hh.parentNode.classList.toggle("aperto");return}
+    if(e.target.closest("[data-zona]")){F.hidden=true;apriZona();return}
+    var b=e.target.closest("button");if(!b)return;
+    if(b.dataset.azz!==undefined){S.cat.clear();azzera();disegna();return}
+    var s=b.dataset.s,k=b.dataset.k;if(!s)return;
+    if(s==="cat"){tog(S.cat,k);if(!S.cat.has(k))Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}else tog(S[s],k);
+    disegna()};
+  disegna();
+}
+/* ---------- la zona: regioni, province, comuni (le stesse viste della guida: parseView) ---------- */
+function apriZona(){
+  var F=document.getElementById("zonafoglio"),liv={r:null,p:null};F.hidden=false;
+  function n(cs){return cs.reduce(function(a,c){return a+c.places.length},0)}
+  function disegna(q){
+    var h='<div class="ftesta">'+(liv.r?'<button class="findietro" data-su>‹</button>':"")+"<h4>"+(liv.p?esc(G.provLong(G.COMUNI.find(function(c){return c.prov===liv.p}))):liv.r?esc(G.REGN(liv.r)):"Scegli la zona")+'</h4><button class="fx" data-chiudi>✕</button></div><div class="fcorpo">';
+    h+='<label class="zcerca">🔎<input id="zq" type="search" placeholder="Cerca un comune" autocomplete="off" value="'+esc(q||"")+'"></label>';
+    if(q&&q.length>1){var t=pianoT(q);G.COMUNI.filter(function(c){return pianoT(c.name).indexOf(t)>=0}).slice(0,40).forEach(function(c){
+        h+='<button class="zvoce" data-z="'+c.slug+'">'+esc(c.name)+'<small>'+esc(c.prov)+" · "+c.places.length+"</small></button>"})}
+    else if(liv.p){var cs=G.COMUNI.filter(function(c){return c.prov===liv.p});
+      h+='<button class="zvoce ztutta" data-z="provincia-'+liv.p.toLowerCase()+'">Tutta la provincia<small>'+n(cs)+" luoghi</small></button>";
+      cs.slice().sort(function(a,b){return a.name.localeCompare(b.name,"it")}).forEach(function(c){h+='<button class="zvoce'+(c.slug===stato.zona?" on":"")+'" data-z="'+c.slug+'">'+esc(c.name)+"<small>"+c.places.length+"</small></button>"})}
+    else if(liv.r){var ps=G.regProvs(liv.r);
+      h+='<button class="zvoce ztutta" data-z="'+ps.map(function(p){return "provincia-"+p.toLowerCase()}).join("+")+'">Tutta la regione<small>'+n(G.COMUNI.filter(function(c){return c.regione===liv.r}))+" luoghi</small></button>";
+      ps.map(function(p){return G.COMUNI.find(function(c){return c.prov===p})}).sort(function(a,b){return a.provName.localeCompare(b.provName,"it")}).forEach(function(c){
+        h+='<button class="zvoce" data-p="'+c.prov+'">'+esc(c.provName)+'<small>'+n(G.COMUNI.filter(function(x){return x.prov===c.prov}))+' <span class="zfr">›</span></small></button>'})}
+    else{h+='<button class="zvoce ztutta" data-z="tutti">🇮🇹 Tutta la guida<small>'+n(G.COMUNI).toLocaleString("it-IT")+" luoghi</small></button>";
+      G.REGIONI.filter(function(r){return G.COMUNI.some(function(c){return c.regione===r[0]})}).forEach(function(r){
+        h+='<button class="zvoce" data-r="'+r[0]+'">'+esc(r[1])+'<small>'+n(G.COMUNI.filter(function(c){return c.regione===r[0]})).toLocaleString("it-IT")+' <span class="zfr">›</span></small></button>'})}
+    F.firstElementChild.innerHTML=h+"</div>";
+    var I=document.getElementById("zq");I.oninput=function(){disegna(I.value);var J=document.getElementById("zq");J.focus();J.setSelectionRange(J.value.length,J.value.length)};
+  }
+  F.onclick=function(e){if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;return}
+    if(e.target.closest("[data-su]")){if(liv.p)liv.p=null;else liv.r=null;disegna();return}
+    var b=e.target.closest("button");if(!b)return;
+    if(b.dataset.r){liv.r=b.dataset.r;disegna();return}if(b.dataset.p){liv.p=b.dataset.p;disegna();return}
+    if(b.dataset.z){F.hidden=true;cambiaZona(b.dataset.z)}};
+  disegna();
+}
+function cambiaZona(slug){stato.zona=slug;S.near=null;stato.tanti=60;if(stato.vista==="luogo")stato.vista="elenco";vista0();ricorda();tutto()}
+/* ---------- salvati: gli stessi della guida («fav» nel telefono) ---------- */
+function salvati(){try{return JSON.parse(localStorage.getItem("fav")||"[]")}catch(e){return []}}
+function eSalvato(p){return salvati().indexOf(p.id)>=0}
+function alterna(p,solo){var l=salvati(),i=l.indexOf(p.id);if(solo&&i>=0)return true;if(i>=0)l.splice(i,1);else l.push(p.id);try{localStorage.setItem("fav",JSON.stringify(l))}catch(e){}contaSalvati();return i<0}
+function contaSalvati(){var n=salvati().length,el=document.getElementById("nSalvati");el.hidden=!n;el.textContent=n}
+/* ---------- le carte ---------- */
+var IC2={cuore:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4h3.2C14.4 5.7 15.8 4.5 18 4.5c3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>',
+ invia:'<svg viewBox="0 0 24 24"><path d="M14 4l8 7-8 7v-4.5c-5.5 0-9 1.6-12 6 1-6 4-11 12-12z"/></svg>',
+ mappa:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+ biglietti:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4V7zm6 0v2h2V7H9zm0 4v2h2v-2H9zm0 4v2h2v-2H9z"/></svg>',
+ sito:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15 15 0 0 0-1.4-4A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3zm.8 2h3a15 15 0 0 0 1.4 4A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-4A15 15 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4zm.3 5.6a15 15 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6zM16.3 14a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z"/></svg>',
+ strada:'<svg viewBox="0 0 24 24"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>'};
+var ARCHI='<svg class="archi" viewBox="0 0 100 60"><path d="M5 60V30a15 15 0 0 1 30 0v30M35 60V30a15 15 0 0 1 30 0v30M65 60V30a15 15 0 0 1 30 0v30" fill="none" stroke="#fff" stroke-width="3"/></svg>';
+var TIMBRO='<div class="timbro"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Ach\'s <i>Places</i></span></div>';
+function catDi(p){var f=FVG(p),m=FVMM[f[0]];return {k:f[0],m:m,tipo:f[1][0]||"",em:(m&&m.s[f[1][0]])||(m&&m.e)||"📍"}}
+function prezzoDi(p){return p.free===true?{t:"Gratis",cl:"verde"}:p.free===false?{t:"A pagamento",cl:"arancio"}:{t:"Ingresso da verificare",cl:"grigio"}}
+function tempoDi(p){var t=TIME.find(function(x){return x[0]===p.t});return p.duration||(t?t[2]:"")}
+function bigliettoDi(p){return p.ticketUrl||p.t1||p.tq||p.gy||""}
+function sitoDi(p){return p.official||p.hoursUrl||""}
+function comuneDi(p){return G.COMUNI.find(function(c){return c.slug===p.comSlug})||{}}
+function pillDi(p){var a=[],pr=prezzoDi(p);a.push('<span class="pill '+pr.cl+'">'+(p.free===true?"🆓 ":"🎟️ ")+esc(pr.t)+"</span>");
+  if(p.card)a.push('<span class="pill blu">💳 Gratis con Card</span>');
+  if(p.unesco)a.push('<span class="pill">🌍 UNESCO</span>');if(p.fai)a.push('<span class="pill">🛡️ FAI</span>');
+  if(p.indoor)a.push('<span class="pill">☔ Al coperto</span>');if(p.view)a.push('<span class="pill">🌅 Panorama</span>');
+  var t=tempoDi(p);if(t)a.push('<span class="pill grigio">⏱ '+esc(t)+"</span>");
+  if(p.status&&p.status!=="ok")a.push('<span class="pill arancio">⚠️ '+(p.status==="closed"?"Chiuso":"Avviso")+"</span>");
+  return '<div class="pills">'+a.join("")+"</div>"}
+function voce(p,i){
+  var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),b=bigliettoDi(p),s=sitoDi(p),sc=urlScheda(p);
+  if(!p.desc&&!DETOK[provDi(p)])caricaDet(provDi(p));
+  return '<article class="voce" data-i="'+i+'">'+
+    '<div class="cop" style="background:'+(fotoCol(p.id)||col)+'">'+(f?'<img loading="lazy" alt="" src="'+esc(f)+'" onerror="this.remove()">':"")+
+      '<span class="em">'+c.em+'</span><span class="tt">'+esc(c.tipo||(c.m&&c.m.l)||"")+'</span><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>'+
+    '<div class="corpo"><div class="vq" style="color:'+col+'">'+(c.m?c.m.e+" "+esc(c.m.l):"")+(c.tipo?" · "+esc(c.tipo):"")+(S.near?" · "+fmtKm(distOf(p,S.near))+" km":"")+'</div><h4>'+esc(p.name)+"</h4>"+
+      '<div class="vl">📍 <b>'+esc(p.com)+"</b>"+(cm.provName&&cm.provName!==p.com?" · "+esc(cm.prov):"")+' <span class="entra">il comune ›</span></div>'+
+      (p.desc?'<p class="vd">'+esc(p.desc)+"</p>":'<p class="vd attesa" data-desc="'+esc(p.id)+'">…</p>')+pillDi(p)+
+      '<div class="vazioni"><button class="va salva'+(eSalvato(p)?" salvato":"")+'" aria-label="Salva tra i miei luoghi">'+IC2.cuore+'</button><button class="va invia" aria-label="Invia">'+IC2.invia+"</button>"+
+      '<button class="va suMappa" aria-label="Mappa">'+IC2.mappa+"</button>"+(sc?'<a class="va scheda" href="'+esc(sc)+'" target="_blank" rel="noopener" aria-label="Scheda del luogo">i</a>':"")+
+      (b?'<a class="va link" href="'+esc(b)+'" target="_blank" rel="noopener sponsored">Biglietti ›</a>':s?'<a class="va link" href="'+esc(s)+'" target="_blank" rel="noopener">Sito ›</a>':"")+"</div>"+
+    "</div></article>"}
+function testoScorri(p){return esc(p.desc||"")+(p.why?"<i>"+esc(p.why)+"</i>":"")}
+function carta(p){
+  var el=document.createElement("section");el.className="carta";el._p=p;
+  var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),pr=prezzoDi(p),b=bigliettoDi(p),s=sitoDi(p),sc=urlScheda(p),t=tempoDi(p);
+  if(!p.desc&&!DETOK[provDi(p)])caricaDet(provDi(p));
+  var tbreve=(TIME.find(function(x){return x[0]===p.t})||["","","",""])[3];
+  el.innerHTML='<div class="sfondo" style="background:'+(f?"url('"+esc(f)+"') center/cover,":"")+sfondoCol(fotoCol(p.id)||col)+'"></div>'+(f?"":ARCHI)+TIMBRO+
+   '<div class="testo">'+
+     '<span class="genere">'+c.em+" "+esc(c.tipo||(c.m&&c.m.l))+"</span>"+
+     "<h2>"+esc(p.name)+"</h2>"+
+     (p.address?'<div class="chiS">'+esc(p.address)+"</div>":"")+
+     /* blocco Visita: la guida non copia gli orari (si leggono sul sito del gestore): tempo, ingresso, e il link agli orari */
+     '<div class="visS"><div class="visT"><span>visita</span><b>'+esc(p.t==="short"?"⚡":p.t==="long"?"🥾":"⏱")+'</b><span>'+esc(tbreve)+'</span></div><div class="visD">'+
+       '<div class="visQ">'+esc(t||"Durata da verificare")+"</div>"+
+       '<div class="visE"><span'+(p.status==="closed"?' class="chiuso"':"")+">"+(p.status==="closed"?"⚠️ Chiuso":esc(pr.t))+"</span>"+(p.hoursUrl?'<a href="'+esc(p.hoursUrl)+'" target="_blank" rel="noopener">🕘 Orari ›</a>':"")+"</div>"+
+       (p.price&&p.price!==pr.t?'<div class="visN">'+esc(p.price.length>90?p.price.slice(0,88)+"…":p.price)+"</div>":"")+
+       (p.statusNote?'<div class="visN">⚠️ '+esc(p.statusNote)+"</div>":"")+"</div></div>"+
+     '<button class="luogoS vaiComune"><span class="lIc">🏘️</span><span class="lT"><span class="lS1">'+esc(p.com)+'</span><span class="lS2">'+esc([cm.provKind==="Città metropolitana"?"Città metropolitana di "+cm.provName:"Provincia di "+cm.provName,G.REGN(cm.regione)].join(" · "))+'</span></span><span class="lEntra">Entra ›</span></button>'+
+     (p.card?'<span class="prezzoS">💳 Gratis con '+esc(cm.cardName||"la Card")+"</span>":"")+(p.unesco?'<span class="prezzoS">🌍 UNESCO</span>':"")+
+     '<div class="descrS" data-why="'+esc(p.id)+'">'+testoScorri(p)+"</div>"+
+   "</div>"+
+   '<div class="rotaia">'+
+   '<button class="tasto salva'+(eSalvato(p)?" salvato":"")+'" aria-label="Salva"><span class="icona">'+IC2.cuore+"</span><span>Salva</span></button>"+
+   '<button class="tasto invia" aria-label="Invia"><span class="icona">'+IC2.invia+"</span><span>Invia</span></button>"+
+   '<button class="tasto suMappa" aria-label="Mappa"><span class="icona">'+IC2.mappa+"</span><span>Mappa</span></button>"+
+   (sc?'<a class="tasto" href="'+esc(sc)+'" target="_blank" rel="noopener"><span class="icona ii">i</span><span>Scheda</span></a>':"")+
+   '<a class="tasto" href="'+esc(strada(p))+'" target="_blank" rel="noopener"><span class="icona">'+IC2.strada+"</span><span>Arrivare</span></a>"+
+   (b?'<a class="tasto" href="'+esc(b)+'" target="_blank" rel="noopener sponsored"><span class="icona">'+IC2.biglietti+"</span><span>Biglietti</span></a>":s?'<a class="tasto" href="'+esc(s)+'" target="_blank" rel="noopener"><span class="icona">'+IC2.sito+"</span><span>Sito</span></a>":"")+
+   '</div><div class="barra"><i></i></div>';
+  return el}
+/* come arrivare: OpenStreetMap, con il punto del luogo o del comune */
+function strada(p){var q=ptOf(p);return q?"https://www.openstreetmap.org/directions?to="+q[0]+"%2C"+q[1]+"#map=15/"+q[0]+"/"+q[1]:"https://www.openstreetmap.org/search?query="+encodeURIComponent(p.name+" "+p.com)}
+var osserva=new IntersectionObserver(function(v){v.forEach(function(e){e.target.classList.toggle("viva",e.isIntersecting&&e.intersectionRatio>.6)})},{threshold:[.6]});
+function vistaScorri(l,da){
+  var V=document.getElementById("schermo");V.hidden=false;
+  V.innerHTML='<div id="flusso"></div><button class="chiudi" id="chiudi" aria-label="Torna all\'elenco">✕</button>';
+  document.getElementById("chiudi").onclick=chiudiScorri;
+  if(matchMedia("(min-width:1100px)").matches){
+    V.insertAdjacentHTML("beforeend",'<div class="frecce"><button id="su" aria-label="Precedente">↑</button><button id="giu" aria-label="Successivo">↓</button></div><div class="aiuto"><kbd>↑</kbd><kbd>↓</kbd> per scorrere · <kbd>Esc</kbd> per tornare</div>');
+    var passo=function(d){var F=document.getElementById("flusso");F.scrollBy({top:d*F.clientHeight,behavior:"smooth"})};
+    document.getElementById("su").onclick=function(){passo(-1)};document.getElementById("giu").onclick=function(){passo(1)}}
+  var F=document.getElementById("flusso");da=da||0;
+  if(!l.length){F.innerHTML='<div class="vuoto">Nessun luogo con questi filtri.</div>';return}
+  var fatti=0;
+  function altri(n){var fr=document.createDocumentFragment();for(var k=0;k<n&&fatti<l.length;k++,fatti++){var c=carta(l[fatti]);fr.appendChild(c);osserva.observe(c)}
+    F.appendChild(fr);if(fatti>=l.length){var f=document.createElement("div");f.className="vuoto";f.innerHTML="Hai visto tutto 🎉<br>"+l.length.toLocaleString("it-IT")+(l.length===1?" luogo":" luoghi");F.appendChild(f)}}
+  altri(Math.max(8,da+4));
+  if(da){var cc=F.querySelectorAll(".carta")[da];if(cc)F.scrollTop=cc.offsetTop}
+  F.onscroll=function(){if(fatti<l.length&&F.scrollTop+F.clientHeight*3>F.scrollHeight)altri(8);var s=document.querySelector(".sugg");if(s)s.remove()};
+  var vis=false;try{vis=sessionStorage.getItem("ach-sugg")}catch(e){}
+  if(!vis){var s=document.createElement("div");s.className="sugg";s.textContent="Scorri in su ↑";V.appendChild(s);try{sessionStorage.setItem("ach-sugg","1")}catch(e){}setTimeout(function(){s.remove()},3500)}
+  F.addEventListener("click",function(ev){var c=ev.target.closest(".carta");if(!c)return;var p=c._p;
+    if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alterna(p));return}
+    if(ev.target.closest(".invia")){condividi(p,ev.target.closest(".invia"));return}
+    if(ev.target.closest(".suMappa")){mostraSuMappa(p);return}
+    if(ev.target.closest(".vaiComune")){chiudiScorri();apriComune(p.comSlug);return}});
+  var ultimo=0;
+  F.addEventListener("pointerup",function(ev){var c=ev.target.closest(".carta");if(!c||ev.target.closest(".tasto,a,button,.descrS"))return;
+    var ora=Date.now();if(ora-ultimo<300){alterna(c._p,true);c.querySelector(".salva").classList.add("salvato");
+      var h=document.createElementNS("http://www.w3.org/2000/svg","svg");h.setAttribute("viewBox","0 0 24 24");h.setAttribute("class","cuore");
+      h.innerHTML='<path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4h3.2C14.4 5.7 15.8 4.5 18 4.5c3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/>';
+      var r=c.getBoundingClientRect();h.style.left=(ev.clientX-r.left)+"px";h.style.top=(ev.clientY-r.top)+"px";c.appendChild(h);setTimeout(function(){h.remove()},800);ultimo=0}
+    else ultimo=ora});
+}
+function chiudiScorri(){var V=document.getElementById("schermo");if(V.hidden)return;V.hidden=true;V.innerHTML=""}
+/* Invia: sempre l'indirizzo vero della guida, mai quello dell'anteprima */
+function condividi(p,b){var u=urlScheda(p)||"https://achplaces.com/#"+p.comSlug,t=p.name+" · "+p.com+" — su Ach's Places";
+  if(navigator.share)navigator.share({title:p.name,text:t,url:u}).catch(function(){});else copia(t+" "+u,b)}
+function copia(testo,b){
+  function fatto(ok){var sp=b&&b.querySelector("span:last-child");if(sp&&ok&&b.classList.contains("tasto"))sp.textContent="Copiato";else if(ok&&b)b.title="Copiato";if(!ok)mostraLink(testo)}
+  function vecchio(){try{var a=document.createElement("textarea");a.value=testo;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();
+    var ok=document.execCommand("copy");a.remove();fatto(ok)}catch(e){fatto(false)}}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(testo).then(function(){fatto(true)},vecchio);else vecchio()}catch(e){vecchio()}}
+function mostraLink(testo){var f=document.getElementById("foglio"),d=f.firstElementChild;
+  d.innerHTML='<div class="ftesta"><h4>Copia il link</h4><button class="fx" data-chiudi>✕</button></div><div class="fcorpo"><textarea readonly style="width:100%;height:90px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px;margin:10px 0">'+esc(testo)+"</textarea></div>";
+  f.hidden=false;var a=d.querySelector("textarea");a.focus();a.select();f.onclick=function(e){if(e.target===f||e.target.closest("[data-chiudi]"))f.hidden=true}}
+/* ---------- elenco ---------- */
+var PIEDE='<footer class="piede">Testi originali. Orari e prezzi non sono copiati nella guida: verifica sempre sul sito del gestore prima della visita. Coordinate © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.<span class="legale"><a href="/chi-siamo/">Chi siamo</a> · <a href="/privacy/">Privacy</a> · <a href="/sostenitori/">Sostenitori</a></span></footer>';
+function chiaveGruppo(p){var c=comuneDi(p);return stato.grp==="c"?[p.comSlug,c.name||p.com]:stato.grp==="v"?["provincia-"+(c.prov||"").toLowerCase(),c.provName?G.provLong(c):""]:stato.grp==="r"?[c.regione,G.REGN(c.regione)]:["",""]}
+var L0=[];
+function vistaElenco(l,salvPag){
+  var V=document.getElementById("vista");L0=l;
+  if(!l.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvPag?"Niente di salvato.<br>Tocca il cuore su un luogo per ritrovarlo qui.":"Nessun luogo con questi filtri.")+(salvPag?"":'<button id="vuotoTutto">Togli i filtri</button>')+"</div></div>";
+    var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();tutto()};return}
+  var h='<div class="pagina elenco-pag">',k=catSola();
+  if(!salvPag)h+='<div class="testa"><b>'+l.length.toLocaleString("it-IT")+"</b> "+(l.length===1?"luogo":"luoghi")+" · "+esc(V0.name)+(k?" · "+esc(FVMM[k].l):"")+(nFiltri()?" · "+nFiltri()+(nFiltri()===1?" filtro":" filtri"):"")+"</div>";
+  var corr=null,mostra=Math.min(l.length,stato.tanti),grp=!salvPag&&stato.grp!=="p",conta={};
+  if(grp)l.forEach(function(p){var g=chiaveGruppo(p)[0];conta[g]=(conta[g]||0)+1});
+  for(var i=0;i<mostra;i++){var p=l[i];
+    if(grp){var g=chiaveGruppo(p);if(g[0]!==corr){corr=g[0];h+='<h3 class="gruppo">'+esc(g[1])+" <small>"+conta[g[0]]+"</small>"+(stato.grp==="c"?'<button data-com="'+esc(p.comSlug)+'">Entra ›</button>':"")+"</h3>"}}
+    h+=voce(p,i)}
+  if(mostra<l.length)h+='<button class="altri" id="altri">Mostra altri '+Math.min(60,l.length-mostra)+" · ne restano "+(l.length-mostra).toLocaleString("it-IT")+"</button>";
+  h+=PIEDE+"</div>";
+  var sc=V.querySelector(".pagina"),pos=sc&&sc.classList.contains("elenco-pag")&&stato._piu?sc.scrollTop:0;stato._piu=false;
+  V.innerHTML=h+'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Scorri</button>';
+  V.querySelector(".pagina").scrollTop=pos;
+  V.querySelector(".pagina").addEventListener("click",function(ev){
+    var gb=ev.target.closest(".gruppo button");if(gb){apriComune(gb.dataset.com);return}
+    if(ev.target.closest("#altri")){stato.tanti+=60;stato._piu=true;vistaElenco(l,salvPag);return}
+    var a=ev.target.closest(".voce");if(!a)return;var p=l[+a.dataset.i];
+    if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alterna(p));return}
+    if(ev.target.closest(".invia")){condividi(p,ev.target.closest(".invia"));return}
+    if(ev.target.closest(".suMappa")){mostraSuMappa(p);return}
+    if(ev.target.closest("a"))return;
+    if(ev.target.closest(".vl")){apriComune(p.comSlug);return}
+    var vd=ev.target.closest(".vd");if(vd&&!vd.classList.contains("aperta")){vd.classList.add("aperta");return}
+    vistaScorri(l,+a.dataset.i)});
+  document.getElementById("avvia").onclick=function(){vistaScorri(l,0)};
+}
+/* ---------- dentro il comune: «Sei dentro a» ---------- */
+var prima=null;
+function apriComune(slug){if(stato.vista!=="luogo")prima={vista:stato.vista,cat:Array.from(S.cat),sub:Array.from(S.sub)};stato.comAperto=slug;stato.vista="luogo";
+  var c=G.COMUNI.find(function(x){return x.slug===slug});if(c)caricaDet(c.prov).then(function(){if(stato.vista==="luogo"&&stato.comAperto===slug)vistaComune()});tutto()}
+function esciComune(){var p=prima||{vista:"elenco",cat:[],sub:[]};stato.vista=p.vista;S.cat=new Set(p.cat);S.sub=new Set(p.sub);prima=null;tutto()}
+function vistaComune(){
+  var c=G.COMUNI.find(function(x){return x.slug===stato.comAperto});if(!c)return esciComune();
+  var tutti=c.places.slice().sort(function(a,b){return (a.rk||1e9)-(b.rk||1e9)}),per={};
+  tutti.forEach(function(p){var k=FVG(p)[0];per[k]=(per[k]||0)+1});
+  var ordine=[];FVM.forEach(function(m){tutti.forEach(function(p){if(FVG(p)[0]===m.k)ordine.push(p)})});
+  var foto=fotoComune(c),aw=(c.aw||[]).map(function(a){return AWARDS[a]?AWARDS[a][0]+" "+AWARDS[a][1]:""}).filter(Boolean);
+  var V=document.getElementById("vista"),h='<div class="pagina luogo-pag">'+
+    '<div class="lbarra"><button class="lindietro" id="lind">‹ Indietro</button><span>Sei dentro a</span></div>'+
+    '<div class="lcopertina" style="background:'+(foto?"url('"+esc(foto)+"') center/cover,":"")+sfondoCol("#3a6a48")+'">'+(foto?"":ARCHI)+
+      '<div class="ltipo">Comune · '+esc(G.provLong(c))+" · "+esc(G.REGN(c.regione))+"</div><h2>"+esc(c.name)+"</h2>"+
+      (c.lede?'<div class="ldove">'+esc(c.lede)+"</div>":"")+
+      (c.notice?'<div class="lavviso">⚠️ '+esc(c.notice)+"</div>":"")+
+      '<div class="lnum">'+FVM.filter(function(m){return per[m.k]}).map(function(m){return "<span>"+m.e+" <b>"+per[m.k]+"</b> "+esc(m.l.toLowerCase())+"</span>"}).join("")+(aw.length?aw.map(function(a){return "<span>"+esc(a)+"</span>"}).join(""):"")+"</div>"+
+      '<div class="lazioni"><button id="lscorri" class="lpr">▶ Scorri il comune</button><button id="lmappa">🗺 Mappa</button><a href="'+esc(urlComune(c.slug))+'" target="_blank" rel="noopener">i Scheda</a><button id="linvia">↗ Invia</button></div>'+
+      '<div class="lguide">Qui anche: <a href="https://achdinners.com/" target="_blank" rel="noopener" title="Dove mangiare (Ach\'s Dinners)"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg>Ristoranti</a><a href="https://achdishes.com/" target="_blank" rel="noopener" title="Ricette del territorio (Ach\'s Dishes)"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/></g></svg>Ricette</a></div></div>'+
+    '<h3 class="ltit">'+tutti.length+(tutti.length===1?" luogo":" luoghi")+"</h3>";
+  var corr="";ordine.forEach(function(p,i){var k=FVG(p)[0];if(k!==corr){corr=k;h+='<h3 class="gruppo">'+FVMM[k].e+" "+esc(FVMM[k].l)+" <small>"+per[k]+"</small></h3>"}h+=voce(p,i)});
+  V.innerHTML=h+PIEDE+"</div>";
+  document.getElementById("lind").onclick=esciComune;
+  document.getElementById("lscorri").onclick=function(){vistaScorri(ordine,0)};
+  document.getElementById("lmappa").onclick=function(){fuoco=c;stato.vista="mappa";tutto()};
+  document.getElementById("linvia").onclick=function(){var u=urlComune(c.slug),t=c.name+": cosa vedere su Ach's Places";if(navigator.share)navigator.share({title:c.name,text:t,url:u}).catch(function(){});else copia(t+" "+u,this)};
+  V.querySelector(".pagina").addEventListener("click",function(ev){var a=ev.target.closest(".voce");if(!a)return;var p=ordine[+a.dataset.i];
+    if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alterna(p));return}
+    if(ev.target.closest(".invia")){condividi(p,ev.target.closest(".invia"));return}
+    if(ev.target.closest(".suMappa")){mostraSuMappa(p);return}
+    if(ev.target.closest("a")||ev.target.closest(".vl"))return;
+    vistaScorri(ordine,+a.dataset.i)});
+}
+/* ---------- Comuni: i comuni della zona con i luoghi che passano i filtri ---------- */
+function vistaComuni(){
+  var V=document.getElementById("vista"),l=lista(),per={};
+  l.forEach(function(p){(per[p.comSlug]=per[p.comSlug]||[]).push(p)});
+  var ks=Object.keys(per).sort(function(a,b){return per[b].length-per[a].length||per[a][0].com.localeCompare(per[b][0].com,"it")});
+  V.innerHTML='<div class="pagina"><h3>'+ks.length.toLocaleString("it-IT")+(ks.length===1?" comune":" comuni")+" · "+esc(V0.name)+"</h3>"+
+    (ks.length?ks.slice(0,300).map(function(k){var c=comuneDi(per[k][0]),cat={};per[k].forEach(function(p){var g=FVG(p)[0];cat[g]=(cat[g]||0)+1});
+      return '<button class="luogo" data-c="'+esc(k)+'"><div><b>'+esc(c.name)+"</b><span>"+esc(c.prov)+" · "+FVM.filter(function(m){return cat[m.k]}).map(function(m){return m.e+" "+cat[m.k]}).join("  ")+"</span></div><em>"+per[k].length+"</em></button>"}).join("")+(ks.length>300?'<p class="testa">e altri '+(ks.length-300)+" comuni: scegli una zona più piccola.</p>":""):'<p>Nessun comune con questi filtri.</p>')+PIEDE+"</div>";
+  V.querySelectorAll(".luogo").forEach(function(b){b.onclick=function(){apriComune(b.dataset.c)}});
+}
+/* ---------- Mappa: ferma quando si cambia un filtro; segmenti Tutti · Gratis · Al coperto · Vicino a me ---------- */
+var carta_=null,strato=null,mappaZona=null,fuoco=null;
+function mostraSuMappa(p){chiudiScorri();fuoco=p;stato.vista="mappa";segnaBasso();vistaMappa()}
+var SEG=[["","Tutti",function(){return true}],["free","🆓 Gratis",function(p){return p.free===true}],["rain","☔ Al coperto",function(p){return !!p.indoor}],["unesco","🌍 UNESCO",function(p){return !!p.unesco}]];
+function vistaMappa(){
+  var V=document.getElementById("vista");
+  if(carta_&&document.getElementById("carta")&&mappaZona===stato.zona&&!fuoco)return disegnaPunti(false);
+  if(carta_){try{carta_.remove()}catch(e){}carta_=null}
+  V.innerHTML='<div id="carta"></div><div class="mseg" id="mseg"></div><button class="vicino" id="vicino">📍 Vicino a me</button>';
+  if(!window.L){V.innerHTML='<div class="pagina"><p>La mappa non si è caricata.</p></div>';return}
+  carta_=L.map("carta",{zoomControl:false,preferCanvas:true}).setView([42.5,12.5],6);mappaZona=stato.zona;
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(carta_);
+  strato=L.layerGroup().addTo(carta_);
+  carta_.on("popupopen",function(e){var b=e.popup.getElement().querySelector("button[data-c]");if(b)b.onclick=function(){apriComune(b.dataset.c)}});
+  document.getElementById("vicino").onclick=function(){
+    if(!navigator.geolocation)return avviso("Questo dispositivo non dà la posizione.");
+    navigator.geolocation.getCurrentPosition(function(p){var q=[p.coords.latitude,p.coords.longitude];
+      L.circleMarker(q,{radius:8,color:"#fff",weight:3,fillColor:"#1a73e8",fillOpacity:1}).addTo(carta_);carta_.setView(q,12)},
+      function(){avviso("Posizione non disponibile.")},{enableHighAccuracy:true,timeout:8000})};
+  disegnaPunti(true);
+}
+function disegnaPunti(centra){
+  if(!carta_||!strato)return;var f=fuoco;fuoco=null;
+  var tutti=f&&f.places?f.places:f?[f]:lista(),S0=document.getElementById("mseg");
+  var conta=SEG.map(function(s){return tutti.filter(s[2]).length});
+  if(S0){S0.innerHTML=SEG.map(function(s,i){return '<button class="mtm'+(stato.mt===s[0]?" on":"")+'" data-mt="'+s[0]+'">'+s[1]+" <small>"+conta[i].toLocaleString("it-IT")+"</small></button>"}).join("");
+    S0.querySelectorAll("button").forEach(function(b){b.onclick=function(){stato.mt=b.dataset.mt;disegnaPunti(false)}})}
+  var seg=SEG.find(function(s){return s[0]===stato.mt})||SEG[0],l=tutti.filter(seg[2]),per={},punti=[];
+  strato.clearLayers();
+  /* i luoghi senza coordinate proprie stanno sul punto del comune (come nella guida: ptOf) */
+  l.forEach(function(p){var q=ptOf(p);if(!q)return;var k=q[2]?p.id:"c:"+p.comSlug;(per[k]=per[k]||{q:q,l:[]}).l.push(p)});
+  Object.keys(per).forEach(function(k){var g=per[k],p=g.l[0],uno=g.q[2],col=colCat(FVG(p)[0]);
+    var m=L.circleMarker([g.q[0],g.q[1]],{radius:uno?8:Math.min(18,6+Math.sqrt(g.l.length)*2),weight:2,color:"#fff",fillColor:uno?col:"#3a6a48",fillOpacity:.92}).addTo(strato);
+    m.bindPopup("<b>"+esc(uno?p.name:p.com)+"</b><br>"+(uno?esc(p.com):g.l.length+(g.l.length===1?" luogo":" luoghi"))+"<br>"+
+      (uno?"":g.l.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+"<br>")+'<button data-c="'+esc(p.comSlug)+'">Entra nel comune ›</button>');punti.push([g.q[0],g.q[1]])});
+  if((centra||f)&&punti.length)carta_.fitBounds(punti,{padding:[40,40],maxZoom:f?15:13});
+  if(f&&punti.length===1)setTimeout(function(){strato.eachLayer(function(x){if(x.openPopup)x.openPopup()})},300);
+  if(!punti.length)avviso("Nessun luogo sulla mappa con questi filtri.");
+}
+function avviso(t){var V=document.getElementById("vista"),a=document.createElement("div");a.className="avviso";a.textContent=t;V.appendChild(a);setTimeout(function(){a.remove()},3500)}
+/* ---------- Cerca: la stessa ricerca della guida (QOK), su tutta la guida ---------- */
+function vistaCerca(){
+  var V=document.getElementById("vista");
+  V.innerHTML='<div class="pagina"><label class="cerca">🔎<input id="q" type="search" placeholder="Luogo, comune, castello, museo…" value="'+esc(S.q)+'" autocomplete="off"></label><div id="ris"></div></div>';
+  var I=document.getElementById("q");I.focus();
+  function cerca(){var R=document.getElementById("ris");if(I.value.trim().length<2){R.innerHTML='<p style="color:var(--mute)">In '+esc(V0.name)+": scrivi almeno due lettere.</p>";return}
+    S.q=I.value.trim();var r=CUR.filter(function(p){return QOK(p)}).sort(function(a,b){return (a.rk||1e9)-(b.rk||1e9)});
+    R.innerHTML='<p class="testa">'+r.length+" risultati in "+esc(V0.name)+(V0.all?"":' · <button id="ovunque" style="color:var(--terra);font-weight:750">cerca in tutta la guida</button>')+"</p>"+
+      r.slice(0,80).map(function(p,i){var c=catDi(p);return '<button class="risultato" data-i="'+i+'"><b>'+c.em+" "+esc(p.name)+"</b><span>"+esc(p.com)+" · "+esc(c.tipo||"")+"</span></button>"}).join("");
+    var o=document.getElementById("ovunque");if(o)o.onclick=function(){stato.zona="tutti";vista0();cerca()};
+    R.querySelectorAll(".risultato").forEach(function(b){b.onclick=function(){vistaScorri(r,+b.dataset.i)}})}
+  I.oninput=cerca;cerca();
+}
+/* ---------- tutto insieme ---------- */
+function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="comuni"))})}
+function tutto(){
+  document.getElementById("zonab").textContent=V0.name+" ▾";
+  disegnaSezioni();disegnaRighe();segnaBasso();
+  document.body.classList.toggle("inluogo",stato.vista==="luogo");
+  if(stato.vista!=="cerca"&&S.q){S.q=""}
+  if(stato.vista==="luogo")return vistaComune();
+  if(stato.vista==="comuni")return vistaComuni();
+  if(stato.vista==="mappa")return vistaMappa();
+  if(stato.vista==="cerca")return vistaCerca();
+  if(stato.vista==="salvati"){var sv=salvati();return vistaElenco(sv.map(function(id){return PID[id]}).filter(Boolean),true)}
+  vistaElenco(lista());
+  if(window.__pronto)window.__pronto();
+}
+document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=function(){chiudiScorri();stato.vista=b.dataset.v;stato.tanti=60;tutto()}});
+document.getElementById("zonab").onclick=apriZona;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){chiudiScorri();["filtrifoglio","zonafoglio","foglio"].forEach(function(id){document.getElementById(id).hidden=true})}});
+document.addEventListener("keydown",function(e){var F=document.getElementById("flusso");if(!F||document.getElementById("schermo").hidden)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();F.scrollBy({top:(e.key==="ArrowDown"?1:-1)*F.clientHeight,behavior:"smooth"})}});
+function altezzaTestata(){document.documentElement.style.setProperty("--alto",document.querySelector("header").offsetHeight+"px")}
+window.addEventListener("resize",altezzaTestata);new ResizeObserver(altezzaTestata).observe(document.querySelector("header"));
+contaSalvati();
+/* per le prove (prova_scorri.py): lo stato e i conteggi, senza cambiare niente */
+window.SCORRI={stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:cambiaZona,tutto:tutto};
+carica().then(function(){vista0();tutto();altezzaTestata();schede().then(function(){if(stato.vista==="elenco"||stato.vista==="luogo")tutto()})})
+ .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
+})();
+</script>
+</body>
+</html>

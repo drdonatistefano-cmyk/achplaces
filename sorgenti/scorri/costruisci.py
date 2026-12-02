@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Prototipo «Scorri» di Places (3/12/2026, Stefano: «vedi le regole per fare il nuovo prototipo su events e procedi»).
+
+Regole: ristoranti-archivio/coordinamento/MODELLO-SCORRI.md, punto 4.1. Il prototipo è scorri/index.html, una pagina
+generata: si corregge qui e in sorgenti/scorri/modello.html, mai a mano.
+
+MODELLO-SCORRI 2.7: «stessi file di dati della guida, e le regole della guida copiate parola per parola dal suo
+index.html». Questo programma prende dall'index.html pubblicato, tali e quali, i pezzi che decidono che cosa si vede:
+  - categorie e tipi (CATS, FVM, fvTag, FVG), ingresso, «ideale per», tempo (PRICE, IDEAL, idealOk, TIME);
+  - i luoghi di Bologna scritti nella pagina (PLACES);
+  - la lettura di dati.<impronta>.json (COLONNE, DECODIFICA e il primo blocco di AVVIO);
+  - l'elenco dei comuni e delle viste per zona (REGIONI, COMUNI, multiView, parseView);
+  - i filtri e i loro numeri (priceOk, pass, contaFiltri, distOf, QOK).
+e li mette nel modello al posto di /*@@MOTORE@@*/. prova_scorri.py controlla che siano ancora uguali alla guida.
+
+Uso: python3 sorgenti/scorri/costruisci.py   (dalla cartella di achplaces)
+"""
+import pathlib
+import re
+import sys
+
+QUI = pathlib.Path(__file__).resolve().parent
+RADICE = QUI.parent.parent
+
+
+def tra(s, inizio, fine, compreso=False):
+    """Il testo da `inizio` (compreso) a `fine` (escluso, o compreso se richiesto)."""
+    a = s.find(inizio)
+    if a < 0:
+        raise SystemExit(f"costruisci: non trovo {inizio!r} nell'index.html della guida")
+    b = s.find(fine, a + len(inizio))
+    if b < 0:
+        raise SystemExit(f"costruisci: non trovo la fine {fine!r} dopo {inizio!r}")
+    return s[a:b + (len(fine) if compreso else 0)]
+
+
+def pezzi(guida):
+    """[(nome, testo)]: i pezzi della guida, nell'ordine in cui servono."""
+    avvio = tra(guida, "async function AVVIO(D){\n", "\nawait PAUSA();")
+    avvio = avvio[len("async function AVVIO(D){\n"):]
+    rk = tra(guida, "{const sc=p=>{", "RKALL=tutti;}}", compreso=True)
+    return [
+        ("categorie", tra(guida, "const CATS={", "\nconst IC={")),
+        ("luoghi di Bologna", tra(guida, "const PLACES = [", "\n];", compreso=True)),
+        ("lettura dei dati", tra(guida, "function DECODIFICA(D){", "\n/* 19/11/2026 velocità")
+         + "\n" + tra(guida, "function COLONNE(D){", "\nasync function AVVIO")),
+        ("avvio", avvio),
+        ("ordine", rk),
+        ("comuni e zone", tra(guida, "const REGIONI=", "\nconst viewProvs")),
+        ("filtri", tra(guida, "const priceOk=", "\nconst tog=")),
+        ("conteggi", tra(guida, "function contaFiltri(){", "\nfunction renderFilters")),
+        ("distanza", tra(guida, "const fmtKm=", "\nconst effKm")),
+        ("ricerca", tra(guida, "function QOK(p){", "\nconst precarica")),
+    ]
+
+
+def motore(guida):
+    p = dict(pezzi(guida))
+    # i pezzi tali e quali; intorno solo le cornici che li fanno girare fuori dalla guida (nessuna riga dei pezzi cambia)
+    return "\n".join([
+        "/* ===== da qui: pezzi copiati tali e quali dall'index.html di Places (costruisci.py) ===== */",
+        p["categorie"],
+        p["luoghi di Bologna"],
+        p["lettura dei dati"],
+        "/* cornice: il primo blocco di AVVIO(D), che trasforma le righe dei dati in luoghi */",
+        "async function AVVIO_LUOGHI(D){",
+        p["avvio"],
+        "}",
+        "/* cornice: l'ordine della guida (rk), dall'avvio */",
+        "function ORDINA(D,COMUNI_EXTRA){let RKALL=null;",
+        p["ordine"],
+        "return RKALL;}",
+        "/* cornice: comuni e zone, con i comuni dei dati */",
+        "function COSTRUISCI(COMUNI_EXTRA,BO_GEO,RKALL){",
+        p["comuni e zone"],
+        "return {COMUNI,REGIONI,ALLP,REGN,regProvs,provLong,listIt,multiView,parseView};}",
+        p["filtri"],
+        p["conteggi"],
+        p["distanza"],
+        p["ricerca"],
+        "/* ===== fine dei pezzi copiati ===== */",
+    ])
+
+
+def main():
+    guida = (RADICE / "index.html").read_text(encoding="utf-8")
+    modello = (QUI / "modello.html").read_text(encoding="utf-8")
+    if "/*@@MOTORE@@*/" not in modello:
+        raise SystemExit("costruisci: manca /*@@MOTORE@@*/ in modello.html")
+    uscita = modello.replace("/*@@MOTORE@@*/", motore(guida))
+    dest = RADICE / "scorri" / "index.html"
+    dest.parent.mkdir(exist_ok=True)
+    dest.write_text(uscita, encoding="utf-8")
+    print(f"scorri/index.html scritta ({len(uscita)//1024} KB)")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
