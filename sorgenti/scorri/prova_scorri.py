@@ -149,7 +149,7 @@ async def main():
             prova(f"{zona}: UNESCO e FAI sempre in prima fila", "unesco" in ric and "fai" in ric, str(ric))
             print(f"  {zona:28s} guida «{g['kick'].replace('Ach' + chr(39) + 's Places Guide · ', '')}» · prototipo «{n['nome']}»: {n['tot']} luoghi")
         # v11: le coordinate dei singoli luoghi (scorri/coord.json) appartengono a luoghi veri e cadono vicino al loro comune
-        co = json.loads((RADICE / "scorri" / "coord.json").read_text())
+        co = {a + "--" + b: q for a, gg in json.loads((RADICE / "scorri" / "coord.json").read_text()).items() for b, q in gg.items()}
         lont = await pr.evaluate("""(co)=>{const G=SCORRI.G(),P={};G.COMUNI.forEach(c=>c.places.forEach(p=>P[p.id]=p));let ignoti=0,lontani=[];
             const km=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])*r/2),y=(b[0]-a[0])*r;return 6371*Math.hypot(x,y)};
             for(const [id,q] of Object.entries(co)){const p=P[id];if(!p){ignoti++;continue}if(p.clat!=null&&km(q,[p.clat,p.clng])>36)lontani.push(id)}return {ignoti,lontani:lontani.slice(0,5),n:lontani.length}}""", co)
@@ -203,6 +203,14 @@ async def main():
         await pr.click("#mgrande"); await pr.wait_for_timeout(300)
         prova("mappa grande: si torna alla vista normale", await pr.evaluate("!document.body.classList.contains('mappagrande')"))
         await pr.evaluate("SCORRI.stato.vista='elenco';SCORRI.tutto()")
+        # v20: memoria locale — i file fissi si conservano, coord e sitemap si aggiornano dietro, la pagina viene sempre dalla rete
+        sw = (RADICE / "scorri" / "sw.js").read_text()
+        fisso = re.compile(re.search(r"const FISSO = /(.*)/;", sw).group(1).replace("\\/", "/"))
+        aggiorna = re.compile(re.search(r"const AGGIORNA = /(.*)/;", sw).group(1).replace("\\/", "/"))
+        casi = {"/anteprima/x/dati.212e04e505.json": "F", "/det.bo.d2213d7635.json": "F", "/f/abc.webp": "F", "/lib/mappa/leaflet.js": "F",
+                "/scorri/coord.json": "A", "/sitemap-1.xml": "A", "/manifest.json": "-", "/scorri/index.html": "-"}
+        sbagli = [p for p, att in casi.items() if ("F" if fisso.search(p) else "A" if aggiorna.search(p) else "-") != att]
+        prova("memoria locale: ogni file trattato nel modo giusto", not sbagli and 'serviceWorker.register("sw.js")' in (RADICE / "scorri" / "index.html").read_text(), str(sbagli))
         # 4. aggregatore: per ogni livello, gli stessi riquadri della guida (nome e numero), nello stesso ordine
         for zona, livelli in [("provincia-bo", "cvzra"), ("tutti", "vzra"), ("provincia-fi", "cz")]:
             for liv in livelli:

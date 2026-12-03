@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
-<head>
+<head><link rel="preload" as="fetch" crossorigin href="../dati.212e04e505.json"><link rel="preload" as="fetch" crossorigin href="../fotom.138486ff92.json">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -850,6 +850,11 @@ body.mappagrande .mgrande{top:calc(12px + env(safe-area-inset-top))!important}
 .aggin button{flex:0 0 auto;min-width:96px;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 @media (min-width:1000px){.aggin button{min-width:118px}}
 .elenco-pag>.testa,.luogo-pag>.testa{margin-top:6px}
+/* v20 (Stefano 19:00): nella mappa allargata i fogli (filtri, livelli, zona, scheda) stanno sopra la mappa;
+   il tasto Filtri della mappa c'è solo quando la mappa è allargata (altrimenti ci sono quelli in alto) */
+body.mappagrande .foglio,body.mappagrande #scheda,body.mappagrande .carica{z-index:70!important}
+.mfil{display:none!important}
+body.mappagrande .mfil{display:inline-flex!important}
 </style>
 </head>
 <body>
@@ -2195,7 +2200,7 @@ var carta_=null,strato=null,mappaZona=null,fuoco=null;
 function mostraSuMappa(p){chiudiScorri();fuoco=p;stato.vista="mappa";segnaBasso();vistaMappa()}
 var COORD=null;
 /* il punto sulla mappa: coordinate proprie del luogo se le abbiamo, altrimenti il centro del comune (come nella guida) */
-function ptM(p){var c=COORD&&COORD[p.id];return c?[c[0],c[1],true]:ptOf(p)}
+function ptM(p){var i=p.id.indexOf("--"),g=COORD&&COORD[p.id.slice(0,i)],c=g&&g[p.id.slice(i+2)];return c?[c[0],c[1],true]:ptOf(p)}
 var SEG=[["","Tutti",function(){return true}],["free","🆓 Gratis",function(p){return p.free===true}],["rain","☔ Al coperto",function(p){return !!p.indoor}],["unesco","🌍 UNESCO",function(p){return !!p.unesco}]];
 function vistaMappa(){
   var V=document.getElementById("vista");
@@ -2349,6 +2354,8 @@ function modernizza(radice){
   var mo=new MutationObserver(function(m){m.forEach(function(x){x.addedNodes.forEach(function(a){if(a.nodeType===1)coda.add(a);else if(a.nodeType===3&&a.parentElement)coda.add(a.parentElement)})});
     if(!pronto){pronto=true;queueMicrotask(function(){pronto=false;coda.forEach(function(a){if(a.isConnected)modernizza(a)});coda.clear()})}});
   mo.observe(document.body,{childList:true,subtree:true});modernizza(document.body)})();
+/* v20: memoria locale (sw.js): dalla seconda apertura i file grandi non si riscaricano */
+if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 window.SCORRI_T=true;window.SCORRI={apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
 carica().then(function(){vista0();tutto();sistemaLato();attesa(false);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
