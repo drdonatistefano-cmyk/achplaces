@@ -173,9 +173,10 @@ async def main():
         prova("aree: tutte le 169 con la descrizione", len(ai) == 169 and not vuote, str(vuote[:5]))
         senza = [c for c, v in ai.items() if not v["n"]]
         print(f"  aree senza luoghi nella guida (non compaiono fra i riquadri): {senza}")
+        tutta = await pr.evaluate("(SCORRI.cambiaZona('tutti'), SCORRI.lista().length)")   # 3/12: non più 17162 fisso (luoghi MiC aggiunti)
         tot_r = sum(v["n"] for c, v in ai.items() if c.startswith("r:"))
         tot_v = sum(v["n"] for c, v in ai.items() if c.startswith("v:"))
-        prova("aree: le regioni sommano quanto le province (tutta la guida)", tot_r == tot_v == 17162, f"regioni {tot_r}, province {tot_v}")
+        prova("aree: le regioni sommano quanto le province (tutta la guida)", tot_r == tot_v == tutta, f"regioni {tot_r}, province {tot_v}, guida {tutta}")
         for liv in "rvz":
             t = await pr.evaluate(f"""async()=>{{SCORRI.cambiaZona('tutti');SCORRI.stato.grp='{liv}';SCORRI.stato.drill=[];SCORRI.tutto();
                 const b=document.querySelector('.acard .ainfo');if(!b)return null;const n=b.closest('.acard').querySelector('.an').textContent;b.click();
