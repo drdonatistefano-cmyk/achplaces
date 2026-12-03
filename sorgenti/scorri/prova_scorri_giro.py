@@ -71,12 +71,23 @@ async def giro(b, nome, w, h, errori):
     # ogni categoria: il numero della linguetta deve essere quello dell'elenco
     tabs = await pg.evaluate("()=>[...document.querySelectorAll('#sezioni button')].length")
     for i in range(tabs):
+        await pg.click("#sezioni button >> nth=0")
         await pg.click(f"#sezioni button >> nth={i}")
         await pg.wait_for_timeout(250)
         r = await pg.evaluate("()=>{const b=document.querySelector('#sezioni button.on'),n=(b.querySelector('small')||{}).textContent||'0';return [b.textContent,+n.replace(/\\./g,''),SCORRI.lista().length]}")
         if r[1] != r[2]:
             errori.append(f"{nome}: la linguetta {r[0]!r} dice {r[1]} ma l'elenco ne ha {r[2]}")
         await spia(f"categoria {r[0]}")
+    await pg.click("#sezioni button >> nth=0")
+    # doppia selezione: due categorie insieme = la somma dei loro numeri
+    n2 = await pg.evaluate("()=>[2,3].map(i=>+document.querySelectorAll('#sezioni button')[i].querySelector('small').textContent.replace(/\\./g,''))")
+    await pg.click("#sezioni button >> nth=2")
+    await pg.click("#sezioni button >> nth=3")
+    await pg.wait_for_timeout(300)
+    r2 = await pg.evaluate("()=>[window.S.cat.size,SCORRI.lista().length]")
+    if r2 != [2, sum(n2)]:
+        errori.append(f"{nome}: doppia selezione: {r2} invece di [2, {sum(n2)}]")
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-12-doppia.png")
     await pg.click("#sezioni button >> nth=0")
     # scorrimento
     await pg.click("#avvia")
@@ -114,6 +125,9 @@ async def giro(b, nome, w, h, errori):
     await pg.wait_for_timeout(900)
     await spia("scheda completa")
     await pg.screenshot(path=f"/tmp/scorri-{nome}-7-scheda.png")
+    t = await pg.evaluate("()=>[...document.querySelectorAll('#scheda [data-chiudi]')].map(b=>b.textContent)")
+    if not any("Chiudi" in x for x in t) or not any("Torna indietro" in x for x in t):
+        errori.append(f"{nome}: la scheda non ha Chiudi e Torna indietro scritti ({t})")
     await pg.keyboard.press("Escape")
     # tutti i tipi (il sottomenu completo)
     await pg.click(".tipib")
@@ -127,9 +141,13 @@ async def giro(b, nome, w, h, errori):
     await pg.wait_for_timeout(500)
     await spia("aggregato comuni")
     await pg.screenshot(path=f"/tmp/scorri-{nome}-9-comuni.png")
-    await pg.click(".acard >> nth=0")
+    await pg.click(".acard >> nth=0 >> .apill >> nth=0")
     await pg.wait_for_timeout(500)
+    r3 = await pg.evaluate("()=>[window.S.cat.size,SCORRI.stato.drill.length]")
+    if r3 != [1, 1]:
+        errori.append(f"{nome}: l'icona della categoria nel riquadro non porta alla categoria ({r3})")
     await spia("dentro il riquadro")
+    await pg.evaluate("window.S.cat.clear();SCORRI.stato.drill=[];SCORRI.tutto()")
     await pg.evaluate("SCORRI.cambiaZona('tutti');SCORRI.stato.grp='z';SCORRI.stato.drill=[];SCORRI.tutto()")
     await pg.wait_for_timeout(1200)
     await spia("zone")
