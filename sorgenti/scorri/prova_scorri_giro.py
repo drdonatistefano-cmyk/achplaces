@@ -58,6 +58,16 @@ async def giro(b, nome, w, h, errori):
 
     await spia("elenco")
     await pg.screenshot(path=f"/tmp/scorri-{nome}-1-elenco.png")
+    # a scomparsa: scendendo la barra delle viste sparisce, risalendo torna
+    await pg.evaluate("()=>{const p=document.querySelector('.pagina');p.scrollTop=40;p.dispatchEvent(new Event('scroll'));p.scrollTop=400;p.dispatchEvent(new Event('scroll'))}")
+    await pg.wait_for_timeout(400)
+    giu = await pg.evaluate("document.body.classList.contains('compatta')")
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-1b-scomparsa.png")
+    await pg.evaluate("()=>{const p=document.querySelector('.pagina');p.scrollTop=300;p.dispatchEvent(new Event('scroll'));p.scrollTop=0;p.dispatchEvent(new Event('scroll'))}")
+    await pg.wait_for_timeout(400)
+    su = await pg.evaluate("document.body.classList.contains('compatta')")
+    if not giu or su:
+        errori.append(f"{nome}: barra a scomparsa non va (giù {giu}, su {su})")
     # ogni categoria: il numero della linguetta deve essere quello dell'elenco
     tabs = await pg.evaluate("()=>[...document.querySelectorAll('#sezioni button')].length")
     for i in range(tabs):
@@ -129,6 +139,17 @@ async def giro(b, nome, w, h, errori):
     await pg.click(".filtrib")
     await pg.wait_for_timeout(400)
     await pg.screenshot(path=f"/tmp/scorri-{nome}-4-filtri.png")
+    await spia("filtri")
+    await pg.click("#filtrifoglio [data-m=sub]")
+    await pg.wait_for_timeout(300)
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-4b-filtri-tipo.png")
+    await pg.click("#filtrifoglio .fopz >> nth=0")
+    await pg.wait_for_timeout(300)
+    await pg.click("#filtrifoglio .fpiede [data-su]")
+    await pg.wait_for_timeout(300)
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-4c-filtri-dopo.png")
+    await spia("filtri dopo una scelta")
+    await pg.click("#filtrifoglio .fpiede [data-azz]")
     await pg.keyboard.press("Escape")
     # zona: una provincia e tutta la guida
     await pg.click("#zonab")

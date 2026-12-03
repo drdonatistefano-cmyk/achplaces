@@ -271,16 +271,50 @@ nav.basso small{font-size:10px;background:var(--terra);color:#fff;border-radius:
  .aiuto kbd{font-family:inherit;border:1px solid rgba(255,255,255,.3);border-radius:5px;padding:0 6px;margin:0 2px}
  .sugg{display:none}
 }
+/* ---------- 3/12 v4: «Dove» chiaro, aggregatore discreto, foglio Filtri a menu ---------- */
+.zonab{flex-direction:column;align-items:flex-start;gap:0;line-height:1.1;padding:4px 12px 5px!important;border-radius:14px!important;max-width:52vw}
+.zonab small{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.zonab span{font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap}.zonab span b{font-weight:800}
+.testa .dove{font-weight:800;color:var(--terra-ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.fmenu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid var(--line)}
+.fmenu .fi{flex:none;width:34px;height:34px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:17px}
+.fmenu .ft{flex:1;min-width:0}.fmenu .ft b{display:block;font-size:15.5px}
+.fmenu .ft span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmenu.attivo .ft span{color:var(--terra-ink);font-weight:750}
+.fmenu .fn{flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--terra);border-radius:999px;padding:1px 7px}
+.fmenu .fa{flex:none;color:var(--faint);font-size:20px}
+.fopz{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.fopz .fc{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff}
+.fopz.radio .fc{border-radius:50%}
+.fopz.on .fc{background:var(--terra);border-color:var(--terra)}
+.fopz .fe{flex:none;width:22px;text-align:center}
+.fopz .fl{flex:1;min-width:0}.fopz .fl small{display:block;font-size:12px;color:var(--mute)}
+.fopz .fq{flex:none;font-size:13px;font-weight:750;color:var(--mute)}
+.fopz.zero{opacity:.45}
+.fsez{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:16px 4px 2px}
+/* a scomparsa come in Dinners (Stefano 3/12 07:47): scendendo nell'elenco spariscono la riga del marchio e la barra delle viste,
+   la barra Filtri/aggregatore/Scorri scende in fondo; risalendo torna tutto. Stesse soglie di Dinners (60 px, 28 px). */
+.riga1{transition:max-height .25s ease,opacity .2s ease,padding .25s ease;max-height:80px;overflow:hidden}
+body.compatta .riga1{max-height:0;opacity:0;padding-top:0;padding-bottom:0;pointer-events:none}
+body.compatta header{box-shadow:0 2px 10px rgba(40,50,30,.12)}
+body.compatta .sezioni{padding-top:calc(6px + env(safe-area-inset-top))}
+nav.basso{transition:transform .25s ease}
+#vista{transition:bottom .25s ease}
+.dock{transition:bottom .25s ease}
+@media (max-width:1099px){body.compatta nav.basso{transform:translateY(100%)}body.compatta #vista{bottom:env(safe-area-inset-bottom)}body.compatta .dock{bottom:calc(env(safe-area-inset-bottom) + 12px)}}
 /* ---------- 3/12 v3: barra in basso (Filtri · aggregatore · Scorri) e barra dei filtri attivi con Indietro e Azzera ---------- */
 .dock{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(var(--basso) + env(safe-area-inset-bottom) + 10px);display:flex;align-items:stretch;gap:6px;padding:6px;border-radius:20px;background:rgba(255,253,249,.96);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 8px 28px rgba(30,40,25,.22);max-width:calc(100vw - 16px)}
 .dock[hidden]{display:none}
 .dock .dfil{display:flex;align-items:center;gap:5px;padding:0 12px;border-radius:14px;background:var(--terra);color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
 .dock .dfil .nb{background:#fff;color:var(--terra-ink);border-radius:999px;padding:0 6px;font-size:12px}
-.dock .aggpm .pm{width:38px;height:auto;font-size:22px}
-.dock .aggpm .liv{min-width:104px;font-size:13px}
+.dock .aggpm{gap:2px;align-items:center;border:0;border-radius:999px;background:var(--terra-soft);padding:3px 4px}
+.dock .aggpm .pm{width:26px;height:26px;flex:none;border-radius:50%;border:0;background:#fff;color:var(--terra-ink);font-size:16px;font-weight:700;line-height:1;box-shadow:0 1px 3px rgba(30,50,30,.15);display:flex;align-items:center;justify-content:center}
+.dock .aggpm .pm:disabled{opacity:.35;box-shadow:none}
+.dock .aggpm .liv{min-width:86px;padding:2px 6px;font-size:13px;font-weight:750;background:none;color:var(--terra-ink);border:0;border-radius:999px}
+.dock .aggpm .liv i b{background:var(--line)}.dock .aggpm .liv i b.on{background:var(--terra)}
 .dock .dsc{display:flex;align-items:center;gap:5px;padding:0 14px;border-radius:14px;background:#2f6fb7;color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
 .dock .dsc svg{width:18px;height:18px;fill:#fff}
-@media (max-width:440px){.dock{gap:5px;padding:5px}.dock .dfil span.t,.dock .dsc span.t{display:none}.dock .dfil{padding:0 11px}.dock .dsc{padding:0 15px}.dock .dsc svg{width:20px;height:20px}.dock .aggpm .pm{width:36px}.dock .aggpm .liv{min-width:100px}}
+@media (max-width:440px){.dock{gap:5px;padding:5px}.dock .dfil span.t,.dock .dsc span.t{display:none}.dock .dfil{padding:0 11px}.dock .dsc{padding:0 15px}.dock .dsc svg{width:20px;height:20px}.dock .aggpm .liv{min-width:80px}}
 .attivi{grid-column:1/-1;position:sticky;top:-8px;z-index:3;display:flex;align-items:center;gap:6px;margin:-8px -10px 4px;padding:8px 10px;background:#fff4e2;border-bottom:2px solid #f0b45c;overflow-x:auto;scrollbar-width:none}
 .attivi::-webkit-scrollbar{display:none}
 .attivi .ind{flex:none;font-weight:800;font-size:14px;color:#fff;background:var(--ink);border-radius:999px;padding:8px 13px}
@@ -352,7 +386,7 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 <header>
   <div class="riga1">
     <a class="marchio" href="../" aria-label="Ach's Places, torna alla guida"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Ach's <i>Places</i></span></a>
-    <button class="zonab" id="zonab" aria-label="Cambia zona">Bologna ▾</button>
+    <button class="zonab" id="zonab" aria-label="Dove: cambia la zona"><small>Dove</small><span><b id="zonan">Bologna</b> ▾</span></button>
     <nav class="guide" aria-label="Le altre guide di Ach"><a class="tondo" href="https://achevents.com/" title="Ach's Events: spettacoli, mostre, cinema" aria-label="Ach's Events"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg><span>Events</span></a><a class="tondo" href="https://achdinners.com/" title="Ach's Dinners: dove mangiare" aria-label="Ach's Dinners"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe3" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg><span>Dinners</span></a><a class="tondo" href="https://achdishes.com/" title="Ach's Dishes: cosa cucinare" aria-label="Ach's Dishes"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/><path d="M30 71 H70"/></g></svg><span>Dishes</span></a></nav>
   </div>
   <nav class="sezioni" id="sezioni" role="tablist" aria-label="Categoria"></nav>
@@ -536,38 +570,49 @@ function vicinoA(km){
   navigator.geolocation.getCurrentPosition(function(p){S.near={lat:p.coords.latitude,lng:p.coords.longitude,km:km,label:"la tua posizione"};
     stato.zona="tutti";vista0();tutto()},function(){avviso("Posizione non disponibile: puoi scegliere un comune dalla zona.")},{enableHighAccuracy:true,timeout:8000})}
 /* il foglio dei filtri: tutti i gruppi della guida, a fisarmonica, con i numeri */
-var apertiF={tipo:1};
-function apriFiltri(){
-  var F=document.getElementById("filtrifoglio");F.hidden=false;
+/* il foglio Filtri: un menu ordinato (una voce per riga, con la scelta attuale), ogni voce apre la sua scelta */
+function apriFiltri(dove){
+  var F=document.getElementById("filtrifoglio"),liv=typeof dove==="string"?dove:"";F.hidden=false;
+  var VOCI=[["dove","📍","Dove"],["cat","🏛️","Categoria"],["sub","🗂","Tipo"],["price","🎟️","Ingresso"],["ideal","✨","Ideale per"],["time","⏱","Tempo di visita"],["near","🧭","Vicino a te"],["grp","🧩","Raggruppa"]];
+  function riass(id){
+    if(id==="dove")return [V0.name,0];
+    if(id==="cat")return S.cat.size?[FVM.filter(function(m){return S.cat.has(m.k)}).map(function(m){return m.l}).join(", "),S.cat.size]:["Tutte le categorie",0];
+    if(id==="sub")return S.sub.size?[Array.from(S.sub).map(function(x){return x.split("|")[1]}).join(", "),S.sub.size]:["Tutti i tipi",0];
+    if(id==="price")return S.price.size?[PRICE.filter(function(x){return S.price.has(x[0])}).map(function(x){return x[2]}).join(", "),S.price.size]:["Qualsiasi",0];
+    if(id==="ideal")return S.ideal.size?[IDEAL.filter(function(x){return S.ideal.has(x[0])}).map(function(x){return x[3]}).join(", "),S.ideal.size]:["Nessuna preferenza",0];
+    if(id==="time")return S.time.size?[TIME.filter(function(x){return S.time.has(x[0])}).map(function(x){return x[2]}).join(", "),S.time.size]:["Qualsiasi durata",0];
+    if(id==="near")return S.near?["Entro "+fmtKm(S.near.km)+" km da "+S.near.label,1]:["Spento",0];
+    if(id==="grp")return [NOMI_LV[stato.grp][1]+(stato.grp==="p"?" (una scheda per luogo)":""),stato.grp==="p"?0:1];}
+  function opz(dove,k,em,nome,n,on,radio,nota){return '<button class="fopz'+(on?" on":"")+(radio?" radio":"")+(n===0&&!on?" zero":"")+'" data-o="'+dove+'" data-k="'+esc(k)+'"><span class="fc">'+(on?"✓":"")+'</span><span class="fe">'+em+'</span><span class="fl">'+esc(nome)+(nota?"<small>"+esc(nota)+"</small>":"")+"</span>"+(n==null?"":'<span class="fq">'+n.toLocaleString("it-IT")+"</span>")+"</button>"}
   function disegna(){
-    var N=contaFiltri(),k=catSola(),h='<div class="ftesta"><h4>☰ Filtri · '+esc(V0.name)+'</h4><button class="fx" data-chiudi>✕</button></div><div class="fcorpo">';
-    function gruppo(id,tit,voci,sel){if(!voci.length)return;var ap=apertiF[id]||sel.length;
-      h+='<section class="fgr'+(ap?" aperto":"")+'"><h5 data-g="'+id+'">'+esc(tit)+'<span class="fsel">'+(sel.length?esc(sel.join(", ")):voci.length+" scelte")+'</span><span class="fcaret">▾</span></h5><div class="fchips">'+voci.join("")+"</div></section>"}
-    function c(dove,chiave,em,t,n,on){return '<button class="chip'+(on?" on":"")+'" data-s="'+dove+'" data-k="'+esc(chiave)+'">'+em+" "+esc(t)+" <small>"+n+"</small></button>"}
-    gruppo("cat","Categoria",FVM.map(function(m){return c("cat",m.k,m.e,m.l,N.cat[m.k]||0,S.cat.has(m.k))}),FVM.filter(function(m){return S.cat.has(m.k)}).map(function(m){return m.l}));
-    var tipi=[];FVM.forEach(function(m){if(!S.cat.has(m.k))return;Object.keys(m.s).forEach(function(t){var n=N.sub[m.k+"|"+t]||0;if(n||S.sub.has(m.k+"|"+t))tipi.push(c("sub",m.k+"|"+t,m.s[t],t,n,S.sub.has(m.k+"|"+t)))})});
-    if(S.cat.size)gruppo("tipo","Tipo",tipi,Array.from(S.sub).map(function(x){return x.split("|")[1]}));
-    gruppo("price","Ingresso",PRICE.filter(function(x){return N.price[x[0]]||S.price.has(x[0])||x[0]==="free"||x[0]==="paid"}).map(function(x){return c("price",x[0],x[1],x[2],N.price[x[0]]||0,S.price.has(x[0]))}),PRICE.filter(function(x){return S.price.has(x[0])}).map(function(x){return x[2]}));
-    gruppo("ideal","Ideale per",IDEAL.filter(function(x){return !((x[0]==="borghi"||x[0]==="arancione")&&!CUR.some(function(p){return p.aw.indexOf(x[0])>=0}))}).map(function(x){return c("ideal",x[0],x[1],x[2],N.ideal[x[0]]||0,S.ideal.has(x[0]))}),IDEAL.filter(function(x){return S.ideal.has(x[0])}).map(function(x){return x[2]}));
-    gruppo("time","Tempo",TIME.map(function(x){return c("time",x[0],x[1],x[2],N.time[x[0]]||0,S.time.has(x[0]))}),TIME.filter(function(x){return S.time.has(x[0])}).map(function(x){return x[2]}));
-    h+='<section class="fgr aperto"><h5>📍 Vicino a te</h5><div class="fchips">'+[5,10,25,50].map(function(km){return '<button class="chip'+(S.near&&S.near.km===km?" on":"")+'" data-vic="'+km+'">entro '+km+" km</button>"}).join("")+(S.near?'<button class="chip" data-vic="0">✕ togli</button>':"")+"</div></section>";
-    h+='<section class="fgr aperto"><h5>🗂 Raggruppa</h5><div class="fchips">'+LV.slice().reverse().map(function(g){return '<button class="chip'+(stato.grp===g?" on":"")+'" data-grp="'+g+'">'+NOMI_LV[g][0]+" "+NOMI_LV[g][1]+"</button>"}).join("")+"</div></section>";
-    h+='<section class="fgr aperto"><h5>📍 Dove</h5><div class="fchips"><button class="chip on" data-zona>'+esc(V0.name)+' · cambia ›</button></div></section>';
+    var N=contaFiltri(),h,tit;
+    if(!liv){tit="☰ Filtri";h=VOCI.map(function(v){var r=riass(v[0]);return '<button class="fmenu'+(r[1]?" attivo":"")+'" data-m="'+v[0]+'"><span class="fi">'+v[1]+'</span><span class="ft"><b>'+v[2]+"</b><span>"+esc(r[0])+"</span></span>"+(r[1]?'<span class="fn">'+r[1]+"</span>":"")+'<span class="fa">›</span></button>'}).join("")}
+    else{var v=VOCI.find(function(x){return x[0]===liv});tit=v[1]+" "+v[2];h="";
+      if(liv==="cat")h=FVM.map(function(m){return opz("cat",m.k,m.e,m.l,N.cat[m.k]||0,S.cat.has(m.k))}).join("");
+      if(liv==="sub"){var cats=S.cat.size?FVM.filter(function(m){return S.cat.has(m.k)}):FVM;
+        if(!S.cat.size)h+='<p class="testa" style="margin:10px 4px">Scegliendo un tipo si sceglie anche la sua categoria.</p>';
+        cats.forEach(function(m){var vv=Object.keys(m.s).map(function(t){return [t,S.cat.has(m.k)?(N.sub[m.k+"|"+t]||0):tipiTutti(m.k,t)]}).filter(function(a){return a[1]||S.sub.has(m.k+"|"+a[0])}).sort(function(a,b){return (a[0]==="Altro")-(b[0]==="Altro")||b[1]-a[1]});
+          if(!vv.length)return;h+='<div class="fsez" style="color:'+colCat(m.k)+'">'+m.e+" "+esc(m.l)+"</div>"+vv.map(function(a){return opz("sub",m.k+"|"+a[0],m.s[a[0]],a[0],a[1],S.sub.has(m.k+"|"+a[0]))}).join("")})}
+      if(liv==="price")h=PRICE.filter(function(x){return N.price[x[0]]||S.price.has(x[0])||x[0]==="free"||x[0]==="paid"}).map(function(x){return opz("price",x[0],x[1],x[2],N.price[x[0]]||0,S.price.has(x[0]))}).join("");
+      if(liv==="ideal")h=IDEAL.filter(function(x){return !((x[0]==="borghi"||x[0]==="arancione")&&!CUR.some(function(p){return p.aw.indexOf(x[0])>=0}))}).map(function(x){return opz("ideal",x[0],x[1],x[2],N.ideal[x[0]]||0,S.ideal.has(x[0]))}).join("");
+      if(liv==="time")h=TIME.map(function(x){return opz("time",x[0],x[1],x[2],N.time[x[0]]||0,S.time.has(x[0]))}).join("");
+      if(liv==="near")h=opz("near","0","✕","Spento",null,!S.near,true)+[5,10,25,50].map(function(km){return opz("near",String(km),"📍","Entro "+km+" km",null,!!(S.near&&S.near.km===km),true,S.near?"da "+S.near.label:"dalla tua posizione")}).join("");
+      if(liv==="grp")h=LV.slice().reverse().map(function(g){return opz("grp",g,NOMI_LV[g][0],NOMI_LV[g][1],null,stato.grp===g,true,{p:"una scheda per luogo",c:"un riquadro per comune",v:"un riquadro per provincia",z:"zone tradizionali (Langhe, Chianti…)",r:"un riquadro per regione",a:"Nord, Centro, Sud e Isole"}[g])}).join("")}
     var n=lista().length;
-    h+='</div><div class="fpiede"><button data-azz style="background:#c2410c;color:#fff;border-color:#c2410c">✕ Azzera tutto</button><button class="fvedi" data-chiudi>Mostra '+n.toLocaleString("it-IT")+"</button></div>";
-    var sc=F.querySelector(".fcorpo"),pos=sc?sc.scrollTop:0;F.firstElementChild.innerHTML=h;F.querySelector(".fcorpo").scrollTop=pos;
-  }
+    F.firstElementChild.innerHTML='<div class="ftesta">'+(liv?'<button class="findietro" data-su>‹</button>':"")+"<h4>"+tit+(liv?"":" · "+esc(V0.name))+'</h4><button class="fx" data-chiudi aria-label="Chiudi">✕</button></div><div class="fcorpo">'+h+
+      '</div><div class="fpiede">'+(liv?'<button data-su>‹ Tutti i filtri</button>':'<button data-azz style="background:#c2410c;color:#fff;border-color:#c2410c">✕ Azzera tutto</button>')+'<button class="fvedi" data-chiudi>Mostra '+n.toLocaleString("it-IT")+"</button></div>"}
   F.onclick=function(e){
     if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;tutto();return}
-    var hh=e.target.closest("h5[data-g]");if(hh){apertiF[hh.dataset.g]=!hh.parentNode.classList.contains("aperto");hh.parentNode.classList.toggle("aperto");return}
-    if(e.target.closest("[data-zona]")){F.hidden=true;apriZona();return}
-    var vc=e.target.closest("[data-vic]");if(vc){var km=+vc.dataset.vic;if(!km){S.near=null;disegna()}else if(S.near){S.near.km=km;disegna()}else{F.hidden=true;vicinoA(km)}return}
-    var gr=e.target.closest("[data-grp]");if(gr){stato.grp=gr.dataset.grp;stato.drill=[];disegna();return}
-    var b=e.target.closest("button");if(!b)return;
-    if(b.dataset.azz!==undefined){S.cat.clear();azzera();stato.grp="p";stato.drill=[];disegna();return}
-    var s=b.dataset.s,k=b.dataset.k;if(!s)return;
-    if(s==="cat"){tog(S.cat,k);if(!S.cat.has(k))Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}else tog(S[s],k);
-    disegna()};
+    if(e.target.closest("[data-su]")){liv="";disegna();return}
+    if(e.target.closest("[data-azz]")){S.cat.clear();azzera();stato.grp="p";stato.drill=[];disegna();return}
+    var m=e.target.closest("[data-m]");if(m){if(m.dataset.m==="dove"){F.hidden=true;apriZona();return}liv=m.dataset.m;disegna();F.querySelector(".fcorpo").scrollTop=0;return}
+    var o=e.target.closest("[data-o]");if(!o)return;var t=o.dataset.o,k=o.dataset.k;
+    if(t==="cat"){tog(S.cat,k);if(!S.cat.has(k))Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}
+    else if(t==="sub"){var c=k.split("|")[0];if(!S.cat.has(c))S.cat.add(c);tog(S.sub,k)}
+    else if(t==="near"){var km=+k;if(!km)S.near=null;else if(S.near)S.near.km=km;else{F.hidden=true;vicinoA(km);return}}
+    else if(t==="grp"){stato.grp=k;stato.drill=[]}
+    else tog(S[t],k);
+    var pos=F.querySelector(".fcorpo").scrollTop;disegna();F.querySelector(".fcorpo").scrollTop=pos};
   disegna();
 }
 /* ---------- la zona: regioni, province, comuni (le stesse viste della guida: parseView) ---------- */
@@ -809,7 +854,7 @@ function vistaGruppi(gg,h){
   if(mostra<GR.length)h+='<button class="altri" id="altri">Mostra altri '+Math.min(60,GR.length-mostra)+" di "+(GR.length-mostra).toLocaleString("it-IT")+"</button>";
   V.innerHTML=h+PIEDE+"</div>";
   V.querySelector(".pagina").addEventListener("click",function(ev){
-    if(clicAttivi(ev))return;
+    if(clicAttivi(ev))return;if(ev.target.closest("[data-dove]")){apriZona();return}
     var cr=ev.target.closest(".gcrumb [data-lv]");if(cr){stato.drill=stato.drill.slice(0,+cr.dataset.lv+1);tutto();return}
     if(ev.target.closest("#altri")){stato.tanti+=60;tutto();return}
     var a=ev.target.closest(".acard");if(!a)return;var g=GR[+a.dataset.g],ps=g[1].slice().sort(function(x,y){return (x.rk||1e9)-(y.rk||1e9)});
@@ -824,7 +869,7 @@ function vistaElenco(l,salvPag){
     var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();tutto()};return}
   var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
-  if(!salvPag)h+='<div class="testa"><b>'+l.length.toLocaleString("it-IT")+"</b> "+(l.length===1?"luogo":"luoghi")+" · "+esc(V0.name)+(k?" · "+esc(FVMM[k].l):"")+(nFiltri()?" · "+nFiltri()+(nFiltri()===1?" filtro":" filtri"):"")+(stato.grp!=="p"?" · per "+NOMI_LV[stato.grp][1].toLowerCase():"")+"</div>";
+  if(!salvPag)h+='<div class="testa"><b>'+l.length.toLocaleString("it-IT")+"</b> "+(l.length===1?"luogo":"luoghi")+' in <button class="dove" data-dove>'+esc(V0.name)+" ▾</button>"+(k?" · "+esc(FVMM[k].l):"")+(nFiltri()?" · "+nFiltri()+(nFiltri()===1?" filtro":" filtri"):"")+(stato.grp!=="p"?" · per "+NOMI_LV[stato.grp][1].toLowerCase():"")+"</div>";
   if(gg){if(gg.liv!=="p")return vistaGruppi(gg,h);h+=gg.crumb}
   LSCORRI=l;var mostra=Math.min(l.length,stato.tanti);
   for(var i=0;i<mostra;i++)h+=voce(l[i],i);
@@ -834,7 +879,7 @@ function vistaElenco(l,salvPag){
   V.innerHTML=h;
   V.querySelector(".pagina").scrollTop=pos;
   V.querySelector(".pagina").addEventListener("click",function(ev){
-    if(clicAttivi(ev))return;
+    if(clicAttivi(ev))return;if(ev.target.closest("[data-dove]")){apriZona();return}
     var cr=ev.target.closest(".gcrumb [data-lv]");if(cr){stato.drill=stato.drill.slice(0,+cr.dataset.lv+1);tutto();return}
     if(ev.target.closest(".apri")){var vv=ev.target.closest(".voce");apriScheda(l[+vv.dataset.i],l);return}
     if(ev.target.closest("#altri")){stato.tanti+=60;stato._piu=true;vistaElenco(l,salvPag);return}
@@ -948,8 +993,8 @@ function vistaCerca(){
 /* ---------- tutto insieme ---------- */
 function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="comuni"))})}
 function tutto(){
-  document.getElementById("zonab").textContent=V0.name+" ▾";
-  ricordaPasso();disegnaSezioni();disegnaRighe();segnaBasso();disegnaDock();
+  document.getElementById("zonan").textContent=V0.name;
+  compatta(false);SC_EL=null;ricordaPasso();disegnaSezioni();disegnaRighe();segnaBasso();disegnaDock();
   document.body.classList.toggle("inluogo",stato.vista==="luogo");
   if(stato.vista!=="cerca"&&S.q){S.q=""}
   if(stato.vista==="luogo")return vistaComune();
@@ -964,6 +1009,12 @@ document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=func
 document.getElementById("zonab").onclick=apriZona;
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){chiudiScorri();["filtrifoglio","zonafoglio","foglio","scheda"].forEach(function(id){document.getElementById(id).hidden=true})}});
 document.addEventListener("keydown",function(e){var F=document.getElementById("flusso");if(!F||document.getElementById("schermo").hidden)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();F.scrollBy({top:(e.key==="ArrowDown"?1:-1)*F.clientHeight,behavior:"smooth"})}});
+var SC_EL=null,SC_Y=0;
+document.getElementById("vista").addEventListener("scroll",function(e){var el=e.target;if(!el.classList||!el.classList.contains("pagina"))return;
+  if(el!==SC_EL){SC_EL=el;SC_Y=el.scrollTop;return}var y=el.scrollTop,d=y-SC_Y;
+  if(y<60){compatta(false);SC_Y=y;return}
+  if(d>28){compatta(true);SC_Y=y}else if(d<-28){compatta(false);SC_Y=y}},true);
+function compatta(on){if(document.body.classList.contains("compatta")===on)return;document.body.classList.toggle("compatta",on)}
 function altezzaTestata(){document.documentElement.style.setProperty("--alto",document.querySelector("header").offsetHeight+"px")}
 window.addEventListener("resize",altezzaTestata);new ResizeObserver(altezzaTestata).observe(document.querySelector("header"));
 contaSalvati();
