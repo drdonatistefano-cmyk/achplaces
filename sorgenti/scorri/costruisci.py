@@ -120,6 +120,8 @@ def main():
     if "/*@@MOTORE@@*/" not in modello:
         raise SystemExit("costruisci: manca /*@@MOTORE@@*/ in modello.html")
     uscita = modello.replace("/*@@MOTORE@@*/", motore(guida))
+    # 3/12/2026: le icone moderne (Lucide, ISC) preparate da icone.py
+    uscita = uscita.replace("/*@@ICONE@@*/{}", (QUI / "icone.json").read_text(encoding="utf-8").strip())
     dest = RADICE / "scorri" / "index.html"
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(uscita, encoding="utf-8")
