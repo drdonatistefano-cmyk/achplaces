@@ -12,7 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import prova_scorri_giro as P  # noqa: E402
 from playwright.async_api import async_playwright  # noqa: E402
 
-SOGLIE = {"primo elenco (s)": 6.0, "tocco categoria (ms)": 400, "tocco aggregatore (ms)": 500, "fotogrammi lenti (%)": 20, "salti del contenuto": 0}
+SOGLIE = {"primo elenco (s)": 6.0, "tocco categoria (ms)": 400, "tocco aggregatore (ms)": 500, "fotogrammi lenti (%)": 20, "salti del contenuto": 0, "apertura mappa (ms)": 2500, "mappa: spostare e zoomare (ms)": 900}
 
 
 async def main():
@@ -69,9 +69,24 @@ async def main():
             if sc > 0 and abs((y0 - y1) - d) > 2:
                 salti += 1
         nodi = await pg.evaluate("document.getElementsByTagName('*').length")
+        # v17: la mappa con tutti i luoghi della zona si apre in fretta e non si blocca quando la si muove
+        await pg.evaluate("SCORRI.cambiaZona('tutti');SCORRI.tutto()")
+        await pg.wait_for_timeout(800)
+        tm = await pg.evaluate("performance.now()")
+        await pg.click("nav.basso [data-v=mappa]")
+        await pg.wait_for_function("SCORRI.punti()>0", timeout=60000)
+        apm = await pg.evaluate("performance.now()") - tm
+        await pg.evaluate("window.__lt=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>__lt+=e.duration)).observe({type:'longtask'})")
+        await pg.mouse.move(200, 450)
+        for dx, dy in [(0, -120), (80, 0), (0, 120)]:
+            await pg.mouse.down(); await pg.mouse.move(200 + dx, 450 + dy, steps=8); await pg.mouse.up(); await pg.wait_for_timeout(500)
+        for z in (9, 13):
+            await pg.evaluate(f"SCORRI.vaiMappa(41.895,12.48,{z})"); await pg.wait_for_timeout(500)
+        mov = await pg.evaluate("__lt")
         await b.close()
     r = {"primo elenco (s)": round(primo, 2), "tocco categoria (ms)": round(cat), "tocco aggregatore (ms)": round(agg),
-         "fotogrammi lenti (%)": round(lenti, 1), "salti del contenuto": salti}
+         "fotogrammi lenti (%)": round(lenti, 1), "salti del contenuto": salti,
+         "apertura mappa (ms)": round(apm), "mappa: spostare e zoomare (ms)": round(mov)}
     for k, v in r.items():
         print(f"{k:26s} {v:>8}   (soglia {SOGLIE[k]})")
     print(f"{'elementi nella pagina':26s} {nodi:>8}")

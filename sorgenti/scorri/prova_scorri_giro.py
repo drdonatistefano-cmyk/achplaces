@@ -90,13 +90,25 @@ async def giro(b, nome, w, h, errori):
     await pg.screenshot(path=f"/tmp/scorri-{nome}-12-doppia.png")
     await pg.click("#sezioni button >> nth=0")
     # scorrimento
-    await pg.click(".voce .play >> nth=0")      # v13: lo Scorri parte toccando una scheda
-    await pg.wait_for_timeout(1200)
-    await spia("scorri")
-    await pg.screenshot(path=f"/tmp/scorri-{nome}-2-scorri.png")
-    await pg.keyboard.press("ArrowDown")
-    await pg.wait_for_timeout(700)
-    await pg.keyboard.press("Escape")
+    if await pg.evaluate("matchMedia('(min-width:1100px) and (hover:hover)').matches"):
+        # v17: sul PC il tocco su una scheda apre la scheda completa, senza Scorri
+        await pg.click(".voce .cop >> nth=0")
+        await pg.wait_for_timeout(1200)
+        aperta = await pg.evaluate("!document.getElementById('scheda').hidden && !!document.querySelector('#scheda h2')")
+        if not aperta:
+            errori.append(f"{nome}: sul PC il tocco sulla scheda non apre la scheda completa")
+        if await pg.evaluate("!document.getElementById('schermo').hidden"):
+            errori.append(f"{nome}: sul PC si è aperto lo Scorri")
+        await pg.screenshot(path=f"/tmp/scorri-{nome}-2-scheda-pc.png")
+        await pg.evaluate("document.getElementById('scheda').hidden=true")
+    else:
+        await pg.click(".voce .play >> nth=0")      # v13: lo Scorri parte toccando una scheda
+        await pg.wait_for_timeout(1200)
+        await spia("scorri")
+        await pg.screenshot(path=f"/tmp/scorri-{nome}-2-scorri.png")
+        await pg.keyboard.press("ArrowDown")
+        await pg.wait_for_timeout(700)
+        await pg.keyboard.press("Escape")
     # dentro il comune
     await pg.click(".voce .vl >> nth=0")
     await pg.wait_for_timeout(1500)
