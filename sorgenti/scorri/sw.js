@@ -34,7 +34,9 @@ self.addEventListener("fetch", (e) => {
       return m || rete;
     }));
   } else if (r.mode === "navigate" || /manifest\.json$/.test(u.pathname)) {
-    e.respondWith(fetch(r).then((n) => {
+    /* v23 (Stefano 3/12 20:43 «vedo ancora il vecchio»): la pagina si chiede sempre al sito (no-cache: se non è cambiata
+       il sito risponde «uguale» in un attimo), così dopo una pubblicazione basta riaprirla per avere la versione nuova */
+    e.respondWith(fetch(r.mode === "navigate" ? new Request(r.url, { cache: "no-cache", credentials: "same-origin" }) : r).then((n) => {
       if (n.ok) caches.open(MEM).then((c) => c.put(r, n.clone()));
       return n;
     }).catch(() => caches.match(r)));

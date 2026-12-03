@@ -217,6 +217,7 @@ async def main():
         casi = {"/anteprima/x/dati.212e04e505.json": "F", "/det.bo.d2213d7635.json": "F", "/f/abc.webp": "F", "/lib/mappa/leaflet.js": "F",
                 "/scorri/coord.json": "A", "/sitemap-1.xml": "A", "/manifest.json": "-", "/scorri/index.html": "-"}
         sbagli = [p for p, att in casi.items() if ("F" if fisso.search(p) else "A" if aggiorna.search(p) else "-") != att]
+        prova("memoria locale: la pagina si chiede sempre al sito (no-cache), mai una copia vecchia", 'cache: "no-cache"' in sw)
         prova("memoria locale: ogni file trattato nel modo giusto", not sbagli and 'serviceWorker.register("sw.js")' in (RADICE / "scorri" / "index.html").read_text(), str(sbagli))
         # 4. aggregatore: per ogni livello, gli stessi riquadri della guida (nome e numero), nello stesso ordine
         for zona, livelli in [("provincia-bo", "cvzra"), ("tutti", "vzra"), ("provincia-fi", "cz")]:
