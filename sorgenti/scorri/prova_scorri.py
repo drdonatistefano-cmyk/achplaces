@@ -172,10 +172,19 @@ async def main():
                 prova(f"scheda {pid}: tutti i tasti della guida", not manca, f"mancano {manca}")
         await pr.evaluate("document.getElementById('scheda').hidden=true")
         # 3. schede vere: ogni link luogo/ e comune/ del prototipo è nella mappa del sito
+        # la mappa del sito arriva solo quando serve (v9): si aprono un comune e alcune schede e si raccolgono i link
         await pr.evaluate("SCORRI.cambiaZona('provincia-bo');SCORRI.tutto()")
-        await pr.wait_for_timeout(2500)
         sitemap = (RADICE / "sitemap-1.xml").read_text(encoding="utf-8")
-        link = await pr.evaluate("()=>[...document.querySelectorAll('a[href*=\"achplaces.com/\"]')].map(a=>a.href)")
+        link = []
+        for pid, _ in [(x[1], 0) for x in campioni[:6]]:
+            await pr.evaluate(f"SCORRI.apriScheda({pid!r})")
+            await pr.wait_for_function("document.querySelector('#scheda .lead')", timeout=20000)
+            await pr.wait_for_timeout(200)
+            link += await pr.evaluate("()=>[...document.querySelectorAll('#scheda a[href*=\"achplaces.com/\"]')].map(a=>a.href)")
+        await pr.evaluate("document.getElementById('scheda').hidden=true")
+        await pr.evaluate("SCORRI.apriComune('bologna')")
+        await pr.wait_for_timeout(1500)
+        link += await pr.evaluate("()=>[...document.querySelectorAll('a[href*=\"achplaces.com/\"]')].map(a=>a.href)")
         schede = [u for u in link if "/luogo/" in u or "/comune/" in u]
         prova("ci sono schede vere nell'elenco", len(schede) > 0)
         mancano = [u for u in schede if f"<loc>{u}</loc>" not in sitemap]
