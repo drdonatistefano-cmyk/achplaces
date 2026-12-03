@@ -166,6 +166,22 @@ async def main():
             np = await pr.evaluate("SCORRI.punti()")
             prova(f"mappa del comune {slug}: luoghi distribuiti", np >= min(per_com[slug], 5), f"{np} punti, {per_com[slug]} luoghi con coordinate")
             await pr.evaluate("SCORRI.stato.vista='elenco';SCORRI.tutto()")
+        # v17: le schede di regioni, province e zone (Stefano 3/12 18:09)
+        aree = json.loads((QUI / "aree.json").read_text(encoding="utf-8")); aree.pop("_nota", None)
+        ai = await pr.evaluate("""(cc)=>Object.fromEntries(cc.map(c=>[c,SCORRI.areaInfo(c)]))""", list(aree))
+        vuote = [c for c, v in ai.items() if not v["desc"]]
+        prova("aree: tutte le 169 con la descrizione", len(ai) == 169 and not vuote, str(vuote[:5]))
+        senza = [c for c, v in ai.items() if not v["n"]]
+        print(f"  aree senza luoghi nella guida (non compaiono fra i riquadri): {senza}")
+        tot_r = sum(v["n"] for c, v in ai.items() if c.startswith("r:"))
+        tot_v = sum(v["n"] for c, v in ai.items() if c.startswith("v:"))
+        prova("aree: le regioni sommano quanto le province (tutta la guida)", tot_r == tot_v == 17162, f"regioni {tot_r}, province {tot_v}")
+        for liv in "rvz":
+            t = await pr.evaluate(f"""async()=>{{SCORRI.cambiaZona('tutti');SCORRI.stato.grp='{liv}';SCORRI.stato.drill=[];SCORRI.tutto();
+                const b=document.querySelector('.acard .ainfo');if(!b)return null;const n=b.closest('.acard').querySelector('.an').textContent;b.click();
+                await new Promise(r=>setTimeout(r,400));const h=document.querySelector('#scheda:not([hidden]) h2');document.getElementById('scheda').hidden=true;return [n,h&&h.textContent]}}""")
+            prova(f"aree: il tasto Scheda sui riquadri «{liv}» apre la scheda giusta", bool(t) and t[1] and (t[0] in t[1] or t[1] in t[0]), str(t))
+        await pr.evaluate("SCORRI.stato.grp='p';SCORRI.stato.drill=[];SCORRI.tutto()")
         # 4. aggregatore: per ogni livello, gli stessi riquadri della guida (nome e numero), nello stesso ordine
         for zona, livelli in [("provincia-bo", "cvzra"), ("tutti", "vzra"), ("provincia-fi", "cz")]:
             for liv in livelli:

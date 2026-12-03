@@ -15,7 +15,7 @@ e li mette nel modello al posto di /*@@MOTORE@@*/. prova_scorri.py controlla che
 
 Uso: python3 sorgenti/scorri/costruisci.py   (dalla cartella di achplaces)
 """
-import pathlib
+import json, pathlib
 import re
 import sys
 
@@ -122,6 +122,10 @@ def main():
     uscita = modello.replace("/*@@MOTORE@@*/", motore(guida))
     # 3/12/2026: le icone moderne (Lucide, ISC) preparate da icone.py
     uscita = uscita.replace("/*@@ICONE@@*/{}", (QUI / "icone.json").read_text(encoding="utf-8").strip())
+    # 3/12/2026: le descrizioni di regioni, province e zone per le loro schede
+    aree = json.loads((QUI / "aree.json").read_text(encoding="utf-8"))
+    aree.pop("_nota", None)
+    uscita = uscita.replace("/*@@AREE@@*/{}", json.dumps(aree, ensure_ascii=False, separators=(",", ":")))
     dest = RADICE / "scorri" / "index.html"
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(uscita, encoding="utf-8")
