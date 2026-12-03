@@ -127,9 +127,24 @@ def main():
     aree.pop("_nota", None)
     uscita = uscita.replace("/*@@DINNERS@@*/[]", (QUI / "dinners-citta.json").read_text(encoding="utf-8").strip())
     uscita = uscita.replace("/*@@AREE@@*/{}", json.dumps(aree, ensure_ascii=False, separators=(",", ":")))
+    # 3/12/2026 19:00: i due file grandi dell'avvio partono subito, mentre la pagina si legge
+    man = json.loads((RADICE / "manifest.json").read_text())
+    pre = "".join(f'<link rel="preload" as="fetch" crossorigin href="../{man[k]}">' for k in ("dati", "fotom") if man.get(k))
+    uscita = uscita.replace("<head>", "<head>" + pre, 1)
     dest = RADICE / "scorri" / "index.html"
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(uscita, encoding="utf-8")
+    # 3/12/2026 19:00: le posizioni dei luoghi per la mappa, compatte (4 decimali ≈ 11 m, raggruppate per comune):
+    # la fonte è sorgenti/data/coord-luoghi.json, scritta da sorgenti/geolocalizza.py (ramo claude/places-geo)
+    sorg = RADICE / "sorgenti" / "data" / "coord-luoghi.json"
+    if sorg.exists():
+        g = {}
+        for k, v in json.loads(sorg.read_text()).items():
+            a, b = k.split("--", 1)
+            g.setdefault(a, {})[b] = [round(v[0], 4), round(v[1], 4)]
+        (dest.parent / "coord.json").write_text(json.dumps(g, separators=(",", ":")))
+    # 3/12/2026 19:00: la memoria locale del prototipo (l'anteprima risponde «no-store» a ogni file)
+    (dest.parent / "sw.js").write_text((QUI / "sw.js").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"scorri/index.html scritta ({len(uscita)//1024} KB)")
 
 
