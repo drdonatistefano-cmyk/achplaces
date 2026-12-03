@@ -12,7 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import prova_scorri_giro as P  # noqa: E402
 from playwright.async_api import async_playwright  # noqa: E402
 
-SOGLIE = {"primo elenco (s)": 6.0, "tocco categoria (ms)": 400, "tocco aggregatore (ms)": 500, "fotogrammi lenti (%)": 20, "salti del contenuto": 0, "apertura mappa (ms)": 2500, "mappa: spostare e zoomare (ms)": 900, "mappa: cerchi che restano fermi (%)": 70}
+SOGLIE = {"primo elenco (s)": 6.0, "tocco categoria (ms)": 400, "tocco aggregatore (ms)": 500, "fotogrammi lenti (%)": 20, "salti del contenuto": 0, "apertura mappa (ms)": 2500, "apertura mappa: blocco più lungo (ms)": 200, "mappa: spostare e zoomare (ms)": 900, "mappa: cerchi che restano fermi (%)": 70}
 
 
 async def main():
@@ -72,10 +72,15 @@ async def main():
         # v17: la mappa con tutti i luoghi della zona si apre in fretta e non si blocca quando la si muove
         await pg.evaluate("SCORRI.cambiaZona('tutti');SCORRI.tutto()")
         await pg.wait_for_timeout(800)
+        # v22 (Stefano 3/12 19:50 «c'è uno scatto quando la apro»): il blocco più lungo mentre la mappa si apre
+        await pg.wait_for_timeout(4000)
+        await pg.evaluate("window.__lm=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>__lm=Math.max(__lm,e.duration))).observe({type:'longtask'})")
         tm = await pg.evaluate("performance.now()")
         await pg.click("nav.basso [data-v=mappa]")
         await pg.wait_for_function("SCORRI.punti()>0", timeout=60000)
         apm = await pg.evaluate("performance.now()") - tm
+        await pg.wait_for_timeout(1500)
+        blocco = await pg.evaluate("__lm")
         await pg.evaluate("window.__lt=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>__lt+=e.duration)).observe({type:'longtask'})")
         await pg.mouse.move(200, 450)
         for dx, dy in [(0, -120), (80, 0), (0, 120)]:
@@ -92,7 +97,7 @@ async def main():
         await b.close()
     r = {"primo elenco (s)": round(primo, 2), "tocco categoria (ms)": round(cat), "tocco aggregatore (ms)": round(agg),
          "fotogrammi lenti (%)": round(lenti, 1), "salti del contenuto": salti,
-         "apertura mappa (ms)": round(apm), "mappa: spostare e zoomare (ms)": round(mov), "mappa: cerchi che restano fermi (%)": fermi}
+         "apertura mappa (ms)": round(apm), "apertura mappa: blocco più lungo (ms)": round(blocco), "mappa: spostare e zoomare (ms)": round(mov), "mappa: cerchi che restano fermi (%)": fermi}
     for k, v in r.items():
         print(f"{k:26s} {v:>8}   (soglia {SOGLIE[k]})")
     print(f"{'elementi nella pagina':26s} {nodi:>8}")
