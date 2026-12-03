@@ -125,6 +125,7 @@ def main():
     # 3/12/2026: le descrizioni di regioni, province e zone per le loro schede
     aree = json.loads((QUI / "aree.json").read_text(encoding="utf-8"))
     aree.pop("_nota", None)
+    uscita = uscita.replace("/*@@DINNERS@@*/[]", (QUI / "dinners-citta.json").read_text(encoding="utf-8").strip())
     uscita = uscita.replace("/*@@AREE@@*/{}", json.dumps(aree, ensure_ascii=False, separators=(",", ":")))
     dest = RADICE / "scorri" / "index.html"
     dest.parent.mkdir(exist_ok=True)
