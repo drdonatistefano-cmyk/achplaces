@@ -9,7 +9,8 @@
 const MEM = "ach-scorri-1";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k.startsWith("ach-scorri-") && k !== MEM) await caches.delete(k);
+  /* radice.py (Stefano 3/12 20:50): alla radice questa memoria prende il posto di quella della guida classica (achp-*) */
+  for (const k of await caches.keys()) if ((k.startsWith("ach-scorri-") || k.startsWith("achp-")) && k !== MEM) await caches.delete(k);
   await self.clients.claim();
 })()));
 const FISSO = /(\.[0-9a-f]{10}\.(json|js|css)$)|(\/f\/[^/]+\.webp$)|(\/lib\/)|(\/font\/)/;
