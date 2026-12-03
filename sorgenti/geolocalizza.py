@@ -94,14 +94,28 @@ def _post(url, dati, timeout):
     return urllib.request.urlopen(req, timeout=timeout).read()
 
 
-def overpass(q, attesa=30):
+DIARIO = []
+
+
+def diario(t):
+    """Il diario del giro: si salva sul ramo a ogni provincia, così da fuori si vede cosa succede."""
+    riga = time.strftime('%H:%M:%S ') + t
+    print(riga, flush=True)
+    DIARIO.append(riga)
+
+
+def overpass(q, attesa=20, server=0):
     ultimo = None
-    for i in range(6):
+    for i in range(4):
+        url = OVERPASS[(server + i) % len(OVERPASS)]
         try:
-            return json.loads(_post(OVERPASS[i % len(OVERPASS)], urllib.parse.urlencode({'data': q}).encode(), 400))
+            t0 = time.time()
+            d = json.loads(_post(url, urllib.parse.urlencode({'data': q}).encode(), 200))
+            diario(f'    {url.split("/")[2]}: risposta in {time.time() - t0:.0f} s, {len(d.get("elements", []))} elementi')
+            return d
         except Exception as e:
             ultimo = e
-            print(f'    overpass: {e} — riprovo fra {attesa * (i + 1)} s', flush=True)
+            diario(f'    {url.split("/")[2]}: {str(e)[:120]} — riprovo fra {attesa * (i + 1)} s')
             time.sleep(attesa * (i + 1))
     raise ultimo
 
@@ -144,8 +158,8 @@ def compatta(d):
 
 def scarica_provincia(pr, ps):
     bb = riquadro(ps)
-    q1 = '[out:json][timeout:300][maxsize:536870912];(' + ''.join(f'nwr[name][{f}]({bb});' for f in FILTRI_OSM) + ');out tags center;'
-    ogg, civ = compatta(overpass(q1))
+    q1 = '[out:json][timeout:180][maxsize:536870912];(' + ''.join(f'nwr[name][{f}]({bb});' for f in FILTRI_OSM) + ');out tags center;'
+    ogg, civ = compatta(overpass(q1, server=SERVER))
     vie, locs = set(), set()
     for p in ps:
         v, _, l = leggi_indirizzo(p.get('ind'))
@@ -157,18 +171,23 @@ def scarica_provincia(pr, ps):
     nomi = sorted(vie | locs)
     for i in range(0, len(nomi), 120):           # a gruppi, perché l'espressione non diventi enorme
         pezzo = '|'.join(re.escape(n).replace('"', '\\"') for n in nomi[i:i + 120])
-        q2 = (f'[out:json][timeout:300];(way[highway][name~"^({pezzo})$",i]({bb});nwr[place][name~"^({pezzo})$",i]({bb});'
+        q2 = (f'[out:json][timeout:180];(way[highway][name~"^({pezzo})$",i]({bb});nwr[place][name~"^({pezzo})$",i]({bb});'
               f'nwr["addr:housenumber"]["addr:street"~"^({pezzo})$",i]({bb}););out tags center;')
-        o, c = compatta(overpass(q2))
+        o, c = compatta(overpass(q2, server=SERVER))
         vie_ogg += o
         vie_civ += c
         time.sleep(10)
     return {'quando': time.strftime('%Y-%m-%d'), 'riquadro': bb, 'oggetti': ogg + vie_ogg, 'civici': civ + vie_civ}
 
 
-def salva_git(msg):
+SERVER = 0
+
+
+def salva_git(msg, parte=0):
     if os.environ.get('SALVA_GIT') != '1':
         return
+    GEO.mkdir(parents=True, exist_ok=True)
+    (GEO / f'_diario-{parte}.txt').write_text('\n'.join(DIARIO[-400:]) + '\n')
     subprocess.run(['git', 'add', str(GEO)], check=True)
     if subprocess.run(['git', 'diff', '--cached', '--quiet']).returncode == 0:
         return
@@ -180,6 +199,8 @@ def salva_git(msg):
 
 
 def scarica(parte=0, parti=1):
+    global SERVER
+    SERVER = parte          # ogni parte comincia da un server diverso
     L = json.loads((DATI / 'geo-luoghi.json').read_text())
     per = defaultdict(list)
     for p in L:
@@ -192,19 +213,19 @@ def scarica(parte=0, parti=1):
         f = GEO / f'{pr}.json'
         if f.exists():
             continue
-        print(f'{pr}: {len(per[pr])} luoghi', flush=True)
+        diario(f'{pr}: {len(per[pr])} luoghi')
         try:
             d = scarica_provincia(pr, per[pr])
         except Exception as e:
-            print(f'  {pr}: non riuscita ({e}) — al prossimo giro', flush=True)
+            diario(f'  {pr}: non riuscita ({str(e)[:120]}) — al prossimo giro')
+            salva_git(f'Geolocalizzazione: diario (non riuscita {pr})', parte)
             continue
         f.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
-        print(f'  {pr}: {len(d["oggetti"])} oggetti, {len(d["civici"])} civici', flush=True)
+        diario(f'  {pr}: {len(d["oggetti"])} oggetti, {len(d["civici"])} civici')
         fatte += 1
-        if fatte % 4 == 0:
-            salva_git(f'Geolocalizzazione: risposte OpenStreetMap fino a {pr}')
-        time.sleep(15)
-    salva_git(f'Geolocalizzazione: risposte OpenStreetMap, parte {parte + 1} di {parti}')
+        salva_git(f'Geolocalizzazione: risposte OpenStreetMap fino a {pr}', parte)
+        time.sleep(10)
+    salva_git(f'Geolocalizzazione: risposte OpenStreetMap, parte {parte + 1} di {parti}', parte)
 
 
 # --------------------------------------------------------------- abbinamento

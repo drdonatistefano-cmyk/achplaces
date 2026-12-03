@@ -1,5 +1,6 @@
 name: Geolocalizzazione dei luoghi (OpenStreetMap)
 # 3/12/2026 (Stefano 16:09: «occorre geolocalizzare tutto»): coordinate di ogni luogo per la mappa del prototipo Scorri.
+# 3/12 17:40: 2 parti, diario salvato a ogni provincia (sorgenti/data/geo-cache/_diario-N.txt), tentativi più brevi.
 # Parte da solo quando si carica il ramo claude/places-geo (programma o elenco dei luoghi cambiati): niente si pubblica,
 # i risultati tornano sul ramo. 4 parti in parallelo, una domanda a Overpass per provincia con calma; ogni parte salva e fa
 # push ogni 4 province e un secondo giro rifà solo le province mancanti. Alla fine «unisci» abbina e scrive scorri/coord.json.
@@ -8,19 +9,19 @@ on:
     branches: [claude/places-geo]
     paths: [sorgenti/geolocalizza.py, sorgenti/data/geo-luoghi.json, .github/workflows/geolocalizza.yml, sorgenti/data/geo-ancora.txt]
 permissions: { contents: write }
-concurrency: { group: geolocalizza, cancel-in-progress: false }
+concurrency: { group: geolocalizza, cancel-in-progress: true }
 jobs:
   scarica:
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    strategy: { fail-fast: false, matrix: { parte: [0, 1, 2, 3] } }
+    strategy: { fail-fast: false, matrix: { parte: [0, 1] } }
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ github.ref_name }}', fetch-depth: 1 }
       - run: |
           git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
           python3 sorgenti/prova_geolocalizza.py
-          python3 -u sorgenti/geolocalizza.py scarica ${{ matrix.parte }} 4
+          python3 -u sorgenti/geolocalizza.py scarica ${{ matrix.parte }} 2
         env: { SALVA_GIT: '1' }
   unisci:
     needs: scarica
