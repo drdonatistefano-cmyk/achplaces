@@ -182,6 +182,17 @@ async def main():
                 await new Promise(r=>setTimeout(r,400));const h=document.querySelector('#scheda:not([hidden]) h2');document.getElementById('scheda').hidden=true;return [n,h&&h.textContent]}}""")
             prova(f"aree: il tasto Scheda sui riquadri «{liv}» apre la scheda giusta", bool(t) and t[1] and (t[0] in t[1] or t[1] in t[0]), str(t))
         await pr.evaluate("SCORRI.stato.grp='p';SCORRI.stato.drill=[];SCORRI.tutto()")
+        # v17: «Qui anche · Ristoranti» porta alla città su Dinners se c'è, altrimenti alla provincia; nessun link breve («/…»)
+        await pr.evaluate("SCORRI.apriComune('bologna-bo')"); await pr.wait_for_timeout(1200)
+        h1 = await pr.evaluate("(document.querySelector('.pguide a')||{}).href")
+        await pr.evaluate("SCORRI.apriComune('dozza-bo')"); await pr.wait_for_timeout(1200)
+        h2 = await pr.evaluate("(document.querySelector('.pguide a')||{}).href")
+        din = set(json.loads((QUI / "dinners-citta.json").read_text()))
+        atteso2 = "https://achdinners.com/citta/dozza-bo/" if "dozza-bo" in din else "https://achdinners.com/provincia/bo/"
+        prova("Dinners dal comune: città o provincia", h1 == "https://achdinners.com/citta/bologna-bo/" and h2 == atteso2, f"{h1} · {h2}")
+        brevi = await pr.evaluate("[...document.querySelectorAll('a[href^=\"/\"]')].map(a=>a.getAttribute('href'))")
+        prova("nessun link breve che nell'anteprima andrebbe nel posto sbagliato", not brevi, str(brevi[:5]))
+        await pr.evaluate("SCORRI.stato.vista='elenco';SCORRI.tutto()")
         # 4. aggregatore: per ogni livello, gli stessi riquadri della guida (nome e numero), nello stesso ordine
         for zona, livelli in [("provincia-bo", "cvzra"), ("tutti", "vzra"), ("provincia-fi", "cz")]:
             for liv in livelli:
