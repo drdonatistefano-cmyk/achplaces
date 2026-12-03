@@ -52,7 +52,18 @@ prova("codice non sistemato segnalato", r["codici_scoperti"] == ["Paese: DBUnico
 prova("«da rivalutare» non entra e resta aperto", "da rivalutare" not in t and r["da_rivalutare"] == 1, str(r))
 prova("l'altro comune non cambia", t.split("@ Altro")[1] == SPEC.split("@ Altro")[1])
 prova("nessuna riga tolta", all(x in t for x in SPEC.split("\n") if x.strip()))
+open(os.path.join(d, "bozze", "g", "Nuovo (XX).txt"), "w").write("""@ Nuovo | 000003 | XX | https://www.comune.nuovo.it/ |
+lede: Un comune nuovo descritto dalla fonte.
+src: Comune di Nuovo^https://www.comune.nuovo.it/
+- Museo di Nuovo | musei/Tematici | short | i | Da verificare | Il museo del paese nuovo descritto dalla fonte con fatti veri. | Per vederlo. | Via 1, Nuovo | src=Comune, Museo^https://www.comune.nuovo.it/museo^uff ; mic=DBUnico.7
+""")
+open(os.path.join(d, "bozze", "g", "Senzafonte (XX).txt"), "w").write("@ Senzafonte | XX\n- Museo | musei/Tematici | short | i | free | Una descrizione abbastanza lunga per passare il controllo. | X. | Via | src=X^https://x.it^uff ; mic=DBUnico.8\n")
+mic.update({("Nuovo", "XX"): {"DBUnico.7"}, ("Senzafonte", "XX"): {"DBUnico.8"}})
+r3 = U.unisci(os.path.join(d, "bozze"), mic, spec_glob=os.path.join(d, "spec-*.txt"))
+t3 = open(spec).read()
+prova("comune nuovo con testata, lede e fonte: blocco creato nel file della provincia", "@ Nuovo | 000003 | XX |" in t3 and "- Museo di Nuovo" in t3.split("@ Nuovo")[1] and r3["comuni_nuovi"] == ["Nuovo (XX)"], str(r3["comuni_nuovi"]))
+prova("comune nuovo senza testata: non creato", "Senzafonte" not in t3 and "Senzafonte (XX)" in r3["senza_blocco"])
 r2 = U.unisci(os.path.join(d, "bozze"), mic, spec_glob=os.path.join(d, "spec-*.txt"))
-prova("lanciato due volte non duplica", open(spec).read().count("- Museo civico di Paese") == 1 and open(spec).read().count("scarto: DBUnico.4") == 1, str(r2))
+prova("lanciato due volte non duplica", open(spec).read().count("@ Nuovo |") == 1 and open(spec).read().count("- Museo civico di Paese") == 1 and open(spec).read().count("scarto: DBUnico.4") == 1, str(r2))
 print(f"prova unisci_mic: {sum(esiti)} su {len(esiti)} riuscite")
 sys.exit(0 if all(esiti) else 1)

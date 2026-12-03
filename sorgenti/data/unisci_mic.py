@@ -37,11 +37,18 @@ def leggi_bozza(testo):
     """(comune, prov, luoghi, gia, scarti) da una bozza."""
     comune = prov = None
     luoghi, gia, scarti = [], [], []
+    testata, extra = None, []
     for r in testo.splitlines():
         r = r.rstrip()
         if r.startswith("@ "):
             p = [x.strip() for x in r[2:].split("|")]
-            comune, prov = p[0], (p[1] if len(p) > 1 else "")
+            comune = p[0]
+            if len(p) >= 4 and re.fullmatch(r"\d{6}", p[1] or "") and p[3].startswith("https://"):
+                prov, testata = p[2], r           # comune nuovo: @ Nome | ISTAT | SIGLA | url | premi
+            else:
+                prov = p[1] if len(p) > 1 else ""
+        elif r.startswith(("lede:", "src:")):
+            extra.append(r)
         elif r.startswith("- "):
             luoghi.append(r)
         elif r.startswith("gia:"):
@@ -50,6 +57,7 @@ def leggi_bozza(testo):
         elif r.startswith("scarto:"):
             c, _, m = r[7:].partition("|")
             scarti.append((c.strip(), m.strip()))
+    leggi_bozza.testata, leggi_bozza.extra = testata, extra
     return comune, prov, luoghi, gia, scarti
 
 
@@ -101,7 +109,7 @@ def unisci(cartella, mic_per_comune, spec_glob=None, scrivi=True):
     for f, righe in testi.items():
         for n, p, a, b in blocchi(righe):
             dove[(n, p.upper())] = f
-    rap = dict(nuovi=0, gia=0, scarti=0, da_rivalutare=0, rifiutate=[], comuni=0, senza_blocco=[], codici_scoperti=[])
+    rap = dict(nuovi=0, gia=0, scarti=0, da_rivalutare=0, comuni_nuovi=[], rifiutate=[], comuni=0, senza_blocco=[], codici_scoperti=[])
     for b in sorted(glob.glob(os.path.join(cartella, "**", "*.txt"), recursive=True)):
         comune, prov, luoghi, gia, scarti = leggi_bozza(open(b, encoding="utf-8").read())
         if not comune:
@@ -110,6 +118,14 @@ def unisci(cartella, mic_per_comune, spec_glob=None, scrivi=True):
         codici = mic_per_comune.get(k, set())
         k = ALIAS.get(k, k)                       # nome del comune nella guida diverso da quello del MiC
         f = dove.get(k)
+        if not f and leggi_bozza.testata and any(x.startswith("lede:") for x in leggi_bozza.extra) \
+                and any(x.startswith("src:") and "^https://" in x for x in leggi_bozza.extra) \
+                and any(not controlla_riga(r, codici) for r in luoghi):   # almeno un luogo valido
+            f = next((ff for kk, ff in dove.items() if kk[1] == k[1]), None) or os.path.join(os.path.dirname(spec[0]) if spec else QUI, f"spec-{k[1]}.txt")
+            testi.setdefault(f, [])
+            testi[f] = (testi[f] + ([""] if testi[f] and testi[f][-1].strip() else []) + [leggi_bozza.testata] + leggi_bozza.extra)
+            dove[k] = f
+            rap["comuni_nuovi"].append(f"{comune} ({prov})")
         if not f:
             rap["senza_blocco"].append(f"{comune} ({prov})")
             continue
@@ -119,6 +135,10 @@ def unisci(cartella, mic_per_comune, spec_glob=None, scrivi=True):
         fatti = set(CODICE.findall("\n".join(blocco))) & codici      # già sistemati (anche da un giro precedente)
         nuove = []
         for r in luoghi:
+            ff = r[2:].split(" | ")
+            if len(ff) == 9 and " " in ff[3].strip():          # «i w» → «iw»
+                ff[3] = ff[3].replace(" ", "")
+                r = "- " + " | ".join(ff)
             if set(CODICE.findall(r.split("mic=", 1)[-1])) <= fatti and "mic=" in r:
                 continue
             m = controlla_riga(r, codici)
