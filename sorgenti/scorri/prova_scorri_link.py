@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Prova dei link diretti del nuovo sito (Scorri), 3/12/2026 (Stefano 20:09: «adesso c'è il nuovo sito, rivedi tutti i
+link»). Le lettere mandano a achplaces.com/scorri/#<comune> o #luogo-<id>: la pagina deve aprirsi lì, senza errori;
+un link sconosciuto apre la pagina come sempre.
+
+Uso: python3 sorgenti/scorri/prova_scorri_link.py   (legge i file dalla cartella di achplaces, nessun server)
+Esce con 0 se tutto va, 1 altrimenti.
+"""
+import asyncio
+import sys
+
+from playwright.async_api import async_playwright
+
+from prova_scorri_giro import dal_disco
+
+BASE = "http://prova.locale/scorri/index.html"
+COMUNE = "san-giovanni-in-persiceto-bo"
+
+
+async def apri(b, frammento, errori, nome):
+    pg = await b.new_page(viewport={"width": 390, "height": 844})
+    await pg.route("**/*", dal_disco)
+    pg.on("pageerror", lambda e: errori.append(f"{nome}: errore JS {e}"))
+    await pg.goto(BASE + frammento)
+    await pg.wait_for_function("window.SCORRI&&window.SCORRI.V0&&window.SCORRI.V0()", timeout=40000)
+    await pg.wait_for_timeout(2500)
+    return pg
+
+
+async def main():
+    errori = []
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        # 1. comune
+        pg = await apri(b, "#" + COMUNE, errori, "comune")
+        st = await pg.evaluate("()=>({v:SCORRI.stato.vista,c:SCORRI.stato.comAperto})")
+        if st["v"] != "luogo" or st["c"] != COMUNE:
+            errori.append(f"comune: la pagina non si apre su {COMUNE} (vista {st['v']}, comune {st['c']})")
+        testo = await pg.evaluate("()=>document.getElementById('vista').innerText")
+        if "Persiceto" not in testo:
+            errori.append("comune: il nome del comune non compare nella pagina")
+        await pg.screenshot(path="/tmp/scorri-link-comune.png")
+        # un luogo dello stesso comune, preso dai dati della pagina
+        lid = await pg.evaluate(f"()=>{{const c=SCORRI.G().COMUNI.find(x=>x.slug==='{COMUNE}');return c&&c.places.length?String(c.places[0].id):''}}")
+        nome_luogo = await pg.evaluate(f"()=>{{const c=SCORRI.G().COMUNI.find(x=>x.slug==='{COMUNE}');return c&&c.places.length?c.places[0].name:''}}")
+        await pg.close()
+        # 2. luogo
+        if not lid:
+            errori.append("luogo: nessun luogo nel comune di prova")
+        else:
+            pg = await apri(b, "#luogo-" + lid, errori, "luogo")
+            await pg.wait_for_timeout(1500)
+            vis = await pg.evaluate("()=>{const s=document.getElementById('scheda');if(!s)return false;const r=s.getBoundingClientRect();return r.height>100&&getComputedStyle(s).display!=='none'&&s.innerText.length>0}")
+            testo = await pg.evaluate("()=>{const s=document.getElementById('scheda');return s?s.innerText:''}")
+            if not vis or nome_luogo.split(":")[0].split("(")[0].strip()[:20] not in testo:
+                errori.append(f"luogo: la scheda di {lid} ({nome_luogo}) non si apre")
+            await pg.screenshot(path="/tmp/scorri-link-luogo.png")
+            await pg.close()
+        # 3. link sconosciuto: pagina normale, nessun errore
+        pg = await apri(b, "#comune-che-non-esiste-xx", errori, "sconosciuto")
+        v = await pg.evaluate("()=>SCORRI.stato.vista")
+        if v == "luogo":
+            errori.append("sconosciuto: un link sbagliato apre un comune")
+        await pg.close()
+        await b.close()
+    for e in errori:
+        print("ERRORE", e)
+    print(f"prova_scorri_link: {3 - len({e.split(':')[0] for e in errori})} su 3 riuscite")
+    return 1 if errori else 0
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+    sys.exit(asyncio.run(main()))
