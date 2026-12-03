@@ -12,7 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import prova_scorri_giro as P  # noqa: E402
 from playwright.async_api import async_playwright  # noqa: E402
 
-SOGLIE = {"primo elenco (s)": 6.0, "tocco categoria (ms)": 400, "tocco aggregatore (ms)": 500, "fotogrammi lenti (%)": 20}
+SOGLIE = {"primo elenco (s)": 6.0, "tocco categoria (ms)": 400, "tocco aggregatore (ms)": 500, "fotogrammi lenti (%)": 20, "salti del contenuto": 0}
 
 
 async def main():
@@ -55,10 +55,23 @@ async def main():
         await pg.wait_for_timeout(800)
         lenti = await pg.evaluate("""()=>new Promise(r=>{const el=document.querySelector('.pagina');let n=0,l=0,ult=performance.now(),t0=ult;
             function f(){const ora=performance.now();if(ora-ult>34)l++;n++;ult=ora;el.scrollTop+=40;if(ora-t0<4000)requestAnimationFrame(f);else r(100*l/n)}requestAnimationFrame(f)})""")
+        # v10: scorrendo giù e su (la testata sparisce e torna) il contenuto non deve saltare
+        await pg.evaluate("SCORRI.cambiaZona('provincia-bo');SCORRI.tutto()")
+        await pg.wait_for_timeout(1500)
+        await pg.mouse.move(200, 500)
+        salti = 0
+        for d in [300, 300, 300, -120, -120, -120, 300, -120]:
+            y0 = await pg.evaluate("document.querySelector('.voce:nth-of-type(3)').getBoundingClientRect().top")
+            await pg.mouse.wheel(0, d)
+            await pg.wait_for_timeout(400)
+            y1 = await pg.evaluate("document.querySelector('.voce:nth-of-type(3)').getBoundingClientRect().top")
+            sc = await pg.evaluate("document.querySelector('.pagina').scrollTop")
+            if sc > 0 and abs((y0 - y1) - d) > 2:
+                salti += 1
         nodi = await pg.evaluate("document.getElementsByTagName('*').length")
         await b.close()
     r = {"primo elenco (s)": round(primo, 2), "tocco categoria (ms)": round(cat), "tocco aggregatore (ms)": round(agg),
-         "fotogrammi lenti (%)": round(lenti, 1)}
+         "fotogrammi lenti (%)": round(lenti, 1), "salti del contenuto": salti}
     for k, v in r.items():
         print(f"{k:26s} {v:>8}   (soglia {SOGLIE[k]})")
     print(f"{'elementi nella pagina':26s} {nodi:>8}")

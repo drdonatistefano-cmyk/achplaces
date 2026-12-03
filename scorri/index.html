@@ -599,6 +599,33 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .sch .srows{margin-top:6px}
 /* sul telefono la scheda sale quasi fino in cima */
 @media (max-width:699px){#scheda>div{height:94dvh!important;max-height:94dvh!important}}
+/* ---------- v10 (3/12 11:47 «va tutto a scatti»): la pagina non cambia mai posizione né altezza ----------
+   Prima, quando la testata si nascondeva, l'elenco cambiava «top» e «bottom» con un'animazione: il telefono ricalcolava
+   tutta la pagina a ogni fotogramma e il contenuto faceva un salto. Ora l'elenco sta sempre fermo (parte già sotto la riga
+   del marchio, con uno spazio in cima grande quanto la riga) e si muovono solo testata, barra in basso e dock, con transform. */
+#vista:has(>.pagina){top:calc(var(--alto) - var(--h1,0px))!important;transition:none!important}
+#vista>.pagina::before{content:"";display:block;height:var(--h1,0px);grid-column:1/-1;flex:none}
+body.compatta header{box-shadow:none}
+/* ciò che resta attaccato in cima alla pagina (filtri attivi, titoli dei gruppi, linguette del comune) si ferma sotto la testata */
+.ptabs{top:var(--h1,0px)!important}body.compatta .ptabs{top:0!important}
+.attivi,.gruppo{top:calc(var(--h1,0px) - 8px)!important}body.compatta .attivi,body.compatta .gruppo{top:-8px!important}
+@media (max-width:1099px){
+ #vista:has(>.pagina){bottom:env(safe-area-inset-bottom)!important}
+ #vista>.pagina::after{content:"";display:block;height:var(--basso);grid-column:1/-1;flex:none}
+ .dock{transition:transform .25s ease!important}
+ body.compatta .dock{bottom:calc(var(--basso) + env(safe-area-inset-bottom) + 10px)!important;transform:translateX(-50%) translateY(calc(var(--basso) - 2px))}
+}
+/* la pagina che scorre ha il suo strato grafico: scorrere non ridisegna niente */
+#vista>.pagina{will-change:scroll-position;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+header,nav.basso,.dock{will-change:transform}
+/* Scorri a tutto schermo: la barretta di avanzamento e il suggerimento «Scorri in su» si muovevano cambiando larghezza e
+   margine (il telefono ricalcolava la pagina per 9 secondi a ogni scheda): ora solo transform */
+.barra i{width:100%!important;transform:scaleX(0);transform-origin:left center}
+.carta.viva .barra i{animation:avanza2 9s linear forwards!important}
+@keyframes avanza2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sugg{animation:su2 1.6s ease-in-out infinite!important}
+@keyframes su2{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+.sfondo{will-change:transform}
 </style>
 </head>
 <body>
@@ -1287,9 +1314,9 @@ function fotoSrc(id){var m=FOTOM[id];if(!m)return "";return "../f/"+(m.split(" "
 function fotoCol(id){var m=FOTOM[id];return m?m.split(" ")[0]:""}
 function fotoComune(c){return c&&c.istat&&Object.keys(FOTOM).length?"../f/@"+c.istat+".webp":""}
 /* ---------- stato ---------- */
-var stato={zona:"regione:emilia-romagna",vista:"elenco",grp:"p",drill:[],mt:"",tanti:24};
-try{var mem=JSON.parse(localStorage.getItem("ach-places-scorri")||"{}");if(mem.zona)stato.zona=mem.zona}catch(e){}
-function ricorda(){try{localStorage.setItem("ach-places-scorri",JSON.stringify({zona:stato.zona}))}catch(e){}}
+var stato={zona:"tutti",vista:"elenco",grp:"p",drill:[],mt:"",tanti:24};
+try{var mem=JSON.parse(localStorage.getItem("ach-places-scorri-2")||"{}");if(mem.zona)stato.zona=mem.zona}catch(e){}
+function ricorda(){try{localStorage.setItem("ach-places-scorri-2",JSON.stringify({zona:stato.zona}))}catch(e){}}
 var V0=null,PID={};
 function slugRegione(r){return G.regProvs(r).map(function(p){return "provincia-"+p.toLowerCase()}).join("+")}
 function vista0(){if(String(stato.zona).indexOf("regione:")===0)stato.zona=slugRegione(stato.zona.slice(8));V0=G.parseView(stato.zona);if(V0.slug!==stato.zona&&!V0.isProv)stato.zona=V0.slug;CUR=V0.places;window.CUR=CUR;
@@ -1309,7 +1336,7 @@ function disegnaSezioni(){
     b.style.setProperty("--cc",k?colCat(k):"#2f7a5c");
     b.innerHTML='<span class="bub">'+ico(em)+""+(k&&on?'<i class="tx" aria-hidden="true">✓</i>':"")+'</span><span class="bl">'+esc(nome)+"</span><small>"+(n?n.toLocaleString("it-IT"):"0")+"</small>";
     b.onclick=function(){if(!k){S.cat.clear();S.sub.clear()}else if(S.cat.has(k)){S.cat.delete(k);Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}else S.cat.add(k);
-      if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=24;tutto()};el.appendChild(b)}
+      if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=24;subito(b)};el.appendChild(b)}
   tab("","✨","Tutto",tot);
   FVM.forEach(function(m){tab(m.k,m.e,m.l,N.cat[m.k]||0)});
 }
@@ -1329,7 +1356,7 @@ function disegnaRighe(){
     FVM.forEach(function(m){if(!S.cat.has(m.k))return;Object.keys(m.s).forEach(function(t){var c=N.sub[m.k+"|"+t]||0;if(c||S.sub.has(m.k+"|"+t))voci.push([m.k,t,c])})})}
   else FVM.forEach(function(m){Object.keys(m.s).forEach(function(t){var c=tipiTutti(m.k,t);if(c)voci.push([m.k,t,c])})});
   voci.sort(function(a,b){return (a[1]==="Altro")-(b[1]==="Altro")||b[2]-a[2]}).forEach(function(v){var m=FVMM[v[0]];
-    chip(el,'<span class="tic" style="background:'+colCat(v[0])+'">'+ico(m.s[v[1]])+"</span>"+esc(v[1])+" <small>"+v[2].toLocaleString("it-IT")+"</small>",S.sub.has(v[0]+"|"+v[1]),function(){sceltaTipo(v[0],v[1])})});
+    chip(el,'<span class="tic" style="background:'+colCat(v[0])+'">'+ico(m.s[v[1]])+"</span>"+esc(v[1])+" <small>"+v[2].toLocaleString("it-IT")+"</small>",S.sub.has(v[0]+"|"+v[1]),function(){sceltaTipo(v[0],v[1],this)})});
 }
 /* la barra in basso: Filtri, aggregatore, Scorri */
 var LSCORRI=[];
@@ -1384,7 +1411,9 @@ var CONTA={k:null,v:null,N:null};
 function contaC(){var k=[Array.from(S.cat),Array.from(S.sub),chiaveF(),S.near?S.near.lat+","+S.near.lng:"",S.q||""].join("|");
   if(CONTA.v!==CUR||CONTA.k!==k){CONTA={k:k,v:CUR,N:contaFiltri()}}return CONTA.N}
 function chiaveF(){return [Array.from(S.price),Array.from(S.ideal),Array.from(S.time),S.near?S.near.km:""].join("/")}
-function sceltaTipo(k,t){var x=k+"|"+t;if(!S.cat.has(k))S.cat.add(k);tog(S.sub,x);if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=24;tutto()}
+function sceltaTipo(k,t,b){var x=k+"|"+t;if(!S.cat.has(k))S.cat.add(k);tog(S.sub,x);if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=24;subito(b)}
+/* il tasto toccato si accende subito (il telefono lo disegna), poi si rifà la pagina */
+function subito(b){if(b&&b.classList){b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"))}requestAnimationFrame(function(){setTimeout(tutto,0)})}
 function apriLivelli(){var f=document.getElementById("foglio"),d=f.firstElementChild;
   d.innerHTML='<div class="ftesta"><h4>Raggruppa i luoghi</h4><button class="fx" data-chiudi aria-label="Chiudi">✕ Chiudi</button></div><div class="fcorpo">'+LVv().slice().reverse().map(function(g){var x=NOMI_LV[g];
     return '<button class="zvoce'+(g===stato.grp?" on":"")+'" data-g="'+g+'">'+x[0]+" "+x[1]+"<small>"+({p:"una scheda per luogo",c:"un riquadro per comune",v:"un riquadro per provincia",z:"le zone tradizionali (Langhe, Chianti…)",r:"un riquadro per regione",a:"Nord, Centro, Sud e Isole"})[g]+"</small></button>"}).join("")+"</div>";
@@ -1880,9 +1909,12 @@ function vistaCerca(){
 }
 /* ---------- tutto insieme ---------- */
 function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="comuni"))})}
+/* v10: prima l'elenco (ciò che si guarda), le due righe in alto con i loro conteggi subito dopo, nel fotogramma seguente */
+var TESTATE=0;function testate(){if(TESTATE){cancelAnimationFrame(TESTATE);TESTATE=0}disegnaSezioni();disegnaRighe()}
 function tutto(){
   document.getElementById("zonan").textContent=V0.name;
-  compatta(false);SC_EL=null;ricordaPasso();disegnaSezioni();disegnaRighe();segnaBasso();disegnaDock();
+  compatta(false);SC_EL=null;ricordaPasso();segnaBasso();disegnaDock();
+  if(TESTATE)cancelAnimationFrame(TESTATE);TESTATE=requestAnimationFrame(function(){TESTATE=0;setTimeout(testate,0)});
   document.body.classList.toggle("inluogo",stato.vista==="luogo");
   if(stato.vista!=="cerca"&&S.q){S.q=""}
   if(stato.vista==="luogo")return vistaComune();
@@ -1909,7 +1941,7 @@ function altezzaTestata(){document.documentElement.style.setProperty("--alto",do
 window.addEventListener("resize",altezzaTestata);new ResizeObserver(altezzaTestata).observe(document.querySelector("header"));
 contaSalvati();
 /* per le prove (prova_scorri.py): lo stato e i conteggi, senza cambiare niente */
-window.SCORRI={apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:cambiaZona,tutto:tutto};
+window.SCORRI_T=true;window.SCORRI={apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},tutto:function(){tutto();testate()}};
 carica().then(function(){vista0();tutto();altezzaTestata();/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
 })();
