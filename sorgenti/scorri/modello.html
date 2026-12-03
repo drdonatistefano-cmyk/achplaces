@@ -626,6 +626,12 @@ header,nav.basso,.dock{will-change:transform}
 .sugg{animation:su2 1.6s ease-in-out infinite!important}
 @keyframes su2{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
 .sfondo{will-change:transform}
+/* v11: riconoscimenti in prima fila */
+#sezioni .ricsep{flex:none;align-self:stretch;display:flex;align-items:flex-start;padding:4px 2px 0 8px;margin-left:4px;border-left:1px dashed var(--line)}
+#sezioni .ricsep b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:800}
+#sezioni button.ric .bub{box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--cc) 35%,transparent)}
+#sezioni button.ric.on .bub{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--cc)}
+.pill.ricp{background:color-mix(in srgb,var(--cc) 12%,#fff)!important;color:color-mix(in srgb,var(--cc) 80%,#000)!important;font-weight:750}
 </style>
 </head>
 <body>
@@ -661,7 +667,7 @@ header,nav.basso,.dock{will-change:transform}
 "use strict";
 /* ---------- piccoli aiuti ---------- */
 /* icone bianche: le emoji che da sole verrebbero un quadrato bianco hanno un disegno al tratto apposta */
-var ICOSVG={"✝️":'<path d="M12 3v18M6.5 8.5h11"/>',"🧱":'<path d="M3 6h18v12H3zM3 12h18M9 6v6M15 12v6"/>',"🏙️":'<path d="M3 21V11h5v10M8 21V5h7v16M15 21v-8h6v8M2 21h20"/>',
+var ICOSVG={"🌍":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',"🛡️":'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',"🏘️":'<path d="M2 20h20M4 20v-8l5-4 5 4v8M14 20v-6l4-3 3 3v6M8 20v-4h2v4"/>',"🟠":'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/>',"✝️":'<path d="M12 3v18M6.5 8.5h11"/>',"🧱":'<path d="M3 6h18v12H3zM3 12h18M9 6v6M15 12v6"/>',"🏙️":'<path d="M3 21V11h5v10M8 21V5h7v16M15 21v-8h6v8M2 21h20"/>',
  "🌉":'<path d="M2 17h20M4 17c2-6 14-6 16 0M7 17v-3M12 17v-4M17 17v-3"/>',"🕎":'<path d="M12 4v16M8 20h8M4 7c0 7 16 7 16 0M8 7c0 4 8 4 8 0"/>',
  "🖼️":'<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.4"/>',
  "🏞️":'<path d="m3 14 5-6 4 4 3-3 6 5M2 19c3-2 5 2 8 0s5 2 8 0 2 0 4 0"/>',"🌄":'<path d="M2 19h20M3 19l6-8 4 5 3-3 5 6"/><circle cx="17" cy="7" r="2"/>',
@@ -744,7 +750,18 @@ function disegnaSezioni(){
       if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=24;subito(b)};el.appendChild(b)}
   tab("","✨","Tutto",tot);
   FVM.forEach(function(m){tab(m.k,m.e,m.l,N.cat[m.k]||0)});
+  /* v11 (Stefano 3/12 15:29: «FAI e UNESCO sono due cose fondamentali, e anche i bei borghi, bandiere arancioni»):
+     i quattro riconoscimenti in prima fila, dopo le categorie. Sono gli stessi filtri «Ideale per» della guida (S.ideal),
+     quindi i numeri sono quelli della guida; Borghi e Arancione si vedono solo dove ci sono. */
+  var sep=document.createElement("span");sep.className="ricsep";sep.innerHTML="<b>Riconoscimenti</b>";el.appendChild(sep);
+  RICONOSCIMENTI.forEach(function(r){var n=N.ideal[r[0]]||0,on=S.ideal.has(r[0]);
+    if(!n&&!on&&(r[0]==="borghi"||r[0]==="arancione"))return;
+    var b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-pressed",on);b.className="ric"+(on?" on":"");b.dataset.ric=r[0];
+    b.style.setProperty("--cc",r[3]);
+    b.innerHTML='<span class="bub">'+ico(r[1])+(on?'<i class="tx" aria-hidden="true">✓</i>':"")+'</span><span class="bl">'+esc(r[2])+"</span><small>"+n.toLocaleString("it-IT")+"</small>";
+    b.onclick=function(){tog(S.ideal,r[0]);if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=24;subito(b)};el.appendChild(b)});
 }
+var RICONOSCIMENTI=[["unesco","🌍","UNESCO","#1f5fa8"],["fai","🛡️","FAI","#b3261e"],["borghi","🏘️","Borghi più belli","#8a5a2b"],["arancione","🟠","Bandiera arancione","#e8710a"]];
 /* aggregatore della guida («− Luoghi +»): gli stessi livelli, nello stesso ordine (aggpm-js: a r z v c p) */
 var LV=["a","r","z","v","c","p"],NOMI_LV={a:["🇮🇹","Nord-Sud"],r:["🧭","Regioni"],z:["🍇","Zone"],v:["🗺️","Province"],c:["🏘️","Comuni"],p:["📍","Luoghi"]};
 /* in una regione «Regioni» e «Nord-Sud» avrebbero un riquadro solo; in una provincia anche «Province»; in un comune solo «Luoghi» */
@@ -945,9 +962,13 @@ function tempoDi(p){var t=TIME.find(function(x){return x[0]===p.t});return p.dur
 function bigliettoDi(p){return p.ticketUrl||p.t1||p.tq||p.gy||""}
 function sitoDi(p){return p.official||p.hoursUrl||""}
 function comuneDi(p){return G.COMUNI.find(function(c){return c.slug===p.comSlug})||{}}
+/* i riconoscimenti sulle schede: UNESCO e FAI del luogo, Borgo più bello e Bandiera arancione del comune */
+function ricPill(p){var a=(p.aw||[]);return (p.unesco?'<span class="pill ricp" style="--cc:#1f5fa8">🌍 UNESCO</span>':"")+(p.fai?'<span class="pill ricp" style="--cc:#b3261e">🛡️ FAI</span>':"")+
+  (a.indexOf("borghi")>=0?'<span class="pill ricp" style="--cc:#8a5a2b">🏘️ Borgo più bello</span>':"")+(a.indexOf("arancione")>=0?'<span class="pill ricp" style="--cc:#e8710a">🟠 Bandiera arancione</span>':"")}
 function pillDi(p){var a=[],pr=prezzoDi(p);a.push('<span class="pill '+pr.cl+'">'+(p.free===true?"🆓 ":"🎟️ ")+esc(pr.t)+"</span>");
   if(p.card)a.push('<span class="pill blu">💳 Gratis con Card</span>');
-  if(p.unesco)a.push('<span class="pill">🌍 UNESCO</span>');if(p.fai)a.push('<span class="pill">🛡️ FAI</span>');
+  if(p.unesco)a.push('<span class="pill ricp" style="--cc:#1f5fa8">🌍 UNESCO</span>');if(p.fai)a.push('<span class="pill ricp" style="--cc:#b3261e">🛡️ FAI</span>');
+  if((p.aw||[]).indexOf("borghi")>=0)a.push('<span class="pill ricp" style="--cc:#8a5a2b">🏘️ Borgo più bello</span>');if((p.aw||[]).indexOf("arancione")>=0)a.push('<span class="pill ricp" style="--cc:#e8710a">🟠 Bandiera arancione</span>');
   if(p.indoor)a.push('<span class="pill">☔ Al coperto</span>');if(p.view)a.push('<span class="pill">🌅 Panorama</span>');
   var t=tempoDi(p);if(t)a.push('<span class="pill grigio">⏱ '+esc(t)+"</span>");
   if(p.status&&p.status!=="ok")a.push('<span class="pill arancio">⚠️ '+(p.status==="closed"?"Chiuso":"Avviso")+"</span>");
@@ -962,7 +983,7 @@ function voce(p,i){
       '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>'+
       '<div class="vsu"><h4>'+esc(p.name)+'</h4><div class="vl">📍 '+esc(p.com)+(cm.prov&&cm.provName!==p.com?" · "+esc(cm.prov):"")+(S.near?" · "+fmtKm(distOf(p,S.near))+" km":"")+' <span class="entra">›</span></div></div></div>'+
     '<div class="corpo">'+(p.desc?'<p class="vd">'+esc(p.desc)+"</p>":'<p class="vd attesa" data-desc="'+esc(p.id)+'">…</p>')+
-      '<div class="pills"><span class="pill '+pr.cl+'">'+(p.free===true?"🆓 Gratis":p.free===false?"🎟️ A pagamento":"🎟️ Da verificare")+"</span>"+(p.unesco?'<span class="pill">🌍 UNESCO</span>':"")+(t?'<span class="pill grigio">⏱ '+esc(t)+"</span>":"")+"</div>"+
+      '<div class="pills"><span class="pill '+pr.cl+'">'+(p.free===true?"🆓 Gratis":p.free===false?"🎟️ A pagamento":"🎟️ Da verificare")+"</span>"+ricPill(p)+(t?'<span class="pill grigio">⏱ '+esc(t)+"</span>":"")+"</div>"+
       '<div class="vazioni"><button class="va invia" aria-label="Invia">'+IC2.invia+'</button><button class="va suMappa" aria-label="Mappa">'+IC2.mappa+"</button>"+
       (b?'<a class="va tk" href="'+esc(b)+'" target="_blank" rel="noopener sponsored" aria-label="Biglietti" title="Biglietti">'+IC2.biglietti+"</a>":s?'<a class="va" href="'+esc(s)+'" target="_blank" rel="noopener" aria-label="Sito ufficiale" title="Sito ufficiale">'+IC2.sito+"</a>":"")+
       '<button class="va apri" aria-label="Apri la scheda completa di '+esc(p.name)+'">Apri ›</button></div>'+
@@ -985,7 +1006,7 @@ function carta(p){
        (p.price&&p.price!==pr.t?'<div class="visN">'+esc(p.price.length>90?p.price.slice(0,88)+"…":p.price)+"</div>":"")+
        (p.statusNote?'<div class="visN">⚠️ '+esc(p.statusNote)+"</div>":"")+"</div></div>"+
      '<button class="luogoS vaiComune"><span class="lIc">🏘️</span><span class="lT"><span class="lS1">'+esc(p.com)+'</span><span class="lS2">'+esc([cm.provKind==="Città metropolitana"?"Città metropolitana di "+cm.provName:"Provincia di "+cm.provName,G.REGN(cm.regione)].join(" · "))+'</span></span><span class="lEntra">Entra ›</span></button>'+
-     (p.card?'<span class="prezzoS">💳 Gratis con '+esc(cm.cardName||"la Card")+"</span>":"")+(p.unesco?'<span class="prezzoS">🌍 UNESCO</span>':"")+
+     (p.card?'<span class="prezzoS">💳 Gratis con '+esc(cm.cardName||"la Card")+"</span>":"")+(p.unesco?'<span class="prezzoS">🌍 UNESCO</span>':"")+(p.fai?'<span class="prezzoS">🛡️ FAI</span>':"")+((p.aw||[]).indexOf("borghi")>=0?'<span class="prezzoS">🏘️ Borgo più bello</span>':"")+((p.aw||[]).indexOf("arancione")>=0?'<span class="prezzoS">🟠 Bandiera arancione</span>':"")+
      '<div class="descrS" data-why="'+esc(p.id)+'">'+testoScorri(p)+"</div>"+
    "</div>"+
    '<div class="rotaia">'+
@@ -1260,6 +1281,9 @@ function vistaComuni(){
 /* ---------- Mappa: ferma quando si cambia un filtro; segmenti Tutti · Gratis · Al coperto · Vicino a me ---------- */
 var carta_=null,strato=null,mappaZona=null,fuoco=null;
 function mostraSuMappa(p){chiudiScorri();fuoco=p;stato.vista="mappa";segnaBasso();vistaMappa()}
+var COORD=null;
+/* il punto sulla mappa: coordinate proprie del luogo se le abbiamo, altrimenti il centro del comune (come nella guida) */
+function ptM(p){var c=COORD&&COORD[p.id];return c?[c[0],c[1],true]:ptOf(p)}
 var SEG=[["","Tutti",function(){return true}],["free","🆓 Gratis",function(p){return p.free===true}],["rain","☔ Al coperto",function(p){return !!p.indoor}],["unesco","🌍 UNESCO",function(p){return !!p.unesco}]];
 function vistaMappa(){
   var V=document.getElementById("vista");
@@ -1269,10 +1293,14 @@ function vistaMappa(){
   /* la libreria della mappa (144 KB) si carica solo la prima volta che si apre la mappa */
   if(!window.L){if(!window.__mappaP)window.__mappaP=new Promise(function(ok){var sc=document.createElement("script");sc.src="../lib/mappa/leaflet.js";sc.onload=ok;sc.onerror=ok;document.head.appendChild(sc)});
     window.__mappaP.then(function(){if(!window.L){V.innerHTML='<div class="pagina"><p>La mappa non si è caricata.</p></div>';return}if(stato.vista==="mappa")vistaMappa()});return}
+  /* v11: le coordinate dei singoli luoghi (scorri/coord.json, da OpenStreetMap, Wikidata e Wikipedia) arrivano con la mappa */
+  if(!COORD){if(!window.__coordP)window.__coordP=fetch("coord.json").then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(d){COORD=d});
+    window.__coordP.then(function(){if(stato.vista==="mappa"){carta_=null;vistaMappa()}});return}
   carta_=L.map("carta",{zoomControl:false,preferCanvas:true}).setView([42.5,12.5],6);mappaZona=stato.zona;
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(carta_);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · luoghi: OpenStreetMap, Wikidata, Wikipedia"}).addTo(carta_);
   strato=L.layerGroup().addTo(carta_);
-  carta_.on("popupopen",function(e){var b=e.popup.getElement().querySelector("button[data-c]");if(b)b.onclick=function(){apriComune(b.dataset.c)}});
+  carta_.on("popupopen",function(e){var b=e.popup.getElement().querySelector("button[data-c]");if(b)b.onclick=function(){apriComune(b.dataset.c)};
+    var a=e.popup.getElement().querySelector("button[data-p]");if(a)a.onclick=function(){var p=PID[a.dataset.p];if(p)apriScheda(p,[p])}});
   document.getElementById("vicino").onclick=function(){
     if(!navigator.geolocation)return avviso("Questo dispositivo non dà la posizione.");
     navigator.geolocation.getCurrentPosition(function(p){var q=[p.coords.latitude,p.coords.longitude];
@@ -1289,11 +1317,11 @@ function disegnaPunti(centra){
   var seg=SEG.find(function(s){return s[0]===stato.mt})||SEG[0],l=tutti.filter(seg[2]),per={},punti=[];
   strato.clearLayers();
   /* i luoghi senza coordinate proprie stanno sul punto del comune (come nella guida: ptOf) */
-  l.forEach(function(p){var q=ptOf(p);if(!q)return;var k=q[2]?p.id:"c:"+p.comSlug;(per[k]=per[k]||{q:q,l:[]}).l.push(p)});
+  l.forEach(function(p){var q=ptM(p);if(!q)return;var k=q[2]?p.id:"c:"+p.comSlug;(per[k]=per[k]||{q:q,l:[]}).l.push(p)});
   Object.keys(per).forEach(function(k){var g=per[k],p=g.l[0],uno=g.q[2],col=colCat(FVG(p)[0]);
     var m=L.circleMarker([g.q[0],g.q[1]],{radius:uno?8:Math.min(18,6+Math.sqrt(g.l.length)*2),weight:2,color:"#fff",fillColor:uno?col:"#3a6a48",fillOpacity:.92}).addTo(strato);
     m.bindPopup("<b>"+esc(uno?p.name:p.com)+"</b><br>"+(uno?esc(p.com):g.l.length+(g.l.length===1?" luogo":" luoghi"))+"<br>"+
-      (uno?"":g.l.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+"<br>")+'<button data-c="'+esc(p.comSlug)+'">Entra nel comune ›</button>');punti.push([g.q[0],g.q[1]])});
+      (uno?"":g.l.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+"<br>")+(uno?'<button data-p="'+esc(p.id)+'">Apri la scheda ›</button> ':"")+'<button data-c="'+esc(p.comSlug)+'">Entra nel comune ›</button>');punti.push([g.q[0],g.q[1]])});
   if((centra||f)&&punti.length)carta_.fitBounds(punti,{padding:[40,40],maxZoom:f?15:13});
   if(f&&punti.length===1)setTimeout(function(){strato.eachLayer(function(x){if(x.openPopup)x.openPopup()})},300);
   if(!punti.length)avviso("Nessun luogo sulla mappa con questi filtri.");
@@ -1346,7 +1374,7 @@ function altezzaTestata(){document.documentElement.style.setProperty("--alto",do
 window.addEventListener("resize",altezzaTestata);new ResizeObserver(altezzaTestata).observe(document.querySelector("header"));
 contaSalvati();
 /* per le prove (prova_scorri.py): lo stato e i conteggi, senza cambiare niente */
-window.SCORRI_T=true;window.SCORRI={apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},tutto:function(){tutto();testate()}};
+window.SCORRI_T=true;window.SCORRI={apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
 carica().then(function(){vista0();tutto();altezzaTestata();/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
 })();
