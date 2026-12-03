@@ -193,6 +193,16 @@ async def main():
         brevi = await pr.evaluate("[...document.querySelectorAll('a[href^=\"/\"]')].map(a=>a.getAttribute('href'))")
         prova("nessun link breve che nell'anteprima andrebbe nel posto sbagliato", not brevi, str(brevi[:5]))
         await pr.evaluate("SCORRI.stato.vista='elenco';SCORRI.tutto()")
+        # v19: la mappa si allarga a tutto schermo lasciando il filtro e «Vicino a me», e torna normale
+        await pr.evaluate("SCORRI.stato.vista='mappa';SCORRI.tutto()")
+        await pr.wait_for_function("document.getElementById('mgrande')", timeout=30000)
+        await pr.click("#mgrande"); await pr.wait_for_timeout(400)
+        mg = await pr.evaluate("""(()=>{const c=document.getElementById('carta').getBoundingClientRect();return [Math.round(c.width)===innerWidth&&Math.round(c.height)===innerHeight,
+            getComputedStyle(document.querySelector('header')).display,!!document.querySelector('#mfil')&&!document.querySelector('#mseg'),getComputedStyle(document.getElementById('vicino')).display]})()""")
+        prova("mappa grande: tutto schermo, via la testata, restano filtro e Vicino a me", mg[0] and mg[1] == "none" and mg[2] and mg[3] != "none", str(mg))
+        await pr.click("#mgrande"); await pr.wait_for_timeout(300)
+        prova("mappa grande: si torna alla vista normale", await pr.evaluate("!document.body.classList.contains('mappagrande')"))
+        await pr.evaluate("SCORRI.stato.vista='elenco';SCORRI.tutto()")
         # 4. aggregatore: per ogni livello, gli stessi riquadri della guida (nome e numero), nello stesso ordine
         for zona, livelli in [("provincia-bo", "cvzra"), ("tutti", "vzra"), ("provincia-fi", "cz")]:
             for liv in livelli:
