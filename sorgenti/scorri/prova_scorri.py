@@ -9,7 +9,7 @@
 
 Il browser legge i file dalla cartella di achplaces (nessun server). Uso: python3 sorgenti/scorri/prova_scorri.py
 """
-import asyncio
+import json, asyncio
 import mimetypes
 import pathlib
 import re
@@ -142,7 +142,30 @@ async def main():
                     if campo == "cat":
                         somma += mio
             prova(f"{zona}: «Tutto» = somma delle categorie", n["tab"] == somma == n["tot"], f"linguetta {n['tab']}, somma {somma}, elenco {n['tot']}")
+            # v11: i riconoscimenti in prima fila mostrano gli stessi numeri del filtro «Ideale per» della guida
+            ric = await pr.evaluate("()=>{SCORRI.tutto();return Object.fromEntries([...document.querySelectorAll('#sezioni .ric')].map(b=>[b.dataset.ric,+b.querySelector('small').textContent.replace(/\\./g,'')]))}")
+            for k, v in ric.items():
+                prova(f"{zona}: riconoscimento {k}", v == n["N"]["ideal"].get(k, 0), f"bolla {v}, filtro {n['N']['ideal'].get(k, 0)}")
+            prova(f"{zona}: UNESCO e FAI sempre in prima fila", "unesco" in ric and "fai" in ric, str(ric))
             print(f"  {zona:28s} guida «{g['kick'].replace('Ach' + chr(39) + 's Places Guide · ', '')}» · prototipo «{n['nome']}»: {n['tot']} luoghi")
+        # v11: le coordinate dei singoli luoghi (scorri/coord.json) appartengono a luoghi veri e cadono vicino al loro comune
+        co = json.loads((RADICE / "scorri" / "coord.json").read_text())
+        lont = await pr.evaluate("""(co)=>{const G=SCORRI.G(),P={};G.COMUNI.forEach(c=>c.places.forEach(p=>P[p.id]=p));let ignoti=0,lontani=[];
+            const km=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])*r/2),y=(b[0]-a[0])*r;return 6371*Math.hypot(x,y)};
+            for(const [id,q] of Object.entries(co)){const p=P[id];if(!p){ignoti++;continue}if(p.clat!=null&&km(q,[p.clat,p.clng])>36)lontani.push(id)}return {ignoti,lontani:lontani.slice(0,5),n:lontani.length}}""", co)
+        prova("coordinate: tutte di luoghi della guida", lont["ignoti"] == 0, str(lont))
+        prova("coordinate: tutte entro 35 km dal comune", lont["n"] == 0, str(lont))
+        # v11: la mappa di un comune mostra i luoghi distribuiti (un punto per luogo con coordinate), non un punto solo
+        per_com = {}
+        for pid in co:
+            per_com[pid.split("--")[0]] = per_com.get(pid.split("--")[0], 0) + 1
+        if per_com:
+            slug = max(per_com, key=per_com.get)
+            await pr.evaluate(f"SCORRI.mappaComune({slug!r})")
+            await pr.wait_for_function("SCORRI.punti()>0", timeout=30000)
+            np = await pr.evaluate("SCORRI.punti()")
+            prova(f"mappa del comune {slug}: luoghi distribuiti", np >= min(per_com[slug], 5), f"{np} punti, {per_com[slug]} luoghi con coordinate")
+            await pr.evaluate("SCORRI.stato.vista='elenco';SCORRI.tutto()")
         # 4. aggregatore: per ogni livello, gli stessi riquadri della guida (nome e numero), nello stesso ordine
         for zona, livelli in [("provincia-bo", "cvzra"), ("tutti", "vzra"), ("provincia-fi", "cz")]:
             for liv in livelli:
