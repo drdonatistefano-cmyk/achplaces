@@ -175,7 +175,9 @@ body.inluogo #sezioni,body.inluogo #filtri{display:none}
 .luogo b{font-family:var(--serif);font-size:16px;display:block}
 .luogo span{font-size:12.5px;color:var(--mute)}
 .luogo em{margin-left:auto;font-style:normal;font-weight:800;color:#fff;background:var(--terra);border-radius:999px;min-width:28px;text-align:center;padding:3px 8px;font-size:13px}
-#carta{position:absolute;inset:0}
+#carta{position:absolute;inset:0;background:#f2efe9}
+.leaflet-container .leaflet-control-attribution{font-size:9px;line-height:1.3;padding:0 5px;background:rgba(255,255,255,.55);color:#555}
+.leaflet-control-attribution a{color:#555}
 .mseg{position:absolute;z-index:500;left:10px;right:10px;top:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .mtm{flex:none;background:#fff;color:var(--ink);font-weight:700;font-size:14px;border-radius:999px;padding:8px 13px;box-shadow:0 3px 12px rgba(0,0,0,.18);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .mtm small{color:var(--mute);font-weight:600}.mtm.on{background:var(--terra);color:#fff}.mtm.on small{color:rgba(255,255,255,.8)}
@@ -2219,9 +2221,14 @@ function vistaMappa(){
   if(!COORD){if(!window.__coordP)window.__coordP=fetch("coord.json").then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(d){COORD=d});
     attesa(true,"Metto i luoghi sulla mappa…");
     window.__coordP.then(function(){attesa(false);if(stato.vista==="mappa"){carta_=null;vistaMappa()}});return}
-  carta_=L.map("carta",{zoomControl:false,preferCanvas:true}).setView([42.5,12.5],6);mappaZona=stato.zona;
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · luoghi: OpenStreetMap, Wikidata, Wikipedia"}).addTo(carta_);
-  strato=L.layerGroup().addTo(carta_);
+  /* v21 (Stefano 3/12 19:37 «lento, restano videate e banner quando ti sposti»): i punti si disegnano anche un po' fuori
+     dallo schermo (padding), le immagini della mappa si chiedono MENTRE il dito si muove (updateWhenIdle:false; sul telefono
+     Leaflet le chiedeva solo a dito fermo, da qui i riquadri grigi) e se ne tengono di più attorno (keepBuffer); i crediti
+     stanno su una riga piccola; sotto le immagini che arrivano c'è il colore della carta, non il grigio */
+  carta_=L.map("carta",{zoomControl:false,preferCanvas:true,renderer:L.canvas({padding:.6})}).setView([42.5,12.5],6);mappaZona=stato.zona;
+  carta_.attributionControl.setPrefix(false);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,keepBuffer:6,updateWhenIdle:false,updateWhenZooming:false,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(carta_);
+  strato=L.layerGroup().addTo(carta_);VIS={liv:-1,k:{}};
   carta_.on("moveend",function(){clearTimeout(MPT);MPT=setTimeout(disegnaVisibili,60)});
   carta_.on("popupopen",function(e){var b=e.popup.getElement().querySelector("button[data-c]");if(b)b.onclick=function(){apriComune(b.dataset.c)};
     var a=e.popup.getElement().querySelector("button[data-p]");if(a)a.onclick=function(){var p=PID[a.dataset.p];if(p)apriScheda(p,[p])}});
@@ -2250,7 +2257,7 @@ function disegnaPunti(centra){
     var rr=infoCom(p).regione,e=rg[rr]||(rg[rr]={n:0,la:0,lo:0});e.n++;e.la+=q[0];e.lo+=q[1];
     var c=cm[p.comSlug]||(cm[p.comSlug]={n:0,la:0,lo:0,p:p,l:[]});c.n++;c.la+=q[0];c.lo+=q[1];c.l.push(p);
     if(q[2])uno.push([q[0],q[1],p]);else (cm[p.comSlug].senza=cm[p.comSlug].senza||[]).push(p)});
-  MP={l:l,rg:rg,pv:pv,cm:cm,uno:uno,fuoco:!!f};
+  MP={l:l,rg:rg,pv:pv,cm:cm,uno:uno,fuoco:!!f};strato.clearLayers();VIS={liv:-1,k:{}};
   if((centra||f)&&punti.length)carta_.fitBounds(punti,{padding:[40,40],maxZoom:f?15:13});
   disegnaVisibili();
   if(f&&f.id&&uno.length===1)setTimeout(function(){strato.eachLayer(function(x){if(x.openPopup)x.openPopup()})},300);
@@ -2261,26 +2268,36 @@ function mappaGrande(on){document.body.classList.toggle("mappagrande",!!on);var 
   if(b){b.setAttribute("aria-label",on?"Riduci la mappa":"Allarga la mappa");b.innerHTML='<svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true">'+(on?'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>':'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>')+"</svg>"}
   if(carta_)setTimeout(function(){carta_.invalidateSize();disegnaVisibili()},60)}
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("mappagrande"))mappaGrande(false)});
+/* v21: si toglie solo ciò che esce dallo schermo e si aggiunge solo ciò che entra: i cerchi già visibili restano fermi
+   (prima a ogni spostamento si cancellava e ridisegnava tutto, e numeri e cerchi lampeggiavano) */
+var VIS={liv:-1,k:{}};
 function disegnaVisibili(){
-  if(!carta_||!strato)return;strato.clearLayers();
-  var z=carta_.getZoom(),B=carta_.getBounds().pad(.25),dentro=function(la,lo){return B.contains([la,lo])};
+  if(!carta_||!strato)return;
+  var z=carta_.getZoom(),B=carta_.getBounds().pad(.35),dentro=function(la,lo){return B.contains([la,lo])};
   var livello=MP.fuoco?3:(z<=6?0:z<8?1:z<11?2:3);
-  /* da lontanissimo un cerchio per regione (le province si accavallerebbero) */
-  if(livello===0){Object.keys(MP.rg).forEach(function(k){var a=MP.rg[k],la=a.la/a.n,lo=a.lo/a.n;
-      L.circleMarker([la,lo],{radius:Math.min(19,8+Math.sqrt(a.n)*.28),weight:2,color:"#fff",fillColor:"#3a6a48",fillOpacity:.88}).addTo(strato)
-       .bindTooltip(String(a.n),{permanent:true,direction:"center",className:"mnum"}).on("click",function(){carta_.setView([la,lo],8)})});return}
-  if(livello===1){Object.keys(MP.pv).forEach(function(k){var a=MP.pv[k],la=a.la/a.n,lo=a.lo/a.n;if(!dentro(la,lo))return;
-      L.circleMarker([la,lo],{radius:z<=6?Math.min(13,6+Math.sqrt(a.n)*.4):Math.min(17,7+Math.sqrt(a.n)*.6),weight:2,color:"#fff",fillColor:"#3a6a48",fillOpacity:.88}).addTo(strato)
-       .bindTooltip(String(a.n),{permanent:true,direction:"center",className:"mnum"}).on("click",function(){carta_.setView([la,lo],Math.max(z+2,9))})});return}
-  if(livello===2){Object.keys(MP.cm).forEach(function(k){var c=MP.cm[k],la=c.la/c.n,lo=c.lo/c.n;if(!dentro(la,lo))return;
-      L.circleMarker([la,lo],{radius:Math.min(18,5+Math.sqrt(c.n)*1.8),weight:2,color:"#fff",fillColor:"#3a6a48",fillOpacity:.9}).addTo(strato)
-       .bindPopup("<b>"+esc(c.p.com)+"</b><br>"+c.n+(c.n===1?" luogo":" luoghi")+"<br>"+c.l.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+'<br><button data-c="'+esc(k)+'">Entra nel comune ›</button>')});return}
-  /* da vicino: ogni luogo col suo punto, e quelli senza punto proprio raccolti sul comune */
-  MP.uno.forEach(function(u){if(!dentro(u[0],u[1]))return;
-    L.circleMarker([u[0],u[1]],{radius:8,weight:2,color:"#fff",fillColor:colCat(FVG(u[2])[0]),fillOpacity:.95}).addTo(strato).bindPopup(popLuogo(u[2]))});
-  Object.keys(MP.cm).forEach(function(k){var c=MP.cm[k];if(!c.senza)return;var q=ptOf(c.senza[0]);if(!q||!dentro(q[0],q[1]))return;
-    L.circleMarker([q[0],q[1]],{radius:Math.min(16,6+Math.sqrt(c.senza.length)*2),weight:2,color:"#fff",fillColor:"#3a6a48",fillOpacity:.9,dashArray:"3 3"}).addTo(strato)
-     .bindPopup("<b>"+esc(c.p.com)+"</b><br>"+c.senza.length+(c.senza.length===1?" luogo":" luoghi")+" senza punto preciso<br>"+c.senza.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+'<br><button data-c="'+esc(k)+'">Entra nel comune ›</button>')});
+  if(VIS.liv!==livello||(livello===1&&VIS.z!==(z<=6))){strato.clearLayers();VIS={liv:livello,k:{},z:z<=6}}
+  var voglio={};
+  function metti(k,la,lo,fai){if(!dentro(la,lo))return;voglio[k]=1;if(!VIS.k[k]){var x=fai();x.addTo(strato);VIS.k[k]=x}}
+  if(livello===0)Object.keys(MP.rg).forEach(function(k){var a=MP.rg[k],la=a.la/a.n,lo=a.lo/a.n;
+      voglio[k]=1;if(VIS.k[k])return;
+      VIS.k[k]=L.circleMarker([la,lo],{radius:Math.min(19,8+Math.sqrt(a.n)*.28),weight:2,color:"#fff",fillColor:"#3a6a48",fillOpacity:.88}).addTo(strato)
+       .bindTooltip(String(a.n),{permanent:true,direction:"center",className:"mnum"}).on("click",function(){carta_.setView([la,lo],8)})});
+  if(livello===1)Object.keys(MP.pv).forEach(function(k){var a=MP.pv[k],la=a.la/a.n,lo=a.lo/a.n;
+      metti(k,la,lo,function(){return L.circleMarker([la,lo],{radius:z<=6?Math.min(13,6+Math.sqrt(a.n)*.4):Math.min(17,7+Math.sqrt(a.n)*.6),weight:2,color:"#fff",fillColor:"#3a6a48",fillOpacity:.88})
+       .bindTooltip(String(a.n),{permanent:true,direction:"center",className:"mnum"}).on("click",function(){carta_.setView([la,lo],Math.max(carta_.getZoom()+2,9))})})});
+  if(livello===2)Object.keys(MP.cm).forEach(function(k){var c=MP.cm[k],la=c.la/c.n,lo=c.lo/c.n;
+      metti(k,la,lo,function(){return L.circleMarker([la,lo],{radius:Math.min(18,5+Math.sqrt(c.n)*1.8),weight:2,color:"#fff",fillColor:"#3a6a48",fillOpacity:.9})
+       .bindPopup("<b>"+esc(c.p.com)+"</b><br>"+c.n+(c.n===1?" luogo":" luoghi")+"<br>"+c.l.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+'<br><button data-c="'+esc(k)+'">Entra nel comune ›</button>')})});
+  if(livello===3){
+    /* da vicino: ogni luogo col suo punto, e quelli senza punto proprio raccolti sul comune */
+    MP.uno.forEach(function(u){metti("p:"+u[2].id,u[0],u[1],function(){
+      return L.circleMarker([u[0],u[1]],{radius:8,weight:2,color:"#fff",fillColor:colCat(FVG(u[2])[0]),fillOpacity:.95}).bindPopup(popLuogo(u[2]))})});
+    Object.keys(MP.cm).forEach(function(k){var c=MP.cm[k];if(!c.senza)return;var q=ptOf(c.senza[0]);if(!q)return;
+      metti("c:"+k,q[0],q[1],function(){return L.circleMarker([q[0],q[1]],{radius:Math.min(16,6+Math.sqrt(c.senza.length)*2),weight:2,color:"#fff",fillColor:"#3a6a48",fillOpacity:.9,dashArray:"3 3"})
+       .bindPopup("<b>"+esc(c.p.com)+"</b><br>"+c.senza.length+(c.senza.length===1?" luogo":" luoghi")+" senza punto preciso<br>"+c.senza.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+'<br><button data-c="'+esc(k)+'">Entra nel comune ›</button>')})});
+  }
+  /* un popup aperto non si toglie mai sotto il dito */
+  Object.keys(VIS.k).forEach(function(k){if(!voglio[k]&&!(VIS.k[k].isPopupOpen&&VIS.k[k].isPopupOpen())){strato.removeLayer(VIS.k[k]);delete VIS.k[k]}});
 }
 function avviso(t){var V=document.getElementById("vista"),a=document.createElement("div");a.className="avviso";a.textContent=t;V.appendChild(a);setTimeout(function(){a.remove()},3500)}
 /* ---------- Cerca: la stessa ricerca della guida (QOK), su tutta la guida ---------- */
@@ -2356,7 +2373,7 @@ function modernizza(radice){
   mo.observe(document.body,{childList:true,subtree:true});modernizza(document.body)})();
 /* v20: memoria locale (sw.js): dalla seconda apertura i file grandi non si riscaricano */
 if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
-window.SCORRI_T=true;window.SCORRI={apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
+window.SCORRI_T=true;window.SCORRI={apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},idStrati:function(){var r=[];if(strato)strato.eachLayer(function(x){r.push(L.stamp(x))});return r},sposta:function(x,y){if(carta_){carta_.panBy([x,y],{animate:false});disegnaVisibili()}},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
 carica().then(function(){vista0();tutto();sistemaLato();attesa(false);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
 })();

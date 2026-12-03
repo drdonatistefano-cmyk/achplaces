@@ -12,7 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import prova_scorri_giro as P  # noqa: E402
 from playwright.async_api import async_playwright  # noqa: E402
 
-SOGLIE = {"primo elenco (s)": 6.0, "tocco categoria (ms)": 400, "tocco aggregatore (ms)": 500, "fotogrammi lenti (%)": 20, "salti del contenuto": 0, "apertura mappa (ms)": 2500, "mappa: spostare e zoomare (ms)": 900}
+SOGLIE = {"primo elenco (s)": 6.0, "tocco categoria (ms)": 400, "tocco aggregatore (ms)": 500, "fotogrammi lenti (%)": 20, "salti del contenuto": 0, "apertura mappa (ms)": 2500, "mappa: spostare e zoomare (ms)": 900, "mappa: cerchi che restano fermi (%)": 70}
 
 
 async def main():
@@ -83,10 +83,16 @@ async def main():
         for z in (9, 13):
             await pg.evaluate(f"SCORRI.vaiMappa(41.895,12.48,{z})"); await pg.wait_for_timeout(500)
         mov = await pg.evaluate("__lt")
+        # v21 (Stefano 3/12 19:37): spostando la mappa i cerchi già visibili restano gli stessi (niente lampeggi)
+        await pg.evaluate("SCORRI.vaiMappa(44.49,11.34,9)"); await pg.wait_for_timeout(300)
+        a = set(await pg.evaluate("SCORRI.idStrati()"))
+        await pg.evaluate("SCORRI.sposta(60,40)"); await pg.wait_for_timeout(200)
+        bb = set(await pg.evaluate("SCORRI.idStrati()"))
+        fermi = round(100 * len(a & bb) / max(1, len(a)))
         await b.close()
     r = {"primo elenco (s)": round(primo, 2), "tocco categoria (ms)": round(cat), "tocco aggregatore (ms)": round(agg),
          "fotogrammi lenti (%)": round(lenti, 1), "salti del contenuto": salti,
-         "apertura mappa (ms)": round(apm), "mappa: spostare e zoomare (ms)": round(mov)}
+         "apertura mappa (ms)": round(apm), "mappa: spostare e zoomare (ms)": round(mov), "mappa: cerchi che restano fermi (%)": fermi}
     for k, v in r.items():
         print(f"{k:26s} {v:>8}   (soglia {SOGLIE[k]})")
     print(f"{'elementi nella pagina':26s} {nodi:>8}")
@@ -94,7 +100,7 @@ async def main():
     print(f"{'altri file':26s} {peso['altro'][0]:>8}   {peso['altro'][1]//1024} KB")
     for n, u in sorted(grossi, reverse=True)[:6]:
         print(f"   {u:40s} {n//1024:>6} KB")
-    ko = [k for k, v in r.items() if v > SOGLIE[k]]
+    ko = [k for k, v in r.items() if (v < SOGLIE[k] if "fermi" in k else v > SOGLIE[k])]  # «fermi»: almeno la soglia
     print("velocità:", "OK" if not ko else "LENTO in " + ", ".join(ko))
     return 1 if ko else 0
 

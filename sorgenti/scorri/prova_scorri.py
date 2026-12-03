@@ -202,6 +202,13 @@ async def main():
         prova("mappa grande: tutto schermo, via la testata, restano filtro e Vicino a me", mg[0] and mg[1] == "none" and mg[2] and mg[3] != "none", str(mg))
         await pr.click("#mgrande"); await pr.wait_for_timeout(300)
         prova("mappa grande: si torna alla vista normale", await pr.evaluate("!document.body.classList.contains('mappagrande')"))
+        # v21 (Stefano 3/12 19:37 «restano videate e banner quando ti sposti»): immagini chieste anche col dito in movimento,
+        # crediti su una riga sola (niente «Leaflet»), sotto la mappa il colore della carta e non il grigio
+        mv = await pr.evaluate("""(()=>{let t=null;window.SCORRI&&0;const a=document.querySelector('.leaflet-control-attribution');
+            return [a?a.textContent.trim():'',a?Math.round(a.getBoundingClientRect().height):99,getComputedStyle(document.getElementById('carta')).backgroundColor]})()""")
+        html_ = (RADICE / "scorri" / "index.html").read_text()
+        prova("mappa: immagini chieste mentre ci si sposta, crediti su una riga, fondo color carta",
+              "updateWhenIdle:false" in html_ and "keepBuffer:6" in html_ and mv[0] == "© OpenStreetMap" and mv[1] <= 16 and mv[2] == "rgb(242, 239, 233)", str(mv))
         await pr.evaluate("SCORRI.stato.vista='elenco';SCORRI.tutto()")
         # v20: memoria locale — i file fissi si conservano, coord e sitemap si aggiornano dietro, la pagina viene sempre dalla rete
         sw = (RADICE / "scorri" / "sw.js").read_text()
