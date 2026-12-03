@@ -149,11 +149,11 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);borde
 @keyframes su{0%,100%{margin-top:0}50%{margin-top:-10px}}
 .chiudi{position:absolute;z-index:31;left:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);color:#fff;font-size:18px;font-weight:700}
 /* ---------- dentro il comune ---------- */
-body.inluogo #sezioni,body.inluogo #tempo,body.inluogo #filtri{display:none}
+body.inluogo #sezioni,body.inluogo #filtri{display:none}
 .luogo-pag{padding:0 10px 96px}
 .lbarra{display:flex;align-items:center;gap:10px;padding:10px 2px}
 .lbarra span{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-left:auto}
-.lindietro{font-weight:800;color:var(--terra);font-size:15px;padding:6px 10px 6px 4px}
+.lindietro{font-weight:800;color:#fff;background:var(--terra);font-size:15px;padding:9px 16px 9px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(47,90,60,.3)}
 .lcopertina{position:relative;overflow:hidden;border-radius:20px;color:#fff;padding:22px 16px 16px;box-shadow:0 6px 22px rgba(40,50,30,.18);background-size:cover;background-position:center}
 .lcopertina::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.65))}
 .lcopertina .archi{top:-10%;right:-10%;width:75%;opacity:.16}
@@ -271,6 +271,27 @@ nav.basso small{font-size:10px;background:var(--terra);color:#fff;border-radius:
  .aiuto kbd{font-family:inherit;border:1px solid rgba(255,255,255,.3);border-radius:5px;padding:0 6px;margin:0 2px}
  .sugg{display:none}
 }
+/* ---------- 3/12 v3: barra in basso (Filtri · aggregatore · Scorri) e barra dei filtri attivi con Indietro e Azzera ---------- */
+.dock{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(var(--basso) + env(safe-area-inset-bottom) + 10px);display:flex;align-items:stretch;gap:6px;padding:6px;border-radius:20px;background:rgba(255,253,249,.96);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 8px 28px rgba(30,40,25,.22);max-width:calc(100vw - 16px)}
+.dock[hidden]{display:none}
+.dock .dfil{display:flex;align-items:center;gap:5px;padding:0 12px;border-radius:14px;background:var(--terra);color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+.dock .dfil .nb{background:#fff;color:var(--terra-ink);border-radius:999px;padding:0 6px;font-size:12px}
+.dock .aggpm .pm{width:38px;height:auto;font-size:22px}
+.dock .aggpm .liv{min-width:104px;font-size:13px}
+.dock .dsc{display:flex;align-items:center;gap:5px;padding:0 14px;border-radius:14px;background:#2f6fb7;color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
+.dock .dsc svg{width:18px;height:18px;fill:#fff}
+@media (max-width:440px){.dock{gap:5px;padding:5px}.dock .dfil span.t,.dock .dsc span.t{display:none}.dock .dfil{padding:0 11px}.dock .dsc{padding:0 15px}.dock .dsc svg{width:20px;height:20px}.dock .aggpm .pm{width:36px}.dock .aggpm .liv{min-width:100px}}
+.attivi{grid-column:1/-1;position:sticky;top:-8px;z-index:3;display:flex;align-items:center;gap:6px;margin:-8px -10px 4px;padding:8px 10px;background:#fff4e2;border-bottom:2px solid #f0b45c;overflow-x:auto;scrollbar-width:none}
+.attivi::-webkit-scrollbar{display:none}
+.attivi .ind{flex:none;font-weight:800;font-size:14px;color:#fff;background:var(--ink);border-radius:999px;padding:8px 13px}
+.attivi .azz{flex:none;position:sticky;right:0;font-weight:800;font-size:14px;color:#fff;background:#c2410c;border-radius:999px;padding:8px 13px;margin-left:auto;box-shadow:-10px 0 12px #fff4e2,0 3px 10px rgba(194,65,12,.3)}
+.attivi .ind{position:sticky;left:0;z-index:1;box-shadow:10px 0 12px #fff4e2}
+.attivi .af{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:750;background:#fff;border:1px solid #f0c88a;color:#6b3d00;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.attivi .af b{font-weight:900;color:#c2410c}
+.attivi .lab{flex:none;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8a5a14}
+@media (min-width:700px){.attivi{margin:-10px -20px 6px;padding:9px 20px}}
+@media (min-width:1100px){.dock{left:calc(var(--lato) + (100vw - var(--lato))/2);bottom:22px}.attivi{margin:-12px -28px 6px;padding:10px 28px}}
+.elenco-pag{padding-bottom:140px!important}
 /* ---------- 3/12 v2: aggregatore, tipi, aggregati, scheda completa ---------- */
 svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}svg.ic.f{fill:currentColor}
 .aggpm{display:inline-flex;align-items:stretch;gap:4px;flex:none}
@@ -335,10 +356,10 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
     <nav class="guide" aria-label="Le altre guide di Ach"><a class="tondo" href="https://achevents.com/" title="Ach's Events: spettacoli, mostre, cinema" aria-label="Ach's Events"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg><span>Events</span></a><a class="tondo" href="https://achdinners.com/" title="Ach's Dinners: dove mangiare" aria-label="Ach's Dinners"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe3" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg><span>Dinners</span></a><a class="tondo" href="https://achdishes.com/" title="Ach's Dishes: cosa cucinare" aria-label="Ach's Dishes"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/><path d="M30 71 H70"/></g></svg><span>Dishes</span></a></nav>
   </div>
   <nav class="sezioni" id="sezioni" role="tablist" aria-label="Categoria"></nav>
-  <div class="filtri tempo" id="tempo" role="group" aria-label="Raggruppa e vicino a te"></div>
   <div class="filtri tipi" id="filtri" role="group" aria-label="Tipi e filtri"></div>
 </header>
 <div id="vista"><div class="pagina"><p class="vuoto chiaro" id="carico">Caricamento dei luoghi…</p></div></div>
+<div class="dock" id="dock" role="toolbar" aria-label="Filtri, raggruppa e scorri"></div>
 <div id="schermo" hidden></div>
 <nav class="basso" aria-label="Viste">
   <button data-v="elenco" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg>Elenco</button>
@@ -433,16 +454,9 @@ function disegnaSezioni(){
 var LV=["a","r","z","v","c","p"],NOMI_LV={a:["🇮🇹","Nord-Sud"],r:["🧭","Regioni"],z:["🍇","Zone"],v:["🗺️","Province"],c:["🏘️","Comuni"],p:["📍","Luoghi"]};
 function livello(d){var i=LV.indexOf(stato.grp);if(i<0)i=LV.length-1;var j=i+d;if(j<0||j>=LV.length)return;stato.grp=LV[j];stato.drill=[];stato.tanti=60;tutto()}
 function disegnaRighe(){
-  var T=document.getElementById("tempo"),el=document.getElementById("filtri");T.innerHTML="";el.innerHTML="";
+  var el=document.getElementById("filtri");el.innerHTML="";
   function chip(dove,t,on,fn,cls){var b=document.createElement("button");b.className="chip"+(on?" on":"")+(cls?" "+cls:"");b.innerHTML=t;b.onclick=fn;dove.appendChild(b);return b}
-  /* riga 3, al posto di «Quando»: l'aggregatore e «Vicino a te» */
-  var i=LV.indexOf(stato.grp),w=document.createElement("div");w.className="aggpm";w.setAttribute("role","group");w.setAttribute("aria-label","Raggruppa i luoghi");
-  w.innerHTML='<button class="pm" aria-label="Disaggrega: più dettaglio"'+(i>=LV.length-1?" disabled":"")+'>−</button><button class="liv" aria-label="Scegli come raggruppare">'+NOMI_LV[stato.grp][0]+" "+NOMI_LV[stato.grp][1]+" ▾<i>"+LV.map(function(x,k){return '<b class="'+(k===i?"on":"")+'"></b>'}).join("")+'</i></button><button class="pm" aria-label="Aggrega: raggruppa di più"'+(i<=0?" disabled":"")+'>+</button>';
-  var bb=w.querySelectorAll("button");bb[0].onclick=function(){livello(1)};bb[2].onclick=function(){livello(-1)};bb[1].onclick=apriLivelli;T.appendChild(w);
-  if(S.near)chip(T,"📍 Entro "+fmtKm(S.near.km)+" km · "+esc(S.near.label)+" ✕",true,function(){S.near=null;tutto()},"vic");
-  else [5,10,25,50].forEach(function(km,i){chip(T,(i?"":"📍 Vicino a te · ")+km+" km",false,function(){vicinoA(km)},"vic")});
-  /* riga 4: Filtri, «Tutti i tipi» (il sottomenu completo) e i tipi in vista, con il loro numero */
-  var n=nFiltri();chip(el,"☰ Filtri"+(n?' <small class="nb">'+n+"</small>":""),n>0,apriFiltri,"filtrib");
+  /* riga 3 (subito sotto le categorie): le sottocategorie, sempre visibili; si sommano alla categoria scelta */
   chip(el,"🗂 Tutti i tipi ▾",false,apriTipi,"tipib");
   var N=contaFiltri(),k=catSola(),voci=[];
   if(k){var m=FVMM[k],sel=Array.from(S.sub).filter(function(x){return x.indexOf(k+"|")===0});
@@ -451,8 +465,50 @@ function disegnaRighe(){
   else FVM.forEach(function(m){Object.keys(m.s).forEach(function(t){var c=tipiTutti(m.k,t);if(c)voci.push([m.k,t,c])})});
   voci.sort(function(a,b){return (a[1]==="Altro")-(b[1]==="Altro")||b[2]-a[2]}).forEach(function(v){var m=FVMM[v[0]];
     chip(el,'<span class="pt" style="background:'+colCat(v[0])+'"></span>'+m.s[v[1]]+" "+esc(v[1])+" <small>"+v[2].toLocaleString("it-IT")+"</small>",S.sub.has(v[0]+"|"+v[1]),function(){sceltaTipo(v[0],v[1])})});
-  if(n||S.near||S.q)chip(el,"✕ Azzera",false,function(){azzera();tutto()});
 }
+/* la barra in basso: Filtri, aggregatore, Scorri */
+var LSCORRI=[];
+function disegnaDock(){
+  var D=document.getElementById("dock"),vis=stato.vista==="elenco";D.hidden=!vis;if(!vis)return;
+  var n=nFiltri()+(S.near?1:0),i=LV.indexOf(stato.grp);
+  D.innerHTML='<button class="dfil filtrib" aria-label="Filtri">☰ <span class="t">Filtri</span>'+(n?' <span class="nb">'+n+"</span>":"")+"</button>"+
+    '<div class="aggpm" role="group" aria-label="Raggruppa i luoghi"><button class="pm" aria-label="Disaggrega: più dettaglio"'+(i>=LV.length-1?" disabled":"")+'>−</button><button class="liv" aria-label="Scegli come raggruppare">'+NOMI_LV[stato.grp][0]+" "+NOMI_LV[stato.grp][1]+" ▾<i>"+LV.map(function(x,k){return '<b class="'+(k===i?"on":"")+'"></b>'}).join("")+'</i></button><button class="pm" aria-label="Aggrega: raggruppa di più"'+(i<=0?" disabled":"")+'>+</button></div>'+
+    '<button class="dsc" id="avvia" aria-label="Scorri a tutto schermo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="t">Scorri</span></button>';
+  D.querySelector(".dfil").onclick=apriFiltri;
+  var bb=D.querySelectorAll(".aggpm button");bb[0].onclick=function(){livello(1)};bb[2].onclick=function(){livello(-1)};bb[1].onclick=apriLivelli;
+  D.querySelector("#avvia").onclick=function(){vistaScorri(LSCORRI,0)};
+}
+/* la barra dei filtri attivi: Indietro (il passo precedente), ogni filtro con la sua ✕, Azzera tutto */
+function barraAttivi(){
+  var v=[];
+  S.cat.forEach(function(k){v.push(["cat",k,FVMM[k].e+" "+FVMM[k].l])});
+  S.sub.forEach(function(x){var k=x.split("|")[0],t=x.split("|")[1];v.push(["sub",x,(FVMM[k].s[t]||"")+" "+t])});
+  PRICE.forEach(function(x){if(S.price.has(x[0]))v.push(["price",x[0],x[1]+" "+x[2]])});
+  IDEAL.forEach(function(x){if(S.ideal.has(x[0]))v.push(["ideal",x[0],x[1]+" "+x[3]])});
+  TIME.forEach(function(x){if(S.time.has(x[0]))v.push(["time",x[0],x[1]+" "+x[2]])});
+  if(S.near)v.push(["near","","📍 entro "+fmtKm(S.near.km)+" km"]);
+  if(stato.grp!=="p")v.push(["grp","",NOMI_LV[stato.grp][0]+" per "+NOMI_LV[stato.grp][1].toLowerCase()]);
+  stato.drill.forEach(function(d,i){v.push(["drill",String(i),"› "+d.n])});
+  if(!v.length&&!PASSI.length)return "";
+  return '<div class="attivi">'+(PASSI.length?'<button class="ind" data-ind>‹ Indietro</button>':"")+(v.length?'<span class="lab">Attivi</span>':"")+
+    v.map(function(x){return '<button class="af" data-af="'+x[0]+'" data-k="'+esc(x[1])+'" aria-label="Togli '+esc(x[2])+'">'+esc(x[2])+" <b>✕</b></button>"}).join("")+
+    (v.length?'<button class="azz" data-azz>✕ Azzera tutto</button>':"")+"</div>"}
+function clicAttivi(ev){
+  if(ev.target.closest("[data-ind]")){indietro();return true}
+  if(ev.target.closest("[data-azz]")){S.cat.clear();azzera();stato.grp="p";stato.drill=[];stato.tanti=60;tutto();return true}
+  var b=ev.target.closest("[data-af]");if(!b)return false;var t=b.dataset.af,k=b.dataset.k;
+  if(t==="cat"){S.cat.delete(k);Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}
+  else if(t==="near")S.near=null;else if(t==="grp"){stato.grp="p";stato.drill=[]}else if(t==="drill")stato.drill=stato.drill.slice(0,+k);else S[t].delete(k);
+  stato.tanti=60;tutto();return true}
+/* Indietro: ogni cambio (categoria, tipo, filtro, zona, raggruppamento, vista) è un passo; anche il tasto «indietro» del telefono */
+var PASSI=[],ORA=null,INDIETRO=false;
+function istantanea(){return JSON.stringify({c:Array.from(S.cat),s:Array.from(S.sub),p:Array.from(S.price),i:Array.from(S.ideal),t:Array.from(S.time),n:S.near,g:stato.grp,d:stato.drill,z:stato.zona,v:stato.vista,a:stato.comAperto||""})}
+function ricordaPasso(){var x=istantanea();if(x===ORA)return;if(ORA&&!INDIETRO){PASSI.push(ORA);if(PASSI.length>60)PASSI.shift();try{history.pushState({scorri:PASSI.length},"")}catch(e){}}ORA=x;INDIETRO=false}
+function indietro(){if(!PASSI.length)return;var x=JSON.parse(PASSI.pop());
+  S.cat=new Set(x.c);S.sub=new Set(x.s);S.price=new Set(x.p);S.ideal=new Set(x.i);S.time=new Set(x.t);S.near=x.n;stato.grp=x.g;stato.drill=x.d;stato.vista=x.v;stato.comAperto=x.a;stato.tanti=60;
+  if(x.z!==stato.zona){stato.zona=x.z;vista0()}INDIETRO=true;tutto()}
+window.addEventListener("popstate",function(){var aperto=["scheda","filtrifoglio","zonafoglio","foglio"].find(function(id){return !document.getElementById(id).hidden});
+  if(aperto){document.getElementById(aperto).hidden=true;return}if(!document.getElementById("schermo").hidden){chiudiScorri();return}if(PASSI.length)indietro()});
 /* in «Tutto» il numero di un tipo è quello che la guida mostrerebbe scegliendo la sua categoria (contaFiltri con quella categoria) */
 var CACHE_TIPI=null;
 function tipiTutti(k,t){if(!CACHE_TIPI||CACHE_TIPI.v!==CUR||CACHE_TIPI.f!==chiaveF()){var sal=new Set(S.cat),o={};FVM.forEach(function(m){S.cat.clear();S.cat.add(m.k);var N=contaFiltri();Object.keys(N.sub).forEach(function(x){if(x.indexOf(m.k+"|")===0)o[x]=N.sub[x]})});
@@ -494,17 +550,21 @@ function apriFiltri(){
     gruppo("price","Ingresso",PRICE.filter(function(x){return N.price[x[0]]||S.price.has(x[0])||x[0]==="free"||x[0]==="paid"}).map(function(x){return c("price",x[0],x[1],x[2],N.price[x[0]]||0,S.price.has(x[0]))}),PRICE.filter(function(x){return S.price.has(x[0])}).map(function(x){return x[2]}));
     gruppo("ideal","Ideale per",IDEAL.filter(function(x){return !((x[0]==="borghi"||x[0]==="arancione")&&!CUR.some(function(p){return p.aw.indexOf(x[0])>=0}))}).map(function(x){return c("ideal",x[0],x[1],x[2],N.ideal[x[0]]||0,S.ideal.has(x[0]))}),IDEAL.filter(function(x){return S.ideal.has(x[0])}).map(function(x){return x[2]}));
     gruppo("time","Tempo",TIME.map(function(x){return c("time",x[0],x[1],x[2],N.time[x[0]]||0,S.time.has(x[0]))}),TIME.filter(function(x){return S.time.has(x[0])}).map(function(x){return x[2]}));
+    h+='<section class="fgr aperto"><h5>📍 Vicino a te</h5><div class="fchips">'+[5,10,25,50].map(function(km){return '<button class="chip'+(S.near&&S.near.km===km?" on":"")+'" data-vic="'+km+'">entro '+km+" km</button>"}).join("")+(S.near?'<button class="chip" data-vic="0">✕ togli</button>':"")+"</div></section>";
+    h+='<section class="fgr aperto"><h5>🗂 Raggruppa</h5><div class="fchips">'+LV.slice().reverse().map(function(g){return '<button class="chip'+(stato.grp===g?" on":"")+'" data-grp="'+g+'">'+NOMI_LV[g][0]+" "+NOMI_LV[g][1]+"</button>"}).join("")+"</div></section>";
     h+='<section class="fgr aperto"><h5>📍 Dove</h5><div class="fchips"><button class="chip on" data-zona>'+esc(V0.name)+' · cambia ›</button></div></section>';
     var n=lista().length;
-    h+='</div><div class="fpiede"><button data-azz>Azzera tutto</button><button class="fvedi" data-chiudi>Mostra '+n.toLocaleString("it-IT")+"</button></div>";
+    h+='</div><div class="fpiede"><button data-azz style="background:#c2410c;color:#fff;border-color:#c2410c">✕ Azzera tutto</button><button class="fvedi" data-chiudi>Mostra '+n.toLocaleString("it-IT")+"</button></div>";
     var sc=F.querySelector(".fcorpo"),pos=sc?sc.scrollTop:0;F.firstElementChild.innerHTML=h;F.querySelector(".fcorpo").scrollTop=pos;
   }
   F.onclick=function(e){
     if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;tutto();return}
     var hh=e.target.closest("h5[data-g]");if(hh){apertiF[hh.dataset.g]=!hh.parentNode.classList.contains("aperto");hh.parentNode.classList.toggle("aperto");return}
     if(e.target.closest("[data-zona]")){F.hidden=true;apriZona();return}
+    var vc=e.target.closest("[data-vic]");if(vc){var km=+vc.dataset.vic;if(!km){S.near=null;disegna()}else if(S.near){S.near.km=km;disegna()}else{F.hidden=true;vicinoA(km)}return}
+    var gr=e.target.closest("[data-grp]");if(gr){stato.grp=gr.dataset.grp;stato.drill=[];disegna();return}
     var b=e.target.closest("button");if(!b)return;
-    if(b.dataset.azz!==undefined){S.cat.clear();azzera();disegna();return}
+    if(b.dataset.azz!==undefined){S.cat.clear();azzera();stato.grp="p";stato.drill=[];disegna();return}
     var s=b.dataset.s,k=b.dataset.k;if(!s)return;
     if(s==="cat"){tog(S.cat,k);if(!S.cat.has(k))Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}else tog(S[s],k);
     disegna()};
@@ -739,7 +799,7 @@ function vistaGruppi(gg,h){
   if(liv==="a"){var o={"Nord":0,"Centro":1,"Sud e Isole":2};GR.sort(function(x,y){return o[x[0]]-o[y[0]]})}else GR.sort(function(x,y){return y[1].length-x[1].length||String(x[0]).localeCompare(String(y[0]),"it")});
   function nome(k,ps){var c=infoCom(ps[0]);if(liv==="z")return [(window.ZONE_ACH&&ZONE_ACH.n[k])||k,"Zona tradizionale"];if(liv==="c")return [c.name||ps[0].com,c.provName?G.provLong(c):""];if(liv==="v")return [c.provName===G.REGN(c.regione)?c.provName:G.provLong(c),G.REGN(c.regione)];if(liv==="r")return [G.REGN(k),areaDi(k)];return [k,""]}
   function sotto(ps){if(liv==="c")return "";var nx={a:"r",r:"v",v:"c",z:"c"}[liv],st=new Set(ps.map(KG[nx]));return st.size+" "+({r:st.size===1?"regione":"regioni",v:st.size===1?"provincia":"province",c:st.size===1?"comune":"comuni"}[nx])}
-  h+=gg.crumb;
+  h+=gg.crumb;LSCORRI=list.slice().sort(function(x,y){return (x.rk||1e9)-(y.rk||1e9)});
   if(S.ideal.has("borghi")&&liv==="c"&&!stato.drill.length)h+='<div class="abanner"><span>🏘️ <b>I Borghi più belli d\'Italia</b> · i comuni della guida che fanno parte del club</span><a href="https://borghipiubelliditalia.it/" target="_blank" rel="noopener">Sito ufficiale ↗</a></div>';
   var mostra=Math.min(GR.length,stato.tanti);
   for(var i=0;i<mostra;i++){var k=GR[i][0],ps=GR[i][1],nn=nome(k,ps),cnt={};ps.forEach(function(p){var x=FVG(p)[0];cnt[x]=(cnt[x]||0)+1});
@@ -749,6 +809,7 @@ function vistaGruppi(gg,h){
   if(mostra<GR.length)h+='<button class="altri" id="altri">Mostra altri '+Math.min(60,GR.length-mostra)+" di "+(GR.length-mostra).toLocaleString("it-IT")+"</button>";
   V.innerHTML=h+PIEDE+"</div>";
   V.querySelector(".pagina").addEventListener("click",function(ev){
+    if(clicAttivi(ev))return;
     var cr=ev.target.closest(".gcrumb [data-lv]");if(cr){stato.drill=stato.drill.slice(0,+cr.dataset.lv+1);tutto();return}
     if(ev.target.closest("#altri")){stato.tanti+=60;tutto();return}
     var a=ev.target.closest(".acard");if(!a)return;var g=GR[+a.dataset.g],ps=g[1].slice().sort(function(x,y){return (x.rk||1e9)-(y.rk||1e9)});
@@ -761,18 +822,19 @@ function vistaElenco(l,salvPag){
   var V=document.getElementById("vista");L0=l;
   if(!l.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvPag?"Niente di salvato.<br>Tocca il cuore su un luogo per ritrovarlo qui.":"Nessun luogo con questi filtri.")+(salvPag?"":'<button id="vuotoTutto">Togli i filtri</button>')+"</div></div>";
     var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();tutto()};return}
-  var h='<div class="pagina elenco-pag">',k=catSola(),gg=null;
+  var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
   if(!salvPag)h+='<div class="testa"><b>'+l.length.toLocaleString("it-IT")+"</b> "+(l.length===1?"luogo":"luoghi")+" · "+esc(V0.name)+(k?" · "+esc(FVMM[k].l):"")+(nFiltri()?" · "+nFiltri()+(nFiltri()===1?" filtro":" filtri"):"")+(stato.grp!=="p"?" · per "+NOMI_LV[stato.grp][1].toLowerCase():"")+"</div>";
   if(gg){if(gg.liv!=="p")return vistaGruppi(gg,h);h+=gg.crumb}
-  var mostra=Math.min(l.length,stato.tanti);
+  LSCORRI=l;var mostra=Math.min(l.length,stato.tanti);
   for(var i=0;i<mostra;i++)h+=voce(l[i],i);
   if(mostra<l.length)h+='<button class="altri" id="altri">Mostra altri '+Math.min(60,l.length-mostra)+" · ne restano "+(l.length-mostra).toLocaleString("it-IT")+"</button>";
   h+=PIEDE+"</div>";
   var sc=V.querySelector(".pagina"),pos=sc&&sc.classList.contains("elenco-pag")&&stato._piu?sc.scrollTop:0;stato._piu=false;
-  V.innerHTML=h+'<button class="avvia" id="avvia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Scorri</button>';
+  V.innerHTML=h;
   V.querySelector(".pagina").scrollTop=pos;
   V.querySelector(".pagina").addEventListener("click",function(ev){
+    if(clicAttivi(ev))return;
     var cr=ev.target.closest(".gcrumb [data-lv]");if(cr){stato.drill=stato.drill.slice(0,+cr.dataset.lv+1);tutto();return}
     if(ev.target.closest(".apri")){var vv=ev.target.closest(".voce");apriScheda(l[+vv.dataset.i],l);return}
     if(ev.target.closest("#altri")){stato.tanti+=60;stato._piu=true;vistaElenco(l,salvPag);return}
@@ -784,7 +846,6 @@ function vistaElenco(l,salvPag){
     if(ev.target.closest(".vl")){apriComune(p.comSlug);return}
     var vd=ev.target.closest(".vd");if(vd&&!vd.classList.contains("aperta")){vd.classList.add("aperta");return}
     vistaScorri(l,+a.dataset.i)});
-  document.getElementById("avvia").onclick=function(){vistaScorri(l,0)};
 }
 /* ---------- dentro il comune: «Sei dentro a» ---------- */
 var prima=null;
@@ -888,7 +949,7 @@ function vistaCerca(){
 function segnaBasso(){document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="comuni"))})}
 function tutto(){
   document.getElementById("zonab").textContent=V0.name+" ▾";
-  disegnaSezioni();disegnaRighe();segnaBasso();
+  ricordaPasso();disegnaSezioni();disegnaRighe();segnaBasso();disegnaDock();
   document.body.classList.toggle("inluogo",stato.vista==="luogo");
   if(stato.vista!=="cerca"&&S.q){S.q=""}
   if(stato.vista==="luogo")return vistaComune();
