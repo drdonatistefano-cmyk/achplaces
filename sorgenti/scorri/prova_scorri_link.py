@@ -56,7 +56,13 @@ async def main():
                 errori.append(f"luogo: la scheda di {lid} ({nome_luogo}) non si apre")
             await pg.screenshot(path="/tmp/scorri-link-luogo.png")
             await pg.close()
-        # 3. link sconosciuto: pagina normale, nessun errore
+        # 3. luogo che il nuovo sito non ha: si apre il comune
+        pg = await apri(b, "#luogo-bologna-bo--archiginnasio", errori, "vecchio")
+        st = await pg.evaluate("()=>({v:SCORRI.stato.vista,c:SCORRI.stato.comAperto})")
+        if st["c"] != "bologna-bo":
+            errori.append(f"vecchio: un luogo della guida di prima non apre il suo comune ({st})")
+        await pg.close()
+        # 4. link sconosciuto: pagina normale, nessun errore
         pg = await apri(b, "#comune-che-non-esiste-xx", errori, "sconosciuto")
         v = await pg.evaluate("()=>SCORRI.stato.vista")
         if v == "luogo":
@@ -65,7 +71,7 @@ async def main():
         await b.close()
     for e in errori:
         print("ERRORE", e)
-    print(f"prova_scorri_link: {3 - len({e.split(':')[0] for e in errori})} su 3 riuscite")
+    print(f"prova_scorri_link: {4 - len({e.split(':')[0] for e in errori})} su 4 riuscite")
     return 1 if errori else 0
 
 
