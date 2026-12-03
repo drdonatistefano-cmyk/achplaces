@@ -70,6 +70,41 @@ async def numeri_guida(b, zona):
     return r
 
 
+LEGGI_SCHEDA = """()=>{const S=document.querySelector('#sheet'),t=q=>[...S.querySelectorAll(q)].map(e=>e.textContent.replace(/\\s+/g,' ').trim());
+  return {titolo:t('h2')[0]||'',lead:t('.lead')[0]||'',why:t('.why')[0]||'',note:t('.cnote'),
+    righe:[...S.querySelectorAll('.srow')].filter(r=>r.querySelector('span').textContent!=='Comune').map(r=>r.querySelector('span').textContent+': '+r.querySelector('div').textContent.replace(/\\s+/g,' ').trim()),
+    fonti:[...S.querySelectorAll('.srcd li a')].map(a=>a.href),
+    tasti:[...S.querySelectorAll('.sgb')].map(b=>(b.querySelector('span:not(.waic):not(.evqlogo)')||b).firstChild.textContent.trim())}}"""
+
+
+async def schede_guida(b, zona, ids):
+    pg = await b.new_page(viewport={"width": 1280, "height": 900})
+    await pg.route("**/*", dal_disco)
+    await pg.goto(BASE + "index.html#" + zona)
+    await pg.wait_for_function("document.querySelectorAll('#g-cat .qc').length===6&&typeof window.APRI_LUOGO==='function'", timeout=60000)
+    await pg.wait_for_timeout(3000)
+    o = {}
+    for pid in ids:
+        await pg.evaluate(f"APRI_LUOGO({pid!r})")
+        await pg.wait_for_timeout(250)
+        o[pid] = await pg.evaluate(LEGGI_SCHEDA)
+    await pg.close()
+    return o
+
+
+async def aggregati_guida(b, zona, liv):
+    pg = await b.new_page(viewport={"width": 1280, "height": 900})
+    await pg.route("**/*", dal_disco)
+    await pg.goto(BASE + "index.html#" + zona)
+    await pg.wait_for_function("document.querySelectorAll('#g-cat .qc').length===6", timeout=60000)
+    await pg.wait_for_timeout(1500)
+    await pg.evaluate(f"document.querySelector('.topnav .aggr .agg[data-grp={liv}]').click()")
+    await pg.wait_for_timeout(800)
+    r = await pg.evaluate("()=>[...document.querySelectorAll('#grid .acard')].slice(0,30).map(a=>[a.querySelector('.an').textContent,a.querySelector('.ac b').textContent])")
+    await pg.close()
+    return r
+
+
 async def main():
     guida = (RADICE / "index.html").read_text(encoding="utf-8")
     pagina = (RADICE / "scorri" / "index.html").read_text(encoding="utf-8")
@@ -108,6 +143,34 @@ async def main():
                         somma += mio
             prova(f"{zona}: «Tutto» = somma delle categorie", n["tab"] == somma == n["tot"], f"linguetta {n['tab']}, somma {somma}, elenco {n['tot']}")
             print(f"  {zona:28s} guida «{g['kick'].replace('Ach' + chr(39) + 's Places Guide · ', '')}» · prototipo «{n['nome']}»: {n['tot']} luoghi")
+        # 4. aggregatore: per ogni livello, gli stessi riquadri della guida (nome e numero), nello stesso ordine
+        for zona, livelli in [("provincia-bo", "cvzra"), ("tutti", "vzra"), ("provincia-fi", "cz")]:
+            for liv in livelli:
+                g = await aggregati_guida(b, zona, liv)
+                m = await pr.evaluate(f"""()=>{{SCORRI.cambiaZona({zona!r});SCORRI.stato.grp={liv!r};SCORRI.stato.drill=[];SCORRI.stato.tanti=30;SCORRI.tutto();
+                    return [...document.querySelectorAll('.acard')].map(a=>[a.querySelector('.an').textContent,a.querySelector('.ac b').textContent])}}""")
+                prova(f"aggregatore {zona} {liv}: stessi riquadri della guida", m[:len(g)] == g and len(g) > 0, f"guida {g[:4]} · prototipo {m[:4]}")
+        await pr.evaluate("SCORRI.stato.grp='p';SCORRI.stato.drill=[];SCORRI.tutto()")
+        # 5. la scheda completa: le stesse informazioni della scheda della guida, luogo per luogo
+        campioni = await pr.evaluate("""()=>{const G=SCORRI.G(),o=[];for(const pr of ['BO','FI','RM','CA','NA','PG','TO']){
+            const cs=G.COMUNI.filter(c=>c.prov===pr);const ps=cs.flatMap(c=>c.places);for(const i of [0,7,23])if(ps[i])o.push([pr,ps[i].id])}return o}""")
+        per = {}
+        for prov, pid in campioni:
+            per.setdefault(prov, []).append(pid)
+        for prov, ids in per.items():
+            gs = await schede_guida(b, "provincia-" + prov.lower(), ids)
+            for pid in ids:
+                await pr.evaluate(f"SCORRI.apriScheda({pid!r})")
+                await pr.wait_for_function("document.querySelector('#scheda .lead')&&document.querySelector('#scheda .lead').textContent.length>0", timeout=20000)
+                await pr.wait_for_timeout(300)
+                await pr.evaluate(f"SCORRI.apriScheda({pid!r})")
+                m = await pr.evaluate(LEGGI_SCHEDA.replace("#sheet", "#scheda"))
+                g = gs[pid]
+                for campo in ("titolo", "lead", "why", "note", "righe", "fonti"):
+                    prova(f"scheda {pid}: {campo} uguale alla guida", g[campo] == m[campo], f"\n   guida     {g[campo]}\n   prototipo {m[campo]}")
+                manca = [x for x in g["tasti"] if x not in m["tasti"]]
+                prova(f"scheda {pid}: tutti i tasti della guida", not manca, f"mancano {manca}")
+        await pr.evaluate("document.getElementById('scheda').hidden=true")
         # 3. schede vere: ogni link luogo/ e comune/ del prototipo è nella mappa del sito
         await pr.evaluate("SCORRI.cambiaZona('provincia-bo');SCORRI.tutto()")
         await pr.wait_for_timeout(2500)
@@ -117,7 +180,7 @@ async def main():
         prova("ci sono schede vere nell'elenco", len(schede) > 0)
         mancano = [u for u in schede if f"<loc>{u}</loc>" not in sitemap]
         prova("le schede vere esistono", not mancano, str(mancano[:5]))
-        prova("nessun link all'anteprima", not any("servizi.achplaces.com" in u for u in link))
+        prova("nessun link all'anteprima", not any("/anteprima/" in u for u in link))
         prova("nessun errore JavaScript", not errori, str(errori[:3]))
         await b.close()
     print(f"prova scorri Places: {ok} su {tot} riuscite")
