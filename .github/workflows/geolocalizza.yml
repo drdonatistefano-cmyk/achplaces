@@ -1,0 +1,39 @@
+name: Geolocalizzazione dei luoghi (OpenStreetMap)
+# 3/12/2026 (Stefano 16:09: «occorre geolocalizzare tutto»): coordinate di ogni luogo per la mappa del prototipo Scorri.
+# Parte da solo quando si carica il ramo claude/places-geo (programma o elenco dei luoghi cambiati): niente si pubblica,
+# i risultati tornano sul ramo. 4 parti in parallelo, una domanda a Overpass per provincia con calma; ogni parte salva e fa
+# push ogni 4 province e un secondo giro rifà solo le province mancanti. Alla fine «unisci» abbina e scrive scorri/coord.json.
+on:
+  push:
+    branches: [claude/places-geo]
+    paths: [sorgenti/geolocalizza.py, sorgenti/data/geo-luoghi.json, .github/workflows/geolocalizza.yml, sorgenti/data/geo-ancora.txt]
+permissions: { contents: write }
+concurrency: { group: geolocalizza, cancel-in-progress: false }
+jobs:
+  scarica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, matrix: { parte: [0, 1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 1 }
+      - run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 sorgenti/prova_geolocalizza.py
+          python3 -u sorgenti/geolocalizza.py scarica ${{ matrix.parte }} 4
+        env: { SALVA_GIT: '1' }
+  unisci:
+    needs: scarica
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 1 }
+      - run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git pull -q --rebase
+          python3 -u sorgenti/geolocalizza.py unisci
+          git add scorri/coord.json sorgenti/data/geo-esito.json
+          git diff --cached --quiet || git commit -qm "Geolocalizzazione: coordinate dei luoghi abbinate (scorri/coord.json)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
