@@ -1,40 +1,42 @@
 name: Geolocalizzazione dei luoghi (OpenStreetMap)
 # 3/12/2026 (Stefano 16:09: «occorre geolocalizzare tutto»): coordinate di ogni luogo per la mappa del prototipo Scorri.
-# 3/12 17:40: 2 parti, diario salvato a ogni provincia (sorgenti/data/geo-cache/_diario-N.txt), tentativi più brevi.
-# Parte da solo quando si carica il ramo claude/places-geo (programma o elenco dei luoghi cambiati): niente si pubblica,
-# i risultati tornano sul ramo. 4 parti in parallelo, una domanda a Overpass per provincia con calma; ogni parte salva e fa
-# push ogni 4 province e un secondo giro rifà solo le province mancanti. Alla fine «unisci» abbina e scrive scorri/coord.json.
+# 3/12 18:00: i server Overpass gratuiti rispondevano 502 o vuoto (diario in sorgenti/data/geo-cache): ora si scarica una volta
+# l'estratto completo dell'Italia (Geofabrik, OpenStreetMap ODbL, gratuito), lo si filtra con osmium e lo si abbina in casa.
+# Parte da solo quando si carica il ramo claude/places-geo con programma o elenco cambiati; niente si pubblica,
+# il risultato (scorri/coord.json e sorgenti/data/geo-esito.json) torna sul ramo.
 on:
   push:
     branches: [claude/places-geo]
-    paths: [sorgenti/geolocalizza.py, sorgenti/data/geo-luoghi.json, .github/workflows/geolocalizza.yml, sorgenti/data/geo-ancora.txt]
+    paths: [sorgenti/geolocalizza.py, sorgenti/data/geo-luoghi.json, .github/workflows/geolocalizza.yml]
 permissions: { contents: write }
 concurrency: { group: geolocalizza, cancel-in-progress: true }
 jobs:
-  scarica:
+  geo:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
-    strategy: { fail-fast: false, matrix: { parte: [0, 1] } }
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ github.ref_name }}', fetch-depth: 1 }
-      - run: |
+      - name: Prova
+        run: python3 sorgenti/prova_geolocalizza.py
+      - name: Estratto OpenStreetMap dell'Italia (Geofabrik) e filtro con osmium
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y osmium-tool >/dev/null
+          cd /tmp && curl -sSfL -o italia.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf && ls -la italia.osm.pbf
+          osmium tags-filter -O -o ogg.pbf italia.osm.pbf nwr/historic nwr/tourism nwr/heritage nwr/wikidata nwr/place \
+            nwr/amenity=place_of_worship,theatre,library,arts_centre,monastery,fountain,planetarium \
+            nwr/building=church,cathedral,chapel,basilica,castle,palace,temple,monastery,tower \
+            nwr/leisure=park,garden,nature_reserve nwr/boundary=protected_area,national_park \
+            nwr/natural=peak,cave_entrance,waterfall,spring,beach,bay,cape,volcano,gorge,cliff,glacier,valley,water,rock,arch \
+            nwr/man_made=lighthouse,tower,bridge,watermill,windmill nwr/waterway=waterfall
+          osmium tags-filter -O -o vie.pbf italia.osm.pbf w/highway nwr/place
+          osmium tags-filter -O -o civ.pbf italia.osm.pbf nwr/addr:housenumber
+          for f in ogg vie civ; do osmium export -O -f geojsonseq -o $f.geojsonseq $f.pbf; ls -la $f.geojsonseq; done
+      - name: Abbina e salva
+        run: |
           git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
-          python3 sorgenti/prova_geolocalizza.py
-          python3 -u sorgenti/geolocalizza.py scarica ${{ matrix.parte }} 2
-        env: { SALVA_GIT: '1' }
-  unisci:
-    needs: scarica
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: '${{ github.ref_name }}', fetch-depth: 1 }
-      - run: |
-          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
-          git pull -q --rebase
+          python3 -u sorgenti/geolocalizza.py estratto /tmp/ogg.geojsonseq /tmp/vie.geojsonseq /tmp/civ.geojsonseq
           python3 -u sorgenti/geolocalizza.py unisci
           git add scorri/coord.json sorgenti/data/geo-esito.json
-          git diff --cached --quiet || git commit -qm "Geolocalizzazione: coordinate dei luoghi abbinate (scorri/coord.json)"
+          git diff --cached --quiet || git commit -qm "Geolocalizzazione: coordinate di tutti i luoghi dall'estratto OpenStreetMap (scorri/coord.json)"
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done

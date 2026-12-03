@@ -67,5 +67,15 @@ prova('compatta: oggetti', o == [[['Pieve', 'Pieve vecchia'], 41.1, 12.1, 'ogget
 prova('compatta: civici', c == [['Via Roma', '3', 41.3, 12.3]], c)
 prova('raggio natura più largo', G.raggio({'cat': 'natura', 'com': 'X'}, 1) > G.raggio({'cat': 'sacro', 'com': 'X'}, 1))
 
+# estratto: punti dalle geometrie e lettura dei file geojsonseq
+prova('punto di una via', G._punto({'type': 'LineString', 'coordinates': [[12.0, 41.0], [12.1, 41.1], [12.2, 41.2]]}) == (41.1, 12.1))
+prova('punto di un poligono', G._punto({'type': 'Polygon', 'coordinates': [[[12, 41], [12, 42], [13, 42], [13, 41]]]}) == (41.5, 12.5))
+prova('geometria strana: nessun punto', G._punto({'type': 'Point'}) is None)
+import tempfile, os
+with tempfile.NamedTemporaryFile('w', delete=False, suffix='.geojsonseq') as fh:
+    fh.write('\x1e{"type":"Feature","properties":{"name":"A"},"geometry":{"type":"Point","coordinates":[1,2]}}\n\x1erotto\n')
+prova('geojsonseq: righe buone lette, rotte saltate', [x['properties']['name'] for x in G._leggi_seq(fh.name)] == ['A'])
+os.unlink(fh.name)
+
 print(f'prova geolocalizza: {ok} su {tot} riuscite')
 sys.exit(0 if ok == tot else 1)

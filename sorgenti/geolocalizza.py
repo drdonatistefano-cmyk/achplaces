@@ -19,6 +19,7 @@ Poi, per ogni luogo, il punto migliore (lettera della fonte nel risultato):
 Uscita: scorri/coord.json {id: [lat, lng, fonte]} (senza la «c») e sorgenti/data/geo-esito.json (conti per fonte e provincia).
 
 Uso: python3 sorgenti/geolocalizza.py scarica [PARTE PARTI]   (su GitHub, a pezzi in parallelo)
+     python3 sorgenti/geolocalizza.py estratto OGGETTI VIE CIVICI   (dall'estratto Geofabrik filtrato con osmium: il modo usato)
      python3 sorgenti/geolocalizza.py unisci                   (abbina e scrive il risultato; non usa la rete)
 """
 import json, math, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
@@ -343,9 +344,107 @@ def unisci():
     print(json.dumps({k: esito[k] for k in ('luoghi', 'conti', 'province_mancanti')}, ensure_ascii=False))
 
 
+# --------------------------------------------------------------- estratto completo (3/12 18:00)
+# I server Overpass gratuiti dal giro di GitHub rispondono 502 o vuoto (diario del 3/12): si legge invece l'estratto completo
+# dell'Italia di Geofabrik (OpenStreetMap, ODbL), filtrato con osmium (vedi il flusso). Tre file geojsonseq: oggetti, vie, civici.
+def _punto(g):
+    t, c = g.get('type'), g.get('coordinates')
+    try:
+        if t == 'Point':
+            return c[1], c[0]
+        if t == 'LineString':
+            m = c[len(c) // 2]
+            return m[1], m[0]
+        if t == 'MultiLineString':
+            m = c[0][len(c[0]) // 2]
+            return m[1], m[0]
+        anello = c[0] if t == 'Polygon' else c[0][0]
+        return sum(p[1] for p in anello) / len(anello), sum(p[0] for p in anello) / len(anello)
+    except Exception:
+        return None
+
+
+def _leggi_seq(nome):
+    with open(nome, encoding='utf-8') as fh:
+        for riga in fh:
+            riga = riga.strip().lstrip('\x1e')
+            if riga:
+                try:
+                    yield json.loads(riga)
+                except ValueError:
+                    continue
+
+
+def estratto(f_ogg, f_vie, f_civ):
+    L = json.loads((DATI / 'geo-luoghi.json').read_text())
+    per = defaultdict(list)
+    for p in L:
+        if p.get('c'):
+            per[p['prov']].append(p)
+    bb = {}
+    for pr, ps in per.items():
+        a = [float(x) for x in riquadro(ps, 0.15).split(',')]
+        bb[pr] = a
+    def province(la, lo):
+        return [pr for pr, (s, w, n, e) in bb.items() if s <= la <= n and w <= lo <= e]
+    parole_utili = set()
+    vie_utili, civ_utili = set(), defaultdict(set)
+    for p in L:
+        for v in varianti(p['nome']) or [p['nome']]:
+            parole_utili |= set(forti(v))
+        via, civ, loc = leggi_indirizzo(p.get('ind'))
+        for x in (via, loc):
+            if x:
+                vie_utili.add(norm(x))
+        if via and civ:
+            civ_utili[norm(via)].add(norm(civ))
+    out = {pr: {'quando': time.strftime('%Y-%m-%d'), 'riquadro': ','.join(map(str, bb[pr])), 'oggetti': [], 'civici': []} for pr in per}
+    n = Counter()
+    for ft in _leggi_seq(f_ogg):
+        t = ft.get('properties') or {}
+        nomi = [t[k] for k in ('name', 'name:it', 'alt_name', 'official_name', 'old_name', 'loc_name', 'short_name') if t.get(k)]
+        if not nomi or not any(set(norm(x).split()) & parole_utili for x in nomi):
+            continue
+        q = _punto(ft.get('geometry') or {})
+        if not q:
+            continue
+        tipo = 'luogo' if t.get('place') else 'oggetto'
+        for pr in province(*q):
+            out[pr]['oggetti'].append([list(dict.fromkeys(nomi)), round(q[0], 6), round(q[1], 6), tipo])
+            n['oggetti'] += 1
+    for ft in _leggi_seq(f_vie):
+        t = ft.get('properties') or {}
+        nome = t.get('name')
+        if not nome or norm(nome) not in vie_utili:
+            continue
+        q = _punto(ft.get('geometry') or {})
+        if not q:
+            continue
+        for pr in province(*q):
+            out[pr]['oggetti'].append([[nome], round(q[0], 6), round(q[1], 6), 'via' if t.get('highway') else 'luogo'])
+            n['vie'] += 1
+    for ft in _leggi_seq(f_civ):
+        t = ft.get('properties') or {}
+        s, h = t.get('addr:street'), t.get('addr:housenumber')
+        if not s or not h or norm(h) not in civ_utili.get(norm(s), ()):
+            continue
+        q = _punto(ft.get('geometry') or {})
+        if not q:
+            continue
+        for pr in province(*q):
+            out[pr]['civici'].append([s, h, round(q[0], 6), round(q[1], 6)])
+            n['civici'] += 1
+    GEO.mkdir(parents=True, exist_ok=True)
+    for pr, d in out.items():
+        (GEO / f'{pr}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+    print('estratto:', dict(n), flush=True)
+
+
 if __name__ == '__main__':
     cosa = sys.argv[1] if len(sys.argv) > 1 else 'unisci'
-    if cosa == 'scarica':
+    if cosa == 'estratto':
+        estratto(*sys.argv[2:5])
+    elif cosa == 'scarica':
         scarica(int(sys.argv[2]) if len(sys.argv) > 2 else 0, int(sys.argv[3]) if len(sys.argv) > 3 else 1)
     else:
         unisci()
