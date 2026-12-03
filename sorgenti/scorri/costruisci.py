@@ -34,6 +34,17 @@ def tra(s, inizio, fine, compreso=False):
     return s[a:b + (len(fine) if compreso else 0)]
 
 
+def righe(s, inizio, ultima):
+    """Da `inizio` fino alla fine della riga in cui comincia `ultima` (cercata dopo `inizio`)."""
+    a = s.find(inizio)
+    if a < 0:
+        raise SystemExit(f"costruisci: non trovo {inizio!r} nell'index.html della guida")
+    b = s.find(ultima, a)
+    if b < 0:
+        raise SystemExit(f"costruisci: non trovo {ultima!r} dopo {inizio!r}")
+    return s[a:s.find("\n", b)]
+
+
 def pezzi(guida):
     """[(nome, testo)]: i pezzi della guida, nell'ordine in cui servono."""
     avvio = tra(guida, "async function AVVIO(D){\n", "\nawait PAUSA();")
@@ -41,15 +52,25 @@ def pezzi(guida):
     rk = tra(guida, "{const sc=p=>{", "RKALL=tutti;}}", compreso=True)
     return [
         ("categorie", tra(guida, "const CATS={", "\nconst IC={")),
+        ("icone", tra(guida, "const IC={", "\nconst PLACES = [")),
         ("luoghi di Bologna", tra(guida, "const PLACES = [", "\n];", compreso=True)),
         ("lettura dei dati", tra(guida, "function DECODIFICA(D){", "\n/* 19/11/2026 velocità")
          + "\n" + tra(guida, "function COLONNE(D){", "\nasync function AVVIO")),
         ("avvio", avvio),
         ("ordine", rk),
         ("comuni e zone", tra(guida, "const REGIONI=", "\nconst viewProvs")),
-        ("filtri", tra(guida, "const priceOk=", "\nconst tog=")),
+        ("filtri", tra(guida, "const esc=s=>", "\nconst tog=")),
         ("conteggi", tra(guida, "function contaFiltri(){", "\nfunction renderFilters")),
-        ("distanza", tra(guida, "const fmtKm=", "\nconst effKm")),
+        ("distanza", tra(guida, "const KM_PER_MIN=", "\nconst effKm")),
+        ("tempo in minuti", righe(guida, "const fmtMin=", "const fmtMin=")),
+        ("etichette", righe(guida, "function priceTag(", "function ctags(")),
+        ("etichette della scheda", righe(guida, "function tags(p)", "function tags(p)")),
+        ("link della scheda", tra(guida, "function dom(u)", "/*naviga*/")),
+        ("biglietti", tra(guida, "var AFF=", "\n/* 20/11/2026: clic") + "\n" + righe(guida, "function gcPar(", "function gcPar(")),
+        ("eventi qui", righe(guida, "const evqUrl=", "function evqRow(")),
+        ("zone", tra(guida, "window.ZONE_ACH=", "</script>")),
+        ("aree", righe(guida, "const AREE_G=", "const areaDi")),
+        ("nomi dei tipi", righe(guida, "const NM={", "const nm=")),
         ("ricerca", tra(guida, "function QOK(p){", "\nconst precarica")),
     ]
 
@@ -60,6 +81,7 @@ def motore(guida):
     return "\n".join([
         "/* ===== da qui: pezzi copiati tali e quali dall'index.html di Places (costruisci.py) ===== */",
         p["categorie"],
+        p["icone"],
         p["luoghi di Bologna"],
         p["lettura dei dati"],
         "/* cornice: il primo blocco di AVVIO(D), che trasforma le righe dei dati in luoghi */",
@@ -78,6 +100,16 @@ def motore(guida):
         p["conteggi"],
         p["distanza"],
         p["ricerca"],
+        p["tempo in minuti"],
+        p["etichette"],
+        p["etichette della scheda"],
+        p["link della scheda"],
+        p["biglietti"],
+        "let EVQ={};",
+        p["eventi qui"],
+        p["zone"],
+        p["aree"],
+        p["nomi dei tipi"],
         "/* ===== fine dei pezzi copiati ===== */",
     ])
 
