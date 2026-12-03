@@ -130,7 +130,7 @@ async def giro(b, nome, w, h, errori):
         errori.append(f"{nome}: la scheda non ha Chiudi e Torna indietro scritti ({t})")
     await pg.keyboard.press("Escape")
     # tutti i tipi (il sottomenu completo)
-    await pg.click(".tipib")
+    await pg.click(".tipib:visible, .latofil:visible")
     await pg.wait_for_timeout(400)
     await pg.click("#filtrifoglio [data-m=sub]")   # v13: i tipi stanno dentro «Filtri»
     await pg.wait_for_timeout(400)
@@ -158,7 +158,7 @@ async def giro(b, nome, w, h, errori):
     await pg.screenshot(path=f"/tmp/scorri-{nome}-10-zone.png")
     await pg.evaluate("SCORRI.stato.grp='p';SCORRI.stato.drill=[];SCORRI.cambiaZona('bologna-bo')")
     # filtri
-    await pg.click(".tipib")                    # v13: «Filtri» in alto apre il menu dei filtri
+    await pg.click(".tipib:visible, .latofil:visible")                    # v13: «Filtri» in alto apre il menu dei filtri
     await pg.wait_for_timeout(400)
     await pg.screenshot(path=f"/tmp/scorri-{nome}-4-filtri.png")
     await spia("filtri")
