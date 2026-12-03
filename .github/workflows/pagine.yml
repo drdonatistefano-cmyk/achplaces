@@ -38,3 +38,19 @@ jobs:
           git add -A comune luogo regione comuni en sitemap.xml sitemap-*.xml robots.txt pagine.css
           git commit -qm "Pagine per Google: $(date +%F)" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase -q --no-edit && git push -q && { pubblica; exit 0; }; sleep $((RANDOM % 15 + 5)); done; exit 1
+      - name: Avvisa Events se i comuni della mappa del sito sono cambiati (3/12/2026)
+        # Stefano 3/12: «quando si aggiorna Places e c'è un aggiornamento che incide, aggiorna anche l'altro; solo se necessario».
+        # Events (eventi-bologna) collega i suoi luoghi alle pagine /comune/ di questa guida: lo avvisiamo solo se l'elenco
+        # cambia. Senza la chiave EVENTS_AVVISO non fa niente e non ferma niente.
+        if: success()
+        env: { T: "${{ secrets.EVENTS_AVVISO }}" }
+        run: |
+          [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] && { echo "niente salvato, niente avviso"; exit 0; }
+          a=$(git show "$GITHUB_SHA:sitemap-1.xml" 2>/dev/null | grep -o '/comune/[a-z0-9-]*/' | sort -u | md5sum)
+          b=$(grep -o '/comune/[a-z0-9-]*/' sitemap-1.xml | sort -u | md5sum)
+          [ "$a" = "$b" ] && { echo "elenco uguale, niente avviso a Events"; exit 0; }
+          [ -z "$T" ] && { echo "::warning::elenco cambiato ma manca la chiave EVENTS_AVVISO: Events non avvisato"; exit 0; }
+          curl -fsS -o /dev/null -X POST -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/drdonatistefano-cmyk/eventi-bologna/dispatches \
+            -d '{"event_type":"guide-cambiate","client_payload":{"da":"places"}}' && echo "avviso mandato a Events" \
+            || echo "::warning::avviso a Events non riuscito"
