@@ -674,6 +674,38 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 .luogoS{background:rgba(0,0,0,.36)!important}
 .tasto .icona{background:rgba(0,0,0,.34)!important}
 .dock{background:#fffdf9!important}
+/* ---------- v13 ---------- */
+/* menu in basso: solo il centro, un pallino per livello */
+.dock .aggpm.solo{padding:0;background:none;border:0}
+.dock .aggpm.solo .liv{min-width:0;display:flex!important;flex-flow:row wrap!important;align-items:center;justify-content:center;column-gap:7px;row-gap:3px;padding:7px 20px 6px!important;height:auto!important;line-height:1.1;font-size:15px}
+.dock .aggpm.solo .liv svg{width:17px;height:17px;margin:0!important}
+.dock .aggpm.solo .liv i{flex-basis:100%;display:flex;justify-content:center;gap:4px;margin:0!important}
+.dock:has(.aggpm.solo){border-radius:999px!important;padding:4px!important}
+.dock{padding:5px!important}
+/* tasti della scheda eleganti (Stefano 16:37 «troppo colorati … tipo quella di TikTok su Events»): tutti uguali, scuri, icona bianca */
+.sch .sgb svg.ic,.sch .sgb .waic,.sch .sgb .evqlogo,.sch .sgb.pri svg.ic{background:#222b26!important;box-shadow:0 3px 10px rgba(20,28,24,.18)!important}
+.sch .sgb.pri svg.ic{background:var(--terra)!important}
+.sch .sgb>span:not(.waic):not(.evqlogo){color:#2b332e!important;font-weight:600!important}
+/* scheda sul PC: grande, intera, su due colonne, con lo sfondo scuro dietro */
+@media (min-width:1000px){
+ #scheda{background:rgba(12,16,14,.62)!important;display:flex;align-items:center;justify-content:center}
+ #scheda[hidden]{display:none!important}
+ #scheda>div{position:relative!important;inset:auto!important;transform:none!important;margin:0!important;width:min(1120px,94vw)!important;max-width:none!important;height:min(90vh,940px)!important;max-height:none!important;border-radius:24px!important;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+ #scheda .fcorpo{height:100%;padding:0!important;overflow:hidden!important}
+ #scheda .sch.due{display:grid!important;grid-template-columns:minmax(0,46%) minmax(0,54%);height:100%;padding:0!important}
+ #scheda .sch.due>.sca,#scheda .sch.due>.scb{overflow-y:auto;height:100%;min-height:0;overscroll-behavior:contain}
+ #scheda .sch.due>.sca{background:#f4f1ea;border-right:1px solid var(--line);padding-bottom:18px}
+ #scheda .sch.due>.scb{padding:8px 6px 20px}
+ #scheda .sch.due .shero{min-height:340px!important;border-radius:0!important;margin:0!important}
+ #scheda .sch.due .shero h2{font-size:32px!important}
+ #scheda .sch.due .sfatti{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:14px 14px 4px!important}
+ #scheda .sch.due .sgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin:14px!important}
+ #scheda .sch.due .lead{font-size:17px!important;margin:12px 16px!important}
+ #scheda .sch.due .gnav{margin:8px 16px 0!important}
+ #scheda .sch.due>.sca,#scheda .sch.due>.scb{margin:0!important}
+ #scheda .sch.due .sgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px 2px!important}
+ #scheda .sch.due .sgb svg.ic,#scheda .sch.due .sgb .waic,#scheda .sch.due .sgb .evqlogo{width:48px!important;height:48px!important;padding:13px!important}
+}
 </style>
 </head>
 <body>
@@ -1412,7 +1444,7 @@ function disegnaRighe(){
   var el=document.getElementById("filtri");el.innerHTML="";
   function chip(dove,t,on,fn,cls){var b=document.createElement("button");b.className="chip"+(on?" on":"")+(cls?" "+cls:"");b.innerHTML=t;b.onclick=fn;dove.appendChild(b);return b}
   /* riga 3 (subito sotto le categorie): le sottocategorie, sempre visibili; si sommano alla categoria scelta */
-  chip(el,'<svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true">'+ICOSVG["🗂"]+"</svg> Filtri ▾",false,apriTipi,"tipib");
+  chip(el,'<svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true">'+ICOSVG["🗂"]+"</svg> Filtri ▾",false,function(){apriFiltri()},"tipib");
   var N=contaC(),voci=[];
   if(S.cat.size){chip(el,"Tutti",!S.sub.size,function(){S.sub.clear();tutto()});
     FVM.forEach(function(m){if(!S.cat.has(m.k))return;Object.keys(m.s).forEach(function(t){var c=N.sub[m.k+"|"+t]||0;if(c||S.sub.has(m.k+"|"+t))voci.push([m.k,t,c])})})}
@@ -1423,14 +1455,12 @@ function disegnaRighe(){
 /* la barra in basso: Filtri, aggregatore, Scorri */
 var LSCORRI=[];
 function disegnaDock(){
+  /* v13 (Stefano 3/12 16:39): in basso resta solo il menu centrale col pallino; niente filtri, più/meno, Scorri
+     (i filtri sono in alto in «Filtri», lo Scorri parte toccando una scheda, si torna con la freccia del browser) */
   var D=document.getElementById("dock"),vis=stato.vista==="elenco";D.hidden=!vis;if(!vis)return;
-  var n=nFiltri()+(S.near?1:0),L=LVv(),i=L.indexOf(stato.grp);
-  D.innerHTML='<button class="dfil filtrib" aria-label="Filtri">☰ <span class="t">Filtri</span>'+(n?' <span class="nb">'+n+"</span>":"")+"</button>"+
-    '<div class="aggpm" role="group" aria-label="Raggruppa i luoghi"><button class="pm" aria-label="Disaggrega: più dettaglio"'+(i>=L.length-1?" disabled":"")+'>−</button><button class="liv" aria-label="Scegli come raggruppare">'+NOMI_LV[stato.grp][0]+" "+NOMI_LV[stato.grp][1]+" ▾<i>"+L.map(function(x,k){return '<b class="'+(k===i?"on":"")+'"></b>'}).join("")+'</i></button><button class="pm" aria-label="Aggrega: raggruppa di più"'+(i<=0?" disabled":"")+'>+</button></div>'+
-    '<button class="dsc" id="avvia" aria-label="Scorri a tutto schermo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="t">Scorri</span></button>';
-  D.querySelector(".dfil").onclick=apriFiltri;
-  var bb=D.querySelectorAll(".aggpm button");bb[0].onclick=function(){livello(1)};bb[2].onclick=function(){livello(-1)};bb[1].onclick=apriLivelli;
-  D.querySelector("#avvia").onclick=function(){vistaScorri(LSCORRI,0)};
+  var L=LVv(),i=L.indexOf(stato.grp);
+  D.innerHTML='<div class="aggpm solo" role="group" aria-label="Raggruppa i luoghi"><button class="liv" aria-label="Scegli come raggruppare">'+NOMI_LV[stato.grp][0]+" "+NOMI_LV[stato.grp][1]+" ▾<i>"+L.map(function(x,k){return '<b class="'+(k===i?"on":"")+'"></b>'}).join("")+"</i></button></div>";
+  D.querySelector(".liv").onclick=apriLivelli;
 }
 function aggInline(){var L=LVv();if(L.length<2)return "";return '<div class="aggin" role="group" aria-label="Raggruppa">'+L.slice().reverse().map(function(g){return '<button data-lvl="'+g+'" class="'+(stato.grp===g?"on":"")+'">'+NOMI_LV[g][0]+" "+NOMI_LV[g][1]+"</button>"}).join("")+"</div>"}
 /* la barra dei filtri attivi: Indietro (il passo precedente), ogni filtro con la sua ✕, Azzera tutto */
@@ -1445,7 +1475,7 @@ function barraAttivi(){
   if(stato.grp!=="p")v.push(["grp","",NOMI_LV[stato.grp][0]+" per "+NOMI_LV[stato.grp][1].toLowerCase()]);
   stato.drill.forEach(function(d,i){v.push(["drill",String(i),"› "+d.n])});
   if(!v.length&&!PASSI.length)return "";
-  return '<div class="attivi">'+(PASSI.length?'<button class="ind" data-ind aria-label="Indietro">‹ Indietro</button>':"")+'<div class="afs">'+
+  return '<div class="attivi"><div class="afs">'+
     v.map(function(x){return '<button class="af" data-af="'+x[0]+'" data-k="'+esc(x[1])+'" aria-label="Togli '+esc(x[2])+'">'+esc(x[2])+" <b>✕</b></button>"}).join("")+"</div>"+
     (v.length?'<button class="azz" data-azz aria-label="Azzera tutti i filtri">✕ Azzera</button>':"")+"</div>"}
 function clicAttivi(ev){
@@ -1778,7 +1808,12 @@ var COL_TASTI={"Biglietti":"#d9480f","Visite guidate":"#7c3aed","Orari":"#475569
   "UNESCO":"#1f5fa8","Wikipedia":"#3f3f46","Copia indirizzo":"#64748b","Copiato":"#64748b","Salva":"#e11d48","Salvato":"#e11d48",
   "WhatsApp":"#1fa855","Scorri da qui":"#111827","Eventi qui":"#b45309","Mostre ed eventi":"#b45309","FAI":"#b3261e"};
 var ICO_RIGHE={"Indirizzo":"📍","UNESCO":"🌍","Comune":"🏘️","FAI":"🛡️","Orari":"🕘","Tempo":"⏱","Accessibilità":"♿","Ingresso":"🎟️","Eventi":"📅","Eventi qui":"📅"};
-function abbellisci(F){
+function dueColonne(F){
+  var S0=F.querySelector(".sch");if(!S0||!matchMedia("(min-width:1000px)").matches||S0.classList.contains("due"))return;
+  var a=document.createElement("div"),b=document.createElement("div");a.className="sca";b.className="scb";
+  Array.from(S0.children).forEach(function(x){(x.matches(".shero,.sfatti,.sgrid,.tixn")?a:b).appendChild(x)});
+  S0.appendChild(a);S0.appendChild(b);S0.classList.add("due")}
+function abbellisci(F){dueColonne(F);
   F.querySelectorAll(".sgb").forEach(function(b){var sp=b.querySelector("span:not(.waic):not(.evqlogo)"),t=sp&&sp.firstChild?sp.firstChild.textContent.trim():"";
     b.style.setProperty("--bc",COL_TASTI[t]||(b.classList.contains("pri")?"#d9480f":"#3a6a48"));var sm=b.querySelector("small");if(sm)b.title=t+" · "+sm.textContent});
   F.querySelectorAll(".srow").forEach(function(r){var sp=r.querySelector("span"),t=sp?sp.textContent.trim():"",e=ICO_RIGHE[t];if(!e||r.querySelector(".sri"))return;

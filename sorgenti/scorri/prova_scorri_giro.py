@@ -90,7 +90,7 @@ async def giro(b, nome, w, h, errori):
     await pg.screenshot(path=f"/tmp/scorri-{nome}-12-doppia.png")
     await pg.click("#sezioni button >> nth=0")
     # scorrimento
-    await pg.click("#avvia")
+    await pg.click(".voce .play >> nth=0")      # v13: lo Scorri parte toccando una scheda
     await pg.wait_for_timeout(1200)
     await spia("scorri")
     await pg.screenshot(path=f"/tmp/scorri-{nome}-2-scorri.png")
@@ -110,7 +110,7 @@ async def giro(b, nome, w, h, errori):
     await pg.wait_for_timeout(300)
     await pg.screenshot(path=f"/tmp/scorri-{nome}-11-attivi.png")
     a = await pg.evaluate("()=>[SCORRI.stato.grp,[...window.S.cat],[...window.S.sub].length]")
-    await pg.click(".attivi [data-ind]")
+    await pg.go_back()                          # v13: «Indietro» è la freccia del browser
     await pg.wait_for_timeout(300)
     b2 = await pg.evaluate("()=>[[...window.S.cat],[...window.S.sub].length]")
     if not (a[2] == 1 and b2[1] == 0 and b2[0] == a[1]):
@@ -132,12 +132,16 @@ async def giro(b, nome, w, h, errori):
     # tutti i tipi (il sottomenu completo)
     await pg.click(".tipib")
     await pg.wait_for_timeout(400)
+    await pg.click("#filtrifoglio [data-m=sub]")   # v13: i tipi stanno dentro «Filtri»
+    await pg.wait_for_timeout(400)
     await spia("tutti i tipi")
     await pg.screenshot(path=f"/tmp/scorri-{nome}-8-tipi.png")
     await pg.keyboard.press("Escape")
     # aggregatore: + fino alle province, poi dentro un riquadro
     await pg.evaluate("SCORRI.cambiaZona('provincia-bo')")
-    await pg.click(".aggpm .pm >> nth=1")
+    await pg.click(".aggpm .liv")              # v13: i livelli si scelgono dal menu centrale
+    await pg.wait_for_timeout(300)
+    await pg.click("#foglio [data-g=c]")
     await pg.wait_for_timeout(500)
     await spia("aggregato comuni")
     await pg.screenshot(path=f"/tmp/scorri-{nome}-9-comuni.png")
@@ -154,7 +158,7 @@ async def giro(b, nome, w, h, errori):
     await pg.screenshot(path=f"/tmp/scorri-{nome}-10-zone.png")
     await pg.evaluate("SCORRI.stato.grp='p';SCORRI.stato.drill=[];SCORRI.cambiaZona('bologna-bo')")
     # filtri
-    await pg.click(".filtrib")
+    await pg.click(".tipib")                    # v13: «Filtri» in alto apre il menu dei filtri
     await pg.wait_for_timeout(400)
     await pg.screenshot(path=f"/tmp/scorri-{nome}-4-filtri.png")
     await spia("filtri")
