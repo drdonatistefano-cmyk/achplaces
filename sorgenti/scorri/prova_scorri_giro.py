@@ -82,6 +82,23 @@ async def giro(b, nome, w, h, errori):
     await spia("comune")
     await pg.screenshot(path=f"/tmp/scorri-{nome}-3-comune.png")
     await pg.click("#lind")
+    # Indietro e Azzera: categoria, poi un tipo; Indietro toglie il tipo, Azzera toglie tutto
+    await pg.click("#sezioni button >> nth=4")
+    await pg.wait_for_timeout(300)
+    await pg.click("#filtri .chip >> nth=2")
+    await pg.wait_for_timeout(300)
+    await pg.screenshot(path=f"/tmp/scorri-{nome}-11-attivi.png")
+    a = await pg.evaluate("()=>[SCORRI.stato.grp,[...window.S.cat],[...window.S.sub].length]")
+    await pg.click(".attivi [data-ind]")
+    await pg.wait_for_timeout(300)
+    b2 = await pg.evaluate("()=>[[...window.S.cat],[...window.S.sub].length]")
+    if not (a[2] == 1 and b2[1] == 0 and b2[0] == a[1]):
+        errori.append(f"{nome}: Indietro non torna al passo prima ({a} → {b2})")
+    await pg.click(".attivi [data-azz]")
+    await pg.wait_for_timeout(300)
+    c3 = await pg.evaluate("()=>[window.S.cat.size,window.S.sub.size,!!document.querySelector('.attivi [data-azz]')]")
+    if c3 != [0, 0, False]:
+        errori.append(f"{nome}: Azzera tutto non azzera ({c3})")
     # la scheda completa, dall'elenco e dallo scorrimento
     await pg.click(".voce .apri >> nth=0")
     await pg.wait_for_timeout(900)
