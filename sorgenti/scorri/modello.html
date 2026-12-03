@@ -271,6 +271,57 @@ nav.basso small{font-size:10px;background:var(--terra);color:#fff;border-radius:
  .aiuto kbd{font-family:inherit;border:1px solid rgba(255,255,255,.3);border-radius:5px;padding:0 6px;margin:0 2px}
  .sugg{display:none}
 }
+/* ---------- 3/12 v5: estetica e stabilità ---------- */
+.pagina{overflow-x:hidden}
+@media (max-width:699px){#filtrifoglio>div,#zonafoglio>div,#scheda>div,#foglio>div{height:86dvh;max-height:86dvh}}
+@media (min-width:700px){#filtrifoglio>div,#zonafoglio>div,#scheda>div{height:80dvh}}
+.attivi{overflow:visible!important;gap:8px!important}
+.attivi .afs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.attivi .afs::-webkit-scrollbar{display:none}
+.attivi .ind,.attivi .azz{position:static!important;box-shadow:none!important;margin:0!important;padding:7px 12px!important;font-size:13.5px!important}
+.attivi .azz{background:#c2410c!important}
+.vazioni{gap:6px!important;flex-wrap:nowrap}
+.va{width:32px!important;height:32px!important}.va svg{width:16px!important;height:16px!important}
+.va.tk{background:var(--terra);border-color:var(--terra)}.va.tk svg{fill:#fff!important}
+.va.apri{margin-left:auto;height:32px!important;width:auto!important;padding:0 12px!important;background:var(--terra-soft);border-color:transparent}
+.voce .pills{gap:4px}.voce .pill{font-size:11px;padding:2px 7px}
+/* scheda completa: foto grande in testa */
+.sch{padding:0 0 18px!important}
+.sch>*:not(.shero){margin-left:16px;margin-right:16px}
+.shero{position:relative;min-height:230px;display:flex;align-items:flex-end;color:#fff;border-radius:20px 20px 0 0;overflow:hidden;margin-bottom:8px}
+.shero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 100%)}
+.shero .shtx{position:relative;padding:16px}
+.shero .skick{display:inline-block;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px;margin-bottom:8px;text-transform:none;letter-spacing:0}
+.shero h2{font-family:var(--serif);font-size:30px;line-height:1.05;margin:0 0 6px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.shero .scom{font-size:14.5px;opacity:.92;color:#fff}
+.sx{position:absolute;z-index:2;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);color:#fff;font-size:17px;font-weight:800}
+.sgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px 6px!important}
+.sgb{background:none!important;border:0!important;min-height:0!important;padding:4px 0!important;font-size:11.5px!important;font-weight:700!important;color:var(--ink)!important;gap:6px!important}
+.sgb svg.ic{width:48px!important;height:48px!important;padding:13px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--terra-ink)}
+.sgb.pri svg.ic{background:var(--terra);border-color:var(--terra);color:#fff}
+.sgb .waic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#e3f6ea}.sgb .waic svg{width:22px;height:22px}
+.sgb .evqlogo svg{width:48px!important;height:48px!important}
+.sgb small{font-size:10px!important}
+@media (min-width:700px){.sgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.shero{min-height:280px}.shero h2{font-size:36px}}
+/* aggregati: riquadri verticali con foto, stile TikTok */
+.tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (min-width:1100px){.tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+.tiles .acard{position:relative;display:block;margin:0;padding:0;aspect-ratio:9/14;border:0;border-radius:16px;overflow:hidden;color:#fff;box-shadow:0 4px 14px rgba(30,40,25,.16)}
+.tiles .acard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tiles .acard:hover img{transform:scale(1.04)}
+.tiles .acard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.82) 100%)}
+.tiles .acard>*:not(img){position:absolute;z-index:1}
+.tiles .acard .ac{top:8px;left:8px;flex-direction:row;justify-content:flex-start;text-align:left;display:flex;align-items:baseline;gap:4px;min-width:0;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);padding:3px 9px;border-radius:999px}
+.tiles .acard .ac b{font-family:var(--sans);font-size:15px;color:#fff;line-height:1.2}.tiles .acard .ac small{font-size:11px;color:rgba(255,255,255,.85)}
+.tiles .acard .ab{left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:3px}
+.tiles .acard .an{font-family:var(--serif);font-size:19px;line-height:1.1;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.tiles .acard .as{font-size:11.5px;color:rgba(255,255,255,.85)}
+.tiles .acard .ap{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.tiles .acard .apill{font-size:11px;font-weight:750;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.2);border:0;color:#fff}
+.tiles .acard .aplay{top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+.tiles .acard .aplay svg{width:16px;height:16px;fill:#fff}
+.tiles .acard .aentra{top:48px;right:8px;font-size:11.5px;font-weight:800;background:#fff;color:var(--ink);border-radius:999px;padding:4px 9px}
 /* ---------- 3/12 v4: «Dove» chiaro, aggregatore discreto, foglio Filtri a menu ---------- */
 .zonab{flex-direction:column;align-items:flex-start;gap:0;line-height:1.1;padding:4px 12px 5px!important;border-radius:14px!important;max-width:52vw}
 .zonab small{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
@@ -294,10 +345,7 @@ nav.basso small{font-size:10px;background:var(--terra);color:#fff;border-radius:
 .fsez{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:16px 4px 2px}
 /* a scomparsa come in Dinners (Stefano 3/12 07:47): scendendo nell'elenco spariscono la riga del marchio e la barra delle viste,
    la barra Filtri/aggregatore/Scorri scende in fondo; risalendo torna tutto. Stesse soglie di Dinners (60 px, 28 px). */
-.riga1{transition:max-height .25s ease,opacity .2s ease,padding .25s ease;max-height:80px;overflow:hidden}
-body.compatta .riga1{max-height:0;opacity:0;padding-top:0;padding-bottom:0;pointer-events:none}
 body.compatta header{box-shadow:0 2px 10px rgba(40,50,30,.12)}
-body.compatta .sezioni{padding-top:calc(6px + env(safe-area-inset-top))}
 nav.basso{transition:transform .25s ease}
 #vista{transition:bottom .25s ease}
 .dock{transition:bottom .25s ease}
@@ -524,9 +572,9 @@ function barraAttivi(){
   if(stato.grp!=="p")v.push(["grp","",NOMI_LV[stato.grp][0]+" per "+NOMI_LV[stato.grp][1].toLowerCase()]);
   stato.drill.forEach(function(d,i){v.push(["drill",String(i),"› "+d.n])});
   if(!v.length&&!PASSI.length)return "";
-  return '<div class="attivi">'+(PASSI.length?'<button class="ind" data-ind>‹ Indietro</button>':"")+(v.length?'<span class="lab">Attivi</span>':"")+
-    v.map(function(x){return '<button class="af" data-af="'+x[0]+'" data-k="'+esc(x[1])+'" aria-label="Togli '+esc(x[2])+'">'+esc(x[2])+" <b>✕</b></button>"}).join("")+
-    (v.length?'<button class="azz" data-azz>✕ Azzera tutto</button>':"")+"</div>"}
+  return '<div class="attivi">'+(PASSI.length?'<button class="ind" data-ind aria-label="Indietro">‹ Indietro</button>':"")+'<div class="afs">'+
+    v.map(function(x){return '<button class="af" data-af="'+x[0]+'" data-k="'+esc(x[1])+'" aria-label="Togli '+esc(x[2])+'">'+esc(x[2])+" <b>✕</b></button>"}).join("")+"</div>"+
+    (v.length?'<button class="azz" data-azz aria-label="Azzera tutti i filtri">✕ Azzera</button>':"")+"</div>"}
 function clicAttivi(ev){
   if(ev.target.closest("[data-ind]")){indietro();return true}
   if(ev.target.closest("[data-azz]")){S.cat.clear();azzera();stato.grp="p";stato.drill=[];stato.tanti=60;tutto();return true}
@@ -682,8 +730,9 @@ function voce(p,i){
       '<div class="vl">📍 <b>'+esc(p.com)+"</b>"+(cm.provName&&cm.provName!==p.com?" · "+esc(cm.prov):"")+' <span class="entra">il comune ›</span></div>'+
       (p.desc?'<p class="vd">'+esc(p.desc)+"</p>":'<p class="vd attesa" data-desc="'+esc(p.id)+'">…</p>')+pillDi(p)+
       '<div class="vazioni"><button class="va salva'+(eSalvato(p)?" salvato":"")+'" aria-label="Salva tra i miei luoghi">'+IC2.cuore+'</button><button class="va invia" aria-label="Invia">'+IC2.invia+"</button>"+
-      '<button class="va suMappa" aria-label="Mappa">'+IC2.mappa+'</button><button class="va apri" aria-label="Apri la scheda completa di '+esc(p.name)+'">Apri ›</button>'+
-      (b?'<a class="va link" href="'+esc(b)+'" target="_blank" rel="noopener sponsored">Biglietti ›</a>':s?'<a class="va link" href="'+esc(s)+'" target="_blank" rel="noopener">Sito ›</a>':"")+"</div>"+
+      '<button class="va suMappa" aria-label="Mappa">'+IC2.mappa+"</button>"+
+      (b?'<a class="va tk" href="'+esc(b)+'" target="_blank" rel="noopener sponsored" aria-label="Biglietti" title="Biglietti">'+IC2.biglietti+"</a>":s?'<a class="va" href="'+esc(s)+'" target="_blank" rel="noopener" aria-label="Sito ufficiale" title="Sito ufficiale">'+IC2.sito+"</a>":"")+
+      '<button class="va apri" aria-label="Apri la scheda completa di '+esc(p.name)+'">Apri ›</button></div>'+
     "</div></article>"}
 function testoScorri(p){return esc(p.desc||"")+(p.why?"<i>"+esc(p.why)+"</i>":"")}
 function carta(p){
@@ -788,8 +837,9 @@ function apriScheda(p,l){
   var tg=tags(p).replace(/(<span class="mst[^"]*">)([^<A-Za-zÀ-ÿ0-9«(€]+)/gu,'$1<i class="em">$2</i>');
   var nav=l.length>1?'<nav class="gnav" aria-label="Luoghi della selezione"><button data-sn="-1"'+(SCH.i?"":" disabled")+'>‹ Precedente</button><span>'+(SCH.i+1).toLocaleString("it-IT")+" di "+l.length.toLocaleString("it-IT")+'</span><button data-sn="1"'+(SCH.i<l.length-1?"":" disabled")+">Successivo ›</button></nav>":"";
   var F=document.getElementById("scheda");
-  F.firstElementChild.innerHTML='<div class="ftesta"><h4 style="color:'+colCat(c.k)+'">'+c.em+" "+esc((CATS[p.cat]||{}).long||"")+'</h4><button class="fx" data-chiudi aria-label="Chiudi">✕</button></div><div class="fcorpo sch">'+
-    '<div class="shead">'+(FOTOM[p.id]?'<img src="'+esc(fotoSrc(p.id))+'" alt="" style="background:'+(fotoCol(p.id)||"var(--line)")+'" onerror="this.remove()">':"")+'<div><div class="skick" style="color:'+colCat(c.k)+'">'+esc((CATS[p.cat]||{}).long||"")+" · "+esc(nm(p.sub))+'</div><h2 id="s-title">'+esc(p.name)+'</h2><div class="scom">'+esc(p.com)+" ("+esc(p.comSlug.split("-").pop().toUpperCase())+")</div></div></div>"+
+  F.firstElementChild.innerHTML='<div class="fcorpo sch">'+
+    '<div class="shero" style="background:'+(FOTOM[p.id]?"url('"+esc(fotoSrc(p.id))+"') center/cover,":"")+sfondoCol(fotoCol(p.id)||colCat(c.k))+'"><button class="sx" data-chiudi aria-label="Chiudi">✕</button>'+
+      '<div class="shtx"><span class="skick">'+c.em+" "+esc((CATS[p.cat]||{}).long||"")+" · "+esc(nm(p.sub))+'</span><h2 id="s-title">'+esc(p.name)+'</h2><div class="scom">📍 '+esc(p.com)+" ("+esc(p.comSlug.split("-").pop().toUpperCase())+")</div></div></div>"+
     nav+'<div class="smeta">'+tg+"</div>"+
     (p.statusNote?'<div class="cnote"><span aria-hidden="true">⚠️</span><div>'+esc(p.statusNote)+"</div></div>":"")+
     '<p class="lead">'+esc(p.desc||"")+"</p>"+
@@ -846,11 +896,15 @@ function vistaGruppi(gg,h){
   function sotto(ps){if(liv==="c")return "";var nx={a:"r",r:"v",v:"c",z:"c"}[liv],st=new Set(ps.map(KG[nx]));return st.size+" "+({r:st.size===1?"regione":"regioni",v:st.size===1?"provincia":"province",c:st.size===1?"comune":"comuni"}[nx])}
   h+=gg.crumb;LSCORRI=list.slice().sort(function(x,y){return (x.rk||1e9)-(y.rk||1e9)});
   if(S.ideal.has("borghi")&&liv==="c"&&!stato.drill.length)h+='<div class="abanner"><span>🏘️ <b>I Borghi più belli d\'Italia</b> · i comuni della guida che fanno parte del club</span><a href="https://borghipiubelliditalia.it/" target="_blank" rel="noopener">Sito ufficiale ↗</a></div>';
-  var mostra=Math.min(GR.length,stato.tanti);
+  var mostra=Math.min(GR.length,stato.tanti);h+='<div class="tiles">';
   for(var i=0;i<mostra;i++){var k=GR[i][0],ps=GR[i][1],nn=nome(k,ps),cnt={};ps.forEach(function(p){var x=FVG(p)[0];cnt[x]=(cnt[x]||0)+1});
-    var pills=FVM.filter(function(m){return cnt[m.k]}).sort(function(a,b){return cnt[b.k]-cnt[a.k]}).map(function(m){return '<span class="apill" style="color:'+colCat(m.k)+'" title="'+esc(m.l)+'">'+m.e+" "+cnt[m.k]+"</span>"}).join("");
-    h+='<div class="acard" data-g="'+i+'" role="button" tabindex="0"><span class="ab"><b class="an">'+esc(nn[0])+"</b>"+(nn[1]?'<span class="as">'+esc(nn[1])+"</span>":"")+'<span class="ap">'+pills+'</span><span class="at">'+ps.slice(0,3).map(function(p){return esc(p.name)}).join(" · ")+"</span>"+
-      '<span class="aaz"><span data-sc>▶ Scorri</span>'+(liv==="c"?'<span class="sec" data-in>Entra ›</span>':'<span class="sec">Apri ›</span>')+'</span></span><span class="ac"><b>'+ps.length.toLocaleString("it-IT")+"</b><small>"+(ps.length===1?"luogo":"luoghi")+"</small>"+(sotto(ps)?"<small>"+sotto(ps)+"</small>":"")+"</span></div>"}
+    var ord=ps.slice().sort(function(x,y){return (x.rk||1e9)-(y.rk||1e9)}),fp=ord.find(function(p){return FOTOM[p.id]})||ord[0],f=fotoSrc(fp.id);
+    var pills=FVM.filter(function(m){return cnt[m.k]}).sort(function(a,b){return cnt[b.k]-cnt[a.k]}).slice(0,4).map(function(m){return '<span class="apill" title="'+esc(m.l)+'">'+m.e+" "+cnt[m.k]+"</span>"}).join("");
+    h+='<div class="acard" data-g="'+i+'" role="button" tabindex="0" aria-label="'+esc(nn[0])+", "+ps.length+' luoghi" style="background:'+(fotoCol(fp.id)||"#3a6a48")+'">'+(f?'<img loading="lazy" alt="" src="'+esc(f)+'" onerror="this.remove()">':"")+
+      '<span class="ac"><b>'+ps.length.toLocaleString("it-IT")+"</b><small>"+(ps.length===1?"luogo":"luoghi")+"</small></span>"+
+      '<span class="ab"><b class="an">'+esc(nn[0])+"</b>"+'<span class="as">'+esc(sotto(ps)||nn[1])+'</span><span class="ap">'+pills+"</span></span>"+
+      '<button class="aplay" data-sc aria-label="Scorri '+esc(nn[0])+'"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>'+(liv==="c"?'<button class="aentra" data-in>Entra ›</button>':"")+"</div>"}
+  h+="</div>";
   if(mostra<GR.length)h+='<button class="altri" id="altri">Mostra altri '+Math.min(60,GR.length-mostra)+" di "+(GR.length-mostra).toLocaleString("it-IT")+"</button>";
   V.innerHTML=h+PIEDE+"</div>";
   V.querySelector(".pagina").addEventListener("click",function(ev){
