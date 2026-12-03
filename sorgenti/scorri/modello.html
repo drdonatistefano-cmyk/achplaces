@@ -706,13 +706,35 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
  #scheda .sch.due .sgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px 2px!important}
  #scheda .sch.due .sgb svg.ic,#scheda .sch.due .sgb .waic,#scheda .sch.due .sgb .evqlogo{width:48px!important;height:48px!important;padding:13px!important}
 }
+/* ---------- v14 (Stefano 3/12 16:48) ---------- */
+/* «Dove»: una pillola chiara ed elegante, con il segnaposto nel cerchio e la freccia */
+.zonab{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:9px!important;padding:5px 12px 5px 5px!important;border-radius:999px!important;background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 2px 10px rgba(30,40,30,.07);max-width:min(62vw,360px)!important;line-height:1.15}
+.zonab .zpin{flex:none;width:32px;height:32px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center;font-style:normal}
+.zonab .zpin svg{width:17px;height:17px}
+.zonab .ztx{display:flex;flex-direction:column;min-width:0;text-align:left}
+.zonab .ztx small{font-size:9.5px!important;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);opacity:1!important}
+.zonab .ztx b{font-size:14.5px;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zonab .zfr{flex:none;width:16px;height:16px;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* «Riconoscimenti» scritto in orizzontale, a metà altezza delle bolle */
+#sezioni .ricsep{align-items:center!important;justify-content:center;padding:0 6px 26px 12px!important;margin-left:6px}
+#sezioni .ricsep b{writing-mode:horizontal-tb!important;transform:none!important;font-size:10px!important;letter-spacing:.08em;line-height:1.25;text-align:center;max-width:78px;white-space:normal;word-break:break-word}
+/* sul PC le icone in alto e i tipi stanno al centro */
+#sezioni .ricsep b{white-space:nowrap!important;max-width:none!important;letter-spacing:.05em!important}
+@media (min-width:1000px){
+ #sezioni{justify-content:safe center!important;gap:10px!important;padding-top:10px!important;padding-bottom:6px!important}
+ #sezioni .bub{width:62px!important;height:62px!important}
+ #sezioni .bub .isv{width:26px!important;height:26px!important}
+ #sezioni .bl{font-size:13.5px!important}
+ #sezioni button{min-width:84px}
+ #filtri{justify-content:safe center!important}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="riga1">
     <a class="marchio" href="../" aria-label="Ach's Places, torna alla guida"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Ach's <i>Places</i></span></a>
-    <button class="zonab" id="zonab" aria-label="Dove: cambia la zona"><small>Dove</small><span><b id="zonan">Bologna</b> ▾</span></button>
+    <button class="zonab" id="zonab" aria-label="Dove: cambia la zona"><i class="zpin"><svg class="isv" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></i><span class="ztx"><small>Dove</small><b id="zonan">Bologna</b></span><svg class="zfr" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <nav class="guide" aria-label="Le altre guide di Ach"><a class="tondo" href="https://achevents.com/" title="Ach's Events: spettacoli, mostre, cinema" aria-label="Ach's Events"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg><span>Events</span></a><a class="tondo" href="https://achdinners.com/" title="Ach's Dinners: dove mangiare" aria-label="Ach's Dinners"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe3" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg><span>Dinners</span></a><a class="tondo" href="https://achdishes.com/" title="Ach's Dishes: cosa cucinare" aria-label="Ach's Dishes"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/><path d="M30 71 H70"/></g></svg><span>Dishes</span></a></nav>
   </div>
   <nav class="sezioni" id="sezioni" role="tablist" aria-label="Categoria"></nav>
