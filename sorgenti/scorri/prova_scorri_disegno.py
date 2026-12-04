@@ -61,7 +61,7 @@ async def misura(b, nome, w, h, esiti):
         await pg.click(".voce .play >> nth=0")
         await pg.wait_for_timeout(1500)
         r = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.carta')].slice(0,5);
-          return {n:c.length, dis:c.filter(x=>x.querySelector('.sfondo svg.dis')).length,
+          return {n:c.length, dis:c.filter(x=>x.querySelector('.sfondo svg.dis, .sfondo canvas.schizzo')).length,
                   foto:c.filter(x=>/url\\(/.test(x.querySelector('.sfondo').getAttribute('style')||'')).length,
                   tondi:c.filter(x=>x.querySelector('.ftondo img')).length}}""")
         ok(r["n"] > 0 and r["dis"] == r["n"], f"scorrimento: disegno in {r['dis']} schede su {r['n']}")
@@ -70,7 +70,18 @@ async def misura(b, nome, w, h, esiti):
           return {aloni:b.length, chiari:b.filter(x=>{const f=getComputedStyle(x).filter;const m=/brightness\\(([\\d.]+)\\)/.exec(f);return m&&+m[1]>=1.1&&/blur\\((2\\d|[3-9]\\d)px/.test(f)}).length,
                   scuro:c.filter(x=>{const g=x.querySelector('svg.dis g[stroke]');return g&&g.getAttribute('stroke')!=='#fff'}).length, n:c.length}}""")
         ok(r2["aloni"] > 0 and r2["chiari"] == r2["aloni"], f"scorrimento: colori della foto chiari e sfocati ({r2['chiari']} su {r2['aloni']})")
-        ok(r2["scuro"] == r2["n"], f"scorrimento: disegno scuro ({r2['scuro']} su {r2['n']})")
+        nsvg = await pg.evaluate("document.querySelectorAll('.carta .sfondo svg.dis').length")
+        ok(r2["scuro"] == nsvg, f"scorrimento: disegno scuro ({r2['scuro']} su {nsvg})")
+        # v29 (Stefano 4/12 10:10 «carboncino»): schizzo ricavato dalla foto, disegnato davvero (pixel scuri) e visibile
+        await pg.wait_for_timeout(800)
+        r3 = await pg.evaluate("""()=>[...document.querySelectorAll('.carta canvas.schizzo')].slice(0,5).map(cv=>{
+            const d=cv.getContext('2d').getImageData(0,0,168,168).data;let sc=0;for(let i=0;i<d.length;i+=4)if(d[i]<150)sc++;
+            return {scuri:sc/(168*168),pronto:cv.classList.contains('pronto'),op:+getComputedStyle(cv).opacity}})""")
+        ok(r3, f"scorrimento: schizzi dalla foto presenti ({len(r3)})")
+        ok(all(x["pronto"] and x["op"] > .5 for x in r3), f"scorrimento: schizzi pronti e visibili {r3[:2]}")
+        ok(all(.02 < x["scuri"] < .45 for x in r3), f"scorrimento: schizzi con tratti, né vuoti né pieni {[round(x['scuri'],3) for x in r3]}")
+        tipi = await pg.evaluate("[SCORRI.usaSchizzo({tipo:'Laghi',k:'nat'},'x.webp'),SCORRI.usaSchizzo({tipo:'Castelli',k:'mon'},'x.webp'),SCORRI.usaSchizzo({tipo:'Castelli',k:'mon'},'')]")
+        ok(tipi == [False, True, False], f"scorrimento: paesaggi e luoghi senza foto tengono il disegno per tipo {tipi}")
         await pg.screenshot(path=f"/tmp/scorri-disegno-{nome}-carta.png")
         esiti.append((True, f"{nome}: scorrimento, {r['tondi']} foto nel tondo su {r['n']}"))
         await pg.keyboard.press("Escape")
