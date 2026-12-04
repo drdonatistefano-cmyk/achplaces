@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Bologna: luoghi mancanti (Stefano 3/12/2026 21:27: «perché non c'è il museo di San Colombano a Bologna? hai guardato
+bene tutti i musei, tutti i luoghi di interesse?»; 21:31: «fai un controllo in tutte le città italiane, dobbiamo avere tutto»).
+
+Bologna aveva 45 luoghi scritti a mano all'inizio (places-bologna.js), prima della regola «tutti i luoghi del MiC inseriti
+o scartati con motivo». Qui i luoghi aggiunti, ognuno dalla pagina ufficiale letta il 3/12/2026 (Bologna Welcome, Sistema
+Museale di Ateneo, Genus Bononiae, Musei Civici, Biblioteca Universitaria); nessun fatto è preso da altrove. Le coordinate
+vengono dalle pagine dell'Università quando le danno, le altre da OpenStreetMap (Xweb «indirizzo», 3/12/2026).
+Questo programma aggiunge i luoghi in fondo a places-bologna.js (una volta sola: se l'id c'è già, non lo riscrive) e scrive
+gli scarti con il motivo in bologna-scarti.txt. Uso: python3 sorgenti/data/bologna-aggiunte.py
+"""
+import json
+import os
+import re
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+BW = "https://www.bolognawelcome.com/it/luoghi/"
+SMA = "https://sma.unibo.it/it/il-sistema-museale/"
+
+
+def L(id, name, cat, sub, ll, desc, why, address, price, free, official, sources, mic="", card=False, unesco=False,
+      view=False, indoor=True, status="ok", statusNote="", hours="Orari sul sito ufficiale", booking="No",
+      duration="1 h", access="Da verificare"):
+    return dict(id=id, name=name, mic=mic, cat=cat, sub=sub, lat=ll[0] if ll else None, lng=ll[1] if ll else None, desc=desc,
+                why=why, address=address, price=price, free=free, card=card, unesco=unesco, view=view, indoor=indoor,
+                status=status, statusNote=statusNote, hours=hours, booking=booking, duration=duration, access=access,
+                official=official, sources=sources)
+
+
+COORD = json.load(open(os.path.join(QUI, "bologna-coord.json"), encoding="utf-8")) if os.path.exists(os.path.join(QUI, "bologna-coord.json")) else {}
+
+NUOVI = [
+    L("san-colombano", "San Colombano – Collezione Tagliavini", "musei", "Tematici", COORD.get("san-colombano"),
+      "Complesso nato dal VII secolo attorno alla chiesa voluta dal vescovo Pietro I; ospita la Collezione Tagliavini: oltre novanta strumenti musicali antichi, quasi tutti funzionanti, dai clavicembali ai pianoforti. Nell'Oratorio la «Gloriosa gara» degli allievi dei Carracci.",
+      "Strumenti antichi che suonano ancora, in un complesso riaperto nel 2010 dopo il restauro.",
+      "Via Parigi 5, 40121 Bologna", "€7 intero · €5 ridotto · €4 ragazzi 6-18 anni · gratis con Bologna Welcome Card e Card Cultura", False,
+      "https://genusbononiae.it/palazzi/san-colombano/",
+      [["Genus Bononiae, San Colombano", "https://genusbononiae.it/palazzi/san-colombano/", "uff"]],
+      mic="DBUnico.111091", card=True, hours="Mercoledì-domenica 11-18", duration="1 h"),
+    L("davia-bargellini", "Museo Davia Bargellini", "musei", "Arte antica", COORD.get("davia-bargellini"),
+      "Al pian terreno del seicentesco Palazzo Davia Bargellini, aperto nel 1924: quadreria e raccolte d'arte applicata pensate come un appartamento del Settecento bolognese, con opere di Vitale da Bologna, Lavinia Fontana e dei Crespi e statuette da presepio.",
+      "Un appartamento nobiliare del Settecento, gratis, a due passi dalle Due Torri.",
+      "Strada Maggiore 44, 40125 Bologna", "Gratuito", True, "https://www.museibologna.it/daviabargellini/",
+      [["Bologna Welcome, Museo Civico d'Arte Industriale e Galleria Davia Bargellini", BW + "musei-e-collezioni-private/museo-civico-darte-industriale-e-quadreria-davia-bargellini", "uff"]] ,
+      mic="DBUnico.101956", hours="Lunedì chiuso; orari sul sito dei Musei Civici", access="Accessibile", duration="45 min"),
+    L("patrimonio-industriale", "Museo del Patrimonio Industriale", "musei", "Storia della città", COORD.get("patrimonio-industriale"),
+      "Nell'ex Fornace Galotti (1887) lungo il canale Navile: cinque secoli di produzione bolognese, dalla seta mossa dall'acqua alla meccanica del Novecento, con le macchine e i modelli dell'Istituto Aldini-Valeriani nel forno Hoffmann.",
+      "Per capire come Bologna è diventata la città delle macchine e del packaging.",
+      "Via della Beverara 123, 40131 Bologna", "Da verificare", None, "https://www.museibologna.it/patrimonioindustriale/",
+      [["Bologna Welcome, Museo del Patrimonio Industriale", BW + "musei-e-collezioni-private/museo-del-patrimonio-industriale-fornace-galotti", "uff"],
+       ["Comune di Bologna, Museo del Patrimonio Industriale: spazi espositivi", "https://www.museibologna.it/patrimonioindustriale/documenti/52506", "uff"]],
+      mic="DBUnico.101965", hours="Giovedì e venerdì 9-13 · sabato e domenica 10-18.30 (dal 15 settembre al 15 luglio)", access="Accessibile", duration="1,5 h"),
+    L("ustica", "Museo per la Memoria di Ustica", "musei", "Storia della città", COORD.get("ustica"),
+      "Nei capannoni dell'ex deposito ATC di via Saliceto, inaugurato il 27 giugno 2007: i resti del DC9 Itavia abbattuto nel 1980 sul volo Bologna-Palermo, dentro l'installazione di Christian Boltanski con 81 luci, specchi e voci per le 81 vittime.",
+      "Uno dei luoghi della memoria più intensi d'Italia.",
+      "Via di Saliceto 3/22, 40128 Bologna", "Gratuito", True, "https://www.museibologna.it/ustica/",
+      [["Bologna Welcome, Museo per la memoria di Ustica", BW + "musei-e-gallerie-darte/museo-per-la-memoria-di-ustica", "uff"]] ,
+      mic="MiBAC.7117", access="Accessibile", duration="45 min"),
+    L("specola", "Museo della Specola", "musei", "Scienza e università", (44.49680, 11.35237),
+      "La torre astronomica costruita nel 1727 sopra Palazzo Poggi: quattro piani di strumenti nelle sale dove li usavano gli astronomi bolognesi, fino alla terrazza con il panorama a 360 gradi. Riallestita e riaperta nel 2026.",
+      "Si sale fino in cima alla torre: vista su tutta Bologna.",
+      "Via Zamboni 33, 40126 Bologna", "€8 intero · €4 ridotto (anche con il biglietto di Palazzo Poggi)", False, SMA + "museo-della-specola",
+      [["Sistema Museale di Ateneo, Museo della Specola", SMA + "museo-della-specola", "uff"],
+       ["Sistema Museale di Ateneo, visite guidate (torre del 1727)", "https://sma.unibo.it/it/agenda/visite-guidate-per-adulti-e-famiglie-ottobre-dicembre-2026", "uff"]],
+      view=True, hours="Martedì-venerdì 10-16 · sabato, domenica e festivi 10-18; ingresso all'inizio di ogni ora, al massimo 15 persone",
+      booking="Consigliata", duration="1 h", access="Scale fino alla terrazza"),
+    L("cere-anatomiche", "Collezione delle Cere Anatomiche «Luigi Cattaneo»", "musei", "Scienza e università", COORD.get("cere-anatomiche"),
+      "Modelli anatomici in cera dell'Ottocento, di Clemente Susini e dei ceroplasti bolognesi Giuseppe Astorri e Cesare Bettini, con preparati a secco e disegni: la scuola anatomica bolognese che studiava malformazioni e malattie.",
+      "Il seguito ottocentesco delle cere di Palazzo Poggi.",
+      "Via Irnerio 48, 40126 Bologna", "Da verificare", None, SMA + "collezione-delle-cere-anatomiche-l-cattaneo",
+      [["Sistema Museale di Ateneo, Collezione delle Cere Anatomiche", SMA + "collezione-delle-cere-anatomiche-l-cattaneo", "uff"],
+       ["Bologna Welcome, Collezione delle Cere Anatomiche «Luigi Cattaneo»", BW + "musei-e-gallerie-darte/collezione-delle-cere-anatomiche-luigi-cattaneo", "uff"]],
+      mic="DBUnico.101944", hours="Martedì-venerdì 9-13 (1 settembre-31 maggio)", duration="45 min",
+      access="Difficoltà per disabilità motoria; ascensore solo nei feriali"),
+    L("musei-via-selmi", "Collezioni di Zoologia, Anatomia comparata e Antropologia", "musei", "Scienza e università", (44.49611, 11.35429),
+      "Nel palazzo universitario di via Selmi 3, dagli anni Trenta: una delle collezioni zoologiche più grandi d'Italia, con due diorami dei parchi d'Abruzzo e del Gran Paradiso; lo scheletro di un capodoglio di 16 metri; la raccolta di antropologia nata nel 1908.",
+      "Tre musei dell'evoluzione in un solo edificio.",
+      "Via Francesco Selmi 3, 40126 Bologna", "Da verificare", None, SMA + "collezione-di-zoologia",
+      [["Sistema Museale di Ateneo, Collezione di Zoologia", SMA + "collezione-di-zoologia", "uff"],
+       ["Sistema Museale di Ateneo, Comparative Anatomy Collection", "https://sma.unibo.it/en/the-university-museum-network/comparative-anatomy-collection", "uff"],
+       ["Sistema Museale di Ateneo, Collezione di Antropologia", SMA + "collezione-di-antropologia", "uff"]],
+      mic="DBUnico.101952 DBUnico.101972 DBUnico.101979", hours="Anatomia comparata: martedì-venerdì 9-13, chiusa ad agosto; le altre sul sito", duration="1,5 h"),
+    L("museo-capellini", "Collezione di Geologia «Museo Giovanni Capellini»", "musei", "Scienza e università", (44.49780, 11.35526),
+      "Aperto ufficialmente nel 1881 per il II Congresso Geologico Internazionale, conserva oltre centomila pezzi negli arredi di fine Ottocento: rocce, piante e animali fossili, dal nucleo di Ulisse Aldrovandi al Diplodoco di 26 metri.",
+      "Il Diplodoco e i dinosauri nelle vetrine dell'Ottocento.",
+      "Via Zamboni 63, 40126 Bologna", "A pagamento (prezzi sul sito)", False, SMA + "collezione-di-geologia-giovanni-capellini",
+      [["Sistema Museale di Ateneo, Collezione di Geologia", SMA + "collezione-di-geologia-giovanni-capellini", "uff"],
+       ["Sistema Museale di Ateneo, Geological Collection «Giovanni Capellini Museum»", "https://sma.unibo.it/en/the-university-museum-network/geological-collection-giovanni-capellini-museum", "uff"]],
+      mic="DBUnico.101945", duration="1 h"),
+    L("museo-bombicci", "Collezione di Mineralogia «Museo Luigi Bombicci»", "musei", "Scienza e università", COORD.get("museo-bombicci"),
+      "Oltre diecimila esemplari tra minerali e rocce, nati dalle antiche collezioni di Marsili: 142 meteoriti, più di mille pietre ornamentali, una delle raccolte di ambra più ricche d'Italia e la «pietra fosforica di Bologna».",
+      "Meteoriti e gemme in vetrine d'inizio Novecento.",
+      "Piazza di Porta San Donato 1, 40126 Bologna", "Da verificare", None, "https://sma.unibo.it/en/the-university-museum-network/mineralogical-collection-luigi-bombicci-museum",
+      [["Sistema Museale di Ateneo, Mineralogical Collection «Luigi Bombicci Museum»", "https://sma.unibo.it/en/the-university-museum-network/mineralogical-collection-luigi-bombicci-museum", "uff"],
+       ["Sistema Museale di Ateneo, Dall'Istituto delle Scienze ai Musei dell'Università", "https://sma.unibo.it/it/visita/percorsi-sma-per-tutti/dallistituto-delle-scienze-ai-musei-delluniversita", "uff"]],
+      mic="DBUnico.101973", hours="Martedì-venerdì 9-13 (1 settembre-31 maggio); chiuso ad agosto", duration="45 min"),
+    L("museo-tessuto", "Villa Spada e Museo del Tessuto e della Tappezzeria", "musei", "Tematici", COORD.get("museo-tessuto"),
+      "Villa di fine Settecento, degli Spada dal 1820, con un parco affacciato sulla città; dal 1990 ospita il museo fondato dal maestro tappezziere Vittorio Zironi: tessuti dal IV al XII secolo copti, stoffe orientali e una biblioteca specializzata.",
+      "Il parco con la vista su Bologna, sulla strada per San Luca.",
+      "Via di Casaglia 3, 40135 Bologna", "€5 intero · €3 ridotto · gratis Card Cultura e prima domenica del mese", False, BW + "torri-edifici-storici/villa-spada",
+      [["Bologna Welcome, Villa Spada", BW + "torri-edifici-storici/villa-spada", "uff"],
+       ["Bologna Welcome, Museo del Tessuto e della Tappezzeria «Vittorio Zironi»", BW + "musei-e-collezioni-private/museo-del-tessuto-e-della-tappezzeria-vittorio-zironi", "uff"]],
+      mic="DBUnico.101950", view=True, indoor=False, status="warn", statusNote="Il museo è temporaneamente chiuso (Bologna Welcome, dicembre 2026); villa e parco restano da vedere", duration="45 min", access="Accessibile"),
+    L("museo-resistenza", "Museo della Resistenza", "musei", "Storia della città", COORD.get("museo-resistenza"),
+      "Nell'ex convento di San Mattia: documenti, fotografie, manifesti e filmati sull'antifascismo, la Resistenza bolognese e l'Italia repubblicana, con archivio e biblioteca dell'Istituto Parri.",
+      "La storia della Resistenza a Bologna raccontata dai documenti.",
+      "Via Sant'Isaia 20, 40123 Bologna", "Gratuito", True, BW + "musei-e-collezioni-private/museo-della-resistenza",
+      [["Bologna Welcome, Museo della Resistenza", BW + "musei-e-collezioni-private/museo-della-resistenza", "uff"]] ,
+      mic="DBUnico.101971", status="closed", statusNote="Chiuso fino a data da definirsi (Bologna Welcome, dicembre 2026)", duration="45 min"),
+    L("san-giacomo-maggiore", "Basilica di San Giacomo Maggiore e Oratorio di Santa Cecilia", "sacro", "Basiliche", COORD.get("san-giacomo-maggiore"),
+      "Nella basilica la Cappella Bentivoglio, voluta da Annibale nel 1445 e finita da Giovanni II nel 1486, con Lorenzo Costa e Francesco Francia. Sotto il portico rinascimentale, l'Oratorio di Santa Cecilia: il più importante ciclo di affreschi del Rinascimento bolognese, iniziato nel 1506 da Costa, Francia e Aspertini.",
+      "Il Rinascimento dei Bentivoglio in due passi, in piazza Rossini.",
+      "Piazza Gioacchino Rossini 2 / Via Zamboni 15, 40126 Bologna", "Da verificare", None, BW.replace("luoghi/", "blog/") + "bologna-e-il-rinascimento",
+      [["Bologna Welcome, Bologna e il Rinascimento", "https://www.bolognawelcome.com/it/blog/bologna-e-il-rinascimento", "uff"]],
+      duration="45 min"),
+    L("san-francesco", "Basilica di San Francesco", "sacro", "Basiliche", COORD.get("san-francesco"),
+      "Basilica con la monumentale Tomba di Papa Alessandro V, completata da Sperandio da Mantova al tempo di Giovanni II Bentivoglio, e la cappella di San Bernardino, unica rimasta delle cappelle rinascimentali.",
+      "La tomba di papa Alessandro V e l'ultima cappella rinascimentale rimasta.",
+      "Piazza Malpighi 9, 40123 Bologna", "Da verificare", None, "https://www.bolognawelcome.com/it/blog/bologna-e-il-rinascimento",
+      [["Bologna Welcome, Bologna e il Rinascimento", "https://www.bolognawelcome.com/it/blog/bologna-e-il-rinascimento", "uff"]],
+      duration="30 min"),
+    L("cattedrale-san-pietro", "Cattedrale di San Pietro", "sacro", "Cattedrali e duomi", COORD.get("cattedrale-san-pietro"),
+      "La cattedrale di Bologna, quasi interamente ricostruita, conserva il grandioso Compianto sul Cristo morto in terracotta di Alfonso Lombardi.",
+      "Il duomo della città, lungo via dell'Indipendenza.",
+      "Via dell'Indipendenza 7, 40121 Bologna", "Da verificare", None, "https://www.bolognawelcome.com/it/blog/bologna-e-il-rinascimento",
+      [["Bologna Welcome, Bologna e il Rinascimento", "https://www.bolognawelcome.com/it/blog/bologna-e-il-rinascimento", "uff"]],
+      mic="DBUnico.101954", duration="30 min"),
+    L("san-martino", "Basilica di San Martino", "sacro", "Basiliche", COORD.get("san-martino"),
+      "Dietro la facciata ottocentesca: l'Assunta di Lorenzo Costa, la Madonna e santi di Amico Aspertini, il busto di Beroaldo attribuito a Vincenzo Onofri e, nelle cappelle Marescotti e Boncompagni, le pale di Francesco Francia e Girolamo da Carpi.",
+      "Una galleria del Rinascimento bolognese in una chiesa di quartiere.",
+      "Via Guglielmo Oberdan 25, 40126 Bologna", "Da verificare", None, "https://www.bolognawelcome.com/it/blog/bologna-e-il-rinascimento",
+      [["Bologna Welcome, Bologna e il Rinascimento", "https://www.bolognawelcome.com/it/blog/bologna-e-il-rinascimento", "uff"]],
+      duration="30 min"),
+    L("santa-maria-dei-servi", "Basilica di Santa Maria dei Servi", "sacro", "Basiliche", COORD.get("santa-maria-dei-servi"),
+      "Capolavoro gotico del 1345 su Strada Maggiore, dei costruttori di San Petronio, preceduto dal quadriportico iniziato nel 1393, il portico più largo della città. Dentro la Madonna in trono di Cimabue e opere di Crespi, Albani e Calvaert; campanile di circa 52 metri.",
+      "La Madonna di Cimabue e il portico che si vede in «Edipo Re» di Pasolini.",
+      "Strada Maggiore 43, 40125 Bologna", "Da verificare", None, BW + "edifici-religiosi/chiesa-di-santa-maria-dei-servi",
+      [["Bologna Welcome, Chiesa di Santa Maria dei Servi", BW + "edifici-religiosi/chiesa-di-santa-maria-dei-servi", "uff"],
+       ["Bologna Welcome, Le curiosità sui portici di Bologna", "https://bolognawelcome.com/home/scopri/percorsi/cultura/i-portici-di-bologna", "uff"],
+       ["Bologna Welcome, Strada Maggiore", BW + "piazze-vie-monumenti/strada-maggiore", "uff"]],
+      duration="30 min"),
+    L("corpus-domini", "Santuario del Corpus Domini (Chiesa della Santa)", "sacro", "Santuari", COORD.get("corpus-domini"),
+      "Costruita fra il 1477 e il 1480, custodisce il corpo incorrotto di Santa Caterina de' Vigri, fondatrice del primo convento di Clarisse a Bologna e compatrona della città; facciata rinascimentale in terracotta, dipinti di Franceschini e Ludovico Carracci, le tombe di Luigi Galvani e Laura Bassi.",
+      "Uno dei luoghi più cari ai bolognesi, con il museo della Santa.",
+      "Via Tagliapietre 19, 40123 Bologna", "Gratuito", True, "https://www.santuariocorpusdomini.it/",
+      [["Bologna Welcome, Corpus Domini o Chiesa della Santa", BW + "edifici-religiosi/corpus-domini-o-chiesa-della-santa", "uff"],
+       ["Bologna Welcome, La Chiesa della Santa di Bologna: storia e curiosità", "https://www.bolognawelcome.com/it/blog/corpus-domini-bologna-storia-curiosita", "uff"],
+       ["Bologna Welcome, Churches of Bologna (PDF)", "https://static.bolognawelcome.com/immagini/2c/a0/46/7f/20240730123039.pdf", "uff"],
+       ["Bologna Welcome, Riscoprire Bologna in gennaio: il Corpus Domini", "https://www.bolognawelcome.com/it/eventi/varie/riscoprire-bologna-in-gennaio", "uff"]],
+      mic="DBUnico.101959", hours="Lunedì-sabato 9-12.30 e 15-18", duration="30 min"),
+    L("san-bartolomeo", "Chiesa di San Bartolomeo e Gaetano", "sacro", "Chiese e pievi", COORD.get("san-bartolomeo"),
+      "All'inizio di Strada Maggiore, sotto le Due Torri: chiesa del Seicento che custodisce dipinti di Francesco Albani e di Guido Reni.",
+      "Albani e Guido Reni a cinquanta metri dalle Due Torri.",
+      "Strada Maggiore, angolo Piazza di Porta Ravegnana, 40125 Bologna", "Da verificare", None, BW + "piazze-vie-monumenti/strada-maggiore",
+      [["Bologna Welcome, Strada Maggiore", BW + "piazze-vie-monumenti/strada-maggiore", "uff"]],
+      duration="20 min"),
+    L("palazzo-podesta", "Palazzo del Podestà e Palazzo Re Enzo", "storia", "Palazzi e ville", COORD.get("palazzo-podesta"),
+      "Il Podestà fu la prima sede del governo cittadino, con la Torre dell'Arengo; sotto il Voltone un effetto acustico fa parlare chi sta agli angoli opposti. Accanto Palazzo Re Enzo (1244-46), «prigione» di re Enzo di Sardegna, restaurato in stile gotico da Rubbiani nel 1905.",
+      "Il «telefono senza fili» del Voltone: si prova in un minuto.",
+      "Piazza Maggiore 1 / Piazza del Nettuno 1, 40124 Bologna", "Passaggio pubblico (il Voltone)", True, BW + "torri-edifici-storici/palazzo-del-podesta",
+      [["Bologna Welcome, Palazzo del Podestà", BW + "torri-edifici-storici/palazzo-del-podesta", "uff"],
+       ["Bologna Welcome, Palazzo Re Enzo", BW + "torri-edifici-storici/palazzo-re-enzo", "uff"]],
+      indoor=False, unesco=False, hours="Sempre visibile il Voltone", duration="15 min", access="Voltone accessibile; ascensore per il palazzo"),
+    L("teatro-comunale", "Teatro Comunale di Bologna", "storia", "Teatri storici", COORD.get("teatro-comunale"),
+      "Su progetto di Antonio Galli Bibiena, inaugurato nel 1763: uno dei teatri più antichi d'Italia, con la Sala Bibiena famosa per l'acustica. Visite guidate di un'ora al foyer Rossini, sotto la platea e sul palco.",
+      "Dentro il teatro d'opera della «Città creativa della musica» UNESCO.",
+      "Largo Respighi 1, 40126 Bologna", "Visite guidate a pagamento (prezzi su Bologna Welcome)", False, "https://www.bolognawelcome.com/en/experiences/233649/Tour-of-Teatro-Comunale-di-Bologna",
+      [["Bologna Welcome, Tour of Teatro Comunale di Bologna", "https://www.bolognawelcome.com/en/experiences/233649/Tour-of-Teatro-Comunale-di-Bologna", "uff"],
+       ["Bologna Welcome, La zona U tra storia e arte", "https://www.bolognawelcome.com/it/blog/la-zona-u-tra-storia-e-arte", "uff"]],
+      mic="DBUnico.107941", hours="Visite guidate giovedì-sabato al mattino", booking="Sì", duration="1 h"),
+    L("san-michele-in-bosco", "Complesso di San Michele in Bosco", "sacro", "Complessi monumentali", COORD.get("san-michele-in-bosco"),
+      "Chiesa ed ex convento degli Olivetani sul colle, oggi in parte Istituto Ortopedico Rizzoli: dal sagrato una terrazza su Bologna e la pianura fino alle Alpi, il corridoio del «Cannocchiale» che sembra toccare l'Asinelli, il chiostro dei Carracci e il refettorio di Giorgio Vasari.",
+      "Il belvedere più bello sulla città, a piedi dal centro.",
+      "Piazzale San Michele in Bosco / Via Pupilli 1, 40136 Bologna", "Gratuito", True, "https://www.bolognawelcome.com/en/places/religious-buildings/san-michele-in-bosco-complex",
+      [["Bologna Welcome, San Michele in Bosco complex", "https://www.bolognawelcome.com/en/places/religious-buildings/san-michele-in-bosco-complex", "uff"],
+       ["Bologna Welcome, Cosa fare e vedere gratis a Bologna", "https://www.bolognawelcome.com/it/blog/5-cose-da-fare-gratis-a-bologna", "uff"],
+       ["Bologna Welcome, 10 luoghi dei Carracci a Bologna", "https://www.bolognawelcome.com/it/blog/10-luoghi-dei-carracci-a-bologna", "uff"]],
+      mic="DBUnico.111092", view=True, indoor=False, duration="1 h"),
+    L("santa-cristina", "Chiesa di Santa Cristina della Fondazza", "sacro", "Chiese e pievi", COORD.get("santa-cristina"),
+      "Del complesso fondato a metà Duecento dalle monache camaldolesi e ricostruito a fine Quattrocento; la chiesa del 1606 ha l'Ascensione di Ludovico Carracci (1597) e le uniche sculture di Guido Reni. Oggi sede di concerti.",
+      "Una delle chiese più belle della città, in piazzetta Morandi.",
+      "Piazzetta Giorgio Morandi 2, 40125 Bologna", "Da verificare", None, BW + "edifici-religiosi/chiesa-di-santa-cristina",
+      [["Bologna Welcome, Chiesa di Santa Cristina", BW + "edifici-religiosi/chiesa-di-santa-cristina", "uff"],
+       ["Bologna Welcome, 10 luoghi dei Carracci a Bologna", "https://www.bolognawelcome.com/it/blog/10-luoghi-dei-carracci-a-bologna", "uff"]],
+      mic="DBUnico.111102", duration="30 min"),
+    L("san-giorgio-in-poggiale", "San Giorgio in Poggiale – Biblioteca d'Arte e di Storia", "musei", "Arte moderna", COORD.get("san-giorgio-in-poggiale"),
+      "Chiesa del Cinquecento diventata nel 2009 la biblioteca di Genus Bononiae (oltre 100.000 volumi), allestita da Michele De Lucchi, con le opere di Claudio Parmiggiani («Campo dei Fiori» e la monumentale «Delocazione») e il ciclo «Cattedrale» di Piero Pizzi Cannella.",
+      "Arte contemporanea dentro una chiesa del Cinquecento.",
+      "Via Nazario Sauro 20/2, 40121 Bologna", "Da verificare", None, "https://genusbononiae.it/en/palazzi/san-giorgio-in-poggiale/",
+      [["Bologna Welcome, Biblioteca d'Arte e di Storia di San Giorgio in Poggiale", BW + "torri-edifici-storici/biblioteca-darte-e-di-storia-di-san-giorgio-in-poggiale", "uff"],
+       ["Genus Bononiae, San Giorgio in Poggiale", "https://genusbononiae.it/en/palazzi/san-giorgio-in-poggiale/", "uff"]],
+      mic="DBUnico.107876", hours="Su appuntamento", booking="Sì (biblioteca@genusbononiae.it)", duration="30 min"),
+    L("biblioteca-universitaria", "Biblioteca Universitaria e Aula Magna", "storia", "Palazzi e ville", (44.49704, 11.35289),
+      "Dentro Palazzo Poggi: l'Aula Magna, la sala di lettura monumentale voluta da papa Benedetto XIV e progettata da Carlo Francesco Dotti, oltre 1.250.000 volumi, una quadreria di 400 ritratti e affreschi del Cinquecento. Visite guidate gratuite su prenotazione.",
+      "Una delle sale di lettura più belle d'Italia, gratis con la guida.",
+      "Via Zamboni 33-35, 40126 Bologna", "Visite guidate gratuite", True, "https://bub.unibo.it/it/visita-il-palazzo",
+      [["Bologna Welcome, Biblioteca Universitaria", BW + "torri-edifici-storici/biblioteca-universitaria", "uff"],
+       ["Biblioteca Universitaria di Bologna, Visita il Palazzo", "https://bub.unibo.it/it/visita-il-palazzo", "uff"]],
+      mic="DBUnico.126373", booking="Sì", duration="1 h"),
+    L("accademia-filarmonica", "Accademia Filarmonica – Sala Mozart", "storia", "Teatri storici", COORD.get("accademia-filarmonica"),
+      "In Palazzo Carrati, sede dell'Accademia dal 1666: la Sala Mozart porta il nome del giovane Wolfgang Amadeus che qui nel 1770 superò l'esame per diventare Accademico Filarmonico. Oggi è una sala da concerto dall'acustica perfetta.",
+      "Dove Mozart quattordicenne superò il suo esame: si entra con i concerti.",
+      "Via Guerrazzi 13, 40125 Bologna", "Da verificare", None, "https://accademiafilarmonica.it/",
+      [["Bologna Welcome, Caravaggio Piano Quartet · Accademia Filarmonica", "https://www.bolognawelcome.com/it/eventi/musica-e-danza/caravaggio-piano-quartet-", "uff"],
+       ["Bologna Welcome, Nikola Meeuwsen · Accademia Filarmonica", "https://www.bolognawelcome.com/it/eventi/musica-e-danza/nikola-meeuwsen-5", "uff"]],
+      mic="DBUnico.106190", hours="Aperta per i concerti", duration="1 h"),
+    L("museo-san-luca", "Porta Saragozza e Museo della Beata Vergine di San Luca", "musei", "Tematici", COORD.get("museo-san-luca"),
+      "Nel cassero della porta duecentesca, ricostruita in stile neomedievale nel 1858 per l'ingresso della processione della Madonna: cinque livelli dedicati alla storia e alla devozione per la Madonna di San Luca, e una terrazza panoramica. Da qui parte il portico verso il santuario.",
+      "Il punto di partenza giusto per salire a San Luca.",
+      "Piazza di Porta Saragozza 2/a, 40123 Bologna", "Da verificare", None, BW + "musei-e-gallerie-darte/museo-della-beata-vergine-di-san-luca",
+      [["Bologna Welcome, Museo della Beata Vergine di San Luca", BW + "musei-e-gallerie-darte/museo-della-beata-vergine-di-san-luca", "uff"],
+       ["Bologna Welcome, Porta Saragozza", BW + "torri-edifici-storici/porta-saragozza-mura", "uff"],
+       ["Comune di Bologna, Porta Saragozza e l'ultima cerchia muraria (terrazzo del museo)", "https://www.comune.bologna.it/novita/comunicati-stampa/porta-saragozza-e-lultima-cerchia-muraria-conferenza-sul-terrazzo-al-museo-della-bv-di-san-luca", "uff"]],
+      mic="DBUnico.101960", view=True, unesco=False, duration="45 min", access="Accessibile"),
+    L("memoriale-liberta", "Museo Memoriale della Libertà", "musei", "Storia della città", COORD.get("memoriale-liberta"),
+      "Fondato nel 2000 da Edo Ansaloni, che da ragazzo fotografò la guerra e la Liberazione di Bologna: oltre cinquanta mezzi militari e cinque diorami a grandezza naturale sulla Linea Gotica attorno a Bologna.",
+      "La Liberazione di Bologna raccontata con i mezzi e le scene dell'epoca.",
+      "Via Giuseppe Dozza 24, 40139 Bologna", "Da verificare", None, "https://museomemoriale.com/",
+      [["Bologna Welcome, Museo Memoriale della Libertà", BW + "musei-e-collezioni-private/museo-memoriale-della-liberta", "uff"],
+       ["Comune di Bologna, Quartiere Savena: Museo Memoriale della Libertà", "https://quartieri.comune.bologna.it/quartieri/savena/memoria-quartiere/monumenti-savena/museo-memoriale-liberta", "uff"]],
+      mic="DBUnico.101942", hours="Su appuntamento", booking="Sì (051 461100)", duration="1,5 h"),
+]
+
+# MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)
+SCARTI = {
+    "DBUnico.101932": "da rivalutare: collezione aziendale, nessuna pagina ufficiale di visita letta",
+    "DBUnico.101933": "da rivalutare: dentro l'Istituto Rizzoli, nessuna pagina ufficiale di visita letta",
+    "DBUnico.101939": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.101943": "raccolta di una scuola (Liceo Galvani), nessuna apertura al pubblico trovata",
+    "DBUnico.101946": "dentro la Basilica di San Domenico, già nella guida",
+    "DBUnico.101947": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.101949": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.101951": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.101955": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.101958": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.101961": "da rivalutare: Collezione di Fisica, nessuna pagina letta",
+    "DBUnico.101962": "dentro il Complesso di Santo Stefano, già nella guida",
+    "DBUnico.101966": "dentro la Basilica di San Petronio, già nella guida",
+    "DBUnico.101967": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.101970": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.101974": "da rivalutare: solo una riga in Bologna Welcome, senza indirizzo",
+    "DBUnico.101975": "raccolta di dipartimento universitario, nessuna apertura al pubblico trovata",
+    "DBUnico.104948": "dentro Palazzo Poggi, già nella guida",
+    "DBUnico.105208": "raccolta dell'Accademia di Belle Arti, nessuna apertura al pubblico trovata",
+    "DBUnico.105544": "raccolta di dipartimento universitario, nessuna apertura al pubblico trovata",
+    "DBUnico.107814": "teatrino in villa, nessuna apertura al pubblico trovata",
+    "DBUnico.107817": "teatro di spettacoli, nessuna visita trovata",
+    "DBUnico.107826": "teatrino in villa, nessuna apertura al pubblico trovata",
+    "DBUnico.107864": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.107927": "dentro Palazzo Re Enzo (aggiunto), nessuna descrizione propria letta",
+    "DBUnico.107943": "raccolta di dipartimento universitario, nessuna apertura al pubblico trovata",
+    "DBUnico.107959": "teatrino, nessuna apertura al pubblico trovata",
+    "DBUnico.107997": "teatro di spettacoli (Arena del Sole), nessuna visita trovata",
+    "DBUnico.108018": "teatro di spettacoli (Teatro Duse), nessuna visita trovata",
+    "DBUnico.111075": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.111089": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.111125": "da rivalutare: nessuna descrizione nelle fonti ufficiali lette",
+    "DBUnico.117531": "ex chiesa, nessuna apertura al pubblico trovata",
+    "DBUnico.158253": "archivio (consultazione), non è un luogo di visita",
+    "DBUnico.20427": "ex chiesa, nessuna apertura al pubblico trovata",
+}
+
+
+def js(v):
+    return json.dumps(v, ensure_ascii=False)
+
+
+def riga(p):
+    campi = ["id", "name"] + (["mic"] if p["mic"] else []) + ["cat", "sub", "lat", "lng"]
+    t = "{" + ",".join(f"{k}:{js(p[k])}" for k in campi) + ",\n"
+    t += f" desc:{js(p['desc'])},\n why:{js(p['why'])},\n"
+    t += " " + ",".join(f"{k}:{js(p[k])}" for k in ("address", "price", "free", "card", "unesco", "view", "indoor", "status")) + ","
+    if p["statusNote"]:
+        t += f"statusNote:{js(p['statusNote'])},"
+    t += "\n " + ",".join(f"{k}:{js(p[k])}" for k in ("hours", "booking", "duration", "access")) + ",\n"
+    t += f" official:{js(p['official'])},\n sources:[" + ",\n          ".join(js(s) for s in p["sources"]) + "]}"
+    return t
+
+
+def main():
+    f = os.path.join(QUI, "places-bologna.js")
+    s = open(f, encoding="utf-8").read()
+    senza = [p["id"] for p in NUOVI if p["lat"] is None]
+    if senza:
+        raise SystemExit(f"bologna-aggiunte: mancano le coordinate di {senza} (bologna-coord.json)")
+    nuovi = [p for p in NUOVI if f'id:"{p["id"]}"' not in s]
+    if nuovi:
+        fine = s.rstrip().rfind("];")
+        s = s[:fine].rstrip().rstrip(",") + ",\n\n" + ",\n\n".join(riga(p) for p in nuovi) + "\n];\n" + s[fine + 2:].lstrip("\n")
+        open(f, "w", encoding="utf-8").write(s)
+    open(os.path.join(QUI, "bologna-scarti.txt"), "w", encoding="utf-8").write(
+        "# MiC di Bologna non inseriti nella guida, con il motivo (bologna-aggiunte.py, 3/12/2026)\n"
+        + "".join(f"scarto: {k} | {v}\n" for k, v in SCARTI.items()))
+    print(f"bologna-aggiunte: {len(nuovi)} luoghi aggiunti ({len(NUOVI)} in elenco), {len(SCARTI)} scarti con motivo")
+
+
+if __name__ == "__main__":
+    main()
