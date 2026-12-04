@@ -30,3 +30,4 @@ jobs:
         run: |
           git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
           python sorgenti/foto/actions_foto12.py
+# avvio 09:56
