@@ -98,6 +98,10 @@ async def misura(b, nome, w, h, esiti):
     ok(r, "scheda completa: tasto Foto")
     await carica_di_nuovo(pg)
 
+    # v35 (Stefano 4/12 18:08 «foto più a fuoco»): indirizzo della foto grande su Commons, senza rete
+    u = await pg.evaluate("SCORRI.caricaCred('rm').then(()=>SCORRI.fotoGrande('roma-rm--colosseo-anfiteatro-flavio'))")
+    ok(u == "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/500px-Colosseo_2020.jpg", f"foto grande da Commons: indirizzo giusto ({u})")
+
     # scorrimento
     if w < 700:
         await pg.click(".voce .play >> nth=0")

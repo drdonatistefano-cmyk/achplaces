@@ -1432,8 +1432,55 @@ function mostraLink(testo){var f=document.getElementById("foglio"),d=f.firstElem
   f.hidden=false;var a=d.querySelector("textarea");a.focus();a.select();f.onclick=function(e){if(e.target===f||e.target.closest("[data-chiudi]"))f.hidden=true}}
 /* ---------- la scheda completa: le stesse informazioni della scheda della guida (openSheet), nello stesso ordine ---------- */
 var CRED={},CREDP={};
-function caricaCred(pr){if(CREDP[pr])return CREDP[pr];var n=MAN&&MAN.cr&&MAN.cr[pr];if(!n)return CREDP[pr]=Promise.resolve();
+function caricaCred(pr){if(CREDP[pr])return CREDP[pr];if(!MAN)return new Promise(function(r){setTimeout(function(){caricaCred(pr).then(r)},400)});var n=MAN.cr&&MAN.cr[pr];if(!n)return CREDP[pr]=Promise.resolve();
   return CREDP[pr]=fetch("../"+n).then(function(r){return r.json()}).then(function(j){Object.assign(CRED,j);var w=document.getElementById("fcredw");if(w&&!w.firstChild)w.innerHTML=credHtml(w.dataset.pid)}).catch(function(){})}
+/* v35 (Stefano 4/12 18:08 «le foto più a fuoco e non così sbiadite»): le foto della guida sono 168×168, allargate nelle
+   schede diventano sfocate. Quando una foto propria del luogo entra nello schermo, si chiede a Wikimedia Commons la
+   stessa foto (stesso file, stessa licenza e stesso autore dei crediti) larga 500 punti (una delle misure standard
+   di Commons), al massimo 4 alla volta per non farsi bloccare e, appena è arrivata, prende il
+   posto di quella piccola. Se Commons non risponde resta la piccola. Nessun file in più nella guida. */
+/* indirizzo diretto della miniatura su upload.wikimedia.org: /thumb/<md5[0]>/<md5[0..1]>/<File>/500px-<File> */
+function md5(t){function a(x,y){var l=(x&65535)+(y&65535);return((x>>16)+(y>>16)+(l>>16))<<16|l&65535}function r(n,c){return n<<c|n>>>32-c}
+ function c(q,a1,b,x,s,t){return a(r(a(a(a1,q),a(x,t)),s),b)}function f(a1,b,c1,d,x,s,t){return c(b&c1|~b&d,a1,b,x,s,t)}function g(a1,b,c1,d,x,s,t){return c(b&d|c1&~d,a1,b,x,s,t)}
+ function h(a1,b,c1,d,x,s,t){return c(b^c1^d,a1,b,x,s,t)}function i(a1,b,c1,d,x,s,t){return c(c1^(b|~d),a1,b,x,s,t)}
+ t=unescape(encodeURIComponent(t));var n=t.length,x=[],k;for(k=0;k<n;k++)x[k>>2]|=t.charCodeAt(k)<<k%4*8;x[n>>2]|=128<<n%4*8;x[(n+8>>6<<4)+14]=n*8;
+ var A=1732584193,B=-271733879,C=-1732584194,D=271733878;for(k=0;k<x.length;k+=16){var a0=A,b0=B,c0=C,d0=D;
+ A=f(A,B,C,D,x[k]|0,7,-680876936);D=f(D,A,B,C,x[k+1]|0,12,-389564586);C=f(C,D,A,B,x[k+2]|0,17,606105819);B=f(B,C,D,A,x[k+3]|0,22,-1044525330);
+ A=f(A,B,C,D,x[k+4]|0,7,-176418897);D=f(D,A,B,C,x[k+5]|0,12,1200080426);C=f(C,D,A,B,x[k+6]|0,17,-1473231341);B=f(B,C,D,A,x[k+7]|0,22,-45705983);
+ A=f(A,B,C,D,x[k+8]|0,7,1770035416);D=f(D,A,B,C,x[k+9]|0,12,-1958414417);C=f(C,D,A,B,x[k+10]|0,17,-42063);B=f(B,C,D,A,x[k+11]|0,22,-1990404162);
+ A=f(A,B,C,D,x[k+12]|0,7,1804603682);D=f(D,A,B,C,x[k+13]|0,12,-40341101);C=f(C,D,A,B,x[k+14]|0,17,-1502002290);B=f(B,C,D,A,x[k+15]|0,22,1236535329);
+ A=g(A,B,C,D,x[k+1]|0,5,-165796510);D=g(D,A,B,C,x[k+6]|0,9,-1069501632);C=g(C,D,A,B,x[k+11]|0,14,643717713);B=g(B,C,D,A,x[k]|0,20,-373897302);
+ A=g(A,B,C,D,x[k+5]|0,5,-701558691);D=g(D,A,B,C,x[k+10]|0,9,38016083);C=g(C,D,A,B,x[k+15]|0,14,-660478335);B=g(B,C,D,A,x[k+4]|0,20,-405537848);
+ A=g(A,B,C,D,x[k+9]|0,5,568446438);D=g(D,A,B,C,x[k+14]|0,9,-1019803690);C=g(C,D,A,B,x[k+3]|0,14,-187363961);B=g(B,C,D,A,x[k+8]|0,20,1163531501);
+ A=g(A,B,C,D,x[k+13]|0,5,-1444681467);D=g(D,A,B,C,x[k+2]|0,9,-51403784);C=g(C,D,A,B,x[k+7]|0,14,1735328473);B=g(B,C,D,A,x[k+12]|0,20,-1926607734);
+ A=h(A,B,C,D,x[k+5]|0,4,-378558);D=h(D,A,B,C,x[k+8]|0,11,-2022574463);C=h(C,D,A,B,x[k+11]|0,16,1839030562);B=h(B,C,D,A,x[k+14]|0,23,-35309556);
+ A=h(A,B,C,D,x[k+1]|0,4,-1530992060);D=h(D,A,B,C,x[k+4]|0,11,1272893353);C=h(C,D,A,B,x[k+7]|0,16,-155497632);B=h(B,C,D,A,x[k+10]|0,23,-1094730640);
+ A=h(A,B,C,D,x[k+13]|0,4,681279174);D=h(D,A,B,C,x[k]|0,11,-358537222);C=h(C,D,A,B,x[k+3]|0,16,-722521979);B=h(B,C,D,A,x[k+6]|0,23,76029189);
+ A=h(A,B,C,D,x[k+9]|0,4,-640364487);D=h(D,A,B,C,x[k+12]|0,11,-421815835);C=h(C,D,A,B,x[k+15]|0,16,530742520);B=h(B,C,D,A,x[k+2]|0,23,-995338651);
+ A=i(A,B,C,D,x[k]|0,6,-198630844);D=i(D,A,B,C,x[k+7]|0,10,1126891415);C=i(C,D,A,B,x[k+14]|0,15,-1416354905);B=i(B,C,D,A,x[k+5]|0,21,-57434055);
+ A=i(A,B,C,D,x[k+12]|0,6,1700485571);D=i(D,A,B,C,x[k+3]|0,10,-1894986606);C=i(C,D,A,B,x[k+10]|0,15,-1051523);B=i(B,C,D,A,x[k+1]|0,21,-2054922799);
+ A=i(A,B,C,D,x[k+8]|0,6,1873313359);D=i(D,A,B,C,x[k+15]|0,10,-30611744);C=i(C,D,A,B,x[k+6]|0,15,-1560198380);B=i(B,C,D,A,x[k+13]|0,21,1309151649);
+ A=i(A,B,C,D,x[k+4]|0,6,-145523070);D=i(D,A,B,C,x[k+11]|0,10,-1120210379);C=i(C,D,A,B,x[k+2]|0,15,718787259);B=i(B,C,D,A,x[k+9]|0,21,-343485551);
+ A=a(A,a0);B=a(B,b0);C=a(C,c0);D=a(D,d0)}var o="",v=[A,B,C,D];for(k=0;k<16;k++)o+=("0"+(v[k>>2]>>>k%4*8&255).toString(16)).slice(-2);return o}
+function fotoGrande(id){var c=CRED[id];if(!c||c[3]||!/commons\.wikimedia\.org\/wiki\/File:/.test(c[2]||""))return "";
+  var n;try{n=decodeURIComponent(c[2].split("/wiki/File:")[1])}catch(e){return ""}n=n.replace(/ /g,"_");n=n.charAt(0).toUpperCase()+n.slice(1);
+  if(/\.(svg|tiff?|pdf|djvu)$/i.test(n))return "";var m=md5(n),e=encodeURIComponent(n).replace(/%2C/g,",").replace(/%28/g,"(").replace(/%29/g,")").replace(/%27/g,"'");
+  return "https://upload.wikimedia.org/wikipedia/commons/thumb/"+m[0]+"/"+m.slice(0,2)+"/"+e+"/500px-"+e}
+var GRANDI={};
+function ingrandisciSfondo(el){var st=el.getAttribute("style")||"",m=/url\('?\.\.\/f\/([^\/@')]+)\.webp'?\)/.exec(st);if(!m||el.dataset.gr)return;var id=decodeURIComponent(m[1]),p=PID[id];if(!p)return;el.dataset.gr="1";
+  caricaCred(fotoProv(id)).then(function(){var u=fotoGrande(id);if(!u)return;CODAF.unshift([u,function(){el.style.backgroundImage="url('"+u+"')"}]);avanti()})}
+function ingrandisci(img){if(img.dataset.gr)return;var m=/\/f\/([^\/@]+)\.webp$/.exec(img.getAttribute("src")||"");if(!m)return;var id=decodeURIComponent(m[1]),p=PID[id];if(!p)return;
+  img.dataset.gr="1";caricaCred(fotoProv(id)).then(function(){var u=fotoGrande(id);if(!u)return;
+    if(GRANDI[u]===true){img.src=u;return}prendi(u,function(){img.referrerPolicy="no-referrer";img.src=u})})}
+var CODAF=[],INVOLO=0;
+function prendi(u,fatto){CODAF.push([u,fatto]);avanti()}
+function avanti(){while(INVOLO<4&&CODAF.length){var x=CODAF.shift(),u=x[0],f=x[1];if(GRANDI[u]===true){f();continue}if(GRANDI[u]===false)continue;INVOLO++;
+  (function(u,f){var t=new Image(),fine=function(){INVOLO--;setTimeout(avanti,60)};t.decoding="async";t.referrerPolicy="no-referrer";
+   t.onload=function(){if(t.naturalWidth>200){GRANDI[u]=true;f()}fine()};t.onerror=function(){GRANDI[u]=false;fine()};t.src=u})(u,f)}}
+var occhioFoto=("IntersectionObserver" in window)?new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){occhioFoto.unobserve(e.target);ingrandisci(e.target)}})},{rootMargin:"300px"}):null;
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;
+  (n.matches(".shero")?[n]:n.querySelectorAll(".shero")).forEach(ingrandisciSfondo);
+  (n.tagName==="IMG"?[n]:n.querySelectorAll?n.querySelectorAll("img[src*='/f/']"):[]).forEach(function(i){if(/\/f\//.test(i.getAttribute("src")||"")){if(occhioFoto)occhioFoto.observe(i);else ingrandisci(i)}})})})}).observe(document.documentElement,{childList:true,subtree:true});
 function credHtml(id){var c=CRED[id];if(!fotoSrc(id)||!c)return "";var com=c[3]?"Foto del comune di "+esc(c[3])+", non del luogo · ":"";
   return '<a class="fcred" href="'+esc(c[2])+'" target="_blank" rel="noopener">📷 '+com+"Foto: "+esc(c[0]||"vedi pagina del file")+" · "+esc(c[1])+" · Wikimedia Commons ↗</a>"}
 function fotoProv(id){return id.indexOf("--")>=0?id.split("--")[0].split("-").pop():"bo"}
@@ -1940,7 +1987,7 @@ function modernizza(radice){
   mo.observe(document.body,{childList:true,subtree:true});modernizza(document.body)})();
 /* v20: memoria locale (sw.js): dalla seconda apertura i file grandi non si riscaricano */
 if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
-window.SCORRI_T=true;window.SCORRI={carta:function(){return carta_},areaTutta:function(c){return areaInfo(c)},LVv:function(){return LVv()},tipoDis:tipoDis,DIS:DIS,usaSchizzo:usaSchizzo,voce:function(id){return voce(PID[id],0)},senzaFoto:function(){for(var k in PID)if(!FOTOM[k])return k;return ""},fotoComune1:function(){for(var k in PID)if(FOTOM[k]&&FOTOM[k].split(" ")[1])return k;return ""},fotoPropria1:function(){for(var k in PID)if(FOTOM[k]&&!FOTOM[k].split(" ")[1])return k;return ""},apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},idStrati:function(){var r=[];if(strato)strato.eachLayer(function(x){r.push(L.stamp(x))});return r},sposta:function(x,y){if(carta_){carta_.panBy([x,y],{animate:false});disegnaVisibili()}},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
+window.SCORRI_T=true;window.SCORRI={fotoGrande:function(i){return fotoGrande(i)},caricaCred:function(p){return caricaCred(p)},carta:function(){return carta_},areaTutta:function(c){return areaInfo(c)},LVv:function(){return LVv()},tipoDis:tipoDis,DIS:DIS,usaSchizzo:usaSchizzo,voce:function(id){return voce(PID[id],0)},senzaFoto:function(){for(var k in PID)if(!FOTOM[k])return k;return ""},fotoComune1:function(){for(var k in PID)if(FOTOM[k]&&FOTOM[k].split(" ")[1])return k;return ""},fotoPropria1:function(){for(var k in PID)if(FOTOM[k]&&!FOTOM[k].split(" ")[1])return k;return ""},apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},idStrati:function(){var r=[];if(strato)strato.eachLayer(function(x){r.push(L.stamp(x))});return r},sposta:function(x,y){if(carta_){carta_.panBy([x,y],{animate:false});disegnaVisibili()}},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
 /* 3/12/2026 (Stefano 20:09 «adesso c'è il nuovo sito, rivedi tutti i link»): i link delle lettere aprono direttamente
    il comune (#san-giovanni-in-persiceto-bo) o il luogo (#luogo-ID); un link sconosciuto apre la pagina come sempre */
 function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)).trim().toLowerCase()}catch(e){return false}
