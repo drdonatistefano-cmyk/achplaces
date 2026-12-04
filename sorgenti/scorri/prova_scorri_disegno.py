@@ -68,6 +68,13 @@ async def misura(b, nome, w, h, esiti):
         ok(r and r["dis"] and r["senza"], f"scheda completa: senza foto c'è il disegno ({r})")
         await pg.evaluate("document.getElementById('scheda').hidden=true")
 
+    # v31 (Stefano 4/12 10:34 «non più foto identiche di rito, un ritratto del luogo in carboncino»)
+    ic, ip = await pg.evaluate("[SCORRI.fotoComune1(),SCORRI.fotoPropria1()]")
+    hc = await pg.evaluate(f"SCORRI.voce({ic!r})")
+    hp = await pg.evaluate(f"SCORRI.voce({ip!r})")
+    ok(ic and "<img" not in hc and 'class="dis"' in hc and "/f/@" not in hc, f"elenco: con la sola foto del comune c'è il ritratto a carboncino ({ic})")
+    ok(ip and "<img" in hp, f"elenco: con la foto sua il luogo la tiene ({ip})")
+
     # scorrimento
     if w < 700:
         await pg.click(".voce .play >> nth=0")
