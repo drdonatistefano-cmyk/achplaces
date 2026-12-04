@@ -1,0 +1,32 @@
+name: Foto, dodicesima ricerca (codice MiC e Wiki Loves Monuments su Wikidata)
+# 4/12/2026 (Stefano 10:50 «voglio in carboncino l'immagine del monumento reale, così sono tutte diverse»): per i luoghi
+# con la sola foto del comune cerca una foto LIBERA del luogo vero (Wikidata: codice del Ministero, poi Wiki Loves
+# Monuments vicino e con lo stesso nome). Gira sul ramo claude/foto-cerca12, gratis; non cambia la guida: i risultati
+# restano in sorgenti/foto/r12/ finché non si controllano e Stefano dice «pubblica».
+on:
+  push:
+    branches: [claude/foto-cerca12]
+    paths: ["sorgenti/foto/actions_foto12.py", ".github/workflows/foto12.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: foto12
+  cancel-in-progress: false
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pillow
+      - name: Prova senza rete
+        run: python sorgenti/foto/prova_foto12.py
+      - name: Cerca
+        env: { MINUTI: '300', RAMO: 'claude/foto-cerca12', CODA: 'sorgenti/foto/coda12.json', OUT_FOTO: 'sorgenti/foto/r12/' }
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          python sorgenti/foto/actions_foto12.py

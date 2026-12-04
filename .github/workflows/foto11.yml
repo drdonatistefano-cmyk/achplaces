@@ -1,0 +1,46 @@
+name: Foto, undicesima ricerca (luoghi nuovi, coordinate OpenStreetMap)
+# 4/12/2026 (Stefano 10:50 «carboncino del monumento reale»): i 548 luoghi aggiunti dopo la nona ricerca, mai cercati.
+# 29/11/2026 (Stefano: «voglio le foto su tutta Places»). Gira sul ramo claude/foto-cerca11, gratis: per i luoghi che hanno
+# solo la foto del comune cerca il punto su OpenStreetMap e da lì la foto libera (Commons, Wikidata). Non cambia la guida:
+# i risultati restano in sorgenti/foto/r9/ finché non si controllano e Stefano dice «pubblica».
+on:
+  push:
+    branches: [claude/foto-cerca11]
+    paths: ["sorgenti/foto/coda11.json", ".github/workflows/foto11.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: foto11
+  cancel-in-progress: false
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: { gruppo: [0, 1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pillow
+      - name: Luoghi d'interesse d'Italia da OpenStreetMap (Geofabrik, gratuito)
+        run: |
+          sudo apt-get install -y -q osmium-tool >/dev/null
+          curl -sSL -o italia.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf
+          osmium tags-filter italia.osm.pbf nwr/historic nwr/heritage nwr/boundary=protected_area \
+            nwr/tourism=attraction,museum,gallery,artwork,viewpoint \
+            nwr/amenity=place_of_worship,theatre,arts_centre,library,monastery,fountain,townhall \
+            nwr/building=church,cathedral,chapel,basilica,castle,tower,monastery,palace \
+            nwr/leisure=park,garden,nature_reserve \
+            nwr/natural=cave_entrance,peak,waterfall,spring,beach,bay,cape,volcano,gorge \
+            nwr/man_made=tower,lighthouse,bridge,watermill,windmill -o luoghi.osm.pbf --overwrite
+          osmium export luoghi.osm.pbf -f geojsonseq -a type,id -o luoghi.geojsonseq --overwrite
+          rm italia.osm.pbf; ls -la luoghi.geojsonseq
+      - name: Cerca
+        env: { MINUTI: '300', RAMO: 'claude/foto-cerca11', OSM_FILE: 'luoghi.geojsonseq', CODA: 'sorgenti/foto/coda11.json', OUT_FOTO: 'sorgenti/foto/r11/' }
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          python sorgenti/foto/actions_foto9.py ${{ matrix.gruppo }}
