@@ -50,6 +50,7 @@ prova("scarto con motivo nel blocco", "scarto: DBUnico.4 | archivio di sola cons
 prova("codice di un altro comune ignorato", "DBUnico.99" not in t)
 prova("codice non sistemato segnalato", r["codici_scoperti"] == ["Paese: DBUnico.2"], str(r["codici_scoperti"]))
 prova("«da rivalutare» non entra e resta aperto", "da rivalutare" not in t and r["da_rivalutare"] == 1, str(r))
+prova("il codice entra nel campo mic= anche se dopo c'è off=", U.aggiungi_mic("- a | b | c | d | e | f | g | h | src=X^https://x^uff ; mic=DBUnico.1 ; off=https://y", "DBUnico.2").endswith("mic=DBUnico.1 DBUnico.2 ; off=https://y") and U.aggiungi_mic("- a | b | c | d | e | f | g | h | src=X", "DBUnico.3").endswith("src=X ; mic=DBUnico.3"))
 prova("l'altro comune non cambia", t.split("@ Altro")[1] == SPEC.split("@ Altro")[1])
 prova("nessuna riga tolta", all(x in t for x in SPEC.split("\n") if x.strip()))
 open(os.path.join(d, "bozze", "g", "Nuovo (XX).txt"), "w").write("""@ Nuovo | 000003 | XX | https://www.comune.nuovo.it/ |

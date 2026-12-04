@@ -29,7 +29,20 @@ SOTTO = {
                "Grotte e geositi", "Giardini botanici", "Paesaggi e zone d'interesse"],
     "locale": ["Mercati storici", "Enogastronomia", "Terme", "Artigianato", "Angoli nascosti", "Motori"],
 }
-ALIAS = {("Reggio nell'Emilia", "RE"): ("Reggio Emilia", "RE")}
+ALIAS = {("Reggio nell'Emilia", "RE"): ("Reggio Emilia", "RE"), ("Montecatini-Terme", "PT"): ("Montecatini Terme", "PT")}
+# Voci che il MiC mette nel comune sbagliato (4/12/2026, dai rapporti degli assistenti): il codice vale nel comune giusto
+RIASSEGNA = {
+    "DBUnico.103223": ("San Marcello Piteglio", "PT"),
+    "DBUnico.103196": ("Abetone Cutigliano", "PT"),
+    "DBUnico.104292": ("Novafeltria", "RN"),
+    "DBUnico.122062": ("Ton", "TN"),
+    "DBUnico.100618": ("Ledro", "TN"),
+    "DBUnico.111187": ("Morfasso", "PC"),
+    "DBUnico.112036": ("Donnas", "AO"),
+    "DBUnico.112008": ("Antey-Saint-André", "AO"),
+    "DBUnico.106639": ("Buttigliera Alta", "TO"),
+    "DBUnico.103306": ("Masullas", "OR"),
+}
 CODICE = re.compile(r"(?:DBUnico|MiBAC)\.\d+")
 
 
@@ -85,6 +98,20 @@ def controlla_riga(r, codici):
     if len(f[5]) < 40:
         return "descrizione troppo corta"
     return ""
+
+
+def aggiungi_mic(riga, c):
+    """Aggiunge il codice c al campo mic= della riga (dentro il campo, anche se dopo ci sono off= o altro)."""
+    f = riga.split(" | ")
+    t = f[-1].split(" ; ")
+    for i, x in enumerate(t):
+        if x.strip().startswith("mic="):
+            t[i] = x.rstrip() + " " + c
+            break
+    else:
+        t.append("mic=" + c)
+    f[-1] = " ; ".join(t)
+    return " | ".join(f)
 
 
 def blocchi(righe):
@@ -157,7 +184,7 @@ def unisci(cartella, mic_per_comune, spec_glob=None, scrivi=True):
             for i, x in enumerate(blocco):
                 if x.startswith("- ") and x[2:].split(" | ")[0].strip().lower() == n.lower():
                     if c not in x:
-                        blocco[i] = (x + (" " + c if " mic=" in x or ";mic=" in x or "| mic=" in x else " ; mic=" + c))
+                        blocco[i] = aggiungi_mic(x, c)
                     fatti.add(c)
                     rap["gia"] += 1
                     break
@@ -192,6 +219,8 @@ def mic_da_archivio():
     for f in glob.glob(os.path.join(QUI, "archivio", "comuni-*.json")):
         for c in json.load(open(f, encoding="utf-8")).get("comuni", []):
             out[(c["nome"], c["prov"].upper())] = {m[1] for m in c.get("mic", [])}
+    for codice, k in RIASSEGNA.items():
+        out.setdefault(k, set()).add(codice)
     return out
 
 
