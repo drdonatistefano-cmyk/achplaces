@@ -859,9 +859,11 @@ body.mappagrande .foglio,body.mappagrande #scheda,body.mappagrande .carica{z-ind
 .mfil{display:none!important}
 body.mappagrande .mfil{display:inline-flex!important}
 /* v24: disegno al posto della foto sfocata, foto vera nel tondo */
-.dis{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 60%)}
-.carta .dis{top:calc(96px + env(safe-area-inset-top));height:34%;background:none;opacity:.9}
-.shero .dis{background:none;width:58%;left:auto;right:0;top:44px;height:calc(100% - 44px);opacity:.85}
+.dis{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:.85}
+.sfondo.graf::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 13%,rgba(0,0,0,0) 33%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.85) 100%)}
+.sfondo.graf::before{content:"";position:absolute;inset:0;opacity:.22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E")}
+.carta .dis{top:calc(96px + env(safe-area-inset-top));height:34%;background:none;opacity:.92}
+.shero .dis{background:none;width:58%;left:auto;right:0;top:40px;height:44%;opacity:.9}
 .cop .dis,.shero .dis{z-index:0}
 .ftondo{position:absolute;z-index:3;left:14px;top:calc(64px + env(safe-area-inset-top));width:84px;height:84px;border-radius:50%;border:3px solid #f6efe4;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.3);background:#0002;pointer-events:none}
 .ftondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -871,7 +873,7 @@ body.mappagrande .mfil{display:inline-flex!important}
 .shero .sx{z-index:4}
 </style>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="carbon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.35" result="buchi"/><feComposite in="d" in2="buchi" operator="in" result="c"/><feGaussianBlur in="c" stdDeviation=".35"/></filter></defs></svg>
 <header>
   <div class="riga1">
     <a class="marchio" href="../" aria-label="Ach's Places, torna alla guida"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Ach's <i>Places</i></span></a>
@@ -1230,7 +1232,11 @@ function tipoDis(c){var t=(c.tipo||"")+" "+c.k;
   /Spiagg/.test(t)?"mare":/Lagh|Fium|Cascat/.test(t)?"acqua":/Montagn|Geositi|Grotte|Panoram/.test(t)?"monte":
   /nat/.test(t)?"verde":/arch|Romani|Etrusc|Preistor/.test(t)?"rovine":/musei/.test(t)?"museo":
   /Palazz|Ville|Dimore/.test(t)?"palazzo":/trad|Sapori|Botteg|Mercat/.test(t)?"sapori":"borgo"}
-function disegno(c,par){return '<svg class="dis" viewBox="0 160 360 340" preserveAspectRatio="'+(par||"xMidYMin meet")+'" aria-hidden="true"><g fill="none" stroke="#f6efe4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+DIS[tipoDis(c)]+"</g></svg>"}
+function disegno(c,par){return '<svg class="dis" viewBox="0 160 360 340" preserveAspectRatio="'+(par||"xMidYMin meet")+'" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#carbon)"><g stroke="#2a2a28" stroke-width="9" opacity=".22" transform="translate(1.5 1)">'+DIS[tipoDis(c)]+'</g><g stroke="#1b1b19" stroke-width="4.5" opacity=".9">'+DIS[tipoDis(c)]+'</g><g stroke="#111" stroke-width="2" opacity=".55" transform="translate(-1 .8)">'+DIS[tipoDis(c)]+"</g></g></svg>"}
+/* v25 (Stefano 4/12 08:30 «tipo carboncino»: tratto ruvido e granuloso, filtro #carbon) (Stefano 4/12 08:28 «lo vorrei nero su un bianco grafite un po' sfocato»): tratto nero, fondo bianco grafite con
+   macchie morbide; in basso il fondo scurisce perché le scritte bianche restino leggibili */
+var GRAF="radial-gradient(55% 32% at 28% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),radial-gradient(45% 30% at 78% 30%,rgba(90,90,86,.16),rgba(90,90,86,0) 70%),radial-gradient(40% 25% at 50% 48%,rgba(120,120,115,.12),rgba(120,120,115,0) 70%),";
+function fondoGraf(scuro){return GRAF+"linear-gradient(180deg,#eceae6 0%,#dedcd7 "+(scuro||46)+"%,#4d4e4a "+((scuro||46)+24)+"%,#171816 100%)"}
 function tondo(f){return f?'<span class="ftondo"><img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.parentNode.remove()"></span>':""}
 var ARCHI='<svg class="archi" viewBox="0 0 100 60"><path d="M5 60V30a15 15 0 0 1 30 0v30M35 60V30a15 15 0 0 1 30 0v30M65 60V30a15 15 0 0 1 30 0v30" fill="none" stroke="#fff" stroke-width="3"/></svg>';
 var TIMBRO='<div class="timbro"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Ach\'s <i>Places</i></span></div>';
@@ -1255,7 +1261,7 @@ function pillDi(p){var a=[],pr=prezzoDi(p);a.push('<span class="pill '+pr.cl+'">
 function voce(p,i){
   var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),b=bigliettoDi(p),s=sitoDi(p),pr=prezzoDi(p),t=tempoDi(p);
   return '<article class="voce" data-i="'+i+'" style="--cc:'+col+'">'+
-    '<div class="cop" style="background:'+sfondoCol(col)+'">'+disegno(c)+tondo(f)+
+    '<div class="cop" style="background:'+fondoGraf(50)+'">'+disegno(c)+tondo(f)+
       '<span class="vchip">'+ico(c.em)+" "+esc(c.tipo||(c.m&&c.m.l)||"")+"</span>"+
       '<button class="vcuore salva'+(eSalvato(p)?" salvato":"")+'" aria-label="Salva tra i miei luoghi">'+IC2.cuore+"</button>"+
       '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>'+
@@ -1272,7 +1278,7 @@ function carta(p){
   var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),pr=prezzoDi(p),b=bigliettoDi(p),s=sitoDi(p),sc=urlScheda(p),t=tempoDi(p);
   if(!DETOK[provDi(p)])caricaDet(provDi(p));
   var tbreve=(TIME.find(function(x){return x[0]===p.t})||["","","",""])[3];
-  el.innerHTML='<div class="sfondo" style="background:'+sfondoCol(col)+'">'+disegno(c)+'</div>'+tondo(f)+TIMBRO+
+  el.innerHTML='<div class="sfondo graf" style="background:'+fondoGraf()+'">'+disegno(c)+'</div>'+tondo(f)+TIMBRO+
    '<div class="testo">'+
      '<span class="genere">'+ico(c.em)+" "+esc(c.tipo||(c.m&&c.m.l))+"</span>"+
      "<h2>"+esc(p.name)+"</h2>"+
@@ -1376,7 +1382,7 @@ function apriScheda(p,l){
   var nav=l.length>1?'<nav class="gnav" aria-label="Luoghi della selezione"><button data-sn="-1"'+(SCH.i?"":" disabled")+'>‹ Precedente</button><span>'+(SCH.i+1).toLocaleString("it-IT")+" di "+l.length.toLocaleString("it-IT")+'</span><button data-sn="1"'+(SCH.i<l.length-1?"":" disabled")+">Successivo ›</button></nav>":"";
   var F=document.getElementById("scheda");
   F.firstElementChild.innerHTML='<div class="fcorpo sch">'+
-    '<div class="shero" style="background:'+sfondoCol(colCat(c.k))+'">'+disegno(c,"xMaxYMid meet")+tondo(FOTOM[p.id]?fotoSrc(p.id):"")+'<button class="sx" data-chiudi aria-label="Chiudi">✕ Chiudi</button>'+
+    '<div class="shero" style="background:'+fondoGraf(52)+'">'+disegno(c,"xMaxYMid meet")+tondo(FOTOM[p.id]?fotoSrc(p.id):"")+'<button class="sx" data-chiudi aria-label="Chiudi">✕ Chiudi</button>'+
       '<div class="shtx"><span class="skick">'+c.em+" "+esc((CATS[p.cat]||{}).long||"")+" · "+esc(nm(p.sub))+'</span><h2 id="s-title">'+esc(p.name)+'</h2><div class="scom">📍 '+esc(p.com)+" ("+esc(p.comSlug.split("-").pop().toUpperCase())+")</div></div></div>"+
     nav+
     (p.statusNote?'<div class="cnote"><span aria-hidden="true">⚠️</span><div>'+esc(p.statusNote)+"</div></div>":"")+
