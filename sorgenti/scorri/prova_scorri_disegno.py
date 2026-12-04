@@ -56,6 +56,18 @@ async def misura(b, nome, w, h, esiti):
     ok(r["n"] > 0 and r["dis"] == 0, f"elenco: nessun disegno ({r['dis']} su {r['n']})")
     ok(r["foto"] > 0, f"elenco: le foto ci sono ({r['foto']} su {r['n']})")
 
+    # v29b (Stefano 4/12 10:15): senza foto, nell'elenco e nella scheda completa il disegno a carboncino
+    sid = await pg.evaluate("SCORRI.senzaFoto()")
+    ok(sid, f"c'è un luogo senza foto per la prova ({sid})")
+    if sid:
+        h = await pg.evaluate(f"SCORRI.voce({sid!r})")
+        ok("svg class=\"dis\"" in h and "<img" not in h, "elenco: senza foto c'è il disegno")
+        await pg.evaluate(f"SCORRI.apriScheda({sid!r})")
+        await pg.wait_for_timeout(800)
+        r = await pg.evaluate("(()=>{const h=document.querySelector('#scheda .shero');return h?{dis:!!h.querySelector('svg.dis'),senza:h.classList.contains('senzafoto')}:null})()")
+        ok(r and r["dis"] and r["senza"], f"scheda completa: senza foto c'è il disegno ({r})")
+        await pg.evaluate("document.getElementById('scheda').hidden=true")
+
     # scorrimento
     if w < 700:
         await pg.click(".voce .play >> nth=0")
