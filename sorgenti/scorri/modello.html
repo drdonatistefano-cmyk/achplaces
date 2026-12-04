@@ -860,11 +860,8 @@ body.mappagrande .foglio,body.mappagrande #scheda,body.mappagrande .carica{z-ind
 body.mappagrande .mfil{display:inline-flex!important}
 /* v24: disegno al posto della foto sfocata, foto vera nel tondo */
 .dis{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:.85;-webkit-mask-image:linear-gradient(#000 0%,#000 50%,transparent 76%);mask-image:linear-gradient(#000 0%,#000 50%,transparent 76%)}
-.fblur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) saturate(1.35) brightness(.7);pointer-events:none}
+.fblur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) saturate(1.05) brightness(1.3);opacity:.65;pointer-events:none}
 .shero .fblur,.cop .fblur{z-index:0}
-.dis{filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
-.cop::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.5) 62%,rgba(0,0,0,.85) 100%)}
-.shero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.7) 100%)}
 .sfondo.graf::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 13%,rgba(0,0,0,0) 33%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.85) 100%)}
 .sfondo.graf::before{content:"";position:absolute;inset:0;opacity:.22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E")}
 .carta .dis{top:calc(10px + env(safe-area-inset-top));height:100%;opacity:.9}
@@ -1241,14 +1238,17 @@ function tipoDis(c){var t=(c.tipo||"")+" "+c.k;
    e risolutivi garantendo piena leggibilità»): il disegno riempie la scheda, ripassato due volte a mano libera come uno
    schizzo, con un tratteggio sfumato dietro; svanisce verso il basso dove ci sono le scritte. Ogni luogo è un po'
    diverso (inclinazione, verso, posto del tratteggio). */
-/* v27 (Stefano 4/12 09:18 «pubblica la F, colori della foto»): la foto diventa solo un alone di colore (sfocata
+/* v28 (Stefano 4/12 09:27 «le schede andavano bene con le foto, era all'interno dello scorrimento» e «i colori devono
+   essere molto più leggeri, molto più chiari, se no non si legge nulla»): elenco e scheda completa di nuovo con la foto;
+   solo nello scorrimento i colori della foto, molto chiari, e il disegno a carboncino scuro.
+   v27 (Stefano 4/12 09:18 «pubblica la F, colori della foto»): la foto diventa solo un alone di colore (sfocata
    apposta, .fblur) e sopra c'è il disegno a gesso bianco; senza foto, il colore della categoria. */
 function disegno(c,par,id){var d=DIS[tipoDis(c)],h=hashId(id||c.tipo),r=((h%7)-3)*.5,sp=(h>>4)%2?"scale(-1 1) translate(-360 0)":"";
   return '<svg class="dis" viewBox="40 185 280 560" preserveAspectRatio="'+(par||"xMidYMin slice")+'" aria-hidden="true">'+
-   '<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#gesso)" transform="'+sp+'">'+
-   '<g stroke="#fff" stroke-width="6.4" opacity=".16" transform="rotate('+(r+1.5)+' 180 360) translate(4 -3)">'+d+'</g>'+
-   '<g stroke="#fff" stroke-width="3.2" opacity=".9" transform="rotate('+r+' 180 360)">'+d+'</g>'+
-   '<g stroke="#fff" stroke-width="1.5" opacity=".45" transform="rotate('+(r-1)+' 180 360) translate(-3 2)">'+d+"</g></g></svg>"}
+   '<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#carbon)" transform="'+sp+'">'+
+   '<g stroke="#2a2a28" stroke-width="6.4" opacity=".16" transform="rotate('+(r+1.5)+' 180 360) translate(4 -3)">'+d+'</g>'+
+   '<g stroke="#1b1b19" stroke-width="3.2" opacity=".85" transform="rotate('+r+' 180 360)">'+d+'</g>'+
+   '<g stroke="#111" stroke-width="1.5" opacity=".4" transform="rotate('+(r-1)+' 180 360) translate(-3 2)">'+d+"</g></g></svg>"}
 function alone(f,col){return f?'<div class="fblur" style="background-image:url(\''+esc(f)+'\')"></div>':""}
 function fondoAlone(f,col){return f?"#2b2d2a":sfondoCol(col)}
 /* v25 (Stefano 4/12 08:30 «tipo carboncino»: tratto ruvido e granuloso, filtro #carbon) (Stefano 4/12 08:28 «lo vorrei nero su un bianco grafite un po' sfocato»): tratto nero, fondo bianco grafite con
@@ -1285,7 +1285,7 @@ function pillDi(p){var a=[],pr=prezzoDi(p);a.push('<span class="pill '+pr.cl+'">
 function voce(p,i){
   var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),b=bigliettoDi(p),s=sitoDi(p),pr=prezzoDi(p),t=tempoDi(p);
   return '<article class="voce" data-i="'+i+'" style="--cc:'+col+'">'+
-    '<div class="cop" style="background:'+fondoAlone(f,col)+'">'+alone(f)+disegno(c,0,p.id)+tondo(f)+
+    '<div class="cop" style="background:'+sfondoCol(fotoCol(p.id)||col)+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.remove()">':"")+
       '<span class="vchip">'+ico(c.em)+" "+esc(c.tipo||(c.m&&c.m.l)||"")+"</span>"+
       '<button class="vcuore salva'+(eSalvato(p)?" salvato":"")+'" aria-label="Salva tra i miei luoghi">'+IC2.cuore+"</button>"+
       '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>'+
@@ -1302,7 +1302,7 @@ function carta(p){
   var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),pr=prezzoDi(p),b=bigliettoDi(p),s=sitoDi(p),sc=urlScheda(p),t=tempoDi(p);
   if(!DETOK[provDi(p)])caricaDet(provDi(p));
   var tbreve=(TIME.find(function(x){return x[0]===p.t})||["","","",""])[3];
-  el.innerHTML='<div class="sfondo" style="background:'+fondoAlone(f,col)+'">'+alone(f)+disegno(c,0,p.id)+'</div>'+tondo(f)+TIMBRO+
+  el.innerHTML='<div class="sfondo graf" style="background:'+(f?"#eeece8":fondoGraf(0,col,p.id))+'">'+alone(f)+disegno(c,0,p.id)+'</div>'+tondo(f)+TIMBRO+
    '<div class="testo">'+
      '<span class="genere">'+ico(c.em)+" "+esc(c.tipo||(c.m&&c.m.l))+"</span>"+
      "<h2>"+esc(p.name)+"</h2>"+
@@ -1406,7 +1406,7 @@ function apriScheda(p,l){
   var nav=l.length>1?'<nav class="gnav" aria-label="Luoghi della selezione"><button data-sn="-1"'+(SCH.i?"":" disabled")+'>‹ Precedente</button><span>'+(SCH.i+1).toLocaleString("it-IT")+" di "+l.length.toLocaleString("it-IT")+'</span><button data-sn="1"'+(SCH.i<l.length-1?"":" disabled")+">Successivo ›</button></nav>":"";
   var F=document.getElementById("scheda");
   F.firstElementChild.innerHTML='<div class="fcorpo sch">'+
-    '<div class="shero" style="background:'+fondoAlone(FOTOM[p.id]?fotoSrc(p.id):"",colCat(c.k))+'">'+alone(FOTOM[p.id]?fotoSrc(p.id):"")+disegno(c,"xMidYMin slice",p.id)+tondo(FOTOM[p.id]?fotoSrc(p.id):"")+'<button class="sx" data-chiudi aria-label="Chiudi">✕ Chiudi</button>'+
+    '<div class="shero" style="background:'+(FOTOM[p.id]?"url('"+esc(fotoSrc(p.id))+"') center/cover,":"")+sfondoCol(fotoCol(p.id)||colCat(c.k))+'"><button class="sx" data-chiudi aria-label="Chiudi">✕ Chiudi</button>'+
       '<div class="shtx"><span class="skick">'+c.em+" "+esc((CATS[p.cat]||{}).long||"")+" · "+esc(nm(p.sub))+'</span><h2 id="s-title">'+esc(p.name)+'</h2><div class="scom">📍 '+esc(p.com)+" ("+esc(p.comSlug.split("-").pop().toUpperCase())+")</div></div></div>"+
     nav+
     (p.statusNote?'<div class="cnote"><span aria-hidden="true">⚠️</span><div>'+esc(p.statusNote)+"</div></div>":"")+

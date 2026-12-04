@@ -50,20 +50,11 @@ async def misura(b, nome, w, h, esiti):
     pos = await pg.evaluate("[...document.querySelectorAll('.guide a.tondo')].map(a=>getComputedStyle(a).position)")
     ok(pos and "absolute" not in pos, f"i tondi delle altre guide restano al loro posto {pos[:3]}")
 
-    # v27 (Stefano 4/12 09:18 «la F, colori della foto»): la foto c'è solo come alone sfocato, il disegno è bianco
-    r = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.voce .cop')].slice(0,12);const b=c.map(x=>x.querySelector('.fblur')).filter(Boolean);
-      return {n:c.length,aloni:b.length,sfocati:b.filter(x=>/blur\\((2\\d|[3-9]\\d)px\\)/.test(getComputedStyle(x).filter)).length,
-              bianco:c.filter(x=>{const g=x.querySelector('svg.dis g[stroke]');return g&&g.getAttribute('stroke')==='#fff'}).length}}""")
-    ok(r["aloni"] > 0 and r["sfocati"] == r["aloni"], f"alone della foto molto sfocato ({r['sfocati']} su {r['aloni']})")
-    ok(r["bianco"] == r["n"], f"disegno bianco ({r['bianco']} su {r['n']})")
-
-    # elenco
+    # v28 (Stefano 4/12 09:27): l'elenco resta con le foto, niente disegno
     r = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.voce .cop')].slice(0,30);
-      return {n:c.length, dis:c.filter(x=>x.querySelector('svg.dis')).length,
-              grandi:c.filter(x=>x.querySelector(':scope>img')).length,
-              sfondo:c.filter(x=>/url\\(/.test(x.getAttribute('style')||'')).length}}""")
-    ok(r["n"] > 0 and r["dis"] == r["n"], f"elenco: disegno in {r['dis']} schede su {r['n']}")
-    ok(r["grandi"] == 0 and r["sfondo"] == 0, f"elenco: nessuna foto allargata ({r['grandi']} img, {r['sfondo']} sfondi)")
+      return {n:c.length, dis:c.filter(x=>x.querySelector('svg.dis')).length, foto:c.filter(x=>x.querySelector(':scope>img')).length}}""")
+    ok(r["n"] > 0 and r["dis"] == 0, f"elenco: nessun disegno ({r['dis']} su {r['n']})")
+    ok(r["foto"] > 0, f"elenco: le foto ci sono ({r['foto']} su {r['n']})")
 
     # scorrimento
     if w < 700:
@@ -75,6 +66,11 @@ async def misura(b, nome, w, h, esiti):
                   tondi:c.filter(x=>x.querySelector('.ftondo img')).length}}""")
         ok(r["n"] > 0 and r["dis"] == r["n"], f"scorrimento: disegno in {r['dis']} schede su {r['n']}")
         ok(r["foto"] == 0, f"scorrimento: nessuna foto come sfondo ({r['foto']})")
+        r2 = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.carta')].slice(0,5);const b=c.map(x=>x.querySelector('.fblur')).filter(Boolean);
+          return {aloni:b.length, chiari:b.filter(x=>{const f=getComputedStyle(x).filter;const m=/brightness\\(([\\d.]+)\\)/.exec(f);return m&&+m[1]>=1.1&&/blur\\((2\\d|[3-9]\\d)px/.test(f)}).length,
+                  scuro:c.filter(x=>{const g=x.querySelector('svg.dis g[stroke]');return g&&g.getAttribute('stroke')!=='#fff'}).length, n:c.length}}""")
+        ok(r2["aloni"] > 0 and r2["chiari"] == r2["aloni"], f"scorrimento: colori della foto chiari e sfocati ({r2['chiari']} su {r2['aloni']})")
+        ok(r2["scuro"] == r2["n"], f"scorrimento: disegno scuro ({r2['scuro']} su {r2['n']})")
         await pg.screenshot(path=f"/tmp/scorri-disegno-{nome}-carta.png")
         esiti.append((True, f"{nome}: scorrimento, {r['tondi']} foto nel tondo su {r['n']}"))
         await pg.keyboard.press("Escape")
@@ -88,7 +84,7 @@ async def misura(b, nome, w, h, esiti):
     r = await pg.evaluate("""()=>{const h=document.querySelector('#scheda .shero');if(!h)return null;
       return {dis:!!h.querySelector('svg.dis'),foto:/url\\(/.test(h.getAttribute('style')||''),
               chiudi:getComputedStyle(h.querySelector('.sx')).position}}""")
-    ok(r and r["dis"] and not r["foto"], f"scheda completa: disegno e nessuna foto come sfondo ({r})")
+    ok(r and not r["dis"], f"scheda completa: niente disegno, la foto come prima ({r})")
     ok(r and r["chiudi"] == "absolute", "scheda completa: il tasto Chiudi resta al suo posto")
     await pg.screenshot(path=f"/tmp/scorri-disegno-{nome}-scheda.png")
     ok(not errori, f"nessun errore JavaScript {errori[:2] if errori else ''}")
