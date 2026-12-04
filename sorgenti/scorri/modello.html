@@ -877,6 +877,8 @@ body.mappagrande .mfil{display:inline-flex!important}
 /* v29: schizzo a carboncino ricavato dalla foto, nello scorrimento */
 .carta .schizzo{position:absolute;left:50%;top:calc(34px + env(safe-area-inset-top));width:min(116%,86dvh);height:auto;aspect-ratio:1;transform:translateX(-50%);mix-blend-mode:multiply;opacity:0;transition:opacity .35s;pointer-events:none;-webkit-mask-image:radial-gradient(58% 52% at 50% 44%,#000 50%,transparent 92%);mask-image:radial-gradient(58% 52% at 50% 44%,#000 50%,transparent 92%)}
 .carta .schizzo.pronto{opacity:.92}
+.voce .va.vfoto{width:auto!important;padding:0 10px 0 8px;gap:4px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink,#222)}
+.voce .va.vfoto svg{width:16px!important;height:16px!important}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="gesso" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.5" result="b"/><feComposite in="d" in2="b" operator="in"/></filter><filter id="carbon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.35" result="buchi"/><feComposite in="d" in2="buchi" operator="in" result="c"/><feGaussianBlur in="c" stdDeviation=".35"/></filter><pattern id="trat" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 4.5h9" stroke="#2a2a28" stroke-width="1.5"/></pattern><radialGradient id="sfg" cx=".62" cy=".33" r=".3"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="msf" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#sfg)"/></mask></defs></svg>
@@ -1329,9 +1331,14 @@ function voce(p,i){
     '<div class="corpo">'+(p.desc?'<p class="vd">'+esc(p.desc)+"</p>":'<p class="vd attesa" data-desc="'+esc(p.id)+'">…</p>')+
       '<div class="pills"><span class="pill '+pr.cl+'">'+(p.free===true?"🆓 Gratis":p.free===false?"🎟️ A pagamento":"🎟️ Da verificare")+"</span>"+ricPill(p)+(t?'<span class="pill grigio">⏱ '+esc(t)+"</span>":"")+"</div>"+
       '<div class="vazioni"><button class="va invia" aria-label="Invia">'+IC2.invia+'</button><button class="va suMappa" aria-label="Mappa">'+IC2.mappa+"</button>"+
-      (b?'<a class="va tk" href="'+esc(b)+'" target="_blank" rel="noopener sponsored" aria-label="Biglietti" title="Biglietti">'+IC2.biglietti+"</a>":s?'<a class="va" href="'+esc(s)+'" target="_blank" rel="noopener" aria-label="Sito ufficiale" title="Sito ufficiale">'+IC2.sito+"</a>":"")+
+      (b?'<a class="va tk" href="'+esc(b)+'" target="_blank" rel="noopener sponsored" aria-label="Biglietti" title="Biglietti">'+IC2.biglietti+"</a>":s?'<a class="va" href="'+esc(s)+'" target="_blank" rel="noopener" aria-label="Sito ufficiale" title="Sito ufficiale">'+IC2.sito+"</a>":"")+fotoBtn(p)+
       '<button class="va apri" aria-label="Apri la scheda completa di '+esc(p.name)+'">Apri ›</button></div>'+
     "</div></article>"}
+/* v32 (Stefano 4/12 15:06 «sulle schede nella ricerca, all'esterno, è fondamentale che ci sia il bottoncino foto, in tutte,
+   accanto al sito ufficiale, sempre»): un tasto «Foto» su ogni scheda dell'elenco apre le immagini del luogo (ricerca
+   immagini nome + comune), in una scheda nuova. È solo un collegamento: nella guida non entra nessuna immagine. */
+function fotoBtn(p){var q=encodeURIComponent((p.name||"").split(/[:(]/)[0].trim()+" "+(p.com||""));
+  return '<a class="va vfoto" href="https://www.google.com/search?tbm=isch&q='+q+'" target="_blank" rel="noopener" aria-label="Foto di '+esc(p.name)+'" title="Foto"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Foto</span></a>'}
 function testoScorri(p){return esc(p.desc||"")+(p.why?"<i>"+esc(p.why)+"</i>":"")}
 function carta(p){
   var el=document.createElement("section");el.className="carta";el._p=p;

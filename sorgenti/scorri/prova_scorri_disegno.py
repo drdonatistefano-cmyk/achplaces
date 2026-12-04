@@ -75,6 +75,11 @@ async def misura(b, nome, w, h, esiti):
     ok(ic and "<img" not in hc and 'class="dis"' in hc and "/f/@" not in hc, f"elenco: con la sola foto del comune c'è il ritratto a carboncino ({ic})")
     ok(ip and "<img" in hp, f"elenco: con la foto sua il luogo la tiene ({ip})")
 
+    # v32 (Stefano 4/12 15:06): tasto «Foto» su ogni scheda dell'elenco, accanto al sito ufficiale
+    r = await pg.evaluate("""()=>{const v=[...document.querySelectorAll('.voce')].slice(0,30);
+      return {n:v.length,foto:v.filter(x=>{const a=x.querySelector('.vazioni a.vfoto');return a&&/tbm=isch/.test(a.href)&&a.target==='_blank'&&/Foto/.test(a.textContent)}).length}}""")
+    ok(r["n"] > 0 and r["foto"] == r["n"], f"elenco: tasto «Foto» su tutte le schede ({r['foto']} su {r['n']})")
+
     # scorrimento
     if w < 700:
         await pg.click(".voce .play >> nth=0")
