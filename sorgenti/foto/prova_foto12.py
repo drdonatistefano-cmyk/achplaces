@@ -14,6 +14,7 @@ import actions_foto12 as A
 A.prop_dbunico = lambda: 'P9999'
 A.elementi_mic = lambda p: {'111': ('Orte fontana.jpg', 'Q1')}
 A.elementi_wlm = lambda: [{'q': 'Q2', 'n': 'Porto di Seripola', 'lat': 42.4705, 'lng': 12.4003, 'file': 'Seripola porto.jpg'},
+                          {'q': 'Q2', 'n': 'Porto di Seripola', 'lat': 42.4705, 'lng': 12.4003, 'file': 'Seripola porto.jpg'},
                           {'q': 'Q3', 'n': 'Duomo di Orte', 'lat': 42.4601, 'lng': 12.3801, 'file': 'Orte duomo.jpg'},
                           {'q': 'Q4', 'n': 'Torre Alfa', 'lat': 42.0001, 'lng': 12.0001, 'file': 'Torre Alfa.jpg'}]
 presi = []

@@ -97,8 +97,13 @@ def codici(x):
 
 def main():
     coda = json.load(open(os.environ['CODA']))
-    mic = elementi_mic(prop_dbunico())
-    wlm = elementi_wlm()
+    cache = os.environ['OUT_FOTO'] + 'wikidata.json'   # le interrogazioni a Wikidata si fanno una volta sola
+    if os.path.exists(cache):
+        mic, wlm = json.load(open(cache))
+    else:
+        mic = elementi_mic(prop_dbunico())
+        wlm = elementi_wlm()
+        json.dump([mic, wlm], open(cache, 'w'), ensure_ascii=False)
     griglia = {}
     for e in wlm:
         griglia.setdefault((round(e['lat'], 1), round(e['lng'], 1)), []).append(e)
@@ -122,7 +127,7 @@ def main():
                 lat, lng, raggio = x.get('clat'), x.get('clng'), 3.0
             if lat is None:
                 continue
-            cand = sorted((F.km(lat, lng, e['lat'], e['lng']), e['q'], e) for e in vicini(lat, lng))
+            cand = sorted(((F.km(lat, lng, e['lat'], e['lng']), e['q'], e) for e in vicini(lat, lng)), key=lambda t: (t[0], t[1]))
             for d, _, e in cand:
                 if d > raggio:
                     break
