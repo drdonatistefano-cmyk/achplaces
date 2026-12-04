@@ -1921,6 +1921,9 @@ function barraAttivi(){
   IDEAL.forEach(function(x){if(S.ideal.has(x[0]))v.push(["ideal",x[0],x[1]+" "+x[3]])});
   TIME.forEach(function(x){if(S.time.has(x[0]))v.push(["time",x[0],x[1]+" "+x[2]])});
   if(S.near)v.push(["near","","📍 entro "+fmtKm(S.near.km)+" km"]);
+  /* v36 (Stefano 4/12 19:30 «non c'è modo di uscire da questa pagina… Azzera filtri non funziona»): dentro una provincia,
+     regione o zona c'è sempre il suo filtro con la ✕, e «Azzera» riporta a tutta la guida */
+  if(stato.zona&&stato.zona!=="tutti")v.push(["zona","","📍 "+((V0&&V0.name)||"Zona")]);
   if(stato.grp!=="p")v.push(["grp","",NOMI_LV[stato.grp][0]+" per "+NOMI_LV[stato.grp][1].toLowerCase()]);
   stato.drill.forEach(function(d,i){v.push(["drill",String(i),"› "+d.n])});
   if(!v.length)return "";
@@ -1929,10 +1932,10 @@ function barraAttivi(){
     (v.length?'<button class="azz" data-azz aria-label="Azzera tutti i filtri">✕ Azzera</button>':"")+"</div>"}
 function clicAttivi(ev){
   if(ev.target.closest("[data-ind]")){indietro();return true}
-  if(ev.target.closest("[data-azz]")){S.cat.clear();azzera();stato.grp="p";stato.drill=[];stato.tanti=24;tutto();return true}
+  if(ev.target.closest("[data-azz]")){S.cat.clear();azzera();esciZona();stato.grp="p";stato.drill=[];stato.tanti=24;tutto();return true}
   var b=ev.target.closest("[data-af]");if(!b)return false;var t=b.dataset.af,k=b.dataset.k;
   if(t==="cat"){S.cat.delete(k);Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}
-  else if(t==="near")S.near=null;else if(t==="grp"){stato.grp="p";stato.drill=[]}else if(t==="drill")stato.drill=stato.drill.slice(0,+k);else S[t].delete(k);
+  else if(t==="near")S.near=null;else if(t==="zona"){esciZona();stato.grp="p";stato.drill=[]}else if(t==="grp"){stato.grp="p";stato.drill=[]}else if(t==="drill")stato.drill=stato.drill.slice(0,+k);else S[t].delete(k);
   stato.tanti=24;tutto();return true}
 /* Indietro: ogni cambio (categoria, tipo, filtro, zona, raggruppamento, vista) è un passo; anche il tasto «indietro» del telefono */
 var PASSI=[],ORA=null,INDIETRO=false;
@@ -1975,6 +1978,7 @@ function apriTipi(){var f=document.getElementById("foglio"),d=f.firstElementChil
     var b=e.target.closest("[data-t]");if(b){var x=b.dataset.k+"|"+b.dataset.t;if(!S.cat.has(b.dataset.k))S.cat.add(b.dataset.k);tog(S.sub,x);disegna()}};
   disegna()}
 function tog(set,k){set.has(k)?set.delete(k):set.add(k)}
+function esciZona(){if(stato.zona&&stato.zona!=="tutti"){stato.zona="tutti";S.near=null;vista0()}}
 function azzera(){S.sub.clear();S.price.clear();S.ideal.clear();S.time.clear();S.near=null;S.q=""}
 function vicinoA(km){
   if(!navigator.geolocation)return avviso("Questo dispositivo non dà la posizione.");
@@ -2015,7 +2019,7 @@ function apriFiltri(dove){
   F.onclick=function(e){
     if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;tutto();return}
     if(e.target.closest("[data-su]")){liv="";disegna();return}
-    if(e.target.closest("[data-azz]")){S.cat.clear();azzera();stato.grp="p";stato.drill=[];disegna();return}
+    if(e.target.closest("[data-azz]")){S.cat.clear();azzera();esciZona();stato.grp="p";stato.drill=[];disegna();return}
     var m=e.target.closest("[data-m]");if(m){if(m.dataset.m==="dove"){F.hidden=true;apriZona();return}liv=m.dataset.m;disegna();F.querySelector(".fcorpo").scrollTop=0;return}
     var o=e.target.closest("[data-o]");if(!o)return;var t=o.dataset.o,k=o.dataset.k;
     if(t==="cat"){tog(S.cat,k);if(!S.cat.has(k))Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}
@@ -2513,7 +2517,7 @@ var L0=[];
 function vistaElenco(l,salvPag){
   var V=document.getElementById("vista");L0=l;
   if(!l.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvPag?"Niente di salvato.<br>Tocca il cuore su un luogo per ritrovarlo qui.":"Nessun luogo con questi filtri.")+(salvPag?"":'<button id="vuotoTutto">Togli i filtri</button>')+"</div></div>";
-    var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();tutto()};return}
+    var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();esciZona();tutto()};return}
   var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
   if(!salvPag)h+='<div class="testa-r">'+aggInline()+'</div><div class="testa"><b>'+(gg?gg.list:l).length.toLocaleString("it-IT")+"</b> "+((gg?gg.list:l).length===1?"luogo":"luoghi")+' in <button class="dove" data-dove>'+esc(V0.name)+" ▾</button>"+(k?" · "+esc(FVMM[k].l):"")+(nFiltri()?" · "+nFiltri()+(nFiltri()===1?" filtro":" filtri"):"")+(stato.grp!=="p"?" · per "+NOMI_LV[stato.grp][1].toLowerCase():"")+"</div>";

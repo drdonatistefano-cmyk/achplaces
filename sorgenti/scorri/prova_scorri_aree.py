@@ -85,6 +85,33 @@ async def main():
         await pg.wait_for_timeout(800)
         r = await pg.evaluate("({g:SCORRI.stato.grp,n:CUR.length})")
         ok(r["g"] == "p" and r["n"] == tus, f"poi «Luoghi»: tutte le attrazioni della Tuscia ({r['n']})")
+        # v36 (Stefano 4/12 19:30 «non c'è modo di uscire da questa pagina, Azzera filtri non funziona»)
+        tot = await pg.evaluate("SCORRI.areaTutta('tutti')?0:0") if False else None
+        for cod, come in (("v:SU", "azzera"), ("z:tuscia", "chip")):
+            await carica()
+            await scheda(cod)
+            await pg.click("#scheda [data-av=elenco]")
+            await pg.wait_for_timeout(1000)
+            dentro = await pg.evaluate("CUR.length")
+            ha = await pg.evaluate("!!document.querySelector('.attivi [data-af=zona]')")
+            ok(ha, f"{cod}: nella barra dei filtri c'è l'area con la ✕")
+            if come == "azzera":
+                await pg.click(".attivi [data-azz]")
+            else:
+                await pg.click(".attivi [data-af=zona]")
+            await pg.wait_for_timeout(1000)
+            r = await pg.evaluate("({z:SCORRI.stato.zona,n:CUR.length})")
+            ok(r["z"] == "tutti" and r["n"] > dentro, f"{cod}: con «{come}» si esce e si torna a tutta la guida ({r})")
+            # anche dal pannello Filtri
+            await scheda(cod)
+            await pg.click("#scheda [data-av=elenco]")
+            await pg.wait_for_timeout(800)
+            await pg.evaluate("(()=>{const b=[...document.querySelectorAll('button')].find(x=>/Filtri/.test(x.textContent)&&x.offsetParent);if(b)b.click()})()")
+            await pg.wait_for_timeout(600)
+            fatto = await pg.evaluate("(()=>{const b=[...document.querySelectorAll('[data-azz]')].find(x=>x.offsetParent&&/Azzera tutto/.test(x.textContent));if(!b)return false;b.click();return true})()")
+            await pg.wait_for_timeout(800)
+            r = await pg.evaluate("SCORRI.stato.zona")
+            ok(fatto and r == "tutti", f"{cod}: «Azzera tutto» nel pannello Filtri esce dall'area ({fatto}, {r})")
         ok(not errori, f"nessun errore JavaScript {errori[:2]}")
         await b.close()
     for buono, t in esiti:
