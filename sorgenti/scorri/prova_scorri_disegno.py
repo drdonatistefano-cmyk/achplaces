@@ -50,6 +50,11 @@ async def misura(b, nome, w, h, esiti):
     pos = await pg.evaluate("[...document.querySelectorAll('.guide a.tondo')].map(a=>getComputedStyle(a).position)")
     ok(pos and "absolute" not in pos, f"i tondi delle altre guide restano al loro posto {pos[:3]}")
 
+    # v25b: variazioni tenui di colore nello sfondo, diverse da luogo a luogo
+    st = await pg.evaluate("[...document.querySelectorAll('.voce .cop')].slice(0,6).map(x=>x.style.background)")
+    ok(st and all(t.count("radial-gradient") >= 5 for t in st), "sfondo: macchie di colore tenue presenti")
+    ok(len(set(st)) > 1, f"sfondo: variazioni diverse fra i luoghi ({len(set(st))} su {len(st)})")
+
     # elenco
     r = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.voce .cop')].slice(0,30);
       return {n:c.length, dis:c.filter(x=>x.querySelector('svg.dis')).length,
