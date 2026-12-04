@@ -2651,6 +2651,8 @@ window.SCORRI_T=true;window.SCORRI={apriScheda:function(id){var p=PID[id];apriSc
 function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)).trim().toLowerCase()}catch(e){return false}
   if(!h)return false;var m=h.match(/^luogo[-=\/](.+)$/);
   if(m&&PID[m[1]]){var p=PID[m[1]];apriScheda(p,[p]);return true}
+  /* un luogo che il nuovo sito non ha (25 vecchie schede di Bologna): si apre il suo comune */
+  if(m&&m[1].indexOf("--")>0)h=m[1].split("--")[0];
   if(G.COMUNI.some(function(x){return x.slug===h})){apriComune(h);return true}return false}
 window.addEventListener("hashchange",function(){if(G&&G.COMUNI)daLink()});
 carica().then(function(){vista0();tutto();sistemaLato();attesa(false);daLink();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
