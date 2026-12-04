@@ -858,6 +858,17 @@ body.mappagrande .mgrande{top:calc(12px + env(safe-area-inset-top))!important}
 body.mappagrande .foglio,body.mappagrande #scheda,body.mappagrande .carica{z-index:70!important}
 .mfil{display:none!important}
 body.mappagrande .mfil{display:inline-flex!important}
+/* v24: disegno al posto della foto sfocata, foto vera nel tondo */
+.dis{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 60%)}
+.carta .dis{top:calc(96px + env(safe-area-inset-top));height:34%;background:none;opacity:.9}
+.shero .dis{background:none;width:58%;left:auto;right:0;top:44px;height:calc(100% - 44px);opacity:.85}
+.cop .dis,.shero .dis{z-index:0}
+.tondo{position:absolute;z-index:3;left:14px;top:calc(64px + env(safe-area-inset-top));width:84px;height:84px;border-radius:50%;border:3px solid #f6efe4;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.3);background:#0002;pointer-events:none}
+.tondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cop .tondo{left:auto;right:10px;top:48px;width:64px;height:64px;position:absolute!important}
+.shero .tondo{left:14px;right:auto;top:12px;width:58px;height:58px;position:absolute!important}
+.shero .shtx{position:relative;z-index:1}
+.shero .sx{z-index:4}
 </style>
 </head>
 <body>
@@ -2030,6 +2041,32 @@ var IC2={cuore:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 
  biglietti:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4V7zm6 0v2h2V7H9zm0 4v2h2v-2H9zm0 4v2h2v-2H9z"/></svg>',
  sito:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15 15 0 0 0-1.4-4A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3zm.8 2h3a15 15 0 0 0 1.4 4A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-4A15 15 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4zm.3 5.6a15 15 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6zM16.3 14a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z"/></svg>',
  strada:'<svg viewBox="0 0 24 24"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>'};
+/* v24 (Stefano 4/12 08:07 «un disegno stilizzato anziché una foto sfocata», 08:18 «Pubblica»): le foto della guida sono
+   168×168 e a tutto schermo diventano sfocate. Sulla scheda grande va un disegno secondo il tipo di luogo, nel colore della
+   categoria; la foto vera resta in un tondo, piccola e nitida. Disegni fatti qui (nessuno strumento a pagamento). */
+var DIS={
+ castello:'<path d="M0 470Q90 420 180 450T360 440" opacity=".6"/><path d="M70 450V300h40v-20h-12v-20h12v20h12v-20h12v20h12v-20h12v20h-12v20h40V250h-10v-22h10v22h12v-22h12v22h12v-22h10v22h-10v200"/><path d="M110 300h60v150M170 330h80v120"/><path d="M190 450v-50a20 20 0 0 1 40 0v50"/><path d="M95 340v22M150 340v22M230 300v22"/><path d="M215 228v-40l30 12-30 12"/>',
+ torre:'<path d="M0 470h360" opacity=".6"/><path d="M150 470V200h60v270M140 200h80M140 200v-20h14v20M166 180v20M180 180h14v20M206 180h14v20"/><path d="M170 470v-40a10 10 0 0 1 20 0v40M172 250v24M188 300v24M172 350v24"/><path d="M60 470V380h50v90M250 470V360h60v110" opacity=".6"/>',
+ chiesa:'<path d="M90 470V300l80-70 80 70v170"/><path d="M90 300h160"/><circle cx="170" cy="275" r="18"/><path d="M150 470v-70a20 20 0 0 1 40 0v70"/><path d="M110 340v40M230 340v40"/><path d="M260 470V200h50v270M260 240h50M275 220v-30a10 10 0 0 1 20 0v30"/><path d="M285 190v-30M276 168h18"/><path d="M0 470h360" opacity=".6"/>',
+ museo:'<path d="M50 470h260M60 450h240"/><path d="M60 290h240L180 220z"/><path d="M60 290v10h240v-10"/><path d="M85 300v150M135 300v150M225 300v150M275 300v150"/><path d="M160 450v-80h40v80"/><circle cx="180" cy="260" r="10"/>',
+ teatro:'<path d="M60 470V280h240v190"/><path d="M50 280l130-60 130 60"/><path d="M60 330h240"/><path d="M90 470v-90a20 20 0 0 1 40 0v90M160 470v-90a20 20 0 0 1 40 0v90M230 470v-90a20 20 0 0 1 40 0v90"/><path d="M100 300v14M140 300v14M180 300v14M220 300v14M260 300v14"/><path d="M0 470h360" opacity=".6"/>',
+ palazzo:'<path d="M50 470V260h260v210"/><path d="M40 260h280M50 330h260M50 400h260"/><path d="M80 290v20M120 290v20M160 290v20M200 290v20M240 290v20M280 290v20M80 360v20M120 360v20M240 360v20M280 360v20"/><path d="M160 470v-50a20 20 0 0 1 40 0v50"/><path d="M0 470h360" opacity=".6"/>',
+ borgo:'<path d="M0 470Q100 400 200 430T360 410" opacity=".6"/><path d="M60 440v-70l30-25 30 25v70M120 440v-90h40v90M160 440v-60l35-30 35 30v60M230 440v-110h30v110M260 440v-50l25-20 25 20v50"/><path d="M80 400h20M180 400h20M240 360v20M280 410h10"/>',
+ ponte:'<path d="M0 330h360"/><path d="M20 330v130M340 330v130"/><path d="M20 460a160 125 0 0 1 320 0"/><path d="M0 480q45-16 90 0t90 0 90 0 90 0" opacity=".7"/><path d="M0 520q45-16 90 0t90 0 90 0 90 0" opacity=".5"/>',
+ acqua:'<path d="M0 380L80 250l50 70 70-120 90 140 40-50 30 40"/><path d="M180 232l20-32 20 32" opacity=".7"/><path d="M0 400h360" opacity=".8"/><path d="M40 440h90M170 440h120M70 480h70M200 490h110M110 530h120" opacity=".55"/><path d="M60 400v-40M60 330l-18 36h36z"/>',
+ mare:'<path d="M0 360h360" opacity=".8"/><path d="M0 400q45-14 90 0t90 0 90 0 90 0M0 440q45-14 90 0t90 0 90 0 90 0" opacity=".6"/><path d="M0 500Q180 460 360 500" /><path d="M250 500v-110M250 390q-40 0-60 30M250 390q40 0 60 30M250 390q-25-25-50-20M250 390q25-25 50-20"/>',
+ verde:'<path d="M0 420Q100 330 200 390T360 370"/><path d="M0 480Q120 420 240 470T360 450" opacity=".7"/><path d="M90 400v-50M90 300a26 30 0 1 0 .1 0"/><path d="M250 380v-60M250 250l-30 70h60z"/><path d="M300 395v-30M300 330l-18 36h36z"/>',
+ monte:'<path d="M0 460L110 260l60 90 70-150 120 220"/><path d="M215 250l25-50 25 50-25-12z" opacity=".7"/><path d="M0 500h360" opacity=".6"/><path d="M60 500v-30M60 440l-14 30h28z"/>',
+ rovine:'<path d="M30 470h300M50 450h260"/><path d="M70 450V300M110 450V300M150 450V340M250 450V300M290 450V320"/><path d="M60 300h60M240 300h60"/><path d="M180 450l20-30 30 10-10 20" opacity=".7"/>',
+ sapori:'<path d="M70 470V300h220v170"/><path d="M60 300l20-50h200l20 50"/><path d="M60 300q27 25 55 0 28 25 55 0 28 25 55 0 27 25 55 0"/><path d="M100 470v-110h60v110M190 360h70v50h-70z"/><path d="M0 470h360" opacity=".6"/>'};
+function tipoDis(c){var t=(c.tipo||"")+" "+c.k;
+ return /Torri/.test(t)?"torre":/Castell|Fortezz|Mura/.test(t)?"castello":/Teatri/.test(t)?"teatro":/Ponti/.test(t)?"ponte":
+  /Chies|Duom|Basilic|Santuar|Piev|Abbazi|Orator|Convent|Complessi|Cimiter|sacro/.test(t)?"chiesa":
+  /Spiagg/.test(t)?"mare":/Lagh|Fium|Cascat/.test(t)?"acqua":/Montagn|Geositi|Grotte|Panoram/.test(t)?"monte":
+  /nat/.test(t)?"verde":/arch|Romani|Etrusc|Preistor/.test(t)?"rovine":/musei/.test(t)?"museo":
+  /Palazz|Ville|Dimore/.test(t)?"palazzo":/trad|Sapori|Botteg|Mercat/.test(t)?"sapori":"borgo"}
+function disegno(c,par){return '<svg class="dis" viewBox="0 160 360 340" preserveAspectRatio="'+(par||"xMidYMin meet")+'" aria-hidden="true"><g fill="none" stroke="#f6efe4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+DIS[tipoDis(c)]+"</g></svg>"}
+function tondo(f){return f?'<span class="tondo"><img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.parentNode.remove()"></span>':""}
 var ARCHI='<svg class="archi" viewBox="0 0 100 60"><path d="M5 60V30a15 15 0 0 1 30 0v30M35 60V30a15 15 0 0 1 30 0v30M65 60V30a15 15 0 0 1 30 0v30" fill="none" stroke="#fff" stroke-width="3"/></svg>';
 var TIMBRO='<div class="timbro"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Ach\'s <i>Places</i></span></div>';
 function catDi(p){var f=FVG(p),m=FVMM[f[0]];return {k:f[0],m:m,tipo:f[1][0]||"",em:(m&&m.s[f[1][0]])||(m&&m.e)||"📍"}}
@@ -2053,7 +2090,7 @@ function pillDi(p){var a=[],pr=prezzoDi(p);a.push('<span class="pill '+pr.cl+'">
 function voce(p,i){
   var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),b=bigliettoDi(p),s=sitoDi(p),pr=prezzoDi(p),t=tempoDi(p);
   return '<article class="voce" data-i="'+i+'" style="--cc:'+col+'">'+
-    '<div class="cop" style="background:'+sfondoCol(fotoCol(p.id)||col)+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.remove()">':"")+
+    '<div class="cop" style="background:'+sfondoCol(col)+'">'+disegno(c)+tondo(f)+
       '<span class="vchip">'+ico(c.em)+" "+esc(c.tipo||(c.m&&c.m.l)||"")+"</span>"+
       '<button class="vcuore salva'+(eSalvato(p)?" salvato":"")+'" aria-label="Salva tra i miei luoghi">'+IC2.cuore+"</button>"+
       '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>'+
@@ -2070,7 +2107,7 @@ function carta(p){
   var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),pr=prezzoDi(p),b=bigliettoDi(p),s=sitoDi(p),sc=urlScheda(p),t=tempoDi(p);
   if(!DETOK[provDi(p)])caricaDet(provDi(p));
   var tbreve=(TIME.find(function(x){return x[0]===p.t})||["","","",""])[3];
-  el.innerHTML='<div class="sfondo" style="background:'+(f?"url('"+esc(f)+"') center/cover,":"")+sfondoCol(fotoCol(p.id)||col)+'"></div>'+(f?"":ARCHI)+TIMBRO+
+  el.innerHTML='<div class="sfondo" style="background:'+sfondoCol(col)+'">'+disegno(c)+'</div>'+tondo(f)+TIMBRO+
    '<div class="testo">'+
      '<span class="genere">'+ico(c.em)+" "+esc(c.tipo||(c.m&&c.m.l))+"</span>"+
      "<h2>"+esc(p.name)+"</h2>"+
@@ -2174,7 +2211,7 @@ function apriScheda(p,l){
   var nav=l.length>1?'<nav class="gnav" aria-label="Luoghi della selezione"><button data-sn="-1"'+(SCH.i?"":" disabled")+'>‹ Precedente</button><span>'+(SCH.i+1).toLocaleString("it-IT")+" di "+l.length.toLocaleString("it-IT")+'</span><button data-sn="1"'+(SCH.i<l.length-1?"":" disabled")+">Successivo ›</button></nav>":"";
   var F=document.getElementById("scheda");
   F.firstElementChild.innerHTML='<div class="fcorpo sch">'+
-    '<div class="shero" style="background:'+(FOTOM[p.id]?"url('"+esc(fotoSrc(p.id))+"') center/cover,":"")+sfondoCol(fotoCol(p.id)||colCat(c.k))+'"><button class="sx" data-chiudi aria-label="Chiudi">✕ Chiudi</button>'+
+    '<div class="shero" style="background:'+sfondoCol(colCat(c.k))+'">'+disegno(c,"xMaxYMid meet")+tondo(FOTOM[p.id]?fotoSrc(p.id):"")+'<button class="sx" data-chiudi aria-label="Chiudi">✕ Chiudi</button>'+
       '<div class="shtx"><span class="skick">'+c.em+" "+esc((CATS[p.cat]||{}).long||"")+" · "+esc(nm(p.sub))+'</span><h2 id="s-title">'+esc(p.name)+'</h2><div class="scom">📍 '+esc(p.com)+" ("+esc(p.comSlug.split("-").pop().toUpperCase())+")</div></div></div>"+
     nav+
     (p.statusNote?'<div class="cnote"><span aria-hidden="true">⚠️</span><div>'+esc(p.statusNote)+"</div></div>":"")+
@@ -2645,7 +2682,7 @@ function modernizza(radice){
   mo.observe(document.body,{childList:true,subtree:true});modernizza(document.body)})();
 /* v20: memoria locale (sw.js): dalla seconda apertura i file grandi non si riscaricano */
 if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
-window.SCORRI_T=true;window.SCORRI={apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},idStrati:function(){var r=[];if(strato)strato.eachLayer(function(x){r.push(L.stamp(x))});return r},sposta:function(x,y){if(carta_){carta_.panBy([x,y],{animate:false});disegnaVisibili()}},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
+window.SCORRI_T=true;window.SCORRI={tipoDis:tipoDis,DIS:DIS,apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},idStrati:function(){var r=[];if(strato)strato.eachLayer(function(x){r.push(L.stamp(x))});return r},sposta:function(x,y){if(carta_){carta_.panBy([x,y],{animate:false});disegnaVisibili()}},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
 /* 3/12/2026 (Stefano 20:09 «adesso c'è il nuovo sito, rivedi tutti i link»): i link delle lettere aprono direttamente
    il comune (#san-giovanni-in-persiceto-bo) o il luogo (#luogo-ID); un link sconosciuto apre la pagina come sempre */
 function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)).trim().toLowerCase()}catch(e){return false}
