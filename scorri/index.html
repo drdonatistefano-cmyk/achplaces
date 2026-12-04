@@ -879,6 +879,8 @@ body.mappagrande .mfil{display:inline-flex!important}
 .carta .schizzo.pronto{opacity:.92}
 .voce .va.vfoto{width:auto!important;padding:0 10px 0 8px;gap:4px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink,#222)}
 .voce .va.vfoto svg{width:16px!important;height:16px!important}
+.ctile .cfoto{position:absolute;z-index:3;top:5px;right:36px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center}
+.ctile .cfoto svg{width:15px;height:15px}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="gesso" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.5" result="b"/><feComposite in="d" in2="b" operator="in"/></filter><filter id="carbon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.35" result="buchi"/><feComposite in="d" in2="buchi" operator="in" result="c"/><feGaussianBlur in="c" stdDeviation=".35"/></filter><pattern id="trat" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 4.5h9" stroke="#2a2a28" stroke-width="1.5"/></pattern><radialGradient id="sfg" cx=".62" cy=".33" r=".3"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="msf" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#sfg)"/></mask></defs></svg>
@@ -2172,6 +2174,10 @@ function voce(p,i){
 /* v32 (Stefano 4/12 15:06 «sulle schede nella ricerca, all'esterno, è fondamentale che ci sia il bottoncino foto, in tutte,
    accanto al sito ufficiale, sempre»): un tasto «Foto» su ogni scheda dell'elenco apre le immagini del luogo (ricerca
    immagini nome + comune), in una scheda nuova. È solo un collegamento: nella guida non entra nessuna immagine. */
+/* v33 (Stefano 4/12 15:24 «il bottoncino delle foto deve andare dappertutto… e non c'è nemmeno dentro»): anche nei
+   riquadri della pagina del comune, nella scheda completa e nello scorrimento. */
+var IC_FOTO='<svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+function fotoUrl(p){return "https://www.google.com/search?tbm=isch&q="+encodeURIComponent((p.name||"").split(/[:(]/)[0].trim()+" "+(p.com||""))}
 function fotoBtn(p){var q=encodeURIComponent((p.name||"").split(/[:(]/)[0].trim()+" "+(p.com||""));
   return '<a class="va vfoto" href="https://www.google.com/search?tbm=isch&q='+q+'" target="_blank" rel="noopener" aria-label="Foto di '+esc(p.name)+'" title="Foto"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Foto</span></a>'}
 function testoScorri(p){return esc(p.desc||"")+(p.why?"<i>"+esc(p.why)+"</i>":"")}
@@ -2200,6 +2206,7 @@ function carta(p){
    '<button class="tasto invia" aria-label="Invia"><span class="icona">'+IC2.invia+"</span><span>Invia</span></button>"+
    '<button class="tasto suMappa" aria-label="Mappa"><span class="icona">'+IC2.mappa+"</span><span>Mappa</span></button>"+
    '<button class="tasto info" aria-label="Scheda completa"><span class="icona ii">i</span><span>Scheda</span></button>'+
+   '<a class="tasto" href="'+fotoUrl(p)+'" target="_blank" rel="noopener" aria-label="Foto"><span class="icona">'+IC_FOTO+"</span><span>Foto</span></a>"+
    '<a class="tasto" href="'+esc(strada(p))+'" target="_blank" rel="noopener"><span class="icona">'+IC2.strada+"</span><span>Arrivare</span></a>"+
    (b?'<a class="tasto" href="'+esc(b)+'" target="_blank" rel="noopener sponsored"><span class="icona">'+IC2.biglietti+"</span><span>Biglietti</span></a>":s?'<a class="tasto" href="'+esc(s)+'" target="_blank" rel="noopener"><span class="icona">'+IC2.sito+"</span><span>Sito</span></a>":"")+
    '</div><div class="barra"><i></i></div>';
@@ -2297,7 +2304,7 @@ function apriScheda(p,l){
     '<p class="lead">'+esc(p.desc||"")+"</p>"+
     (p.why?'<div class="why"><b>Perché andarci.</b> '+esc(p.why)+"</div>":"")+(p.tip?'<div class="cnote"><span aria-hidden="true">💡</span><div>'+esc(p.tip)+"</div></div>":"")+
     '<div class="smeta">'+tg+"</div>"+
-    '<div class="sgrid">'+evqBtn(p)+tk+vg+ho+'<a class="sgb" href="'+gm+'" target="_blank" rel="noopener">'+ic("nav")+"<span>Come arrivare</span></a>"+cel(p.official,"ext",p.ownSite===false?"Portale turistico":"Sito ufficiale")+un+
+    '<div class="sgrid">'+evqBtn(p)+tk+vg+ho+'<a class="sgb" href="'+gm+'" target="_blank" rel="noopener">'+ic("nav")+"<span>Come arrivare</span></a>"+'<a class="sgb sfoto" href="'+fotoUrl(p)+'" target="_blank" rel="noopener">'+IC_FOTO.replace("<svg ",'<svg class="ic" ')+"<span>Foto</span></a>"+cel(p.official,"ext",p.ownSite===false?"Portale turistico":"Sito ufficiale")+un+
       '<a class="sgb" href="'+wikiUrl(p)+'" target="_blank" rel="noopener">'+ic("book")+"<span>Wikipedia</span></a>"+
       '<button class="sgb" data-copia>'+ic("copy")+"<span>Copia indirizzo</span></button>"+
       '<button class="sgb" data-salva>'+ic("heart",fav)+"<span>"+(fav?"Salvato":"Salva")+"</span></button>"+
@@ -2384,7 +2391,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 var MQ_PC=matchMedia("(min-width:1100px) and (hover:hover)");
 /* v12 (Stefano 3/12 16:10, foto dall'iPhone): scheda in stile TikTok — tasti tondi colorati con l'icona bianca e un'etichetta sola,
    righe con la loro icona, fonti e link come tasti. Solo aspetto: testi e collegamenti restano quelli della guida (le prove li confrontano). */
-var COL_TASTI={"Biglietti":"#d9480f","Visite guidate":"#7c3aed","Orari":"#475569","Come arrivare":"#2563eb","Sito ufficiale":"#0f766e",
+var COL_TASTI={"Foto":"#be185d","Biglietti":"#d9480f","Visite guidate":"#7c3aed","Orari":"#475569","Come arrivare":"#2563eb","Sito ufficiale":"#0f766e",
   "UNESCO":"#1f5fa8","Wikipedia":"#3f3f46","Copia indirizzo":"#64748b","Copiato":"#64748b","Salva":"#e11d48","Salvato":"#e11d48",
   "WhatsApp":"#1fa855","Scorri da qui":"#111827","Eventi qui":"#b45309","Mostre ed eventi":"#b45309","FAI":"#b3261e"};
 var ICO_RIGHE={"Indirizzo":"📍","UNESCO":"🌍","Comune":"🏘️","FAI":"🛡️","Orari":"🕘","Tempo":"⏱","Accessibilità":"♿","Ingresso":"🎟️","Eventi":"📅","Eventi qui":"📅"};
@@ -2519,7 +2526,7 @@ function vistaComune(){
   function vis(){return stato.comCat?ordine.filter(function(p){return FVG(p)[0]===stato.comCat}):ordine}
   function griglia(){var l=vis();document.getElementById("pgrid").innerHTML=l.map(function(p,i){var k=catDi(p),f=fotoSrc(p.id);
       return '<div class="ctile" data-i="'+i+'" role="button" tabindex="0" aria-label="'+esc(p.name)+'" style="background:'+(f?sfondoCol(fotoCol(p.id)||colCat(k.k)):fondoGraf(50,colCat(k.k),p.id))+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.remove()">':disegno(k,0,p.id))+
-        '<span class="ce">'+ico(k.em)+'</span><button class="cinf apri" aria-label="Scheda completa di '+esc(p.name)+'">i</button><span class="cn">'+esc(p.name)+'</span><span class="ct">'+esc(k.tipo||"")+(p.free===true?" · gratis":"")+"</span></div>"}).join("");
+        '<span class="ce">'+ico(k.em)+'</span><button class="cinf apri" aria-label="Scheda completa di '+esc(p.name)+'">i</button><a class="cfoto" href="'+fotoUrl(p)+'" target="_blank" rel="noopener" aria-label="Foto di '+esc(p.name)+'" title="Foto">'+IC_FOTO+'</a><span class="cn">'+esc(p.name)+'</span><span class="ct">'+esc(k.tipo||"")+(p.free===true?" · gratis":"")+"</span></div>"}).join("");
     V.querySelectorAll(".ptabs button").forEach(function(b){b.classList.toggle("on",b.dataset.ctab===stato.comCat)})}
   griglia();
   document.getElementById("lind").onclick=esciComune;
