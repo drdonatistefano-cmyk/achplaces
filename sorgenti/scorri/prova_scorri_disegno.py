@@ -27,6 +27,12 @@ CAT = {"Castelli": "mon", "Torri": "mon", "Chiese": "sacro", "Duomi": "sacro", "
        "Romani": "arch", "Parchi": "nat"}
 
 
+async def carica_di_nuovo(pg):
+    await pg.goto(URL)
+    await pg.wait_for_function("window.SCORRI&&window.SCORRI.V0&&window.SCORRI.V0()", timeout=40000)
+    await pg.wait_for_timeout(1500)
+
+
 async def misura(b, nome, w, h, esiti):
     pg = await b.new_page(viewport={"width": w, "height": h})
     await pg.route("**/*", dal_disco)
@@ -80,6 +86,18 @@ async def misura(b, nome, w, h, esiti):
       return {n:v.length,foto:v.filter(x=>{const a=x.querySelector('.vazioni a.vfoto');return a&&/tbm=isch/.test(a.href)&&a.target==='_blank'&&/Foto/.test(a.textContent)}).length}}""")
     ok(r["n"] > 0 and r["foto"] == r["n"], f"elenco: tasto «Foto» su tutte le schede ({r['foto']} su {r['n']})")
 
+    # v33 (Stefano 4/12 15:24 «il bottoncino delle foto dappertutto… e non c'è nemmeno dentro»)
+    await pg.evaluate("SCORRI.apriComune('napoli-na')")
+    await pg.wait_for_timeout(1500)
+    r = await pg.evaluate("(()=>{const t=[...document.querySelectorAll('.ctile')];return {n:t.length,f:t.filter(x=>{const a=x.querySelector('a.cfoto');return a&&/tbm=isch/.test(a.href)}).length}})()")
+    ok(r["n"] > 0 and r["f"] == r["n"], f"pagina del comune: tasto Foto in tutti i riquadri ({r['f']} su {r['n']})")
+    await pg.click(".ctile .cfoto >> nth=0", modifiers=[]) if False else None
+    await pg.click(".ctile .cinf >> nth=0")
+    await pg.wait_for_timeout(900)
+    r = await pg.evaluate("!!document.querySelector('#scheda a.sgb.sfoto[href*=\"tbm=isch\"]')")
+    ok(r, "scheda completa: tasto Foto")
+    await carica_di_nuovo(pg)
+
     # scorrimento
     if w < 700:
         await pg.click(".voce .play >> nth=0")
@@ -90,6 +108,8 @@ async def misura(b, nome, w, h, esiti):
                   tondi:c.filter(x=>x.querySelector('.ftondo img')).length}}""")
         ok(r["n"] > 0 and r["dis"] == r["n"], f"scorrimento: disegno in {r['dis']} schede su {r['n']}")
         ok(r["foto"] == 0, f"scorrimento: nessuna foto come sfondo ({r['foto']})")
+        nf = await pg.evaluate("[...document.querySelectorAll('.carta')].slice(0,5).filter(c=>c.querySelector('.rotaia a.tasto[href*=\"tbm=isch\"]')).length")
+        ok(nf == r["n"], f"scorrimento: tasto Foto in tutte le schede ({nf} su {r['n']})")
         r2 = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.carta')].slice(0,5);const b=c.map(x=>x.querySelector('.fblur')).filter(Boolean);
           return {aloni:b.length, chiari:b.filter(x=>{const f=getComputedStyle(x).filter;const m=/brightness\\(([\\d.]+)\\)/.exec(f);return m&&+m[1]>=1.1&&/blur\\((2\\d|[3-9]\\d)px/.test(f)}).length,
                   scuro:c.filter(x=>{const g=x.querySelector('svg.dis g[stroke]');return g&&g.getAttribute('stroke')!=='#fff'}).length, n:c.length}}""")
