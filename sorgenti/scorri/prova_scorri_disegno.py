@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prova del disegno al posto della foto sfocata in Scorri (v24; Stefano 4/12/2026 08:07 «un disegno stilizzato anziché
+"""Prova del disegno (v27: alone di colore della foto + gesso bianco) al posto della foto sfocata in Scorri (v24; Stefano 4/12/2026 08:07 «un disegno stilizzato anziché
 una foto sfocata», 08:18 «Pubblica»).
 
 Le foto della guida sono 168×168: a tutto schermo erano sfocate. Controlla, in un browser vero (telefono e PC):
@@ -50,10 +50,12 @@ async def misura(b, nome, w, h, esiti):
     pos = await pg.evaluate("[...document.querySelectorAll('.guide a.tondo')].map(a=>getComputedStyle(a).position)")
     ok(pos and "absolute" not in pos, f"i tondi delle altre guide restano al loro posto {pos[:3]}")
 
-    # v25b: variazioni tenui di colore nello sfondo, diverse da luogo a luogo
-    st = await pg.evaluate("[...document.querySelectorAll('.voce .cop')].slice(0,6).map(x=>x.style.background)")
-    ok(st and all(t.count("radial-gradient") >= 5 for t in st), "sfondo: macchie di colore tenue presenti")
-    ok(len(set(st)) > 1, f"sfondo: variazioni diverse fra i luoghi ({len(set(st))} su {len(st)})")
+    # v27 (Stefano 4/12 09:18 «la F, colori della foto»): la foto c'è solo come alone sfocato, il disegno è bianco
+    r = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.voce .cop')].slice(0,12);const b=c.map(x=>x.querySelector('.fblur')).filter(Boolean);
+      return {n:c.length,aloni:b.length,sfocati:b.filter(x=>/blur\\((2\\d|[3-9]\\d)px\\)/.test(getComputedStyle(x).filter)).length,
+              bianco:c.filter(x=>{const g=x.querySelector('svg.dis g[stroke]');return g&&g.getAttribute('stroke')==='#fff'}).length}}""")
+    ok(r["aloni"] > 0 and r["sfocati"] == r["aloni"], f"alone della foto molto sfocato ({r['sfocati']} su {r['aloni']})")
+    ok(r["bianco"] == r["n"], f"disegno bianco ({r['bianco']} su {r['n']})")
 
     # elenco
     r = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.voce .cop')].slice(0,30);
