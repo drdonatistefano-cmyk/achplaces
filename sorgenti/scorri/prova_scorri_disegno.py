@@ -46,6 +46,10 @@ async def misura(b, nome, w, h, esiti):
     vuoti = await pg.evaluate("Object.keys(SCORRI.DIS).filter(k=>!SCORRI.DIS[k]||SCORRI.DIS[k].length<40)")
     ok(not vuoti, f"tutti i disegni hanno un contenuto {vuoti or ''}")
 
+    # il tondo della foto non deve toccare i tondi delle altre guide in testa (classe «tondo», 4/12: sovrapposti)
+    pos = await pg.evaluate("[...document.querySelectorAll('.guide a.tondo')].map(a=>getComputedStyle(a).position)")
+    ok(pos and "absolute" not in pos, f"i tondi delle altre guide restano al loro posto {pos[:3]}")
+
     # elenco
     r = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.voce .cop')].slice(0,30);
       return {n:c.length, dis:c.filter(x=>x.querySelector('svg.dis')).length,
@@ -61,7 +65,7 @@ async def misura(b, nome, w, h, esiti):
         r = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.carta')].slice(0,5);
           return {n:c.length, dis:c.filter(x=>x.querySelector('.sfondo svg.dis')).length,
                   foto:c.filter(x=>/url\\(/.test(x.querySelector('.sfondo').getAttribute('style')||'')).length,
-                  tondi:c.filter(x=>x.querySelector('.tondo img')).length}}""")
+                  tondi:c.filter(x=>x.querySelector('.ftondo img')).length}}""")
         ok(r["n"] > 0 and r["dis"] == r["n"], f"scorrimento: disegno in {r['dis']} schede su {r['n']}")
         ok(r["foto"] == 0, f"scorrimento: nessuna foto come sfondo ({r['foto']})")
         await pg.screenshot(path=f"/tmp/scorri-disegno-{nome}-carta.png")
