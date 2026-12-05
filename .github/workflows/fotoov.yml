@@ -1,0 +1,35 @@
+name: Foto, quindicesima ricerca (Openverse)
+# 5/12/2026 (Stefano 11:31 «trova altre fonti per foto e immagini», 11:45 autorizza Openverse). Per i luoghi con la sola foto
+# del comune: «nome + comune» su Openverse, solo licenze libere, senza Wikimedia (già cercato). Un solo processo, una
+# richiesta ogni 3 secondi; al limite del giorno si ferma e il giro dopo riprende da dove era. Ramo claude/foto-openverse,
+# gratis; la guida non cambia senza controllo a vista e «pubblica».
+on:
+  push:
+    branches: [claude/foto-openverse]
+    paths: ["sorgenti/foto/coda-ov.json", ".github/workflows/fotoov.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fotoov
+  cancel-in-progress: false
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/foto-openverse, sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pillow
+      - name: Cerca
+        env: { MINUTI: '100', PAUSA: '3', CODA: 'sorgenti/foto/coda-ov.json', OUT_FOTO: 'sorgenti/foto/r15/' }
+        run: python sorgenti/foto/actions_openverse.py 0
+      - name: Salva
+        if: always()
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git add sorgenti/foto/r15
+          git commit -q -m "Foto, quindicesima ricerca (Openverse): $(python -c "import json;print(len(json.load(open('sorgenti/foto/r15/meta-0.json'))))") trovate" || exit 0
+          for k in 1 2 3 4 5; do git pull -q --rebase origin claude/foto-openverse && git push -q origin HEAD:claude/foto-openverse && break; sleep 5; done
