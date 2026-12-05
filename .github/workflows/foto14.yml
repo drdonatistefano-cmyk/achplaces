@@ -1,0 +1,51 @@
+name: Foto, quattordicesima ricerca (coordinate da OpenStreetMap, poi foto più vicina)
+# 5/12/2026 (Stefano 10:54 «chiudere anche tutti i posti rimanenti… una guida veramente perfetta»). Per tutti i luoghi con la
+# sola foto del comune non coperti dalla tredicesima: 1) geocodifica14.py dà le coordinate a chi non le ha (Nominatim, una
+# richiesta al secondo, un solo processo); 2) actions_foto9.py LARGO cerca la foto libera di Commons più vicina (100 m),
+# anche intera (800). Ramo claude/foto-cerca14, gratis; la guida non cambia senza controllo a vista e «pubblica».
+on:
+  push:
+    branches: [claude/foto-cerca14]
+    paths: ["sorgenti/foto/coda14-da-geo.json", ".github/workflows/foto14.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: foto14
+  cancel-in-progress: false
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests
+      - name: Coordinate
+        env: { MINUTI: '105' }
+        run: |
+          python sorgenti/foto/geocodifica14.py
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git add sorgenti/foto/coda14.json
+          git commit -q -m "Foto, quattordicesima ricerca: coordinate da OpenStreetMap" || true
+          for k in 1 2 3 4 5; do git pull -q --rebase origin claude/foto-cerca14 && git push -q origin HEAD:claude/foto-cerca14 && break; sleep 5; done
+  cerca:
+    needs: geo
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { gruppo: [0, 1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/foto-cerca14, sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pillow
+      - name: Cerca
+        env: { MINUTI: '100', LARGO: '1', LARGO_M: '100', GRANDE: '800', CODA: 'sorgenti/foto/coda14.json', OUT_FOTO: 'sorgenti/foto/r14/', RAMO: 'claude/foto-cerca14' }
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          python sorgenti/foto/actions_foto9.py ${{ matrix.gruppo }}
