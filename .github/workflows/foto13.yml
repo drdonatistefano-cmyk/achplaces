@@ -1,0 +1,32 @@
+name: Foto, tredicesima ricerca (foto più vicina alle coordinate della guida)
+# 5/12/2026 (Stefano 10:27 «Sì»: immagini affini al luogo per farne carboncini artistici). Per i luoghi con la sola foto
+# del comune e le coordinate della guida: la foto libera di Commons scattata più vicino (entro 50 m), anche intera (800). Ramo
+# claude/foto-cerca13, gratis; la guida non cambia finché le foto non si controllano a vista e Stefano dice «pubblica».
+on:
+  push:
+    branches: [claude/foto-cerca13]
+    paths: ["sorgenti/foto/coda13.json", ".github/workflows/foto13.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: foto13
+  cancel-in-progress: false
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { gruppo: [0, 1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pillow
+      - name: Cerca
+        env: { MINUTI: '100', LARGO: '1', LARGO_M: '50', GRANDE: '800', CODA: 'sorgenti/foto/coda13.json', OUT_FOTO: 'sorgenti/foto/r13/', RAMO: 'claude/foto-cerca13' }
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          python sorgenti/foto/actions_foto9.py ${{ matrix.gruppo }}
