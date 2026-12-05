@@ -76,7 +76,7 @@ def slugify(s):
 
 
 import csv, unicodedata
-ALIAS={"reggioemilia":"reggionellemilia"}
+ALIAS={"reggioemilia":"reggionellemilia","vallecrosiaalmare":"vallecrosia"}  # 5/12/2026: nome nuovo, coordinate e ISTAT col nome vecchio
 def norm0(s):
     s=unicodedata.normalize("NFD",s.lower()); s="".join(ch for ch in s if unicodedata.category(ch)!="Mn")
     return re.sub(r"[^a-z]","",s)
@@ -132,6 +132,9 @@ def parse(path):
         if line.startswith("minimo:"):
             _n, _m = (line[7:].split("|", 1) + [""])[:2]; c["minimo"] = (int(_n.strip()), _m.strip()); continue
         if line.startswith("card:"): c["cardName"] = line[5:].strip(); continue
+        # 5/12/2026: nome ufficiale nuovo di un comune (es. Vallecrosia -> Vallecrosia al mare, L.R. Liguria 1/2026).
+        # Cambia solo il nome mostrato: lo slug resta quello dell'intestazione «@», così link, punteggi, foto e pagine non si rompono.
+        if line.startswith("nome:"): c["name"] = line[5:].strip(); continue
         if line.startswith("visita:"): c["visita"] = int(line[7:].strip()); continue   # 20/11/2026: ore minime di visita indicate dal Comune (Massa Marittima: 3)
         if line.startswith("src:"):
             n, u = line[4:].strip().split("^"); c["sources"].append([n, u]); continue
