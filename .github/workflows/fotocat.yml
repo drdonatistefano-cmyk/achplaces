@@ -2,9 +2,6 @@ name: diciannovesima ricerca (categorie di Commons per comune)
 # 5/12/2026 (Stefano 11:31 «trova altre fonti per foto e immagini», 11:45 autorizza Mapillary ed Europeana; 14:05 segreti
 # messi). Luoghi con la sola foto del comune; licenze libere; la guida non cambia senza controllo a vista e «pubblica».
 on:
-  push:
-    branches: [claude/foto-commonscat]
-    paths: ["sorgenti/foto/coda-cat.json", ".github/workflows/fotocat.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,7 +17,7 @@ jobs:
       matrix: { gruppo: [0, 1, 2] }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: claude/foto-commonscat, sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+        with: { ref: main, sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -q requests pillow
@@ -32,5 +29,16 @@ jobs:
         run: |
           git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
           git add sorgenti/foto/r19 || exit 0
-          git commit -q -m "Foto, diciassettesima ricerca (Europeana), gruppo ${{ matrix.gruppo }}" || exit 0
-          for k in 1 2 3 4 5 6; do git pull -q --rebase origin claude/foto-commonscat && git push -q origin HEAD:claude/foto-commonscat && break; sleep $((k*5)); done
+          git commit -q -m "Foto, diciannovesima ricerca (categorie di Commons), gruppo ${{ matrix.gruppo }}" || exit 0
+          # 5/12 sera: il ramo era stato tolto durante la ricerca e 269 risultati sono andati persi. Ora il ramo si crea
+          # se manca, e c'è anche una copia come allegato della corsa.
+          B=claude/foto-r19
+          for k in 1 2 3 4 5 6; do
+            if git ls-remote --exit-code --heads origin $B >/dev/null; then git pull -q --rebase origin $B || { git rebase --abort; sleep $((k*5)); continue; }; fi
+            git push -q origin HEAD:refs/heads/$B && break; sleep $((k*5)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r19-gruppo-${{ matrix.gruppo }}
+          path: sorgenti/foto/r19
+          retention-days: 7
