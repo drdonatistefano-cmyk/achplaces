@@ -38,9 +38,12 @@ def inv_found(item, names):
     if not words: words = _fold(item).split()
     return any(all(w in _fold(n) for w in words) for n in names)
 
+NOMI_NUOVI = {"vallecrosiaalmare": "vallecrosia"}   # 5/12/2026: comuni rinominati, come ALIAS in build.py
+
 def norm(s):
     s = unicodedata.normalize("NFD", s.lower())
-    return re.sub(r"[^a-z]", "", "".join(c for c in s if unicodedata.category(c) != "Mn"))
+    k = re.sub(r"[^a-z]", "", "".join(c for c in s if unicodedata.category(c) != "Mn"))
+    return NOMI_NUOVI.get(k, k)
 
 def official_list():
     rows = {}
