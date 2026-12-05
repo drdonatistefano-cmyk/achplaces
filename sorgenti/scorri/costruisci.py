@@ -143,6 +143,10 @@ def main():
             a, b = k.split("--", 1)
             g.setdefault(a, {})[b] = [round(v[0], 4), round(v[1], 4)]
         (dest.parent / "coord.json").write_text(json.dumps(g, separators=(",", ":")))
+    # 5/12/2026: l'elenco dei luoghi col carboncino artistico (c/<luogo>.webp, sorgenti/foto/integra13.py)
+    car = QUI / "carboncini.json"
+    if car.exists():
+        (dest.parent / "carboncini.json").write_text(json.dumps(json.loads(car.read_text(encoding="utf-8")), separators=(",", ":")), encoding="utf-8")
     # 3/12/2026 19:00: la memoria locale del prototipo (l'anteprima risponde «no-store» a ogni file)
     (dest.parent / "sw.js").write_text((QUI / "sw.js").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"scorri/index.html scritta ({len(uscita)//1024} KB)")

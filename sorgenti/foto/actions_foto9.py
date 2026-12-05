@@ -227,7 +227,7 @@ def vicine(lat, lon, x):
 # 29/11/2026 sera, giro «largo» (Stefano: più foto): per i luoghi di cui la nona ricerca ha trovato il punto OSM ma non la
 # foto, la foto di Commons scattata più vicino (entro LARGO_M metri), anche senza il nome del luogo nel titolo. Scarti come
 # sempre (stemmi, mappe, dipinti, cartoline, svg) e controllo a vista prima della guida. Si attiva con LARGO=1.
-LARGO_M = 40
+LARGO_M = int(os.environ.get('LARGO_M', '40'))   # 5/12/2026: la tredicesima ricerca lo sceglie dal flusso
 
 
 def vicina_largo(lat, lon):
@@ -279,7 +279,7 @@ def scarica(lotto):
     lotto = [x for x in lotto if x.get('file')]
     for i in range(0, len(lotto), 50):
         pz = lotto[i:i + 50]
-        r = get(CAPI, params={'action': 'query', 'format': 'json', 'formatversion': 2, 'prop': 'imageinfo', 'iiprop': 'extmetadata|url', 'iiurlwidth': 330,
+        r = get(CAPI, params={'action': 'query', 'format': 'json', 'formatversion': 2, 'prop': 'imageinfo', 'iiprop': 'extmetadata|url', 'iiurlwidth': int(os.environ.get('GRANDE', '0')) or 330,
                               'iiextmetadatafilter': 'Artist|LicenseShortName', 'titles': '|'.join('File:' + x['file'].replace('_', ' ') for x in pz), 'maxlag': 5})
         if not r: continue
         q = r.json().get('query', {}); nm = {e['to']: e['from'] for e in q.get('normalized', [])}; info = {}
@@ -296,6 +296,10 @@ def scarica(lotto):
             if not t: continue
             try:
                 im = Image.open(BytesIO(t.content)).convert('RGB'); w, h = im.size; s = min(w, h)
+                if os.environ.get('GRANDE'):   # 5/12/2026: anche la foto intera, larga fino a GRANDE, per il carboncino artistico
+                    os.makedirs(OUT + 'grande', exist_ok=True)
+                    g = im.copy(); g.thumbnail((int(os.environ['GRANDE']), int(os.environ['GRANDE'])), Image.LANCZOS)
+                    g.save(OUT + 'grande/' + slug40(x['p'].replace('--', '-'))[:40] + '-' + hashlib.md5(x['p'].encode()).hexdigest()[:6] + '.webp', 'WEBP', quality=80, method=6)
                 im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((168, 168), Image.LANCZOS)
                 fn = slug40(x['p'].replace('--', '-'))[:40] + '-' + hashlib.md5(x['p'].encode()).hexdigest()[:6] + '.webp'
                 im.save(OUT + 'img/' + fn, 'WEBP', quality=72, method=6)

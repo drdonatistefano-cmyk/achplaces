@@ -103,8 +103,9 @@ def scambia(site):
     radice.write_text(n, encoding="utf-8")
 
     # 3. memoria locale e posizioni della mappa alla radice; /scorri/ rimanda alla pagina principale
-    for f in ("sw.js", "coord.json"):
-        shutil.copyfile(site / "scorri" / f, site / f)
+    for f in ("sw.js", "coord.json", "carboncini.json"):
+        if (site / "scorri" / f).exists():   # carboncini.json dal 5/12/2026
+            shutil.copyfile(site / "scorri" / f, site / f)
     scorri.write_text(AVANTI, encoding="utf-8")
     return n, cl
 
