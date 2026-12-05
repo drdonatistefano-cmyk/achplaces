@@ -59,10 +59,12 @@ def main():
         if time.time() > LIM:
             break
         nome = re.split(r'[:(]', x['n'])[0].strip()
-        q = f'"{nome}" AND "{x["com"]}"'
+        # 5/12 sera: la prima volta «nome» AND «comune» ha dato 0 su 5.890 (troppo stretto). MODO=comune: si chiede tutto il
+        # comune (fino a 100 immagini riusabili) e si sceglie qui con le regole di buono() (comune + parole distintive).
+        q = f'"{x["com"]}"' if os.environ.get('MODO') == 'comune' else f'"{nome}" AND "{x["com"]}"'
         try:
             r = S.get('https://api.europeana.eu/record/v2/search.json', timeout=40, params={
-                'wskey': KEY, 'query': q, 'qf': 'TYPE:IMAGE', 'reusability': 'open', 'media': 'true', 'rows': 12,
+                'wskey': KEY, 'query': q, 'qf': 'TYPE:IMAGE', 'reusability': 'open', 'media': 'true', 'rows': 100 if os.environ.get('MODO') == 'comune' else 12,
                 'profile': 'rich'})
             st['richieste'] += 1
             if r.status_code in (401, 403):
