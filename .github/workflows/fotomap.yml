@@ -1,0 +1,36 @@
+name: sedicesima ricerca (Mapillary)
+# 5/12/2026 (Stefano 11:31 «trova altre fonti per foto e immagini», 11:45 autorizza Mapillary ed Europeana; 14:05 segreti
+# messi). Luoghi con la sola foto del comune; licenze libere; la guida non cambia senza controllo a vista e «pubblica».
+on:
+  push:
+    branches: [claude/foto-mapillary]
+    paths: ["sorgenti/foto/coda-map.json", ".github/workflows/fotomap.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fotomap
+  cancel-in-progress: false
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { gruppo: [0, 1, 2] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/foto-mapillary, sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pillow
+      - name: Cerca
+        env: { MINUTI: '100', GRUPPI: '3', CODA: 'sorgenti/foto/coda-map.json', CODA_EU: 'sorgenti/foto/coda-map.json', OUT_FOTO: 'sorgenti/foto/r16/', MAPILLARY_TOKEN: '${{ secrets.MAPILLARY_TOKEN }}' }
+        run: python sorgenti/foto/actions_mapillary.py ${{ matrix.gruppo }}
+      - name: Salva
+        if: always()
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git add sorgenti/foto/r16 || exit 0
+          git commit -q -m "Foto, sedicesima ricerca (Mapillary), gruppo ${{ matrix.gruppo }}" || exit 0
+          for k in 1 2 3 4 5 6; do git pull -q --rebase origin claude/foto-mapillary && git push -q origin HEAD:claude/foto-mapillary && break; sleep $((k*5)); done
