@@ -1,0 +1,23 @@
+name: "Prova delle chiavi foto (Mapillary, Europeana)"
+# 5/12/2026, chat contenuti: verifica che i segreti MAPILLARY_TOKEN ed EUROPEANA_KEY funzionino. Stampa solo conteggi, mai le chiavi.
+on:
+  push:
+    branches: [claude/prova-chiavi]
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mapillary (foto vicino al Castello Estense di Ferrara)
+        env:
+          T: ${{ secrets.MAPILLARY_TOKEN }}
+        run: |
+          [ -n "$T" ] || { echo "MAPILLARY_TOKEN vuoto"; exit 1; }
+          r=$(curl -s -G "https://graph.mapillary.com/images" -H "Authorization: OAuth $T" --data-urlencode "fields=id,thumb_1024_url" --data-urlencode "bbox=11.6175,44.8365,11.6205,44.8385" --data-urlencode "limit=5")
+          echo "$r" | python3 -c "import json,sys;d=json.load(sys.stdin);print('Mapillary: errore', d['error'].get('message')) if 'error' in d else print('Mapillary OK:', len(d.get('data',[])), 'foto trovate')"
+      - name: Europeana (ricerca «Castello Estense»)
+        env:
+          K: ${{ secrets.EUROPEANA_KEY }}
+        run: |
+          [ -n "$K" ] || { echo "EUROPEANA_KEY vuoto"; exit 1; }
+          r=$(curl -s -G "https://api.europeana.eu/record/v2/search.json" --data-urlencode "wskey=$K" --data-urlencode "query=Castello Estense Ferrara" --data-urlencode "rows=3" --data-urlencode "reusability=open")
+          echo "$r" | python3 -c "import json,sys;d=json.load(sys.stdin);print('Europeana OK:', d.get('totalResults'), 'risultati') if d.get('success') else print('Europeana: errore', d.get('error'))"
