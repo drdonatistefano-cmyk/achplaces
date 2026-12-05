@@ -1,4 +1,4 @@
-name: diciassettesima ricerca (Europeana)
+name: diciottesima ricerca (Europeana per comune)
 # 5/12/2026 (Stefano 11:31 «trova altre fonti per foto e immagini», 11:45 autorizza Mapillary ed Europeana; 14:05 segreti
 # messi). Luoghi con la sola foto del comune; licenze libere; la guida non cambia senza controllo a vista e «pubblica».
 on:
@@ -25,7 +25,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q requests pillow
       - name: Cerca
-        env: { MINUTI: '100', GRUPPI: '2', CODA: 'sorgenti/foto/coda-eu.json', CODA_EU: 'sorgenti/foto/coda-eu.json', OUT_FOTO: 'sorgenti/foto/r17/', EUROPEANA_KEY: '${{ secrets.EUROPEANA_KEY }}' }
+        env: { MINUTI: '100', GRUPPI: '2', CODA: 'sorgenti/foto/coda-eu.json', CODA_EU: 'sorgenti/foto/coda-eu.json', OUT_FOTO: 'sorgenti/foto/r18/', MODO: 'comune', EUROPEANA_KEY: '${{ secrets.EUROPEANA_KEY }}' }
         run: python sorgenti/foto/actions_europeana.py ${{ matrix.gruppo }}
       - name: Salva
         if: always()
