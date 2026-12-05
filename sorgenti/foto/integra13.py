@@ -8,7 +8,7 @@ Scrive foto.<impronta>.json e f/<luogo>.webp, aggiorna il manifest; poi va lanci
 Uso: python3 sorgenti/foto/integra9.py [--secco]   (copia di integra8.py, stesse regole)"""
 import json, glob, os, re, sys, shutil, hashlib, collections, unicodedata
 SECCO = '--secco' in sys.argv
-R = 'sorgenti/foto/r13/'
+R = os.environ.get('INTEGRA_R', 'sorgenti/foto/r13/')   # 5/12: anche r14 e r15 (Openverse)
 def norm(s):
     s = ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).lower()
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
@@ -19,7 +19,7 @@ def parole(s):
 NO = re.compile(r'MHNT|specimen|dorsal|ventral|herbari|bacheca|cartello|\bsign(board)?\b|consolle|segnaletica', re.I)
 M = {}
 for f in sorted(glob.glob(R + 'meta-*.json')): M.update(json.load(open(f)))
-C = {x['p']: x for x in json.load(open('sorgenti/foto/coda13.json'))}
+C = {x['p']: x for x in json.load(open(os.environ.get('INTEGRA_CODA', 'sorgenti/foto/coda13.json')))}
 # Scartate a vista il 22/11/2026 (fogli di controllo): dipinti, oggetti e reperti, un cartello, una foto di un altro posto.
 # Scartate a vista il 29/11/2026 (fogli di controllo di tutte le 297 foto): dipinti, statue, cartelli, oggetti, altri posti.
 A_VISTA = json.load(open(R + 'a_vista.json'))
