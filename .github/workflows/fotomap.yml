@@ -25,7 +25,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q requests pillow
       - name: Cerca
-        env: { MINUTI: '100', GRUPPI: '3', CODA: 'sorgenti/foto/coda-map.json', CODA_EU: 'sorgenti/foto/coda-map.json', OUT_FOTO: 'sorgenti/foto/r16/', MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }} }
+        env: { MINUTI: '100', GRUPPI: '3', CODA: 'sorgenti/foto/coda-map.json', CODA_EU: 'sorgenti/foto/coda-map.json', OUT_FOTO: 'sorgenti/foto/r16/', MAPILLARY_TOKEN: '${{ secrets.MAPILLARY_TOKEN }}' }
         run: python sorgenti/foto/actions_mapillary.py ${{ matrix.gruppo }}
       - name: Salva
         if: always()

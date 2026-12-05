@@ -25,7 +25,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q requests pillow
       - name: Cerca
-        env: { MINUTI: '100', GRUPPI: '2', CODA: 'sorgenti/foto/coda-eu.json', CODA_EU: 'sorgenti/foto/coda-eu.json', OUT_FOTO: 'sorgenti/foto/r17/', EUROPEANA_KEY: ${{ secrets.EUROPEANA_KEY }} }
+        env: { MINUTI: '100', GRUPPI: '2', CODA: 'sorgenti/foto/coda-eu.json', CODA_EU: 'sorgenti/foto/coda-eu.json', OUT_FOTO: 'sorgenti/foto/r17/', EUROPEANA_KEY: '${{ secrets.EUROPEANA_KEY }}' }
         run: python sorgenti/foto/actions_europeana.py ${{ matrix.gruppo }}
       - name: Salva
         if: always()
