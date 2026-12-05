@@ -166,6 +166,11 @@ def main():
             tm = tutte(m["nome"], " ".join(vicini))
             for s in S:
                 if s["comune"] in vicini and tm:
+                    # 5/12/2026: se il Ministero ha un nome proprio (pm) e la scheda ha solo parole generiche
+                    # («Teatro Comunale di Bologna» contro «Teatro Comunale Pinco Pallino»), le sole parole generiche
+                    # in comune non bastano: prima risultava «da verificare» (prova_mic_proposte rossa dal 5/12)
+                    if pm and not (rare(s["nome"]) - parole(s["comune"])):
+                        continue
                     ts = tutte(s["nome"], s["comune"])
                     j = len(tm & ts) / len(tm | ts) if ts else 0
                     if j >= 0.5:
