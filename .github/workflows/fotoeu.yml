@@ -1,0 +1,36 @@
+name: diciassettesima ricerca (Europeana)
+# 5/12/2026 (Stefano 11:31 «trova altre fonti per foto e immagini», 11:45 autorizza Mapillary ed Europeana; 14:05 segreti
+# messi). Luoghi con la sola foto del comune; licenze libere; la guida non cambia senza controllo a vista e «pubblica».
+on:
+  push:
+    branches: [claude/foto-europeana]
+    paths: ["sorgenti/foto/coda-eu.json", ".github/workflows/fotoeu.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fotoeu
+  cancel-in-progress: false
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { gruppo: [0, 1] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/foto-europeana, sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pillow
+      - name: Cerca
+        env: { MINUTI: '100', GRUPPI: '2', CODA: 'sorgenti/foto/coda-eu.json', CODA_EU: 'sorgenti/foto/coda-eu.json', OUT_FOTO: 'sorgenti/foto/r17/', EUROPEANA_KEY: ${{ secrets.EUROPEANA_KEY }} }
+        run: python sorgenti/foto/actions_europeana.py ${{ matrix.gruppo }}
+      - name: Salva
+        if: always()
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git add sorgenti/foto/r17 || exit 0
+          git commit -q -m "Foto, diciassettesima ricerca (Europeana), gruppo ${{ matrix.gruppo }}" || exit 0
+          for k in 1 2 3 4 5 6; do git pull -q --rebase origin claude/foto-europeana && git push -q origin HEAD:claude/foto-europeana && break; sleep $((k*5)); done
