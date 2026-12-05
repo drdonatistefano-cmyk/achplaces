@@ -2,7 +2,7 @@
 """Prova delle regole della ricerca per categorie di Commons (actions_commonscat), senza rete."""
 import os, sys, tempfile
 os.environ['OUT_FOTO'] = tempfile.mkdtemp() + '/'
-c = tempfile.mktemp(); open(c, 'w').write('[]'); os.environ['CODA'] = c
+c = tempfile.mktemp(); open(c, 'w').write('[{"com": "X", "istat": "000001", "luoghi": []}]'); os.environ['CODA'] = c   # coda per comune, come nel flusso
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import actions_commonscat as A  # noqa: E402
 casi = [

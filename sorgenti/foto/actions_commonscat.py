@@ -21,11 +21,16 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault('OUT_FOTO', 'sorgenti/foto/r19/')
+# actions_openverse legge la sua coda appena importato: gliene si dà una vuota (la nostra, per comune, ha un altro formato)
+import tempfile  # noqa: E402
+_vuota = tempfile.mktemp(); open(_vuota, 'w').write('[]')
+_coda_cat = os.environ.get('CODA_CAT') or os.environ.get('CODA', 'sorgenti/foto/coda-cat.json')
+os.environ['CODA'] = _vuota
 from actions_openverse import distinte, norm, slug40  # noqa: E402
 
 G = int(sys.argv[1]) if len(sys.argv) > 1 else 0
 NG = int(os.environ.get('GRUPPI', '1'))
-CODA = os.environ.get('CODA_CAT', 'sorgenti/foto/coda-cat.json')
+CODA = _coda_cat
 OUT = os.environ['OUT_FOTO']
 LIM = time.time() + 60 * float(os.environ.get('MINUTI', '100'))
 S = requests.Session()
