@@ -1786,11 +1786,12 @@ function tono(c){var m=/^#([0-9a-f]{6})$/i.exec((c||"").trim());if(!m)return c;v
 var TONI={};function colCat(k){return TONI[k]||(TONI[k]=tono(colCat0(k)))}
 function sfondoCol(c){return "radial-gradient(110% 70% at 15% 10%,"+c+" 0%,transparent 70%),linear-gradient(165deg,"+c+" 0%,#171a16 115%)"}
 /* ---------- dati: gli stessi file della guida (manifest → dati, det per provincia, fotom, crediti) ---------- */
-var MAN=null,G=null,FOTOM={},DETOK={},DETP={},CR={},SCHEDE=null;
+var MAN=null,G=null,FOTOM={},DETOK={},DETP={},CR={},SCHEDE=null,RIT={};
 function carica(){
   return fetch("../manifest.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(m){MAN=m;
-    return Promise.all([fetch("../"+m.dati).then(function(r){return r.json()}),fetch("../"+(m.fotom||m.foto)).then(function(r){return r.json()}).catch(function(){return {}})])})
-  .then(function(a){var D=a[0];FOTOM=a[1]||{};
+    return Promise.all([fetch("../"+m.dati).then(function(r){return r.json()}),fetch("../"+(m.fotom||m.foto)).then(function(r){return r.json()}).catch(function(){return {}}),
+      fetch("ritratti.json").then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})])})
+  .then(function(a){var D=a[0];FOTOM=a[1]||{};RIT=a[2]||{};
     COLONNE(D);DECODIFICA(D);
     return AVVIO_LUOGHI(D).then(function(){
       var RKALL=ORDINA(D,D.c);
@@ -2110,7 +2111,10 @@ function tipoDis(c){var t=(c.tipo||"")+" "+c.k;
    solo nello scorrimento i colori della foto, molto chiari, e il disegno a carboncino scuro.
    v27 (Stefano 4/12 09:18 «pubblica la F, colori della foto»): la foto diventa solo un alone di colore (sfocata
    apposta, .fblur) e sopra c'è il disegno a gesso bianco; senza foto, il colore della categoria. */
-function disegno(c,par,id){var d=DIS[tipoDis(c)],h=hashId(id||c.tipo),r=((h%7)-3)*.5,sp=(h>>4)%2?"scale(-1 1) translate(-360 0)":"";
+/* 5/12/2026 (Stefano 09:17 «vai con i ritratti disegnati»): i luoghi senza foto propria che hanno il ritratto
+   disegnato a mano (ritratti.json, da sorgenti/scorri/ritratti_fonte.py) mostrano quello al posto del disegno per tipo;
+   un ritratto non si specchia mai, è il luogo vero. */
+function disegno(c,par,id){var rt=id&&RIT[id]&&RIT[id].d,d=rt||DIS[tipoDis(c)],h=hashId(id||c.tipo),r=((h%7)-3)*.5,sp=!rt&&(h>>4)%2?"scale(-1 1) translate(-360 0)":"";
   return '<svg class="dis" viewBox="40 185 280 560" preserveAspectRatio="'+(par||"xMidYMin slice")+'" aria-hidden="true">'+
    '<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#carbon)" transform="'+sp+'">'+
    '<g stroke="#2a2a28" stroke-width="6.4" opacity=".16" transform="rotate('+(r+1.5)+' 180 360) translate(4 -3)">'+d+'</g>'+

@@ -143,6 +143,10 @@ def main():
             a, b = k.split("--", 1)
             g.setdefault(a, {})[b] = [round(v[0], 4), round(v[1], 4)]
         (dest.parent / "coord.json").write_text(json.dumps(g, separators=(",", ":")))
+    # 5/12/2026: i ritratti disegnati a mano dei luoghi senza foto propria (sorgenti/scorri/ritratti_fonte.py)
+    rit = QUI / "ritratti.json"
+    if rit.exists():
+        (dest.parent / "ritratti.json").write_text(json.dumps(json.loads(rit.read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 3/12/2026 19:00: la memoria locale del prototipo (l'anteprima risponde «no-store» a ogni file)
     (dest.parent / "sw.js").write_text((QUI / "sw.js").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"scorri/index.html scritta ({len(uscita)//1024} KB)")

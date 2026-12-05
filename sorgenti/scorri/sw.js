@@ -3,7 +3,7 @@
    (dati 2,1 MB, foto, file delle province, posizioni della mappa). Qui si conservano:
    - per sempre i file col nome che cambia quando cambia il contenuto (dati.<impronta>.json, det.*, cr.*, fotom.*,
      le foto f/*.webp, la libreria della mappa, i caratteri): se il contenuto cambia, cambia il nome;
-   - le posizioni della mappa (coord.json) e la mappa del sito: si usano subito dalla memoria e si aggiornano dietro;
+   - le posizioni della mappa (coord.json), i ritratti disegnati (ritratti.json, 5/12) e la mappa del sito: si usano subito dalla memoria e si aggiornano dietro;
    - la pagina e manifest.json: sempre dalla rete, la memoria solo se la rete manca.
    Niente di Google, niente di esterno: solo file dello stesso sito. */
 const MEM = "ach-scorri-1";
@@ -14,7 +14,7 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   await self.clients.claim();
 })()));
 const FISSO = /(\.[0-9a-f]{10}\.(json|js|css)$)|(\/f\/[^/]+\.webp$)|(\/lib\/)|(\/font\/)/;
-const AGGIORNA = /(\/coord\.json$)|(\/sitemap-1\.xml$)|(\/eventi-qui\.json$)|(\/biglietti-partner\.json$)/;
+const AGGIORNA = /(\/coord\.json$)|(\/ritratti\.json$)|(\/sitemap-1\.xml$)|(\/eventi-qui\.json$)|(\/biglietti-partner\.json$)/;
 self.addEventListener("fetch", (e) => {
   const r = e.request;
   if (r.method !== "GET") return;
