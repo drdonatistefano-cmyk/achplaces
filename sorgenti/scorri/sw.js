@@ -13,8 +13,8 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if ((k.startsWith("ach-scorri-") || k.startsWith("achp-")) && k !== MEM) await caches.delete(k);
   await self.clients.claim();
 })()));
-const FISSO = /(\.[0-9a-f]{10}\.(json|js|css)$)|(\/f\/[^/]+\.webp$)|(\/lib\/)|(\/font\/)/;
-const AGGIORNA = /(\/coord\.json$)|(\/sitemap-1\.xml$)|(\/eventi-qui\.json$)|(\/biglietti-partner\.json$)/;
+const FISSO = /(\.[0-9a-f]{10}\.(json|js|css)$)|(\/f\/[^/]+\.webp$)|(\/c\/[^/]+\.webp$)|(\/lib\/)|(\/font\/)/;
+const AGGIORNA = /(\/coord\.json$)|(\/carboncini\.json$)|(\/sitemap-1\.xml$)|(\/eventi-qui\.json$)|(\/biglietti-partner\.json$)/;
 self.addEventListener("fetch", (e) => {
   const r = e.request;
   if (r.method !== "GET") return;
