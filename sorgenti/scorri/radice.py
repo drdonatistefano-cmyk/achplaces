@@ -106,6 +106,9 @@ def scambia(site):
     for f in ("sw.js", "coord.json", "carboncini.json"):
         if (site / "scorri" / f).exists():   # carboncini.json dal 5/12/2026
             shutil.copyfile(site / "scorri" / f, site / f)
+    for pref in ("datis", "fotoa"):   # 7/12/2026: i file leggeri di Scorri (costruisci.py)
+        for f in (site / "scorri").glob(pref + ".*.json"):
+            shutil.copyfile(f, site / f.name)
     scorri.write_text(AVANTI, encoding="utf-8")
     return n, cl
 
