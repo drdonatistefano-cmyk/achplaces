@@ -56,6 +56,7 @@ if("serviceWorker" in navigator&&/(^|\.)achplaces\.com$|^localhost$/.test(locati
 
 
 
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mappa · Ach's Places Guide</title>
 <meta name="description" content="La mappa d'Italia dei luoghi da visitare: regioni, province e comuni, con i luoghi verificati sulle fonti ufficiali.">
@@ -429,7 +430,7 @@ for(let i=B.length-1;i>=0;i--){const [x,y,n,lab]=B[i],r=(W<700?Math.min(19,7+Mat
 }catch(e){}})();</script>
 <script>
 (async()=>{
-const NOME="mappa.d9462aa31b.json",NOMEN="mappan.132fa254bc.json",NOMEX="mappax.b776b04adb.json";let DATA=null;
+const NOME="mappa.d9462aa31b.json",NOMEN="mappan.132fa254bc.json",NOMEX="mappax.ae463971e1.json";let DATA=null;
 /* 12/11: i nomi, i link e le schede arrivano da un secondo file, scaricato in parallelo: la mappa si disegna prima */
 /* 13/11/2026: il file dei nomi (320 KB) parte quando e' arrivato quello della mappa (144 KB): prima si dividevano la rete e la mappa compariva dopo entrambi */
 let _mappaOk;const MAPPA_OK=new Promise(r=>_mappaOk=r);setTimeout(()=>_mappaOk(),6000);
