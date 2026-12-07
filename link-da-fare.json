@@ -14,6 +14,16 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Argenta|Centro Culturale Mercato",
+   "dettaglio": "2 mostra/e",
+   "dal": "2026-12-07",
+   "vedi": "https://achevents.com/ferrara/?luogo=Centro%20Culturale%20Mercato&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Comacchio|Viale Ugo Bassi sino al Bagno Paradiso",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-01",
@@ -38,6 +48,26 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-01",
    "vedi": "https://achevents.com/firenze/?luogo=Complesso%20Monumentale%20degli%20Angeli&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Firenze|Manifattura Tabacchi",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-07",
+   "vedi": "https://achevents.com/firenze/?luogo=Manifattura%20Tabacchi&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Firenze|Società delle Belle Arti – Circolo degli Artisti “Casa di Dante”",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-07",
+   "vedi": "https://achevents.com/firenze/?luogo=Societ%C3%A0%20delle%20Belle%20Arti%20%E2%80%93%20Circolo%20degli%20Artisti%20%E2%80%9CCasa%20di%20Dante%E2%80%9D&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -78,6 +108,56 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-04",
    "vedi": "https://achevents.com/milano/?luogo=Universit%C3%A0%20IULM%20%E2%80%93%20Contemporary%20Exhibition%20Hall&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Modena|Biblioteca Delfini",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-07",
+   "vedi": "https://achevents.com/modena/?luogo=Biblioteca%20Delfini&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Modena|Biblioteca Poletti",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-07",
+   "vedi": "https://achevents.com/modena/?luogo=Biblioteca%20Poletti&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Modena|Palazzina dei Giardini ducali",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-07",
+   "vedi": "https://achevents.com/modena/?luogo=Palazzina%20dei%20Giardini%20ducali&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Modena|Via Lanfranco, 4, Modena, MO, Italia",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-07",
+   "vedi": "https://achevents.com/modena/?luogo=Via%20Lanfranco%2C%204%2C%20Modena%2C%20MO%2C%20Italia&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Modena|Viale Vittorio Veneto, 5, 41121 Modena, MO, Italia",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-07",
+   "vedi": "https://achevents.com/modena/?luogo=Viale%20Vittorio%20Veneto%2C%205%2C%2041121%20Modena%2C%20MO%2C%20Italia&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   }
  ]
