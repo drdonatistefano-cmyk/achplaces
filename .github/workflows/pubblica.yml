@@ -25,6 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
+      # 7/12/2026 (Stefano «Velocizza il sito»): Scorri si ricostruisce coi dati del momento, così i suoi file leggeri
+      # (dati senza tf e foto compatte, ~270 KB compressi in meno al primo avvio) corrispondono sempre al manifest.
+      # Se la guida è cambiata in un pezzo che Scorri copia, costruisci.py si ferma e il sito resta com'era.
+      - name: Scorri ricostruita coi dati del momento
+        run: python3 sorgenti/scorri/costruisci.py
       - name: Solo i file del sito
         run: |
           mkdir _site

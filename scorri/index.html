@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="it">
-<head><link rel="preload" as="fetch" crossorigin href="../dati.7f09da007f.json"><link rel="preload" as="fetch" crossorigin href="../fotom.3e89f772d5.json">
+<head><link rel="preload" as="fetch" crossorigin href="datis.497b4f7933.json"><link rel="preload" as="fetch" crossorigin href="fotoa.b68f983e54.json">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f4f1ea">
 <title>Ach's Places · Scorri (prototipo)</title>
-<link rel="stylesheet" href="../lib/mappa/leaflet.css">
+<link rel="stylesheet" href="../lib/mappa/leaflet.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="../lib/mappa/leaflet.css"></noscript>
 <!-- 3/12/2026. Stefano 00:18: «Vedi le regole per fare il nuovo prototipo su events e procedi al prototipo».
      Regole: coordinamento/MODELLO-SCORRI.md (ristoranti-archivio), punto 4.1 Places. Partenza: scorri/index.html di Events v14
      (eventi-bologna, ramo claude/events-scorri, 31ea56c). Pagina GENERATA da sorgenti/scorri/costruisci.py + modello.html:
@@ -1792,12 +1792,31 @@ var TONI={};function colCat(k){return TONI[k]||(TONI[k]=tono(colCat0(k)))}
 function sfondoCol(c){return "radial-gradient(110% 70% at 15% 10%,"+c+" 0%,transparent 70%),linear-gradient(165deg,"+c+" 0%,#171a16 115%)"}
 /* ---------- dati: gli stessi file della guida (manifest → dati, det per provincia, fotom, crediti) ---------- */
 var MAN=null,G=null,FOTOM={},DETOK={},DETP={},CR={},SCHEDE=null,CARB={};
+/* 7/12/2026 (Stefano «Velocizza il sito»): i file leggeri di Scorri, scritti da costruisci.py per i dati del momento (d):
+   s = i dati senza i link agli uffici turistici (tf, che Scorri non usa), f = le foto compatte. Se il manifest dice altri
+   dati (pagina non ricostruita), si usano dati e fotom della guida come prima.
+   Foto compatte: un valore per luogo nell'ordine dei dati (id = comune--luogo), più i luoghi fuori dai dati (r); l'impronta
+   degli id (FNV-1a) dice se l'ordine è lo stesso con cui è stato scritto: se no, fotoDaA dà null e si usa fotom. */
+var LEGGERI={"s": "datis.497b4f7933.json", "f": "fotoa.b68f983e54.json", "d": "dati.7f09da007f.json"};
+function fotoDaA(D,A){if(!A||!A.a)return null;var F={},g=0,h=2166136261,v,id,i,j,k,c;
+  for(i=0;i<D.c.length;i++){c=D.c[i];for(j=0;j<c.places.length;j++,g++){id=c.slug+"--"+c.places[j][0];
+    for(k=0;k<id.length;k++){h^=id.charCodeAt(k);h=Math.imul(h,16777619)}h^=10;h=Math.imul(h,16777619);
+    v=A.a[g];if(v)F[id]="#"+v}}
+  if(g!==A.a.length||(h>>>0)!==A.h)return null;
+  for(k in A.r)F[k]=A.r[k];return F}
 function carica(){
   return fetch("../manifest.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(m){MAN=m;
-    return Promise.all([fetch("../"+m.dati).then(function(r){return r.json()}),fetch("../"+(m.fotom||m.foto)).then(function(r){return r.json()}).catch(function(){return {}}),
-      fetch("carboncini.json").then(function(r){return r.ok?r.json():[]}).catch(function(){return []})])})
-  .then(function(a){var D=a[0];FOTOM=a[1]||{};(a[2]||[]).forEach(function(k){CARB[k]=1});
+    var leg=!!(LEGGERI&&LEGGERI.d===m.dati);
+    return Promise.all([(leg?fetch(LEGGERI.s).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch("../"+m.dati).then(function(r){return r.json()})})
+        :fetch("../"+m.dati).then(function(r){return r.json()})),
+      (leg?fetch(LEGGERI.f):fetch("../"+(m.fotom||m.foto))).then(function(r){return r.json()}).catch(function(){return {}}),
+      fetch("carboncini.json").then(function(r){return r.ok?r.json():[]}).catch(function(){return []})]).then(function(a){a.push(leg);return a})})
+  .then(function(a){var D=a[0];(a[2]||[]).forEach(function(k){CARB[k]=1});
     COLONNE(D);DECODIFICA(D);
+    if(!a[3]){FOTOM=a[1]||{};return D}
+    var F=fotoDaA(D,a[1]);if(F){FOTOM=F;return D}
+    return fetch("../"+(MAN.fotom||MAN.foto)).then(function(r){return r.json()}).catch(function(){return {}}).then(function(f){FOTOM=f||{};return D})})
+  .then(function(D){
     return AVVIO_LUOGHI(D).then(function(){
       var RKALL=ORDINA(D,D.c);
       G=COSTRUISCI(D.c,D.g,RKALL);

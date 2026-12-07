@@ -45,6 +45,40 @@ def righe(s, inizio, ultima):
     return s[a:s.find("\n", b)]
 
 
+def _slug(s):
+    """Lo stesso sl() di DECODIFICA nella guida (nome → pezzo dell'id quando i dati scrivono 0)."""
+    import unicodedata
+    if re.search(r"[^\x00-\x7f]", s):
+        s = re.sub(r"[\u0300-\u036f]", "", unicodedata.normalize("NFD", s))
+    s = re.sub(r"[^a-z0-9]+", "-", s.lower())
+    s = re.sub(r"^-+|-+$", "", s)[:40]
+    return re.sub(r"-+$", "", s)
+
+
+def foto_compatte(dati, fotom):
+    """7/12/2026 (Stefano «Velocizza il sito»): fotom (id → «#colore» o «#colore @sostituta», 1 MB) riscritto per Scorri
+    come un valore per luogo nell'ordine dei dati, senza gli id (~60 KB compresso invece di ~270). h è l'impronta FNV-1a
+    degli id in quell'ordine: la pagina (fotoDaA) la ricalcola e, se non torna, usa fotom. r: le voci fuori dai dati."""
+    K = dati["k"]
+    a, h, visti, g = [], 2166136261, set(), 0
+    for i, n in enumerate(K["n"]):
+        slug = K["ck"]["slug"][i]
+        for _ in range(n):
+            a0 = K["p"][0][g]
+            pid = slug + "--" + (_slug(K["p"][1][g]) if a0 == 0 else a0)
+            for cu in pid.encode("utf-16-le")[::2] if pid.isascii() else [int.from_bytes(pid.encode("utf-16-le")[k:k + 2], "little") for k in range(0, len(pid.encode("utf-16-le")), 2)]:
+                h = ((h ^ cu) * 16777619) & 0xFFFFFFFF
+            h = ((h ^ 10) * 16777619) & 0xFFFFFFFF
+            v = fotom.get(pid, "")
+            if v and not v.startswith("#"):
+                raise SystemExit(f"costruisci: valore di fotom inatteso per {pid}: {v!r}")
+            a.append(v[1:])
+            visti.add(pid)
+            g += 1
+    r = {k: v for k, v in fotom.items() if k not in visti}
+    return {"a": a, "h": h, "r": r}
+
+
 def pezzi(guida):
     """[(nome, testo)]: i pezzi della guida, nell'ordine in cui servono."""
     avvio = tra(guida, "async function AVVIO(D){\n", "\nawait PAUSA();")
@@ -129,10 +163,37 @@ def main():
     uscita = uscita.replace("/*@@AREE@@*/{}", json.dumps(aree, ensure_ascii=False, separators=(",", ":")))
     # 3/12/2026 19:00: i due file grandi dell'avvio partono subito, mentre la pagina si legge
     man = json.loads((RADICE / "manifest.json").read_text())
-    pre = "".join(f'<link rel="preload" as="fetch" crossorigin href="../{man[k]}">' for k in ("dati", "fotom") if man.get(k))
-    uscita = uscita.replace("<head>", "<head>" + pre, 1)
     dest = RADICE / "scorri" / "index.html"
     dest.parent.mkdir(exist_ok=True)
+    # 7/12/2026 (Stefano «Velocizza il sito»): i file leggeri di Scorri, col nome che cambia col contenuto (sw.js li tiene
+    # per sempre): i dati senza tf (i link agli uffici turistici, che Scorri non usa: -60 KB compressi) e le foto compatte
+    # (foto_compatte: -210 KB compressi). La pagina li usa solo se il manifest dice ancora questi dati.
+    import hashlib
+    leggeri = {}
+    if man.get("dati") and man.get("fotom"):
+        dati = json.loads((RADICE / man["dati"]).read_text(encoding="utf-8"))
+        comp = foto_compatte(dati, json.loads((RADICE / man["fotom"]).read_text(encoding="utf-8")))
+        x = {}
+        for k, v in dati["k"]["x"].items():
+            v = {a: b for a, b in v.items() if a != "tf"}
+            if v:
+                x[k] = v
+        dati["k"]["x"] = x
+        for chiave, pref, obj in (("s", "datis", dati), ("f", "fotoa", comp)):
+            testo = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+            nome = pref + "." + hashlib.sha1(testo.encode()).hexdigest()[:10] + ".json"
+            for vecchio in dest.parent.glob(pref + ".*.json"):   # file generati delle costruzioni precedenti
+                if vecchio.name != nome:
+                    vecchio.unlink()
+            (dest.parent / nome).write_text(testo, encoding="utf-8")
+            leggeri[chiave] = nome
+        leggeri["d"] = man["dati"]
+        uscita = uscita.replace("/*@@LEGGERI@@*/null", json.dumps(leggeri), 1)
+    if leggeri:
+        pre = "".join(f'<link rel="preload" as="fetch" crossorigin href="{leggeri[k]}">' for k in ("s", "f"))
+    else:
+        pre = "".join(f'<link rel="preload" as="fetch" crossorigin href="../{man[k]}">' for k in ("dati", "fotom") if man.get(k))
+    uscita = uscita.replace("<head>", "<head>" + pre, 1)
     dest.write_text(uscita, encoding="utf-8")
     # 3/12/2026 19:00: le posizioni dei luoghi per la mappa, compatte (4 decimali ≈ 11 m, raggruppate per comune):
     # la fonte è sorgenti/data/coord-luoghi.json, scritta da sorgenti/geolocalizza.py (ramo claude/places-geo)
