@@ -207,6 +207,7 @@ nav.basso small{font-size:10px;background:var(--terra);color:#fff;border-radius:
 .fx{margin-left:auto;font-size:18px;color:var(--mute);padding:4px 8px}
 .findietro{font-weight:800;color:var(--terra);font-size:15px;padding:4px 6px 4px 0}
 .fcorpo{overflow-y:auto;padding:4px 14px 10px}
+#zonafoglio .fcorpo,#foglio .fcorpo{flex:1 1 auto;min-height:0}
 .fgr{padding:10px 0;border-bottom:1px solid var(--line)}
 .fgr:not(.aperto) .fchips{display:none}
 .fgr h5{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--terra-ink);margin-bottom:8px;display:flex;align-items:center;cursor:pointer}
@@ -1150,7 +1151,7 @@ function sceltaTipo(k,t,b){var x=k+"|"+t;if(!S.cat.has(k))S.cat.add(k);tog(S.sub
 function subito(b){if(b&&b.classList){b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"))}requestAnimationFrame(function(){setTimeout(tutto,0)})}
 function apriLivelli(){var f=document.getElementById("foglio"),d=f.firstElementChild;
   d.innerHTML='<div class="ftesta"><h4>Raggruppa i luoghi</h4><button class="fx" data-chiudi aria-label="Chiudi">✕ Chiudi</button></div><div class="fcorpo">'+LVv().slice().reverse().map(function(g){var x=NOMI_LV[g];
-    return '<button class="zvoce'+(g===stato.grp?" on":"")+'" data-g="'+g+'">'+x[0]+" "+x[1]+"<small>"+({p:"una scheda per luogo",c:"un riquadro per comune",v:"un riquadro per provincia",z:"le zone tradizionali (Langhe, Chianti…)",r:"un riquadro per regione",a:"Nord, Centro, Sud e Isole"})[g]+"</small></button>"}).join("")+"</div>";
+    return '<button class="zvoce'+(g===stato.grp?" on":"")+'" data-g="'+g+'">'+x[0]+" "+x[1]+"<small>"+({p:"una scheda per luogo",c:"un riquadro per comune",v:"un riquadro per provincia",z:"le zone tradizionali (Langhe, Chianti…)",r:"un riquadro per regione",a:"Nord, Centro, Sud e Isole"})[g]+"</small></button>"}).join("")+'</div><div class="fpiede"><button data-chiudi>✕ Chiudi</button><button class="fvedi" data-chiudi>Mostra '+lista().length.toLocaleString("it-IT")+"</button></div>";
   f.hidden=false;f.onclick=function(e){if(e.target===f||e.target.closest("[data-chiudi]")){f.hidden=true;return}var b=e.target.closest("[data-g]");if(b){f.hidden=true;stato.grp=b.dataset.g;stato.drill=[];tutto()}}}
 /* il sottomenu completo: ogni categoria con tutti i suoi tipi, a riquadri; si scelgono quanti se ne vogliono, poi «Mostra N» */
 function apriTipi(){var f=document.getElementById("foglio"),d=f.firstElementChild;f.hidden=false;
@@ -1225,14 +1226,16 @@ function apriZona(){
   var F=document.getElementById("zonafoglio"),liv={r:null,p:null};F.hidden=false;
   function n(cs){return cs.reduce(function(a,c){return a+c.places.length},0)}
   function disegna(q){
-    var h='<div class="ftesta">'+(liv.r?'<button class="findietro" data-su>‹ Indietro</button>':"")+"<h4>"+(liv.p?esc(G.provLong(G.COMUNI.find(function(c){return c.prov===liv.p}))):liv.r?esc(G.REGN(liv.r)):"Scegli la zona")+'</h4><button class="fx" data-chiudi aria-label="Chiudi">✕ Chiudi</button></div><div class="fcorpo">';
+    var tz="",tn=0,h='<div class="ftesta">'+(liv.r?'<button class="findietro" data-su>‹ Indietro</button>':"")+"<h4>"+(liv.p?esc(G.provLong(G.COMUNI.find(function(c){return c.prov===liv.p}))):liv.r?esc(G.REGN(liv.r)):"Scegli la zona")+'</h4><button class="fx" data-chiudi aria-label="Chiudi">✕ Chiudi</button></div><div class="fcorpo">';
     h+='<label class="zcerca">🔎<input id="zq" type="search" placeholder="Cerca un comune" autocomplete="off" value="'+esc(q||"")+'"></label>';
     if(q&&q.length>1){var t=pianoT(q);G.COMUNI.filter(function(c){return pianoT(c.name).indexOf(t)>=0}).slice(0,40).forEach(function(c){
         h+='<button class="zvoce" data-z="'+c.slug+'">'+esc(c.name)+'<small>'+esc(c.prov)+" · "+c.places.length+"</small></button>"})}
     else if(liv.p){var cs=G.COMUNI.filter(function(c){return c.prov===liv.p});
+      tz="provincia-"+liv.p.toLowerCase();tn=n(cs);
       h+='<button class="zvoce ztutta" data-z="provincia-'+liv.p.toLowerCase()+'">Tutta la provincia<small>'+n(cs)+" luoghi</small></button>";
       cs.slice().sort(function(a,b){return a.name.localeCompare(b.name,"it")}).forEach(function(c){h+='<button class="zvoce'+(c.slug===stato.zona?" on":"")+'" data-z="'+c.slug+'">'+esc(c.name)+"<small>"+c.places.length+"</small></button>"})}
     else if(liv.r){var ps=G.regProvs(liv.r);
+      tz=ps.map(function(p){return "provincia-"+p.toLowerCase()}).join("+");tn=n(G.COMUNI.filter(function(c){return c.regione===liv.r}));
       h+='<button class="zvoce ztutta" data-z="'+ps.map(function(p){return "provincia-"+p.toLowerCase()}).join("+")+'">Tutta la regione<small>'+n(G.COMUNI.filter(function(c){return c.regione===liv.r}))+" luoghi</small></button>";
       h+='<div class="zsez">Province</div>';
       ps.map(function(p){return G.COMUNI.find(function(c){return c.prov===p})}).sort(function(a,b){return a.provName.localeCompare(b.provName,"it")}).forEach(function(c){
@@ -1240,10 +1243,13 @@ function apriZona(){
       var zz={};G.COMUNI.filter(function(c){return c.regione===liv.r}).forEach(function(c){c.places.forEach(function(p){var z=KG.z(p);if(z)zz[z]=(zz[z]||0)+1})});
       var zk=Object.keys(zz).sort(function(a,b){return zz[b]-zz[a]});
       if(zk.length){h+='<div class="zsez">Zone tradizionali</div>';zk.forEach(function(z){h+='<button class="zvoce" data-zz="'+esc(z)+'">🍇 '+esc((ZONE_ACH.n||{})[z]||z)+"<small>"+zz[z]+" luoghi</small></button>"})}}
-    else{h+='<button class="zvoce ztutta" data-z="tutti">🇮🇹 Tutta la guida<small>'+n(G.COMUNI).toLocaleString("it-IT")+" luoghi</small></button>";
+    else{tz="tutti";tn=n(G.COMUNI);h+='<button class="zvoce ztutta" data-z="tutti">🇮🇹 Tutta la guida<small>'+n(G.COMUNI).toLocaleString("it-IT")+" luoghi</small></button>";
       G.REGIONI.filter(function(r){return G.COMUNI.some(function(c){return c.regione===r[0]})}).forEach(function(r){
         h+='<button class="zvoce" data-r="'+r[0]+'">'+esc(r[1])+'<small>'+n(G.COMUNI.filter(function(c){return c.regione===r[0]})).toLocaleString("it-IT")+' <span class="zfr">›</span></small></button>'})}
-    F.firstElementChild.innerHTML=h+"</div>";
+    /* 7/12/2026 (Stefano 10:56, foto dall'iPhone: «non c'è modo di mostrare i risultati»): come nei Filtri, in fondo al foglio
+       c'è sempre il tasto «Mostra», per la regione o la provincia aperta (o tutta la guida), e «Chiudi» */
+    F.firstElementChild.innerHTML=h+'</div><div class="fpiede"><button data-chiudi>✕ Chiudi</button>'+
+      (tz&&!(q&&q.length>1)?'<button class="fvedi" data-z="'+esc(tz)+'">Mostra '+tn.toLocaleString("it-IT")+"</button>":"")+"</div>";
     var I=document.getElementById("zq");I.oninput=function(){disegna(I.value);var J=document.getElementById("zq");J.focus();J.setSelectionRange(J.value.length,J.value.length)};
   }
   F.onclick=function(e){if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;return}
