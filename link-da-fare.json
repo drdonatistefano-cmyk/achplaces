@@ -4,10 +4,30 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Bologna|Fiera Bologna",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-08",
+   "vedi": "https://achevents.com/?luogo=Fiera%20Bologna&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Bologna|Labs Contemporary Art",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-01",
    "vedi": "https://achevents.com/?luogo=Labs%20Contemporary%20Art&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Bologna|Musei Civici di Bologna Bologna",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-08",
+   "vedi": "https://achevents.com/?luogo=Musei%20Civici%20di%20Bologna%20Bologna&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -38,6 +58,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-04",
    "vedi": "https://achevents.com/ferrara/?luogo=Via%20Contrari%2020/A&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Certaldo|Palazzo Pretorio",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-08",
+   "vedi": "https://achevents.com/firenze/?luogo=Palazzo%20Pretorio&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -75,9 +105,19 @@
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Firenze|Villa Bardini",
-   "dettaglio": "1 mostra/e",
+   "dettaglio": "2 mostra/e",
    "dal": "2026-12-04",
    "vedi": "https://achevents.com/firenze/?luogo=Villa%20Bardini&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Milano|Bonvini 1909 Milano",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-08",
+   "vedi": "https://achevents.com/milano/?luogo=Bonvini%201909%20Milano&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -94,6 +134,26 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Milano|Fondazione Mudima",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-08",
+   "vedi": "https://achevents.com/milano/?luogo=Fondazione%20Mudima&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Milano|Galleria Six Milano",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-08",
+   "vedi": "https://achevents.com/milano/?luogo=Galleria%20Six%20Milano&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Milano|Palazzo Marino",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-04",
@@ -104,10 +164,40 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Milano|Teatro San Lorenzo alle Colonne Milano",
+   "dettaglio": "1 mostra/e, 1 spettacolo/i",
+   "dal": "2026-12-08",
+   "vedi": "https://achevents.com/milano/?luogo=Teatro%20San%20Lorenzo%20alle%20Colonne%20Milano&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Milano|Università IULM – Contemporary Exhibition Hall",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-04",
    "vedi": "https://achevents.com/milano/?luogo=Universit%C3%A0%20IULM%20%E2%80%93%20Contemporary%20Exhibition%20Hall&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Fiorano Modenese|Museo del Presepe Etnico di Spezzano Fiorano Modenese",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-08",
+   "vedi": "https://achevents.com/modena/?luogo=Museo%20del%20Presepe%20Etnico%20di%20Spezzano%20Fiorano%20Modenese&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Modena|AGO",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-08",
+   "vedi": "https://achevents.com/modena/?luogo=AGO&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
