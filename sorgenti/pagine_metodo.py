@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Pagine «Metodo e regole» (/metodo/) e «Archivio delle fonti» (/fonti/) di Places.
+
+9/12/2026 (Stefano: «La guida classica la devi cancellare definitivamente e devi farlo dopo aver fatto tutto quello
+che serve su Scorri»): Metodo e Archivio fonti erano due viste della guida classica (/#metodo, /#fonti). Ora sono due
+pagine normali del sito, come Chi siamo: il testo di Metodo è preso tale e quale dalla guida (index.html, sezione
+view-metodo), le tabelle e l'archivio delle fonti dai file dei dati di ogni giorno (manifest.json → meta, fonti).
+In inglese le traduce lo stesso script della lingua della guida (en-boot, sorgenti/traduci/en_build.py).
+
+Gira a ogni pubblicazione (pubblica.yml, prima di copiare i file del sito) e si può lanciare a mano.
+Uso: python3 sorgenti/pagine_metodo.py      Prova: python3 sorgenti/prova_pagine_metodo.py
+"""
+import html
+import json
+import pathlib
+import re
+import sys
+
+QUI = pathlib.Path(__file__).resolve().parent
+RADICE = QUI.parent
+sys.path.insert(0, str(QUI / "scorri"))
+from costruisci import lingua   # lo script della lingua della guida, con i file inglesi in «../»
+
+e = lambda s: html.escape(str(s), quote=True)
+nf = lambda n: f"{n:,}".replace(",", ".")
+
+RN = {"abruzzo": "Abruzzo", "basilicata": "Basilicata", "calabria": "Calabria", "campania": "Campania",
+      "emilia-romagna": "Emilia-Romagna", "friuli-venezia-giulia": "Friuli-Venezia Giulia", "lazio": "Lazio",
+      "liguria": "Liguria", "lombardia": "Lombardia", "marche": "Marche", "molise": "Molise", "piemonte": "Piemonte",
+      "puglia": "Puglia", "sardegna": "Sardegna", "sicilia": "Sicilia", "toscana": "Toscana",
+      "trentino-alto-adige": "Trentino-Alto Adige", "umbria": "Umbria", "valle-d-aosta": "Valle d'Aosta", "veneto": "Veneto"}
+FT = [("tur", "Turismo, Regione e Province"), ("com", "Siti dei Comuni"), ("mus", "Musei, ville e castelli"),
+      ("sac", "Diocesi, chiese e santuari"), ("nat", "Parchi e natura"), ("alt", "Altri enti e associazioni"),
+      ("sec", "Fonti secondarie")]
+
+STILE = """<style>
+.w table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.w th,.w td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.w th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}.tab{overflow-x:auto}
+.qcp.ok{color:#1d7a4a;font-weight:700}.qcp.mid{color:#a66a00;font-weight:700}.qcp.low{color:#b3261e;font-weight:700}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.fbar input,.fbar select{height:42px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;padding:0 12px}
+.fbar input{flex:1 1 220px}.conta{color:var(--soft);font-size:14px;margin:4px 0 10px}
+details.fsec{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+details.fsec>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}details.fsec>summary small{color:var(--soft);font-weight:500;margin-left:6px}
+.fgrp{padding:0 16px 12px}.fgrp h4{margin:10px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink)}
+.frow{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}.frow .fsx{flex:1;min-width:0;overflow-wrap:anywhere}
+.frow .fc{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}.frow .fn{color:var(--soft);font-size:12.5px;white-space:nowrap}
+.frow[hidden],.fgrp[hidden],details.fsec[hidden]{display:none}
+</style>"""
+
+
+def pezzi_guida():
+    """Dalla guida: lo script della lingua, il contatore delle visite, il testo di Metodo."""
+    g = (RADICE / "index.html").read_text(encoding="utf-8")
+    m = re.search(r"<script>\s*/\* statistiche \(GoatCounter.*?</script>", g, re.S)
+    if not m:
+        raise SystemExit("pagine_metodo: nella guida non trovo il contatore delle visite (GoatCounter)")
+    a = g.find('<section class="wrap view" id="view-metodo"')
+    b = g.find("</section>", a)
+    if a < 0 or b < 0 or 'id="arch"' not in g[a:b] or 'id="qc"' not in g[a:b]:
+        raise SystemExit("pagine_metodo: nella guida la sezione Metodo è cambiata (view-metodo, arch, qc)")
+    corpo = g[g.index(">", a) + 1:b]
+    return lingua(g), m.group(0), corpo
+
+
+def testa(titolo, descr, url, boot, conta):
+    return (f'<!doctype html><html lang="it"><head><meta charset="utf-8">\n{boot}\n'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(titolo)} | Ach\'s Places Guide</title>'
+            f'<meta name="description" content="{e(descr)}"><link rel="canonical" href="https://achplaces.com/{url}">'
+            f'<link rel="icon" href="/icona-192.png"><link rel="stylesheet" href="../pagine.css">{STILE}\n{conta}</head>\n'
+            '<body><header class="top"><div class="w"><a class="marchio" href="/">Ach\'s Places Guide</a>'
+            '<nav class="guide ach-guide" aria-label="Le guide di Ach"><a href="https://achevents.com">Eventi</a>'
+            '<a href="https://achdinners.com">Osterie</a><a href="/">Guida</a></nav></div></header><main class="w">\n')
+
+
+PIEDE = ('</main><footer><div class="w"><p>Ach\'s Places Guide fa parte delle guide di Ach: <a href="https://achplaces.com">Places</a> · '
+         '<a href="https://achdinners.com">Dinners</a> · <a href="https://achevents.com">Events</a>.</p><p>'
+         '<a href="/metodo/">Metodo e regole</a> · <a href="/fonti/">Archivio delle fonti</a> · '
+         '<a href="/chi-siamo/">Chi siamo e come lavoriamo</a> · <a href="/privacy/">Privacy</a> · '
+         '<a href="/sostenitori/">Sostenitori</a> · <a href="/">Guida</a></p></div></footer></body></html>\n')
+
+
+def tabella_arch(A):
+    t = {k: sum(r[k] for r in A) for k in ("n", "sito", "micl")}
+    righe = "".join(f"<tr><td>{e(RN.get(r['r'], r['r']))}</td><td>{r['n']}</td><td>{r['sito']}</td><td>{r['mic']}</td>"
+                    f"<td>{r['micl']}</td><td>{r['guida']}</td></tr>" for r in A)
+    return (f"<p><b>{nf(t['n'])} comuni</b> in {len(A)} regioni, ognuno con il sito istituzionale ({nf(t['sito'])} trovati) "
+            f"e l'elenco dei luoghi della cultura censiti dal Ministero ({nf(t['micl'])} luoghi). È la lista di partenza per "
+            "cercare i luoghi comune per comune.</p><div class=\"tab\"><table><thead><tr><th>Regione</th><th>Comuni</th>"
+            "<th>Sito ufficiale</th><th>Comuni con luoghi MiC</th><th>Luoghi MiC</th><th>Comuni già in guida</th></tr></thead>"
+            f"<tbody>{righe}</tbody></table></div><p>Fonti dell'archivio: ISTAT (elenco comuni al 21 febbraio 2026), Indice PA di "
+            "AgID (siti istituzionali), banca dati Luoghi della cultura del Ministero della Cultura. Per ogni regione sono "
+            "registrati anche portale turistico, elenchi Borghi e Bandiere e portali provinciali, da riconfermare all'avvio "
+            "della regione.</p>")
+
+
+def tabella_qc(Q):
+    pct = lambda v: f'<span class="qcp {"ok" if v >= 90 else "mid" if v >= 60 else "low"}">{v}%</span>'
+    righe = "".join(f"<tr><td>{e(r['name'])} ({e(r['prov'])})</td><td>{r['comuni']}/{r['comuniTot']}</td><td>{r['places']}</td>"
+                    f"<td>{pct(r['official'])}</td><td>{pct(r['paidOk'])}</td><td>{r['unk']}</td><td>{r['avvisi']}</td></tr>" for r in Q)
+    senza = " ".join(f"Senza schede ({e(r['prov'])}): {e(', '.join(r['missing']))}." for r in Q if r.get("missing"))
+    return ('<div class="tab"><table><thead><tr><th>Provincia</th><th>Comuni</th><th>Luoghi</th><th>Fonte 🟢</th>'
+            "<th>Link precisi biglietti e orari*</th><th>❔ ingresso da verificare</th><th>Avvisi</th></tr></thead>"
+            f"<tbody>{righe}</tbody></table></div><small>* sui luoghi a pagamento. I luoghi della città di Bologna sono "
+            f"contati nel totale ma non nelle percentuali. {senza}</small>")
+
+
+def frow(v, reg):
+    cs = ""
+    if v.get("c"):
+        altri = f" e altri {v['nc'] - len(v['c'])}" if v.get("nc", 0) > len(v["c"]) else ""
+        cs = f'<span class="fc">{"Comuni: " if v.get("nc", 0) > 1 else "Comune: "}{e(", ".join(v["c"]))}{altri}</span>'
+    n = (f"{v['l']} luoghi" if v.get("l") else "scheda del comune") if reg else f"{nf(v['nc'])} comuni · {v['nr']} regioni"
+    sec = "" if v.get("u") else ' <span class="fsecd">🟠 secondaria</span>'
+    q = e(" ".join([v["n"], v["d"]] + list(v.get("c") or [])).lower())
+    return (f'<div class="frow" data-t="{e(v["t"])}" data-q="{q}"><div class="fsx"><a href="https://{e(v["d"])}" target="_blank" '
+            f'rel="noopener">{e(v["n"])}</a>{sec}{cs}</div><span class="fn">{n}</span></div>')
+
+
+def gruppi(L, reg):
+    return "".join(f'<div class="fgrp"><h4>{e(l)} · {len(g)}</h4>{"".join(frow(v, reg) for v in g)}</div>'
+                   for k, l in FT for g in [[v for v in L if v["t"] == k]] if g)
+
+
+CERCA = """<script>/* filtri dell'archivio: testo, regione, tipo */
+(function(){var q=document.getElementById("srcq"),r=document.getElementById("srcr"),t=document.getElementById("srct"),c=document.getElementById("srccount");
+var fold=function(s){return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")};
+function va(){var Q=fold(q.value.trim()),R=r.value,T=t.value,n=0;
+ document.querySelectorAll("details.fsec").forEach(function(d){var ok=!R||d.dataset.r===R||(!d.dataset.r&&!R);var m=0;
+  d.querySelectorAll(".frow").forEach(function(x){var s=ok&&(!T||x.dataset.t===T)&&(!Q||fold(x.dataset.q).indexOf(Q)>=0);x.hidden=!s;if(s)m++});
+  d.querySelectorAll(".fgrp").forEach(function(g){g.hidden=!g.querySelector(".frow:not([hidden])")});
+  d.hidden=!m;if(Q||R)d.open=m>0;n+=m});
+ c.textContent=(Q||R||T)?n.toLocaleString("it")+" enti trovati":c.dataset.tutti}
+c.dataset.tutti=c.textContent;q.oninput=r.onchange=t.onchange=va;})();</script>"""
+
+
+def main():
+    boot, conta, corpo = pezzi_guida()
+    man = json.loads((RADICE / "manifest.json").read_text(encoding="utf-8"))
+    meta = json.loads((RADICE / man["meta"]).read_text(encoding="utf-8"))
+    F = json.loads((RADICE / man["fonti"]).read_text(encoding="utf-8"))
+
+    # Metodo: il testo della guida tale e quale, con le due tabelle già scritte
+    c = corpo.replace('<h2 id="m-title">', '<p class="briciole"><a href="/">Italia</a> › Metodo e regole</p>\n<h1 id="m-title">', 1)
+    c = c.replace("</h2>", "</h1>", 1)
+    c = c.replace('<div id="arch"></div>', '<div id="arch">' + tabella_arch(meta["a"]) + "</div>", 1)
+    c = c.replace('<div class="mcard" id="qc"></div>', '<div class="mcard" id="qc">' + tabella_qc(meta["q"]) + "</div>", 1)
+    for p in ("chi-siamo", "privacy", "sostenitori"):
+        c = c.replace(f'href="{p}/"', f'href="/{p}/"')
+    c += '\n<p>Gli enti citati nelle schede sono nell\'<a href="/fonti/">Archivio delle fonti</a>.</p>\n'
+    pag = (testa("Metodo e regole", "Come Ach's Places Guide sceglie, verifica e pubblica i luoghi: fonti ufficiali, regole "
+                 "uguali per ogni comune, controlli di qualità.", "metodo/", boot, conta) + c + PIEDE)
+    (RADICE / "metodo").mkdir(exist_ok=True)
+    (RADICE / "metodo" / "index.html").write_text(pag, encoding="utf-8")
+
+    # Archivio delle fonti: tutto scritto nella pagina, con i filtri della guida
+    regs = sorted(F["reg"].items(), key=lambda x: RN.get(x[0], x[0]))
+    nr = sum(len(L) for _, L in regs)
+    h = ('<p class="briciole"><a href="/">Italia</a> › Archivio delle fonti</p>\n<h1>Archivio delle fonti</h1>\n'
+         "<p>Gli enti citati nelle schede della guida, raggruppati: prima quelli nazionali, poi regione per regione, divisi "
+         "per tipo. Ogni scheda riporta i link precisi alle pagine usate.</p>\n<p>Come si scelgono le fonti: "
+         "<a href=\"/metodo/\">Metodo e regole</a>.</p>\n"
+         '<div class="fbar"><input id="srcq" type="search" placeholder="Cerca un ente o un comune…" aria-label="Cerca una fonte">'
+         '<select id="srcr" aria-label="Regione"><option value="">Tutte le regioni</option>'
+         + "".join(f'<option value="{e(r)}">{e(RN.get(r, r))}</option>' for r, _ in regs) + "</select>"
+         '<select id="srct" aria-label="Tipo di fonte"><option value="">Tutti i tipi</option>'
+         + "".join(f'<option value="{k}">{e(l)}</option>' for k, l in FT) + "</select></div>\n"
+         f'<p class="conta" id="srccount">{nf(len(F["naz"]) + nr)} enti su {nf(F["tot"])}: {len(F["naz"])} nazionali, '
+         f'{nf(nr)} regionali e locali · {len(F["lav"])} da consultare o scartate</p>\n')
+    h += (f'<details class="fsec" open><summary>🇮🇹 Fonti nazionali <small>{len(F["naz"])}</small></summary>'
+          f'<div class="fgrp">{"".join(frow(v, False) for v in F["naz"])}</div></details>\n')
+    for r, L in regs:
+        nc = len({x for v in L for x in (v.get("c") or [])})
+        h += (f'<details class="fsec" data-r="{e(r)}"><summary>🗺️ {e(RN.get(r, r))} <small>{len(L)} enti · {nc} comuni</small>'
+              f"</summary>{gruppi(L, True)}</details>\n")
+    if F["lav"]:
+        righe = "".join(f'<div class="frow" data-t="" data-q="{e((s["n"] + " " + s.get("note", "")).lower())}"><div class="fsx">'
+                        f'<a href="{e(s["h"])}" target="_blank" rel="noopener">{e(s["n"])}</a><span class="fc">'
+                        f'{"🔜 da consultare" if s["uso"] == "da consultare" else "👁️ consultata, non usata"}'
+                        f'{" · " + e(s["note"]) if s.get("note") else ""}</span></div></div>' for s in F["lav"])
+        h += (f'<details class="fsec" data-r="-"><summary>🗂️ Da consultare o scartate <small>{len(F["lav"])}</small></summary>'
+              f'<div class="fgrp">{righe}</div></details>\n')
+    pag = (testa("Archivio delle fonti", "Gli enti ufficiali citati nelle schede di Ach's Places Guide, regione per regione: "
+                 "turismo, Comuni, musei, diocesi, parchi.", "fonti/", boot, conta) + h + CERCA + PIEDE)
+    (RADICE / "fonti").mkdir(exist_ok=True)
+    (RADICE / "fonti" / "index.html").write_text(pag, encoding="utf-8")
+    print(f"pagine_metodo: metodo/ e fonti/ scritte ({len(F['naz']) + nr} enti, {len(regs)} regioni)")
+
+
+if __name__ == "__main__":
+    main()

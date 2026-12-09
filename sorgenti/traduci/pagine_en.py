@@ -149,7 +149,7 @@ def tr_html(h, url_it, url_en, prof):
     h = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld, h, flags=re.S)
     # collegamenti interni
     h = re.sub(r'href="/(comune|luogo|regione|comuni)/', r'href="/en/\1/', h)
-    h = h.replace('href="/#', 'href="/?lang=en#').replace('href="/"', 'href="/?lang=en"')
+    h = h.replace('href="/metodo/"', 'href="/metodo/?lang=en"').replace('href="/#', 'href="/?lang=en#').replace('href="/"', 'href="/?lang=en"')
     # testi
     i = h.index("<body>")
     testa, corpo = h[:i], h[i:]

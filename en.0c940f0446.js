@@ -70,6 +70,11 @@ const PAT=[
    return "Mostly "+a.split(" e ").map(x=>C[x]||x).join(" and ")+"."+(z?" Traditional area: "+z.split(", ").map(T).join(", ")+".":"")}],
  [/^(.+?)(\s*[↗›»→]+)$/,(m,a,b)=>{const x=tr(a);return x!==a?x+b:null;}]
 ];
+/* 9/12/2026 (la guida classica non si pubblica più, l'inglese sta in Scorri): una pagina può aggiungere le sue frasi
+   prima di caricare il motore: window.ACH_EN_PIU={D:{italiano:inglese}, PAT:[[espressione, modello con $1 $2…]]}.
+   Le parti $n passano dal dizionario (nomi di regioni, categorie…). Le usa Scorri (sorgenti/scorri/scorri_en.json). */
+(function(){const P=W.ACH_EN_PIU;if(!P)return;if(P.D)for(const k in P.D)if(D[k]===undefined)D[k]=P.D[k];
+  if(P.PAT)for(let i=P.PAT.length-1;i>=0;i--){const [s,f]=P.PAT[i];try{PAT.unshift([new RegExp(s),(...g)=>f.replace(/\$(\d)/g,(x,n)=>T(g[+n]||""))])}catch(e){}}})();
 /* prefissi: emoji o simboli davanti al testo (🗺️ Lazio, 📍 Bologna) */
 const PRE=/^([\p{Extended_Pictographic}\p{Emoji_Presentation}️‍✕✓↗·•–—\s]+)(.+)$/u;
 const CACHE=new Map();

@@ -209,7 +209,7 @@ PIE = ('<footer><div class="w"><p>Testi originali di Ach\'s Places Guide; le inf
        'riassunte dalle fonti ufficiali citate in ogni scheda. Alcuni link a biglietti e visite guidate sono '
        'affiliati: se acquisti, la guida riceve una commissione senza costi in più per te.</p>'
        f'<p>Aggiornato il {OGGI} · <a href="/">Guida completa, mappa e filtri</a> · '
-       '<a href="/comuni/">Tutti i comuni</a> · <a href="/#metodo" aria-label="Metodo e fonti della guida">Metodo e fonti</a></p></div></footer>')
+       '<a href="/comuni/">Tutti i comuni</a> · <a href="/metodo/" aria-label="Metodo e fonti della guida">Metodo e fonti</a></p></div></footer>')
 
 GC = '<script data-goatcounter="https://achplaces.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
 
@@ -471,6 +471,9 @@ scrivi("comuni/index.html", pagina("Tutti i comuni | Ach's Places Guide",
        f"{SITO}/comuni/", "".join(corpo), None, 1), f"{SITO}/comuni/")
 urls.append((f"{SITO}/comuni/", "0.9"))
 urls.append((f"{SITO}/", "1.0"))
+# 9/12/2026: Metodo e Archivio delle fonti, pagine del sito dal giorno in cui la guida classica non si pubblica più
+# (le scrive sorgenti/pagine_metodo.py a ogni pubblicazione)
+urls += [(f"{SITO}/metodo/", "0.5"), (f"{SITO}/fonti/", "0.4")]
 DATE[f"{SITO}/"] = max(DATE.values(), default=OGGI)
 
 scrivi("pagine.css", CSS)

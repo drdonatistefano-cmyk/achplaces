@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Prova di pagine_metodo.py (9/12/2026: Metodo e Archivio fonti escono dalla guida classica e diventano /metodo/ e /fonti/).
+Rifà le due pagine in una cartella temporanea e controlla: testo di Metodo uguale a quello della guida, tabelle piene,
+tutti gli enti dell'archivio (nazionali, regionali, da consultare), filtri, lingua inglese, link giusti.
+Uso: python3 sorgenti/prova_pagine_metodo.py   (esce con 1 se qualcosa non va)
+"""
+import json, pathlib, re, shutil, sys, tempfile
+QUI = pathlib.Path(__file__).resolve().parent
+CASA = QUI.parent
+sys.path.insert(0, str(QUI))
+import pagine_metodo as PM
+male = []
+d = pathlib.Path(tempfile.mkdtemp(prefix="metodo-"))
+try:
+    for f in ("index.html", "manifest.json"):
+        shutil.copyfile(CASA / f, d / f)
+    man = json.loads((CASA / "manifest.json").read_text())
+    for k in ("meta", "fonti"):
+        shutil.copyfile(CASA / man[k], d / man[k])
+    PM.RADICE = d
+    PM.main()
+    m = (d / "metodo" / "index.html").read_text(encoding="utf-8")
+    f = (d / "fonti" / "index.html").read_text(encoding="utf-8")
+    g = (CASA / "index.html").read_text(encoding="utf-8")
+    a = g.find('id="view-metodo"'); corpo = g[g.index(">", a) + 1:g.find("</section>", a)]
+    for frase in re.findall(r"<p>([^<]{60,200})", corpo)[:12]:
+        if frase not in m: male.append(f"metodo: manca una frase della guida: {frase[:60]}…")
+    if m.count("<tr>") < 30: male.append(f"metodo: tabelle quasi vuote ({m.count('<tr>')} righe)")
+    if '<h1 id="m-title">Metodo e regole</h1>' not in m: male.append("metodo: titolo")
+    F = json.loads((CASA / man["fonti"]).read_text(encoding="utf-8"))
+    attesi = len(F["naz"]) + sum(len(L) for L in F["reg"].values()) + len(F["lav"])
+    if f.count('<div class="frow"') != attesi: male.append(f"fonti: {f.count('<div class=\"frow\"')} enti invece di {attesi}")
+    if f.count('<details class="fsec" data-r="') != len(F["reg"]) + (1 if F["lav"] else 0): male.append("fonti: regioni mancanti")
+    for x in ('id="srcq"', 'id="srcr"', 'id="srct"', "q.oninput=r.onchange=t.onchange=va"):
+        if x not in f: male.append(f"fonti: manca il filtro {x}")
+    for nome, t in (("metodo", m), ("fonti", f)):
+        if 'id="en-boot"' not in t or "ACH_EN_PIU" not in t: male.append(f"{nome}: manca la lingua inglese")
+        if 's.src="../en.' not in t: male.append(f"{nome}: il motore inglese non è in «../»")
+        if f'<link rel="canonical" href="https://achplaces.com/{nome}/">' not in t: male.append(f"{nome}: indirizzo canonico")
+        if "goatcounter" not in t: male.append(f"{nome}: contatore delle visite")
+        if 'href="chi-siamo/"' in t or "/classica/" in t or "#metodo" in t: male.append(f"{nome}: link vecchi (relativi o alla classica)")
+finally:
+    shutil.rmtree(d, ignore_errors=True)
+print(f"prova pagine Metodo e Fonti: {len(male)} problemi")
+for x in male: print("  -", x)
+sys.exit(1 if male else 0)
