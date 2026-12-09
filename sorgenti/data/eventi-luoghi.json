@@ -1,5 +1,5 @@
 {
- "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale.",
+ "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale. 9/12/2026 (chat Places, i 130 luoghi di link-da-fare): lista vuota per gallerie commerciali, accademie, ambasciate, archivi, biblioteche e università senza visita libera, indirizzi e strade, nomi che non sono un luogo; parti di un luogo che ha già la scheda abbinate a quella (Biblioteca Nazionale → Palazzo Reale di Napoli, Casina di Raffaello → Villa Borghese, Palazzina dei Giardini → Palazzina Vigarani, Riviera Nazario Sauro → città vecchia di Gallipoli…).",
  "Bologna|Palazzo d’Accursio": [
   "torre-orologio"
  ],
@@ -450,5 +450,134 @@
  ],
  "Lecce|Museo Castromediano": [
   "lecce-le--museo-sigismondo-castromediano"
- ]
+ ],
+ "Bologna|Fiera Bologna": [],
+ "Bologna|Labs Contemporary Art": [],
+ "Bologna|Musei Civici di Bologna Bologna": [],
+ "Bari|Art and MORE": [],
+ "Bari|Arte": [],
+ "Bari|Camera di Commercio di Bari": [],
+ "Bari|Muratcentoventidue": [],
+ "Bari|SanGiorgioArte gallery": [],
+ "Conversano|Castello Aragonese": [
+  "conversano-ba--castello-di-conversano"
+ ],
+ "Argenta|Centro Culturale Mercato": [],
+ "Comacchio|Viale Ugo Bassi sino al Bagno Paradiso": [],
+ "Ferrara|Via Contrari 20/A": [],
+ "Cesena|La Cantera": [],
+ "Genova|Archivio Storico del Comune – Palazzo Ducale": [
+  "genova-ge--palazzo-ducale-e-torre-grimaldina"
+ ],
+ "Genova|Palazzo Ducale – Sottoporticato": [
+  "genova-ge--palazzo-ducale-e-torre-grimaldina"
+ ],
+ "Genova|Centro DocSAI – Palazzo Rosso": [
+  "genova-ge--musei-di-strada-nuova-palazzo-rosso-pala"
+ ],
+ "Genova|Galata Museo del Mare – Project Room": [
+  "genova-ge--galata-museo-del-mare-e-sottomarino-naza"
+ ],
+ "Genova|Archivio di Stato": [],
+ "Gallipoli|La Casa degli Artisti": [],
+ "Gallipoli|Riviera Nazario Sauro Gallipoli": [
+  "gallipoli-le--citta-vecchia-mura-e-riviera"
+ ],
+ "Milano|Bonvini 1909 Milano": [],
+ "Milano|Casa Gregotti Modern and Contemporary Art": [],
+ "Milano|Fondazione Mudima": [],
+ "Milano|Galleria Six Milano": [],
+ "Milano|Università IULM – Contemporary Exhibition Hall": [],
+ "Milano|Teatro San Lorenzo alle Colonne Milano": [],
+ "Modena|AGO": [],
+ "Modena|Biblioteca Delfini": [],
+ "Modena|Biblioteca Poletti": [],
+ "Modena|Via Lanfranco, 4, Modena, MO, Italia": [],
+ "Modena|Viale Vittorio Veneto, 5, 41121 Modena, MO, Italia": [],
+ "Modena|Palazzina dei Giardini ducali": [
+  "modena-mo--palazzina-vigarani"
+ ],
+ "Napoli|Al Blu di Prussia": [],
+ "Napoli|Andrea Ingenito Contemporary Art": [],
+ "Napoli|Casa Di Marino Napoli": [],
+ "Napoli|Galleria Solito Napoli": [],
+ "Napoli|Gallerie Riunite": [],
+ "Napoli|Hde Martucci Napoli": [],
+ "Napoli|Shazar Gallery": [],
+ "Napoli|Museo Minimo": [],
+ "Napoli|Biblioteca Nazionale di Napoli Vittorio Emanuele III": [
+  "napoli-na--palazzo-reale"
+ ],
+ "Pozzuoli|Atelier Controsegno": [],
+ "Palermo|Instituto Cervantes": [],
+ "Palermo|La Saletta delle Foto": [],
+ "Palermo|Real Albergo dei Poveri": [
+  "palermo-pa--real-albergo-delle-povere"
+ ],
+ "Parma|Fondazione Magnani-Rocca": [
+  "traversetolo-pr--fondazione-magnani-rocca"
+ ],
+ "Piacenza|Auditorium Sant'Ilario": [],
+ "Piacenza|Magazzino Formaggi dell'ex Consorzio Agrario": [],
+ "Rimini|Galleria Primo Piano": [],
+ "Roma|21Art Roma": [],
+ "Roma|AlbumArte Roma": [],
+ "Roma|Antonacci Lapiccirella Fine Art": [],
+ "Roma|Blocco 13 Roma": [],
+ "Roma|Federica Schiavo Gallery": [],
+ "Roma|Fondazione D’ARC Roma": [],
+ "Roma|Galleria Lombardi Roma": [],
+ "Roma|Galleria Valentina Bonomo Roma": [],
+ "Roma|Galleria dei Miracoli": [],
+ "Roma|Il Margutta Veggy Food & Art Roma": [],
+ "Roma|Mucciaccia Gallery": [],
+ "Roma|Rosso20sette Arte Contemporanea": [],
+ "Roma|Rosso20sette arte contemporanea": [],
+ "Roma|Sala 1 - Centro Internazionale d'Arte Contemporanea": [],
+ "Roma|Teldil Art Gallery": [],
+ "Roma|Von Buren Contemporary": [],
+ "Roma|blowart contemporary space Roma": [],
+ "Roma|Accademia di Belle Arti di Roma": [],
+ "Roma|Accademia d’Ungheria": [],
+ "Roma|Ambasciata del Regno di Spagna": [],
+ "Roma|Biblioteca Apostolica Vaticana": [],
+ "Roma|ICCD – Istituto Centrale per il Catalogo e la Documentazione": [],
+ "Roma|MLAC – Museo Laboratorio di Arte Contemporanea": [],
+ "Roma|Università degli Studi eCampus Roma": [],
+ "Roma|Quartiere Monteverde  Roma": [],
+ "Roma|La Vaccheria": [],
+ "Roma|Mattatoio di Roma": [
+  "roma-rm--mattatoio-di-testaccio"
+ ],
+ "Roma|Gazometro Ostiense": [
+  "roma-rm--gasometro-e-street-art-di-ostiense"
+ ],
+ "Roma|Casina di Raffaello": [
+  "roma-rm--villa-borghese"
+ ],
+ "Roma|Palazzo Uffici": [
+  "roma-rm--quartiere-eur-e-palazzo-della-civilta-it"
+ ],
+ "Torino|Accademia Albertina delle Belle Arti": [
+  "torino-to--pinacoteca-dell-accademia-albertina"
+ ],
+ "Torino|Biblioteca Reale e Medagliere Reale": [
+  "torino-to--musei-reali-palazzo-reale"
+ ],
+ "Torino|OGR Torino": [
+  "torino-to--ogr-officine-grandi-riparazioni"
+ ],
+ "Torino|Palazzo Faletti di Barolo": [
+  "torino-to--palazzo-barolo-appartamenti-storici"
+ ],
+ "Torino|Palazzo Falletti di Barolo": [
+  "torino-to--palazzo-barolo-appartamenti-storici"
+ ],
+ "Torino|Archivio Storico": [],
+ "Torino|Cefalù e Torino": [],
+ "Torino|Luci d’Artista Torino Torino": [],
+ "Torino|TAIT Gallery Torino": [],
+ "Verona|Fondazione Cariverona": [],
+ "Verona|Galleria Aperta del Liceo Artistico Nani-Boccioni": [],
+ "Verona|Galleria La Giarina": []
 }

@@ -10,9 +10,9 @@ import json, os, re, sys, importlib.util
 QUI = os.path.dirname(os.path.abspath(__file__)); CASA = os.path.dirname(QUI)
 spec = importlib.util.spec_from_file_location("eq", os.path.join(QUI, "eventi_qui.py")); eq = importlib.util.module_from_spec(spec)
 sys.argv = [sys.argv[0]]; spec.loader.exec_module(eq)
+male = []
 for _nome, _l, _s in (("visite.js", "visite", "v"), ("incontri.js", "incontri", "i"), ("serate.js", "serate", "k")):
     if (_nome, _l, _s) not in eq.SEZIONI: male.append(f"eventi_qui.py non legge {_nome}")   # 9/12/2026: visite guidate comprese
-male = []
 ids = {pid for v in eq.schede().values() for pid, _ in v}
 f = os.path.join(CASA, "eventi-qui.json")
 try:
@@ -81,6 +81,12 @@ if os.path.exists(fd):
                 male.append(f"link-da-fare.json: voce incompleta {x}")
     except Exception as e:
         male.append(f"link-da-fare.json non leggibile: {e}")
+# 9/12/2026: i comuni scritti in Events col nome ISTAT trovano le schede di Places (Reggio nell'Emilia → Reggio Emilia)
+_idx = eq.schede()
+if "reggio-emilia-re--chiostri-di-san-pietro" not in eq.auto("Chiostri di San Pietro", _idx.get(eq.com_places("Reggio nell'Emilia"), [])):
+    male.append("eventi_qui.py: «Reggio nell'Emilia» di Events non trova le schede di Reggio Emilia")
+for k in M:
+    if not k.startswith("_") and "|" not in k: male.append(f"eventi-luoghi.json: chiave senza «Comune|Luogo»: {k}")
 print(f"prova eventi qui: {len(E)} schede con il pulsante, {len(male)} problemi")
 for m in male[:30]: print("  -", m)
 sys.exit(1 if male else 0)

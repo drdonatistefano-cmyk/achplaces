@@ -108,6 +108,15 @@ def schede():
 
 SEP = (" e ", " ", "  ")
 
+# 9/12/2026: Events scrive il comune col nome ufficiale ISTAT, Places a volte col nome d'uso: senza questo elenco
+# i luoghi di Reggio Emilia (Chiostri di San Pietro, Palazzo dei Musei…) non trovavano la loro scheda.
+COMUNI_UGUALI = {"reggio nell emilia": "reggio emilia"}
+
+
+def com_places(com):
+    k = n(com)
+    return COMUNI_UGUALI.get(k, k)
+
 
 def auto(luogo, cand):
     v = n(luogo)
@@ -160,7 +169,7 @@ def main():
             if not ids:
                 continue  # luogo senza scheda per scelta (eventi-luoghi.json)
         else:
-            ids = auto(luogo, idx.get(n(com), []))
+            ids = auto(luogo, idx.get(com_places(com), []))
         if not ids:
             senza.append((cart or "bologna", com, luogo, nm, ns))
             continue
