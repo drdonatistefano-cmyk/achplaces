@@ -30,13 +30,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);borde
 .marchio i{font-style:normal;color:var(--terra)}
 .zonab{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#fff;background:var(--terra);border-radius:999px;padding:5px 11px;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .guide{margin-left:auto;display:flex;gap:6px;align-items:center}
-/* stile Airbnb, come «Collaborano con noi» di Events: una scheda bianca larga, icona tonda a sinistra, titolo e una riga di spiegazione, freccia a destra */
-.collabA{display:flex;align-items:center;gap:12px;margin:8px 4px 6px;padding:12px 14px;background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.08);text-decoration:none;color:var(--ink);grid-column:1/-1}
-.collabA .cIco{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:20px}
-.collabA .cTxt{flex:1;display:flex;flex-direction:column;line-height:1.25}
-.collabA .cTxt b{font-size:15px;font-weight:700}.collabA .cTxt small{font-size:12.5px;color:var(--mute)}
-.collabA .cVai{font-size:22px;color:var(--mute)}
-.collabA:active{transform:scale(.98)}
+.testa:has(.sostT){position:relative;padding-right:40px}
+.sostT{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:#f7c948;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.18);text-decoration:none}
+.sostT svg{width:19px;height:19px}.sostT:active{transform:translateY(-50%) scale(.94)}
 .tondo{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mute);font-size:9.5px;font-weight:700}
 /* 9/12/2026 (Stefano: «Non vedo il tasto traduci in inglese nel sito»): EN porta alla guida tradotta (radice.py la smista) */
 .lingua{margin-left:2px}@media (max-width:420px){.lingua span{display:none}.lingua{align-self:flex-start;margin-left:0}.guide{gap:3px}.riga1{gap:5px;padding-left:10px;padding-right:8px}}
@@ -1061,7 +1057,9 @@ function lista(){var l=CUR.filter(function(p){return pass(p)});
   else l.sort(function(a,b){return (a.rk||1e9)-(b.rk||1e9)});return l}
 function nFiltri(){return S.sub.size+S.price.size+S.ideal.size+S.time.size}
 /* 9/12/2026 (Stefano 17:35 «I sostenitori lavorano con noi, mettiamolo un po' più in vista all'inizio»): una riga in cima all'elenco */
-var SOSTENITORI='<a class="collabA" href="https://achplaces.com/sostenitori/"><span class="cIco" aria-hidden="true">🤝</span><span class="cTxt"><b>I nostri Sostenitori</b><small>Enti, strutture e amici che lavorano con noi</small></span><span class="cVai" aria-hidden="true">›</span></a>';/* 18:04 «usano la modalità Airbnb che è usato in Events»: la stessa scheda di «Collaborano con noi» di Events (?collab=airbnb) */
+/* 9/12/2026 18:17 (Stefano: «Prendi solo il tondino, rendi giallo con le mani che si intrecciano e piazzalo da qualche parte che non dia fastidio»):
+   un tondo giallo con la stretta di mano (Lucide «handshake», ISC) a destra della riga del conteggio, in cima all'elenco */
+var SOSTENITORI='<a class="sostT" href="https://achplaces.com/sostenitori/" title="I nostri Sostenitori: lavorano con noi" aria-label="I nostri Sostenitori"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#3b2a00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></a>';
 function catSola(){return S.cat.size===1?[].concat(Array.from(S.cat))[0]:""}
 /* ---------- testata ---------- */
 function disegnaSezioni(){
@@ -1761,7 +1759,7 @@ function vistaElenco(l,salvPag){
   var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
   if(!salvPag)h+='<div class="testa-r">'+aggInline()+'</div><div class="testa"><b>'+(gg?gg.list:l).length.toLocaleString("it-IT")+"</b> "+((gg?gg.list:l).length===1?"luogo":"luoghi")+' in <button class="dove" data-dove>'+esc(V0.name)+" ▾</button>"+(k?" · "+esc(FVMM[k].l):"")+(nFiltri()?" · "+nFiltri()+(nFiltri()===1?" filtro":" filtri"):"")+(stato.grp!=="p"?" · per "+NOMI_LV[stato.grp][1].toLowerCase():"")+"</div>";
-  if(!salvPag)h+=SOSTENITORI;
+  if(!salvPag)h=h.replace(/<\/div>$/,SOSTENITORI+"</div>");
   if(!salvPag)h+=ledeArea();
   if(gg){if(gg.liv!=="p")return vistaGruppi(gg,h);h+=gg.crumb}
   LSCORRI=l;var mostra=Math.min(l.length,stato.tanti);
