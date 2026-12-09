@@ -107,9 +107,15 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);borde
 #schermo[hidden]{display:none}
 #flusso{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;background:#111}
 #flusso::-webkit-scrollbar{display:none}
-.evqS{pointer-events:auto;display:flex;align-items:center;gap:5px;padding:3px 10px 3px 3px;margin-right:2px;border-radius:999px;background:rgba(20,28,24,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-family:var(--sans);font-weight:700;font-size:13px;text-shadow:none;box-shadow:0 3px 12px rgba(0,0,0,.25)}
-.evqS svg{width:30px;height:30px;flex:none}
-.evqS.solo{padding:3px}.evqS.solo span{display:none}
+.evqS{position:absolute;z-index:4;left:14px;top:calc(64px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;padding:4px 15px 4px 4px;border-radius:999px;background:rgba(20,28,24,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-family:var(--sans);font-weight:700;font-size:16px;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.evqS svg{width:42px;height:42px;flex:none}
+.carta .ftondo~.evqS{top:calc(64px + 84px + 12px + env(safe-area-inset-top))}
+/* schermi bassi: se sotto la foto coprirebbe il testo, va accanto alla foto, alla stessa altezza (evqPosto) */
+.carta .ftondo~.evqS.accanto{top:calc(64px + 8px + env(safe-area-inset-top));left:110px}
+/* schermi bassissimi e titoli lunghi: il testo arriva fino alla foto; il tondo da solo va sulla riga di «Indietro» */
+.carta .evqS.alto{top:calc(12px + env(safe-area-inset-top));padding:3px}.carta .evqS.alto span{display:none}.carta .evqS.alto svg{width:36px;height:36px}
+/* sul computer la slide è una cartolina bassa: il pulsante va in alto a sinistra, sopra la foto, per non coprire il testo */
+@media (min-width:1000px){.evqS,.carta .ftondo~.evqS{top:12px;left:16px;padding:3px 14px 3px 3px;font-size:15px}.evqS svg{width:38px;height:38px}}
 .carta{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:flex-end;color:#fff}
 .sfondo{position:absolute;inset:0;transform:scale(1.12);transition:transform 6s ease-out;background-size:cover;background-position:center}
 .carta.viva .sfondo{transform:scale(1)}
@@ -2259,20 +2265,27 @@ function carta(p){
   return el}
 /* 9/12/2026 (Stefano: «il pulsante di Events se ci sono eventi nel luogo che si sta scorrendo», in alto a destra;
    12:11 «mettilo in linea con il simbolo di Ach's Places»): lo stesso collegamento del pulsante «Eventi qui» della scheda
-   (evqBtn: la sezione con più eventi), sulla stessa riga del marchio (dentro .timbro, a sinistra). Se toccherebbe
-   «Indietro», resta solo il tondo (evqSpazio). EVQ arriva dopo i dati: si aggiunge alle slide già disegnate (evqTutte). */
+   (evqBtn: la sezione con più eventi); 12:26 «un po' più grande, sotto la foto, allineato con la foto»: sotto il tondo
+   della foto (.ftondo), a sinistra come la foto; senza foto, al suo posto. EVQ arriva dopo i dati: si aggiunge alle slide
+   già disegnate (evqTutte). Su uno schermo basso, se sotto la foto coprirebbe il testo, va accanto alla foto (evqPosto). */
 function evqCarta(el){var p=el._p,L=p&&EVQ[p.id];if(!L||!L.length||el.querySelector(".evqS"))return;
   var x=L.slice().sort(function(a,b){return(b[2]+b[3])-(a[2]+a[3])})[0],m=x[2]>=x[3]?"m":(x[4]||"s");
   var a=document.createElement("a");a.className="evqS";a.href=evqUrl(x,m);a.target="_blank";a.rel="noopener";
   a.setAttribute("data-goatcounter-click","eventi-qui-slide");a.setAttribute("aria-label","Eventi in questo luogo su Ach's Events");
-  a.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg><span>Eventi</span>';
-  var tb=el.querySelector(".timbro");if(tb)tb.insertBefore(a,tb.firstChild);else el.appendChild(a);
-  requestAnimationFrame(function(){evqSpazio(a)})}
-function evqSpazio(a){var tb=a.parentNode,c=document.querySelector(".chiudi");if(!tb||!tb.getBoundingClientRect().width)return;
-  a.classList.remove("solo");var l=a.getBoundingClientRect().left,r=c&&c.getBoundingClientRect().width?c.getBoundingClientRect().right:0;
-  if(l<r+8)a.classList.add("solo")}
+  a.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg><span>Eventi qui</span>';
+  el.appendChild(a);requestAnimationFrame(function(){evqPosto(a)})}
+function evqTocca(a){var c=a.parentNode,b=a.getBoundingClientRect();
+  return [].some.call(c.querySelectorAll(".testo > *, .tasto"),function(e){var r=e.getBoundingClientRect();
+    return r.width&&!(r.right<=b.left||r.left>=b.right||r.bottom<=b.top||r.top>=b.bottom)})}
+function evqPosto(a){var c=a.parentNode;a.classList.remove("accanto","alto");a.style.left="";
+  if(!c||!c.querySelector(".ftondo")||!a.getBoundingClientRect().width||!evqTocca(a))return;
+  a.classList.add("accanto");if(!evqTocca(a))return;
+  var k=[].filter.call(document.querySelectorAll(".chiudi"),function(e){return e.getBoundingClientRect().width})[0],
+    tb=c.querySelector(".timbro"),ct=c.getBoundingClientRect(),l=(k?k.getBoundingClientRect().right:111)-ct.left+8;
+  a.classList.remove("accanto");a.classList.add("alto");a.style.left=l+"px";
+  if(tb&&a.getBoundingClientRect().right>tb.getBoundingClientRect().left-4){a.classList.remove("alto");a.style.left="";a.classList.add("accanto")}}
 function evqTutte(){document.querySelectorAll("section.carta").forEach(evqCarta)}
-window.addEventListener("resize",function(){document.querySelectorAll(".evqS").forEach(evqSpazio)});
+window.addEventListener("resize",function(){document.querySelectorAll(".evqS").forEach(evqPosto)});
 /* come arrivare: OpenStreetMap, con il punto del luogo o del comune */
 function strada(p){var q=ptOf(p);return q?"https://www.openstreetmap.org/directions?to="+q[0]+"%2C"+q[1]+"#map=15/"+q[0]+"/"+q[1]:"https://www.openstreetmap.org/search?query="+encodeURIComponent(p.name+" "+p.com)}
 var osserva=new IntersectionObserver(function(v){v.forEach(function(e){e.target.classList.toggle("viva",e.isIntersecting&&e.intersectionRatio>.6)})},{threshold:[.6]});
