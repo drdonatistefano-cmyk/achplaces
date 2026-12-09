@@ -371,7 +371,7 @@ EVQ_PAGINA = ('<div id="evq" data-id="__ID__"></div><style>#evq a{display:inline
               '<script>(function(){var b=document.getElementById("evq");if(!b||!window.fetch)return;var id=b.getAttribute("data-id"),'
               'pa=location.pathname.split("/luogo/")[0],en=/\\/en$/.test(pa);fetch(pa.replace(/\\/en$/,"")+"/eventi-qui.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}})'
               '.then(function(j){var L=j[id]||j[id.replace(/^bologna-bo--/,"")];if(!L||!L.length)return;'
-              'var x=L.slice().sort(function(a,c){return(c[2]+c[3])-(a[2]+a[3])})[0],m=x[2]>=x[3]?"m":"s",'
+              'var x=L.slice().sort(function(a,c){return(c[2]+c[3])-(a[2]+a[3])})[0],m=x[2]>=x[3]?"m":(x[4]||"s"),'
               'u="https://achevents.com/"+(x[0]?x[0]+"/":"")+"?luogo="+encodeURIComponent(x[1])+"&modo="+m,a=document.createElement("a");'
               'a.href=u;a.target="_blank";a.rel="noopener";a.setAttribute("data-goatcounter-click","eventi-qui-pagina");'
               'a.innerHTML=\'<svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f6efe4"/>'

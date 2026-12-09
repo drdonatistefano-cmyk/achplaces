@@ -6,10 +6,12 @@
   4. la pagina (index.html e sorgenti/template.html) ha il pulsante, la riga e l'icona, una volta sola.
 Uso: python3 sorgenti/prova_eventi_qui.py   (esce con 1 se qualcosa non va)
 """
-import json, os, sys, importlib.util
+import json, os, re, sys, importlib.util
 QUI = os.path.dirname(os.path.abspath(__file__)); CASA = os.path.dirname(QUI)
 spec = importlib.util.spec_from_file_location("eq", os.path.join(QUI, "eventi_qui.py")); eq = importlib.util.module_from_spec(spec)
 sys.argv = [sys.argv[0]]; spec.loader.exec_module(eq)
+for _nome, _l, _s in (("visite.js", "visite", "v"), ("incontri.js", "incontri", "i"), ("serate.js", "serate", "k")):
+    if (_nome, _l, _s) not in eq.SEZIONI: male.append(f"eventi_qui.py non legge {_nome}")   # 9/12/2026: visite guidate comprese
 male = []
 ids = {pid for v in eq.schede().values() for pid, _ in v}
 f = os.path.join(CASA, "eventi-qui.json")
@@ -20,7 +22,10 @@ except Exception as e:
 for pid, L in E.items():
     if pid not in ids: male.append(f"eventi-qui.json: scheda inesistente {pid}")
     for x in L:
-        if not (isinstance(x, list) and len(x) == 4 and isinstance(x[1], str) and x[0] in eq.CITTA and x[2] + x[3] > 0):
+        # 9/12/2026: tutte le città accese di Events (dati/citta_pubbliche.json) e il quinto elemento, la sezione principale
+        # degli appuntamenti che non sono mostre (s spettacoli, v visite guidate, i incontri, k serate)
+        if not (isinstance(x, list) and len(x) in (4, 5) and isinstance(x[1], str) and re.fullmatch(r"[a-z-]*", x[0])
+                and x[2] + x[3] > 0 and (len(x) == 4 or (x[3] > 0 and x[4] in ("s", "v", "i", "k")))):
             male.append(f"eventi-qui.json: voce strana per {pid}: {x}")
 M = json.load(open(os.path.join(QUI, "data", "eventi-luoghi.json"), encoding="utf-8"))
 for k, v in M.items():
@@ -45,6 +50,10 @@ for p in (os.path.join(CASA, "filtri.html"), os.path.join(QUI, "mappa_tpl.html")
         if t.count(pezzo) != 1: male.append(f"{os.path.relpath(p, CASA)}: «{pezzo}» c'è {t.count(pezzo)} volte")
     if t.count('<style id="evq-css">') != 1: male.append(f"{os.path.relpath(p, CASA)}: blocco evq-css mancante o doppio")
 # 29/11/2026: nell'anteprima dei rami il sito sta in una sottocartella: niente indirizzo assoluto per eventi-qui.json
+# 9/12/2026: il pulsante porta alla sezione principale (visite guidate comprese), non sempre a «Spettacoli»
+for p in ("index.html", "filtri.html", "sorgenti/template.html", "sorgenti/mappa_tpl.html", "sorgenti/pagine.py"):
+    if '(x[4]||"s")' not in open(os.path.join(CASA, p), encoding="utf-8").read():
+        male.append(f"{p}: il pulsante «Eventi qui» non usa la sezione principale (x[4])")
 for p in ("index.html", "filtri.html", "sorgenti/template.html", "sorgenti/mappa_tpl.html", "sorgenti/pagine.py"):
     if 'fetch("/eventi-qui.json"' in open(os.path.join(CASA, p), encoding="utf-8").read():
         male.append(f"{p}: eventi-qui.json con indirizzo assoluto (nell'anteprima il pulsante non compare)")

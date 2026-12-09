@@ -27,7 +27,27 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 CASA = os.path.dirname(QUI)
 D = os.path.join(QUI, "data")
 RAW = "https://raw.githubusercontent.com/drdonatistefano-cmyk/eventi-bologna/main/"
-CITTA = ["", "milano", "ferrara", "firenze", "modena", "ravenna", "forli-cesena"]  # "" = Bologna (radice di Events)
+CITTA = ["", "milano", "ferrara", "firenze", "modena", "ravenna", "forli-cesena"]  # riserva, se l'elenco di Events non si legge
+# 9/12/2026 (Stefano: «quando si va su luoghi di Places che hanno eventi compaia regolarmente per tutte le province …
+# fondamentali le visite guidate»): l'elenco fisso delle prime 7 città lasciava fuori Roma, Napoli, Torino, Palermo e le
+# altre; ora le città vengono da dati/citta_pubbliche.json di Events (le accese). E non solo mostre e spettacoli: anche
+# visite guidate, incontri e serate. Voce: [cartella, luogo, mostre, altri appuntamenti, sezione principale degli altri].
+SEZIONI = [("eventi.js", "eventi", "s"), ("visite.js", "visite", "v"), ("incontri.js", "incontri", "i"), ("serate.js", "serate", "k")]
+
+
+def citta_events():
+    try:
+        if arg("--events"):
+            c = json.load(open(os.path.join(arg("--events"), "dati", "citta_pubbliche.json"), encoding="utf-8"))["citta"]
+        else:
+            with urllib.request.urlopen(RAW + "dati/citta_pubbliche.json", timeout=60) as r:
+                c = json.loads(r.read().decode("utf-8"))["citta"]
+        out = [v[1] for v in c.values()]
+        if "" in out and len(out) >= len(CITTA):
+            return out
+    except Exception as e:
+        print(f"  (elenco delle città di Events non letto: {e}; uso le {len(CITTA)} di riserva)")
+    return CITTA
 
 
 def arg(nome, val=None):
@@ -122,18 +142,18 @@ def main():
         for pid in v:
             if pid not in tutti:
                 raise SystemExit(f"FERMO: in eventi-luoghi.json «{k}» punta a una scheda che non c'è: {pid}")
-    conta = {}  # (cartella, comune, luogo) -> [mostre, spettacoli]
-    for cart in CITTA:
-        md = carica(cart, "mostre.js").get("mostre", [])
-        ed = carica(cart, "eventi.js").get("eventi", [])
-        for m in md:
+    conta = {}  # (cartella, comune, luogo) -> [mostre, altri, {sezione: numero}]
+    for cart in citta_events():
+        for m in carica(cart, "mostre.js").get("mostre", []):
             if (m.get("fine") or "") >= oggi and m.get("sede"):
-                conta.setdefault((cart, m.get("citta") or "", m["sede"].strip()), [0, 0])[0] += 1
-        for e in ed:
-            if (e.get("fino") or e.get("data") or "") >= oggi and e.get("luogo"):
-                conta.setdefault((cart, e.get("citta") or "", e["luogo"].strip()), [0, 0])[1] += 1
+                conta.setdefault((cart, m.get("citta") or "", m["sede"].strip()), [0, 0, {}])[0] += 1
+        for nome, lista, sz in SEZIONI:
+            for e in carica(cart, nome).get(lista, []):
+                if (e.get("fino") or e.get("data") or "") >= oggi and e.get("luogo"):
+                    c = conta.setdefault((cart, e.get("citta") or "", e["luogo"].strip()), [0, 0, {}])
+                    c[1] += 1; c[2][sz] = c[2].get(sz, 0) + 1
     out, senza = {}, []
-    for (cart, com, luogo), (nm, ns) in sorted(conta.items()):
+    for (cart, com, luogo), (nm, ns, per) in sorted(conta.items()):
         chiave = f"{com}|{luogo}"
         if chiave in mano:
             ids = mano[chiave]
@@ -145,7 +165,9 @@ def main():
             senza.append((cart or "bologna", com, luogo, nm, ns))
             continue
         for pid in ids:
-            out.setdefault(pid, []).append([cart, luogo, nm, ns])
+            v = [cart, luogo, nm, ns]
+            if ns: v.append(max(per, key=lambda k: (per[k], k == "s")))   # la sezione con più appuntamenti (a parità, spettacoli)
+            out.setdefault(pid, []).append(v)
     print(f"eventi qui: {sum(1 for _ in conta)} luoghi di Events con eventi da oggi ({oggi}); {len(out)} schede di Places con il pulsante")
     mostre_senza = [s for s in senza if s[3]]
     print(f"  luoghi con mostre senza scheda: {len(mostre_senza)}")
