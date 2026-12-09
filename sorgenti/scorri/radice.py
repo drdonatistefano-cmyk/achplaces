@@ -63,6 +63,11 @@ AVANTI = """<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta nam
 """
 
 
+# 9/12/2026 (Stefano 17:25 «la classica deve essere cancellata, fa solo casino ed appesantisce»): voci del manifest
+# lette solo dalla guida classica (Scorri usa dati, fotom, det, cr, en e i suoi file leggeri)
+SOLO_CLASSICA = ("cerca", "testi", "foto", "luoghi", "mappa", "mappan", "mappax", "meta", "fonti")
+
+
 def elenco_dati(site):
     """I file dei dati che Scorri usa, scritti nella pagina: il controllo di ogni pubblicazione e di ogni mattina
     (eventi-bologna/scripts/verifica.py) li cerca nella pagina principale e verifica che esistano."""
@@ -88,6 +93,22 @@ def scambia(site):
     (site / "classica").mkdir(exist_ok=True)
     (site / "classica" / "index.html").write_text(RIMANDO.replace("__HASH__", ""), encoding="utf-8")
     (site / "filtri.html").write_text(RIMANDO.replace("__HASH__", "#mappa"), encoding="utf-8")
+
+    # 1b. i file dei dati che servivano solo alla guida classica (ricerca, testi, foto grandi, luoghi di Bologna, mappe
+    #     della pagina Mappa, Metodo e Fonti ora scritti nelle loro pagine): ~15 MB che non si pubblicano più. Si toglie
+    #     solo ciò che Scorri non nomina (controllo sotto) e anche dal manifest della copia pubblicata.
+    nuovo_txt = scorri.read_text(encoding="utf-8")
+    man_p = site / "manifest.json"
+    man = json.loads(man_p.read_text(encoding="utf-8"))
+    for k in SOLO_CLASSICA:
+        n = man.get(k)
+        if isinstance(n, str) and n not in nuovo_txt and "MAN." + k + ")" not in nuovo_txt:
+            f = site / n
+            if f.is_symlink() or f.exists():
+                f.unlink()
+            man.pop(k)
+    man_p.unlink() if man_p.is_symlink() else None
+    man_p.write_text(json.dumps(man, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # 2. Scorri alla radice: testata della guida al posto di quella del prototipo
     n = re.sub(r'<meta name="robots" content="noindex[^"]*">\n?', "", nuovo, count=1)
