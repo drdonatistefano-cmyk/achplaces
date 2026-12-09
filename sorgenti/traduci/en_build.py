@@ -96,7 +96,7 @@ window.ACH_EN_MAN=__MAN__;var s=document.createElement("script");s.src="__JS__";
 function bottone(){if(document.getElementById("langbtn"))return;var b=document.createElement("button");b.id="langbtn";b.type="button";b.setAttribute("data-noen","");
 b.setAttribute("aria-label",L==="en"?"IT, versione italiana":"EN, English version");b.title=L==="en"?"Italiano":"English";
 b.innerHTML=L==="en"?"<span>IT</span>":"<span>EN</span>";
-b.onclick=function(){var n=L==="en"?"it":"en";try{localStorage.setItem("lang",n);}catch(e){}var u=location.href.replace(/([?&])lang=(it|en)&?/,"$1").replace(/[?&]$/,"");location.href=u;if(u===location.href)location.reload();};
+b.onclick=function(){var n=L==="en"?"it":"en";try{localStorage.setItem("lang",n);}catch(e){}var u=location.href.replace(/([?&])lang=(it|en)&?/,"$1").replace(/[?&]$/,"");if(n==="it"&&location.pathname.indexOf("/classica/")===0)u="/";location.href=u;if(u===location.href)location.reload();};
 var g=document.querySelector(".ach-guide")||document.getElementById("gbtn");
 if(g&&g.id==="gbtn"){g.parentNode.insertBefore(b,g.nextSibling);b.classList.add("lb-map");}else if(g){g.appendChild(b);}else{b.classList.add("lb-float");document.body.appendChild(b);}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bottone);else bottone();
