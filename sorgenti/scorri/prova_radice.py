@@ -60,6 +60,13 @@ async def main():
               len(nomi) >= 3 and all((site / n).exists() for n in nomi), str(sorted(nomi)))
         prova("classica: non si pubblica più, rimanda a Scorri (non per Google)", 'content="noindex"' in cl and 'location.replace("/"+s+(h||""))' in cl and 'id="en-boot"' not in cl and len(cl) < 2000)
         prova("filtri.html (Mappa della classica): rimanda alla vista Mappa di Scorri", 'location.replace("/"+s+(h||"#mappa"))' in fi and len(fi) < 2000)
+        import json as _j
+        _m = _j.loads((RADICE / "manifest.json").read_text())
+        _via = [k for k in radice.SOLO_CLASSICA if k in _m and not (site / _m[k]).exists()]
+        _mp = _j.loads((site / "manifest.json").read_text())
+        prova("file della sola classica non pubblicati (ricerca, testi, mappe, luoghi, meta, fonti)",
+              {"cerca", "testi", "luoghi", "mappa", "meta", "fonti"} <= set(_via) and not any(k in _mp for k in _via)
+              and all((site / _m[k]).exists() for k in ("dati", "fotom")), str(_via))
         prova("principale: inglese dentro Scorri (script della lingua e frasi di Scorri)", 'id="en-boot"' in nuovo and "ACH_EN_PIU" in nuovo and "/classica/" not in testa)
         prova("memoria locale e posizioni alla radice", (site / "sw.js").read_text() == (RADICE / "scorri" / "sw.js").read_text() and (site / "coord.json").exists())
         try:
