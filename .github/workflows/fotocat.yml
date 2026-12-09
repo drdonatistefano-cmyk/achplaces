@@ -34,7 +34,7 @@ jobs:
           # se manca, e c'è anche una copia come allegato della corsa.
           B=claude/foto-r19
           for k in 1 2 3 4 5 6; do
-            if git ls-remote --exit-code --heads origin $B >/dev/null; then git pull -q --rebase origin $B || { git rebase --abort; sleep $((k*5)); continue; }; fi
+            if git ls-remote --exit-code --heads origin $B >/dev/null; then git pull -q --rebase origin $B || { git rebase --abort 2>/dev/null || true; sleep $((k*5)); continue; }; fi
             git push -q origin HEAD:refs/heads/$B && break; sleep $((k*5)); done
       - uses: actions/upload-artifact@v4
         if: always()
