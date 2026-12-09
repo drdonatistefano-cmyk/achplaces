@@ -1,45 +1,28 @@
 {
  "Imola (BO)": {
   "tot": 9,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.101993 | Museo della cooperativa ceramica \"G. Bucci\"",
-   "DBUnico.101994 | Museo e pinacoteca diocesani",
-   "DBUnico.101995 | Museo Mostra della Resistenza e del Novecento",
-   "DBUnico.105545 | Museo del Risorgimento di Imola",
-   "DBUnico.107917 | Teatro comunale Ebe Stignani",
-   "DBUnico.111124 | Collezione Pier Fernando Mondini"
-  ]
+  "coperti": 9,
+  "mancanti": []
  },
  "Dozza (BO)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.105330 | Museo parrocchiale d’arte sacra \"Don G. Polo\"",
-   "DBUnico.107998 | Biennale e Pinacoteca del Muro Dipinto - Comune di Dozza (BO)"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Castel del Rio (BO)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.101985 | Museo del castagno di Castel del Rio",
-   "DBUnico.101986 | Museo della guerra - Linea Gotica"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Borgo Tossignano (BO)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.106193 | Museo della cultura materiale"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Mordano (BO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.107965 | Teatro comunale di Mordano"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Medicina (BO)": {
   "tot": 1,
@@ -50,15 +33,8 @@
  },
  "Budrio (BO)": {
   "tot": 8,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.101969 | Mostra Storica dell’Assistenza Infermieristica – MOSAI",
-   "DBUnico.101980 | Museo civico archeologico e paleoambientale \"E. Silvestri\"",
-   "DBUnico.101982 | Museo dei burattini",
-   "DBUnico.104570 | Torrione della Canapa",
-   "DBUnico.104572 | Torrione del Risorgimento",
-   "DBUnico.108016 | Teatro consorziale"
-  ]
+  "coperti": 8,
+  "mancanti": []
  },
  "Bentivoglio (BO)": {
   "tot": 2,
@@ -67,41 +43,28 @@
  },
  "Pieve di Cento (BO)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102010 | Museo civico di Pieve di Cento",
-   "MiBAC.2315 | Pinacoteca \"Le Scuole\" di Pieve di Cento"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "San Giovanni in Persiceto (BO)": {
   "tot": 4,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102014 | Museo archeologico ambientale",
-   "DBUnico.102016 | Museo d'arte sacra di San Giovanni in Persiceto",
-   "DBUnico.107886 | Teatro comunale Politeama"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Sant'Agata Bolognese (BO)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.107966 | Teatro comunale \"Ferdinando Bibiena\""
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "San Pietro in Casale (BO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102019 | Casa Frabboni"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Grizzana Morandi (BO)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.101992 | Centro di documentazione Giorgio Morandi"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Marzabotto (BO)": {
   "tot": 2,
@@ -110,61 +73,43 @@
  },
  "Lizzano in Belvedere (BO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102001 | Museo etnografico \"G. Carpani\""
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Castel d'Aiano (BO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.123006 | Torre Jussi"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Monghidoro (BO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102004 | Museo della civiltà contadina dell'Appennino"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "San Lazzaro di Savena (BO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102018 | Museo della preistoria \"Luigi Donini\""
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Ozzano dell'Emilia (BO)": {
   "tot": 4,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102007 | Collezione di Anatomia Patologica e Teratologia Veterinaria “Alessandrini-Ercolani”",
-   "DBUnico.102008 | Raccolta di antichi strumenti chirurgici veterinari",
-   "DBUnico.103915 | Collezione di  Anatomia degli Animali Domestici"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Pianoro (BO)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.104904 | Museo di arti e mestieri \"P. Lazzarini\""
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Monterenzio (BO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102005 | Museo civico archeologico \"Luigi Fantini\""
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Casalecchio di Reno (BO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.107916 | Teatro Alfredo Testoni"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Zola Predosa (BO)": {
   "tot": 1,
@@ -173,11 +118,8 @@
  },
  "Crevalcore (BO)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.101989 | Museo della pace \"G. Mattioli\"",
-   "DBUnico.107806 | Teatro comunale di Crevalcore"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Sala Bolognese (BO)": {
   "tot": 1,
@@ -186,10 +128,8 @@
  },
  "Castello d'Argile (BO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.107964 | Teatro comunale di Castello d'Argile"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Castenaso (BO)": {
   "tot": 1,
@@ -198,43 +138,18 @@
  },
  "Ravenna (RA)": {
   "tot": 21,
-  "coperti": 12,
-  "mancanti": [
-   "DBUnico.102227 | La casa delle marionette",
-   "DBUnico.102231 | Museo del Risorgimento di Ravenna",
-   "DBUnico.102232 | Museo nazionale delle attività subacquee",
-   "DBUnico.105560 | Centro dantesco dei Frati Minori Conventuali",
-   "DBUnico.107944 | Teatro Luigi Rasi",
-   "DBUnico.108022 | Piccolo museo di bambole e altri balocchi",
-   "DBUnico.108143 | Planetario di Ravenna",
-   "DBUnico.111226 | Museo etnografico \"Sguri\"",
-   "DBUnico.20377 | Antico porto di Classe"
-  ]
+  "coperti": 21,
+  "mancanti": []
  },
  "Faenza (RA)": {
   "tot": 12,
-  "coperti": 4,
-  "mancanti": [
-   "DBUnico.102208 | Casa museo Raffaele Bendandi",
-   "DBUnico.102209 | Museo diocesano di Faenza",
-   "DBUnico.102211 | Museo Torricelliano",
-   "DBUnico.102212 | Pinacoteca comunale di Faenza",
-   "DBUnico.107849 | Teatro Angelo Masini",
-   "DBUnico.107863 | Museo del Risorgimento e dell’età contemporanea",
-   "DBUnico.108140 | Museo civico di scienze naturali di Faenza",
-   "DBUnico.131412 | Museo Tramonti Guerrino"
-  ]
+  "coperti": 12,
+  "mancanti": []
  },
  "Brisighella (RA)": {
   "tot": 5,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102198 | Museo civico \"G. Ugonia\"",
-   "DBUnico.102199 | Museo della Resistenza \"Cà Malanca\"",
-   "DBUnico.105558 | Museo del lavoro contadino nelle vallate del Lamone, Marzeno e Senio",
-   "DBUnico.107969 | Museo della Pieve del Tho'",
-   "DBUnico.107989 | Teatro Maria Pedrini"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Riolo Terme (RA)": {
   "tot": 1,
@@ -248,51 +163,35 @@
  },
  "Castel Bolognese (RA)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102202 | Museo civico di Castel Bolognese"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Solarolo (RA)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.108027 | Museo civico della SS. Annunziata"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Cervia (RA)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102204 | Mostra permanente \"Maceo Casadei\"",
-   "DBUnico.107981 | Teatro comunale di Cervia"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Russi (RA)": {
   "tot": 6,
-  "coperti": 1,
+  "coperti": 5,
   "mancanti": [
-   "DBUnico.102234 | Museo civico di Russi",
-   "DBUnico.102235 | Museo della vita contadina in Romagna",
-   "DBUnico.102236 | Museo dell'arredo contemporaneo",
-   "DBUnico.105561 | Raccolta di campane",
-   "DBUnico.107918 | Teatro comunale di Russi"
+   "DBUnico.102234 | Museo civico di Russi"
   ]
  },
  "Lugo (RA)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.107853 | Teatro Gioacchino Rossini"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Bagnacavallo (RA)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102194 | Ecomuseo della civiltà palustre",
-   "DBUnico.104591 | Chiesa del Pio Suffragio"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Cotignola (RA)": {
   "tot": 1,
@@ -311,53 +210,28 @@
  },
  "Massa Lombarda (RA)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102222 | Centro culturale \"Carlo Venturini\"",
-   "DBUnico.102223 | Museo della frutticoltura Adolfo Bonvicini"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Conselice (RA)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.107930 | Teatro comunale di Conselice"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Bagnara di Romagna (RA)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102196 | Museo Pietro Mascagni",
-   "DBUnico.102197 | Museo del castello di Bagnara di Romagna"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Ferrara (FE)": {
   "tot": 26,
-  "coperti": 14,
-  "mancanti": [
-   "DBUnico.102071 | Centro di documentazione del mondo agricolo ferrarese",
-   "DBUnico.102073 | Museo anatomico \"G. Tumiati\"",
-   "DBUnico.102076 | Museo di paleontologia e preistoria \"Piero Leonardi\"",
-   "DBUnico.102077 | Museo Michelangelo Antonioni",
-   "DBUnico.102082 | Museo d'arte moderna e contemporanea \"Filippo de Pisis\"",
-   "DBUnico.107829 | Teatro comunale di Ferrara",
-   "DBUnico.107875 | Teatro nuovo di Ferrara",
-   "DBUnico.107963 | Teatro Giuseppe Verdi di Ferrara",
-   "DBUnico.107979 | Musei civici di arte antica - Lapidario civico",
-   "DBUnico.108030 | Orto botanico di Ferrara",
-   "DBUnico.121240 | Casa Minerbi",
-   "DBUnico.128096 | Museo archeologico nazionale di Ferrara"
-  ]
+  "coperti": 26,
+  "mancanti": []
  },
  "Comacchio (FE)": {
   "tot": 7,
-  "coperti": 4,
-  "mancanti": [
-   "DBUnico.105331 | Museo mariano d’arte sacra contemporanea",
-   "DBUnico.111142 | Galleria d’arte di Palazzo Bellini",
-   "DBUnico.20607 | Area archeologica di S. Maria in Padovetere"
-  ]
+  "coperti": 7,
+  "mancanti": []
  },
  "Codigoro (FE)": {
   "tot": 1,
@@ -376,124 +250,77 @@
  },
  "Portomaggiore (FE)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.107887 | Teatro sociale della Concordia"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Voghiera (FE)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.106201 | Museo del modellismo storico",
-   "DBUnico.107924 | Teatrino di Villa Massari Ricasoli"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Ostellato (FE)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.106199 | Museo civico del territorio di Ostellato",
-   "DBUnico.107949 | Museo civico di storia naturale del Delta del Po"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Cento (FE)": {
   "tot": 4,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102059 | Museo Sandro Parmeggiani",
-   "DBUnico.102060 | Galleria d'arte moderna \"Aroldo Bonzagni\"",
-   "DBUnico.102061 | Teatro Giuseppe Borgatti"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Bondeno (FE)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.106198 | Pinacoteca civica \"G. Cattabriga\""
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Vigarano Mainarda (FE)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.105333 | Esposizione del progresso agricolo \"E. Cavallari\""
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Copparo (FE)": {
   "tot": 5,
-  "coperti": 0,
+  "coperti": 4,
   "mancanti": [
-   "DBUnico.102067 | Galleria civica d'arte contemporanea ex carceri \"Alda Costa\"",
-   "DBUnico.102068 | Museo delle tradizioni e della cultura materiale del copparese \"La Tratta\"",
-   "DBUnico.107908 | Teatro De Micheli",
-   "DBUnico.111144 | Centro studi Dante Bighi",
    "DBUnico.111145 | Galleria civica d’arte moderna O. Marchesi"
   ]
  },
  "Cesena (FC)": {
   "tot": 12,
-  "coperti": 7,
-  "mancanti": [
-   "DBUnico.102027 | Raccolta d'arte votiva",
-   "DBUnico.102028 | Museo archeologico di Cesena",
-   "DBUnico.107831 | Museo del teatro di Cesena",
-   "DBUnico.107986 | Teatro Verdi",
-   "DBUnico.111127 | Casa museo Renato Serra"
-  ]
+  "coperti": 12,
+  "mancanti": []
  },
  "Forlì (FC)": {
   "tot": 12,
-  "coperti": 5,
+  "coperti": 11,
   "mancanti": [
-   "DBUnico.102035 | Armeria Albicini",
-   "DBUnico.102037 | Museo ornitologico \"F. Foschi\"",
-   "DBUnico.102038 | Museo romagnolo del teatro",
-   "DBUnico.102039 | Museo storico \"Dante Foschi\"",
-   "DBUnico.102041 | Museo etnografico romagnolo \"Benedetto Pergoli\"",
-   "DBUnico.105547 | Museo archeologico \"Antonio Santarelli\"",
    "DBUnico.106196 | Collezione d’arte della Cassa dei Risparmio di Forlì"
   ]
  },
  "Cesenatico (FC)": {
   "tot": 5,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102034 | Antiquarium comunale di Cesenatico",
-   "DBUnico.107972 | Teatro comunale di Cesenatico",
-   "DBUnico.20416 | Fornaci romane di Cà Turci"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Bertinoro (FC)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102023 | Museo Brunori"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Castrocaro Terme e Terra del Sole (FC)": {
   "tot": 3,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102025 | Museo dell'uomo e dell'ambiente",
-   "DBUnico.102026 | Museo storico del castello",
-   "DBUnico.107856 | Terme di Castrocaro - Grand Hotel Terme"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Forlimpopoli (FC)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102043 | MAF - Museo archeologico di Forlimpopoli",
-   "DBUnico.107810 | Teatro Giuseppe Verdi di Forlimpopoli"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Predappio (FC)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.107858 | Teatro comunale di Predappio"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "San Mauro Pascoli (FC)": {
   "tot": 2,
@@ -509,30 +336,18 @@
  },
  "Longiano (FC)": {
   "tot": 5,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102045 | Fondazione \"Tito Balestra\"",
-   "DBUnico.102046 | Museo italiano della ghisa",
-   "DBUnico.107883 | Museo di arte sacra di Longiano"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Sogliano al Rubicone (FC)": {
   "tot": 5,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102057 | Museo di arte povera",
-   "DBUnico.107996 | Museo del disco d'epoca",
-   "DBUnico.108005 | Museo \"Leonardo da Vinci e la Romagna\"",
-   "DBUnico.111131 | Museo Agostino Venanzio Reali",
-   "DBUnico.111132 | Museo della Linea Christa"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Bagno di Romagna (FC)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.107923 | Teatro Giuseppe Garibaldi"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Santa Sofia (FC)": {
   "tot": 1,
@@ -551,136 +366,88 @@
  },
  "Galeata (FC)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.107832 | Teatro comunale di Galeata"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Meldola (FC)": {
   "tot": 3,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102049 | Museo del baco da seta \"C. Ronchi\"",
-   "DBUnico.107938 | Museo di ecologia",
-   "DBUnico.107992 | Teatro Gian Andrea Dragoni"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Modigliana (FC)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102050 | Pinacoteca comunale \"S. Lega\"",
-   "DBUnico.102051 | Museo civico Don Giovanni Verità "
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Dovadola (FC)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.106195 | Museo di Benedetta"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Mercato Saraceno (FC)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.108006 | Teatro di Palazzo Dolcini"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Gambettola (FC)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.107995 | Teatro comunale di Gambettola"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Savignano sul Rubicone (FC)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102056 | Museo archeologico del Compito \"Don Giorgio Franchini\""
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Roncofreddo (FC)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102053 | Museo d'arte sacra di Roncofreddo",
-   "DBUnico.102054 | Rubicone '44 Museo del fronte"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Civitella di Romagna (FC)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.107871 | Teatro Golfarelli"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Rimini (RN)": {
   "tot": 10,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102285 | Museo della piccola pesca e delle conchiglie",
-   "DBUnico.102286 | Tesoro della Cattedrale di Rimini",
-   "DBUnico.102287 | Museo dell'aviazione",
-   "DBUnico.102288 | Museo degli sguardi. Raccolte etnografiche di Rimini",
-   "DBUnico.102290 | Museo nazionale del motociclo",
-   "DBUnico.104292 | Sulphur Museo storico minerario di Perticara",
-   "DBUnico.107973 | Teatro Amintore Galli (Ex Vittorio Emanuele II)",
-   "DBUnico.125599 | Museo della Città di Rimini \"Luigi Tonini\""
-  ]
+  "coperti": 10,
+  "mancanti": []
  },
  "Santarcangelo di Romagna (RN)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.104951 | Museo del bottone"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Verucchio (RN)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102294 | Museo civico archeologico di Verucchio",
-   "DBUnico.111249 | Museo vivente delle Arti grafiche Pazzini 130 anni"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "San Leo (RN)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.111254 | Fortezza di San Leo"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Pennabilli (RN)": {
   "tot": 3,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.104294 | Mateureka Museo del calcolo",
-   "DBUnico.104295 | MUSS - Museo naturalistico Ente parco Sasso Simone e Simoncello",
-   "DBUnico.105719 | Museo diocesano \"A. Bergamaschi\""
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Sant'Agata Feltria (RN)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.105051 | Museo delle arti rurali"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Montefiore Conca (RN)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.107894 | Teatro comunale Malatesta"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Montegridolfo (RN)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102279 | Museo della Linea dei Goti"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Gemmano (RN)": {
   "tot": 1,
@@ -689,11 +456,8 @@
  },
  "Mondaino (RN)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102278 | Museo paleontologico comunale",
-   "DBUnico.104602 | Mostra permanente delle maioliche mondainesi"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Saludecio (RN)": {
   "tot": 1,
@@ -702,24 +466,18 @@
  },
  "San Giovanni in Marignano (RN)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.105136 | Raccolta storica e archeologica"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Talamello (RN)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.104325 | Museo Gualtieri"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Riccione (RN)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102283 | Museo del territorio di Riccione"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Cattolica (RN)": {
   "tot": 1,
@@ -728,32 +486,23 @@
  },
  "Bellaria-Igea Marina (RN)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102273 | Museo delle conchiglie"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Casteldelci (RN)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.111250 | Casa museo archeologico"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Coriano (RN)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102275 | Antiquarium Malatestiano",
-   "DBUnico.108019 | Museo Elisabettiano"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Morciano di Romagna (RN)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.107868 | Teatro Ronci"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Modena (MO)": {
   "tot": 28,
@@ -767,46 +516,28 @@
  },
  "Sassuolo (MO)": {
   "tot": 6,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102123 | Collezione ornitologica Andrea Fiori",
-   "DBUnico.102124 | Centro di documentazione dell'industria italiana delle piastrelle di ceramica",
-   "DBUnico.107859 | Teatro Carani",
-   "DBUnico.107977 | Galleria Marca Corona",
-   "DBUnico.108007 | Politeama sociale",
-   "DBUnico.20181 | Gallerie Estensi - Palazzo Ducale di Sassuolo"
-  ]
+  "coperti": 6,
+  "mancanti": []
  },
  "Carpi (MO)": {
   "tot": 4,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.105548 | Musei di Palazzo dei Pio: Museo monumento al deportato",
-   "DBUnico.107843 | Teatro comunale di Carpi",
-   "MiBAC.6892 | Musei di Palazzo dei Pio - Museo del Palazzo",
-   "MiBAC.6893 | Musei di Palazzo dei Pio - Museo della Città"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Nonantola (MO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.115355 | Museo Benedettino e Diocesano d'Arte Sacra"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Castelvetro di Modena (MO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.107936 | MUS.A - Museo dell’assurdo"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Fiumalbo (MO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102099 | Museo di arte sacra di Fiumalbo"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Sestola (MO)": {
   "tot": 2,
@@ -855,17 +586,13 @@
  },
  "Canossa (RE)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102244 | Museo \"La casa del Tibet\""
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Gualtieri (RE)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.108011 | Teatro comunale di Gualtieri"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Correggio (RE)": {
   "tot": 4,
@@ -934,36 +661,18 @@
  },
  "Parma (PR)": {
   "tot": 29,
-  "coperti": 17,
-  "mancanti": [
-   "DBUnico.102171 | Collezione di strumenti scientifici \"M. Melloni\"",
-   "DBUnico.102175 | Museo di mineralogia di Parma",
-   "DBUnico.102176 | Museo Fondazione Cariparma",
-   "DBUnico.102180 | Museo della sez. di anatomia degli animali di interesse medico veterinario",
-   "DBUnico.102182 | Museo di storia naturale di Parma",
-   "DBUnico.102183 | Museo paleontologico parmense",
-   "DBUnico.106212 | Collezione Borsari 1870 - Primo museo italiano della profumeria",
-   "DBUnico.107891 | Museo dell’ordine Costantiniano di San Giorgio",
-   "DBUnico.107907 | Teatrino di Villa Petitot",
-   "DBUnico.108014 | Teatro del Convitto nazionale Maria Luigia",
-   "DBUnico.20493 | Cella di Santa Caterina",
-   "MiBAC.2464 | APE Parma Museo"
-  ]
+  "coperti": 29,
+  "mancanti": []
  },
  "Langhirano (PR)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102165 | Museo del prosciutto di Parma",
-   "DBUnico.104950 | Museo del Risorgimento \"F. Tanara\""
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Fontanellato (PR)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.107914 | Teatro comunale di Fontanellato"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Busseto (PR)": {
   "tot": 4,
@@ -972,17 +681,13 @@
  },
  "Compiano (PR)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102160 | Musei del castello di Compiano"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Montechiarugolo (PR)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.106210 | Castello e raccolta archeologica"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Fidenza (PR)": {
   "tot": 4,
@@ -1031,37 +736,23 @@
  },
  "Piacenza (PC)": {
   "tot": 13,
-  "coperti": 7,
-  "mancanti": [
-   "DBUnico.107975 | Teatro comunale di Santa Franca (già dei Filodrammatici)",
-   "DBUnico.111187 | Museo della Resistenza Piacentina",
-   "DBUnico.111188 | Museo della civiltà contadina di Piacenza \"G. Raineri\"",
-   "DBUnico.111189 | Museo della stampa del quotidiano \"Libertà\"",
-   "DBUnico.111196 | Museo ornitologico di Piacenza",
-   "DBUnico.111198 | Museo delle cere di Piacenza"
-  ]
+  "coperti": 13,
+  "mancanti": []
  },
  "Bobbio (PC)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102132 | Museo etnografico della Val Trebbia",
-   "DBUnico.102133 | Museo della città di Bobbio"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Castell'Arquato (PC)": {
   "tot": 4,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.102136 | Museo Luigi Illica"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Vernasca (PC)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102159 | Museo gli Orsanti"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Castel San Giovanni (PC)": {
   "tot": 2,
@@ -1080,45 +771,28 @@
  },
  "Fiesole (FI)": {
   "tot": 7,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102907 | Museo civico archeologico - Scavi e teatro romano",
-   "DBUnico.102909 | Museo della Cappella di San Jacopo nel seminario",
-   "DBUnico.102910 | Museo della fondazione Primo Conti",
-   "DBUnico.102911 | Museo missionario francescano",
-   "DBUnico.110139 | Villa Peyron al Bosco di Fonte Lucente",
-   "DBUnico.20442 | Conventino della Maddalena"
-  ]
+  "coperti": 7,
+  "mancanti": []
  },
  "Vinci (FI)": {
   "tot": 4,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.110774 | MIC - Museo Interattivo del Calcolo"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Certaldo (FI)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102902 | Convento degli agostiniani di Certaldo"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Greve in Chianti (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.110431 | Museo del vino di Greve in Chianti"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "San Casciano in Val di Pesa (FI)": {
   "tot": 3,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102976 | Museo della misericordia della chiesa di Santa Maria del Prato",
-   "DBUnico.110151 | Casa museo di Niccolo' Machiavelli",
-   "DBUnico.110615 | Museo di San Casciano"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Impruneta (FI)": {
   "tot": 1,
@@ -1127,107 +801,75 @@
  },
  "Reggello (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102973 | Museo Masaccio d'arte sacra"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Cerreto Guidi (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.110769 | MUMELOC - Museo della memoria locale di Cerreto Guidi"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Empoli (FI)": {
   "tot": 5,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102904 | Museo Casa di Ferruccio Busoni",
-   "DBUnico.102905 | Museo civico paleontologico di Empoli",
-   "DBUnico.102906 | Casa del Pontormo",
-   "DBUnico.110103 | MUVE - Museo del Vetro di Empoli"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Montelupo Fiorentino (FI)": {
   "tot": 3,
-  "coperti": 1,
+  "coperti": 2,
   "mancanti": [
-   "DBUnico.106268 | Museo archeologico e aree archeologiche di Montelupo Fiorentino",
    "DBUnico.110636 | Museo contemporaneo di Montelupo Fiorentino"
   ]
  },
  "Castelfiorentino (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102899 | Museo di Santa Verdiana"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Montaione (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102966 | Museo comunale. Sezione archeologica"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Gambassi Terme (FI)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102961 | Mostra permanente sul vetro preindustriale"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Montespertoli (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102968 | Museo della vite e del vino del Centro per la cultura del vino \"I Lecci\""
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Fucecchio (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.111847 | Fondazione Montanelli Bassi"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Borgo San Lorenzo (FI)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102895 | Museo della civiltà contadina di casa d'Erci",
-   "DBUnico.110335 | Molino Faini"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Vicchio (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102990 | Museo d'arte sacra e religiosità popolare beato angelico"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Firenzuola (FI)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102958 | Museo del paesaggio storico dell'Appennino",
-   "DBUnico.103971 | Museo storico etnografico di Bruscoli"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Palazzuolo sul Senio (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102969 | Museo archeologico Alto Mugello"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Marradi (FI)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.110514 | Museo di arte contemporanea \"Artisti per Dino Campana\""
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Rufina (FI)": {
   "tot": 1,
@@ -1236,50 +878,33 @@
  },
  "Pelago (FI)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102970 | Museo della civiltà contadina e dell'artigianato della montagna",
-   "DBUnico.102971 | Raccolta d'arte sacra di San Clemente a Pelago"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Lastra a Signa (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102964 | Museo vicariale di San Martino a Gangalandi"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Signa (FI)": {
   "tot": 3,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102986 | Museo della paglia e dell'intreccio \"Domenico Michelacci\"",
-   "DBUnico.110223 | Museo di oggettistica ferroviaria \"Galileo Nesti\" di Signa",
-   "DBUnico.110292 | Museo di arte sacra della Pieve dei Santi Giovanni Battista e Lorenzo di Signa"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Sesto Fiorentino (FI)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102985 | Collezione etnografica Bruno Carmagnini"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Bagno a Ripoli (FI)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102892 | Fonte della fata morgana - Ninfeo di Villa Vecchietti",
-   "DBUnico.102893 | Oratorio di Santa Caterina delle ruote"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Scandicci (FI)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102979 | Museo paleontologico scienza della terra del Gamps",
-   "DBUnico.110123 | Parco Museo di Poggio Valicaia"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Calenzano (FI)": {
   "tot": 2,
@@ -1288,11 +913,8 @@
  },
  "Campi Bisenzio (FI)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102898 | Museo di arte sacra di San Donnino",
-   "DBUnico.110080 | Museo Antonio Manzi"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Vaglia (FI)": {
   "tot": 1,
@@ -1301,17 +923,13 @@
  },
  "Dicomano (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102903 | Scavi archeologici di Frascole"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Rignano sull'Arno (FI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.110511 | Chiesa di Santa Maria a Castiglionchio"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Siena (SI)": {
   "tot": 47,
@@ -1320,46 +938,28 @@
  },
  "San Gimignano (SI)": {
   "tot": 5,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103262 | Museo archeologico, Speziera di Santa Fina, Galleria d'arte moderna e contemporanea \"Raffaele De Garda\"",
-   "DBUnico.103264 | Museo ornitologico di San Gimigniano",
-   "DBUnico.103265 | Palazzo comunale, Pinacoteca, Torre Grossa",
-   "DBUnico.103980 | Museo d’arte sacra di San Gimignano",
-   "DBUnico.110013 | Museo della Vernaccia di San Gimignano"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Monteriggioni (SI)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103253 | Monteriggioni in Arme",
-   "DBUnico.20431 | Eremo di San Leonardo al Lago"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Casole d'Elsa (SI)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.103237 | Museo archeologico e di arte sacra di Casole d'Elsa"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Pienza (SI)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.103256 | Tepotratos - Scene del teatro popolare tradizionale toscano",
-   "DBUnico.105029 | Museo archeologico e della città di Pienza"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Montalcino (SI)": {
   "tot": 5,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.103250 | Musei di Montalcino - Raccolta archeologica, medievale e moderna",
-   "DBUnico.103251 | Museo storico del vetro e della bottiglia \"J. F. Mariani\"",
-   "DBUnico.105993 | Musei Senesi (Museo archeologico)"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Montepulciano (SI)": {
   "tot": 1,
@@ -1368,26 +968,18 @@
  },
  "Chiusi (SI)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.20337 | Museo nazionale etrusco, Necropoli di Poggio Renzo e Tomba del Colle"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Sarteano (SI)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103267 | Museo civico archeologico di Sarteano",
-   "DBUnico.104713 | Necropoli delle Pianacce"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Chianciano Terme (SI)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103243 | Museo civico archeologico delle acque",
-   "DBUnico.106278 | Museo della Collegiata di S. Giovanni Battista"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Cetona (SI)": {
   "tot": 2,
@@ -1401,11 +993,8 @@
  },
  "Trequanda (SI)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103288 | Museo d'arte sacra della Confraternita della Trinità e di S. Bernardino",
-   "DBUnico.110193 | Raccolta archeologica Collezione Pallavicini"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Radicofani (SI)": {
   "tot": 1,
@@ -1419,10 +1008,8 @@
  },
  "Buonconvento (SI)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.103236 | La misericordia patrimonio e testimonianze"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Murlo (SI)": {
   "tot": 1,
@@ -1436,120 +1023,78 @@
  },
  "Radda in Chianti (SI)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.110731 | Parco archeologico di Poggio La Croce"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Castellina in Chianti (SI)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.20077 | Tumulo di Montecalvario",
-   "DBUnico.20220 | Necropoli del Poggino"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Rapolano Terme (SI)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103261 | Museo dell'antica grancia e dell'olio",
-   "DBUnico.110002 | Complesso archeologico Campo Muri"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Asciano (SI)": {
   "tot": 5,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.103232 | Museo Cassioli. Pittura senese dell'Ottocento",
-   "DBUnico.104711 | Tumulo del Molinello",
-   "DBUnico.105992 | Necropoli di Poggio Pinci e il Tumulo di Molinello"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Chiusdino (SI)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.110165 | Mostra documentaria permanente della Miniera delle Cetine"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Sovicille (SI)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103287 | Museo etnografico del bosco e della mezzadria"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Colle di Val d'Elsa (SI)": {
   "tot": 4,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103246 | Museo archeologico \"R. Bianchi Bandinelli\"",
-   "DBUnico.103247 | Museo civico e diocesano di arte sacra di Colle Val d'Elsa",
-   "DBUnico.110389 | Parco archeologico di Dometaia"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Poggibonsi (SI)": {
   "tot": 4,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103258 | Museo di paleontologia di Poggibonsi",
-   "DBUnico.103978 | Raccolta d’arte sacra di Staggia",
-   "DBUnico.103979 | Collezione di ex-voto del Santuario di Santa Maria a Romituzzo"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Abbadia San Salvatore (SI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103231 | Parco museo minerario di Abbadia San Salvatore e Galleria livello VII"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Radicondoli (SI)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103260 | Museo le energie del territorio"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Gaiole in Chianti (SI)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.110070 | Collezione Ricasoli",
-   "DBUnico.110530 | Castello di Ama per l’arte contemporanea"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Arezzo (AR)": {
   "tot": 12,
-  "coperti": 8,
-  "mancanti": [
-   "DBUnico.102849 | Galleria comunale d'arte contemporanea di Arezzo",
-   "DBUnico.102850 | Museo aziendale della \"Gori & Zucchi\" (Uno A Erre)",
-   "DBUnico.104666 | Palazzo Chianini Vincenzi",
-   "DBUnico.20425 | Ex Chiesa di San Vito e Modesto"
-  ]
+  "coperti": 12,
+  "mancanti": []
  },
  "Anghiari (AR)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.104337 | Museo della Confraternita della Misericordia"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Lucignano (AR)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102871 | Oratorio della misericordia e mostra religiosa della carità"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Loro Ciuffenna (AR)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.20464 | Chiesa di Sant'Andrea a Mama"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Ortignano Raggiolo (AR)": {
   "tot": 1,
@@ -1558,30 +1103,18 @@
  },
  "Poppi (AR)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102879 | Bottega del bigonaio e mostra permanente sulla guerra e la resistenza",
-   "DBUnico.102978 | Museo forestale \"Carlo Siemoni\""
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Castiglion Fiorentino (AR)": {
   "tot": 4,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102860 | Sistema Museale di Castiglion Fiorentino",
-   "DBUnico.110368 | Museo della Pieve di San Giuliano",
-   "DBUnico.20481 | Chiesa dei SS. Lazzaro e Stefano"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Cortona (AR)": {
   "tot": 5,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102867 | Museo diocesano del capitolo di Cortona",
-   "DBUnico.105377 | Antiquarium di Farneta",
-   "DBUnico.106261 | Fortezza Medicea del Girifalco",
-   "DBUnico.20574 | Area archeologica del Sodo e Tomba di Camucia"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Bibbiena (AR)": {
   "tot": 2,
@@ -1592,13 +1125,8 @@
  },
  "Sansepolcro (AR)": {
   "tot": 5,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102882 | Aboca Museum erbe e salute nei secoli",
-   "DBUnico.106262 | Museo “Bernardini-Fatti” della vetrata antica",
-   "DBUnico.110722 | Centro studi sul Quaternario onlus",
-   "DBUnico.20536 | Casa di Piero della Francesca"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Monterchi (AR)": {
   "tot": 2,
@@ -1612,10 +1140,8 @@
  },
  "Chiusi della Verna (AR)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.110257 | Ecomuseo della Vallesanta"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Montevarchi (AR)": {
   "tot": 3,
@@ -1624,32 +1150,18 @@
  },
  "Lucca (LU)": {
   "tot": 14,
-  "coperti": 7,
-  "mancanti": [
-   "DBUnico.103093 | Battistero e chiesa dei Ss. Giovanni e Reparata",
-   "DBUnico.103094 | Gabinetto di storia naturale del Liceo Machiavelli",
-   "DBUnico.103097 | Sacrestia del duomo e monumento di Ilaria del Carretto",
-   "DBUnico.105387 | Museo storico della Liberazione (1943-1945)",
-   "DBUnico.105614 | Museo del Risorgimento di Lucca",
-   "DBUnico.110218 | Domus romana Lucca \"Casa del Fanciullo Sul Delfino\"",
-   "DBUnico.110476 | Must - Museo della Città di Lucca - Memoria urbana storia territorio"
-  ]
+  "coperti": 14,
+  "mancanti": []
  },
  "Barga (LU)": {
   "tot": 3,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103077 | Museo di Casa Cordati",
-   "DBUnico.103078 | Casa museo Pascoli",
-   "DBUnico.103079 | Museo civico del territorio \"Antonio Mordini\""
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Castiglione di Garfagnana (LU)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103089 | Museo etnografico \"Don Luigi Pellegrini\""
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Coreglia Antelminelli (LU)": {
   "tot": 1,
@@ -1663,44 +1175,29 @@
  },
  "Pietrasanta (LU)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.103102 | Casa natale di Giosue' Carducci",
-   "DBUnico.131559 | MuSA - Museo virtuale della scultura e dell'architettura di Pietrasanta"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Seravezza (LU)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103106 | Museo del lavoro e delle tradizioni popolari della Versilia storica"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Capannori (LU)": {
   "tot": 6,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103084 | Mostra permanente attrezzi di vita contadina",
-   "DBUnico.103085 | Museo contadino della Piana di Lucca",
-   "DBUnico.103086 | Villa di Camigliano già Torrigiani",
-   "DBUnico.103087 | Villa Mansi",
-   "DBUnico.110039 | Luoghi e Gente dell’Auser"
-  ]
+  "coperti": 6,
+  "mancanti": []
  },
  "Borgo a Mozzano (LU)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103080 | Antiquarium - Museo civico archeologico di Borgo a Mozzano",
-   "DBUnico.110582 | Museo della Memoria di Borgo a Mozzano"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Bagni di Lucca (LU)": {
   "tot": 2,
-  "coperti": 0,
+  "coperti": 1,
   "mancanti": [
-   "DBUnico.103976 | Museo parrocchiale d’arte sacra di Bagni di Lucca",
-   "DBUnico.104959 | Complesso monumentale della Chiesa di S. Cassiano di Controne"
+   "DBUnico.103976 | Museo parrocchiale d’arte sacra di Bagni di Lucca"
   ]
  },
  "Viareggio (LU)": {
@@ -1715,39 +1212,23 @@
  },
  "Grosseto (GR)": {
   "tot": 6,
-  "coperti": 4,
-  "mancanti": [
-   "DBUnico.104339 | Museo della storia locale \"Ildebrando Imberciadori\"",
-   "DBUnico.135035 | Forte di Torre Saline"
-  ]
+  "coperti": 6,
+  "mancanti": []
  },
  "Pitigliano (GR)": {
   "tot": 4,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.103027 | Museo civico archeologico della civiltà etrusca"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Sorano (GR)": {
   "tot": 6,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.104689 | Insediamento rupestre di San Rocco",
-   "DBUnico.104690 | Insediamento rupestre di Vitozza",
-   "DBUnico.110156 | Museo di San Mamiliano"
-  ]
+  "coperti": 6,
+  "mancanti": []
  },
  "Massa Marittima (GR)": {
   "tot": 9,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.103013 | Antica falegnameria",
-   "DBUnico.103014 | Antico frantoio",
-   "DBUnico.103015 | Museo Santa Cecilia di organi meccanici antichi",
-   "DBUnico.103016 | Museo archeologico di Massa Marittima",
-   "DBUnico.103017 | Museo d'arte sacra e centro per l'arte contemporanea Angiolino Martini - Complesso di San Pietro in Orto",
-   "DBUnico.103018 | Museo della miniera di Massa Marittima"
-  ]
+  "coperti": 9,
+  "mancanti": []
  },
  "Manciano (GR)": {
   "tot": 2,
@@ -1756,10 +1237,8 @@
  },
  "Monte Argentario (GR)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103022 | Forte stella"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Santa Fiora (GR)": {
   "tot": 1,
@@ -1798,54 +1277,28 @@
  },
  "Pisa (PI)": {
   "tot": 20,
-  "coperti": 13,
-  "mancanti": [
-   "DBUnico.103145 | Collezioni Egittologiche Edda Bresciani",
-   "DBUnico.103147 | Domus mazziniana",
-   "DBUnico.103148 | Museo anatomico della Facoltà di veterinaria",
-   "DBUnico.103150 | Museo degli strumenti per il calcolo",
-   "DBUnico.103155 | Torre guelfa della cittadella vecchia",
-   "DBUnico.105062 | Museo della grafica",
-   "DBUnico.110488 | Blu Palazzo Museo d’arte e cultura"
-  ]
+  "coperti": 20,
+  "mancanti": []
  },
  "Volterra (PI)": {
   "tot": 8,
-  "coperti": 5,
-  "mancanti": [
-   "DBUnico.103171 | Aree archeologiche di Volterra",
-   "DBUnico.103176 | Palazzo Viti",
-   "DBUnico.20737 | Acropoli etrusca e Teatro romano"
-  ]
+  "coperti": 8,
+  "mancanti": []
  },
  "San Miniato (PI)": {
   "tot": 9,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103159 | Collezione dell'arciconfraternita della misericordia",
-   "DBUnico.103160 | Museo accademia degli Euteleti",
-   "DBUnico.103161 | Museo archeologico di San Miniato",
-   "DBUnico.103162 | Museo di Santa Chiara",
-   "DBUnico.103163 | Museo della civiltà della scrittura",
-   "DBUnico.103164 | Museo diocesano d'arte sacra di San Miniato",
-   "DBUnico.103165 | Oratorio del Loretino",
-   "DBUnico.103167 | Via Angelica"
-  ]
+  "coperti": 9,
+  "mancanti": []
  },
  "Castelnuovo di Val di Cecina (PI)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.105109 | Aquae populoniae. Area archeologica delle Terme del bagno"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Pomarance (PI)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103157 | Casa \"Bicocchi\"",
-   "DBUnico.110343 | Museo guerrieri e artigiani"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Vicopisano (PI)": {
   "tot": 3,
@@ -1854,19 +1307,13 @@
  },
  "Peccioli (PI)": {
   "tot": 4,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103138 | Museo archeologico di Peccioli",
-   "DBUnico.103139 | Museo di incisioni e litografie - Donazione Vito Merlini",
-   "DBUnico.110285 | Museo di arte sacra di Peccioli"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Calci (PI)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "MiBAC.7230 | Museo di Storia Naturale dell’Università di Pisa"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Montopoli in Val d'Arno (PI)": {
   "tot": 1,
@@ -1880,13 +1327,8 @@
  },
  "Livorno (LI)": {
   "tot": 10,
-  "coperti": 6,
-  "mancanti": [
-   "DBUnico.103052 | Museo di arte sacra di Santa Giulia",
-   "DBUnico.103054 | Museo ebraico Yeshivà Marini di Livorno",
-   "DBUnico.110520 | Museo diocesano di Livorno",
-   "DBUnico.137314 | Chiesa Armena di Livorno"
-  ]
+  "coperti": 10,
+  "mancanti": []
  },
  "Suvereto (LI)": {
   "tot": 2,
@@ -1895,20 +1337,13 @@
  },
  "Castagneto Carducci (LI)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103046 | Museo di Arte Sacra di Castagneto Carducci"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Piombino (LI)": {
   "tot": 6,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.103059 | Museo del castello e della città di Piombino",
-   "DBUnico.103060 | Museo etrusco \"Gasparri\"",
-   "DBUnico.106271 | Museo di arte sacra “Andrea Guardi” - Città di Piombino",
-   "DBUnico.20631 | Area archeologica dell'Acropoli"
-  ]
+  "coperti": 6,
+  "mancanti": []
  },
  "Portoferraio (LI)": {
   "tot": 7,
@@ -1947,17 +1382,13 @@
  },
  "Fosdinovo (MS)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103117 | Museo audiovisivo della Resistenza delle province di Massa Carrara e La Spezia"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Pontremoli (MS)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.110558 | Museo diocesano di arte sacra di Pontremoli"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Carrara (MS)": {
   "tot": 1,
@@ -1981,51 +1412,25 @@
  },
  "Pistoia (PT)": {
   "tot": 26,
-  "coperti": 10,
-  "mancanti": [
-   "DBUnico.103196 | Ecomuseo della Montagna Pistoiese – Museo della Gente dell'Appennino Pistoiese",
-   "DBUnico.103216 | Ecomuseo della Montagna Pistoiese – Polo Didattico del Ghiaccio",
-   "DBUnico.103218 | Musei di palazzo Rospigliosi - Museo Clemente Rospigliosi e Museo diocesano",
-   "DBUnico.103219 | Museo marino marini di Pistoia",
-   "DBUnico.103220 | Museo del carbonaio di Baggio",
-   "DBUnico.103221 | Fondazione pistoiese Jorio Vivarelli",
-   "DBUnico.103222 | Museo del ricamo a palazzo Rospigliosi",
-   "DBUnico.103223 | Ecomuseo della Montagna Pistoiese – Museo Diocesano d'Arte Sacra e Polo Didattico",
-   "DBUnico.103227 | Ecomuseo della Montagna Pistoiese – Museo Naturalistico Archeologico dell'Appennino Pistoiese (MuNAP)",
-   "DBUnico.105179 | Ecomuseo della Montagna Pistoiese – Palazzo Achilli",
-   "DBUnico.138297 | Palazzo Vivarelli Colonna",
-   "DBUnico.20199 | Oratorio di San Desiderio",
-   "DBUnico.20428 | Ex Chiesa del Tau",
-   "MiBAC.7151 | Ecomuseo della Montagna Pistoiese - Ghiacciaia della Madonnina",
-   "MiBAC.7152 | Ecomuseo della Montagna Pistoiese − Insediamento Medievale dell’Acquerino",
-   "MiBAC.7155 | Ecomuseo della Montagna Pistoiese − La Via della Castagna e la Via del Carbone"
-  ]
+  "coperti": 26,
+  "mancanti": []
  },
  "Pescia (PT)": {
   "tot": 9,
-  "coperti": 3,
+  "coperti": 8,
   "mancanti": [
-   "DBUnico.103203 | Gipsoteca \"Libero Andreotti\"",
-   "DBUnico.103204 | Museo civico di scienze naturali e archeologia della Valdinievole",
-   "DBUnico.103205 | Museo del bonsai",
-   "DBUnico.103209 | Museo storico etnografico del minatore e cavatore",
-   "DBUnico.105620 | Museo civico di Pescia",
-   "DBUnico.110518 | Pinacoteca nell'ex-Monastero Benedettino di San Michele"
+   "DBUnico.103204 | Museo civico di scienze naturali e archeologia della Valdinievole"
   ]
  },
  "Montecatini Terme (PT)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.105619 | Museo della propositura di S. Pietro Apostolo"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Quarrata (PT)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103225 | Raccolta d'arte sacra della chiesa dei Santi Filippo e Giacomo"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Monsummano Terme (PT)": {
   "tot": 4,
@@ -2039,14 +1444,8 @@
  },
  "Prato (PO)": {
   "tot": 13,
-  "coperti": 8,
-  "mancanti": [
-   "DBUnico.103185 | Galleria di Palazzo Alberti",
-   "DBUnico.103187 | Museo della deportazione",
-   "DBUnico.103189 | Museo di pittura murale",
-   "DBUnico.103969 | Museo della pieve di San Pietro Apostolo",
-   "DBUnico.110137 | Casa Leonetto Tintori"
-  ]
+  "coperti": 13,
+  "mancanti": []
  },
  "Poggio a Caiano (PO)": {
   "tot": 3,
@@ -2055,12 +1454,8 @@
  },
  "Carmignano (PO)": {
   "tot": 4,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.103179 | Museo della vite e del vino di Carmignano",
-   "DBUnico.103180 | Parco museo Quinto Martini",
-   "DBUnico.20076 | Area archeologica di Comeana - Tumuli di Montefortini e Boschetti"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Roma (RM)": {
   "tot": 206,
@@ -2374,19 +1769,13 @@
  },
  "Tarquinia (VT)": {
   "tot": 5,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.105525 | Museo diocesano di Civitavecchia-Tarquinia",
-   "DBUnico.20458 | Ara della Regina. Civita"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Bagnoregio (VT)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.101617 | Associazione storico culturale \"Piero Taruffi\"",
-   "DBUnico.105279 | Museo geologico delle frane di Civita di Bagnoregio"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Caprarola (VT)": {
   "tot": 1,
@@ -2395,25 +1784,18 @@
  },
  "Calcata (VT)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.101621 | Opera bosco - Museo di arte nella natura"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Bolsena (VT)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.105796 | Basilica di Santa Cristina e Catacomba del Santuario Eucaristico",
-   "DBUnico.122745 | Area archeologica di Volsini"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Sutri (VT)": {
   "tot": 4,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.101640 | Museo del patrimonium"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Nepi (VT)": {
   "tot": 1,
@@ -2422,10 +1804,8 @@
  },
  "Tuscania (VT)": {
   "tot": 6,
-  "coperti": 5,
-  "mancanti": [
-   "DBUnico.106132 | Raccolta di Montebello del Maestro Giuseppe Cesetti"
-  ]
+  "coperti": 6,
+  "mancanti": []
  },
  "Montefiascone (VT)": {
   "tot": 1,
@@ -2434,10 +1814,8 @@
  },
  "Acquapendente (VT)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.108177 | Museo della città Civico e Diocesano di Acquapendente"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Canino (VT)": {
   "tot": 3,
@@ -2446,10 +1824,8 @@
  },
  "Civita Castellana (VT)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.106130 | Museo della ceramica “Casimiro Marcantoni”"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Orte (VT)": {
   "tot": 4,
@@ -3058,18 +2434,13 @@
  },
  "Monreale (PA)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.101297 | Civica galleria d'arte \"G. Sciortino\"",
-   "DBUnico.104985 | Museo diocesano di Monreale"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Cefalù (PA)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.106107 | Museo Fra Gianmaria da Tusa"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Geraci Siculo (PA)": {
   "tot": 1,
@@ -3098,17 +2469,9 @@
  },
  "Catania (CT)": {
   "tot": 18,
-  "coperti": 9,
+  "coperti": 17,
   "mancanti": [
-   "DBUnico.101197 | Dipartimento di botanica e orto botanico di Catania",
-   "DBUnico.101200 | Museo del giocattolo di Catania",
-   "DBUnico.101202 | Museo di sculture in pietra lavica \"Valenziano Santangelo\"",
-   "DBUnico.101203 | Museo di zoologia e casa delle farfalle",
-   "DBUnico.101204 | Museo diocesano di Catania",
-   "DBUnico.137568 | Palazzo della Cultura",
-   "DBUnico.153409 | Polo Tattile Multimediale",
-   "MiBAC.7123 | Galleria d'arte  moderna - ex Convento di Santa Chiara Catania",
-   "MiBAC.7124 | Galleria d’Arte Moderna - Ex Convento di Santa Chiara, Catania"
+   "DBUnico.101200 | Museo del giocattolo di Catania"
   ]
  },
  "Nicolosi (CT)": {
@@ -3393,12 +2756,8 @@
  },
  "Alghero (SS)": {
   "tot": 3,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.103443 | Museo \"Sella e Mosca\"",
-   "DBUnico.103444 | Museo diocesano dell'arte sacra",
-   "DBUnico.111714 | Museo del corallo di Alghero"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Ozieri (SS)": {
   "tot": 5,
@@ -4092,18 +3451,8 @@
  },
  "Padova (PD)": {
   "tot": 14,
-  "coperti": 5,
-  "mancanti": [
-   "DBUnico.100915 | Dipartimento Scienze Medico Diagnostiche e Terapie Speciali",
-   "DBUnico.100916 | Museo associazione nazionale Marinai d'italia di Padova",
-   "DBUnico.100918 | Musei civici di Padova",
-   "DBUnico.100930 | Museo diocesano di Padova",
-   "DBUnico.100933 | Museo veneto del giocattolo - onlus",
-   "DBUnico.100934 | Palazzo Zuckermann",
-   "DBUnico.100935 | Loggia e Odeo Cornaro",
-   "DBUnico.105475 | Museo Vincenzo Stefano Breda",
-   "DBUnico.143572 | Palazzo Cavalli"
-  ]
+  "coperti": 14,
+  "mancanti": []
  },
  "Arquà Petrarca (PD)": {
   "tot": 2,
@@ -4122,16 +3471,8 @@
  },
  "Vicenza (VI)": {
   "tot": 14,
-  "coperti": 7,
-  "mancanti": [
-   "DBUnico.101102 | Museo del Risorgimento e della Resistenza di Vicenza",
-   "DBUnico.101106 | Museo naturalistico archeologico di Vicenza",
-   "DBUnico.112116 | Museo della Tradizione Cimbra",
-   "DBUnico.20106 | Strada romana",
-   "DBUnico.20141 | Resti del Foro romano",
-   "DBUnico.20438 | Criptoportico romano di Vicenza",
-   "DBUnico.20740 | Acquedotto romano di Lobia"
-  ]
+  "coperti": 14,
+  "mancanti": []
  },
  "Bassano del Grappa (VI)": {
   "tot": 6,
@@ -4155,13 +3496,8 @@
  },
  "Treviso (TV)": {
   "tot": 4,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.100996 | Museo etnografico provinciale",
-   "DBUnico.105655 | Museo \"D. Grossa e Campagner\"",
-   "DBUnico.132053 | Museo nazionale Collezione Salce sede di San Gaetano",
-   "MiBAC.7120 | Museo nazionale Collezione Salce sede di Santa Margherita"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Oderzo (TV)": {
   "tot": 5,
@@ -4185,11 +3521,8 @@
  },
  "Belluno (BL)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.100858 | Museo civico di Belluno",
-   "DBUnico.100860 | Museo Valentino del Fabbro - Rassegna attrezzi e oggetti del passato"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Pieve di Cadore (BL)": {
   "tot": 3,
@@ -4208,14 +3541,8 @@
  },
  "Trento (TN)": {
   "tot": 10,
-  "coperti": 5,
-  "mancanti": [
-   "DBUnico.100618 | Museo delle palafitte del Lago di Ledro",
-   "DBUnico.100661 | S.A.S.S. - Spazio archeologico sotterraneo SAS",
-   "DBUnico.111834 | Area archeologica Palazzo Lodron",
-   "DBUnico.122062 | Castel Thun",
-   "MiBAC.7158 | Regione Autonoma Trentino-Alto Adige/Südtirol"
-  ]
+  "coperti": 10,
+  "mancanti": []
  },
  "Rovereto (TN)": {
   "tot": 8,
@@ -4279,21 +3606,13 @@
  },
  "Spello (PG)": {
   "tot": 6,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.100745 | Pinacoteca civica di Spello",
-   "DBUnico.108067 | Collezione permanente Emilio Greco",
-   "DBUnico.108084 | Mosaici di Villa S. Anna",
-   "DBUnico.108120 | Teatro comunale Subasio"
-  ]
+  "coperti": 6,
+  "mancanti": []
  },
  "Bevagna (PG)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.100683 | Mosaico delle terme romane",
-   "DBUnico.100684 | Museo civico di Bevagna"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Montefalco (PG)": {
   "tot": 1,
@@ -4302,64 +3621,38 @@
  },
  "Trevi (PG)": {
   "tot": 4,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.108103 | Villa Fabri",
-   "DBUnico.108124 | Teatro Clitunno",
-   "DBUnico.111989 | Palazzo Lucarini"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Norcia (PG)": {
   "tot": 5,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.100722 | Mostra archeologica permanente presso il Criptoportico romano di Porta Ascolana",
-   "DBUnico.100723 | Museo dei mulini e delle marcite",
-   "DBUnico.108078 | Mostra permanente degli antichi mestieri e della civiltà contadina di Norcia",
-   "DBUnico.108116 | Teatro civico di Norcia"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Castiglione del Lago (PG)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.100687 | Circuito museale aperto: Palazzo della Corgna e fortezza medievale"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Deruta (PG)": {
   "tot": 6,
-  "coperti": 4,
-  "mancanti": [
-   "DBUnico.100705 | Museo di fabbrica \"Ubaldo Grazia Maioliche\"",
-   "DBUnico.108087 | Galleria di storia naturale dell’Università degli Studi di Perugia"
-  ]
+  "coperti": 6,
+  "mancanti": []
  },
  "Torgiano (PG)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.108058 | Parco di sculture di Brufa",
-   "DBUnico.108092 | Museo Arte Ceramica Contemporanea (Donazione Nino Caruso e Vaselle d'autore)"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Corciano (PG)": {
   "tot": 6,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.100699 | Museo diocesano diffuso di Pieve del Vescovo",
-   "DBUnico.100700 | Museo della casa contadina di Corciano",
-   "DBUnico.100701 | Museo della Pievania \"Giuseppe Laudati\"",
-   "DBUnico.108082 | Antiquarium di Corciano",
-   "MiBAC.7082 | Necropoli di Fosso Rigo"
-  ]
+  "coperti": 6,
+  "mancanti": []
  },
  "Panicale (PG)": {
   "tot": 5,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.100726 | Museo della Madonna della Sbarra",
-   "DBUnico.100727 | Pinacoteca Mariottini"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Assisi (PG)": {
   "tot": 15,
@@ -5183,38 +4476,20 @@
  },
  "Torino (TO)": {
   "tot": 57,
-  "coperti": 36,
+  "coperti": 51,
   "mancanti": [
-   "DBUnico.102759 | Mostra permanente del giocattolo della tradizione popolare - Centro per la cultura Walter Ferrarotti",
-   "DBUnico.102760 | Museo Faa di Bruno",
    "DBUnico.102763 | Museo della marionetta",
-   "DBUnico.102768 | Museo Don Bosco di storia naturale e apparecchiature scientifiche del Liceo Valsalice",
-   "DBUnico.102770 | Museo Franchetti - Colibri' del Collegio S. Giuseppe",
    "DBUnico.102775 | Museo S. Leonardo Murialdo",
-   "DBUnico.102776 | Museo storico nazionale d'artiglieria",
    "DBUnico.102779 | Raccolta dell'associazione piemontese di mineralogia e paleontologia",
-   "DBUnico.103890 | MIAAO - Museo Internazionale delle Arti Applicate Oggi",
-   "DBUnico.103892 | Museo A come Ambiente",
-   "DBUnico.106254 | Museo di devozione mariana",
-   "DBUnico.106589 | Museo civico di numismatica, etnografia e arti orientali",
    "DBUnico.106599 | Cemed (Centro museo e documentazione storica del Politecnico di Torino)",
-   "DBUnico.106608 | Museo ebraico",
-   "DBUnico.106610 | Palazzo Bricherasio",
    "DBUnico.106620 | Museo storico dei Vigili del Fuoco",
-   "DBUnico.106637 | Palazzo Cavour",
-   "DBUnico.106646 | Museo della scuola e del libro per l'infanzia",
-   "DBUnico.106754 | Museo del carcere Le Nuove",
-   "DBUnico.117275 | Palazzo Cisterna",
-   "MiBAC.7156 | Polo del '900"
+   "DBUnico.106646 | Museo della scuola e del libro per l'infanzia"
   ]
  },
  "Venaria Reale (TO)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102790 | Museo del mare - dell'ANMI (Associazione Nazionale Marinai d'Italia). Gruppo di Venaria Reale",
-   "DBUnico.106653 | Al.Bo."
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Nichelino (TO)": {
   "tot": 1,
@@ -5243,10 +4518,8 @@
  },
  "Ivrea (TO)": {
   "tot": 5,
-  "coperti": 4,
-  "mancanti": [
-   "DBUnico.105836 | Mostra permanente della Cnfraternita di San Nicola"
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Susa (TO)": {
   "tot": 3,
@@ -5255,10 +4528,8 @@
  },
  "Avigliana (TO)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.105026 | Collezioni etnografiche della Scuola media \"Defendente Ferrari\""
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Sant'Ambrogio di Torino (TO)": {
   "tot": 1,
@@ -5272,17 +4543,13 @@
  },
  "Fenestrelle (TO)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102695 | Museo naturalistico di Fenestrelle"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Novalesa (TO)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102712 | Museo di vita montana in Val Cenischia"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Pinerolo (TO)": {
   "tot": 11,
@@ -5416,11 +4683,8 @@
  },
  "Casale Monferrato (AL)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102450 | Museo civico e gipsoteca Bistolfi",
-   "DBUnico.102452 | Museo ebraico di Casale Monferrato"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Cella Monte (AL)": {
   "tot": 1,
@@ -5484,17 +4748,13 @@
  },
  "Canelli (AT)": {
   "tot": 4,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.105581 | Museo della \"Distilleria Bocchino\""
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Nizza Monferrato (AT)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102503 | Centro documentazione aziendale figli di Pinin Pero - Sugar Packets Museum"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Moncalvo (AT)": {
   "tot": 1,
@@ -5548,25 +4808,18 @@
  },
  "Racconigi (CN)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.105825 | Tenuta Berroni",
-   "MiBAC.7306 | Complesso monumentale del Castello e Parco di Racconigi - Uno scrigno per Margherita"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Bra (CN)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102553 | Museo del giocattolo di Bra"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Garessio (CN)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102586 | Museo geo speleologico e pinacoteca civica \"Golia (Eugenio Colmo)\""
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Alba (CN)": {
   "tot": 1,
@@ -5580,10 +4833,8 @@
  },
  "La Morra (CN)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102591 | Museo Ratti dei vini di Alba"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Grinzane Cavour (CN)": {
   "tot": 1,
@@ -5614,18 +4865,13 @@
  },
  "Revello (CN)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102616 | Museo Carlo Denina"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Chiusa di Pesio (CN)": {
   "tot": 4,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.102565 | Museo del parco di Chiusa di Pesio",
-   "DBUnico.106631 | Complesso museale e centro studi G. Avena"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Guarene (CN)": {
   "tot": 1,
@@ -5639,10 +4885,8 @@
  },
  "Pontechianale (CN)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.106677 | Museo del mobile tradizionale dell’Alta Valle Varaita"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Ostana (CN)": {
   "tot": 1,
@@ -5651,19 +4895,15 @@
  },
  "Mondovì (CN)": {
   "tot": 5,
-  "coperti": 2,
+  "coperti": 4,
   "mancanti": [
-   "DBUnico.102599 | Museo etnografico \"Giuseppe Rosso\"",
-   "DBUnico.102600 | Museo storico primo reggimento alpini",
-   "DBUnico.104625 | A.N.A. Mondovì"
+   "DBUnico.102599 | Museo etnografico \"Giuseppe Rosso\""
   ]
  },
  "Vicoforte (CN)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.105585 | Museo storico \"Michele Ghislieri\""
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Manta (CN)": {
   "tot": 1,
@@ -5777,11 +5017,8 @@
  },
  "Domodossola (VB)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.102799 | Musei del collegio Mellerio Rosmini",
-   "DBUnico.111556 | Civico Museo Sempioniano"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Macugnaga (VB)": {
   "tot": 1,
@@ -5795,10 +5032,8 @@
  },
  "Cannero Riviera (VB)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.102795 | Museo civico di Cannero Riviera"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Santa Maria Maggiore (VB)": {
   "tot": 2,
@@ -5847,10 +5082,9 @@
  },
  "Varallo (VC)": {
   "tot": 5,
-  "coperti": 3,
+  "coperti": 4,
   "mancanti": [
-   "DBUnico.102842 | Museo Comola",
-   "DBUnico.106624 | Ecomuseo della Valsesia"
+   "DBUnico.102842 | Museo Comola"
   ]
  },
  "Fobello (VC)": {
@@ -5885,11 +5119,8 @@
  },
  "Aosta (AO)": {
   "tot": 10,
-  "coperti": 8,
-  "mancanti": [
-   "DBUnico.112008 | Museo etnografico \"Un tempo la veillà nella stalla\"",
-   "DBUnico.112036 | Ecomuseo della latteria Turnaria di Treby"
-  ]
+  "coperti": 10,
+  "mancanti": []
  },
  "Fénis (AO)": {
   "tot": 2,
@@ -5898,10 +5129,8 @@
  },
  "Bard (AO)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.112011 | Ecomuseo della castagna  di Bard (Italia)"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Issogne (AO)": {
   "tot": 1,
@@ -5930,10 +5159,8 @@
  },
  "Châtillon (AO)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.100823 | Museo parrocchiale di Chatillon"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Aymavilles (AO)": {
   "tot": 1,
@@ -5942,10 +5169,8 @@
  },
  "Cogne (AO)": {
   "tot": 4,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.112023 | Atelier d’art Et Métiers di Ouvrier Dorino"
-  ]
+  "coperti": 4,
+  "mancanti": []
  },
  "Courmayeur (AO)": {
   "tot": 1,
@@ -5954,10 +5179,8 @@
  },
  "Valtournenche (AO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.100855 | Museo del lavoro di Valtournenche (valle)"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Pont-Saint-Martin (AO)": {
   "tot": 1,
@@ -5971,10 +5194,8 @@
  },
  "Introd (AO)": {
   "tot": 3,
-  "coperti": 2,
-  "mancanti": [
-   "DBUnico.100832 | Museo parrocchiale di arte sacra di Introd"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Donnas (AO)": {
   "tot": 1,
@@ -5988,10 +5209,8 @@
  },
  "Etroubles (AO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.112039 | Museo del tesoro della Parrocchia"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Arnad (AO)": {
   "tot": 1,
@@ -6000,10 +5219,8 @@
  },
  "Nus (AO)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.100840 | Museo parrocchiale di Nus"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Saint-Denis (AO)": {
   "tot": 1,
@@ -6032,10 +5249,8 @@
  },
  "Challand-Saint-Victor (AO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.100819 | Museo parrocchiale di Challand-Saint-Victor"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Valgrisenche (AO)": {
   "tot": 1,
@@ -6044,10 +5259,8 @@
  },
  "La Salle (AO)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.100836 | Museo parrocchiale di La Salle"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Chambave (AO)": {
   "tot": 1,
@@ -6056,11 +5269,8 @@
  },
  "Valpelline (AO)": {
   "tot": 3,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.112075 | Museo della Resistenza di Valpelline (comune)",
-   "DBUnico.112089 | Salone dell’alpinismo"
-  ]
+  "coperti": 3,
+  "mancanti": []
  },
  "Perloz (AO)": {
   "tot": 2,
@@ -6084,10 +5294,8 @@
  },
  "Champdepraz (AO)": {
   "tot": 2,
-  "coperti": 1,
-  "mancanti": [
-   "DBUnico.112015 | Museo parrocchiale di Champdepraz"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Saint-Nicolas (AO)": {
   "tot": 2,
@@ -6111,44 +5319,9 @@
  },
  "Genova (GE)": {
   "tot": 65,
-  "coperti": 29,
+  "coperti": 64,
   "mancanti": [
-   "DBUnico.100353 | Storico permanente della filarmonica sestrese",
-   "DBUnico.100354 | Museo ebraico di Genova",
-   "DBUnico.100363 | Museo civico di storia naturale \"Giacomo Doria\"",
-   "DBUnico.100364 | Museo di etnomedicina Antonio Scarpa",
-   "DBUnico.100365 | Museo garibaldino di Genova",
-   "DBUnico.100367 | Museo di chimica di Genova",
-   "DBUnico.100368 | Museo navale di Pegli",
-   "DBUnico.100371 | Museo nazionale dell'Antartide \"Felice Ippolito\"",
-   "DBUnico.100372 | Museo dei beni culturali cappuccini",
-   "DBUnico.100373 | Palazzo dell'accademia linguistica",
-   "DBUnico.100375 | Museo di fisica \"G. Boato\"",
-   "DBUnico.100376 | Casa Mazzini",
-   "DBUnico.100377 | Villa Luxoro",
-   "DBUnico.100380 | Villa Croce",
-   "DBUnico.100385 | Museo di archeologia ligure",
-   "DBUnico.100386 | Museo di storia e cultura contadina di Genova",
-   "DBUnico.100388 | Porta Siberia (o del molo)",
-   "DBUnico.103934 | Museo gipsoteca Studio Venzano",
-   "DBUnico.103935 | Centro di documentazione per la Storia, l’arte e l’immagine di Genova",
-   "DBUnico.103936 | Museo del Dip.Te.Ris (Dip. Studio territorio e risorse) - Università di Genova",
-   "DBUnico.103938 | Lousiana Jazz Club Museum",
-   "DBUnico.103939 | Museo e orto botanico dell’Università di Genova",
-   "DBUnico.104394 | Grotta dell'archeologia",
-   "DBUnico.105132 | Raccolta ighiniana",
-   "DBUnico.105441 | Azienda ospedaliera universitaria San Martino",
-   "DBUnico.107176 | Villetta di Negro",
-   "DBUnico.107191 | Loggia della Mercanzia o Loggia di Banchi",
-   "DBUnico.107194 | Lavatoi pubblici dei Servi (o del Barabino)",
-   "DBUnico.107196 | Villa imperiale (o Dell’albero d’oro)",
-   "DBUnico.107197 | Edificio agricolo",
-   "DBUnico.107204 | Villetta Serra",
-   "DBUnico.107207 | Museo della storia del Genoa",
-   "DBUnico.107208 | Sinagoga di Genova",
-   "DBUnico.107209 | Museo dell’acqua e del gas",
-   "DBUnico.107238 | Chiesa SS. Annunziata di Portoria o S. Caterina da Genova",
-   "DBUnico.134446 | Abbazia di San Giuliano"
+   "DBUnico.100353 | Storico permanente della filarmonica sestrese"
   ]
  },
  "Campo Ligure (GE)": {
@@ -6253,11 +5426,8 @@
  },
  "Pieve di Teco (IM)": {
   "tot": 5,
-  "coperti": 3,
-  "mancanti": [
-   "DBUnico.105162 | Museo territorio \" I volti dell’Ubagu\"",
-   "DBUnico.107184 | Museo diocesano di arte sacra \"Alta Valle Arroscia\""
-  ]
+  "coperti": 5,
+  "mancanti": []
  },
  "Taggia (IM)": {
   "tot": 2,
@@ -6306,18 +5476,13 @@
  },
  "Ameglia (SP)": {
   "tot": 2,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.20051 | Villa romana di Bocca di Magra",
-   "DBUnico.20217 | Necropoli di Cafaggio"
-  ]
+  "coperti": 2,
+  "mancanti": []
  },
  "Lerici (SP)": {
   "tot": 1,
-  "coperti": 0,
-  "mancanti": [
-   "DBUnico.20510 | Castello di San Terenzo"
-  ]
+  "coperti": 1,
+  "mancanti": []
  },
  "Calice al Cornoviglio (SP)": {
   "tot": 3,
@@ -7419,6 +6584,16 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Pray (BI)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
+ "Ronco Biellese (BI)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
  "Cesiomaggiore (BL)": {
   "tot": 2,
   "coperti": 2,
@@ -7774,6 +6949,11 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Monserrato (CA)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
  "Baranello (CB)": {
   "tot": 1,
   "coperti": 1,
@@ -8015,6 +7195,11 @@
   "mancanti": []
  },
  "Borrello (CH)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
+ "Monteodorisio (CH)": {
   "tot": 1,
   "coperti": 1,
   "mancanti": []
@@ -8324,6 +7509,11 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Arosio (CO)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
  "Castelleone (CR)": {
   "tot": 1,
   "coperti": 1,
@@ -8519,6 +7709,16 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Panettieri (CS)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
+ "Nocara (CS)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
  "Adrano (CT)": {
   "tot": 1,
   "coperti": 1,
@@ -8680,6 +7880,11 @@
   "mancanti": []
  },
  "Montauro (CZ)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
+ "Fossato Serralta (CZ)": {
   "tot": 1,
   "coperti": 1,
   "mancanti": []
@@ -9040,11 +8245,6 @@
   "mancanti": []
  },
  "Riva Ligure (IM)": {
-  "tot": 1,
-  "coperti": 1,
-  "mancanti": []
- },
- "Vallecrosia (IM)": {
   "tot": 1,
   "coperti": 1,
   "mancanti": []
@@ -9505,6 +8705,11 @@
   "mancanti": []
  },
  "Spadafora (ME)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
+ "Scaletta Zanclea (ME)": {
   "tot": 1,
   "coperti": 1,
   "mancanti": []
@@ -10269,6 +9474,11 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Tombolo (PD)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
  "Bussi sul Tirino (PE)": {
   "tot": 1,
   "coperti": 1,
@@ -10445,6 +9655,11 @@
   "mancanti": []
  },
  "Santa Maria a Monte (PI)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
+ "Cascina (PI)": {
   "tot": 1,
   "coperti": 1,
   "mancanti": []
@@ -10844,6 +10059,11 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Cosoleto (RC)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
  "Campagnola Emilia (RE)": {
   "tot": 1,
   "coperti": 1,
@@ -11129,6 +10349,11 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Bergantino (RO)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
  "Agropoli (SA)": {
   "tot": 1,
   "coperti": 1,
@@ -11335,6 +10560,11 @@
   "mancanti": []
  },
  "Solarino (SR)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
+ "Lentini (SR)": {
   "tot": 1,
   "coperti": 1,
   "mancanti": []
@@ -12124,6 +11354,13 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Leini (TO)": {
+  "tot": 3,
+  "coperti": 2,
+  "mancanti": [
+   "DBUnico.105369 | GAVS - Torino Cantiere Aeronautico N.1"
+  ]
+ },
  "Partanna (TP)": {
   "tot": 2,
   "coperti": 2,
@@ -12409,6 +11646,11 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Grimacco (UD)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
  "Arsago Seprio (VA)": {
   "tot": 1,
   "coperti": 1,
@@ -12594,6 +11836,11 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Re (VB)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
  "Campertogno (VC)": {
   "tot": 1,
   "coperti": 1,
@@ -12679,6 +11926,11 @@
   "coperti": 1,
   "mancanti": []
  },
+ "Stra (VE)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
  "Asiago (VI)": {
   "tot": 1,
   "coperti": 1,
@@ -12735,6 +11987,11 @@
   "mancanti": []
  },
  "San Vito di Leguzzano (VI)": {
+  "tot": 1,
+  "coperti": 1,
+  "mancanti": []
+ },
+ "Nove (VI)": {
   "tot": 1,
   "coperti": 1,
   "mancanti": []
