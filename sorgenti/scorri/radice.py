@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Scorri diventa la pagina principale di achplaces.com (Stefano 3/12/2026 20:50: «Scorri deve diventare il sito
-principale e l'altro lo possiamo cancellare o archiviare precauzionalmente»).
+"""Scorri è la pagina principale di achplaces.com (Stefano 3/12/2026 20:50: «Scorri deve diventare il sito
+principale e l'altro lo possiamo cancellare o archiviare precauzionalmente»; 9/12/2026 16:43: «La guida classica la
+devi cancellare definitivamente e devi farlo dopo aver fatto tutto quello che serve su Scorri»).
 
-Non cambia niente nel repository: i programmi di ogni giorno continuano a scrivere index.html (la guida «classica»)
-e scorri/index.html (costruisci.py). Questo programma gira SOLO sulla copia che si pubblica (pubblica.yml, cartella
-_site) e scambia le pagine:
-  - _site/index.html          ← Scorri, con titolo, descrizione, anteprima e contatore delle visite della guida,
-                                 indicizzabile (niente noindex);
-  - _site/classica/index.html ← la guida di prima, archiviata (noindex), uguale a com'era: <base href="/"> perché i suoi
-                                 file restano alla radice; i suoi link interni «#comune» restano dentro /classica/;
+Non cambia niente nel repository: i programmi di ogni giorno continuano a scrivere index.html (la guida «classica», da
+cui Scorri copia le regole dei filtri e la lingua) e scorri/index.html (costruisci.py). Questo programma gira SOLO sulla
+copia che si pubblica (pubblica.yml, cartella _site):
+  - _site/index.html          ← Scorri, con titolo, descrizione, anteprima e contatore delle visite della guida;
+  - la guida classica NON si pubblica più (dal 9/12/2026): _site/classica/index.html e _site/filtri.html (la sua
+    pagina Mappa) rimandano a Scorri con lo stesso ?… e #… (filtri.html alla vista Mappa);
+  - i vecchi /#metodo e /#fonti vanno alle pagine /metodo/ e /fonti/ (sorgenti/pagine_metodo.py);
   - _site/scorri/index.html   ← rimanda alla pagina principale (stesso #comune o #luogo-ID);
   - _site/sw.js e _site/coord.json ← quelli di Scorri (la memoria locale serve tutto il sito).
-Chi arriva in inglese (scelta salvata, ?lang=en, telefono senza italiano) va alla guida classica, che è tradotta;
-così anche i vecchi link #metodo e #fonti. I programmi automatici e i motori di ricerca vedono Scorri.
+L'inglese (?lang=en, scelta salvata, telefono senza italiano) è in Scorri stessa: lo script della lingua della guida
+è copiato da costruisci.py.
 
 Uso: python3 sorgenti/scorri/radice.py _site       Prova: python3 sorgenti/scorri/prova_radice.py
-Per tornare indietro basta togliere la riga che lo chiama in .github/workflows/pubblica.yml.
 """
 import json
 import pathlib
@@ -43,22 +43,18 @@ def testa_guida(guida):
     return "\n".join(pezzi), m.group(0)
 
 
-# Prima di tutto il resto: inglese e vecchi indirizzi della guida → guida classica (stesso ?… e #…).
-SMISTA = """<script>/* radice.py: chi vuole l'inglese e i vecchi #metodo/#fonti vanno alla guida classica (tradotta) */
-(function(){try{var L=null;try{L=localStorage.getItem("lang")}catch(e){}
-var q=location.search.match(/[?&]lang=(it|en)\\b/);if(q){L=q[1];try{localStorage.setItem("lang",L)}catch(e){}}
-if(L!=="it"&&L!=="en"&&(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent||"")))L="it";
-if(L!=="it"&&L!=="en"){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"it"];L="en";
-  for(var i=0;i<ls.length;i++)if(/^it\\b/i.test(ls[i]||"")){L="it";break}}
-var h=location.hash;if(L==="en"||h==="#metodo"||h==="#fonti")location.replace("/classica/"+location.search+h)}catch(e){}})();</script>"""
+# Prima di tutto il resto: i vecchi #metodo/#fonti della guida → le loro pagine (stesso ?…, per la lingua).
+SMISTA = """<script>/* radice.py: i vecchi indirizzi #metodo e #fonti della guida classica vanno alle loro pagine */
+(function(){var h=location.hash;if(h==="#metodo"||h==="#fonti")location.replace("/"+h.slice(1)+"/"+location.search)})();</script>"""
 
-# Nella guida classica: la sua <base href="/"> farebbe uscire i link «#comune» verso la pagina principale.
-RESTA_QUI = """<script>/* radice.py: con <base href="/"> i link e gli indirizzi «#…» restano in /classica/ */
-(function(){var P=location.pathname;function fix(u){return typeof u==="string"&&u.charAt(0)==="#"?P+location.search+u:u}
-["pushState","replaceState"].forEach(function(n){var f=history[n];history[n]=function(s,t,u){return f.call(history,s,t,fix(u))}});
-document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href^='#']");
-  if(!a||e.defaultPrevented||a.target)return;var h=a.getAttribute("href");e.preventDefault();if(h==="#"){return}
-  if(location.hash!==h)location.hash=h.slice(1);else window.dispatchEvent(new HashChangeEvent("hashchange"))},true)})();</script>"""
+# 9/12/2026: la guida classica e la sua pagina Mappa non ci sono più; chi ha un vecchio link arriva a Scorri, nello
+# stesso punto (#comune, #luogo-…, ?lang=…); #metodo e #fonti alle loro pagine; filtri.html alla vista Mappa.
+RIMANDO = """<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<link rel="canonical" href="https://achplaces.com/"><title>Ach's Places</title>
+<script>(function(){var h=location.hash,s=location.search;
+if(h==="#metodo"||h==="#fonti")location.replace("/"+h.slice(1)+"/"+s);else location.replace("/"+s+(h||"__HASH__"))})()</script></head>
+<body><p><a href="/">Ach's Places</a></p></body></html>
+"""
 
 AVANTI = """<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <link rel="canonical" href="https://achplaces.com/"><title>Ach's Places</title>
@@ -88,10 +84,10 @@ def scambia(site):
         raise SystemExit("radice: scorri/index.html non sembra Scorri")
     testa, conta = testa_guida(guida)
 
-    # 1. la guida classica, archiviata
-    cl = guida.replace("<head>", '<head>\n<base href="/">\n<meta name="robots" content="noindex">\n' + RESTA_QUI, 1)
+    # 1. la guida classica non si pubblica più (9/12/2026): i suoi indirizzi rimandano a Scorri
     (site / "classica").mkdir(exist_ok=True)
-    (site / "classica" / "index.html").write_text(cl, encoding="utf-8")
+    (site / "classica" / "index.html").write_text(RIMANDO.replace("__HASH__", ""), encoding="utf-8")
+    (site / "filtri.html").write_text(RIMANDO.replace("__HASH__", "#mappa"), encoding="utf-8")
 
     # 2. Scorri alla radice: testata della guida al posto di quella del prototipo
     n = re.sub(r'<meta name="robots" content="noindex[^"]*">\n?', "", nuovo, count=1)
@@ -110,7 +106,7 @@ def scambia(site):
         for f in (site / "scorri").glob(pref + ".*.json"):
             shutil.copyfile(f, site / f.name)
     scorri.write_text(AVANTI, encoding="utf-8")
-    return n, cl
+    return n
 
 
 if __name__ == "__main__":
@@ -118,4 +114,4 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(2)
     scambia(sys.argv[1])
-    print("radice: Scorri è la pagina principale; la guida di prima è in /classica/")
+    print("radice: Scorri è la pagina principale; la guida classica non si pubblica più (/classica/ e filtri.html rimandano a Scorri)")

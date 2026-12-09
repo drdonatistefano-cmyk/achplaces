@@ -148,6 +148,28 @@ def motore(guida):
     ])
 
 
+def lingua(guida):
+    """9/12/2026 (Stefano: «la guida classica la devi cancellare … Scorri diventa la guida classica»): lo script della
+    lingua della guida (en-boot, scritto da sorgenti/traduci/en_build.py: ?lang=, scelta salvata, lingua del browser; in
+    inglese carica il motore e le traduzioni dei testi per provincia), copiato tale e quale. I file dell'inglese stanno
+    nella cartella principale: qui con «../», che dalla pagina principale del sito porta comunque lì."""
+    m = re.search(r'<script id="en-boot">.*?</script>\s*<style id="en-boot-css">.*?</style>', guida, re.S)
+    if not m:
+        raise SystemExit("costruisci: nell'index.html della guida non trovo lo script della lingua (en-boot)")
+    s = m.group(0)
+    man = re.search(r"window\.ACH_EN_MAN=(\{.*?\});", s)
+    if not man or 's.src="en.' not in s:
+        raise SystemExit("costruisci: lo script della lingua è cambiato (ACH_EN_MAN o il motore en.*.js)")
+    d = json.loads(man.group(1))
+    d = {"ui": "../" + d["ui"], "det": {k: "../" + v for k, v in d["det"].items()}}
+    s = s.replace(man.group(0), "window.ACH_EN_MAN=" + json.dumps(d, separators=(",", ":")) + ";", 1)
+    s = s.replace('s.src="en.', 's.src="../en.', 1)
+    # le frasi di Scorri e delle pagine Metodo/Fonti che il dizionario della guida non ha (sorgenti/scorri/scorri_en.json)
+    piu = json.loads((QUI / "scorri_en.json").read_text(encoding="utf-8"))
+    piu.pop("_nota", None)
+    return "<script>window.ACH_EN_PIU=" + json.dumps(piu, ensure_ascii=False, separators=(",", ":")) + ";</script>\n" + s
+
+
 def main():
     guida = (RADICE / "index.html").read_text(encoding="utf-8")
     modello = (QUI / "modello.html").read_text(encoding="utf-8")
@@ -194,6 +216,7 @@ def main():
     else:
         pre = "".join(f'<link rel="preload" as="fetch" crossorigin href="../{man[k]}">' for k in ("dati", "fotom") if man.get(k))
     uscita = uscita.replace("<head>", "<head>" + pre, 1)
+    uscita = uscita.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + lingua(guida), 1)
     dest.write_text(uscita, encoding="utf-8")
     # 3/12/2026 19:00: le posizioni dei luoghi per la mappa, compatte (4 decimali ≈ 11 m, raggruppate per comune):
     # la fonte è sorgenti/data/coord-luoghi.json, scritta da sorgenti/geolocalizza.py (ramo claude/places-geo)

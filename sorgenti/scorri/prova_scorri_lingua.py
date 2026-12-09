@@ -1,28 +1,45 @@
 #!/usr/bin/env python3
-"""Prova del tondo EN di Scorri (9/12/2026, Stefano: «Non vedo il tasto traduci in inglese nel sito»). Senza rete:
-  1. modello.html e scorri/index.html hanno il tondo EN una volta sola, dopo Dishes, con link relativo «../?lang=en»
-     (sul sito Scorri è la pagina principale e radice.py manda chi chiede l'inglese alla guida tradotta in /classica/;
-     nell'anteprima dei rami porta alla guida tradotta della stessa cartella);
-  2. nella guida tradotta il pulsante IT da /classica/ torna alla pagina principale (en_build.py, index.html, filtri.html);
-  3. radice.py smista ancora ?lang=en verso /classica/.
+"""Prova della lingua di Scorri. Senza rete.
+9/12/2026 14:48 (Stefano: «Non vedo il tasto traduci in inglese nel sito») e 16:43 («La guida classica la devi cancellare
+definitivamente … Scorri diventa la guida classica»): l'inglese sta in Scorri stessa, non più nella guida classica.
+  1. modello.html e scorri/index.html: il tondo EN una volta sola, dopo Dishes, che cambia lingua sulla stessa pagina
+     (?lang=en / ?lang=it), senza lo stile del pulsante della guida;
+  2. scorri/index.html: lo script della lingua della guida (en-boot, con i file inglesi in «../», tutti esistenti) e le
+     frasi di Scorri (ACH_EN_PIU da scorri_en.json, con le espressioni valide);
+  3. il motore (en_motore.js) legge ACH_EN_PIU; nessun pezzo della lingua manda più alla /classica/.
 Uso: python3 sorgenti/scorri/prova_scorri_lingua.py   (esce con 1 se qualcosa non va)
 """
-import os, sys
+import json, os, re, sys
 QUI = os.path.dirname(os.path.abspath(__file__)); CASA = os.path.dirname(os.path.dirname(QUI))
 male = []
-TONDO = '<a class="tondo lingua" id="langbtn" href="../?lang=en"'
+TONDO = '<a class="tondo lingua" id="langbtn" data-noen href="?lang=en"'
 for p in ("sorgenti/scorri/modello.html", "scorri/index.html"):
     t = open(os.path.join(CASA, p), encoding="utf-8").read()
     if t.count(TONDO) != 1: male.append(f"{p}: tondo EN presente {t.count(TONDO)} volte")
     elif t.find("<span>Dishes</span></a>") > t.find(TONDO): male.append(f"{p}: il tondo EN non viene dopo Dishes")
-    if t.count('id="langbtn"') != 1: male.append(f"{p}: id langbtn {t.count('id=\"langbtn\"')} volte")
-RITORNO = 'if(n==="it"&&location.pathname.indexOf("/classica/")===0)u="/";'
-for p in ("sorgenti/traduci/en_build.py", "index.html", "filtri.html"):
-    if open(os.path.join(CASA, p), encoding="utf-8").read().count(RITORNO) != 1:
-        male.append(f"{p}: il pulsante IT della guida tradotta non torna alla pagina principale")
-r = open(os.path.join(QUI, "radice.py"), encoding="utf-8").read()
-if 'if(L==="en"' not in r or 'location.replace("/classica/"' not in r:
-    male.append("radice.py: chi chiede l'inglese non va più alla guida tradotta")
-print(f"prova tondo EN di Scorri: {len(male)} problemi")
-for m in male: print("  -", m)
+    if 'location.pathname+"?lang="+n+location.hash' not in t: male.append(f"{p}: il tondo non cambia lingua sulla stessa pagina")
+    if "a.tondo#langbtn{" not in t: male.append(f"{p}: manca lo stile che protegge il tondo da quello del pulsante della guida")
+s = open(os.path.join(CASA, "scorri/index.html"), encoding="utf-8").read()
+m = re.search(r'window\.ACH_EN_MAN=(\{.*?\});var s=document\.createElement\("script"\);s\.src="\.\./(en\.[0-9a-f]{10}\.js)"', s)
+if not m: male.append("scorri/index.html: manca lo script della lingua della guida con i file in «../»")
+else:
+    d = json.loads(m.group(1)); nomi = [m.group(2), d["ui"]] + list(d["det"].values())
+    manca = [n for n in nomi if not os.path.exists(os.path.join(CASA, n.replace("../", "")))]
+    if manca: male.append(f"scorri/index.html: file inglesi che non esistono: {manca[:3]}")
+    if len(d["det"]) < 100: male.append(f"scorri/index.html: traduzioni di solo {len(d['det'])} province")
+p = re.search(r"window\.ACH_EN_PIU=(\{.*?\});</script>", s)
+if not p: male.append("scorri/index.html: mancano le frasi di Scorri (ACH_EN_PIU)")
+else:
+    piu = json.loads(p.group(1))
+    if len(piu.get("D", {})) < 50: male.append("ACH_EN_PIU: meno di 50 frasi")
+    for e, _ in piu.get("PAT", []):
+        try: re.compile(e)
+        except re.error: male.append(f"ACH_EN_PIU: espressione sbagliata {e}")
+if "W.ACH_EN_PIU" not in open(os.path.join(CASA, "sorgenti/traduci/en_motore.js"), encoding="utf-8").read():
+    male.append("en_motore.js non legge ACH_EN_PIU")
+for f in ("sorgenti/traduci/en_build.py", "index.html", "filtri.html", "scorri/index.html"):
+    b = re.search(r'<script id="en-boot">.*?</script>', open(os.path.join(CASA, f), encoding="utf-8").read(), re.S)
+    if b and "/classica/" in b.group(0): male.append(f"{f}: lo script della lingua parla ancora della /classica/")
+print(f"prova lingua di Scorri: {len(male)} problemi")
+for x in male: print("  -", x)
 sys.exit(1 if male else 0)

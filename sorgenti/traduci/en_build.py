@@ -96,7 +96,7 @@ window.ACH_EN_MAN=__MAN__;var s=document.createElement("script");s.src="__JS__";
 function bottone(){if(document.getElementById("langbtn"))return;var b=document.createElement("button");b.id="langbtn";b.type="button";b.setAttribute("data-noen","");
 b.setAttribute("aria-label",L==="en"?"IT, versione italiana":"EN, English version");b.title=L==="en"?"Italiano":"English";
 b.innerHTML=L==="en"?"<span>IT</span>":"<span>EN</span>";
-b.onclick=function(){var n=L==="en"?"it":"en";try{localStorage.setItem("lang",n);}catch(e){}var u=location.href.replace(/([?&])lang=(it|en)&?/,"$1").replace(/[?&]$/,"");if(n==="it"&&location.pathname.indexOf("/classica/")===0)u="/";location.href=u;if(u===location.href)location.reload();};
+b.onclick=function(){var n=L==="en"?"it":"en";try{localStorage.setItem("lang",n);}catch(e){}var u=location.href.replace(/([?&])lang=(it|en)&?/,"$1").replace(/[?&]$/,"");location.href=u;if(u===location.href)location.reload();};
 var g=document.querySelector(".ach-guide")||document.getElementById("gbtn");
 if(g&&g.id==="gbtn"){g.parentNode.insertBefore(b,g.nextSibling);b.classList.add("lb-map");}else if(g){g.appendChild(b);}else{b.classList.add("lb-float");document.body.appendChild(b);}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bottone);else bottone();
@@ -108,5 +108,29 @@ if("serviceWorker" in navigator&&/(^|\\.)achplaces\\.com$|^localhost$/.test(loca
 #langbtn.lb-float{position:fixed;top:10px;right:10px;z-index:99;background:#fff;color:#222}</style>
 '''
 
+def solo_motore():
+    """9/12/2026: rifà solo il motore (en.<impronta>.js) quando cambia en_motore.js o en_diz.json, senza rileggere le
+    schede e la memoria delle traduzioni; aggiorna il nome nel manifest e nello script della lingua delle pagine.
+    Uso: python3 sorgenti/traduci/en_build.py --solo-motore [cartella del sito]"""
+    M = json.load(open(os.path.join(SITO, 'manifest.json')))
+    vecchio = M['en']['js']
+    diz = json.load(open(os.path.join(QUI, 'en_diz.json')))
+    js = open(os.path.join(QUI, 'en_motore.js')).read().replace('/*DIZ*/{}', json.dumps(diz, ensure_ascii=False, separators=(',', ':')))
+    njs = scrivi('en', js, 'js')
+    M['en']['js'] = njs
+    json.dump(M, open(os.path.join(SITO, 'manifest.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    for pag in ('index.html', 'filtri.html', 'index_art.html'):
+        f = os.path.join(SITO, pag)
+        if os.path.exists(f):
+            h = open(f, encoding='utf-8').read()
+            open(f, 'w', encoding='utf-8').write(h.replace('s.src="' + vecchio + '"', 's.src="' + njs + '"'))
+    print(f'en_build: motore {vecchio} → {njs}')
+
+
 if __name__ == '__main__':
-    main()
+    if '--solo-motore' in sys.argv:
+        sys.argv.remove('--solo-motore')
+        SITO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(QUI)
+        solo_motore()
+    else:
+        main()

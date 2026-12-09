@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Prova di radice.py (Scorri pagina principale, guida di prima in /classica/; Stefano 3/12/2026 20:50).
+"""Prova di radice.py (Scorri pagina principale, Stefano 3/12/2026 20:50; la guida classica non si pubblica più, 9/12/2026).
 
 Fa una copia del sito in una cartella temporanea (i file grandi come collegamenti, mai scritti), ci lancia radice.py
-e apre le pagine in un browser vero: pagina principale, vecchi link «/#comune», inglese, guida classica, /scorri/.
+e apre le pagine in un browser vero: pagina principale, vecchi link «/#comune», inglese in Scorri, vecchi indirizzi della
+guida classica (/classica/, filtri.html, #metodo, #fonti), /scorri/.
 Uso: python3 sorgenti/scorri/prova_radice.py      Esce con 1 se qualcosa non va.
 """
 import asyncio
@@ -30,12 +31,13 @@ def prova(nome, cond, det=""):
 
 def copia_sito():
     d = pathlib.Path(tempfile.mkdtemp(prefix="radice-"))
-    scritti = {"index.html", "sw.js", "coord.json", "classica", "scorri"}
+    scritti = {"index.html", "sw.js", "coord.json", "classica", "scorri", "filtri.html"}
     for x in RADICE.iterdir():
         if x.name.startswith(".") or x.name in ("sorgenti", "README.md") or x.name in scritti:
             continue
         os.symlink(x, d / x.name)
     shutil.copyfile(RADICE / "index.html", d / "index.html")
+    shutil.copyfile(RADICE / "filtri.html", d / "filtri.html")   # radice.py la riscrive: mai un collegamento
     shutil.copytree(RADICE / "scorri", d / "scorri")
     return d
 
@@ -44,7 +46,9 @@ async def main():
     from playwright.async_api import async_playwright
     site = copia_sito()
     try:
-        nuovo, cl = radice.scambia(site)
+        nuovo = radice.scambia(site)
+        cl = (site / "classica" / "index.html").read_text(encoding="utf-8")
+        fi = (site / "filtri.html").read_text(encoding="utf-8")
         testa = nuovo[:nuovo.index("</head>")]
         guida = (RADICE / "index.html").read_text(encoding="utf-8")
         tit = re.search(r"<title>.*?</title>", guida, re.S).group(0)
@@ -54,7 +58,9 @@ async def main():
         nomi = set(re.findall(r"[a-z]+(?:\.[a-z]+)*\.[0-9a-f]{10}\.(?:json|js)", nuovo))
         prova("principale: indica almeno 3 file dei dati, tutti esistenti (controllo della pubblicazione)",
               len(nomi) >= 3 and all((site / n).exists() for n in nomi), str(sorted(nomi)))
-        prova("classica: archiviata, non per Google, file alla radice", '<base href="/">' in cl and 'content="noindex"' in cl and 'id="en-boot"' in cl)
+        prova("classica: non si pubblica più, rimanda a Scorri (non per Google)", 'content="noindex"' in cl and 'location.replace("/"+s+(h||""))' in cl and 'id="en-boot"' not in cl and len(cl) < 2000)
+        prova("filtri.html (Mappa della classica): rimanda alla vista Mappa di Scorri", 'location.replace("/"+s+(h||"#mappa"))' in fi and len(fi) < 2000)
+        prova("principale: inglese dentro Scorri (script della lingua e frasi di Scorri)", 'id="en-boot"' in nuovo and "ACH_EN_PIU" in nuovo and "/classica/" not in testa)
         prova("memoria locale e posizioni alla radice", (site / "sw.js").read_text() == (RADICE / "scorri" / "sw.js").read_text() and (site / "coord.json").exists())
         try:
             radice.scambia(site)
@@ -96,34 +102,32 @@ async def main():
             await pg.wait_for_function("window.SCORRI&&SCORRI.stato&&SCORRI.stato.vista==='luogo'", timeout=90000)
             prova("vecchio link /#bologna-bo: apre Bologna in Scorri", await pg.evaluate("location.pathname") == "/" and not err, str(err[:2]))
             await ctx.close()
-            # /#metodo e /#fonti: pagine della guida classica
-            ctx, pg, err = await pagina("it-IT", "http://prova.locale/#metodo")
-            await pg.wait_for_url("**/classica/#metodo", timeout=30000)
-            prova("vecchio link /#metodo: va alla guida classica", True)
-            await ctx.close()
-            # inglese: guida classica (tradotta). Il browser di prova si dichiara automatico (navigator.webdriver) e per i
+            # /#metodo e /#fonti: le loro pagine (sorgenti/pagine_metodo.py)
+            for h in ("metodo", "fonti"):
+                ctx, pg, err = await pagina("it-IT", f"http://prova.locale/?lang=it#{h}")
+                await pg.wait_for_url(f"**/{h}/?lang=it", timeout=30000)
+                prova(f"vecchio link /#{h}: va alla pagina /{h}/", True)
+                await ctx.close()
+            # inglese: Scorri stessa, tradotta. Il browser di prova si dichiara automatico (navigator.webdriver) e per i
             # programmi automatici vale l'italiano, come per Google: qui l'inglese si chiede con ?lang=en
             ctx, pg, err = await pagina("en-US", "http://prova.locale/?lang=en")
-            await pg.wait_for_url("**/classica/?lang=en", timeout=30000)
-            await pg.wait_for_function("document.documentElement.lang==='en'", timeout=60000)
-            prova("telefono in inglese: va alla guida classica, in inglese", not err, str(err[:2]))
-            await ctx.close()
-            # guida classica in italiano: si apre, e un link «#comune» resta in /classica/
-            ctx, pg, err = await pagina("it-IT", "http://prova.locale/classica/")
-            await pg.wait_for_timeout(6000)
-            # un link «#…» della pagina (es. «Come lavoriamo», #metodo) e il cambio di comune (#bologna-bo) restano qui
-            a = await pg.evaluate("(()=>{const a=[...document.querySelectorAll('a[href^=\"#\"]')].find(x=>x.getAttribute('href').length>1&&x.offsetParent);return a?a.getAttribute('href'):''})()")
-            if a:
-                await pg.click(f"a[href='{a}']:visible")
-                await pg.wait_for_timeout(1200)
-            dove = await pg.evaluate("location.pathname+location.hash")
-            prova("guida classica: si apre senza errori", not err, str(err[:3]))
-            prova("guida classica: un link «#…» della pagina resta in /classica/", bool(a) and dove == "/classica/" + a, f"{a} → {dove}")
-            await pg.evaluate("location.hash='bologna-bo'")
+            await pg.wait_for_function("document.querySelectorAll('.voce').length>0&&document.documentElement.lang==='en'", timeout=90000)
             await pg.wait_for_timeout(2500)
-            prova("guida classica: aprire un comune (#bologna-bo) resta in /classica/", await pg.evaluate("location.pathname") == "/classica/" and not err, str(err[:2]))
-            await pg.evaluate("history.replaceState(null,'','#prova-xx')")
-            prova("guida classica: gli indirizzi «#…» restano in /classica/", await pg.evaluate("location.pathname") == "/classica/")
+            nav = await pg.evaluate("[...document.querySelectorAll('nav.basso button')].map(b=>b.innerText.trim()).join('|')")
+            prova("inglese: resta in Scorri (niente classica), pulsanti in inglese", await pg.evaluate("location.pathname") == "/" and "List" in nav and "Search" in nav and not err, f"{nav} {err[:2]}")
+            prova("inglese: il tondo dice IT", await pg.evaluate("document.querySelector('#langbtn text').textContent") == "IT")
+            await pg.click("#langbtn")
+            await pg.wait_for_function("document.documentElement.lang!=='en'&&document.querySelectorAll('.voce').length>0", timeout=90000)
+            prova("tondo IT: torna all'italiano sulla stessa pagina", await pg.evaluate("location.pathname") == "/" and await pg.evaluate("document.querySelector('#langbtn text').textContent") == "EN")
+            await ctx.close()
+            # vecchi indirizzi della guida classica
+            ctx, pg, err = await pagina("it-IT", "http://prova.locale/classica/#bologna-bo")
+            await pg.wait_for_function("window.SCORRI&&SCORRI.stato&&SCORRI.stato.vista==='luogo'", timeout=90000)
+            prova("/classica/#bologna-bo: rimanda a Scorri e apre Bologna", await pg.evaluate("location.pathname") == "/" and not err, str(err[:2]))
+            await ctx.close()
+            ctx, pg, err = await pagina("it-IT", "http://prova.locale/filtri.html")
+            await pg.wait_for_function("window.SCORRI&&SCORRI.stato&&SCORRI.stato.vista==='mappa'", timeout=90000)
+            prova("filtri.html: rimanda a Scorri, vista Mappa", await pg.evaluate("location.pathname") == "/" and not err, str(err[:2]))
             await ctx.close()
             # il vecchio indirizzo /scorri/ rimanda alla principale, col comune
             ctx, pg, err = await pagina("it-IT", "http://prova.locale/scorri/#bologna-bo")
@@ -134,7 +138,7 @@ async def main():
     finally:
         shutil.rmtree(site, ignore_errors=True)
     ok = sum(1 for e in ESITI if e[0])
-    print(f"prova radice (Scorri pagina principale): {ok} su {len(ESITI)} riuscite")
+    print(f"prova radice (Scorri pagina principale, senza classica): {ok} su {len(ESITI)} riuscite")
     return 0 if ok == len(ESITI) else 1
 
 
