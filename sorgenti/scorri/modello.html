@@ -107,6 +107,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);borde
 #schermo[hidden]{display:none}
 #flusso{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;background:#111}
 #flusso::-webkit-scrollbar{display:none}
+.evqS{position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 74px);right:12px;display:flex;align-items:center;gap:7px;padding:5px 13px 5px 5px;border-radius:999px;background:rgba(20,28,24,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.evqS svg{width:34px;height:34px;flex:none}
 .carta{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:flex-end;color:#fff}
 .sfondo{position:absolute;inset:0;transform:scale(1.12);transition:transform 6s ease-out;background-size:cover;background-position:center}
 .carta.viva .sfondo{transform:scale(1)}
@@ -988,7 +990,7 @@ function carica(){
       G=COSTRUISCI(D.c,D.g,RKALL);
       var L=D.l||{};G.COMUNI.forEach(function(c){c.places.forEach(function(p){var l=L[p.id];if(l){p.hoursUrl=l.orari||"";p.ticketUrl=l.biglietti||"";if(l.off)p.official=l.off}
         if(D.tb&&D.tb[p.id])p.tq=D.tb[p.id];if(D.gb&&D.gb[p.id])p.gy=D.gb[p.id]})});
-      fetch("../eventi-qui.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}}).then(function(j){EVQ=j||{}}).catch(function(){});
+      fetch("../eventi-qui.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}}).then(function(j){EVQ=j||{};evqTutte()}).catch(function(){});
       fetch("/biglietti-partner.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(B){if(!B)return;var I={};
         G.COMUNI.forEach(function(c){c.places.forEach(function(p){(I[p.id]=I[p.id]||[]).push(p)})});
         ["t1","tq","gy"].forEach(function(k){var T=B[k]||{};for(var id in T)if(T[id])(I[id]||[]).forEach(function(p){p[k]=T[id]})})}).catch(function(){});
@@ -1417,7 +1419,18 @@ function carta(p){
    (b?'<a class="tasto" href="'+esc(b)+'" target="_blank" rel="noopener sponsored"><span class="icona">'+IC2.biglietti+"</span><span>Biglietti</span></a>":s?'<a class="tasto" href="'+esc(s)+'" target="_blank" rel="noopener"><span class="icona">'+IC2.sito+"</span><span>Sito</span></a>":"")+
    '</div><div class="barra"><i></i></div>';
   var sk=el.querySelector("canvas.schizzo");if(sk)schizzo(sk);
+  evqCarta(el);
   return el}
+/* 9/12/2026 (Stefano: «il pulsante di Events se ci sono eventi nel luogo che si sta scorrendo», in alto a destra):
+   lo stesso collegamento del pulsante «Eventi qui» della scheda (evqBtn: la sezione con più eventi), sulla slide.
+   EVQ arriva dopo i dati: quando arriva, si aggiunge alle slide già disegnate (evqTutte). */
+function evqCarta(el){var p=el._p,L=p&&EVQ[p.id];if(!L||!L.length||el.querySelector(".evqS"))return;
+  var x=L.slice().sort(function(a,b){return(b[2]+b[3])-(a[2]+a[3])})[0],m=x[2]>=x[3]?"m":(x[4]||"s");
+  var a=document.createElement("a");a.className="evqS";a.href=evqUrl(x,m);a.target="_blank";a.rel="noopener";
+  a.setAttribute("data-goatcounter-click","eventi-qui-slide");a.setAttribute("aria-label","Eventi in questo luogo su Ach's Events");
+  a.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg><span>Eventi qui</span>';
+  el.appendChild(a)}
+function evqTutte(){document.querySelectorAll("section.carta").forEach(evqCarta)}
 /* come arrivare: OpenStreetMap, con il punto del luogo o del comune */
 function strada(p){var q=ptOf(p);return q?"https://www.openstreetmap.org/directions?to="+q[0]+"%2C"+q[1]+"#map=15/"+q[0]+"/"+q[1]:"https://www.openstreetmap.org/search?query="+encodeURIComponent(p.name+" "+p.com)}
 var osserva=new IntersectionObserver(function(v){v.forEach(function(e){e.target.classList.toggle("viva",e.isIntersecting&&e.intersectionRatio>.6)})},{threshold:[.6]});
