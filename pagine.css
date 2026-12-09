@@ -57,3 +57,7 @@ nav.guide a[href="/"]:hover{background:linear-gradient(135deg,#225c45,#2f7a5c);c
 body{padding-bottom:84px}
 }
 footer a{color:var(--soft)}
+
+/* 9/12/2026 21:07 (Stefano: «non si sa come uscire»): ✕ fisso in alto a destra e «‹ Torna alla guida» nella testata */
+.chiudi{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:60;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink);border:1px solid var(--line);font:600 19px/1 var(--sans,system-ui);text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.16)}.chiudi:hover{border-color:var(--acc);color:var(--acc-ink)}
+header.top .w{padding-right:52px}header.top .guide a.torna{border-color:var(--acc);color:var(--acc-ink);background:var(--acc-soft)}

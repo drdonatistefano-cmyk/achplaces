@@ -33,6 +33,11 @@ FT = [("tur", "Turismo, Regione e Province"), ("com", "Siti dei Comuni"), ("mus"
       ("sac", "Diocesi, chiese e santuari"), ("nat", "Parchi e natura"), ("alt", "Altri enti e associazioni"),
       ("sec", "Fonti secondarie")]
 
+# 9/12/2026 21:07 (Stefano: «una volta che sei entrato non si sa come uscire, quindi metti o un indietro o un bottone di
+# chiusura»): ✕ in alto a destra (torna indietro se si arriva dal sito, se no alla guida); stile in pagine.css
+CHIUDI = ('<a class="chiudi" href="/" aria-label="Chiudi e torna alla guida" title="Chiudi e torna alla guida" '
+          'onclick="if(document.referrer.indexOf(location.host)>0&&history.length>1){history.back();return false}">✕</a>')
+
 STILE = """<style>
 .w table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.w th,.w td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .w th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}.tab{overflow-x:auto}
@@ -67,9 +72,9 @@ def testa(titolo, descr, url, boot, conta):
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(titolo)} | Ach\'s Places Guide</title>'
             f'<meta name="description" content="{e(descr)}"><link rel="canonical" href="https://achplaces.com/{url}">'
             f'<link rel="icon" href="/icona-192.png"><link rel="stylesheet" href="../pagine.css">{STILE}\n{conta}</head>\n'
-            '<body><header class="top"><div class="w"><a class="marchio" href="/">Ach\'s Places Guide</a>'
+            '<body>' + CHIUDI + '<header class="top"><div class="w"><a class="marchio" href="/">Ach\'s Places Guide</a>'
             '<nav class="guide ach-guide" aria-label="Le guide di Ach"><a href="https://achevents.com">Eventi</a>'
-            '<a href="https://achdinners.com">Osterie</a><a href="/">Guida</a></nav></div></header><main class="w">\n')
+            '<a href="https://achdinners.com">Osterie</a><a class="torna" href="/">‹ Torna alla guida</a></nav></div></header><main class="w">\n')
 
 
 PIEDE = ('</main><footer><div class="w"><p>Ach\'s Places Guide fa parte delle guide di Ach: <a href="https://achplaces.com">Places</a> · '
