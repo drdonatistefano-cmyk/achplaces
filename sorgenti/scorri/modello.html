@@ -30,6 +30,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);borde
 .marchio i{font-style:normal;color:var(--terra)}
 .zonab{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#fff;background:var(--terra);border-radius:999px;padding:5px 11px;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .guide{margin-left:auto;display:flex;gap:6px;align-items:center}
+.sostband{display:flex;align-items:center;gap:8px;margin:2px 0 10px;padding:8px 12px;border-radius:12px;background:#eef6f1;border:1px solid #cfe3d8;color:#225c45;text-decoration:none;font-size:14px}.sostband b{font-weight:800}.sostband .sostfr{margin-left:auto;font-size:18px;line-height:1}.sostband:hover{background:#e3f0e8}
 .tondo{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mute);font-size:9.5px;font-weight:700}
 /* 9/12/2026 (Stefano: «Non vedo il tasto traduci in inglese nel sito»): EN porta alla guida tradotta (radice.py la smista) */
 .lingua{margin-left:2px}@media (max-width:420px){.lingua span{display:none}.lingua{align-self:flex-start;margin-left:0}.guide{gap:3px}.riga1{gap:5px;padding-left:10px;padding-right:8px}}
@@ -1053,6 +1054,8 @@ function lista(){var l=CUR.filter(function(p){return pass(p)});
   if(S.near)l.sort(function(a,b){return distOf(a,S.near)-distOf(b,S.near)});
   else l.sort(function(a,b){return (a.rk||1e9)-(b.rk||1e9)});return l}
 function nFiltri(){return S.sub.size+S.price.size+S.ideal.size+S.time.size}
+/* 9/12/2026 (Stefano 17:35 «I sostenitori lavorano con noi, mettiamolo un po' più in vista all'inizio»): una riga in cima all'elenco */
+var SOSTENITORI='<a class="sostband" href="https://achplaces.com/sostenitori/"><span class="sostic" aria-hidden="true">🤝</span><span>Lavorano con noi: <b>i Sostenitori</b></span><span class="sostfr" aria-hidden="true">›</span></a>';
 function catSola(){return S.cat.size===1?[].concat(Array.from(S.cat))[0]:""}
 /* ---------- testata ---------- */
 function disegnaSezioni(){
@@ -1752,6 +1755,7 @@ function vistaElenco(l,salvPag){
   var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
   if(!salvPag)h+='<div class="testa-r">'+aggInline()+'</div><div class="testa"><b>'+(gg?gg.list:l).length.toLocaleString("it-IT")+"</b> "+((gg?gg.list:l).length===1?"luogo":"luoghi")+' in <button class="dove" data-dove>'+esc(V0.name)+" ▾</button>"+(k?" · "+esc(FVMM[k].l):"")+(nFiltri()?" · "+nFiltri()+(nFiltri()===1?" filtro":" filtri"):"")+(stato.grp!=="p"?" · per "+NOMI_LV[stato.grp][1].toLowerCase():"")+"</div>";
+  if(!salvPag)h+=SOSTENITORI;
   if(!salvPag)h+=ledeArea();
   if(gg){if(gg.liv!=="p")return vistaGruppi(gg,h);h+=gg.crumb}
   LSCORRI=l;var mostra=Math.min(l.length,stato.tanti);
