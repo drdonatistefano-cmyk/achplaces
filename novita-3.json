@@ -43,11 +43,6 @@
 "giorno": "2026-12-09"
 },
 {
-"u": "https://www.comune.alatri.fr.it/it/sezione/canali-tematici/page/biblioteca-sistema-museale",
-"tipo": "testo",
-"giorno": "2026-12-09"
-},
-{
 "u": "https://www.comune.bricherasio.to.it/en-us/vivere-il-comune/cosa-vedere/home",
 "tipo": "testo",
 "giorno": "2026-12-09"
@@ -473,36 +468,6 @@
 "giorno": "2026-12-09"
 },
 {
-"u": "https://www.valseriana.eu/arte-e-cultura/casa-della-pierina/",
-"tipo": "testo",
-"giorno": "2026-12-09"
-},
-{
-"u": "https://www.valseriana.eu/arte-e-cultura/chiesa-della-madonna-del-pianto-albino/",
-"tipo": "testo",
-"giorno": "2026-12-09"
-},
-{
-"u": "https://www.valseriana.eu/arte-e-cultura/chiesa-di-san-bernardino-ponte-nossa/",
-"tipo": "testo",
-"giorno": "2026-12-09"
-},
-{
-"u": "https://www.valseriana.eu/arte-e-cultura/madonna-degli-alpini-sul-pizzo-guazza-ponte-nossa/",
-"tipo": "testo",
-"giorno": "2026-12-09"
-},
-{
-"u": "https://www.valseriana.eu/arte-e-cultura/maglio-museo/",
-"tipo": "testo",
-"giorno": "2026-12-09"
-},
-{
-"u": "https://www.valseriana.eu/arte-e-cultura/mat-museo-arte-tempo/",
-"tipo": "testo",
-"giorno": "2026-12-09"
-},
-{
 "u": "https://www.valseriana.eu/arte-e-cultura/museo-etnografico-scientifico-minerario/",
 "tipo": "testo",
 "giorno": "2026-12-09"
@@ -615,6 +580,16 @@
 {
 "u": "https://www.veneto.eu/it/node/1047",
 "tipo": "importante",
+"giorno": "2026-12-09"
+},
+{
+"u": "https://www.visitmarostica.eu/it/visitare/itinerari/borgo-medievale-citta-murata-castelli/",
+"tipo": "testo",
+"giorno": "2026-12-09"
+},
+{
+"u": "https://www.wikiarte.com",
+"tipo": "testo",
 "giorno": "2026-12-09"
 }
 ],
@@ -1497,8 +1472,21 @@
 "https://www.turismofvg.it/ville-e-palazzi/palazzo-locatelli",
 "https://www.valseriana.eu/arte-e-cultura/parco-archeologico-e-antiquarium-parra-oppidum-degli-orobi-parre/",
 "https://www.vipiteno.eu/it/Argomenti/Museo_Civico_e_Museo_Multscher",
-"https://www.vipiteno.eu/it/Informazioni_utili/Storia"
+"https://www.vipiteno.eu/it/Informazioni_utili/Storia",
+"https://www.visitmodena.it/it/ponte-del-2-giugno/museiaperti",
+"https://www2.comune.roccadipapa.rm.it/pagina/itinerari"
 ],
-"senza_testo": [],
-"instabili": []
+"senza_testo": [
+"https://www.comune.atella.pz.it/schedaluogo/16",
+"https://www.comune.santacristinaebissone.pv.it/web/vivere-il-comune/la-via-francigena/"
+],
+"instabili": [
+"https://www.comune.alatri.fr.it/it/sezione/canali-tematici/page/biblioteca-sistema-museale",
+"https://www.valseriana.eu/arte-e-cultura/casa-della-pierina/",
+"https://www.valseriana.eu/arte-e-cultura/chiesa-della-madonna-del-pianto-albino/",
+"https://www.valseriana.eu/arte-e-cultura/chiesa-di-san-bernardino-ponte-nossa/",
+"https://www.valseriana.eu/arte-e-cultura/madonna-degli-alpini-sul-pizzo-guazza-ponte-nossa/",
+"https://www.valseriana.eu/arte-e-cultura/maglio-museo/",
+"https://www.valseriana.eu/arte-e-cultura/mat-museo-arte-tempo/"
+]
 }
