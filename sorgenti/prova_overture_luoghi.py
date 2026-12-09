@@ -15,11 +15,12 @@ with tempfile.TemporaryDirectory() as t:
         {"pid": "imola-bo--rocca-sforzesca", "nome": "Rocca sforzesca", "com": "Imola", "prov": "BO", "c": [44.353, 11.714], "r": 8},
         {"pid": "imola-bo--chiesa-di-san-rocco", "nome": "Chiesa di San Rocco", "com": "Imola", "prov": "BO", "c": [44.353, 11.714], "r": 8},
         {"pid": "imola-bo--villa-lontana", "nome": "Villa Lontana", "com": "Imola", "prov": "BO", "c": [44.353, 11.714], "r": 8},
+        {"pid": "carpi-mo--teatro-comunale-di-carpi", "nome": "Teatro comunale di Carpi", "com": "Carpi", "prov": "MO", "c": [44.78, 10.88], "r": 8},
         {"pid": "imola-bo--torre-doppia", "nome": "Torre Doppia", "com": "Imola", "prov": "BO", "c": [44.353, 11.714], "r": 8},
     ]
     (O.DATI / "coord-luoghi.json").write_text(json.dumps({"imola-bo--duomo": [44.35, 11.71, "o"]}))
     righe = [("Rocca Sforzesca di Imola", 44.354, 11.7071, "Imola"), ("Bar San Rocco", 44.352, 11.713, "Imola"),
-             ("Villa Lontana", 45.5, 12.5, "Venezia"), ("Torre Doppia", 44.36, 11.70, "Imola"), ("Torre Doppia", 44.30, 11.75, "Imola")]
+             ("Villa Lontana", 45.5, 12.5, "Venezia"), ("Caffè Teatro Carpi", 44.781, 10.881, "Carpi"), ("Torre Doppia", 44.36, 11.70, "Imola"), ("Torre Doppia", 44.30, 11.75, "Imola")]
     con = duckdb.connect()
     con.execute("CREATE TABLE x (nome VARCHAR, lat DOUBLE, lon DOUBLE, comune VARCHAR)")
     con.executemany("INSERT INTO x VALUES (?, ?, ?, ?)", righe)
@@ -28,6 +29,7 @@ with tempfile.TemporaryDirectory() as t:
     co = json.loads((O.DATI / "coord-luoghi.json").read_text())
     if co.get("imola-bo--rocca-sforzesca") != [44.354, 11.7071, "v"]: D.append("Rocca Sforzesca non abbinata")
     if "imola-bo--chiesa-di-san-rocco" in co: D.append("una chiesa abbinata a un bar")
+    if "carpi-mo--teatro-comunale-di-carpi" in co: D.append("un teatro abbinato a un caffè")
     if "imola-bo--villa-lontana" in co: D.append("posto fuori raggio accettato")
     if "imola-bo--torre-doppia" in co: D.append("due posti con lo stesso nome: ne ha scelto uno")
     if co.get("imola-bo--duomo") != [44.35, 11.71, "o"]: D.append("punto OpenStreetMap toccato")

@@ -61,11 +61,23 @@ def varianti(nome):
     return [x for x in dict.fromkeys(v) if forti(x)]
 
 
-def stesso(nome, altro):
+COMMERCIO = {"bar", "caffe", "cafe", "ristorante", "pizzeria", "trattoria", "osteria", "hotel", "albergo", "residence", "bed",
+             "breakfast", "agriturismo", "pub", "shop", "store", "negozio", "farmacia", "parcheggio", "parking", "consorzio",
+             "immobiliare", "srl", "spa", "snc", "sas", "apartment", "apartments", "appartamento", "camere", "rooms", "b"}
+
+
+def stesso(nome, altro, comune=""):
     """Tutte le parole forti di nome sono in altro, altro ne ha al più una in più; con una sola parola forte deve
-    coincidere anche il tipo (Chiesa di San Rocco ≠ Bar San Rocco)."""
-    f1, f2, p2 = set(forti(nome)), set(forti(altro)), set(parole(altro))
+    coincidere anche il tipo (Chiesa di San Rocco ≠ Bar San Rocco). Un bar, un albergo, un parcheggio non sono il luogo
+    (Teatro comunale di Carpi ≠ Caffè Teatro Carpi); se la sola parola forte è il nome del comune, il nome deve essere
+    uguale."""
+    p1, p2 = set(parole(nome)), set(parole(altro))
+    if (p2 & COMMERCIO) - p1:
+        return False
+    f1, f2 = set(forti(nome)), set(forti(altro))
     if not f1 or not f1 <= p2 or len(f2 - f1) > 1:
+        return False
+    if comune and not (f1 - set(forti(comune))) and norm(nome) != norm(altro):
         return False
     if len(f1) == 1:
         t1 = set(parole(nome)) & TIPI
@@ -141,7 +153,7 @@ def abbina(src):
             fw = forti(v)
             raro = min(fw, key=lambda x: len(ind.get(x, ())) or 10 ** 9)   # la parola forte più rara: pochi candidati
             cand = set(ind.get(raro, ())) if all(ind.get(x) for x in fw) else set()
-            buoni = [o for o in cand if stesso(v, o[0]) and km((o[1], o[2]), p["c"]) <= p["r"]]
+            buoni = [o for o in cand if stesso(v, o[0], p["com"]) and km((o[1], o[2]), p["c"]) <= p["r"]]
             if buoni and all(km((a[1], a[2]), (buoni[0][1], buoni[0][2])) < 0.35 for a in buoni):
                 q = buoni[0]
                 break
