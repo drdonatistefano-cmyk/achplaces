@@ -146,6 +146,11 @@ def abbina(src):
                 for w in fw:
                     ind[w].append(o)
     co = json.loads((DATI / "coord-luoghi.json").read_text())
+    pc = DATI / "punti-cercati.json"     # 9/12/2026: i punti di Cerca mappa (lettera «m») restano anche ripartendo da main
+    if pc.exists():
+        for pid, v in json.loads(pc.read_text()).items():
+            if v.get("lat") and (co.get(pid) or [0, 0, ""])[2] not in ("o", "w", "n"):
+                co[pid] = [round(v["lat"], 5), round(v["lon"], 5), "m"]
     conti, per_prov, esempi = Counter(), defaultdict(Counter), []
     for p in L:
         q = None

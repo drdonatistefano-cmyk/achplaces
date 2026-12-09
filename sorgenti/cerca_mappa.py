@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Cerca mappa per Places (9/12/2026, Stefano 20:46 e 21:02: «tutti i luoghi sulla mappa … crea uno strumento per cercare
+agevolmente sulla mappa»; deroga alla REGOLA 1: indirizzo e punto di un luogo sono del luogo, nella fonte solo l'indirizzo).
+
+Lo stesso strumento di Events (eventi-bologna/scripts/cerca_mappa.py): per i luoghi ancora senza punto preciso (né «o», «w»,
+«n», «v») apre la ricerca della mappa in un browser vero, con calma, e legge nome, indirizzo e punto. Tiene il punto solo se il
+nome è lo stesso (stesso() di overture_luoghi.py, le regole severe dei punti di Places) e il punto è dentro il raggio del comune.
+
+Uscita: sorgenti/data/punti-cercati.json (anche i «visto ma scartato», per rivederli senza rete) e coord-luoghi.json con la
+lettera «m». Uso: python3 sorgenti/cerca_mappa.py [--minuti M] [--max N]
+"""
+import datetime, json, re, sys, time, urllib.parse
+from pathlib import Path
+
+QUI = Path(__file__).resolve().parent
+DATI = QUI / "data"
+sys.path.insert(0, str(QUI))
+import overture_luoghi as O
+
+OUT = DATI / "punti-cercati.json"
+RE_PUNTO = re.compile(r"!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)")
+
+
+def leggi_scheda(pg):
+    m = RE_PUNTO.search(pg.url)
+    if not m or "/place/" not in pg.url:
+        return None
+    try:
+        nome = pg.locator("h1").first.inner_text(timeout=3000).strip()
+    except Exception:  # noqa: BLE001
+        nome = ""
+    try:
+        b = pg.locator('button[data-item-id="address"]').first
+        ind = re.sub(r"^(Indirizzo|Address)\s*:\s*", "", (b.get_attribute("aria-label", timeout=3000) or "").strip())
+    except Exception:  # noqa: BLE001
+        ind = ""
+    if nome.lower() in ("risultati", "results"):
+        return None
+    return {"lat": round(float(m.group(1)), 6), "lon": round(float(m.group(2)), 6), "nome": nome, "indirizzo": ind}
+
+
+def cerca(pg, nome, comune):
+    pg.goto("https://www.google.com/maps/search/" + urllib.parse.quote(f"{nome}, {comune}") + "?hl=it", timeout=45000)
+    for testo in ("Rifiuta tutto", "Reject all", "Accetta tutto", "Accept all"):
+        try:
+            b = pg.get_by_role("button", name=testo)
+            if b.count():
+                b.first.click(timeout=3000)
+                pg.wait_for_timeout(1500)
+                break
+        except Exception:  # noqa: BLE001
+            pass
+    for _ in range(12):
+        pg.wait_for_timeout(700)
+        if RE_PUNTO.search(pg.url):
+            break
+    r = leggi_scheda(pg)
+    if r:
+        return r
+    try:
+        a = pg.locator('a[href*="/maps/place/"]').first
+        if a.count():
+            a.click(timeout=5000)
+            for _ in range(14):
+                pg.wait_for_timeout(700)
+                r = leggi_scheda(pg)
+                if r:
+                    return r
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def giusto(p, r):
+    if not r or O.km((r["lat"], r["lon"]), p["c"]) > p["r"]:
+        return False
+    return any(O.stesso(v, r["nome"], p["com"]) or O.stesso(v, re.split(r"\s+[|–—-]\s+|\s*·\s*", r["nome"])[0], p["com"])
+               for v in O.varianti(p["nome"]))
+
+
+def main(argv):
+    from playwright.sync_api import sync_playwright
+    minuti = float(argv[argv.index("--minuti") + 1]) if "--minuti" in argv else 100
+    mx = int(argv[argv.index("--max") + 1]) if "--max" in argv else 10 ** 6
+    fatti = json.loads(OUT.read_text()) if OUT.exists() else {}
+    co = json.loads((DATI / "coord-luoghi.json").read_text())
+    oggi = datetime.date.today()
+    lista = []
+    for p in O.da_fare():
+        f = fatti.get(p["pid"])
+        if f and (oggi - datetime.date.fromisoformat(f["quando"])).days < 30:
+            continue
+        lista.append(p)
+    lista = lista[:mx]
+    print("da cercare:", len(lista), flush=True)
+    t0, si, no = time.time(), 0, 0
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_context(locale="it-IT", viewport={"width": 1280, "height": 900}).new_page()
+        for n, p in enumerate(lista):
+            if time.time() - t0 > minuti * 60:
+                print("tempo finito", flush=True)
+                break
+            try:
+                r = cerca(pg, p["nome"], p["com"])
+            except Exception as ex:  # noqa: BLE001
+                print("errore", p["pid"], str(ex)[:80], flush=True)
+                r = None
+            if giusto(p, r):
+                fatti[p["pid"]] = {**r, "quando": oggi.isoformat()}
+                co[p["pid"]] = [round(r["lat"], 5), round(r["lon"], 5), "m"]
+                si += 1
+            else:
+                fatti[p["pid"]] = {"quando": oggi.isoformat(), "visto": (r or {}).get("nome", ""),
+                                   "scartato": [r["lat"], r["lon"], r.get("indirizzo", "")] if r else None}
+                no += 1
+            if n % 25 == 24:
+                OUT.write_text(json.dumps(dict(sorted(fatti.items())), ensure_ascii=False, indent=0))
+                (DATI / "coord-luoghi.json").write_text(json.dumps(dict(sorted(co.items())), ensure_ascii=False, separators=(",", ":")))
+                print(f"{n + 1}/{len(lista)}: {si} trovati, {no} no", flush=True)
+            time.sleep(2.5)
+        b.close()
+    OUT.write_text(json.dumps(dict(sorted(fatti.items())), ensure_ascii=False, indent=0))
+    (DATI / "coord-luoghi.json").write_text(json.dumps(dict(sorted(co.items())), ensure_ascii=False, separators=(",", ":")))
+    print(f"fine: {si} trovati, {no} non trovati o diversi", flush=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
