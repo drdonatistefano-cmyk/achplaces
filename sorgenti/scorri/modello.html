@@ -30,7 +30,13 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);borde
 .marchio i{font-style:normal;color:var(--terra)}
 .zonab{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#fff;background:var(--terra);border-radius:999px;padding:5px 11px;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .guide{margin-left:auto;display:flex;gap:6px;align-items:center}
-.sostband{display:flex;align-items:center;gap:8px;margin:2px 0 10px;padding:8px 12px;border-radius:12px;background:#eef6f1;border:1px solid #cfe3d8;color:#225c45;text-decoration:none;font-size:14px}.sostband b{font-weight:800}.sostband .sostfr{margin-left:auto;font-size:18px;line-height:1}.sostband:hover{background:#e3f0e8}
+/* stile Airbnb, come «Collaborano con noi» di Events: una scheda bianca larga, icona tonda a sinistra, titolo e una riga di spiegazione, freccia a destra */
+.collabA{display:flex;align-items:center;gap:12px;margin:8px 4px 6px;padding:12px 14px;background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.08);text-decoration:none;color:var(--ink);grid-column:1/-1}
+.collabA .cIco{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:20px}
+.collabA .cTxt{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.collabA .cTxt b{font-size:15px;font-weight:700}.collabA .cTxt small{font-size:12.5px;color:var(--mute)}
+.collabA .cVai{font-size:22px;color:var(--mute)}
+.collabA:active{transform:scale(.98)}
 .tondo{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mute);font-size:9.5px;font-weight:700}
 /* 9/12/2026 (Stefano: «Non vedo il tasto traduci in inglese nel sito»): EN porta alla guida tradotta (radice.py la smista) */
 .lingua{margin-left:2px}@media (max-width:420px){.lingua span{display:none}.lingua{align-self:flex-start;margin-left:0}.guide{gap:3px}.riga1{gap:5px;padding-left:10px;padding-right:8px}}
@@ -1055,7 +1061,7 @@ function lista(){var l=CUR.filter(function(p){return pass(p)});
   else l.sort(function(a,b){return (a.rk||1e9)-(b.rk||1e9)});return l}
 function nFiltri(){return S.sub.size+S.price.size+S.ideal.size+S.time.size}
 /* 9/12/2026 (Stefano 17:35 «I sostenitori lavorano con noi, mettiamolo un po' più in vista all'inizio»): una riga in cima all'elenco */
-var SOSTENITORI='<a class="sostband" href="https://achplaces.com/sostenitori/"><span class="sostic" aria-hidden="true">🤝</span><span>Lavorano con noi: <b>i Sostenitori</b></span><span class="sostfr" aria-hidden="true">›</span></a>';
+var SOSTENITORI='<a class="collabA" href="https://achplaces.com/sostenitori/"><span class="cIco" aria-hidden="true">🤝</span><span class="cTxt"><b>I nostri Sostenitori</b><small>Enti, strutture e amici che lavorano con noi</small></span><span class="cVai" aria-hidden="true">›</span></a>';/* 18:04 «usano la modalità Airbnb che è usato in Events»: la stessa scheda di «Collaborano con noi» di Events (?collab=airbnb) */
 function catSola(){return S.cat.size===1?[].concat(Array.from(S.cat))[0]:""}
 /* ---------- testata ---------- */
 function disegnaSezioni(){
