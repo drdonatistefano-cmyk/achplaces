@@ -1,9 +1,9 @@
 {
- "quando": "2026-12-09 19:53",
+ "quando": "2026-12-09 19:59",
  "cercati": 6411,
  "conti": {
-  "resta": 5594,
-  "v": 817
+  "resta": 5605,
+  "v": 806
  },
  "per_provincia": {
   "AG": {
@@ -42,8 +42,8 @@
    "v": 14
   },
   "BA": {
-   "resta": 38,
-   "v": 9
+   "resta": 39,
+   "v": 8
   },
   "BG": {
    "resta": 73,
@@ -62,28 +62,28 @@
    "v": 3
   },
   "BO": {
-   "resta": 56,
-   "v": 15
+   "resta": 57,
+   "v": 14
   },
   "BR": {
    "resta": 28,
    "v": 6
   },
   "BS": {
-   "resta": 93,
-   "v": 14
+   "resta": 92,
+   "v": 15
   },
   "BT": {
    "resta": 21,
    "v": 2
   },
   "BZ": {
-   "v": 4,
-   "resta": 122
+   "v": 3,
+   "resta": 123
   },
   "CA": {
-   "v": 6,
-   "resta": 14
+   "v": 5,
+   "resta": 15
   },
   "CB": {
    "resta": 43,
@@ -114,8 +114,8 @@
    "v": 5
   },
   "CS": {
-   "resta": 117,
-   "v": 11
+   "resta": 118,
+   "v": 10
   },
   "CT": {
    "resta": 44,
@@ -130,8 +130,8 @@
    "v": 1
   },
   "FC": {
-   "resta": 52,
-   "v": 11
+   "resta": 54,
+   "v": 9
   },
   "FE": {
    "resta": 32,
@@ -142,8 +142,8 @@
    "v": 14
   },
   "FI": {
-   "resta": 45,
-   "v": 24
+   "resta": 46,
+   "v": 23
   },
   "FM": {
    "resta": 54,
@@ -166,8 +166,8 @@
    "resta": 52
   },
   "IM": {
-   "resta": 68,
-   "v": 5
+   "resta": 69,
+   "v": 4
   },
   "IS": {
    "resta": 29,
@@ -213,16 +213,16 @@
    "v": 5
   },
   "MI": {
-   "resta": 28,
-   "v": 7
+   "resta": 29,
+   "v": 6
   },
   "MN": {
    "v": 11,
    "resta": 50
   },
   "MO": {
-   "v": 8,
-   "resta": 58
+   "v": 7,
+   "resta": 59
   },
   "MS": {
    "resta": 21,
@@ -264,12 +264,12 @@
    "resta": 24
   },
   "PG": {
-   "resta": 138,
-   "v": 23
+   "resta": 139,
+   "v": 22
   },
   "PI": {
-   "resta": 48,
-   "v": 11
+   "resta": 49,
+   "v": 10
   },
   "PN": {
    "resta": 49,
@@ -374,12 +374,12 @@
    "resta": 105
   },
   "TO": {
-   "resta": 171,
-   "v": 19
+   "resta": 170,
+   "v": 20
   },
   "TP": {
-   "resta": 18,
-   "v": 5
+   "resta": 17,
+   "v": 6
   },
   "TR": {
    "resta": 69,
@@ -390,8 +390,8 @@
    "v": 1
   },
   "TV": {
-   "v": 11,
-   "resta": 35
+   "v": 10,
+   "resta": 36
   },
   "UD": {
    "resta": 87,
@@ -456,12 +456,6 @@
    "Fontanelice"
   ],
   [
-   "mordano-bo--teatro-comunale-di-mordano",
-   "Teatro comunale di Mordano",
-   "Teatro Stabile Di Mordano",
-   "MORDANO"
-  ],
-  [
    "budrio-bo--pinacoteca-domenico-inzaghi",
    "Pinacoteca Domenico Inzaghi",
    "Pinacoteca Domenico Inzaghi",
@@ -506,7 +500,7 @@
   [
    "casalecchio-di-reno-bo--teatro-comunale-laura-betti",
    "Teatro comunale Laura Betti",
-   "Laura Betti Teatro Comunale",
+   "Teatro Laura Betti",
    "Casalecchio di Reno"
   ],
   [
@@ -648,22 +642,10 @@
    "CESENA"
   ],
   [
-   "cesenatico-fc--teatro-comunale-di-cesenatico",
-   "Teatro Comunale di Cesenatico",
-   "Teatro Cesenatico",
-   "CESENATICO"
-  ],
-  [
    "bertinoro-fc--piazza-della-liberta-e-colonna-delle-ane",
    "Piazza della Libertà e Colonna delle anella",
    "Piazza della Libertà",
    "Bertinoro"
-  ],
-  [
-   "predappio-fc--teatro-comunale-di-predappio",
-   "Teatro comunale di Predappio",
-   "Teatro Comunale Predappio",
-   "Predappio"
   ],
   [
    "longiano-fc--museo-di-arte-sacra-di-longiano",
@@ -674,7 +656,7 @@
   [
    "sogliano-al-rubicone-fc--museo-agostino-venanzio-reali",
    "Museo Agostino Venanzio Reali",
-   "Biblioteca Comunale Agostino Venanzio Reali",
+   "Museo Agostino Venanzio Reali",
    "Sogliano al Rubicone"
   ],
   [
@@ -792,12 +774,6 @@
    "SASSUOLO"
   ],
   [
-   "carpi-mo--teatro-comunale-di-carpi",
-   "Teatro comunale di Carpi",
-   "Caffè Teatro Carpi",
-   "Carpi"
-  ],
-  [
    "canossa-re--museo-del-tibet-casa-del-tibet",
    "Museo del Tibet - Casa del Tibet",
    "Casa Del Tibet",
@@ -890,8 +866,8 @@
   [
    "firenze-fi--parco-di-villa-il-ventaglio",
    "Parco di Villa Il Ventaglio",
-   "Villa Il Ventaglio",
-   "Florence"
+   "Vialetti nel Parco di Villa Ventaglio",
+   "Firenze"
   ],
   [
    "vinci-fi--casa-natale-di-leonardo-ad-anchiano",
@@ -928,12 +904,6 @@
    "Casa del Pontormo",
    "Casa Natale Del Pontormo",
    "Empoli"
-  ],
-  [
-   "montelupo-fiorentino-fi--museo-archeologico-di-montelupo",
-   "Museo Archeologico di Montelupo",
-   "Museo Archeologico di Montelupo Fiorentino",
-   "Montelupo Fiorentino"
   ],
   [
    "castelfiorentino-fi--cambio-centro-culturale",
@@ -1274,8 +1244,8 @@
   [
    "san-miniato-pi--museo-del-conservatorio-di-santa-chiara",
    "Museo del Conservatorio di Santa Chiara",
-   "Fondazione Conservatorio Santa Chiara",
-   "San Miniato"
+   "Conservatorio Santa Chiara Accommodation",
+   "SAN MINIATO"
   ],
   [
    "san-miniato-pi--museo-della-scrittura",
@@ -1472,7 +1442,7 @@
   [
    "roma-rm--museo-del-teatro-argentina",
    "Museo del Teatro Argentina",
-   "Teatro Argentina - Teatro Di Roma",
+   "Relais Teatro Argentina",
    "ROMA"
   ],
   [
@@ -1748,8 +1718,8 @@
   [
    "napoli-na--via-chiaia-e-via-dei-mille",
    "Via Chiaia e Via dei Mille",
-   "Alina Via Chiaia",
-   "Napoli"
+   "Via Chiaia",
+   "NAPLES"
   ],
   [
    "napoli-na--mercato-della-pignasecca",
@@ -1808,14 +1778,14 @@
   [
    "capri-na--la-piazzetta-e-il-centro-di-capri",
    "La Piazzetta e il centro di Capri",
-   "BGA Capri in Piazzetta",
+   "Piazzetta Suite Capri",
    "Capri"
   ],
   [
    "sorrento-na--marina-di-puolo",
    "Marina di Puolo",
-   "Consorzio Marina di Puolo",
-   "Meta"
+   "Marina Di Puolo - Sorrento",
+   "Massa Lubrense"
   ],
   [
    "vico-equense-na--spiaggia-della-tartaruga",
@@ -1888,12 +1858,6 @@
    "Borgo murattiano",
    "Borgo Murattiano | Bari",
    "Bari"
-  ],
-  [
-   "alberobello-ba--rione-monti",
-   "Rione Monti",
-   "Bar Rione Monti",
-   "Alberobello"
   ],
   [
    "alberobello-ba--museo-del-territorio-casa-pezzolla",
@@ -2208,6 +2172,12 @@
    "Erice"
   ],
   [
+   "marsala-tp--isola-di-mozia-e-museo-whitaker",
+   "Isola di Mozia e Museo Whitaker",
+   "Isola di Mozia",
+   "Marsala"
+  ],
+  [
    "marsala-tp--duomo-e-piazza-della-repubblica",
    "Duomo e Piazza della Repubblica",
    "Piazza della Repubblica",
@@ -2230,6 +2200,36 @@
    "Museo civico selinuntino",
    "Museo Civico Selinuntino",
    "Castelvetrano"
+  ],
+  [
+   "cagliari-ca--bastione-di-santa-croce",
+   "Bastione di Santa Croce",
+   "Bastione Santa Croce",
+   "Cagliari"
+  ],
+  [
+   "cagliari-ca--quartiere-marina",
+   "Quartiere Marina",
+   "Quartiere Marina",
+   "Cagliari"
+  ],
+  [
+   "cagliari-ca--mercato-di-san-benedetto",
+   "Mercato di San Benedetto",
+   "Mercato di San Benedetto",
+   "Cagliari"
+  ],
+  [
+   "cagliari-ca--museo-del-beato-nicola-da-gesturi",
+   "Museo del Beato Nicola da Gesturi",
+   "Beato Nicola da Gesturi. Sito della Vicepostulazione",
+   "Cagliari"
+  ],
+  [
+   "alghero-ss--museo-del-corallo",
+   "Museo del Corallo",
+   "Museo del Corallo di Alghero",
+   "Alghero"
   ]
  ]
 }
