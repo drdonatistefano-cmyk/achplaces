@@ -1,4 +1,9 @@
 {
+"abbadia-san-salvatore-si--abbazia-di-san-salvatore-e-cripta": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "alto-reno-terme-bo--parco-del-castagno-di-granaglione": {
 "quando": "2026-12-09",
 "visto": "Castagneto Didattico Sperimentale di Granaglione",
@@ -8,6 +13,22 @@
 "Strada Comunale Rio Maggiore Varano, 1-2, 40046 Alto Reno Terme BO, Italia"
 ]
 },
+"anghiari-ar--borghetto-e-campano": {
+"quando": "2026-12-09",
+"visto": "Castello di Galbino",
+"scartato": [
+43.544277,
+12.013165,
+"52031 Anghiari AR, Italia"
+]
+},
+"anghiari-ar--museo-della-misericordia": {
+"lat": 43.540958,
+"lon": 12.057439,
+"nome": "Museo della Confraternita di Misericordia",
+"indirizzo": "Via Francesco Nenci, n.° 13, 52031 Anghiari AR, Italia",
+"quando": "2026-12-09"
+},
 "anzola-dell-emilia-bo--terramara-e-museo-archeologico-ambiental": {
 "quando": "2026-12-09",
 "visto": "Museo Archeologico Ambientale",
@@ -16,6 +37,32 @@
 11.194315,
 "Via Emilia, 87, 40011 Anzola dell'Emilia BO, Italia"
 ]
+},
+"arezzo-ar--fiera-antiquaria-di-arezzo": {
+"lat": 43.464626,
+"lon": 11.882617,
+"nome": "Fiera Antiquaria Arezzo",
+"indirizzo": "Via Giorgio Vasari, 13, 52100 Arezzo AR, Italia",
+"quando": "2026-12-09"
+},
+"arezzo-ar--giostra-del-saracino-in-piazza-grande": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"arezzo-ar--museo-unoaerre": {
+"quando": "2026-12-09",
+"visto": "Unoaerre Industries Spa - produzione fedi nuziali, gioielli, oreficeria",
+"scartato": [
+43.426958,
+11.827692,
+"Loc, S. Zeno Str. E, 52100 Arezzo AR, Italia"
+]
+},
+"arezzo-ar--torre-faggiolana-e-case-torri-di-piazza-": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "argenta-fe--santuario-della-beata-vergine-della-cell": {
 "quando": "2026-12-09",
@@ -297,6 +344,31 @@
 "visto": "",
 "scartato": null
 },
+"buonconvento-si--oratorio-e-museo-della-misericordia": {
+"quando": "2026-12-09",
+"visto": "Misericordia Di Buonconvento",
+"scartato": [
+43.135391,
+11.482853,
+"Via Vittorio Tassi, 53022 Buonconvento SI, Italia"
+]
+},
+"campi-bisenzio-fi--museo-antonio-manzi": {
+"lat": 43.819545,
+"lon": 11.137699,
+"nome": "Museo Antonio Manzi",
+"indirizzo": "50013 Campi Bisenzio FI, Italia",
+"quando": "2026-12-09"
+},
+"campi-bisenzio-fi--museo-d-arte-sacra-di-san-donnino": {
+"quando": "2026-12-09",
+"visto": "Museo Vicariale della pieve di San Martino a Gangalandi",
+"scartato": [
+43.769384,
+11.098108,
+"Via Leon Battista Alberti, 41, 50055 Lastra a Signa FI, Italia"
+]
+},
 "carpi-mo--teatro-comunale-di-carpi": {
 "quando": "2026-12-09",
 "visto": "Teatro comunale",
@@ -329,6 +401,29 @@
 44.230862,
 11.623937,
 "Via del Corso, 6, 48032 Casola Valsenio RA, Italia"
+]
+},
+"casole-d-elsa-si--parco-selva-di-sogno": {
+"quando": "2026-12-09",
+"visto": "Selva di Sogno",
+"scartato": [
+43.253751,
+11.127994,
+"Podere S. Giorgio, 16, 53031 Casole d'Elsa SI, Italia"
+]
+},
+"casole-d-elsa-si--rocca-di-casole-e-galleria-arte-viva": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"casole-d-elsa-si--tumulo-etrusco-di-mucellena": {
+"quando": "2026-12-09",
+"visto": "Tumulo di Mucellena",
+"scartato": [
+43.334339,
+11.187148,
+"85MP+PV, 53031 Casole d'Elsa SI, Italia"
 ]
 },
 "castel-bolognese-ra--centro-storico-di-fondazione-bolognese": {
@@ -497,6 +592,24 @@
 "Via 24 Maggio, 108/2, 42021 Barco di Bibbiano RE, Italia"
 ]
 },
+"castelnuovo-berardenga-si--certosa-di-pontignano": {
+"quando": "2026-12-09",
+"visto": "Certosa di Pontignano",
+"scartato": [
+43.369294,
+11.359603,
+"Località Pontignano, 5, 53019 Pontignano SI, Italia"
+]
+},
+"castelnuovo-berardenga-si--chianti-sculpture-park": {
+"quando": "2026-12-09",
+"visto": "Parco Sculture del Chianti",
+"scartato": [
+43.393541,
+11.381235,
+"SP 9 di Pievasciata, 48, 53019 Castelnuovo Berardenga SI, Italia"
+]
+},
 "castelvetro-di-modena-mo--mus-a-museo-dell-assurdo": {
 "quando": "2026-12-09",
 "visto": "Musa - Museo Dell'assurdo",
@@ -513,6 +626,20 @@
 44.503469,
 10.943145,
 "Piazza Roma, 1, 41014 Castelvetro di Modena MO, Italia"
+]
+},
+"castiglion-fiorentino-ar--cassero-san-francesco-e-palazzo-pretorio": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"castiglione-d-orcia-si--piazza-vecchietta-e-chiese-del-borgo": {
+"quando": "2026-12-09",
+"visto": "Piazza Vecchietta",
+"scartato": [
+43.005786,
+11.616257,
+"Piazza Vecchietta, 7A, 53023 Castiglione d'Orcia SI, Italia"
 ]
 },
 "cento-fe--galleria-d-arte-moderna-aroldo-bonzagni": {
@@ -700,6 +827,24 @@
 "Viale Giuseppe Mazzini, 10, 47042 Cesenatico FC, Italia"
 ]
 },
+"chianciano-terme-si--museo-etrusco-di-chianciano-terme": {
+"quando": "2026-12-09",
+"visto": "Museo civico archeologico",
+"scartato": [
+43.058281,
+11.825937,
+"Viale Dante, 80, 53042 Chianciano Terme SI, Italia"
+]
+},
+"chiusdino-si--mostra-documentaria-permanente-della-min": {
+"quando": "2026-12-09",
+"visto": "Le Cetine",
+"scartato": [
+43.228356,
+11.16107,
+""
+]
+},
 "civitella-di-romagna-fc--borgo-murato-di-civitella-e-cusercoli": {
 "quando": "2026-12-09",
 "visto": "Ruderi del Castello di Giaggiolo",
@@ -735,6 +880,25 @@
 12.174582,
 "Località Pomposa Sud, 3, 44021 Pomposa FE, Italia"
 ]
+},
+"colle-di-val-d-elsa-si--museo-san-pietro": {
+"lat": 43.421289,
+"lon": 11.112654,
+"nome": "Museo San Pietro - Museo Civico e Diocesano d’Arte sacra",
+"indirizzo": "Via Gracco del Secco, 102, 53034 Colle di Val d'Elsa SI, Italia",
+"quando": "2026-12-09"
+},
+"colle-di-val-d-elsa-si--parco-archeologico-di-dometaia": {
+"lat": 43.39322,
+"lon": 11.035814,
+"nome": "Parco Archeologico di Dometaia",
+"indirizzo": "53034 Dometaia SI, Italia",
+"quando": "2026-12-09"
+},
+"colle-di-val-d-elsa-si--piazza-arnolfo-e-arte-contemporanea": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "collecchio-pr--museo-ettore-guatelli": {
 "quando": "2026-12-09",
@@ -857,6 +1021,20 @@
 "Corso Giuseppe Mazzini, 42015 Correggio RE, Italia"
 ]
 },
+"cortona-ar--antiquarium-di-farneta": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"cortona-ar--tumulo-ii-del-sodo": {
+"quando": "2026-12-09",
+"visto": "Melone secondo del Sodo",
+"scartato": [
+43.281259,
+11.96604,
+"Frazione Pieve Vecchia, 52044 Cortona AR, Italia"
+]
+},
 "cotignola-ra--street-art-del-paese": {
 "quando": "2026-12-09",
 "visto": "",
@@ -892,6 +1070,22 @@
 44.72241,
 11.148025,
 "Via Giacomo Matteotti, 110, 40014 Crevalcore BO, Italia"
+]
+},
+"dicomano-fi--area-archeologica-di-frascole": {
+"lat": 43.874394,
+"lon": 11.549506,
+"nome": "Area archeologica di frascole",
+"indirizzo": "50062 Dicomano FI, Italia",
+"quando": "2026-12-09"
+},
+"dicomano-fi--museo-archeologico-comprensoriale-del-mu": {
+"quando": "2026-12-09",
+"visto": "Museo Archeologico Comprensoriale di Dicomano",
+"scartato": [
+43.891453,
+11.523835,
+"Piazza della Repubblica, 5, 50062 Dicomano FI, Italia"
 ]
 },
 "dovadola-fc--museo-di-benedetta": {
@@ -1321,6 +1515,15 @@
 "Via Fornace, 35, 48034 Fusignano RA, Italia"
 ]
 },
+"gaiole-in-chianti-si--collezione-d-arte-contemporanea-del-cast": {
+"quando": "2026-12-09",
+"visto": "Castello di Ama",
+"scartato": [
+43.441398,
+11.390231,
+"Località Ama in Chianti, 53013 Gaiole in Chianti SI, Italia"
+]
+},
 "galeata-fc--teatro-comunale": {
 "quando": "2026-12-09",
 "visto": "Teatro Comunale",
@@ -1437,6 +1640,13 @@
 "indirizzo": "Via Cesare Battisti, 20, 43013 Langhirano PR, Italia",
 "quando": "2026-12-09"
 },
+"lastra-a-signa-fi--pieve-di-san-martino-a-gangalandi-e-muse": {
+"lat": 43.769384,
+"lon": 11.098108,
+"nome": "Museo Vicariale della pieve di San Martino a Gangalandi",
+"indirizzo": "Via Leon Battista Alberti, 41, 50055 Lastra a Signa FI, Italia",
+"quando": "2026-12-09"
+},
 "lizzano-in-belvedere-bo--museo-etnografico-giovanni-carpani": {
 "quando": "2026-12-09",
 "visto": "Museo etnografico \"G. Carpani\"",
@@ -1459,6 +1669,16 @@
 12.352171,
 "SS9, 1626, 47020, 47020 Longiano FC, Italia"
 ]
+},
+"loro-ciuffenna-ar--casa-venturi": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"lucca-lu--baluardi-e-sotterranei-delle-mura": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "lugo-ra--teatro-gioachino-rossini": {
 "quando": "2026-12-09",
@@ -1654,6 +1874,20 @@
 "50050 Montaione FI, Italia"
 ]
 },
+"montalcino-si--museo-del-vetro-e-della-bottiglia-giovan": {
+"quando": "2026-12-09",
+"visto": "Museo del Vetro (Murano)",
+"scartato": [
+45.456564,
+12.356871,
+"Fondamenta Marco Giustinian, 8, 30141 Venezia VE, Italia"
+]
+},
+"montalcino-si--museo-della-comunita-di-montalcino-e-del": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "montecchio-emilia-re--centro-storico-mura-e-oratori": {
 "quando": "2026-12-09",
 "visto": "",
@@ -1705,6 +1939,15 @@
 "indirizzo": "Via del Museo, 2, 40050 Monterenzio BO, Italia",
 "quando": "2026-12-09"
 },
+"monteriggioni-si--eremo-di-san-leonardo-al-lago": {
+"quando": "2026-12-09",
+"visto": "Eremo di San Leonardo al Lago",
+"scartato": [
+43.320138,
+11.249233,
+"86CX+4J, Strada dell' Osteriaccia, 4, 53035 Monteriggioni SI, Italia"
+]
+},
 "montescudo-monte-colombo-rn--borghi-malatestiani-e-chiesa-della-pace": {
 "quando": "2026-12-09",
 "visto": "",
@@ -1742,6 +1985,15 @@
 "Via Lucardese, 74, 50025 Montespertoli FI, Italia"
 ]
 },
+"montevarchi-ar--colle-dei-cappuccini": {
+"quando": "2026-12-09",
+"visto": "Chiesa del Convento dei Cappuccini",
+"scartato": [
+43.519651,
+11.557327,
+"Via Senio, 52025 Montevarchi AR, Italia"
+]
+},
 "montiano-fc--rocca-malatestiana-di-montiano": {
 "quando": "2026-12-09",
 "visto": "Castello di Montiano",
@@ -1763,6 +2015,24 @@
 "visto": "",
 "scartato": null
 },
+"monticiano-si--bagni-di-petriolo": {
+"quando": "2026-12-09",
+"visto": "Bagni di Petriolo",
+"scartato": [
+43.079314,
+11.299764,
+""
+]
+},
+"monticiano-si--eremo-agostiniano-di-camerata": {
+"quando": "2026-12-09",
+"visto": "Eremo di Camerata",
+"scartato": [
+43.127572,
+11.2028,
+"53015 Monticiano SI, Italia"
+]
+},
 "morciano-di-romagna-rn--antica-fiera-di-san-gregorio": {
 "lat": 43.913584,
 "lon": 12.647595,
@@ -1782,6 +2052,15 @@
 44.410022,
 11.780945,
 "Via Lume, 1694, 40027 Bubano BO, Italia"
+]
+},
+"murlo-si--borgo-murato-di-murlo": {
+"quando": "2026-12-09",
+"visto": "Murlo",
+"scartato": [
+43.160669,
+11.387628,
+""
 ]
 },
 "neviano-degli-arduini-pr--museo-storico-della-resistenza-di-sasso": {
@@ -1850,6 +2129,15 @@
 "indirizzo": "Via Tolara di Sopra, 50, 40064 Ozzano dell'Emilia BO, Italia",
 "quando": "2026-12-09"
 },
+"palazzuolo-sul-senio-fi--in-mountain-bike-a-lozzole": {
+"quando": "2026-12-09",
+"visto": "Seniobike",
+"scartato": [
+44.113602,
+11.548399,
+"Via Roma, 47, 50035 Palazzuolo Sul Senio FI, Italia"
+]
+},
 "parma-pr--camera-di-san-paolo": {
 "quando": "2026-12-09",
 "visto": "Camera di San Paolo e Cella di Santa Caterina",
@@ -1898,6 +2186,15 @@
 44.312953,
 10.815359,
 "Via S. Francesco, 4, 41026 Pavullo nel Frignano MO, Italia"
+]
+},
+"pelago-fi--museo-della-civilta-contadina-e-dell-art": {
+"quando": "2026-12-09",
+"visto": "Museo della Civiltà contadina e Piccolo Museo dell’Emigrante - Centro di documentazione",
+"scartato": [
+44.203703,
+11.316077,
+"Via Provinciale, 13, 40063 Piamaggio BO, Italia"
 ]
 },
 "pennabilli-rn--belvedere-della-gioconda": {
@@ -2024,6 +2321,22 @@
 "indirizzo": "Via Giuseppe Mazzini, 97/89, 29121 Piacenza PC, Italia",
 "quando": "2026-12-09"
 },
+"piancastagnaio-si--piatto-delle-streghe": {
+"lat": 42.847457,
+"lon": 11.690109,
+"nome": "Piatto Delle Streghe",
+"indirizzo": "Via del Mugnellino, 53025 Piancastagnaio SI, Italia",
+"quando": "2026-12-09"
+},
+"pienza-si--tepotratos-scene-del-teatro-popolare-tra": {
+"quando": "2026-12-09",
+"visto": "Teatro Povero di Monticchiello",
+"scartato": [
+43.068405,
+11.725718,
+"Piazza Nuova, 1, 53026 Monticchiello SI, Italia"
+]
+},
 "pieve-di-cento-bo--pinacoteca-civica-le-scuole": {
 "quando": "2026-12-09",
 "visto": "",
@@ -2033,6 +2346,51 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"poggibonsi-si--chiesa-di-santa-maria-assunta-e-raccolta": {
+"quando": "2026-12-09",
+"visto": "Parrocchia di Staggia",
+"scartato": [
+43.423069,
+11.182628,
+"Piazza Anton Francesco Grazzini, 53036 Poggibonsi SI, Italia"
+]
+},
+"poggibonsi-si--museo-di-paleontologia": {
+"quando": "2026-12-09",
+"visto": "Museo di paleontologia Francesco Costantino Marmocchi",
+"scartato": [
+43.467165,
+11.146285,
+"Via Costantino Marmocchi, 53036 Poggibonsi SI, Italia"
+]
+},
+"poggibonsi-si--santuario-di-romituzzo-e-collezione-di-e": {
+"quando": "2026-12-09",
+"visto": "Parrocchia Santuario di Santa Maria a Romituzzo",
+"scartato": [
+43.461928,
+11.158451,
+"Via Pietro Burresi, 17, 53036 Poggibonsi SI, Italia"
+]
+},
+"poppi-ar--arboreto-e-museo-forestale-carlo-siemoni": {
+"quando": "2026-12-09",
+"visto": "Museo Forestale e Arboreto Carlo Siemoni",
+"scartato": [
+43.794331,
+11.877168,
+"Via Nazionale, 14B, 52014 Badia Prataglia AR, Italia"
+]
+},
+"poppi-ar--bottega-del-bigonaio-e-mostra-sulla-guer": {
+"quando": "2026-12-09",
+"visto": "La Bottega del Bigonaio",
+"scartato": [
+43.782769,
+11.79225,
+"Via della Porta, snc, 52014 Moggiona AR, Italia"
+]
 },
 "portico-e-san-benedetto-fc--abbazia-di-san-benedetto-in-alpe": {
 "quando": "2026-12-09",
@@ -2068,6 +2426,29 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"radda-in-chianti-si--parco-archeologico-di-poggio-la-croce": {
+"lat": 43.481367,
+"lon": 11.360033,
+"nome": "Parco Archeologico di Poggio La Croce",
+"indirizzo": "Località La Croce, 43°28'53. 11°21'36, 53017 Radda in Chianti SI, Italia",
+"quando": "2026-12-09"
+},
+"rapolano-terme-si--museo-dell-antica-grancia-e-dell-olio": {
+"quando": "2026-12-09",
+"visto": "Dimora Storica Antica Grancia",
+"scartato": [
+43.258546,
+11.616153,
+"via Antica Grancia, 3, 53040 Rapolano Terme SI, Italia"
+]
+},
+"rapolano-terme-si--sito-archeologico-di-campo-muri": {
+"lat": 43.283414,
+"lon": 11.588997,
+"nome": "Sito Archeologico Campo Muri",
+"indirizzo": "53040 Rapolano Terme SI, Italia",
+"quando": "2026-12-09"
 },
 "ravenna-ra--casa-museo-olindo-guerrini": {
 "quando": "2026-12-09",
@@ -2334,6 +2715,15 @@
 "Via Fontana, 2, 42048 Rubiera RE, Italia"
 ]
 },
+"rufina-fi--museo-della-vite-e-del-vino-villa-di-pog": {
+"quando": "2026-12-09",
+"visto": "Museo della Vite e del Vino di Rufina",
+"scartato": [
+43.825743,
+11.489313,
+"Viale Duca della Vittoria, 50068 Rufina FI, Italia"
+]
+},
 "russi-ra--museo-civico-nella-rocca": {
 "quando": "2026-12-09",
 "visto": "Museo Civico di Russi",
@@ -2368,6 +2758,40 @@
 "50033 Firenzuola FI, Italia"
 ]
 },
+"san-casciano-dei-bagni-si--collegiata-di-san-leonardo-e-chiese-del-": {
+"quando": "2026-12-09",
+"visto": "Collegiata dei santi Leonardo e Cassiano",
+"scartato": [
+42.871724,
+11.87524,
+"Piazza Matteotti, 53040 San Casciano dei Bagni SI, Italia"
+]
+},
+"san-casciano-dei-bagni-si--fonte-della-ficoncella": {
+"quando": "2026-12-09",
+"visto": "Terme della Ficoncella",
+"scartato": [
+42.118545,
+11.827939,
+"Str. della Ficoncella, 00053 Civitavecchia RM, Italia"
+]
+},
+"san-casciano-dei-bagni-si--santuario-ritrovato": {
+"lat": 42.87101,
+"lon": 11.871985,
+"nome": "Il Santuario Ritrovato - San Casciano dei Bagni",
+"indirizzo": "via della Fontaccia, 53040 San Casciano dei Bagni SI, Italia",
+"quando": "2026-12-09"
+},
+"san-casciano-dei-bagni-si--terme-libere-del-bagno-grande": {
+"quando": "2026-12-09",
+"visto": "Bagno Bossolo - Fontanile termale",
+"scartato": [
+42.869672,
+11.87339,
+"Unnamed Road, 53040, San Casciano dei Bagni SI, Italia"
+]
+},
 "san-casciano-in-val-di-pesa-fi--chiesa-di-santa-maria-del-prato-e-museo-": {
 "quando": "2026-12-09",
 "visto": "",
@@ -2399,6 +2823,16 @@
 "quando": "2026-12-09"
 },
 "san-felice-sul-panaro-mo--piazza-matteotti-e-chiese-del-centro": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"san-gimignano-si--museo-archeologico": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"san-gimignano-si--museo-d-arte-sacra-di-san-gimignano": {
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
@@ -2487,6 +2921,27 @@
 "Via Cavour, 84, 40026 Imola BO, Italia"
 ]
 },
+"sansepolcro-ar--casa-di-piero-della-francesca": {
+"lat": 43.571123,
+"lon": 12.142516,
+"nome": "Fondazione Piero Della Francesca",
+"indirizzo": "Via Niccolo' Aggiunti, 71, 52037 Sansepolcro AR, Italia",
+"quando": "2026-12-09"
+},
+"sansepolcro-ar--museo-bernardini-fatti-della-vetrata-ant": {
+"lat": 43.568624,
+"lon": 12.141819,
+"nome": "Museo “Bernardini-Fatti” della vetrata antica",
+"indirizzo": "Via Giovanni Buitoni, 9, 52037 Sansepolcro AR, Italia",
+"quando": "2026-12-09"
+},
+"sansepolcro-ar--museo-e-biblioteca-della-resistenza": {
+"lat": 43.571101,
+"lon": 12.141342,
+"nome": "Museo e Biblioteca della Resistenza",
+"indirizzo": "Via Giacomo Matteotti, 10, 52037 Sansepolcro AR, Italia",
+"quando": "2026-12-09"
+},
 "sant-agata-bolognese-bo--bosco-di-santa-lucia": {
 "quando": "2026-12-09",
 "visto": "Parco-Bosco Di Santa Lucia, Partecipanza Agraria",
@@ -2532,6 +2987,15 @@
 "SS71, 1, 47027 Sarsina FC, Italia"
 ]
 },
+"sarteano-si--tomba-della-quadriga-infernale": {
+"quando": "2026-12-09",
+"visto": "Museo Civico Archeologico",
+"scartato": [
+42.990041,
+11.870172,
+"Via Roma, 24, 53047 Sarteano SI, Italia"
+]
+},
 "sassuolo-mo--galleria-marca-corona": {
 "lat": 44.566978,
 "lon": 10.786897,
@@ -2548,6 +3012,24 @@
 "Via San Giovanni, 7, 47039 Savignano sul Rubicone FC, Italia"
 ]
 },
+"scandicci-fi--museo-di-paleontologia-e-mineralogia-gam": {
+"quando": "2026-12-09",
+"visto": "Museo Geopaleontologico Gamps",
+"scartato": [
+43.781647,
+11.145632,
+"Piazza Vittorio Veneto, 1, 50019 Badia a settimo FI, Italia"
+]
+},
+"sesto-fiorentino-fi--museo-della-cultura-contadina-bruno-carm": {
+"quando": "2026-12-09",
+"visto": "Museo della Civiltà Contadina \"Casa Dei\"",
+"scartato": [
+43.796442,
+10.826222,
+"Via Traversa di Brugnana, 100, 51036 Larciano PT, Italia"
+]
+},
 "sestola-mo--giardino-botanico-alpino-esperia": {
 "quando": "2026-12-09",
 "visto": "Giardino Botanico Alpino Esperia CAI Modena",
@@ -2556,6 +3038,49 @@
 10.721131,
 "Via Lago Ninfa, 26, 41029 Sestola MO, Italia"
 ]
+},
+"siena-si--i-bottini": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"siena-si--mercato-del-mercoledi-alla-lizza": {
+"quando": "2026-12-09",
+"visto": "Piazza del Mercato",
+"scartato": [
+43.317218,
+11.332647,
+""
+]
+},
+"siena-si--musei-delle-contrade": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"siena-si--piazza-del-mercato-e-il-tartarugone": {
+"quando": "2026-12-09",
+"visto": "Piazza del mercato",
+"scartato": [
+43.317218,
+11.332647,
+"Piazza Mercato, 53100 Siena SI, Italia"
+]
+},
+"siena-si--porta-del-cielo-i-tetti-del-duomo": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"signa-fi--museo-di-arte-sacra-della-pieve-dei-sant": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"sinalunga-si--collegiata-di-san-biagio-e-raccolta-d-ar": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "sogliano-al-rubicone-fc--palazzo-della-cultura-e-museo-del-disco-": {
 "quando": "2026-12-09",
@@ -2598,6 +3123,24 @@
 "Via Volta, 43019 Soragna PR, Italia"
 ]
 },
+"sovicille-si--borgo-murato-di-sovicille": {
+"quando": "2026-12-09",
+"visto": "Borgo",
+"scartato": [
+43.266279,
+11.180175,
+"Str. di Cerbaia, 1, 53018 Sovicille SI, Italia"
+]
+},
+"sovicille-si--museo-etnografico-del-bosco-e-della-mezz": {
+"quando": "2026-12-09",
+"visto": "Museo Etnologico Missionario Don Bosco",
+"scartato": [
+45.008321,
+7.988053,
+"Frazione Morialdo, 30, 14022 Castelnuovo Don Bosco AT, Italia"
+]
+},
 "spilamberto-mo--centro-storico-e-via-romea": {
 "quando": "2026-12-09",
 "visto": "",
@@ -2625,6 +3168,20 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"torrita-di-siena-si--mura-e-porte-di-torrita": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"torrita-di-siena-si--sentiero-del-vin-santo": {
+"quando": "2026-12-09",
+"visto": "Torrita di Siena Living",
+"scartato": [
+43.16684,
+11.771997,
+"Via Ottavio Maestri, 22, 53049 Torrita di Siena SI, Italia"
+]
 },
 "traversetolo-pr--barboi-di-berzora": {
 "quando": "2026-12-09",
@@ -2656,6 +3213,24 @@
 44.076508,
 11.740238,
 "Via Carlo Bandini, 4, 47019 Tredozio FC, Italia"
+]
+},
+"trequanda-si--museo-della-terracotta-di-petroio": {
+"quando": "2026-12-09",
+"visto": "Museo della Terracotta",
+"scartato": [
+43.141539,
+11.68797,
+"Via Valgelata, 53020 Petroio SI, Italia"
+]
+},
+"trequanda-si--torre-del-molino-a-vento": {
+"quando": "2026-12-09",
+"visto": "Azienda Agricola Trequanda",
+"scartato": [
+43.192025,
+11.678676,
+"Podere Casino, 53020 Trequanda SI, Italia"
 ]
 },
 "vergato-bo--palazzo-dei-capitani-della-montagna": {
