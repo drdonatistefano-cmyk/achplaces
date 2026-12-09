@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f4f1ea">
-<title>Ach's Places · Scorri (prototipo)</title>
+<title>Ach's Places · Guida</title>
 <link rel="stylesheet" href="../lib/mappa/leaflet.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="../lib/mappa/leaflet.css"></noscript>
 <!-- 3/12/2026. Stefano 00:18: «Vedi le regole per fare il nuovo prototipo su events e procedi al prototipo».
      Regole: coordinamento/MODELLO-SCORRI.md (ristoranti-archivio), punto 4.1 Places. Partenza: scorri/index.html di Events v14
@@ -815,7 +815,7 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 /* la barra dei filtri attivi copre lo spazio sopra di sé: nessuna foto passa fra la testata e la barra (PC, iPad, telefono) */
 .attivi{box-shadow:0 -40px 0 0 var(--bg),0 1px 0 0 var(--line)!important}
 .gruppo{box-shadow:0 -40px 0 0 var(--bg)}
-/* sul PC niente Scorri a tutto schermo: via i tasti play e «Scorri da qui» */
+/* sul PC niente Scorri a tutto schermo: via i tasti play e «Sfoglia da qui» (9/12/2026: Stefano non vuole più il nome «Scorri», la guida si chiama «la guida»; i pulsanti «Sfoglia», come su Dinners) */
 @media (min-width:1100px) and (hover:hover){
  .voce .play,.tiles .acard .aplay,#lscorri,#scheda [data-scorri]{display:none!important}
  .voce{cursor:pointer}
@@ -1503,7 +1503,7 @@ function vistaScorri(l,da){
   if(da){var cc=F.querySelectorAll(".carta")[da];if(cc)F.scrollTop=cc.offsetTop}
   F.onscroll=function(){if(fatti<l.length&&F.scrollTop+F.clientHeight*3>F.scrollHeight)altri(8);var s=document.querySelector(".sugg");if(s)s.remove()};
   var vis=false;try{vis=sessionStorage.getItem("ach-sugg")}catch(e){}
-  if(!vis){var s=document.createElement("div");s.className="sugg";s.textContent="Scorri in su ↑";V.appendChild(s);try{sessionStorage.setItem("ach-sugg","1")}catch(e){}setTimeout(function(){s.remove()},3500)}
+  if(!vis){var s=document.createElement("div");s.className="sugg";s.textContent="Sfoglia in su ↑";V.appendChild(s);try{sessionStorage.setItem("ach-sugg","1")}catch(e){}setTimeout(function(){s.remove()},3500)}
   F.addEventListener("click",function(ev){var c=ev.target.closest(".carta");if(!c)return;var p=c._p;
     if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alterna(p));return}
     if(ev.target.closest(".invia")){condividi(p,ev.target.closest(".invia"));return}
@@ -1627,7 +1627,7 @@ function apriScheda(p,l){
       '<button class="sgb" data-copia>'+ic("copy")+"<span>Copia indirizzo</span></button>"+
       '<button class="sgb" data-salva>'+ic("heart",fav)+"<span>"+(fav?"Salvato":"Salva")+"</span></button>"+
       '<a class="sgb wa" href="'+waPl(p)+'" target="_blank" rel="noopener" aria-label="Condividi su WhatsApp"><span class="waic">'+WAI+"</span><span>WhatsApp</span></a>"+
-      '<button class="sgb" data-scorri>'+ic("chev")+"<span>Scorri da qui</span></button></div>"+
+      '<button class="sgb" data-scorri>'+ic("chev")+"<span>Sfoglia da qui</span></button></div>"+
     (pn?'<p class="tixn">Partner: la guida riceve una piccola commissione, il prezzo per te non cambia.'+(p.ticketUrl&&!(t&&t[0]===p.ticketUrl)?' <a class="flink" href="'+esc(p.ticketUrl)+'" target="_blank" rel="noopener">Biglietteria ufficiale ↗</a>':"")+"</p>":"")+
     '<div class="srows">'+
       '<div class="srow"><span>Indirizzo</span><div>'+esc(p.address||"")+"</div></div>"+
@@ -1711,7 +1711,7 @@ var MQ_PC=matchMedia("(min-width:1100px) and (hover:hover)");
    righe con la loro icona, fonti e link come tasti. Solo aspetto: testi e collegamenti restano quelli della guida (le prove li confrontano). */
 var COL_TASTI={"Foto":"#be185d","Biglietti":"#d9480f","Visite guidate":"#7c3aed","Orari":"#475569","Come arrivare":"#2563eb","Sito ufficiale":"#0f766e",
   "UNESCO":"#1f5fa8","Wikipedia":"#3f3f46","Copia indirizzo":"#64748b","Copiato":"#64748b","Salva":"#e11d48","Salvato":"#e11d48",
-  "WhatsApp":"#1fa855","Scorri da qui":"#111827","Eventi qui":"#b45309","Mostre ed eventi":"#b45309","FAI":"#b3261e"};
+  "WhatsApp":"#1fa855","Sfoglia da qui":"#111827","Eventi qui":"#b45309","Mostre ed eventi":"#b45309","FAI":"#b3261e"};
 var ICO_RIGHE={"Indirizzo":"📍","UNESCO":"🌍","Comune":"🏘️","FAI":"🛡️","Orari":"🕘","Tempo":"⏱","Accessibilità":"♿","Ingresso":"🎟️","Eventi":"📅","Eventi qui":"📅"};
 function dueColonne(F){
   var S0=F.querySelector(".sch");if(!S0||!matchMedia("(min-width:1000px)").matches||S0.classList.contains("due"))return;
@@ -1834,7 +1834,7 @@ function vistaComune(){
     '<div class="ptesta"><div class="pav" style="background:'+(fav?"url('"+esc(fav)+"') center/cover,":"")+'#3a6a48">'+(fav?"":"🏘️")+'</div>'+
       "<h2>"+esc(c.name)+'</h2><div class="psub">'+esc(G.provLong(c))+" · "+esc(G.REGN(c.regione))+"</div>"+
       '<div class="pstat"><button data-ctab=""><b>'+tutti.length+"</b><span>"+(tutti.length===1?"cosa":"cose")+" da vedere</span></button>"+cats.slice(0,3).map(function(m){return '<button data-ctab="'+m.k+'"><b>'+per[m.k]+"</b><span>"+esc(m.l.toLowerCase())+"</span></button>"}).join("")+"</div>"+
-      '<div class="pazi"><button id="lscorri" class="ppr"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Scorri</button><button id="lmappa" aria-label="Mappa">'+IC2.mappa+'</button><button id="linvia" aria-label="Invia">'+IC2.invia+'</button><a href="'+esc(urlComune(c.slug))+'" target="_blank" rel="noopener" aria-label="Scheda del comune" class="pii">i</a></div>'+
+      '<div class="pazi"><button id="lscorri" class="ppr"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button><button id="lmappa" aria-label="Mappa">'+IC2.mappa+'</button><button id="linvia" aria-label="Invia">'+IC2.invia+'</button><a href="'+esc(urlComune(c.slug))+'" target="_blank" rel="noopener" aria-label="Scheda del comune" class="pii">i</a></div>'+
       (c.lede?'<p class="plede">'+esc(c.lede)+"</p>":"")+(c.notice?'<p class="pavv">⚠️ '+esc(c.notice)+"</p>":"")+
       (aw.length?'<div class="paw">'+aw.map(function(a){return "<span>"+esc(a)+"</span>"}).join("")+"</div>":"")+
       '<div class="pguide"><span>Qui anche</span><a href="'+dinnersUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg>Ristoranti</a><a href="https://achdishes.com/" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/></g></svg>Ricette</a></div></div>'+
@@ -1870,7 +1870,7 @@ function vistaComuni(){
     var pills=FVM.filter(function(m){return cnt[m.k]}).sort(function(a,b){return cnt[b.k]-cnt[a.k]}).slice(0,4).map(function(m){return '<button class="apill" data-cat="'+m.k+'" title="'+esc(m.l)+'">'+ico(m.e)+" "+cnt[m.k]+"</button>"}).join("");
     h+='<div class="acard" data-c="'+esc(GR[i][0])+'" data-g="'+i+'" role="button" tabindex="0" aria-label="'+esc(c.name||ps[0].com)+'" style="background:'+(fotoCol(fp.id)||"#3a6a48")+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.remove()">':"")+
       '<span class="ac"><b>'+ps.length+"</b><small>"+(ps.length===1?"cosa":"cose")+' da vedere</small></span><span class="ab"><b class="an">'+esc(c.name||ps[0].com)+'</b><span class="as">'+esc(c.provName?G.provLong(c):"")+'</span><span class="ap">'+pills+"</span></span>"+
-      '<button class="aplay" data-sc aria-label="Scorri"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="aentra" data-in>Entra ›</button></div>'}
+      '<button class="aplay" data-sc aria-label="Sfoglia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="aentra" data-in>Entra ›</button></div>'}
   h+="</div>"+(mostra<GR.length?'<button class="altri" id="altri">Mostra altri '+Math.min(60,GR.length-mostra)+" · ne restano "+(GR.length-mostra).toLocaleString("it-IT")+"</button>":"")+PIEDE+"</div>";
   V.innerHTML=h;
   V.querySelector(".pagina").addEventListener("click",function(ev){
