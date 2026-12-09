@@ -116,6 +116,13 @@
 "Piazza 4 Novembre, 2, 48032 Bagnara di Romagna RA, Italia"
 ]
 },
+"bagni-di-lucca-lu--chiesa-di-san-cassiano-di-controne": {
+"lat": 44.037459,
+"lon": 10.634501,
+"nome": "San Cassiano di Controne",
+"indirizzo": "Località Chiesa, 55022 San Cassiano LU, Italia",
+"quando": "2026-12-09"
+},
 "bagno-di-romagna-fc--centro-termale-e-palazzo-del-capitano": {
 "quando": "2026-12-09",
 "visto": "Palazzo del Capitano",
@@ -159,6 +166,25 @@
 44.629062,
 9.731139,
 "Piazza Castello, 1, 43032 Bardi PR, Italia"
+]
+},
+"barga-lu--casa-museo-giovanni-pascoli": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"barga-lu--castello-e-mura-con-le-tre-porte": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"barga-lu--museo-di-casa-cordati": {
+"quando": "2026-12-09",
+"visto": "Friendly Hotel Affittacamere",
+"scartato": [
+44.072742,
+10.484321,
+"Via di Mezzo, 17, 55051 Barga LU, Italia"
 ]
 },
 "baricella-bo--cappella-zucchini": {
@@ -247,6 +273,25 @@
 13.693502,
 "Contrada Poggio, 7, 63825 Monterubbiano FM, Italia"
 ]
+},
+"borgo-a-mozzano-lu--antiquarium-museo-civico-archeologico": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"borgo-a-mozzano-lu--museo-della-memoria": {
+"lat": 43.978215,
+"lon": 10.542689,
+"nome": "Museo della Memoria - Linea Gotica & Liguri",
+"indirizzo": "Via Roma, 31, 55023 Borgo a Mozzano LU, Italia",
+"quando": "2026-12-09"
+},
+"borgo-a-mozzano-lu--ponte-della-maddalena-o-del-diavolo": {
+"lat": 43.985714,
+"lon": 10.552125,
+"nome": "Ponte del Diavolo o della Maddalena",
+"indirizzo": "55023 Borgo a Mozzano LU, Italia",
+"quando": "2026-12-09"
 },
 "borgo-san-lorenzo-fi--molino-faini": {
 "quando": "2026-12-09",
@@ -369,6 +414,23 @@
 "Via Leon Battista Alberti, 41, 50055 Lastra a Signa FI, Italia"
 ]
 },
+"capalbio-gr--mura-e-camminamento-di-ronda": {
+"lat": 42.454344,
+"lon": 11.419365,
+"nome": "Camminamento di ronda",
+"indirizzo": "Via XXIV Maggio, 6, 58011 Capalbio GR, Italia",
+"quando": "2026-12-09"
+},
+"capannori-lu--mostra-permanente-attrezzi-di-vita-conta": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"capannori-lu--museo-contadino-della-piana-di-lucca": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "carpi-mo--teatro-comunale-di-carpi": {
 "quando": "2026-12-09",
 "visto": "Teatro comunale",
@@ -376,6 +438,33 @@
 44.782517,
 10.885207,
 "Piazza Martiri, 72, 41012 Carpi MO, Italia"
+]
+},
+"casale-marittimo-pi--centro-storico-e-resti-del-castello": {
+"quando": "2026-12-09",
+"visto": "Centro storico di Casale Marittimo",
+"scartato": [
+43.297325,
+10.615148,
+"Strada Provinciale Camminata, 5, 56040 Casale Marittimo PI, Italia"
+]
+},
+"casale-marittimo-pi--necropoli-etrusca-di-casa-nocera": {
+"quando": "2026-12-09",
+"visto": "Nocera Inferiore",
+"scartato": [
+40.746094,
+14.647462,
+""
+]
+},
+"casale-marittimo-pi--palazzo-rocca-e-chiese-di-sant-andrea-e-": {
+"quando": "2026-12-09",
+"visto": "Chiesa di Sant'Andrea",
+"scartato": [
+43.297493,
+10.616006,
+"Piazza della Chiesa, 2, 56040 Casale Marittimo PI, Italia"
 ]
 },
 "casalfiumanese-bo--sentiero-luca-ghini": {
@@ -450,6 +539,24 @@
 "nome": "Complesso di Torre Jussi",
 "indirizzo": "loc, Serra Sarzana BO, Italia",
 "quando": "2026-12-09"
+},
+"castel-del-piano-gr--chiesa-della-madonna-delle-grazie-e-pala": {
+"quando": "2026-12-09",
+"visto": "Chiesa della Natività di Maria, o Chiesa della Propositura, o anche Chiesa dell'Opera",
+"scartato": [
+42.893328,
+11.538233,
+"Piazza Madonna, 58033 Castel del Piano GR, Italia"
+]
+},
+"castel-del-piano-gr--piazza-garibaldi-e-il-palio": {
+"quando": "2026-12-09",
+"visto": "Centro storico di Castel del Piano",
+"scartato": [
+42.893834,
+11.539611,
+"Via del Poggio, 1, 58033 Castel del Piano GR, Italia"
+]
 },
 "castel-del-rio-bo--palazzo-alidosi-e-musei": {
 "quando": "2026-12-09",
@@ -610,6 +717,24 @@
 "SP 9 di Pievasciata, 48, 53019 Castelnuovo Berardenga SI, Italia"
 ]
 },
+"castelnuovo-di-val-di-cecina-pi--antiquarium-di-sasso-pisano": {
+"quando": "2026-12-09",
+"visto": "Museo Archeologico Antiquarium \"Il Canapaio\"",
+"scartato": [
+43.166946,
+10.864035,
+"Via dei Lagoni, 56041 Sasso Pisano PI, Italia"
+]
+},
+"castelnuovo-di-val-di-cecina-pi--museo-della-civilta-contadina-di-monteca": {
+"quando": "2026-12-09",
+"visto": "Museo della Civiltà Contadina",
+"scartato": [
+43.265428,
+10.958457,
+"Via Borgo, 15, 56041 Montecastelli Pisano PI, Italia"
+]
+},
 "castelvetro-di-modena-mo--mus-a-museo-dell-assurdo": {
 "quando": "2026-12-09",
 "visto": "Musa - Museo Dell'assurdo",
@@ -641,6 +766,46 @@
 11.616257,
 "Piazza Vecchietta, 7A, 53023 Castiglione d'Orcia SI, Italia"
 ]
+},
+"castiglione-della-pescaia-gr--eremo-di-san-guglielmo-di-malavalle": {
+"quando": "2026-12-09",
+"visto": "Eremo di San Guglielmo",
+"scartato": [
+42.815401,
+10.856602,
+"58043 Castiglione della Pescaia GR, Italia"
+]
+},
+"castiglione-della-pescaia-gr--porto-canale-e-mercato-del-pesce": {
+"quando": "2026-12-09",
+"visto": "Castiglione D.P. Porto",
+"scartato": [
+42.763267,
+10.883156,
+"58043 Castiglione della Pescaia GR, Italia"
+]
+},
+"castiglione-della-pescaia-gr--spiagge-di-ponente-e-roccamare": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"castiglione-della-pescaia-gr--tirli-e-buriano": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"castiglione-di-garfagnana-lu--chiese-di-san-pietro-e-san-michele": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"castiglione-di-garfagnana-lu--museo-etnografico-don-luigi-pellegrini": {
+"lat": 44.189744,
+"lon": 10.480543,
+"nome": "Museo Etnografico Don Luigi Pellegrini",
+"indirizzo": "Via del Voltone, 14, 55033 San Pellegrino MO, Italia",
+"quando": "2026-12-09"
 },
 "cento-fe--galleria-d-arte-moderna-aroldo-bonzagni": {
 "lat": 44.727107,
@@ -1390,6 +1555,36 @@
 "Piazza Umberto Primo, 1, 41022 Fiumalbo MO, Italia"
 ]
 },
+"follonica-gr--area-archeologica-dei-forni-fusori-di-ro": {
+"quando": "2026-12-09",
+"visto": "MAGMA - Museo delle Arti in Ghisa nella MAremma",
+"scartato": [
+42.922654,
+10.761968,
+"Area Ex-Ilva, 58022 Follonica GR, Italia"
+]
+},
+"follonica-gr--comprensorio-ex-ilva-e-biblioteca-della-": {
+"quando": "2026-12-09",
+"visto": "Biblioteca della Ghisa",
+"scartato": [
+42.922324,
+10.761979,
+"58022 Follonica GR, Italia"
+]
+},
+"follonica-gr--meq-mercato-coperto": {
+"lat": 42.922736,
+"lon": 10.758178,
+"nome": "MeQ Mercato Coperto",
+"indirizzo": "Piazza 24 Maggio, 33, 58022 Follonica GR, Italia",
+"quando": "2026-12-09"
+},
+"follonica-gr--spiagge-di-pratoranieri-e-del-boschetto": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "fontanelice-bo--piazza-roma-e-la-fontana": {
 "quando": "2026-12-09",
 "visto": "Osteria di Fontana",
@@ -1583,6 +1778,29 @@
 "Località Riola Ponte, 1, 40030 Grizzana Morandi BO, Italia"
 ]
 },
+"grosseto-gr--ciclabile-dell-ombrone": {
+"quando": "2026-12-09",
+"visto": "Ombrone",
+"scartato": [
+42.968861,
+11.34419,
+"Italia"
+]
+},
+"grosseto-gr--museo-della-storia-locale-ildebrando-imb": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"grosseto-gr--oasi-wwf-di-san-felice": {
+"quando": "2026-12-09",
+"visto": "Oasi San Felice, affiliata WWF - Una proprietà Allianz",
+"scartato": [
+42.735917,
+10.964784,
+"Via Costiera, 58100 Marina di Grosseto GR, Italia"
+]
+},
 "guastalla-re--cattedrale-di-san-pietro-e-statua-di-fer": {
 "quando": "2026-12-09",
 "visto": "Monumento a Ferrante I Gonzaga",
@@ -1609,6 +1827,11 @@
 11.710407,
 "Piazza del Duomo, 1, 40026 Imola BO, Italia"
 ]
+},
+"isola-del-giglio-gr--fondali-del-giglio": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "jolanda-di-savoia-fe--gherardi-il-borgo-del-cinema": {
 "lat": 44.838536,
@@ -1680,6 +1903,52 @@
 "visto": "",
 "scartato": null
 },
+"lucca-lu--chiesa-e-battistero-dei-santi-giovanni-e": {
+"quando": "2026-12-09",
+"visto": "Chiesa dei Santi Giovanni e Reparata",
+"scartato": [
+43.841178,
+10.504339,
+"Piazza S. Giovanni, 55100 Lucca LU, Italia"
+]
+},
+"lucca-lu--domus-romana-casa-del-fanciullo-sul-delf": {
+"quando": "2026-12-09",
+"visto": "Domus Romana Lucca | Museo Archeologico a Lucca",
+"scartato": [
+43.844958,
+10.50309,
+"Via Cesare Battisti, 15, 55100 Lucca LU, Italia"
+]
+},
+"lucca-lu--gabinetto-di-storia-naturale-del-liceo-m": {
+"quando": "2026-12-09",
+"visto": "Gabinetto di Storia Naturale e Fisica",
+"scartato": [
+43.845499,
+10.503191,
+"Via degli Asili, 35, 55100 Lucca LU, Italia"
+]
+},
+"lucca-lu--mercato-antiquario-di-piazza-san-martino": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"lucca-lu--museo-storico-della-liberazione-1943-194": {
+"quando": "2026-12-09",
+"visto": "Museo Storico della Liberazione di Lucca",
+"scartato": [
+43.84369,
+10.507369,
+"Via Sant'Andrea, 43, 55100 Lucca LU, Italia"
+]
+},
+"lucca-lu--quartiere-liberty-fuori-le-mura": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "lugo-ra--teatro-gioachino-rossini": {
 "quando": "2026-12-09",
 "visto": "Teatro Rossini",
@@ -1737,6 +2006,27 @@
 "Via Nazionale, 425, 40051 Malalbergo BO, Italia"
 ]
 },
+"manciano-gr--cascate-del-mulino-e-terme-di-saturnia": {
+"lat": 42.648286,
+"lon": 11.512678,
+"nome": "Cascate del Mulino di Saturnia",
+"indirizzo": "Strada Vicinale Molino del Bagno, 9/a, 58014 Manciano GR, Italia",
+"quando": "2026-12-09"
+},
+"manciano-gr--cassero-di-manciano": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"manciano-gr--museo-archeologico-di-saturnia": {
+"quando": "2026-12-09",
+"visto": "Museo archeologico di Saturnia",
+"scartato": [
+42.665031,
+11.506174,
+"Via Italia, 25, 58014 Saturnia GR, Italia"
+]
+},
 "marzabotto-bo--sacrario-dei-caduti": {
 "quando": "2026-12-09",
 "visto": "Sacrario",
@@ -1761,6 +2051,34 @@
 "nome": "Museo della Frutticoltura \"Adolfo Bonvicini\"",
 "indirizzo": "Via G. Amendola, 40, 48024 Massa Lombarda RA, Italia",
 "quando": "2026-12-09"
+},
+"massa-marittima-gr--antico-frantoio": {
+"lat": 43.051904,
+"lon": 10.891072,
+"nome": "Antico frantoio",
+"indirizzo": "Via Populonia, 24, 58024 Massa Marittima GR, Italia",
+"quando": "2026-12-09"
+},
+"massa-marittima-gr--centro-storico-e-vicoli": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"massa-marittima-gr--giardino-sol-omnibus-lucet": {
+"lat": 43.05083,
+"lon": 10.887654,
+"nome": "Sol Omnibus Lucet",
+"indirizzo": "Via Norma Parenti, 58024 Massa Marittima GR, Italia",
+"quando": "2026-12-09"
+},
+"massa-marittima-gr--subterraneo-polo-museale-della-miniera": {
+"quando": "2026-12-09",
+"visto": "Museo della Miniera",
+"scartato": [
+43.047995,
+10.889165,
+"Via Filippo Corridoni, 58024 Massa Marittima GR, Italia"
+]
 },
 "medicina-bo--museo-civico": {
 "quando": "2026-12-09",
@@ -1888,6 +2206,24 @@
 "visto": "",
 "scartato": null
 },
+"monte-argentario-gr--forte-stella": {
+"quando": "2026-12-09",
+"visto": "Forte Stella",
+"scartato": [
+42.384811,
+11.198969,
+"58019 Monte Argentario GR, Italia"
+]
+},
+"monte-argentario-gr--spiagge-della-feniglia-e-della-giannella": {
+"quando": "2026-12-09",
+"visto": "Feniglia",
+"scartato": [
+42.413428,
+11.244054,
+"Italia"
+]
+},
 "montecchio-emilia-re--centro-storico-mura-e-oratori": {
 "quando": "2026-12-09",
 "visto": "",
@@ -1948,6 +2284,25 @@
 "86CX+4J, Strada dell' Osteriaccia, 4, 53035 Monteriggioni SI, Italia"
 ]
 },
+"montescudaio-pi--castello-e-guardiola": {
+"quando": "2026-12-09",
+"visto": "Terrazza panoramica del castello di Montescudaio",
+"scartato": [
+43.326496,
+10.624321,
+"Via del Borgo, 20, 56040 Montescudaio PI, Italia"
+]
+},
+"montescudaio-pi--piazza-matteotti-e-palazzi-nobiliari": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"montescudaio-pi--via-dei-pellegrini-e-giardino-di-scornab": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "montescudo-monte-colombo-rn--borghi-malatestiani-e-chiesa-della-pace": {
 "quando": "2026-12-09",
 "visto": "",
@@ -1992,6 +2347,15 @@
 43.519651,
 11.557327,
 "Via Senio, 52025 Montevarchi AR, Italia"
+]
+},
+"monteverdi-marittimo-pi--ruderi-dell-abbazia-di-san-pietro-in-pal": {
+"quando": "2026-12-09",
+"visto": "Badia di San Pietro in Palazzuolo",
+"scartato": [
+43.165355,
+10.736605,
+"56040 Monteverdi Marittimo PI, Italia"
 ]
 },
 "montiano-fc--rocca-malatestiana-di-montiano": {
@@ -2095,6 +2459,29 @@
 44.849153,
 10.731777,
 ""
+]
+},
+"orbetello-gr--laguna-di-orbetello-oasi-wwf": {
+"lat": 42.483556,
+"lon": 11.211211,
+"nome": "Oasi WWF Laguna di Orbetello",
+"indirizzo": "SS Aurelia km 148, Località Ceriolo III°, 300, 58015 Albinia GR, Italia",
+"quando": "2026-12-09"
+},
+"orbetello-gr--museo-archeologico-nazionale-e-citta-ant": {
+"lat": 42.414596,
+"lon": 11.285215,
+"nome": "Museo Archeologico Nazionale e Parco Archeologico Antica Città di Cosa",
+"indirizzo": "Via delle Ginestre, 35, 58015 Ansedonia GR, Italia",
+"quando": "2026-12-09"
+},
+"orbetello-gr--tombolo-della-feniglia": {
+"quando": "2026-12-09",
+"visto": "Feniglia",
+"scartato": [
+42.413428,
+11.244054,
+"Italia"
 ]
 },
 "ostellato-fe--museo-del-territorio-di-ostellato": {
@@ -2236,6 +2623,15 @@
 "P.zza Sant'Agostino, 47864 Pennabilli RN, Italia"
 ]
 },
+"pescaglia-lu--museo-di-celle-dei-puccini": {
+"quando": "2026-12-09",
+"visto": "Museo Pucciniano di Celle \"Associazione Lucchesi nel Mondo\"",
+"scartato": [
+43.965413,
+10.456118,
+"Via Meletori, 27, 55064 Celle LU, Italia"
+]
+},
 "piacenza-pc--cappella-ducale-di-palazzo-farnese": {
 "quando": "2026-12-09",
 "visto": "Cappella Farnese",
@@ -2337,6 +2733,20 @@
 "Piazza Nuova, 1, 53026 Monticchiello SI, Italia"
 ]
 },
+"pietrasanta-lu--casa-natale-di-giosue-carducci": {
+"lat": 43.954815,
+"lon": 10.265528,
+"nome": "Casa Natale Giosuè Carducci",
+"indirizzo": "Via Valdicastello Carducci, 186, 55045 Pietrasanta LU, Italia",
+"quando": "2026-12-09"
+},
+"pietrasanta-lu--musa-museo-virtuale-della-scultura-e-del": {
+"lat": 43.955248,
+"lon": 10.234504,
+"nome": "MuSA Museo Virtuale della Scultura e dell'Architettura",
+"indirizzo": "Via Sant' Agostino, 61, 55045 Pietrasanta LU, Italia",
+"quando": "2026-12-09"
+},
 "pieve-di-cento-bo--pinacoteca-civica-le-scuole": {
 "quando": "2026-12-09",
 "visto": "",
@@ -2346,6 +2756,66 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"pisa-pi--camminamento-sulle-mura": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"pisa-pi--collezioni-egittologiche": {
+"quando": "2026-12-09",
+"visto": "Collezioni Egittologiche Edda Bresciani",
+"scartato": [
+43.71836,
+10.399953,
+"Primo piano: occorre suonare il campanello per entrare nel palazzo, Via S. Frediano, 12, 56126 Pisa PI, Italia"
+]
+},
+"pisa-pi--lungarni-e-ponte-di-mezzo": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"pisa-pi--murale-tuttomondo-di-keith-haring": {
+"quando": "2026-12-09",
+"visto": "Tuttomondo (Keith Haring)",
+"scartato": [
+43.711183,
+10.398329,
+"P.za V. Emanuele II, 18, 56125 Pisa PI, Italia"
+]
+},
+"pisa-pi--museo-anatomico-veterinario": {
+"lat": 43.70801,
+"lon": 10.411843,
+"nome": "Museo Anatomico Veterinario",
+"indirizzo": "Viale delle Piagge, 2, 56100 Pisa PI, Italia",
+"quando": "2026-12-09"
+},
+"pisa-pi--museo-di-anatomia-patologica-e-paleopato": {
+"lat": 43.716544,
+"lon": 10.38996,
+"nome": "Museo di Anatomia Patologica",
+"indirizzo": "Via dei Macelli, 56126 Pisa PI, Italia",
+"quando": "2026-12-09"
+},
+"pisa-pi--torre-guelfa-della-cittadella-vecchia": {
+"quando": "2026-12-09",
+"visto": "Torre Guelfa",
+"scartato": [
+43.713844,
+10.390712,
+"Lungarno Ranieri Simonelli, 16, 56126 Pisa PI, Italia"
+]
+},
+"pitigliano-gr--palazzo-orsini-e-musei": {
+"quando": "2026-12-09",
+"visto": "Museo di Palazzo Orsini",
+"scartato": [
+42.634782,
+11.668627,
+"Piazza della Fortezza Orsini, 25, 58017 Pitigliano GR, Italia"
+]
 },
 "poggibonsi-si--chiesa-di-santa-maria-assunta-e-raccolta": {
 "quando": "2026-12-09",
@@ -2912,6 +3382,52 @@
 "indirizzo": "Via Due Martiri, 2, 47030 San Mauro Pascoli FC, Italia",
 "quando": "2026-12-09"
 },
+"san-miniato-pi--mercato-dell-antiquariato-e-dell-artigia": {
+"quando": "2026-12-09",
+"visto": "Mercatino del Collezionismo, dell'Antiquariato e degli Hobbisti",
+"scartato": [
+43.699281,
+10.583552,
+"Piazza Domenico Cavalca, 56010 Vicopisano PI, Italia"
+]
+},
+"san-miniato-pi--museo-del-palazzo-comunale-e-oratorio-de": {
+"lat": 43.679628,
+"lon": 10.852621,
+"nome": "Museo di Palazzo Comunale e Oratorio Loretino",
+"indirizzo": "Via Vittime del Duomo, 8, 56028 San Miniato PI, Italia",
+"quando": "2026-12-09"
+},
+"san-miniato-pi--museo-e-area-archeologica-di-san-genesio": {
+"quando": "2026-12-09",
+"visto": "Area archeologica San Genesio",
+"scartato": [
+43.692536,
+10.883116,
+"Via Capocavallo, 56028 San Miniato PI, Italia"
+]
+},
+"san-miniato-pi--raccolta-dell-accademia-degli-euteleti": {
+"quando": "2026-12-09",
+"visto": "Accademia degli Euteleti",
+"scartato": [
+43.680565,
+10.8603,
+"Piazza XX Settembre, 21, 56028 San Miniato PI, Italia"
+]
+},
+"san-miniato-pi--raccolta-dell-arciconfraternita-della-mi": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"san-miniato-pi--via-angelica": {
+"lat": 43.679741,
+"lon": 10.849282,
+"nome": "La Via Angelica",
+"indirizzo": "Piazza del Popolo, 32, 56028 San Miniato PI, Italia",
+"quando": "2026-12-09"
+},
 "san-pietro-in-casale-bo--palazzo-calderini-a-rubizzano": {
 "quando": "2026-12-09",
 "visto": "Palazzo Calderini",
@@ -3123,6 +3639,22 @@
 "Via Volta, 43019 Soragna PR, Italia"
 ]
 },
+"sorano-gr--museo-di-san-mamiliano": {
+"lat": 42.657311,
+"lon": 11.646556,
+"nome": "Museo archeologico di San Mamiliano",
+"indirizzo": "Via del Pretorio, 2, 58010 Sovana GR, Italia",
+"quando": "2026-12-09"
+},
+"sorano-gr--parco-archeologico-citta-del-tufo-e-necr": {
+"quando": "2026-12-09",
+"visto": "Parco Archeologico Città del Tufo",
+"scartato": [
+42.659034,
+11.63477,
+"58010 Sovana GR, Italia"
+]
+},
 "sovicille-si--borgo-murato-di-sovicille": {
 "quando": "2026-12-09",
 "visto": "Borgo",
@@ -3287,6 +3819,23 @@
 "nome": "Rocca Malatestiana di Verucchio o del Sasso",
 "indirizzo": "Via Rocca, 1, 47826 Verucchio RN, Italia",
 "quando": "2026-12-09"
+},
+"viareggio-lu--mercato-di-viareggio": {
+"lat": 43.877771,
+"lon": 10.236996,
+"nome": "Mercato temporaneo di Viareggio",
+"indirizzo": "Viale Guglielmo Marconi, 99-114, 55049 Viareggio LU, Italia",
+"quando": "2026-12-09"
+},
+"viareggio-lu--passeggiata-a-mare-lungomare-regina-marg": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"viareggio-lu--pineta-di-levante": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "vicchio-fi--museo-casa-di-giotto-a-vespignano": {
 "quando": "2026-12-09",
