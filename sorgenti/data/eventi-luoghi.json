@@ -1,5 +1,5 @@
 {
- "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale. 9/12/2026 (chat Places, i 130 luoghi di link-da-fare): lista vuota per gallerie commerciali, accademie, ambasciate, archivi, biblioteche e università senza visita libera, indirizzi e strade, nomi che non sono un luogo; parti di un luogo che ha già la scheda abbinate a quella (Biblioteca Nazionale → Palazzo Reale di Napoli, Casina di Raffaello → Villa Borghese, Palazzina dei Giardini → Palazzina Vigarani, Riviera Nazario Sauro → città vecchia di Gallipoli…). 10/12/2026 sera (chat Places, gli 82 di link-da-fare dopo le province nuove): 52 schede nuove da fonti ufficiali o abbinate a schede esistenti; lista vuota per spazi solo per eventi o affitto (Forte Trionfale, Palazzo Starita, Palazzo Graziani-Baglioni, Fiera di Cagliari), gallerie commerciali (JUS Museum, Artenetwork Orler), sale della Biennale (Palazzo Mora, SPARC*, Palazzetto Marcello), sedi di banche o uffici (Palazzo Taddeoli, Atrio della Provincia di Arezzo), biblioteche universitarie (Complesso degli Angeli), circoli (Casa di Dante), cinema e nomi che non sono un luogo. Casa Luzzati → Palazzo Ducale, che la ospita; Archivio di Stato di Roma → Sant'Ivo alla Sapienza, nel suo cortile; Villa Mussolini è a Riccione. Gagosian, Garage Inferno, Spazio Mecenate, EVOLUX, Officina degli Esordi: gallerie commerciali o spazi per eventi, lista vuota.",
+ "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale. 9/12/2026 (chat Places, i 130 luoghi di link-da-fare): lista vuota per gallerie commerciali, accademie, ambasciate, archivi, biblioteche e università senza visita libera, indirizzi e strade, nomi che non sono un luogo; parti di un luogo che ha già la scheda abbinate a quella (Biblioteca Nazionale → Palazzo Reale di Napoli, Casina di Raffaello → Villa Borghese, Palazzina dei Giardini → Palazzina Vigarani, Riviera Nazario Sauro → città vecchia di Gallipoli…). 10/12/2026 sera (chat Places, gli 82 di link-da-fare dopo le province nuove): 52 schede nuove da fonti ufficiali o abbinate a schede esistenti; lista vuota per spazi solo per eventi o affitto (Forte Trionfale, Palazzo Starita, Palazzo Graziani-Baglioni, Fiera di Cagliari), gallerie commerciali (JUS Museum, Artenetwork Orler), sale della Biennale (Palazzo Mora, SPARC*, Palazzetto Marcello), sedi di banche o uffici (Palazzo Taddeoli, Atrio della Provincia di Arezzo), biblioteche universitarie (Complesso degli Angeli), circoli (Casa di Dante), cinema e nomi che non sono un luogo. Casa Luzzati → Palazzo Ducale, che la ospita; Archivio di Stato di Roma → Sant'Ivo alla Sapienza, nel suo cortile; Villa Mussolini è a Riccione. Gagosian, Garage Inferno, Spazio Mecenate, EVOLUX, Officina degli Esordi: gallerie commerciali o spazi per eventi, lista vuota. 10/12/2026 notte: Palazzo Vassè = Palazzo Vassè Pallavicini (via San Felice 24), già in guida; Palazzo Scarciglia è una sala per feste a Minervino di Lecce, Palazzo delle Arti una galleria commerciale, la Madonna del Voltone un'edicola sacra: lista vuota.",
  "Bologna|Palazzo d’Accursio": [
   "torre-orologio"
  ],
@@ -800,5 +800,20 @@
  "Roma|Garage Inferno Roma": [],
  "Roma|Spazio Mecenate": [],
  "Bari|EVOLUX": [],
- "Bari|Officina degli Esordi": []
+ "Bari|Officina degli Esordi": [],
+ "Bologna|Palazzo Vassè": [
+  "palazzo-pallavicini"
+ ],
+ "Pontedera|PALP – Palazzo Pretorio": [
+  "pontedera-pi--palp-palazzo-pretorio"
+ ],
+ "Jesolo|JMuseo": [
+  "jesolo-ve--jmuseo"
+ ],
+ "Jesolo|JMuseo - Jesolo": [
+  "jesolo-ve--jmuseo"
+ ],
+ "Lecce|Palazzo Scarciglia Lecce": [],
+ "Lecce|Palazzo delle Arti": [],
+ "Sassuolo|Madonna del Voltone Sassuolo": []
 }

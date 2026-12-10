@@ -619,5 +619,13 @@ const PLACES = [
  hours:"Su appuntamento",booking:"Sì (051 461100)",duration:"1,5 h",access:"Da verificare",
  official:"https://museomemoriale.com/",
  sources:[["Bologna Welcome, Museo Memoriale della Libertà", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-memoriale-della-liberta", "uff"],
-          ["Comune di Bologna, Quartiere Savena: Museo Memoriale della Libertà", "https://quartieri.comune.bologna.it/quartieri/savena/memoria-quartiere/monumenti-savena/museo-memoriale-liberta", "uff"]]}
+          ["Comune di Bologna, Quartiere Savena: Museo Memoriale della Libertà", "https://quartieri.comune.bologna.it/quartieri/savena/memoria-quartiere/monumenti-savena/museo-memoriale-liberta", "uff"]]},
+
+{id:"pepoli-campogrande",name:"Palazzo Pepoli Campogrande",mic:"DBUnico.107793",cat:"storia",sub:"Palazzi e ville",lat:44.4927,lng:11.34624,
+ desc:"Detto anche Palazzo Pepoli «Nuovo», fu avviato nel 1653 da Odoardo Pepoli di fronte al trecentesco Palazzo Pepoli Vecchio ed è una sede della Pinacoteca Nazionale: lo scalone ha due ovali di Domenico Maria Canuti (1665) e il Salone d'onore la sua Apoteosi di Ercole (1669-1671); le sale del piano nobile sono affrescate dai maggiori decoratori bolognesi tra Seicento e primo Settecento.",
+ why:"Uno dei cicli di affreschi barocchi più ricchi di Bologna.",
+ address:"Via Castiglione 7, 40124 Bologna",price:"Da verificare",free:null,card:false,unesco:false,view:false,indoor:true,status:"closed",statusNote:"Chiuso per lavori di restauro: la Pinacoteca ne prevede la riapertura (pagina ufficiale riletta il 10/12/2026)",
+ hours:"Chiuso per restauro",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://pinacotecabologna.cultura.gov.it/en/le-sedi/palazzo-pepoli-campogrande",
+ sources:[["Pinacoteca Nazionale di Bologna, Palazzo Pepoli Campogrande", "https://pinacotecabologna.cultura.gov.it/en/le-sedi/palazzo-pepoli-campogrande", "uff"]]}
 ];

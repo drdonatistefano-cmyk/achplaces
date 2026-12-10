@@ -219,6 +219,17 @@ NUOVI = [
       [["Bologna Welcome, Museo Memoriale della Libertà", BW + "musei-e-collezioni-private/museo-memoriale-della-liberta", "uff"],
        ["Comune di Bologna, Quartiere Savena: Museo Memoriale della Libertà", "https://quartieri.comune.bologna.it/quartieri/savena/memoria-quartiere/monumenti-savena/museo-memoriale-liberta", "uff"]],
       mic="DBUnico.101942", hours="Su appuntamento", booking="Sì (051 461100)", duration="1,5 h"),
+    # 10/12/2026 (chat Places, voce MiC rimasta aperta dal 4/12): pagina della Pinacoteca riletta oggi, ancora chiuso per lavori;
+    # punto da Wikidata Q27989760 (Wiki Loves Monuments)
+    L("pepoli-campogrande", "Palazzo Pepoli Campogrande", "storia", "Palazzi e ville", COORD.get("pepoli-campogrande"),
+      "Detto anche Palazzo Pepoli «Nuovo», fu avviato nel 1653 da Odoardo Pepoli di fronte al trecentesco Palazzo Pepoli Vecchio ed è una sede della Pinacoteca Nazionale: lo scalone ha due ovali di Domenico Maria Canuti (1665) e il Salone d'onore la sua Apoteosi di Ercole (1669-1671); le sale del piano nobile sono affrescate dai maggiori decoratori bolognesi tra Seicento e primo Settecento.",
+      "Uno dei cicli di affreschi barocchi più ricchi di Bologna.",
+      "Via Castiglione 7, 40124 Bologna", "Da verificare", None,
+      "https://pinacotecabologna.cultura.gov.it/en/le-sedi/palazzo-pepoli-campogrande",
+      [["Pinacoteca Nazionale di Bologna, Palazzo Pepoli Campogrande", "https://pinacotecabologna.cultura.gov.it/en/le-sedi/palazzo-pepoli-campogrande", "uff"]],
+      mic="DBUnico.107793", status="closed",
+      statusNote="Chiuso per lavori di restauro: la Pinacoteca ne prevede la riapertura (pagina ufficiale riletta il 10/12/2026)",
+      hours="Chiuso per restauro", duration="1 h"),
 ]
 
 # MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)

@@ -50,7 +50,7 @@ def main():
         pg.on("pageerror", lambda e: err.append(str(e)))
         pg.goto(f"http://127.0.0.1:{srv.server_port}/scorri/#bologna-bo")
         pg.wait_for_function("document.getElementById('carica').hidden", timeout=120000)
-        pg.get_by_text("Scorri", exact=True).first.click()
+        pg.get_by_text("Sfoglia", exact=True).first.click()   # 9/12/2026: il pulsante non si chiama più «Scorri» (Stefano: «Non la chiamare più scorri»)
         pg.wait_for_function("document.querySelectorAll('section.carta').length>3", timeout=30000)
         pg.wait_for_timeout(1500)
         schede = pg.evaluate("""()=>[...document.querySelectorAll('section.carta')].map(x=>({id:x._p&&x._p.id,n:x.querySelectorAll('.evqS').length,
