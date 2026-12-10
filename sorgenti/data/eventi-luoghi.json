@@ -1,5 +1,5 @@
 {
- "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale. 9/12/2026 (chat Places, i 130 luoghi di link-da-fare): lista vuota per gallerie commerciali, accademie, ambasciate, archivi, biblioteche e università senza visita libera, indirizzi e strade, nomi che non sono un luogo; parti di un luogo che ha già la scheda abbinate a quella (Biblioteca Nazionale → Palazzo Reale di Napoli, Casina di Raffaello → Villa Borghese, Palazzina dei Giardini → Palazzina Vigarani, Riviera Nazario Sauro → città vecchia di Gallipoli…).",
+ "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale. 9/12/2026 (chat Places, i 130 luoghi di link-da-fare): lista vuota per gallerie commerciali, accademie, ambasciate, archivi, biblioteche e università senza visita libera, indirizzi e strade, nomi che non sono un luogo; parti di un luogo che ha già la scheda abbinate a quella (Biblioteca Nazionale → Palazzo Reale di Napoli, Casina di Raffaello → Villa Borghese, Palazzina dei Giardini → Palazzina Vigarani, Riviera Nazario Sauro → città vecchia di Gallipoli…). 10/12/2026 sera (chat Places, gli 82 di link-da-fare dopo le province nuove): 52 schede nuove da fonti ufficiali o abbinate a schede esistenti; lista vuota per spazi solo per eventi o affitto (Forte Trionfale, Palazzo Starita, Palazzo Graziani-Baglioni, Fiera di Cagliari), gallerie commerciali (JUS Museum, Artenetwork Orler), sale della Biennale (Palazzo Mora, SPARC*, Palazzetto Marcello), sedi di banche o uffici (Palazzo Taddeoli, Atrio della Provincia di Arezzo), biblioteche universitarie (Complesso degli Angeli), circoli (Casa di Dante), cinema e nomi che non sono un luogo. Casa Luzzati → Palazzo Ducale, che la ospita; Archivio di Stato di Roma → Sant'Ivo alla Sapienza, nel suo cortile; Villa Mussolini è a Riccione. Gagosian, Garage Inferno, Spazio Mecenate, EVOLUX, Officina degli Esordi: gallerie commerciali o spazi per eventi, lista vuota.",
  "Bologna|Palazzo d’Accursio": [
   "torre-orologio"
  ],
@@ -579,5 +579,226 @@
  "Torino|TAIT Gallery Torino": [],
  "Verona|Fondazione Cariverona": [],
  "Verona|Galleria Aperta del Liceo Artistico Nani-Boccioni": [],
- "Verona|Galleria La Giarina": []
+ "Verona|Galleria La Giarina": [],
+ "Sanremo|Forte Santa Tecla": [
+  "sanremo-im--forte-di-santa-tecla"
+ ],
+ "Mantova|Palazzo della Ragione (Sonnabend Collection Mantova)": [
+  "mantova-mn--piazza-erbe-palazzo-della-ragione-e-torr"
+ ],
+ "Padova|Museo Eremitani": [
+  "padova-pd--musei-civici-agli-eremitani"
+ ],
+ "Spoleto|Rocca Albornoz": [
+  "spoleto-pg--rocca-albornoziana-e-museo-nazionale-del"
+ ],
+ "Siena|Palazzo Pubblico – Museo Civico e Magazzini del Sale": [
+  "siena-si--palazzo-pubblico-e-museo-civico"
+ ],
+ "Castellina in Chianti|Museo Archeologico del Chianti": [
+  "castellina-in-chianti-si--rocca-e-museo-archeologico-del-chianti-s"
+ ],
+ "Cavalese|Museo Arte Contemporanea Cavalese": [
+  "cavalese-tn--centro-d-arte-contemporanea"
+ ],
+ "Riva del Garda|Museo Alto Garda": [
+  "riva-del-garda-tn--rocca-di-riva-e-mag-museo-alto-garda"
+ ],
+ "Rovereto|Mart Rovereto": [
+  "rovereto-tn--mart-museo-di-arte-moderna-e-contemporan"
+ ],
+ "Gallarate|Museo MA*GA": [
+  "gallarate-va--ma-ga-museo-arte-gallarate"
+ ],
+ "Como|Distretto Lago di Como": [],
+ "Spoleto|Mostra diffusa": [],
+ "Venezia|Venezia e Oderzo": [],
+ "Cagliari|Fiera di Cagliari": [],
+ "San Pietro Vernotico|Cinema Massimo": [],
+ "Marcon|Artenetwork Orler": [],
+ "Torgiano|Palazzo Graziani-Baglioni": [],
+ "Arezzo|Palazzo della Provincia – Atrio d'onore": [],
+ "Venezia|Pinault Collection (Palazzo Grassi)": [
+  "venezia-ve--palazzo-grassi-pinault-collection"
+ ],
+ "Venezia|Scuola Grande di San Marco": [
+  "venezia-ve--scuola-grande-di-san-marco"
+ ],
+ "Venezia|M9": [
+  "venezia-ve--m9-museo-del-900"
+ ],
+ "Venezia|La Casa di The Human Safety Net": [
+  "venezia-ve--casa-di-the-human-safety-net-procuratie-"
+ ],
+ "Venezia|Palazzetto Bru Zane": [
+  "venezia-ve--palazzetto-bru-zane"
+ ],
+ "Venezia|Fondazione Bevilacqua La Masa": [
+  "venezia-ve--fondazione-bevilacqua-la-masa-galleria-d"
+ ],
+ "Venezia|Galleria di Piazza San Marco e Palazzetto Tito I Casermetta 9, Forte Marghera": [
+  "venezia-ve--fondazione-bevilacqua-la-masa-galleria-d"
+ ],
+ "Venezia|European Cultural Centre – Palazzo Mora": [],
+ "Venezia|SPARC* - Spazio Arte Contemporanea": [],
+ "Venezia|Palazzetto Marcello": [],
+ "Portogruaro|Palazzo Vescovile": [
+  "portogruaro-ve--palazzo-vescovile"
+ ],
+ "Trento|Palazzo delle Albere": [
+  "trento-tn--palazzo-delle-albere"
+ ],
+ "Trento|Galleria Civica Trento": [
+  "trento-tn--galleria-civica-di-trento"
+ ],
+ "Trieste|Magazzino 26": [
+  "trieste-ts--magazzino-26-e-museo-del-mare"
+ ],
+ "Trieste|Salone degli Incanti": [
+  "trieste-ts--salone-degli-incanti"
+ ],
+ "Trieste|Museo LETS": [
+  "trieste-ts--museo-lets-letteratura-trieste"
+ ],
+ "Varese|Fondazione Marcello Morandini": [
+  "varese-va--fondazione-marcello-morandini"
+ ],
+ "Merano|Kunsthaus Merano": [
+  "merano-bz--kunsthaus-merano"
+ ],
+ "Padova|Palazzo Zabarella": [
+  "padova-pd--palazzo-zabarella"
+ ],
+ "Roma|Accademia di Francia a Roma - Villa Medici": [
+  "roma-rm--villa-medici-accademia-di-francia"
+ ],
+ "Roma|Villa Medici": [
+  "roma-rm--villa-medici-accademia-di-francia"
+ ],
+ "Roma|Arco di Giano Roma": [
+  "roma-rm--arco-di-giano"
+ ],
+ "Roma|Archivio di Stato di Roma": [
+  "roma-rm--sant-ivo-alla-sapienza"
+ ],
+ "Roma|Musei di San Salvatore in Lauro": [
+  "roma-rm--complesso-monumentale-di-san-salvatore-i"
+ ],
+ "Roma|Museo Storico della Fanteria": [
+  "roma-rm--museo-storico-della-fanteria"
+ ],
+ "Roma|WeGil": [
+  "roma-rm--wegil"
+ ],
+ "Roma|Forte Trionfale": [],
+ "Torino|Santuario di Nostra Signora della Salute": [
+  "torino-to--santuario-di-nostra-signora-della-salute"
+ ],
+ "Napoli|Acquedotto Augusteo del Serino Napoli": [
+  "napoli-na--acquedotto-augusteo-del-serino"
+ ],
+ "Napoli|Gallerie d’Italia Napoli": [
+  "napoli-na--gallerie-d-italia-napoli"
+ ],
+ "Napoli|Palazzo Caracciolo di Avellino Napoli": [
+  "napoli-na--palazzo-caracciolo-di-avellino-fondazion"
+ ],
+ "Napoli|JUS Museum / Galleria d'Arte": [],
+ "Palermo|Palazzo Bonocore": [
+  "palermo-pa--palazzo-bonocore"
+ ],
+ "Palermo|Palazzo Sant'Elia": [
+  "palermo-pa--palazzo-sant-elia"
+ ],
+ "Parma|Palazzo del Governatore": [
+  "parma-pr--palazzo-del-governatore"
+ ],
+ "Parma|Palazzo Pigorini": [
+  "parma-pr--palazzo-pigorini"
+ ],
+ "Parma|Palazzo Tarasconi": [
+  "parma-pr--palazzo-tarasconi"
+ ],
+ "Reggio nell'Emilia|Palazzo Magnani": [
+  "reggio-emilia-re--palazzo-magnani"
+ ],
+ "Reggio nell'Emilia|Palazzo da Mosto Reggio nell'Emilia": [
+  "reggio-emilia-re--palazzo-da-mosto"
+ ],
+ "Perugia|Palazzo Baldeschi Al Corso": [
+  "perugia-pg--palazzo-baldeschi-al-corso"
+ ],
+ "Lecce|Chiesa di Sant'Irene Lecce": [
+  "lecce-le--chiesa-di-sant-irene"
+ ],
+ "Lecce|Fondazione Biscozzi": [
+  "lecce-le--fondazione-biscozzi-rimbaud"
+ ],
+ "Lecce|Lecce – Museo MUST I Cosenza – Galleria Nazionale di Cosenza": [
+  "lecce-le--must-museo-storico-della-citta-di-lecce"
+ ],
+ "Bari|Chiesa di Santa Teresa dei Maschi": [
+  "bari-ba--chiesa-di-santa-teresa-dei-maschi"
+ ],
+ "Bari|Palazzo San Michele Bari": [
+  "bari-ba--palazzo-san-michele"
+ ],
+ "Bari|Teatro Kursaal Santa Lucia": [
+  "bari-ba--teatro-kursaal-santa-lucia"
+ ],
+ "Bari|Palazzo Starita Bari": [],
+ "Rutigliano|Palazzo Settanni": [
+  "rutigliano-ba--palazzo-settanni-e-mudias"
+ ],
+ "Fiorano Modenese|Museo del Presepe Etnico di Spezzano Fiorano Modenese": [
+  "fiorano-modenese-mo--museo-del-presepe-etnico"
+ ],
+ "Arezzo|Galleria d’Arte Moderna e Contemporanea": [
+  "arezzo-ar--galleria-comunale-d-arte-contemporanea"
+ ],
+ "Cagliari|Centro Comunale d'Arte e Cultura Il Ghetto": [
+  "cagliari-ca--il-ghetto-centro-comunale-d-arte-e-cultu"
+ ],
+ "Genova|Casa Luzzati": [
+  "genova-ge--palazzo-ducale-e-torre-grimaldina"
+ ],
+ "Milano|Palazzo Marino": [
+  "milano-mi--palazzo-marino"
+ ],
+ "Firenze|Manifattura Tabacchi": [
+  "firenze-fi--manifattura-tabacchi"
+ ],
+ "Firenze|Complesso Monumentale degli Angeli": [],
+ "Firenze|Società delle Belle Arti – Circolo degli Artisti “Casa di Dante”": [],
+ "Rimini|Villa Mussolini": [
+  "riccione-rn--villa-mussolini"
+ ],
+ "Livorno|Palazzo Taddeoli": [],
+ "Sassari|Ex casa circondariale di Sassari": [],
+ "Napoli|MANN - Museo Archeologico Nazionale di Napoli": [
+  "napoli-na--museo-archeologico-nazionale-mann"
+ ],
+ "Napoli|Casa della Lettura di San Domenico Maggiore Napoli": [
+  "napoli-na--san-domenico-maggiore"
+ ],
+ "Torino|Palazzo Reale": [
+  "torino-to--musei-reali-palazzo-reale"
+ ],
+ "Sassuolo|Paggeria Arte Sassuolo": [
+  "sassuolo-mo--palazzo-ducale-di-sassuolo"
+ ],
+ "Roma|Basilica dei Santi Bonifazio e Alessio Roma": [
+  "roma-rm--basilica-dei-santi-bonifacio-e-alessio-a"
+ ],
+ "Lecce|Teatro Paisiello": [
+  "lecce-le--teatro-paisiello"
+ ],
+ "Ercolano|Villa Campioleto": [
+  "ercolano-na--villa-campolieto"
+ ],
+ "Roma|Gagosian": [],
+ "Roma|Garage Inferno Roma": [],
+ "Roma|Spazio Mecenate": [],
+ "Bari|EVOLUX": [],
+ "Bari|Officina degli Esordi": []
 }
