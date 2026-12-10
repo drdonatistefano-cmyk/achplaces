@@ -78,8 +78,29 @@ def giusto(p, r):
                for v in O.varianti(p["nome"]))
 
 
+def unisci():
+    """10/12/2026: le parti del giro (punti-cercati-p<K>.json, una per lavoro in parallelo) entrano in punti-cercati.json
+    e i punti trovati in coord-luoghi.json con la lettera «m». Vince il risultato più recente."""
+    fatti = json.loads(OUT.read_text()) if OUT.exists() else {}
+    co = json.loads((DATI / "coord-luoghi.json").read_text())
+    n = t = 0
+    for f in sorted(DATI.glob("punti-cercati-p*.json")):
+        for pid, r in json.loads(f.read_text()).items():
+            if pid in fatti and fatti[pid].get("quando", "") > r.get("quando", ""):
+                continue
+            fatti[pid] = r; n += 1
+            if r.get("lat"):
+                co[pid] = [round(r["lat"], 5), round(r["lon"], 5), "m"]; t += 1
+    OUT.write_text(json.dumps(dict(sorted(fatti.items())), ensure_ascii=False, indent=0))
+    (DATI / "coord-luoghi.json").write_text(json.dumps(dict(sorted(co.items())), ensure_ascii=False, separators=(",", ":")))
+    print(f"unione delle parti: {n} risultati, {t} punti trovati")
+
+
 def main(argv):
     from playwright.sync_api import sync_playwright
+    if "--unisci" in argv:
+        return unisci()
+    parte = argv[argv.index("--parte") + 1] if "--parte" in argv else ""   # «K/M»: solo i luoghi con indice % M == K
     minuti = float(argv[argv.index("--minuti") + 1]) if "--minuti" in argv else 100
     mx = int(argv[argv.index("--max") + 1]) if "--max" in argv else 10 ** 6
     fatti = json.loads(OUT.read_text()) if OUT.exists() else {}
@@ -91,8 +112,13 @@ def main(argv):
         if f and (oggi - datetime.date.fromisoformat(f["quando"])).days < 30:
             continue
         lista.append(p)
+    if parte:
+        k, m = (int(x) for x in parte.split("/"))
+        lista = [p for i, p in enumerate(lista) if i % m == k]
     lista = lista[:mx]
     print("da cercare:", len(lista), flush=True)
+    out_p = DATI / f"punti-cercati-p{parte.split('/')[0]}.json" if parte else None
+    miei = {}
     t0, si, no = time.time(), 0, 0
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -107,19 +133,26 @@ def main(argv):
                 print("errore", p["pid"], str(ex)[:80], flush=True)
                 r = None
             if giusto(p, r):
-                fatti[p["pid"]] = {**r, "quando": oggi.isoformat()}
+                fatti[p["pid"]] = miei[p["pid"]] = {**r, "quando": oggi.isoformat()}
                 co[p["pid"]] = [round(r["lat"], 5), round(r["lon"], 5), "m"]
                 si += 1
             else:
-                fatti[p["pid"]] = {"quando": oggi.isoformat(), "visto": (r or {}).get("nome", ""),
+                fatti[p["pid"]] = miei[p["pid"]] = {"quando": oggi.isoformat(), "visto": (r or {}).get("nome", ""),
                                    "scartato": [r["lat"], r["lon"], r.get("indirizzo", "")] if r else None}
                 no += 1
-            if n % 25 == 24:
+            if out_p and n % 25 == 24:   # in parallelo ogni parte scrive solo il suo file (niente conflitti)
+                out_p.write_text(json.dumps(dict(sorted(miei.items())), ensure_ascii=False, indent=0))
+                print(f"{n + 1}/{len(lista)}: {si} trovati, {no} no", flush=True)
+            elif n % 25 == 24:
                 OUT.write_text(json.dumps(dict(sorted(fatti.items())), ensure_ascii=False, indent=0))
                 (DATI / "coord-luoghi.json").write_text(json.dumps(dict(sorted(co.items())), ensure_ascii=False, separators=(",", ":")))
                 print(f"{n + 1}/{len(lista)}: {si} trovati, {no} no", flush=True)
             time.sleep(2.5)
         b.close()
+    if out_p:
+        out_p.write_text(json.dumps(dict(sorted(miei.items())), ensure_ascii=False, indent=0))
+        print(f"fine della parte {parte}: {si} trovati, {no} non trovati o diversi", flush=True)
+        return
     OUT.write_text(json.dumps(dict(sorted(fatti.items())), ensure_ascii=False, indent=0))
     (DATI / "coord-luoghi.json").write_text(json.dumps(dict(sorted(co.items())), ensure_ascii=False, separators=(",", ":")))
     print(f"fine: {si} trovati, {no} non trovati o diversi", flush=True)
