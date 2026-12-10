@@ -1,5 +1,5 @@
 {
-"firma_coord_luoghi": "1af1d4fae364",
+"firma_coord_luoghi": "3f9fb779d059",
 "soglia_km": 1.0,
 "punti": {
 "abano-terme-pd--chiesa-del-sacro-cuore": [
@@ -114,6 +114,10 @@
 1.2,
 "Lerici (SP)"
 ],
+"andezeno-to--castello-e-torre-campanaria": [
+2.4,
+"Pavarolo (TO)"
+],
 "andezeno-to--museo-balbiano": [
 2.6,
 "Riva presso Chieri (TO)"
@@ -174,10 +178,6 @@
 3.3,
 "Dolceacqua (IM)"
 ],
-"aquileia-ud--sepolcreto-romano": [
-4.4,
-"Cervignano del Friuli (UD)"
-],
 "arcidosso-gr--castello-aldobrandesco-e-museo-del-paesa": [
 3.4,
 "Santa Fiora (GR)"
@@ -185,6 +185,10 @@
 "arcinazzo-romano-rm--centro-storico-e-piazza-di-santa-maria-a": [
 3.3,
 "Roiate (RM)"
+],
+"arenzano-ge--relitto-della-petroliera-haven": [
+3.1,
+"mare o fuori Italia"
 ],
 "ariccia-rm--palazzo-chigi": [
 3.2,
@@ -250,6 +254,10 @@
 3.9,
 "Introd (AO)"
 ],
+"badia-bz--prati-dell-armentara": [
+1.2,
+"La Valle/Wengen (BZ)"
+],
 "bagheria-pa--corso-umberto-i": [
 2.6,
 "Ficarazzi (PA)"
@@ -313,6 +321,10 @@
 "belluno-bl--via-roma-e-piazza-vittorio-emanuele": [
 4.7,
 "Soverzene (BL)"
+],
+"belvi-nu--foresta-di-uatzo-e-trenino-verde": [
+2.6,
+"Tonara (NU)"
 ],
 "bergamo-bg--parco-dei-colli": [
 2.1,
@@ -446,10 +458,6 @@
 1.4,
 "Mazzano Romano (RM)"
 ],
-"calitri-av--borgo-castello": [
-4.9,
-"Pescopagano (PZ)"
-],
 "calvi-dell-umbria-tr--presepe-monumentale-e-oratorio-di-sant-a": [
 2.3,
 "Narni (TR)"
@@ -465,10 +473,6 @@
 "cameri-no--parco-naturale-del-ticino-a-cameri": [
 1.5,
 "Bellinzago Novarese (NO)"
-],
-"campagnola-emilia-re--corte-di-san-bernardino-casa-folloni": [
-6.0,
-"Novellara (RE)"
 ],
 "campello-sul-clitunno-pg--eremo-di-sant-antonio": [
 2.2,
@@ -698,10 +702,6 @@
 3.2,
 "Corvara (PE)"
 ],
-"castiglione-chiavarese-ge--museo-diffuso-della-cultura-contadina-ec": [
-1.7,
-"Deiva Marina (SP)"
-],
 "castiglione-dei-pepoli-bo--lago-brasimone-e-foresta-del-poranceto": [
 1.9,
 "Camugnano (BO)"
@@ -822,6 +822,10 @@
 2.0,
 "Montalto Dora (TO)"
 ],
+"chies-d-alpago-bl--sentiero-della-sensibilita": [
+1.5,
+"Tambre (BL)"
+],
 "chignolo-po-pv--cedro-di-chignolo-po": [
 10.7,
 "Arena Po (PV)"
@@ -893,6 +897,10 @@
 "comunanza-ap--museo-di-arte-sacra-musei-sistini-del-pi": [
 3.6,
 "Force (AP)"
+],
+"comunanza-ap--ruderi-del-castello": [
+3.6,
+"Smerillo (FM)"
 ],
 "conca-dei-marini-sa--chiesa-di-sant-antonio-san-giovanni-batt": [
 2.3,
@@ -1186,6 +1194,10 @@
 4.4,
 "Daverio (VA)"
 ],
+"gazzuolo-mn--portici-gonzagheschi-e-centro-storico": [
+3.1,
+"San Martino dall'Argine (MN)"
+],
 "gemmano-rn--grotte-e-riserva-naturale-di-onferno": [
 8.2,
 "mare o fuori Italia"
@@ -1253,10 +1265,6 @@
 "guardabosone-vc--museo-degli-antichi-mestieri-e-delle-att": [
 3.3,
 "Sostegno (BI)"
-],
-"guardavalle-cz--museo-pietrarotta-arti-mestieri-civilta-": [
-3.5,
-"Pazzano (RC)"
 ],
 "introdacqua-aq--torre-medievale-dongione-e-centro-storic": [
 1.8,
@@ -1454,10 +1462,6 @@
 4.1,
 "Montecatini-Terme (PT)"
 ],
-"marmora-cn--borgata-san-sebastiano": [
-1.0,
-"Canosio (CN)"
-],
 "martina-franca-ta--corso-vittorio-emanuele-e-piazza-xx-sett": [
 1.1,
 "Locorotondo (BA)"
@@ -1550,10 +1554,6 @@
 1.2,
 "Montechiaro d'Acqui (AL)"
 ],
-"mombercelli-at--resti-del-castello": [
-5.4,
-"San Marzano Oliveto (AT)"
-],
 "mompantero-to--museo-della-resistenza": [
 6.8,
 "Bussoleno (TO)"
@@ -1586,10 +1586,6 @@
 1.1,
 "Agliana (PT)"
 ],
-"montanaro-to--castello-dei-conti-frola": [
-2.8,
-"Brandizzo (TO)"
-],
 "montanaro-to--via-maestra-e-casa-bricca": [
 5.1,
 "Chivasso (TO)"
@@ -1609,6 +1605,10 @@
 "monte-sant-angelo-fg--belvedere-sul-golfo-di-manfredonia": [
 18.6,
 "mare o fuori Italia"
+],
+"montebelluna-tv--bosco-del-montello": [
+3.8,
+"Volpago del Montello (TV)"
 ],
 "montebruno-ge--ponte-sul-trebbia-e-borgo": [
 2.0,
@@ -1641,10 +1641,6 @@
 "montefalcone-appennino-fm--chiese-di-san-michele-arcangelo-san-piet": [
 5.8,
 "Montelparo (FM)"
-],
-"montefalcone-appennino-fm--museo-dei-fossili-e-dei-minerali-museo-d": [
-2.7,
-"Force (AP)"
 ],
 "montefiorino-mo--pieve-di-santa-maria-assunta-di-rubbiano": [
 5.2,
@@ -1893,10 +1889,6 @@
 "palazzolo-acreide-sr--palazzi-barocchi-del-centro": [
 1.8,
 "Buscemi (SR)"
-],
-"palazzolo-sull-oglio-bs--museo-di-storia-e-architettura-navale-il": [
-2.6,
-"Cologne (BS)"
 ],
 "palermo-pa--museo-diocesano-e-palazzo-arcivescovile": [
 1.1,
@@ -2226,10 +2218,6 @@
 8.7,
 "San Lorenzo al Mare (IM)"
 ],
-"riva-presso-chieri-to--casetta-natia-di-san-domenico-savio": [
-3.1,
-"Buttigliera d'Asti (AT)"
-],
 "rocca-di-cave-rm--scogliera-cretacica-fossile-monumento-na": [
 2.1,
 "Genazzano (RM)"
@@ -2273,6 +2261,10 @@
 "ronco-briantino-mb--chiesa-parrocchiale-di-sant-ambrogio": [
 3.3,
 "Sulbiate (MB)"
+],
+"ronco-scrivia-ge--ponte-sullo-scrivia": [
+1.4,
+"Busalla (GE)"
 ],
 "roppolo-bi--chiesa-di-san-michele": [
 5.2,
@@ -2422,17 +2414,9 @@
 11.4,
 "Cerreto di Spoleto (PG)"
 ],
-"sant-andrea-apostolo-dello-ionio-cz--palazzo-scoppa-e-convento-delle-suore-ri": [
-4.8,
-"Badolato (CZ)"
-],
 "sant-elena-sannita-is--chiesa-di-san-michele-arcangelo-e-chiesa": [
 1.5,
 "Frosolone (IS)"
-],
-"santa-cristina-e-bissone-pv--museo-contadino-della-bassa-pavese-museo": [
-3.1,
-"Zerbo (PV)"
 ],
 "santa-croce-del-sannio-bn--chiesa-di-santa-croce": [
 3.9,
@@ -2762,6 +2746,10 @@
 4.5,
 "Valdidentro (SO)"
 ],
+"valgioie-to--sentiero-dei-franchi": [
+3.9,
+"Sant'Antonino di Susa (TO)"
+],
 "valle-di-maddaloni-ce--chiesa-di-santa-maria-delle-grazie": [
 6.7,
 "San Nicola la Strada (CE)"
@@ -2910,6 +2898,10 @@
 10.4,
 "Magenta (MI)"
 ],
+"vignola-mo--pista-ciclabile-modena-vignola": [
+2.7,
+"Castelvetro di Modena (MO)"
+],
 "vigone-to--chiesa-di-santa-caterina": [
 3.7,
 "Scalenghe (TO)"
@@ -2917,10 +2909,6 @@
 "vigone-to--pinacoteca-comunale-donazione-michele-ba": [
 3.7,
 "Scalenghe (TO)"
-],
-"villa-d-alme-bg--museo-civico-di-scienze-naturali-severo-": [
-6.7,
-"Bergamo (BG)"
 ],
 "villa-san-giovanni-rc--museo-naturalistico-antropologico": [
 8.4,
@@ -2977,6 +2965,10 @@
 "vimercate-mb--convento-di-san-francesco-di-oreno": [
 4.1,
 "Pessano con Bornago (MI)"
+],
+"vinci-fi--giardino-di-leonardo": [
+259.5,
+"Milano (MI)"
 ],
 "vipiteno-bz--municipio": [
 3.7,
