@@ -34,6 +34,11 @@
 "visto": "",
 "scartato": null
 },
+"adria-ro--cattedrale-dei-santi-pietro-e-paolo-e-mu": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "aggius-ss--centro-storico-di-granito": {
 "quando": "2026-12-09",
 "visto": "",
@@ -234,6 +239,13 @@
 16.553139,
 "Piazza della Resistenza, 5, 70022 Altamura BA, Italia"
 ]
+},
+"altivole-tv--memoriale-brion": {
+"lat": 45.750907,
+"lon": 11.910048,
+"nome": "FAI - Memoriale Brion",
+"indirizzo": "Via Castellana, 9, 31030 Altivole TV, Italia",
+"quando": "2026-12-09"
 },
 "alto-reno-terme-bo--parco-del-castagno-di-granaglione": {
 "quando": "2026-12-09",
@@ -550,6 +562,24 @@
 45.220824,
 10.412864,
 "Piazza XX Settembre, 46041 Asola MN, Italia"
+]
+},
+"asolo-tv--giardino-di-villa-freya-e-teatro-romano": {
+"quando": "2026-12-09",
+"visto": "Villa Freya",
+"scartato": [
+45.800836,
+11.914277,
+"Via Guglielmo Marconi, 138, 31011 Asolo TV, Italia"
+]
+},
+"asolo-tv--piazza-garibaldi-e-centro-storico-portic": {
+"quando": "2026-12-09",
+"visto": "Piazza Garibaldi Asolo",
+"scartato": [
+45.802239,
+11.91351,
+"Piazza Giuseppe Garibaldi, 31011 Asolo TV, Italia"
 ]
 },
 "atina-fr--mura-poligonali-e-porta-dell-arco": {
@@ -954,6 +984,13 @@
 "indirizzo": "Via Casanatola, 10, 04010 Bassiano LT, Italia",
 "quando": "2026-12-09"
 },
+"battaglia-terme-pd--villa-selvatico-e-giardino-termale": {
+"lat": 45.284255,
+"lon": 11.77689,
+"nome": "Villa Selvatico - Giardino Termale",
+"indirizzo": "Viale Sant' Elena, 36, 35041 Battaglia Terme PD, Italia",
+"quando": "2026-12-09"
+},
 "bellano-lc--lungolago-e-centro-storico": {
 "quando": "2026-12-09",
 "visto": "Lungolago viale Tommaso Grossi",
@@ -961,6 +998,61 @@
 46.043526,
 9.301511,
 "Viale Tommaso Grossi, 23822 Bellano LC, Italia"
+]
+},
+"belluno-bl--chiesa-di-santa-maria-di-loreto": {
+"quando": "2026-12-09",
+"visto": "Chiesa della Beata Vergine Maria di Loreto - Belluno",
+"scartato": [
+46.139879,
+12.213031,
+"Via Loreto, 13, 32100 Belluno BL, Italia"
+]
+},
+"belluno-bl--chiostro-dei-serviti": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"belluno-bl--museo-valentino-del-fabbro-attrezzi-e-og": {
+"lat": 46.153226,
+"lon": 12.209653,
+"nome": "Museo Valentino del Fabbro - Rassegna attrezzi e oggetti del passato",
+"indirizzo": "Via Antonio Sperti, 61, 32100, 32100 Belluno BL, Italia",
+"quando": "2026-12-09"
+},
+"belluno-bl--palazzo-rosso": {
+"lat": 46.138152,
+"lon": 12.216615,
+"nome": "Palazzo Rosso",
+"indirizzo": "Via Duomo, 2, 32100 Belluno BL, Italia",
+"quando": "2026-12-09"
+},
+"belluno-bl--piazza-del-duomo": {
+"quando": "2026-12-09",
+"visto": "Via Duomo",
+"scartato": [
+46.138407,
+12.218037,
+""
+]
+},
+"belluno-bl--piazza-del-mercato": {
+"quando": "2026-12-09",
+"visto": "Piazza delle Erbe",
+"scartato": [
+46.138892,
+12.218082,
+""
+]
+},
+"belluno-bl--teatro-comunale": {
+"quando": "2026-12-09",
+"visto": "Teatro \"Dino Buzzati\"",
+"scartato": [
+46.139513,
+12.217627,
+"Piazza Vittorio Emanuele, 2, 32100 Belluno BL, Italia"
 ]
 },
 "bergamo-bg--museo-civico-archeologico": {
@@ -1248,6 +1340,33 @@
 "Piazza Andrea Costa, 9, 40021 Tossignano BO, Italia"
 ]
 },
+"borgo-valbelluna-bl--museo-civico-archeologico": {
+"quando": "2026-12-09",
+"visto": "Museo Civico Archeologico di Mel",
+"scartato": [
+46.062262,
+12.07899,
+"Piazza Papa Luciani, 7, 32026 Mel BL, Italia"
+]
+},
+"borgo-valbelluna-bl--necropoli-dei-veneti-antichi": {
+"quando": "2026-12-09",
+"visto": "Necropoli Paleoveneta",
+"scartato": [
+46.064329,
+12.090486,
+"Via Tempietto, 32026 Mel BL, Italia"
+]
+},
+"borgo-valbelluna-bl--palazzo-della-magnifica-comunita-palazzo": {
+"quando": "2026-12-09",
+"visto": "Museo Palazzo della Magnifica Comunità di Fiemme",
+"scartato": [
+46.291459,
+11.459355,
+"Via Scario, 1, 38033 Cavalese TN, Italia"
+]
+},
 "bormio-so--cantine-del-braulio": {
 "quando": "2026-12-09",
 "visto": "Casa Braulio",
@@ -1305,6 +1424,24 @@
 40.296821,
 8.503298,
 "Via Montenegro, 167, 09089 Bosa OR, Italia"
+]
+},
+"bosco-chiesanuova-vr--museo-etnografico-la-lessinia-l-uomo-e-l": {
+"quando": "2026-12-09",
+"visto": "Luxino - Museo Etnografico L'Uomo e L'Ambiente",
+"scartato": [
+45.622288,
+11.028588,
+"Via Mercato, 28, 37021 Bosco Chiesanuova VR, Italia"
+]
+},
+"bosco-chiesanuova-vr--sentiero-delle-contrade-cimbre": {
+"quando": "2026-12-09",
+"visto": "Bosco Chiesanuova",
+"scartato": [
+45.622084,
+11.030651,
+""
 ]
 },
 "boville-ernica-fr--belvedere-dei-settantadue-paesi": {
@@ -3414,6 +3551,31 @@
 "Via dei Pozzi Romani, 44, 30023 Concordia Sagittaria VE, Italia"
 ]
 },
+"conegliano-tv--brolo-di-san-francesco": {
+"lat": 45.887764,
+"lon": 12.294295,
+"nome": "Brolo del Convento di San Francesco",
+"indirizzo": "31015 Conegliano TV, Italia",
+"quando": "2026-12-09"
+},
+"conegliano-tv--castello-e-museo-civico-del-castello": {
+"quando": "2026-12-09",
+"visto": "Museo Civico del Castello di Conegliano",
+"scartato": [
+45.889444,
+12.294444,
+"Piazzale S. Leonardo, 7, 31015 Conegliano TV, Italia"
+]
+},
+"conegliano-tv--contrada-grande-e-piazza-cima": {
+"quando": "2026-12-09",
+"visto": "Contrada Grande & Piazza Giovanni Battista Cima",
+"scartato": [
+45.886679,
+12.297168,
+""
+]
+},
 "conselice-ra--bosco-urbano-di-conselice": {
 "lat": 44.509438,
 "lon": 11.839915,
@@ -4223,6 +4385,41 @@
 15.640959,
 "Viale Don Luigi Orione, 1, 71122 Foggia FG, Italia"
 ]
+},
+"folgaria-tn--maso-spilzi": {
+"quando": "2026-12-09",
+"visto": "Ristorante Maso Spilzi",
+"scartato": [
+45.917693,
+11.198015,
+"Località Maso Spilzi, 38064 Folgaria TN, Italia"
+]
+},
+"follina-tv--abbazia-cistercense-di-santa-maria-in-sa": {
+"quando": "2026-12-09",
+"visto": "Abbazia Cistercense di Santa Maria del Rosario",
+"scartato": [
+45.954243,
+12.118127,
+"Via Pallade, 31051 Follina TV, Italia"
+]
+},
+"follina-tv--centro-storico-e-palazzi-dei-lanaioli": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"follina-tv--colline-del-prosecco-e-sentieri": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"follina-tv--ex-lanificio-andretta": {
+"lat": 45.953622,
+"lon": 12.116517,
+"nome": "Ex lanificio Andretta",
+"indirizzo": "Via Paradiso, 31051 Follina TV, Italia",
+"quando": "2026-12-09"
 },
 "follonica-gr--area-archeologica-dei-forni-fusori-di-ro": {
 "quando": "2026-12-09",
@@ -5982,6 +6179,11 @@
 "Via Nazionale, 425, 40051 Malalbergo BO, Italia"
 ]
 },
+"malcesine-vr--centro-storico-e-porticciolo": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "malfa-me--balate-e-baia-di-pollara-casa-di-mario": {
 "quando": "2026-12-09",
 "visto": "Balate di Pollara",
@@ -6177,6 +6379,11 @@
 16.041092,
 "76016 Margherita di Savoia BT, Italia"
 ]
+},
+"marostica-vi--mura-e-cammino-di-ronda": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "marsala-tp--cantine-storiche": {
 "quando": "2026-12-09",
@@ -6753,6 +6960,24 @@
 43.86987,
 10.814101,
 "Piazza Giuseppe Giusti, 305/D, 51015 Monsummano Terme PT, Italia"
+]
+},
+"montagnana-pd--mura-carraresi": {
+"quando": "2026-12-09",
+"visto": "Mura di Montagnana",
+"scartato": [
+45.234709,
+11.462126,
+"Circonvallazione Esterna Ovest, 35044 Montagnana PD, Italia"
+]
+},
+"montagnana-pd--villa-pisani-di-palladio": {
+"quando": "2026-12-09",
+"visto": "Villa Pisani",
+"scartato": [
+45.230467,
+11.46949,
+"Via Borgo Eniano, 1, 35044 Montagnana PD, Italia"
 ]
 },
 "montaione-fi--museo-civico-e-pieve-di-san-regolo": {
@@ -7885,6 +8110,62 @@
 "indirizzo": "Via Tolara di Sopra, 50, 40064 Ozzano dell'Emilia BO, Italia",
 "quando": "2026-12-09"
 },
+"padova-pd--cittadella-antoniana": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"padova-pd--mura-veneziane": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"padova-pd--museo-del-risorgimento-e-dell-eta-contem": {
+"lat": 45.407817,
+"lon": 11.876945,
+"nome": "Museo del Risorgimento e dell'Età Contemporanea",
+"indirizzo": "Piazzetta Cappellato Pedrocchi, 35122 Padova PD, Italia",
+"quando": "2026-12-09"
+},
+"padova-pd--museo-dell-associazione-nazionale-marina": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"padova-pd--palazzo-cavalli-museo-della-natura-e-del": {
+"quando": "2026-12-09",
+"visto": "Museo della Natura e dell'Uomo",
+"scartato": [
+45.411852,
+11.8783,
+"Corso Giuseppe Garibaldi, 39, 35121 Padova PD, Italia"
+]
+},
+"padova-pd--palazzo-del-bo-e-teatro-anatomico": {
+"quando": "2026-12-09",
+"visto": "Palazzo del Bo",
+"scartato": [
+45.406739,
+11.877151,
+"Via VIII Febbraio, 2, 35122 Padova PD, Italia"
+]
+},
+"padova-pd--piazze-delle-erbe-e-della-frutta": {
+"quando": "2026-12-09",
+"visto": "Piazza della Frutta",
+"scartato": [
+45.407538,
+11.875616,
+"Piazza della Frutta, 36, 35100 Padova PD, Italia"
+]
+},
+"padova-pd--riviera-san-benedetto": {
+"lat": 45.408381,
+"lon": 11.867784,
+"nome": "Riviera S. Benedetto",
+"indirizzo": "",
+"quando": "2026-12-09"
+},
 "palazzolo-acreide-sr--centro-storico-barocco-e-belvedere-del-c": {
 "quando": "2026-12-09",
 "visto": "",
@@ -8549,6 +8830,24 @@
 "indirizzo": "Via Sant' Agostino, 61, 55045 Pietrasanta LU, Italia",
 "quando": "2026-12-09"
 },
+"pieve-di-cadore-bl--chiesetta-di-san-tommaso-a-pozzale": {
+"quando": "2026-12-09",
+"visto": "Chiesa Parrocchiale di San Tommaso Apostolo",
+"scartato": [
+46.436658,
+12.36421,
+"Piazza della Chiesa, 1, 32044 Pozzale BL, Italia"
+]
+},
+"pieve-di-cadore-bl--parco-del-roccolo-di-sant-alipio": {
+"quando": "2026-12-09",
+"visto": "Parco Roccolo",
+"scartato": [
+46.428806,
+12.377972,
+"Via XX Settembre, 32044 Pieve di Cadore BL, Italia"
+]
+},
 "pieve-di-cento-bo--pinacoteca-civica-le-scuole": {
 "quando": "2026-12-09",
 "visto": "",
@@ -8904,6 +9203,55 @@
 "indirizzo": "Piazza Cristoforo Colombo, 07046 Porto Torres SS, Italia",
 "quando": "2026-12-09"
 },
+"portobuffole-tv--barcaroli-e-chiesa-di-san-rocco": {
+"quando": "2026-12-09",
+"visto": "Chiesa di San Rocco",
+"scartato": [
+45.855809,
+12.536855,
+"Via Roma, 27, 31040 Portobuffolè TV, Italia"
+]
+},
+"portobuffole-tv--casa-gaia-da-camino": {
+"lat": 45.853809,
+"lon": 12.538657,
+"nome": "Casa Gaia da Camino",
+"indirizzo": "Via Businello, 5, 31040 Portobuffolè TV, Italia",
+"quando": "2026-12-09"
+},
+"portobuffole-tv--chiesa-dei-servi-santa-maria-dei-servi": {
+"lat": 45.852766,
+"lon": 12.535774,
+"nome": "Chiesa dei Servi",
+"indirizzo": "Via Provinciale, 1, 31040 Portobuffolè TV, Italia",
+"quando": "2026-12-09"
+},
+"portobuffole-tv--duomo-ex-sinagoga": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"portobuffole-tv--piazza-e-palazzi-veneziani": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"portobuffole-tv--porta-friuli-e-ponte-friuli": {
+"lat": 45.854015,
+"lon": 12.537833,
+"nome": "Ponte Friuli",
+"indirizzo": "Piazza Vittorio Emanuele, 6, 31040 Portobuffolè TV, Italia",
+"quando": "2026-12-09"
+},
+"portobuffole-tv--torre-comunale": {
+"quando": "2026-12-09",
+"visto": "Torre Civica",
+"scartato": [
+45.854065,
+12.538396,
+"Piazza Vittorio Emanuele, 9, 31040 Portobuffolè TV, Italia"
+]
+},
 "portogruaro-ve--abbazia-di-santa-maria-maggiore-a-summag": {
 "quando": "2026-12-09",
 "visto": "Abbazia di Santa Maria Maggiore",
@@ -9067,6 +9415,15 @@
 "nome": "Teatro comunale di Predappio",
 "indirizzo": "Via G. Marconi, 13, 47016 Predappio FC, Italia",
 "quando": "2026-12-09"
+},
+"predazzo-tn--centro-visitatori-di-paneveggio": {
+"quando": "2026-12-09",
+"visto": "Centro visitatori di Paneveggio del Parco Naturale Paneveggio Pale di San Martino",
+"scartato": [
+46.308777,
+11.746301,
+"SS50, 11, 38037 Paneveggio TN, Italia"
+]
 },
 "premana-lc--laghi-di-deleguaggio": {
 "quando": "2026-12-09",
@@ -9486,6 +9843,48 @@
 "V. Dazio, 52, 44033 Ro FE, Italia"
 ]
 },
+"rocca-pietore-bl--botteghe-del-ferro-battuto": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"rocca-pietore-bl--faggeta-secolare": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"rocca-pietore-bl--funivia-della-marmolada-a-punta-rocca": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"rocca-pietore-bl--lech-dei-giai-e-val-franzedaz": {
+"quando": "2026-12-09",
+"visto": "Lach dei Negher/Lech dei Giai",
+"scartato": [
+46.400847,
+11.899449,
+"32023, Rocca Pietore BL, Italia"
+]
+},
+"rocca-pietore-bl--sottoguda-e-i-tabiei": {
+"quando": "2026-12-09",
+"visto": "Sottoguda",
+"scartato": [
+46.425665,
+11.929934,
+""
+]
+},
+"rocca-pietore-bl--val-ombretta": {
+"quando": "2026-12-09",
+"visto": "Malga Ombretta",
+"scartato": [
+46.42456,
+11.880839,
+"32020 Rocca Pietore BL, Italia"
+]
+},
 "rocchetta-sant-antonio-fg--castello-d-aquino": {
 "lat": 41.100501,
 "lon": 15.457548,
@@ -9817,6 +10216,39 @@
 10.412904,
 "Via della Pineta, 57016 Rosignano Solvay-Castiglioncello LI, Italia"
 ]
+},
+"rovereto-tn--museo-di-scienze-e-archeologia": {
+"lat": 45.890044,
+"lon": 11.038705,
+"nome": "Museo di Scienze e Archeologia - Fondazione Museo Civico di Rovereto",
+"indirizzo": "Borgo Santa Caterina, 41, 38068 Rovereto TN, Italia",
+"quando": "2026-12-09"
+},
+"rovereto-tn--palazzo-sichardt-museo-della-citta": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"rovigo-ro--loggia-dei-nodari-e-torre-civica": {
+"quando": "2026-12-09",
+"visto": "Loggia dei Notari",
+"scartato": [
+45.070966,
+11.790023,
+"Piazza Vittorio Emanuele, 45100 Rovigo RO, Italia"
+]
+},
+"rovigo-ro--monastero-degli-olivetani-e-san-bortolo": {
+"lat": 45.064394,
+"lon": 11.797138,
+"nome": "Monastero degli Olivetani",
+"indirizzo": "Piazza S. Bartolomeo, 9, 45100 Rovigo RO, Italia",
+"quando": "2026-12-09"
+},
+"rovigo-ro--palazzo-pretorio": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "rubiera-re--centro-storico-rocca-e-palazzo-sacrati": {
 "lat": 44.653312,
@@ -10511,6 +10943,18 @@
 "Via Roma, 2, 71028 Sant'Agata di Puglia FG, Italia"
 ]
 },
+"sant-ambrogio-di-valpolicella-vr--marogne-e-sentieri-di-san-giorgio": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"sant-ambrogio-di-valpolicella-vr--museo-antiquarium-di-san-giorgio": {
+"lat": 45.535387,
+"lon": 10.849945,
+"nome": "\"Antiquarium\" Museo della Pieve di San Giorgio di Valpolicella",
+"indirizzo": "Piazza della Pieve, 1, 37010 Sant'Ambrogio di Valpolicella VR, Italia",
+"quando": "2026-12-09"
+},
 "sant-antioco-su--fortino-sabaudo": {
 "quando": "2026-12-09",
 "visto": "Forte Sabaudo Su Pisu Sant'Antioco Sardegna",
@@ -10948,6 +11392,27 @@
 45.502894,
 10.606492,
 "Lago di Garda, 25019 Sirmione BS, Italia"
+]
+},
+"soave-vr--palazzo-cavalli": {
+"lat": 45.42193,
+"lon": 11.248782,
+"nome": "Palazzo Cavalli",
+"indirizzo": "Piazza dell'Antenna, 37038 Soave VR, Italia",
+"quando": "2026-12-09"
+},
+"soave-vr--passeggiata-nel-soave-classico": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"soave-vr--via-roma-piazze-e-palazzo-del-capitano": {
+"quando": "2026-12-09",
+"visto": "Palazzo Scaligero Del Capitano",
+"scartato": [
+45.423588,
+11.249096,
+"37038 Soave VR, Italia"
 ]
 },
 "sogliano-al-rubicone-fc--palazzo-della-cultura-e-museo-del-disco-": {
@@ -11740,6 +12205,45 @@
 "indirizzo": "",
 "quando": "2026-12-09"
 },
+"trento-tn--aula-del-simonino": {
+"lat": 46.068787,
+"lon": 11.123736,
+"nome": "Aula del Simonino",
+"indirizzo": "Via del Simonino, 38122 Trento TN, Italia",
+"quando": "2026-12-09"
+},
+"trento-tn--giardino-e-labirinto-del-buonconsiglio": {
+"quando": "2026-12-09",
+"visto": "Giardini del Castello del Buonconsiglio",
+"scartato": [
+46.070683,
+11.127311,
+"38121 Trento TN, Italia"
+]
+},
+"trento-tn--mercatini-di-natale": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"trento-tn--sentiero-di-sorasas": {
+"quando": "2026-12-09",
+"visto": "Sorasass - Soprasasso",
+"scartato": [
+46.099883,
+11.083779,
+"38121 Cadine TN, Italia"
+]
+},
+"trento-tn--tridentum-romana": {
+"quando": "2026-12-09",
+"visto": "Tridentum - S.A.S.S. Spazio Archeologico Sotterraneo del Sas",
+"scartato": [
+46.069471,
+11.123565,
+"Piazza Cesare Battisti, 38122 Trento TN, Italia"
+]
+},
 "trequanda-si--museo-della-terracotta-di-petroio": {
 "quando": "2026-12-09",
 "visto": "Museo della Terracotta",
@@ -11766,6 +12270,13 @@
 12.401871,
 "Via della Cordonala, 00060 Mazzano Romano RM, Italia"
 ]
+},
+"treviso-tv--villaggio-di-natale": {
+"lat": 45.66794,
+"lon": 12.24634,
+"nome": "Villaggio di Natale Treviso",
+"indirizzo": "P.za Rinaldi, 31100 Treviso TV, Italia",
+"quando": "2026-12-09"
 },
 "troia-fg--centro-storico-e-corso-regina-margherita": {
 "quando": "2026-12-09",
@@ -12111,12 +12622,30 @@
 "visto": "",
 "scartato": null
 },
+"verona-vr--museo-della-radio-guglielmo-marconi": {
+"quando": "2026-12-09",
+"visto": "Antenna Guglielmo Marconi",
+"scartato": [
+45.437501,
+10.99343,
+"P.za Bra, 1, 37122 Verona VR, Italia"
+]
+},
 "verona-vr--museo-miniscalchi-erizzo": {
 "lat": 45.445079,
 "lon": 10.995453,
 "nome": "Fondazione Museo Miniscalchi Erizzo",
 "indirizzo": "Via S. Mamaso, 2/A, 37121 Verona VR, Italia",
 "quando": "2026-12-09"
+},
+"verona-vr--porta-romana-di-via-leoni": {
+"quando": "2026-12-09",
+"visto": "Porta Leoni",
+"scartato": [
+45.440518,
+10.999686,
+"Via Leoni, 37100 Verona VR, Italia"
+]
 },
 "verona-vr--volto-barbaro": {
 "quando": "2026-12-09",
@@ -12206,6 +12735,38 @@
 11.462969,
 "Piazza Don Milani, 50039 Vicchio FI, Italia"
 ]
+},
+"vicenza-vi--ciclovia-bacchiglione-ceresone": {
+"quando": "2026-12-09",
+"visto": "Ciclabile del Bacchiglione",
+"scartato": [
+45.624617,
+11.531814,
+"36031 Dueville VI, Italia"
+]
+},
+"vicenza-vi--museo-diocesano-e-giardino-del-palazzo-v": {
+"quando": "2026-12-09",
+"visto": "Museo Diocesano di Vicenza",
+"scartato": [
+45.545854,
+11.543462,
+"Piazza del Duomo, 12, 36100 Vicenza VI, Italia"
+]
+},
+"vicenza-vi--odeo-del-teatro-olimpico": {
+"quando": "2026-12-09",
+"visto": "Teatro Olimpico",
+"scartato": [
+45.550151,
+11.549321,
+"Piazza Matteotti, 11, 36100 Vicenza VI, Italia"
+]
+},
+"vicenza-vi--resti-dell-acquedotto-romano": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "vico-del-gargano-fg--castello": {
 "quando": "2026-12-09",
