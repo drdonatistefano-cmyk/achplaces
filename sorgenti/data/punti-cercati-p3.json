@@ -1,4 +1,9 @@
 {
+"aci-castello-ct--scogliere-laviche-e-lungomare-di-aci-cas": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "ardea-rm--aree-archeologiche-di-ardea": {
 "quando": "2026-12-10",
 "visto": "",
@@ -27,6 +32,11 @@
 "Via Bruno Buozzi, 2, 42025 Corte Tegge RE, Italia"
 ]
 },
+"bari-ba--le-orecchiette-di-bari-vecchia": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "baricella-bo--cappella-zucchini": {
 "quando": "2026-12-10",
 "visto": "Oratorio di San Marco",
@@ -36,6 +46,11 @@
 "Via Roma, 102, 40052 Baricella BO, Italia"
 ]
 },
+"biccari-fg--museo-etnografico-della-civilta-contadin": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "boretto-re--po-432-museo-del-po-e-della-navigazione-": {
 "quando": "2026-12-10",
 "visto": "Museo del Po e della navigazione interna",
@@ -43,6 +58,15 @@
 44.906337,
 10.557504,
 "Via Argine, 11, 42022 Boretto RE, Italia"
+]
+},
+"bovino-fg--centro-storico-e-portali-in-pietra": {
+"quando": "2026-12-10",
+"visto": "Bovino",
+"scartato": [
+41.25066,
+15.340843,
+""
 ]
 },
 "capannori-lu--mostra-permanente-attrezzi-di-vita-conta": {
@@ -58,6 +82,11 @@
 12.950998,
 ""
 ]
+},
+"capua-ce--duomo-di-santa-maria-assunta-e-campanile": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
 },
 "castagneto-carducci-li--castello-della-gherardesca-e-casa-carduc": {
 "quando": "2026-12-10",
@@ -147,6 +176,15 @@
 "47853 Coriano RN, Italia"
 ]
 },
+"cusano-mutri-bn--centro-storico": {
+"quando": "2026-12-10",
+"visto": "Cusano Mutri",
+"scartato": [
+41.336979,
+14.510228,
+""
+]
+},
 "fosdinovo-ms--pieve-di-san-remigio-e-oratorio-dei-bian": {
 "quando": "2026-12-10",
 "visto": "",
@@ -157,7 +195,21 @@
 "visto": "",
 "scartato": null
 },
+"furore-sa--paesaggio-terrazzato": {
+"quando": "2026-12-10",
+"visto": "Fiordo di Furore",
+"scartato": [
+40.614616,
+14.554713,
+"Via Marina di Praia, 84010 Furore SA, Italia"
+]
+},
 "grosseto-gr--museo-della-storia-locale-ildebrando-imb": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"laterza-ta--centro-storico-e-gallerie-dei-ceramisti": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
@@ -181,10 +233,29 @@
 "Piazza Cesare Toschi, 3, 44020 Masi Torello FE, Italia"
 ]
 },
+"monopoli-ba--monopoli-sotterranea": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"monte-sant-angelo-fg--quartiere-junno": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "montegridolfo-rn--rocca-malatestiana-di-montegridolfo": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
+},
+"monteverde-av--lago-di-san-pietro-fiume-ofanto-e-bosco-": {
+"quando": "2026-12-10",
+"visto": "Lago di San Pietro",
+"scartato": [
+41.011172,
+15.499083,
+"Provincia di Avellino, Italia"
+]
 },
 "montopoli-in-val-d-arno-pi--torre-e-arco-di-castruccio-e-torre-di-sa": {
 "quando": "2026-12-10",
@@ -201,6 +272,25 @@
 "visto": "",
 "scartato": null
 },
+"nicolosi-ct--museo-vulcanologico-dell-etna": {
+"quando": "2026-12-10",
+"visto": "Museo dell'Etna",
+"scartato": [
+37.622528,
+15.096248,
+"Via Dietro Serra, 6, 95029 Viagrande CT, Italia"
+]
+},
+"novara-di-sicilia-me--altre-chiese-del-centro": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"oria-br--museo-archeologico-francesco-milizia": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "palazzuolo-sul-senio-fi--in-mountain-bike-a-lozzole": {
 "quando": "2026-12-10",
 "visto": "Seniobike",
@@ -208,6 +298,15 @@
 44.113602,
 11.548399,
 "Via Roma, 47, 50035 Palazzuolo Sul Senio FI, Italia"
+]
+},
+"palermo-pa--quartiere-dell-albergheria": {
+"quando": "2026-12-10",
+"visto": "Albergheria",
+"scartato": [
+38.11129,
+13.357285,
+""
 ]
 },
 "percile-rm--centro-storico": {
@@ -220,6 +319,16 @@
 ]
 },
 "pescia-pt--museo-storico-etnografico-del-minatore-e": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"petralia-soprana-pa--miniera-di-salgemma-e-museo-del-sale-di-": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"petralia-sottana-pa--percorso-geologico-urbano": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
@@ -261,7 +370,22 @@
 "visto": "",
 "scartato": null
 },
+"ravello-sa--botteghe-della-ceramica": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"rocchetta-sant-antonio-fg--centro-storico-torre-civica-e-palazzo-ba": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "roma-rm--museo-francescano-dell-istituto-storico-": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"roseto-valfortore-fg--mulini-ad-acqua-e-museo-di-arte-antica": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
@@ -313,12 +437,49 @@
 "visto": "",
 "scartato": null
 },
+"summonte-av--sentiero-summonte-campo-san-giovanni": {
+"quando": "2026-12-10",
+"visto": "Percorso ambientale",
+"scartato": [
+40.952356,
+14.744535,
+"Via S. Sebastiano, 8, 83010 Summonte AV, Italia"
+]
+},
+"teggiano-sa--lapidario-dianense": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"trani-bt--centro-storico": {
+"quando": "2026-12-10",
+"visto": "Castello Svevo di Trani",
+"scartato": [
+41.28179,
+16.415767,
+"P.za Re Manfredi, 16, 76125 Trani BT, Italia"
+]
+},
+"ugento-le--spiagge-del-litorale": {
+"quando": "2026-12-10",
+"visto": "Spiaggia Ugento",
+"scartato": [
+39.86904,
+18.140767,
+"Unnamed Road, 73059, Ugento LE, Italia"
+]
+},
 "velletri-rm--piazza-del-comune-e-palazzo-comunale": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
 },
 "vetralla-vt--necropoli-rupestre-di-norchia": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"vico-equense-na--centro-storico": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
