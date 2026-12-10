@@ -50,6 +50,15 @@
 "indirizzo": "",
 "quando": "2026-12-09"
 },
+"aidone-en--chiesa-di-sant-anna": {
+"quando": "2026-12-09",
+"visto": "Chiesa Parrocchiale di S. Anna",
+"scartato": [
+37.411471,
+14.445515,
+"Piazza Sant'Anna, 1, 94010 Aidone EN, Italia"
+]
+},
 "alatri-fr--cristo-nel-labirinto": {
 "lat": 41.725758,
 "lon": 13.341784,
@@ -1134,6 +1143,31 @@
 "visto": "",
 "scartato": null
 },
+"buccheri-sr--bosco-pisano": {
+"lat": 37.126949,
+"lon": 14.848111,
+"nome": "Bosco Pisano",
+"indirizzo": "96010 Buccheri SR, Italia",
+"quando": "2026-12-09"
+},
+"buccheri-sr--monte-castello-e-resti-del-castello-norm": {
+"quando": "2026-12-09",
+"visto": "Ruderi Castello",
+"scartato": [
+37.128509,
+14.849677,
+"Via Michelangelo Buonaroti, 3, 96010 Buccheri SR, Italia"
+]
+},
+"buccheri-sr--neviere-del-monte-lauro": {
+"quando": "2026-12-09",
+"visto": "Monte Lauro",
+"scartato": [
+37.116667,
+14.816667,
+"96010 Buccheri SR, Italia"
+]
+},
 "buccino-sa--parco-archeologico-urbano-dell-antica-vo": {
 "quando": "2026-12-09",
 "visto": "Parco archeologico urbano Buccino (Sa) Anticamente Volcei",
@@ -1182,6 +1216,63 @@
 "Via Vittorio Tassi, 53022 Buonconvento SI, Italia"
 ]
 },
+"buscemi-sr--resti-del-castello": {
+"quando": "2026-12-09",
+"visto": "Ruderi del Castello Requesens",
+"scartato": [
+37.082823,
+14.882682,
+"Via Generale Cantore, 10, 96010 Buscemi SR, Italia"
+]
+},
+"cagliari-ca--ex-regio-museo": {
+"lat": 39.221254,
+"lon": 9.116517,
+"nome": "Ex Regio Museo",
+"indirizzo": "Piazza dell' Indipendenza, 09124 Cagliari CA, Italia",
+"quando": "2026-12-09"
+},
+"cagliari-ca--exma-exhibiting-and-moving-arts": {
+"lat": 39.214445,
+"lon": 9.120441,
+"nome": "EXMA - Centro Comunale d'Arte e Cultura",
+"indirizzo": "Via S. Lucifero, 71, 09127 Cagliari CA, Italia",
+"quando": "2026-12-09"
+},
+"cagliari-ca--galleria-rifugio-don-bosco": {
+"lat": 39.222709,
+"lon": 9.109094,
+"nome": "Galleria Rifugio Don Bosco",
+"indirizzo": "Via Don Bosco, 09123 Cagliari CA, Italia",
+"quando": "2026-12-09"
+},
+"cagliari-ca--quartiere-di-stampace": {
+"quando": "2026-12-09",
+"visto": "Stampace",
+"scartato": [
+39.2185,
+9.111411,
+""
+]
+},
+"calascibetta-en--grotte-di-via-carcere": {
+"quando": "2026-12-09",
+"visto": "Grotte",
+"scartato": [
+37.589453,
+14.273599,
+"Via Carcere, 1, 94010 Calascibetta EN, Italia"
+]
+},
+"calascibetta-en--santuario-della-madonna-del-buon-riposo": {
+"quando": "2026-12-09",
+"visto": "Santuario diocesano Maria SS. del Buon Riposo",
+"scartato": [
+37.605754,
+14.246678,
+"Via Nazionale, 94010 Calascibetta EN, Italia"
+]
+},
 "calcata-vt--palazzo-baronale-degli-anguillara": {
 "lat": 42.216565,
 "lon": 12.418938,
@@ -1217,6 +1308,33 @@
 "visto": "",
 "scartato": null
 },
+"caltanissetta-cl--museo-archeologico-regionale": {
+"quando": "2026-12-09",
+"visto": "Museo Regionale Interdisciplinare di Caltanissetta",
+"scartato": [
+37.505221,
+14.078174,
+"Strada Statale 122bis, 93100 Caltanissetta CL, Italia"
+]
+},
+"caltanissetta-cl--museo-delle-vare": {
+"quando": "2026-12-09",
+"visto": "Sala espositiva delle \"Vare\"",
+"scartato": [
+37.485151,
+14.058213,
+"Locali sottostanti parrocchia San Pio X, Via Napoleone Colajanni, snc, 93100 Caltanissetta CL, Italia"
+]
+},
+"caltanissetta-cl--museo-diocesano-del-seminario-vescovile": {
+"quando": "2026-12-09",
+"visto": "Museo diocesano di Caltanissetta",
+"scartato": [
+37.48609,
+14.061043,
+"Viale Regina Margherita, 29, 93100 Caltanissetta CL, Italia"
+]
+},
 "campi-bisenzio-fi--museo-antonio-manzi": {
 "lat": 43.819545,
 "lon": 11.137699,
@@ -1231,6 +1349,20 @@
 43.769384,
 11.098108,
 "Via Leon Battista Alberti, 41, 50055 Lastra a Signa FI, Italia"
+]
+},
+"campobello-di-mazara-tp--tonnara-amodeo": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"campobello-di-mazara-tp--torretta-granitola-e-faro": {
+"quando": "2026-12-09",
+"visto": "Faro di Capo Granitola",
+"scartato": [
+37.566071,
+12.662103,
+"Via Kartibubbo, 91021 Campobello di Mazara TP, Italia"
 ]
 },
 "campodimele-lt--centro-storico-e-cinta-muraria": {
@@ -1997,6 +2129,15 @@
 "Via Borgo, 15, 56041 Montecastelli Pisano PI, Italia"
 ]
 },
+"castelvetrano-tp--museo-etnoantropologico-della-civilta-co": {
+"quando": "2026-12-09",
+"visto": "Museo comunale della civiltà contadina",
+"scartato": [
+37.678824,
+12.792479,
+"Piazza Camillo Benso Conte di Cavour, 3, 91022 Castelvetrano TP, Italia"
+]
+},
 "castelvetro-di-modena-mo--mus-a-museo-dell-assurdo": {
 "quando": "2026-12-09",
 "visto": "Musa - Museo Dell'assurdo",
@@ -2426,6 +2567,18 @@
 11.825937,
 "Viale Dante, 80, 53042 Chianciano Terme SI, Italia"
 ]
+},
+"chiaramonte-gulfi-rg--museo-d-arte-sacra": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"chiaramonte-gulfi-rg--museo-dello-sfilato-siciliano": {
+"lat": 37.030068,
+"lon": 14.703738,
+"nome": "Museo del ricamo e dello sfilato siciliano",
+"indirizzo": "Via Lauria, 4, 97012 Chiaramonte Gulfi RG, Italia",
+"quando": "2026-12-09"
 },
 "chiusdino-si--mostra-documentaria-permanente-della-min": {
 "quando": "2026-12-09",
@@ -2940,6 +3093,13 @@
 "Via Cosimo Ridolfi, 70, 50053 Empoli FI, Italia"
 ]
 },
+"enna-en--museo-regionale-interdisciplinare": {
+"lat": 37.566412,
+"lon": 14.282924,
+"nome": "Museo regionale interdisciplinare di Enna",
+"indirizzo": "Piazza Giuseppe Mazzini, 8, 94100 Enna EN, Italia",
+"quando": "2026-12-09"
+},
 "ercolano-na--teatro-antico": {
 "quando": "2026-12-09",
 "visto": "Teatro di Herculaneum",
@@ -2947,6 +3107,15 @@
 40.807876,
 14.348109,
 "Corso Resina, 123, 80056 Ercolano NA, Italia"
+]
+},
+"erice-tp--mura-ciclopiche": {
+"quando": "2026-12-09",
+"visto": "Mura Ciclopiche Elimo-Puniche",
+"scartato": [
+38.040925,
+12.587229,
+"Viale Porta Spada, 91016 Erice TP, Italia"
 ]
 },
 "faenza-ra--casa-museo-raffaele-bendandi": {
@@ -3069,6 +3238,43 @@
 43.051735,
 13.750271,
 "63062 Montefiore dell'Aso AP, Italia"
+]
+},
+"ferla-sr--museo-della-parrocchia-e-casa-della-memo": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"ferla-sr--necropoli-di-san-martino": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"ferla-sr--necropoli-rupestre-di-pantalica": {
+"quando": "2026-12-09",
+"visto": "Necropoli di Pantalica",
+"scartato": [
+37.141549,
+15.029712,
+"necropoli di Pantalica, 96010 Sortino SR, Italia"
+]
+},
+"ferla-sr--quartiere-delle-carceri-vecchie-castelve": {
+"quando": "2026-12-09",
+"visto": "Ferla",
+"scartato": [
+37.119391,
+14.940134,
+""
+]
+},
+"ferla-sr--via-sacra-chiesa-madre-carmine-e-santa-m": {
+"quando": "2026-12-09",
+"visto": "Ferla",
+"scartato": [
+37.119391,
+14.940134,
+""
 ]
 },
 "ferrara-fe--maf-mondo-agricolo-ferrarese": {
@@ -3964,6 +4170,15 @@
 "Via Callipoli, 150, 95014 Giarre CT, Italia"
 ]
 },
+"gibellina-tp--grande-cretto-di-burri": {
+"quando": "2026-12-09",
+"visto": "Cretto di Burri",
+"scartato": [
+37.787821,
+12.971635,
+"Strada Provinciale Gibellina - Salaparuta, 91024 Gibellina TP, Italia"
+]
+},
 "gioia-del-colle-ba--teatro-comunale-gioacchino-rossini": {
 "quando": "2026-12-09",
 "visto": "Rossini",
@@ -4370,6 +4585,20 @@
 "Via Santa Maria del Pozzo, 1, 80049 Somma Vesuviana NA, Italia"
 ]
 },
+"licata-ag--chiesa-di-santa-maria-la-nova-e-il-crist": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"licata-ag--playa-marianello": {
+"quando": "2026-12-09",
+"visto": "Spiaggia di Marianello",
+"scartato": [
+37.1,
+13.933333,
+"92027 Licata AG, Italia"
+]
+},
 "licenza-rm--chiesa-della-beata-vergine-immacolata": {
 "quando": "2026-12-09",
 "visto": "Chiesa dell'Immacolata Concezione della Beata Vergine Maria",
@@ -4770,6 +4999,24 @@
 "76016 Margherita di Savoia BT, Italia"
 ]
 },
+"marsala-tp--cantine-storiche": {
+"quando": "2026-12-09",
+"visto": "Donnafugata Cantine Storiche, Marsala",
+"scartato": [
+37.78813,
+12.446629,
+"Via Sebastiano Lipari, 18, 91025 Marsala TP, Italia"
+]
+},
+"marsala-tp--porta-nuova-e-centro-storico": {
+"quando": "2026-12-09",
+"visto": "Porta Nuova",
+"scartato": [
+37.801313,
+12.431801,
+"Via XI Maggio, 6, 91025 Marsala TP, Italia"
+]
+},
 "martina-franca-ta--chiesa-e-chiostro-del-carmine": {
 "quando": "2026-12-09",
 "visto": "Chiesa Maria Santissima Del Monte Carmelo",
@@ -4906,6 +5153,25 @@
 41.752523,
 16.150311,
 "Strada Provinciale Mattinata -Vieste, 17, 71030 Mattinata FG, Italia"
+]
+},
+"mazara-del-vallo-tp--casbah": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"mazara-del-vallo-tp--lungomare-e-porto-peschereccio": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"mazara-del-vallo-tp--ruderi-della-chiesa-di-sant-ignazio": {
+"quando": "2026-12-09",
+"visto": "Resti della chiesa di S.Ignazio sec.XVIII",
+"scartato": [
+37.651832,
+12.588765,
+"Piazza Plebiscito, 7, 91026 Mazara del Vallo TP, Italia"
 ]
 },
 "medicina-bo--museo-civico": {
@@ -5080,6 +5346,15 @@
 "nome": "Museo dei Presepi di Villanova",
 "indirizzo": "Via di Villanova, 692, 41123 Modena MO, Italia",
 "quando": "2026-12-09"
+},
+"modica-rg--castello-dei-conti-di-modica-e-torretta-": {
+"quando": "2026-12-09",
+"visto": "Castello dei Conti",
+"scartato": [
+36.861964,
+14.761611,
+"Corso Francesco Crispi, 97015 Modica RG, Italia"
+]
 },
 "molfetta-ba--basilica-di-santa-maria-dei-martiri": {
 "quando": "2026-12-09",
@@ -5360,6 +5635,11 @@
 11.249233,
 "86CX+4J, Strada dell' Osteriaccia, 4, 53035 Monteriggioni SI, Italia"
 ]
+},
+"monterosso-almo-rg--quartiere-della-cava": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "montesarchio-bn--convento-dei-frati-francescani": {
 "quando": "2026-12-09",
@@ -5707,6 +5987,31 @@
 "Via Dietro Serra, 6, 95029 Viagrande CT, Italia"
 ]
 },
+"niscemi-cl--area-archeologica-di-contrada-petrusa": {
+"lat": 37.148664,
+"lon": 14.36639,
+"nome": "Sito archeologico di contrada Petrusa",
+"indirizzo": "49X8+FH, 93015 Niscemi CL, Italia",
+"quando": "2026-12-09"
+},
+"niscemi-cl--museo-della-civilta-contadina": {
+"quando": "2026-12-09",
+"visto": "Museo Civico di Niscemi",
+"scartato": [
+37.151816,
+14.384741,
+"Via Madonna, 106, 93015 Niscemi CL, Italia"
+]
+},
+"niscemi-cl--palazzo-branciforte": {
+"quando": "2026-12-09",
+"visto": "Palazzo Branciforti",
+"scartato": [
+37.14501,
+14.383147,
+""
+]
+},
 "nocera-superiore-sa--teatro-ellenistico-romano-di-pareti": {
 "lat": 40.738707,
 "lon": 14.662494,
@@ -6025,6 +6330,57 @@
 "indirizzo": "Via Tolara di Sopra, 50, 40064 Ozzano dell'Emilia BO, Italia",
 "quando": "2026-12-09"
 },
+"palazzolo-acreide-sr--centro-storico-barocco-e-belvedere-del-c": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"palazzolo-acreide-sr--cimitero-monumentale": {
+"quando": "2026-12-09",
+"visto": "Cimitero di Palazzolo Acreide",
+"scartato": [
+37.059744,
+14.917055,
+"Via Nazionale, 520, 96010 Palazzolo Acreide SR, Italia"
+]
+},
+"palazzolo-acreide-sr--museo-archeologico-di-palazzo-cappellani": {
+"quando": "2026-12-09",
+"visto": "Museo archeologico Gabriele Judica",
+"scartato": [
+37.061698,
+14.905989,
+"Via Gaetano Italia, 36, 96010 Palazzolo Acreide SR, Italia"
+]
+},
+"palazzolo-acreide-sr--palazzi-barocchi-del-centro": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"palazzolo-acreide-sr--salsiccia-di-palazzolo-e-cucina-iblea": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"palazzolo-acreide-sr--santuario-rupestre-dei-santoni": {
+"quando": "2026-12-09",
+"visto": "I Santoni",
+"scartato": [
+37.054903,
+14.900497,
+"Via dei Santoni, 3, 96010 Palazzolo Acreide SR, Italia"
+]
+},
+"palazzolo-acreide-sr--villa-comunale": {
+"quando": "2026-12-09",
+"visto": "Villa Comunale",
+"scartato": [
+37.05898,
+14.907985,
+"Piazza Guglielmo Marconi, 96010 Palazzolo Acreide SR, Italia"
+]
+},
 "palazzuolo-sul-senio-fi--in-mountain-bike-a-lozzole": {
 "quando": "2026-12-09",
 "visto": "Seniobike",
@@ -6107,6 +6463,13 @@
 12.88773,
 ""
 ]
+},
+"pantelleria-tp--giardino-pantesco-donnafugata": {
+"lat": 36.808061,
+"lon": 12.021429,
+"nome": "FAI - Giardino Pantesco Donnafugata",
+"indirizzo": "",
+"quando": "2026-12-09"
 },
 "parabita-le--castello-dei-castriota": {
 "quando": "2026-12-09",
@@ -6461,6 +6824,24 @@
 "nome": "Piatto Delle Streghe",
 "indirizzo": "Via del Mugnellino, 53025 Piancastagnaio SI, Italia",
 "quando": "2026-12-09"
+},
+"piazza-armerina-en--centro-storico": {
+"quando": "2026-12-09",
+"visto": "Piazza Armerina",
+"scartato": [
+37.385618,
+14.370557,
+""
+]
+},
+"piazza-armerina-en--duomo": {
+"quando": "2026-12-09",
+"visto": "Basilica Cattedrale",
+"scartato": [
+37.384827,
+14.363834,
+"Salita Marco Trigona, 12, 94015 Piazza Armerina EN, Italia"
+]
 },
 "picinisco-fr--castello": {
 "quando": "2026-12-09",
@@ -7738,6 +8119,33 @@
 "visto": "",
 "scartato": null
 },
+"salemi-tp--castello-normanno-svevo": {
+"quando": "2026-12-09",
+"visto": "Castello di Salemi",
+"scartato": [
+37.818298,
+12.800561,
+"Piazza Alicia, 13, 91018 Salemi TP, Italia"
+]
+},
+"salemi-tp--centro-storico-giudecca-e-rabato": {
+"quando": "2026-12-09",
+"visto": "Giudecca",
+"scartato": [
+45.424464,
+12.329499,
+"30100 Venezia VE, Italia"
+]
+},
+"salemi-tp--pane-votivo-di-salemi": {
+"quando": "2026-12-09",
+"visto": "Museo del pane rituale",
+"scartato": [
+37.816594,
+12.801054,
+"Via G. Cosenza, 26, 91018 Salemi TP, Italia"
+]
+},
 "salerno-sa--cattedrale-di-santa-maria-degli-angeli-s": {
 "lat": 40.68016,
 "lon": 14.760049,
@@ -7768,6 +8176,16 @@
 "indirizzo": "47835 Saludecio RN, Italia",
 "quando": "2026-12-09"
 },
+"sambuca-di-sicilia-ag--chiese-di-san-giuseppe-e-della-concezion": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"sambuca-di-sicilia-ag--minni-di-virgini": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "sambuca-di-sicilia-ag--quartiere-arabo": {
 "quando": "2026-12-09",
 "visto": "I Vicoli Saraceni",
@@ -7775,6 +8193,15 @@
 37.650049,
 13.115151,
 "Via Belvedere, 116, 92017 Sambuca di Sicilia AG, Italia"
+]
+},
+"sambuca-di-sicilia-ag--salotto-politico-letterario-sambuchese-d": {
+"quando": "2026-12-09",
+"visto": "Sambuca di Sicilia",
+"scartato": [
+37.647654,
+13.111266,
+""
 ]
 },
 "sammichele-di-bari-ba--centro-storico-vignali-e-maschere-apotro": {
@@ -8235,6 +8662,20 @@
 "Via Roma, 2, 71028 Sant'Agata di Puglia FG, Italia"
 ]
 },
+"santa-margherita-di-belice-ag--ruderi-del-paese-antico": {
+"quando": "2026-12-09",
+"visto": "Parco Letterario del Gattopardo",
+"scartato": [
+37.691935,
+13.024236,
+"Via Duomo, 7, 92018 Santa Margherita di Belice AG, Italia"
+]
+},
+"santa-margherita-di-belice-ag--villa-comunale": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "santa-marinella-rm--castello-e-porticciolo-di-santa-marinell": {
 "quando": "2026-12-09",
 "visto": "",
@@ -8573,6 +9014,33 @@
 "Via S. Francesco, 80067 Sorrento NA, Italia"
 ]
 },
+"sortino-sr--casa-museo-dell-apicoltura-a-casa-do-fas": {
+"quando": "2026-12-09",
+"visto": "Casa Museo dell'Apicoltura Tradizionale",
+"scartato": [
+37.156936,
+15.027476,
+"Via Vincenzo Gioberti, 5, 96010 Sortino SR, Italia"
+]
+},
+"sortino-sr--museo-civico-dell-opera-dei-pupi-antica-": {
+"quando": "2026-12-09",
+"visto": "Museo civico dell'opera dei pupi",
+"scartato": [
+37.158743,
+15.025833,
+"Via Resistenza, 53, 96010 Sortino SR, Italia"
+]
+},
+"sortino-sr--necropoli-rupestre-di-pantalica": {
+"quando": "2026-12-09",
+"visto": "Necropoli di Pantalica",
+"scartato": [
+37.141549,
+15.029712,
+"necropoli di Pantalica, 96010 Sortino SR, Italia"
+]
+},
 "sovicille-si--borgo-murato-di-sovicille": {
 "quando": "2026-12-09",
 "visto": "Borgo",
@@ -8590,6 +9058,25 @@
 7.988053,
 "Frazione Morialdo, 30, 14022 Castelnuovo Don Bosco AT, Italia"
 ]
+},
+"sperlinga-en--borgo-rupestre-delle-grotte": {
+"quando": "2026-12-09",
+"visto": "Borgo Rupestre",
+"scartato": [
+37.765004,
+14.353715,
+"Via Castello, 54, 94010 Sperlinga EN, Italia"
+]
+},
+"sperlinga-en--contrada-rossa-santi-quaranta-e-peirito": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"sperlinga-en--museo-della-civilta-contadina-e-grotte-m": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "sperlonga-lt--big-bench-265": {
 "quando": "2026-12-09",
@@ -8715,6 +9202,33 @@
 40.949057,
 14.74496,
 "Piazza Alessio de Vito, 83010 Summonte AV, Italia"
+]
+},
+"sutera-cl--chiesa-madre-di-santa-maria-assunta": {
+"quando": "2026-12-09",
+"visto": "Chiesa Maria SS. Assunta",
+"scartato": [
+37.526322,
+13.737559,
+"93010 Sutera CL, Italia"
+]
+},
+"sutera-cl--collina-di-san-marco": {
+"quando": "2026-12-09",
+"visto": "Cappella San Marco",
+"scartato": [
+37.520443,
+13.745892,
+"93010 Sutera CL, Italia"
+]
+},
+"sutera-cl--quartiere-rabato": {
+"quando": "2026-12-09",
+"visto": "Rabato Affitta Camere Sutera",
+"scartato": [
+37.525179,
+13.737958,
+"Via Giuseppe Garibaldi, 71, 93010 Sutera CL, Italia"
 ]
 },
 "sutri-vt--mitreo-di-sutri": {
@@ -8934,6 +9448,24 @@
 "indirizzo": "Via Ognissanti, 3, 76125 Trani BT, Italia",
 "quando": "2026-12-09"
 },
+"trapani-tp--cattedrale-di-san-lorenzo-martire": {
+"quando": "2026-12-09",
+"visto": "Cattedrale di San Lorenzo",
+"scartato": [
+38.015759,
+12.507856,
+"Corso Vittorio Emanuele, 91100 Trapani TP, Italia"
+]
+},
+"trapani-tp--chiesa-del-purgatorio-e-i-misteri": {
+"quando": "2026-12-09",
+"visto": "Chiesa delle Anime Sante del Purgatorio",
+"scartato": [
+38.015014,
+12.507229,
+"D'Assisi, Via S. Francesco D'Assisi, 33, 91100 Trapani TP, Italia"
+]
+},
 "traversetolo-pr--barboi-di-berzora": {
 "quando": "2026-12-09",
 "visto": "Parco Barboj",
@@ -9026,6 +9558,42 @@
 "nome": "Museo del Tesoro della Cattedrale di Troia",
 "indirizzo": "Piazza Episcopio, 6, 71029 Troia FG, Italia",
 "quando": "2026-12-09"
+},
+"troina-en--castello-e-cittadella-normanna": {
+"quando": "2026-12-09",
+"visto": "Torre Capitania",
+"scartato": [
+37.784331,
+14.599195,
+"Via Conte Ruggero, 57, 94018 Troina EN, Italia"
+]
+},
+"troina-en--chiesa-del-carmine": {
+"quando": "2026-12-09",
+"visto": "Parrocchia Maria SS del Carmelo",
+"scartato": [
+37.781863,
+14.598372,
+"Corso Vittorio Emanuele II, 153, 94018 Troina EN, Italia"
+]
+},
+"troina-en--complesso-museale-torre-capitania": {
+"quando": "2026-12-09",
+"visto": "Torre Capitania",
+"scartato": [
+37.784331,
+14.599195,
+"Via Conte Ruggero, 57, 94018 Troina EN, Italia"
+]
+},
+"troina-en--quartiere-medievale-scalforio": {
+"quando": "2026-12-09",
+"visto": "Torre Capitania",
+"scartato": [
+37.784331,
+14.599195,
+"Via Conte Ruggero, 57, 94018 Troina EN, Italia"
+]
 },
 "tusa-me--area-archeologica-di-halaesa-arconidea-e": {
 "lat": 37.997425,
@@ -9398,6 +9966,27 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"vittoria-rg--centro-liberty-e-pianta-a-scacchiera": {
+"quando": "2026-12-09",
+"visto": "Vittoria",
+"scartato": [
+36.955373,
+14.528903,
+""
+]
+},
+"vittoria-rg--cerasuolo-di-vittoria": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"vittoria-rg--museo-civico-polivalente-virgilio-lavore": {
+"lat": 36.947939,
+"lon": 14.541044,
+"nome": "Museo Civico Polivalente - Virgilio Lavore",
+"indirizzo": "Piazza Giov. Alf. Henriquez, 15, 97019 Vittoria RG, Italia",
+"quando": "2026-12-09"
 },
 "voghiera-fe--museo-del-modellismo-storico-leonello-ci": {
 "quando": "2026-12-09",
