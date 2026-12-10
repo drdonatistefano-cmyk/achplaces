@@ -109,9 +109,10 @@ def unisci():
 
 
 def main(argv):
-    from playwright.sync_api import sync_playwright
+    # 10/12/2026: l'unione gira su una macchina senza Playwright (il lavoro «unisci» era fallito per l'import)
     if "--unisci" in argv:
         return unisci()
+    from playwright.sync_api import sync_playwright
     parte = argv[argv.index("--parte") + 1] if "--parte" in argv else ""   # «K/M»: solo i luoghi con indice % M == K
     minuti = float(argv[argv.index("--minuti") + 1]) if "--minuti" in argv else 100
     mx = int(argv[argv.index("--max") + 1]) if "--max" in argv else 10 ** 6
