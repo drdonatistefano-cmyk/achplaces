@@ -34,6 +34,11 @@
 "visto": "",
 "scartato": null
 },
+"aggius-ss--centro-storico-di-granito": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "agrigento-ag--abbazia-di-santo-spirito": {
 "quando": "2026-12-09",
 "visto": "Monache Cistercensi di Santo Spirito",
@@ -142,6 +147,33 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"alghero-ss--museo-della-tenuta-sella-mosca": {
+"quando": "2026-12-09",
+"visto": "Sella&Mosca",
+"scartato": [
+40.64118,
+8.332501,
+"SP 42 dei Due Mari, Località, 07041 I Piani SS, Italia"
+]
+},
+"alghero-ss--nuraghe-palmavera": {
+"quando": "2026-12-09",
+"visto": "Complesso nuragico di Palmavera",
+"scartato": [
+40.594757,
+8.242647,
+"SS127bis, 07041 Alghero SS, Italia"
+]
+},
+"alghero-ss--villaggio-di-sant-imbenia": {
+"quando": "2026-12-09",
+"visto": "Villa romana de Santa Imbénia (Villa Romana di Sant'Imbenia)",
+"scartato": [
+40.616871,
+8.189799,
+"Strada Provinciale 55, 07041 Alghero SS, Italia"
+]
 },
 "alife-ce--anfiteatro-romano-di-allifae": {
 "quando": "2026-12-09",
@@ -311,6 +343,11 @@
 "Via Emilia, 87, 40011 Anzola dell'Emilia BO, Italia"
 ]
 },
+"arbus-su--villaggio-minerario-di-ingurtosu": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "arcinazzo-romano-rm--marrone-e-sagra-delle-castagne": {
 "quando": "2026-12-09",
 "visto": "Arcinazzo Romano",
@@ -368,6 +405,43 @@
 11.847079,
 "Piazza Giuseppe Garibaldi, 1, 44011 Argenta FE, Italia"
 ]
+},
+"aritzo-nu--ecomuseo-della-montagna-sarda-museo-etno": {
+"quando": "2026-12-09",
+"visto": "Museo Etnografico",
+"scartato": [
+39.950056,
+9.192036,
+"Viale Kennedy, 25, 08031 Aritzo NU, Italia"
+]
+},
+"aritzo-nu--neviere-di-funtana-cungiada": {
+"quando": "2026-12-09",
+"visto": "Punta Funtana Cungiada",
+"scartato": [
+39.95,
+9.233333,
+"08031 Aritzo NU, Italia"
+]
+},
+"aritzo-nu--sa-bovida-carcere-spagnolo": {
+"lat": 39.956328,
+"lon": 9.196177,
+"nome": "Carcere Spagnolo \"Sa Bovida\"",
+"indirizzo": "Via Carceri, 08031 Aritzo NU, Italia",
+"quando": "2026-12-09"
+},
+"armungia-su--bottega-del-fabbro": {
+"lat": 39.521898,
+"lon": 9.382224,
+"nome": "La Bottega Del Fabbro",
+"indirizzo": "Vico I Mazzini, 14, 09040 Armungia CA, Italia",
+"quando": "2026-12-09"
+},
+"armungia-su--murales-di-lussu-e-gramsci": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "arpino-fr--museo-dell-arte-della-lana": {
 "quando": "2026-12-09",
@@ -438,6 +512,11 @@
 14.60862,
 ""
 ]
+},
+"atzara-nu--centro-storico-e-magasinos": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "aulla-ms--presepe-meccanico-di-pallerone": {
 "quando": "2026-12-09",
@@ -735,6 +814,11 @@
 "indirizzo": "C.so Vittorio Emanuele II, 76121 Barletta BT, Italia",
 "quando": "2026-12-09"
 },
+"barumini-su--centro-culturale-lilliu-e-museo-delle-la": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "bassano-in-teverina-vt--chiesa-della-madonna-della-quercia": {
 "lat": 42.462173,
 "lon": 12.294673,
@@ -901,6 +985,15 @@
 "Piazza Giuseppe Garibaldi, 9, 44012 Bondeno FE, Italia"
 ]
 },
+"bonorva-ss--museo-civico-archeologico": {
+"quando": "2026-12-09",
+"visto": "Museo civico archeologico di Bonorva",
+"scartato": [
+40.418586,
+8.767587,
+"Piazza Sant'Antonio, 6, 07012 Bonorva SS, Italia"
+]
+},
 "boretto-re--casa-museo-pietro-ghizzardi-al-belvedere": {
 "quando": "2026-12-09",
 "visto": "Casa Museo Pietro Ghizzardi",
@@ -998,6 +1091,38 @@
 44.27255,
 11.603272,
 "Piazza Andrea Costa, 9, 40021 Tossignano BO, Italia"
+]
+},
+"bosa-or--basilica-di-san-pietro-extra-muros": {
+"quando": "2026-12-09",
+"visto": "Chiesa Romanica di San Pietro",
+"scartato": [
+40.289149,
+8.51976,
+"Via S. Pietro, 09089 Bosa OR, Italia"
+]
+},
+"bosa-or--concerie-di-sas-conzas-e-museo-delle-con": {
+"quando": "2026-12-09",
+"visto": "Museo delle Conce",
+"scartato": [
+40.294397,
+8.500298,
+"Via Delle Conce, 62, 09089 Bosa OR, Italia"
+]
+},
+"bosa-or--lungotemo-e-ponte-vecchio": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"bosa-or--quartiere-di-sa-costa": {
+"quando": "2026-12-09",
+"visto": "Sa Costa",
+"scartato": [
+40.296821,
+8.503298,
+"Via Montenegro, 167, 09089 Bosa OR, Italia"
 ]
 },
 "boville-ernica-fr--belvedere-dei-settantadue-paesi": {
@@ -1214,6 +1339,24 @@
 43.135391,
 11.482853,
 "Via Vittorio Tassi, 53022 Buonconvento SI, Italia"
+]
+},
+"burgos-ss--borgo-medievale": {
+"quando": "2026-12-09",
+"visto": "Castello di Burgos",
+"scartato": [
+42.343002,
+-3.707434,
+"Cerro de San Miguel, s/n, 09004 Burgos, Spagna"
+]
+},
+"burgos-ss--museo-dei-castelli-di-sardegna": {
+"quando": "2026-12-09",
+"visto": "Museo dei Castelli a Burgos",
+"scartato": [
+40.389259,
+8.996025,
+"Via Castello, 07010 Burgos SS, Italia"
 ]
 },
 "buscemi-sr--resti-del-castello": {
@@ -1530,6 +1673,34 @@
 41.10938,
 14.209274,
 "Via Ponte Vecchio Romano, 81043 Capua CE, Italia"
+]
+},
+"carbonia-su--museo-etnografico-delle-attivita-agropas": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"carbonia-su--necropoli-di-cuccuru-su-cardolinu": {
+"quando": "2026-12-09",
+"visto": "Domus de Janas di Monte Crobu",
+"scartato": [
+39.13946,
+8.527896,
+"09013 Carbonia SU, Italia"
+]
+},
+"carloforte-su--centro-storico-e-caruggi": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"carloforte-su--porta-del-leone-e-forti": {
+"quando": "2026-12-09",
+"visto": "Porta Leone Parking Lot",
+"scartato": [
+39.148272,
+8.306906,
+"Via Porta Leone, 09014 Carloforte SU, Italia"
 ]
 },
 "carmignano-po--museo-della-vite-e-del-vino": {
@@ -2127,6 +2298,15 @@
 43.265428,
 10.958457,
 "Via Borgo, 15, 56041 Montecastelli Pisano PI, Italia"
+]
+},
+"castelsardo-ss--centro-storico-casteddu": {
+"quando": "2026-12-09",
+"visto": "Centro storico di Castelsardo",
+"scartato": [
+40.915524,
+8.713209,
+"Via Guglielmo Marconi, 2, 07031 Castelsardo SS, Italia"
 ]
 },
 "castelvetrano-tp--museo-etnoantropologico-della-civilta-co": {
@@ -3033,6 +3213,15 @@
 "Piazza della Repubblica, 5, 50062 Dicomano FI, Italia"
 ]
 },
+"dorgali-nu--villaggio-di-tiscali": {
+"quando": "2026-12-09",
+"visto": "Area Archeologica del Monte Tiscali",
+"scartato": [
+40.241822,
+9.492266,
+"Monte Tiscali, 08022 Dorgali NU, Italia"
+]
+},
 "dovadola-fc--museo-di-benedetta": {
 "quando": "2026-12-09",
 "visto": "Abbazia di S. Andrea - La Badia",
@@ -3519,6 +3708,15 @@
 "Via Casa Rotaia, 7, 54011 Bigliolo MS, Italia"
 ]
 },
+"fluminimaggiore-su--museo-etnografico-antico-mulino-ad-acqua": {
+"quando": "2026-12-09",
+"visto": "Vecchio mulino ad acqua - Museo etnografico - Fluminimaggiore",
+"scartato": [
+39.435769,
+8.497512,
+"Piazza Gramsci, 1, 09010 Fluminimaggiore SU, Italia"
+]
+},
 "foggia-fg--ipogei-del-centro-storico": {
 "quando": "2026-12-09",
 "visto": "Ipogei Urbani",
@@ -3607,6 +3805,11 @@
 10.171715,
 "Via Sanvitale, 21, 43012 Fontanellato PR, Italia"
 ]
+},
+"fordongianus-or--terme-romane-di-forum-traiani-aquae-ypsi": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "forli-fc--campanile-di-san-mercuriale": {
 "lat": 44.222614,
@@ -3978,6 +4181,24 @@
 "Contrada Purità, 73014 Gallipoli LE, Italia"
 ]
 },
+"galtelli-nu--chiese-di-santa-croce-dell-assunta-e-di-": {
+"quando": "2026-12-09",
+"visto": "Chiesa della santa croce",
+"scartato": [
+40.386585,
+9.616568,
+"Via Cagliari, 20, 08020 Galtellì NU, Italia"
+]
+},
+"galtelli-nu--parco-letterario-deleddiano": {
+"quando": "2026-12-09",
+"visto": "Parco Letterario Grazia Deledda",
+"scartato": [
+40.386298,
+9.616596,
+"V. Canne al Vento, 1, 08020 Galtellì NU, Italia"
+]
+},
 "gambassi-terme-fi--mostra-permanente-sulla-produzione-vetra": {
 "quando": "2026-12-09",
 "visto": "Mostra permanente sul vetro preindustriale",
@@ -4019,6 +4240,31 @@
 "C.so Giuseppe Fedele Vitale, 54, 90024 Gangi PA, Italia"
 ]
 },
+"gavoi-nu--casa-museo-porcu-satta": {
+"lat": 40.158755,
+"lon": 9.194188,
+"nome": "Museo Etnografico Casa Porcu Satta",
+"indirizzo": "Via Roma, 187, 08020 Gavoi NU, Italia",
+"quando": "2026-12-09"
+},
+"gavoi-nu--centro-storico": {
+"quando": "2026-12-09",
+"visto": "Gavoi",
+"scartato": [
+40.161998,
+9.19564,
+""
+]
+},
+"gavoi-nu--santuario-di-nostra-signora-d-itria": {
+"quando": "2026-12-09",
+"visto": "Chiesa di Sa Itria di Gavoi",
+"scartato": [
+40.166968,
+9.26325,
+"SP30, 08020 Gavoi NU, Italia"
+]
+},
 "genazzano-rm--centro-storico-e-infiorata": {
 "quando": "2026-12-09",
 "visto": "Infiorata di Genazzano",
@@ -4026,6 +4272,27 @@
 41.832557,
 12.972693,
 "00030 Genazzano RM, Italia"
+]
+},
+"genoni-su--geosito-cava-di-duidduru": {
+"lat": 39.792126,
+"lon": 8.986782,
+"nome": "Geosito Cava di Duidduru",
+"indirizzo": "Località Duidduru, 09054 Genoni OR, Italia",
+"quando": "2026-12-09"
+},
+"genoni-su--giara-di-gesturi-sa-jara-manna": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"genoni-su--paleo-archeo-centro-p-ar-c": {
+"quando": "2026-12-09",
+"visto": "Museo P.Ar.C. Museo Paleontologico, Archeologico e Laboratorio didattico",
+"scartato": [
+39.798285,
+9.002307,
+"località Santu Antine, 09054 Genoni OR, Italia"
 ]
 },
 "geraci-siculo-pa--centro-storico-il-borgo-degli-immortali": {
@@ -4343,6 +4610,40 @@
 "Strada Gonzaga, 37/D, 42016 Guastalla RE, Italia"
 ]
 },
+"iglesias-su--miniera-di-monteponi": {
+"lat": 39.301053,
+"lon": 8.511671,
+"nome": "Miniera Monteponi",
+"indirizzo": "SS126, 09016 Monteponi SU, Italia",
+"quando": "2026-12-09"
+},
+"iglesias-su--museo-delle-macchine-da-miniera": {
+"quando": "2026-12-09",
+"visto": "esposizione Macchine da miniera - Masua",
+"scartato": [
+39.331179,
+8.4319,
+"Loc. Masua - Nebida, Frazione Masua, 09016 Iglesias SU, Italia"
+]
+},
+"iglesias-su--nebida-e-laveria-lamarmora": {
+"quando": "2026-12-09",
+"visto": "Laveria Lamarmora (Miniera di Nebida)",
+"scartato": [
+39.309759,
+8.43244,
+"09016 Nebida CA, Italia"
+]
+},
+"iglesias-su--ruderi-di-san-salvatore": {
+"quando": "2026-12-09",
+"visto": "Chiesa altomedioevale del Santissimo Salvatore",
+"scartato": [
+39.306863,
+8.547517,
+"Via Leonardo Da Vinci, 2, 09016 Iglesias SU, Italia"
+]
+},
 "imola-bo--museo-della-resistenza-e-del-novecento": {
 "quando": "2026-12-09",
 "visto": "Museo della Resistenza e del '900",
@@ -4360,6 +4661,29 @@
 11.710407,
 "Piazza del Duomo, 1, 40026 Imola BO, Italia"
 ]
+},
+"irgoli-nu--complesso-nuragico-di-janna-e-pruna-e-fo": {
+"quando": "2026-12-09",
+"visto": "Area archeologica di Janna 'e Pruna",
+"scartato": [
+40.485682,
+9.648177,
+"Strada Statale 129 Trasversale Sarda, 131, 08020 Irgoli NU, Italia"
+]
+},
+"irgoli-nu--monte-albo-e-bosco-di-talache": {
+"quando": "2026-12-09",
+"visto": "Monte Albo",
+"scartato": [
+40.533333,
+9.583333,
+"08020 Lodè NU, Italia"
+]
+},
+"irgoli-nu--paese-dei-murales": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "ischia-di-castro-vt--rovine-dell-antica-citta-di-castro": {
 "quando": "2026-12-09",
@@ -4405,12 +4729,64 @@
 "indirizzo": "Via Gherardi, 44037 Gherardi FE, Italia",
 "quando": "2026-12-09"
 },
+"la-maddalena-ss--fortificazioni-dell-arcipelago": {
+"quando": "2026-12-09",
+"visto": "Batterie di Punta Rossa",
+"scartato": [
+41.174827,
+9.468643,
+"Caprera, 07024 La Maddalena OT, Italia"
+]
+},
+"la-maddalena-ss--spiaggia-rosa-di-budelli": {
+"quando": "2026-12-09",
+"visto": "Spiaggia Rosa",
+"scartato": [
+41.279172,
+9.355967,
+"Italia"
+]
+},
+"la-maddalena-ss--stagnali-e-museo-geomineralogico": {
+"quando": "2026-12-09",
+"visto": "Museo geo-mineralogico naturalistico di La Maddalena-Caprera",
+"scartato": [
+41.198185,
+9.45369,
+"Borgo di Stagnali, 6, 07024 Stagnali OT, Italia"
+]
+},
 "labro-ri--centro-storico-e-porta-reatina": {
 "lat": 42.525449,
 "lon": 12.80018,
 "nome": "Porta Reatina",
 "indirizzo": "02010 Labro RI, Italia",
 "quando": "2026-12-09"
+},
+"laconi-or--castello-aymerich": {
+"lat": 39.855351,
+"lon": 9.055092,
+"nome": "Castello Aymerich",
+"indirizzo": "Via del Parco, 09090 Laconi OR, Italia",
+"quando": "2026-12-09"
+},
+"laconi-or--menhir-e-dolmen-di-corte-noa": {
+"quando": "2026-12-09",
+"visto": "Menhir Corte Noa",
+"scartato": [
+39.891033,
+9.018308,
+"09090 Laconi OR, Italia"
+]
+},
+"laconi-or--tartufo-nero-di-laconi": {
+"quando": "2026-12-09",
+"visto": "L'isola dei Sapori - Tartufo di Sardegna",
+"scartato": [
+39.857026,
+9.124472,
+"Borgata Santa Sofia, 09090 Laconi OR, Italia"
+]
 },
 "lagosanto-fe--ex-impianto-idrovoro-di-marozzo-e-casa-d": {
 "lat": 44.786396,
@@ -4670,6 +5046,27 @@
 "40042 Poggiolforato BO, Italia"
 ]
 },
+"loceri-nu--museo-dei-vecchi-frantoi": {
+"quando": "2026-12-09",
+"visto": "museo etnografico “Sa Domu De S'Olia”",
+"scartato": [
+39.857022,
+9.58289,
+"Vico III Roma, 2, 08040 Loceri OG, Italia"
+]
+},
+"loceri-nu--museo-etnografico-sa-domu-e-s-olia": {
+"lat": 39.857022,
+"lon": 9.58289,
+"nome": "museo etnografico “Sa Domu De S'Olia”",
+"indirizzo": "Vico III Roma, 2, 08040 Loceri OG, Italia",
+"quando": "2026-12-09"
+},
+"loceri-nu--paese-dei-murales": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "locorotondo-ba--centro-storico-circolare-e-cummerse": {
 "quando": "2026-12-09",
 "visto": "Centro Storico",
@@ -4819,6 +5216,11 @@
 10.676041,
 "Viale Zavattini, 42045 Luzzara RE, Italia"
 ]
+},
+"macomer-nu--monte-e-chiesetta-di-sant-antonio": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "maiolo-rn--borgo-dei-forni-di-maiolo": {
 "quando": "2026-12-09",
@@ -6128,6 +6530,20 @@
 ""
 ]
 },
+"nuoro-nu--museo-archeologico-nazionale-asproni": {
+"quando": "2026-12-09",
+"visto": "Museo Archeologico Nazionale di Nuoro",
+"scartato": [
+40.321486,
+9.33657,
+"Via Mannu, 3, 08100 Nuoro NU, Italia"
+]
+},
+"nuoro-nu--piazza-del-poeta": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "nusco-av--cattedrale-di-sant-amato": {
 "lat": 40.887825,
 "lon": 15.084858,
@@ -6147,6 +6563,42 @@
 40.8578,
 15.099868,
 "83051 Nusco AV, Italia"
+]
+},
+"oliena-nu--centro-storico-e-rione-di-sa-maddalena": {
+"quando": "2026-12-09",
+"visto": "Grotta di Sa Oche",
+"scartato": [
+40.256867,
+9.485504,
+"Str. per Valle di Lanaittu, 08025 Oliena NU, Italia"
+]
+},
+"oliena-nu--chiese-di-santa-croce-d-itria-e-san-fran": {
+"quando": "2026-12-09",
+"visto": "Oratorio di Santa Croce",
+"scartato": [
+40.271718,
+9.405145,
+"Via S. Croce, 08025 Oliena NU, Italia"
+]
+},
+"oliena-nu--grotte-di-sa-oche-e-su-bentu": {
+"quando": "2026-12-09",
+"visto": "Grotta di Sa Oche",
+"scartato": [
+40.256867,
+9.485504,
+"Str. per Valle di Lanaittu, 08025 Oliena NU, Italia"
+]
+},
+"orani-nu--nuraghe-nurdole": {
+"quando": "2026-12-09",
+"visto": "Fonte Sacra Nurdole",
+"scartato": [
+40.335957,
+9.213347,
+"08026 Orani NU, Italia"
 ]
 },
 "orbetello-gr--laguna-di-orbetello-oasi-wwf": {
@@ -6190,6 +6642,15 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"oristano-or--chiesa-e-chiostro-del-carmine": {
+"quando": "2026-12-09",
+"visto": "Chiesa del Carmine",
+"scartato": [
+39.902965,
+8.592639,
+"Via Carmine, 09170 Oristano OR, Italia"
+]
 },
 "orsara-di-puglia-fg--centro-storico-mura-e-porte": {
 "quando": "2026-12-09",
@@ -6275,6 +6736,34 @@
 "indirizzo": "Strada Provinciale per Orvinio, 39, 02035 Orvinio RI, Italia",
 "quando": "2026-12-09"
 },
+"osini-nu--nuraghi-sanu-e-orruttu": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"osini-nu--taccu-di-osini": {
+"quando": "2026-12-09",
+"visto": "Su Taccu",
+"scartato": [
+39.827318,
+9.486066,
+""
+]
+},
+"ossi-ss--centro-storico-e-chiese-del-paese": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"ossi-ss--museo-etnografico-nel-palazzo-baronale": {
+"quando": "2026-12-09",
+"visto": "Palazzo Baronale",
+"scartato": [
+40.674721,
+8.593182,
+"Via Statuto, 3, 07045 Ossi SS, Italia"
+]
+},
 "ostellato-fe--museo-del-territorio-di-ostellato": {
 "lat": 44.742735,
 "lon": 11.942609,
@@ -6312,6 +6801,15 @@
 40.14001,
 18.494046,
 "SP87, 73028 Otranto LE, Italia"
+]
+},
+"ozieri-ss--museo-civico-archeologico": {
+"quando": "2026-12-09",
+"visto": "Museo Civico Archeologico \"Alle Clarisse\"",
+"scartato": [
+40.585963,
+9.003473,
+"Piazza Baden Powell, 07014 Ozieri SS, Italia"
 ]
 },
 "ozzano-dell-emilia-bo--casa-galvani": {
@@ -6547,6 +7045,24 @@
 "visto": "",
 "scartato": null
 },
+"paulilatino-or--chiesa-campestre-di-santa-cristina-e-mur": {
+"quando": "2026-12-09",
+"visto": "Santuario Campestre di Santa Cristina",
+"scartato": [
+40.060643,
+8.730465,
+"Via Santa Cristina, 09070 San Cristina OR, Italia"
+]
+},
+"paulilatino-or--nuraghi-lugherras-e-battizzonis": {
+"quando": "2026-12-09",
+"visto": "Nuraghe Lugherras",
+"scartato": [
+40.097933,
+8.713901,
+"09070 Paulilatino OR, Italia"
+]
+},
 "pavullo-nel-frignano-mo--museo-naturalistico-del-frignano-f-mingh": {
 "quando": "2026-12-09",
 "visto": "Museo Naturalistico del Frignano",
@@ -6646,6 +7162,11 @@
 12.942212,
 "00020 Percile RM, Italia"
 ]
+},
+"perfugas-ss--chiesa-di-santa-maria-de-foras": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "pescaglia-lu--museo-di-celle-dei-puccini": {
 "quando": "2026-12-09",
@@ -7245,10 +7766,53 @@
 "Via Poggio, 47010 San Benedetto In Alpe FC, Italia"
 ]
 },
+"porto-torres-ss--cala-d-oliva": {
+"quando": "2026-12-09",
+"visto": "Cala d'Oliva",
+"scartato": [
+41.080272,
+8.334932,
+""
+]
+},
+"porto-torres-ss--torre-aragonese": {
+"lat": 40.839535,
+"lon": 8.40151,
+"nome": "Torre Aragonese",
+"indirizzo": "Piazza Cristoforo Colombo, 07046 Porto Torres SS, Italia",
+"quando": "2026-12-09"
+},
 "portomaggiore-fe--museo-del-sepolcreto-dei-fadieni": {
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"pozzomaggiore-ss--centro-storico-e-parrocchiale-di-san-gio": {
+"quando": "2026-12-09",
+"visto": "Chiesa San Giorgio Martire",
+"scartato": [
+40.399309,
+8.657345,
+"Via Sac. Angelico Fadda, ., 07018 Pozzomaggiore SS, Italia"
+]
+},
+"pozzomaggiore-ss--chiesa-della-madonna-delle-grazie": {
+"quando": "2026-12-09",
+"visto": "Chiesa di Nostra Signora delle Grazie",
+"scartato": [
+40.402594,
+8.653895,
+"Via La Madonnina, 07018 Pozzomaggiore SS, Italia"
+]
+},
+"pozzomaggiore-ss--ponte-romano-di-oinu": {
+"quando": "2026-12-09",
+"visto": "Ponte Romano Ponte Oinu",
+"scartato": [
+40.330104,
+8.698859,
+"07010 Semestene SS, Italia"
+]
 },
 "pozzuoli-na--duomo-di-san-procolo": {
 "lat": 40.821337,
@@ -7419,6 +7983,22 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"pula-ca--foreste-di-is-cannoneris-e-pixinamanna": {
+"quando": "2026-12-09",
+"visto": "Foresta di Is Cannoneris",
+"scartato": [
+39.03314,
+8.848086,
+"09050 Pula CA, Italia"
+]
+},
+"pula-ca--laguna-di-nora": {
+"lat": 38.987184,
+"lon": 9.012242,
+"nome": "Laguna di Nora",
+"indirizzo": "09050 Nora CA, Italia",
+"quando": "2026-12-09"
 },
 "quarrata-pt--collezione-d-arte-sacra-della-ferruccia": {
 "quando": "2026-12-09",
@@ -8114,6 +8694,45 @@
 "visto": "",
 "scartato": null
 },
+"sadali-su--casa-museo-sa-omu-e-zia-cramella": {
+"quando": "2026-12-09",
+"visto": "Museo Casa Podda",
+"scartato": [
+39.818574,
+9.277064,
+"Via Torino, 12, 09062 Sadali CA, Italia"
+]
+},
+"sadali-su--centro-storico": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"sadali-su--grotte-is-janas": {
+"quando": "2026-12-09",
+"visto": "Grotta Is Janas",
+"scartato": [
+39.845906,
+9.266088,
+"località Grotta di Is Janas, 09062 Sadali CA, Italia"
+]
+},
+"sadali-su--mulino-ad-acqua": {
+"lat": 39.817947,
+"lon": 9.277331,
+"nome": "Mulino ad Acqua di Sadali",
+"indirizzo": "09062 Sadali CA, Italia",
+"quando": "2026-12-09"
+},
+"sadali-su--nuraghe-accodulazzo": {
+"quando": "2026-12-09",
+"visto": "Nuraghe Accodulatzu",
+"scartato": [
+39.775882,
+9.248187,
+"Q6GX+97, 09062 Sadali CA, Italia"
+]
+},
 "sala-consilina-sa--castello-normanno-e-chiesa-della-madonna": {
 "quando": "2026-12-09",
 "visto": "",
@@ -8662,6 +9281,33 @@
 "Via Roma, 2, 71028 Sant'Agata di Puglia FG, Italia"
 ]
 },
+"sant-antioco-su--fortino-sabaudo": {
+"quando": "2026-12-09",
+"visto": "Forte Sabaudo Su Pisu Sant'Antioco Sardegna",
+"scartato": [
+39.070716,
+8.450826,
+"Via Castello, 17, 09017 Sant'Antioco SU, Italia"
+]
+},
+"sant-antioco-su--istmo-e-ponte-romano": {
+"quando": "2026-12-09",
+"visto": "Ponte Romano",
+"scartato": [
+39.058414,
+8.469998,
+"SS126, Sant'Antioco SU, Italia"
+]
+},
+"sant-antioco-su--tophet": {
+"quando": "2026-12-09",
+"visto": "Tofet di Sant'Antioco",
+"scartato": [
+39.075433,
+8.451408,
+"Via Sabatino Moscati, 09017 Sant'Antioco SU, Italia"
+]
+},
 "santa-margherita-di-belice-ag--ruderi-del-paese-antico": {
 "quando": "2026-12-09",
 "visto": "Parco Letterario del Gattopardo",
@@ -8693,6 +9339,15 @@
 43.945375,
 11.906848,
 "Via Campoisola, 40, 47018 Santa Sofia FC, Italia"
+]
+},
+"sardara-su--centro-storico": {
+"quando": "2026-12-09",
+"visto": "Area archeologica di Santa Anastasia",
+"scartato": [
+39.616651,
+8.820237,
+"Via Eleonora d'Arborea, 09030 Sardara VS, Italia"
 ]
 },
 "sarno-sa--duomo-di-san-michele-arcangelo-a-episcop": {
@@ -8734,6 +9389,29 @@
 42.990041,
 11.870172,
 "Via Roma, 24, 53047 Sarteano SI, Italia"
+]
+},
+"sassari-ss--cinta-muraria": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"sassari-ss--domus-de-janas-di-montale": {
+"quando": "2026-12-09",
+"visto": "necropoli ipogeica Li Curuneddi",
+"scartato": [
+40.728582,
+8.497211,
+"Strada Provinciale ex-SS291, 07100 Sassari SS, Italia"
+]
+},
+"sassari-ss--santuario-prenuragico-di-monte-d-accoddi": {
+"quando": "2026-12-09",
+"visto": "Santuario prenuragico Monte d'Accoddi - Biglietteria",
+"scartato": [
+40.793687,
+8.453334,
+"Str. Vic. Monte D'accoddi, 07100 Sassari SS, Italia"
 ]
 },
 "sassuolo-mo--galleria-marca-corona": {
@@ -8903,6 +9581,15 @@
 41.498479,
 13.057952,
 "Largo B. Buozzi, 1, 04010 Sezze LT, Italia"
+]
+},
+"siddi-su--sa-dom-e-s-orku": {
+"quando": "2026-12-09",
+"visto": "Tomba dei Giganti Sa Domu 'e S'Orcu",
+"scartato": [
+39.686098,
+8.871149,
+"SP44, 09020 Siddi VS, Italia"
 ]
 },
 "siena-si--i-bottini": {
@@ -9204,6 +9891,24 @@
 "Piazza Alessio de Vito, 83010 Summonte AV, Italia"
 ]
 },
+"suni-or--protonuraghe-seneghe": {
+"quando": "2026-12-09",
+"visto": "Nuraghe Seneghe",
+"scartato": [
+40.279236,
+8.539267,
+"Loc. Noeddas, 09090 Suni OR, Italia"
+]
+},
+"suni-or--stagno-di-pischina-e-paule": {
+"quando": "2026-12-09",
+"visto": "Stagno di Pauli 'e Sali",
+"scartato": [
+39.947015,
+8.507838,
+"09072 Cabras OR, Italia"
+]
+},
 "sutera-cl--chiesa-madre-di-santa-maria-assunta": {
 "quando": "2026-12-09",
 "visto": "Chiesa Maria SS. Assunta",
@@ -9350,6 +10055,36 @@
 "visto": "",
 "scartato": null
 },
+"tempio-pausania-ss--casa-di-nino-di-gallura": {
+"lat": 40.903146,
+"lon": 9.10496,
+"nome": "Via Nino di Gallura",
+"indirizzo": "",
+"quando": "2026-12-09"
+},
+"tempio-pausania-ss--centro-storico-di-granito": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"tempio-pausania-ss--oratori-del-rosario-e-di-santa-croce": {
+"quando": "2026-12-09",
+"visto": "Oratorio del Rosario",
+"scartato": [
+40.902566,
+9.103063,
+"Piazza S. Pietro, 07029 Tempio Pausania OT, Italia"
+]
+},
+"tempio-pausania-ss--stazione-ferroviaria": {
+"quando": "2026-12-09",
+"visto": "Stazione di Tempio",
+"scartato": [
+40.89772,
+9.105295,
+"Via della Stazione, 9, 07029 Tempio Pausania OT, Italia"
+]
+},
 "termini-imerese-pa--area-archeologica-e-antiquarium-di-himer": {
 "quando": "2026-12-09",
 "visto": "",
@@ -9398,6 +10133,20 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"thiesi-ss--santuario-della-madonna-di-seunis": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"thiesi-ss--torre-prigione-aragonese": {
+"quando": "2026-12-09",
+"visto": "Torre Aragonese",
+"scartato": [
+40.839535,
+8.40151,
+"Piazza Cristoforo Colombo, 07046 Porto Torres SS, Italia"
+]
 },
 "tivoli-rm--mausoleo-dei-plautii": {
 "quando": "2026-12-09",
@@ -9908,6 +10657,47 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"villagrande-strisaili-nu--parco-di-santa-barbara-e-cascata-di-soth": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"villagrande-strisaili-nu--tomba-di-giganti-di-troculu": {
+"quando": "2026-12-09",
+"visto": "Tomba dei Giganti di Genna Troculu",
+"scartato": [
+39.989262,
+9.408198,
+"08049 Strisaili OG, Italia"
+]
+},
+"villagrande-strisaili-nu--villaggio-santuario-di-s-arcu-e-is-forro": {
+"quando": "2026-12-09",
+"visto": "Complesso Archeologico di S'Arcu e is Forros",
+"scartato": [
+40.003173,
+9.402221,
+"Strada Statale 389var di Buddusò e del Correboi, Km 41, 200, 08049 Villagrande Strisaili OG, Italia"
+]
+},
+"villanova-monteleone-ss--chiesa-parrocchiale-di-san-leonardo-da-l": {
+"quando": "2026-12-09",
+"visto": "Chiesa Parrocchiale di San Leonardo",
+"scartato": [
+40.502413,
+8.470931,
+"Via Europa, 07019 Villanova Monteleone SS, Italia"
+]
+},
+"villanova-monteleone-ss--museo-etnografico-sa-domo-manna": {
+"quando": "2026-12-09",
+"visto": "Museo etnografico Bastià Pirisi",
+"scartato": [
+40.503328,
+8.471301,
+"Via Giovanni XXIII', 1, 07019 Villanova Monteleone SS, Italia"
+]
 },
 "vinci-fi--giardino-di-leonardo": {
 "quando": "2026-12-09",
