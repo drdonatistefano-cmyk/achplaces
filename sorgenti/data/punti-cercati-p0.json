@@ -1,4 +1,48 @@
 {
+"alberona-fg--museo-della-civilta-contadina": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"anagni-fr--cattedrale-di-santa-maria-annunziata-e-c": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"ardea-rm--aree-archeologiche-di-ardea": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"atina-fr--piazza-garibaldi-convento-di-san-frances": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"bagnone-ms--centro-storico-porticato-e-teatro-civico": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"barga-lu--castello-e-mura-con-le-tre-porte": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"bientina-pi--mercato-dell-antiquariato": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"borgo-a-mozzano-lu--antiquarium-museo-civico-archeologico": {
+"quando": "2026-12-10",
+"visto": "Civico Museo Archeologico di Camaiore",
+"scartato": [
+43.93708,
+10.305258,
+"Palazzo Tori - Piazza Francigena, 55041 Camaiore LU, Italia"
+]
+},
 "borgo-san-lorenzo-fi--museo-della-civilta-contadina-di-casa-d-": {
 "quando": "2026-12-10",
 "visto": "Museo Casa d'Erci",
@@ -6,6 +50,29 @@
 44.025667,
 11.410521,
 "89,, via di Grezzano, Borgo San Lorenzo FI, Italia"
+]
+},
+"brindisi-br--pinacoteca-comunale": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"capranica-prenestina-rm--centro-storico": {
+"quando": "2026-12-10",
+"visto": "Capranica Prenestina",
+"scartato": [
+41.862993,
+12.950998,
+""
+]
+},
+"casalvieri-fr--tracciolino": {
+"quando": "2026-12-10",
+"visto": "Sentiero Tracciolino",
+"scartato": [
+46.198537,
+9.480067,
+"23020 Verceia SO, Italia"
 ]
 },
 "castel-san-giovanni-pc--centro-storico-e-architetture-liberty": {
@@ -17,10 +84,51 @@
 "Largo Marinai d'Italia, 20135 Milano MI, Italia"
 ]
 },
+"castiglione-della-pescaia-gr--tirli-e-buriano": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"cerreto-sannita-bn--centro-storico-settecentesco-e-palazzi-s": {
+"quando": "2026-12-10",
+"visto": "Palazzo Del Genio",
+"scartato": [
+41.284016,
+14.558231,
+"Via Giuseppe D 'Andrea, 87, 82032 Cerreto Sannita BN, Italia"
+]
+},
 "cesena-fc--mura-e-porte-malatestiane": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
+},
+"cisternino-br--fornelli-del-centro-storico": {
+"quando": "2026-12-10",
+"visto": "Al Vecchio Fornello",
+"scartato": [
+40.741576,
+17.426274,
+"Via Basiliani, 18, 72014 Cisternino BR, Italia"
+]
+},
+"civitavecchia-rm--affreschi-della-stanza-di-eliodoro": {
+"quando": "2026-12-10",
+"visto": "Palazzo Manzi",
+"scartato": [
+42.093235,
+11.792127,
+"Piazza Leandra, 2, 00053 Civitavecchia RM, Italia"
+]
+},
+"cori-lt--giulianello-e-il-suo-lago": {
+"quando": "2026-12-10",
+"visto": "Lago di Giulianello",
+"scartato": [
+41.690225,
+12.849327,
+"00031 Artena RM, Italia"
+]
 },
 "crevalcore-bo--murales-quadricromie": {
 "quando": "2026-12-10",
@@ -36,6 +144,20 @@
 "visto": "",
 "scartato": null
 },
+"eboli-sa--centro-storico": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"felitto-sa--chiesa-di-santa-maria-assunta": {
+"quando": "2026-12-10",
+"visto": "Chiesa Madre di Santa Maria Assunta",
+"scartato": [
+40.628381,
+14.486838,
+"P.za Flavio Gioia, 84017 Positano SA, Italia"
+]
+},
 "ferrara-fe--tempio-di-san-cristoforo-alla-certosa-e-": {
 "quando": "2026-12-10",
 "visto": "",
@@ -50,7 +172,86 @@
 "Chiostri di Santa Caterina, 17024 Finale Ligure SV, Italia"
 ]
 },
+"gallipoli-le--citta-vecchia-mura-e-riviera": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"geraci-siculo-pa--ruderi-del-castello-e-chiesetta-di-sant-": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"gesualdo-av--centro-storico": {
+"quando": "2026-12-10",
+"visto": "Gesualdo",
+"scartato": [
+41.006901,
+15.072103,
+""
+]
+},
+"gravina-in-puglia-ba--ponte-dell-acquedotto": {
+"quando": "2026-12-10",
+"visto": "Ponte Acquedotto",
+"scartato": [
+40.819985,
+16.41316,
+""
+]
+},
+"ischia-di-castro-vt--torre-dell-orologio-e-borgo-medievale": {
+"quando": "2026-12-10",
+"visto": "Castello Aragonese d'Ischia",
+"scartato": [
+40.731281,
+13.963613,
+"Castello Aragonese d, 80077 Ischia NA, Italia"
+]
+},
+"isola-del-giglio-gr--fondali-del-giglio": {
+"quando": "2026-12-10",
+"visto": "Isola del Giglio",
+"scartato": [
+42.353631,
+10.901604,
+"58012 Isola del Giglio, Italia"
+]
+},
+"latina-lt--antiquarium-comunale-del-procoio": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"leonessa-ri--rio-fuggio": {
+"quando": "2026-12-10",
+"visto": "Leonessa",
+"scartato": [
+42.566228,
+12.96253,
+""
+]
+},
 "loro-ciuffenna-ar--casa-venturi": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"lucera-fg--centro-storico-e-mura": {
+"quando": "2026-12-10",
+"visto": "Centro Storico",
+"scartato": [
+41.50944,
+15.335072,
+""
+]
+},
+"marciana-li--monte-capanne-e-funivia": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"monte-san-giovanni-campano-fr--castello-e-piazzale-di-corte": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
@@ -65,6 +266,15 @@
 "visto": "",
 "scartato": null
 },
+"morigerati-sa--borgo-medievale": {
+"quando": "2026-12-10",
+"visto": "Oasi WWF Grotte del Bussento",
+"scartato": [
+40.1409,
+15.552801,
+"Via Censimento, 84030 Morigerati SA, Italia"
+]
+},
 "novellara-re--valli-di-novellara-e-sentiero-cai-608": {
 "quando": "2026-12-10",
 "visto": "Novellara",
@@ -74,12 +284,54 @@
 ""
 ]
 },
+"palermo-pa--murales-di-via-dello-spasimo": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"parabita-le--castello-dei-castriota": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"percile-rm--centro-storico": {
+"quando": "2026-12-10",
+"visto": "Percile",
+"scartato": [
+42.094659,
+12.90935,
+""
+]
+},
+"pescia-pt--museo-storico-etnografico-del-minatore-e": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"petralia-soprana-pa--centro-storico-piazze-e-belvedere": {
+"quando": "2026-12-10",
+"visto": "Belvedere del Duomo",
+"scartato": [
+37.808168,
+14.091288,
+"Piazza Umberto I, 90027 Petralia Sottana PA, Italia"
+]
+},
 "piacenza-pc--piazza-duomo": {
 "quando": "2026-12-10",
 "visto": "Piazza Duomo",
 "scartato": [
 45.050959,
 9.69717,
+""
+]
+},
+"pietramontecorvino-fg--quartiere-terravecchia": {
+"quando": "2026-12-10",
+"visto": "Pietramontecorvino",
+"scartato": [
+41.543064,
+15.129785,
 ""
 ]
 },
@@ -97,6 +349,29 @@
 "Piazza Anton Francesco Grazzini, 53036 Poggibonsi SI, Italia"
 ]
 },
+"pontelandolfo-bn--museo-civico-tessile-e-dell-arte-contadi": {
+"quando": "2026-12-10",
+"visto": "Civico Museo d'Arte Moderna e Contemporanea di Anticoli Corrado",
+"scartato": [
+42.01019,
+12.988378,
+"Via Maioli, 2, 00022 Anticoli Corrado RM, Italia"
+]
+},
+"prata-sannita-ce--museo-della-civilta-agricola-e-pastorale": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"prato-po--corso-mazzoni": {
+"quando": "2026-12-10",
+"visto": "Via Giuseppe Mazzoni",
+"scartato": [
+43.881072,
+11.09736,
+""
+]
+},
 "ravenna-ra--lidi-di-ravenna-e-parco-marittimo": {
 "quando": "2026-12-10",
 "visto": "",
@@ -112,12 +387,46 @@
 "visto": "",
 "scartato": null
 },
+"roma-rm--museo-francescano-dell-istituto-storico-": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"ronciglione-vt--borgo-di-sopra-palazzo-apostolico-e-font": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"roseto-valfortore-fg--casa-di-concetta-non-me-la-fido-bottega-": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"sammichele-di-bari-ba--menhir-della-via-tarentina": {
+"quando": "2026-12-10",
+"visto": "Menhir neolitico",
+"scartato": [
+41.095983,
+16.882703,
+"Via Giuseppe Fanelli, 210, 70125 Bari BA, Italia"
+]
+},
+"san-felice-circeo-lt--acropoli-e-mura-ciclopiche-di-circei": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "san-felice-sul-panaro-mo--piazza-matteotti-e-chiese-del-centro": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
 },
 "san-gimignano-si--museo-archeologico": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"san-miniato-pi--raccolta-dell-arciconfraternita-della-mi": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
@@ -140,7 +449,27 @@
 "Piazza Vittorio Veneto, 1, 50019 Badia a settimo FI, Italia"
 ]
 },
+"sermoneta-lt--centro-storico-chiese-e-belvedere": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "soragna-pr--centro-storico-chiese-e-oratori": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"summonte-av--centro-storico-e-palazzi-cinquecenteschi": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"tarquinia-vt--cattedrale-di-san-giovanni-battista": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"torre-del-greco-na--convento-dei-camaldoli": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
@@ -153,6 +482,11 @@
 11.678676,
 "Podere Casino, 53020 Trequanda SI, Italia"
 ]
+},
+"velletri-rm--piazza-del-comune-e-palazzo-comunale": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
 },
 "verghereto-fc--casa-dell-eccidio-di-tavolicci": {
 "quando": "2026-12-10",
