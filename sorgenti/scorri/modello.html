@@ -2098,6 +2098,11 @@ function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)
   if(m&&PID[m[1]]){var p=PID[m[1]];apriScheda(p,[p]);return true}
   /* un luogo che il nuovo sito non ha (25 vecchie schede di Bologna): si apre il suo comune */
   if(m&&m[1].indexOf("--")>0)h=m[1].split("--")[0];
+  /* 10/12/2026 (Stefano 13:11: dai luoghi di Events «filtra a cosa è presente nel raggio di 3 km»): «#vicino=lat,lon,km,nome»
+     apre l'elenco col filtro «Vicino a» su quel punto (come «Vicino a me», ma col punto del luogo), in ordine di distanza */
+  var v=h.match(/^vicino=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,(\d+(?:\.\d+)?))?/);
+  if(v&&Math.abs(+v[1])<=90&&Math.abs(+v[2])<=180){var nm="";try{nm=decodeURIComponent((location.hash||"").slice(1)).split(",").slice(3).join(",").trim()}catch(e){}
+    S.near={lat:+v[1],lng:+v[2],km:Math.min(+(v[3]||3),50),label:nm||"il luogo"};stato.zona="tutti";chiudiScorri();stato.vista="elenco";vista0();tutto();return true}
   if(G.COMUNI.some(function(x){return x.slug===h})){apriComune(h);return true}return false}
 window.addEventListener("hashchange",function(){if(G&&G.COMUNI)daLink()});
 carica().then(function(){vista0();tutto();sistemaLato();attesa(false);daLink();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
