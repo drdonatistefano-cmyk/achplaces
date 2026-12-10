@@ -474,6 +474,14 @@ urls.append((f"{SITO}/", "1.0"))
 # 9/12/2026: Metodo e Archivio delle fonti, pagine del sito dal giorno in cui la guida classica non si pubblica più
 # (le scrive sorgenti/pagine_metodo.py a ogni pubblicazione)
 urls += [(f"{SITO}/metodo/", "0.5"), (f"{SITO}/fonti/", "0.4"), (f"{SITO}/manda-una-foto/", "0.3")]   # 10/12/2026: anche Manda una foto
+# 10/12/2026: queste tre pagine le scrive pagine_metodo.py, non questo giro: senza una data loro prendevano «oggi» a ogni giro e
+# la mappa del sito cambiava sempre (prova_pagine: «giro senza cambiamenti: sitemap riscritte»). Tengono la data già scritta.
+_PRIMA = {}
+for _f in glob.glob(os.path.join(OUT, "sitemap-*.xml")):
+    if os.path.basename(_f).startswith("sitemap-en"): continue
+    _PRIMA.update(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", open(_f, encoding="utf-8").read()))
+for _u in ("metodo/", "fonti/", "manda-una-foto/"):
+    DATE.setdefault(f"{SITO}/{_u}", _PRIMA.get(f"{SITO}/{_u}", OGGI))
 DATE[f"{SITO}/"] = max(DATE.values(), default=OGGI)
 
 scrivi("pagine.css", CSS)

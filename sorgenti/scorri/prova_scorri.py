@@ -150,11 +150,16 @@ async def main():
             print(f"  {zona:28s} guida «{g['kick'].replace('Ach' + chr(39) + 's Places Guide · ', '')}» · prototipo «{n['nome']}»: {n['tot']} luoghi")
         # v11: le coordinate dei singoli luoghi (scorri/coord.json) appartengono a luoghi veri e cadono vicino al loro comune
         co = {a + "--" + b: q for a, gg in json.loads((RADICE / "scorri" / "coord.json").read_text()).items() for b, q in gg.items()}
-        lont = await pr.evaluate("""(co)=>{const G=SCORRI.G(),P={};G.COMUNI.forEach(c=>c.places.forEach(p=>P[p.id]=p));let ignoti=0,lontani=[];
+        # 10/12/2026: un punto oltre 35 km va bene se il confine ISTAT del comune lo contiene (punti_fuori_comune.py: è in
+        # coord-luoghi e non fra i «punti» fuori): Filicudi e Alicudi sono comune di Lipari a 43 km dal municipio.
+        _cl = json.loads((RADICE / "sorgenti" / "data" / "coord-luoghi.json").read_text())
+        _fu = json.loads((RADICE / "sorgenti" / "data" / "coord-fuori-comune.json").read_text()).get("punti", {})
+        dentro = [k for k in co if k in _cl and k not in _fu]
+        lont = await pr.evaluate("""([co,dentro])=>{const D=new Set(dentro);const G=SCORRI.G(),P={};G.COMUNI.forEach(c=>c.places.forEach(p=>P[p.id]=p));let ignoti=0,lontani=[];
             const km=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])*r/2),y=(b[0]-a[0])*r;return 6371*Math.hypot(x,y)};
-            for(const [id,q] of Object.entries(co)){const p=P[id];if(!p){ignoti++;continue}if(p.clat!=null&&km(q,[p.clat,p.clng])>36)lontani.push(id)}return {ignoti,lontani:lontani.slice(0,5),n:lontani.length}}""", co)
+            for(const [id,q] of Object.entries(co)){const p=P[id];if(!p){ignoti++;continue}if(p.clat!=null&&km(q,[p.clat,p.clng])>36&&!D.has(id))lontani.push(id)}return {ignoti,lontani:lontani.slice(0,5),n:lontani.length}}""", [co, dentro])
         prova("coordinate: tutte di luoghi della guida", lont["ignoti"] == 0, str(lont))
-        prova("coordinate: tutte entro 35 km dal comune", lont["n"] == 0, str(lont))
+        prova("coordinate: tutte entro 35 km dal comune o dentro il suo confine", lont["n"] == 0, str(lont))
         # v11: la mappa di un comune mostra i luoghi distribuiti (un punto per luogo con coordinate), non un punto solo
         per_com = {}
         for pid in co:

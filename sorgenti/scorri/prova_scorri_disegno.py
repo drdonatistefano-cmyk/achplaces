@@ -115,7 +115,9 @@ async def misura(b, nome, w, h, esiti):
         nf = await pg.evaluate("[...document.querySelectorAll('.carta')].slice(0,5).filter(c=>c.querySelector('.rotaia a.tasto[href*=\"tbm=isch\"]')).length")
         ok(nf == r["n"], f"scorrimento: tasto Foto in tutte le schede ({nf} su {r['n']})")
         r2 = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.carta')].slice(0,5);const b=c.map(x=>x.querySelector('.fblur')).filter(Boolean);
-          return {aloni:b.length, chiari:b.filter(x=>{const f=getComputedStyle(x).filter;const m=/brightness\\(([\\d.]+)\\)/.exec(f);return m&&+m[1]>=1.1&&/blur\\((2\\d|[3-9]\\d)px/.test(f)}).length,
+          return {aloni:b.length, chiari:b.filter(x=>{const s=getComputedStyle(x),f=s.filter;const m=/brightness\\(([\\d.]+)\\)/.exec(f),z=/blur\\(([\\d.]+)px/.exec(f),k=/matrix\\(([\\d.]+)/.exec(s.transform);
+                    /* 9/12/2026 (velocità): l'alone si disegna in piccolo e si ingrandisce (scale 8, blur 3.75px): conta la sfocatura vista, blur × scala */
+                    return m&&+m[1]>=1.1&&z&&(+z[1])*(k?+k[1]:1)>=20}).length,
                   scuro:c.filter(x=>{const g=x.querySelector('svg.dis g[stroke]');return g&&g.getAttribute('stroke')!=='#fff'}).length, n:c.length}}""")
         ok(r2["aloni"] > 0 and r2["chiari"] == r2["aloni"], f"scorrimento: colori della foto chiari e sfocati ({r2['chiari']} su {r2['aloni']})")
         nsvg = await pg.evaluate("document.querySelectorAll('.carta .sfondo svg.dis').length")

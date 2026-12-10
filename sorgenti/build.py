@@ -82,9 +82,14 @@ def norm0(s):
     return re.sub(r"[^a-z]","",s)
 def norm(s):
     k=norm0(s); return ALIAS.get(k,k)
-GEO={}
+GEO={}; GEOI={}
 for g in json.load(open(os.path.join(D,"geo","italy_geo.json"),encoding="utf-8")):
     try: GEO.setdefault(norm(g["comune"]),(float(g["lat"]),float(g["lng"])))
+    except: pass
+    # 10/12/2026: anche per codice ISTAT (quello di comuni_istat.csv, cercato per nome e sigla della provincia). Col solo nome
+    # i comuni omonimi prendevano il centro del primo: San Teodoro (SS) stava in Sicilia (San Teodoro, ME) e prova_scorri
+    # trovava il suo museo a 330 km dal comune. Il codice scritto nelle spec non si usa: in qualche provincia è sbagliato.
+    try: GEOI[str(int(g["istat"]))]=(float(g["lat"]),float(g["lng"]))
     except: pass
 # comuni nati da fusioni dopo il 2018: media dei comuni d'origine
 FUS={"barberinotavarnelle":["barberinovaldelsa","tavarnellevaldipesa"],"rivadelpo":["berra","ro"],"tresignana":["formignana","tresigallo"],"presicceacquarica":["presicce","acquaricadelcapo"],"sangiovannidifassa":["pozzadifassa","vigodifassa"],"borgovalbelluna":["mel","lentiai","trichiana"],"luecuccaromonferrato":["lu","cuccaromonferrato"]}
@@ -201,7 +206,8 @@ def parse(path):
             if WIKI.get(pid): p["wk"] = WIKI[pid]
             c["places"].append(p)
     for c in comuni:
-        g = geo_of(c["name"])
+        _ist = ISTAT.get((norm(c["name"]), c["prov"]))
+        g = (GEOI.get(str(int(_ist))) if _ist else None) or geo_of(c["name"])
         if g: c["lat"], c["lng"] = round(g[0], 5), round(g[1], 5)
         else: print("NO GEO:", c["name"])
         ist = ISTAT.get((norm(c["name"]), c["prov"]))
