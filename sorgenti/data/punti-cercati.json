@@ -14,6 +14,11 @@
 "visto": "",
 "scartato": null
 },
+"acerra-na--museo-di-storia-e-archeologia-del-territ": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "acquapendente-vt--torri-e-palazzi-di-acquapendente": {
 "quando": "2026-12-09",
 "visto": "",
@@ -279,6 +284,15 @@
 "visto": "",
 "scartato": null
 },
+"atrani-sa--centro-storico-e-piazza-umberto-i": {
+"quando": "2026-12-09",
+"visto": "Atrani",
+"scartato": [
+40.635793,
+14.60862,
+""
+]
+},
 "aulla-ms--presepe-meccanico-di-pallerone": {
 "quando": "2026-12-09",
 "visto": "Presepe artistico meccanico",
@@ -287,6 +301,11 @@
 10.002451,
 "Piazza Castello, 17, 54011 Pallerone MS, Italia"
 ]
+},
+"avella-av--necropoli-monumentale-dell-antica-abella": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "bagnacavallo-ra--centro-storico-torre-civica-e-palazzo-ve": {
 "quando": "2026-12-09",
@@ -394,6 +413,22 @@
 12.111096,
 "Via S. Maria del Cassero, 01022 Bagnoregio VT, Italia"
 ]
+},
+"barbarano-romano-vt--necropoli-etrusca-di-san-giuliano": {
+"quando": "2026-12-09",
+"visto": "Necropoli rupestre di San Giuliano - Barbarano Romano",
+"scartato": [
+42.257745,
+12.08063,
+"Parco Regionale Marturanum, Località San Giuliano, 01010 Barbarano Romano VT, Italia"
+]
+},
+"barbarano-romano-vt--rocca-e-chiesa-romanica-di-san-giuliano": {
+"lat": 42.260357,
+"lon": 12.075443,
+"nome": "Chiesa romanica di San Giuliano",
+"indirizzo": "736G+44, 01010 Barbarano Romano VT, Italia",
+"quando": "2026-12-09"
 },
 "barberino-di-mugello-fi--collezione-permanente-giuliano-vangi": {
 "quando": "2026-12-09",
@@ -518,6 +553,15 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"blera-vt--ponte-della-rocca": {
+"quando": "2026-12-09",
+"visto": "Ponte della Rocca",
+"scartato": [
+42.283497,
+12.015721,
+"01010 Blera VT, Italia"
+]
 },
 "bobbio-pc--museo-della-citta": {
 "lat": 44.767593,
@@ -713,6 +757,15 @@
 "indirizzo": "Piazza Guglielmo Marconi, 1, 48013 Brisighella RA, Italia",
 "quando": "2026-12-09"
 },
+"buccino-sa--parco-archeologico-urbano-dell-antica-vo": {
+"quando": "2026-12-09",
+"visto": "Parco archeologico urbano Buccino (Sa) Anticamente Volcei",
+"scartato": [
+40.633732,
+15.374208,
+"Piazza Amendola, 84021 Buccino SA, Italia"
+]
+},
 "budrio-bo--mosai-mostra-storica-dell-assistenza-inf": {
 "quando": "2026-12-09",
 "visto": "MOSAI - mostra storica dell’assistenza infermieristica",
@@ -811,6 +864,13 @@
 "Museo archeologico nazionale di Vulci, 01011 Canino VT, Italia"
 ]
 },
+"canino-vt--palazzo-comunale-e-palazzo-miccinelli": {
+"lat": 42.465099,
+"lon": 11.74864,
+"nome": "Palazzo Miccinelli",
+"indirizzo": "Piazza Vittorio Emanuele III, 18, 01011 Canino VT, Italia",
+"quando": "2026-12-09"
+},
 "canino-vt--ponte-del-diavolo-della-badia": {
 "quando": "2026-12-09",
 "visto": "Ponte dell’Abbadia o del Diavolo",
@@ -818,6 +878,24 @@
 42.42984,
 11.631653,
 "01014 Canino VT, Italia"
+]
+},
+"capaccio-paestum-sa--area-archeologica-e-templi-di-paestum": {
+"quando": "2026-12-09",
+"visto": "Parco Archeologico di Paestum",
+"scartato": [
+40.419507,
+15.005692,
+"Via Magna Graecia, 919, 84047 Capaccio Paestum SA, Italia"
+]
+},
+"capaccio-paestum-sa--comizio-agora-e-anfiteatro": {
+"quando": "2026-12-09",
+"visto": "Anfiteatro di Paestum",
+"scartato": [
+40.422367,
+15.006214,
+"Parco Archeologico di Paestum, Capaccio, SP276, 84047 Paestum SA, Italia"
 ]
 },
 "capalbio-gr--mura-e-camminamento-di-ronda": {
@@ -1309,6 +1387,29 @@
 "visto": "",
 "scartato": null
 },
+"castellabate-sa--basilica-di-santa-maria-de-giulia": {
+"quando": "2026-12-09",
+"visto": "Basilica di Santa Maria Assunta",
+"scartato": [
+40.27875,
+14.951327,
+"Via Don Matarazzo, 84048 Castellabate SA, Italia"
+]
+},
+"castellabate-sa--chiesa-del-rosario": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"castellabate-sa--mostra-permanente-mare-antico": {
+"quando": "2026-12-09",
+"visto": "Museo d'arte sacra",
+"scartato": [
+40.278481,
+14.951219,
+"Via Guglielmo, I, 84048 Castellabate SA, Italia"
+]
+},
 "castello-d-argile-bo--ciclovia-del-reno": {
 "quando": "2026-12-09",
 "visto": "Castello D'argile",
@@ -1505,6 +1606,20 @@
 13.406298,
 "Via Civita, 1, 03020 Castro dei Volsci FR, Italia"
 ]
+},
+"cava-de-tirreni-sa--badia-della-ss-trinita": {
+"quando": "2026-12-09",
+"visto": "Abbazia della Santissima Trinità",
+"scartato": [
+40.682153,
+14.691127,
+"Via Michele Morcaldi, 6, 84013 Cava de' Tirreni SA, Italia"
+]
+},
+"cava-de-tirreni-sa--centro-storico-e-portici": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "cento-fe--galleria-d-arte-moderna-aroldo-bonzagni": {
 "lat": 44.727107,
@@ -1714,6 +1829,15 @@
 ""
 ]
 },
+"civita-castellana-vt--duomo-dei-cosmati-santa-maria-maggiore": {
+"quando": "2026-12-09",
+"visto": "Cattedrale di Santa Maria Maggiore",
+"scartato": [
+42.287557,
+12.411066,
+"Piazza del Duomo, 01033 Civita Castellana VT, Italia"
+]
+},
 "civitavecchia-rm--affreschi-della-stanza-di-eliodoro": {
 "quando": "2026-12-09",
 "visto": "Palazzo Manzi",
@@ -1875,6 +1999,20 @@
 9.662881,
 "Via Marco Rossi Sidoli, 15, 43053 Compiano PR, Italia"
 ]
+},
+"conca-dei-marini-sa--chiesa-di-santa-maria-di-grado-ed-ex-con": {
+"quando": "2026-12-09",
+"visto": "Chiesa di Santa Maria di Grado",
+"scartato": [
+40.620297,
+14.576275,
+"Via Roma, 2, 84010 Conca dei Marini SA, Italia"
+]
+},
+"conca-dei-marini-sa--sentiero-delle-cinque-essenze": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "conselice-ra--bosco-urbano-di-conselice": {
 "lat": 44.509438,
@@ -2075,6 +2213,20 @@
 "Via XX Settembre, 52, 40060 Dozza BO, Italia"
 ]
 },
+"eboli-sa--centro-storico": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"eboli-sa--museo-dell-operazione-avalanche": {
+"quando": "2026-12-09",
+"visto": "Museum of operation Avalanche",
+"scartato": [
+40.62236,
+15.056775,
+"Piazza SANT'ANTONIO, 5, 84025 Eboli SA, Italia"
+]
+},
 "empoli-fi--casa-busoni": {
 "lat": 43.720007,
 "lon": 10.94832,
@@ -2096,6 +2248,15 @@
 43.720923,
 10.947713,
 "Via Cosimo Ridolfi, 70, 50053 Empoli FI, Italia"
+]
+},
+"ercolano-na--teatro-antico": {
+"quando": "2026-12-09",
+"visto": "Teatro di Herculaneum",
+"scartato": [
+40.807876,
+14.348109,
+"Corso Resina, 123, 80056 Ercolano NA, Italia"
 ]
 },
 "faenza-ra--casa-museo-raffaele-bendandi": {
@@ -2170,6 +2331,29 @@
 42.184128,
 12.723952,
 "Via S. Giovanni Piani, 8, 02032 Fara in Sabina RI, Italia"
+]
+},
+"felitto-sa--chiesa-di-santa-maria-assunta": {
+"quando": "2026-12-09",
+"visto": "Chiesa Madre di Santa Maria Assunta",
+"scartato": [
+40.628381,
+14.486838,
+"P.za Flavio Gioia, 84017 Positano SA, Italia"
+]
+},
+"felitto-sa--mura-torri-e-ponte-medievale": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"felitto-sa--museo-della-civilta-contadina-e-artigian": {
+"quando": "2026-12-09",
+"visto": "Museo della Civiltà Contadina",
+"scartato": [
+43.051735,
+13.750271,
+"63062 Montefiore dell'Aso AP, Italia"
 ]
 },
 "ferrara-fe--maf-mondo-agricolo-ferrarese": {
@@ -2663,6 +2847,33 @@
 "Via Umberto I, 56B, 03010 Fumone FR, Italia"
 ]
 },
+"furore-sa--chiese-di-san-giacomo-sant-elia-san-mich": {
+"quando": "2026-12-09",
+"visto": "Chiesa di San Giacomo Apostolo (Furore)",
+"scartato": [
+40.62073,
+14.549309,
+"Salita S. Giacomo, 3, 84010 Furore SA, Italia"
+]
+},
+"furore-sa--muri-d-artista-il-paese-dipinto": {
+"quando": "2026-12-09",
+"visto": "Fiordo di Furore",
+"scartato": [
+40.614616,
+14.554713,
+"Via Marina di Praia, 84010 Furore SA, Italia"
+]
+},
+"furore-sa--paesaggio-terrazzato": {
+"quando": "2026-12-09",
+"visto": "Fiordo di Furore",
+"scartato": [
+40.614616,
+14.554713,
+"Via Marina di Praia, 84010 Furore SA, Italia"
+]
+},
 "fusignano-ra--museo-mauricette-primo-contoli": {
 "quando": "2026-12-09",
 "visto": "Museo auto e moto storiche Mauricette e Primo Contoli",
@@ -2770,6 +2981,24 @@
 "indirizzo": "00025 Gerano RM, Italia",
 "quando": "2026-12-09"
 },
+"gradoli-vt--centro-storico": {
+"quando": "2026-12-09",
+"visto": "Porta di accesso al centro storico - Gradoli (VT)",
+"scartato": [
+42.643826,
+11.855413,
+"Piazza Vittorio Emanuele, 5, 01010 Gradoli VT, Italia"
+]
+},
+"gradoli-vt--chiesa-e-romitorio-di-san-vittore": {
+"quando": "2026-12-09",
+"visto": "Chiesa di San Vittore",
+"scartato": [
+42.64154,
+11.84292,
+"Via S. Vittore, 01010 Gradoli VT, Italia"
+]
+},
 "greccio-ri--borgo-medievale": {
 "quando": "2026-12-09",
 "visto": "Borgo Di Greccio",
@@ -2825,6 +3054,29 @@
 "Via Costiera, 58100 Marina di Grosseto GR, Italia"
 ]
 },
+"grotte-di-castro-vt--basilica-santuario-di-maria-santissima-d": {
+"quando": "2026-12-09",
+"visto": "Basilica di Maria SS. del Suffragio e San Giovanni Battista",
+"scartato": [
+42.675269,
+11.874985,
+"01025 Grotte di Castro VT, Italia"
+]
+},
+"grotte-di-castro-vt--fontana-grande": {
+"quando": "2026-12-09",
+"visto": "Fontana Grande",
+"scartato": [
+42.674438,
+11.870774,
+"Piazza Cardinale Carlo Salotti, 13, 01025 Grotte di Castro VT, Italia"
+]
+},
+"grotte-di-castro-vt--museo-della-basilica-santuario": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "guastalla-re--cattedrale-di-san-pietro-e-statua-di-fer": {
 "quando": "2026-12-09",
 "visto": "Monumento a Ferrante I Gonzaga",
@@ -2850,6 +3102,24 @@
 44.353738,
 11.710407,
 "Piazza del Duomo, 1, 40026 Imola BO, Italia"
+]
+},
+"ischia-di-castro-vt--rovine-dell-antica-citta-di-castro": {
+"quando": "2026-12-09",
+"visto": "Antica città di Castro",
+"scartato": [
+42.537153,
+11.655236,
+"Unnamed Road, 01010, Ischia di Castro VT, Italia"
+]
+},
+"ischia-di-castro-vt--torre-dell-orologio-e-borgo-medievale": {
+"quando": "2026-12-09",
+"visto": "Castello Aragonese d'Ischia",
+"scartato": [
+40.731281,
+13.963613,
+"Castello Aragonese d, 80077 Ischia NA, Italia"
 ]
 },
 "isola-del-giglio-gr--fondali-del-giglio": {
@@ -3359,6 +3629,11 @@
 "Viale Roma, 37, 47025 Mercato Saraceno FC, Italia"
 ]
 },
+"mercogliano-av--museo-dell-abbazia-di-montevergine-e-mos": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "mesola-fe--torre-dell-abate": {
 "quando": "2026-12-09",
 "visto": "Torre Abate",
@@ -3473,6 +3748,15 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"montalto-di-castro-vt--porto-etrusco-di-regisvilla": {
+"quando": "2026-12-09",
+"visto": "Città Etrusco-Romana di Vulci",
+"scartato": [
+42.419249,
+11.629486,
+"01014 Montalto di Castro VT, Italia"
+]
 },
 "monte-argentario-gr--forte-stella": {
 "quando": "2026-12-09",
@@ -3753,6 +4037,11 @@
 "Via Lume, 1694, 40027 Bubano BO, Italia"
 ]
 },
+"morigerati-sa--borgo-medievale": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "mulazzo-ms--castello-malaspina-di-castevoli": {
 "lat": 44.290514,
 "lon": 9.908191,
@@ -3768,6 +4057,62 @@
 11.387628,
 ""
 ]
+},
+"napoli-na--catacombe-di-san-severo": {
+"quando": "2026-12-09",
+"visto": "Basilica di San Severo Fuori le Mura",
+"scartato": [
+40.860771,
+14.251555,
+"Piazzetta San Severo A Capodimonte, 81, 80136 Napoli NA, Italia"
+]
+},
+"napoli-na--complesso-museale-dell-arciconfraternita": {
+"lat": 40.84737,
+"lon": 14.247732,
+"nome": "Complesso Museale dell'Augustissima Arciconfraternita dei Pellegrini - Museo dei Pellegrini",
+"indirizzo": "angolo largo Bianchi Chiuso in agosto - Closed in August, Via Fabrizio Pignatelli, 80134 Napoli NA, Italia",
+"quando": "2026-12-09"
+},
+"napoli-na--le-tre-guglie-di-napoli": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"napoli-na--musa-museo-degli-strumenti-astronomici": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"napoli-na--parco-delle-tombe-di-virgilio-e-leopardi": {
+"lat": 40.830317,
+"lon": 14.217953,
+"nome": "Parco delle Tombe di Virgilio e Leopardi",
+"indirizzo": "Salita della Grotta, 20, 80122 Napoli NA, Italia",
+"quando": "2026-12-09"
+},
+"napoli-na--plart-plastica-e-arte": {
+"quando": "2026-12-09",
+"visto": "Fondazione Plart",
+"scartato": [
+40.836013,
+14.232206,
+"Via Giuseppe Martucci, 48, 80121 Napoli NA, Italia"
+]
+},
+"napoli-na--san-gennaro-di-jorit-a-forcella": {
+"quando": "2026-12-09",
+"visto": "San Gennaro di Jorit Agoch",
+"scartato": [
+40.850122,
+14.26066,
+"Via Vicaria Vecchia, 33, 80138 Napoli NA, Italia"
+]
+},
+"napoli-na--spaccanapoli-e-decumani": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "nemi-rm--borgo-medievale-e-castello-ruspoli": {
 "quando": "2026-12-09",
@@ -3810,6 +4155,13 @@
 "indirizzo": "Località Sasso, 31, 43024 Neviano degli Arduini PR, Italia",
 "quando": "2026-12-09"
 },
+"nocera-superiore-sa--teatro-ellenistico-romano-di-pareti": {
+"lat": 40.738707,
+"lon": 14.662494,
+"nome": "Teatro Ellenistico Romano di Pareti",
+"indirizzo": "84015 Nocera Superiore SA, Italia",
+"quando": "2026-12-09"
+},
 "noceto-pr--museo-della-tipografia-ferdinando-libass": {
 "quando": "2026-12-09",
 "visto": "Museo della Tipografia Fernando Libassi",
@@ -3817,6 +4169,15 @@
 44.809208,
 10.183077,
 "Via Ignazio Silone, 1, 43015 Noceto PR, Italia"
+]
+},
+"nola-na--villaggio-preistorico-di-croce-del-papa": {
+"quando": "2026-12-09",
+"visto": "Villaggio Preistorico Scopriamo la Nostra Terra",
+"scartato": [
+40.860785,
+14.385621,
+"Via Camillo Benso Conte di Cavour, 79, 80040 Pollena Trocchia NA, Italia"
 ]
 },
 "norma-lt--belvedere-sull-agro-pontino-e-volo-liber": {
@@ -3885,6 +4246,29 @@
 42.413428,
 11.244054,
 "Italia"
+]
+},
+"orte-vt--centro-storico-palazzi-e-piazza-belveder": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"orte-vt--museo-civico-archeologico": {
+"quando": "2026-12-09",
+"visto": "Museo Civico Archeologico di Orte",
+"scartato": [
+42.460572,
+12.387041,
+"Via Piè di Marmo, 181, 01028 Orte VT, Italia"
+]
+},
+"orte-vt--museo-d-arte-sacra-di-orte": {
+"quando": "2026-12-09",
+"visto": "Museo d'Arte Sacra di Orte d'importanza diocesana",
+"scartato": [
+42.46007,
+12.386444,
+"Piazza Colonna, 5, 01028 Orte VT, Italia"
 ]
 },
 "orvinio-ri--centro-storico-e-arco-di-piazza-garibald": {
@@ -4549,6 +4933,15 @@
 "Via Roncalli, 20, 56045 Pomarance PI, Italia"
 ]
 },
+"pompei-na--museo-gracco-di-arte-contemporanea-e-fot": {
+"quando": "2026-12-09",
+"visto": "Museo Gracco",
+"scartato": [
+40.752278,
+14.477003,
+"Via Diomede, 8, 80045 Pompei NA, Italia"
+]
+},
 "pontremoli-ms--museo-delle-statue-stele-nel-castello-de": {
 "quando": "2026-12-09",
 "visto": "Museo delle Statue Stele Lunigianesi - Pontremoli",
@@ -4589,6 +4982,13 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"pozzuoli-na--duomo-di-san-procolo": {
+"lat": 40.821337,
+"lon": 14.120512,
+"nome": "Duomo di San Procolo Martire",
+"indirizzo": "Via Duomo, 80078 Pozzuoli NA, Italia",
+"quando": "2026-12-09"
 },
 "prato-po--cappella-del-sacro-cingolo": {
 "quando": "2026-12-09",
@@ -4740,6 +5140,20 @@
 "nome": "Sito Archeologico Campo Muri",
 "indirizzo": "53040 Rapolano Terme SI, Italia",
 "quando": "2026-12-09"
+},
+"ravello-sa--botteghe-della-ceramica": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"ravello-sa--giardini-di-villa-cimbrone": {
+"quando": "2026-12-09",
+"visto": "Terrazza dell'Infinito",
+"scartato": [
+40.642198,
+14.610131,
+"Via Santa Chiara, 26, 84010 Ravello SA, Italia"
+]
 },
 "ravenna-ra--casa-museo-olindo-guerrini": {
 "quando": "2026-12-09",
@@ -5259,6 +5673,34 @@
 "visto": "",
 "scartato": null
 },
+"sala-consilina-sa--castello-normanno-e-chiesa-della-madonna": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"salerno-sa--cattedrale-di-santa-maria-degli-angeli-s": {
+"lat": 40.68016,
+"lon": 14.760049,
+"nome": "Duomo di Santa Maria degli Angeli, San Matteo e San Gregorio VII",
+"indirizzo": "Piazza Alfano I, 84125 Salerno SA, Italia",
+"quando": "2026-12-09"
+},
+"salerno-sa--stazione-marittima-di-zaha-hadid": {
+"quando": "2026-12-09",
+"visto": "Stazione Marittima di Salerno",
+"scartato": [
+40.67464,
+14.751877,
+"Via Molo Manfredi, 84121 Salerno SA, Italia"
+]
+},
+"salerno-sa--via-dei-mercanti": {
+"lat": 40.678985,
+"lon": 14.760077,
+"nome": "Via Mercanti",
+"indirizzo": "",
+"quando": "2026-12-09"
+},
 "saludecio-rn--murales-di-saludecio": {
 "lat": 43.870694,
 "lon": 12.667307,
@@ -5644,6 +6086,29 @@
 "Via Campoisola, 40, 47018 Santa Sofia FC, Italia"
 ]
 },
+"sarno-sa--duomo-di-san-michele-arcangelo-a-episcop": {
+"quando": "2026-12-09",
+"visto": "Duomo di San Michele Arcangelo",
+"scartato": [
+40.827836,
+14.611885,
+"Via Duomo, 1, 84087 Sarno SA, Italia"
+]
+},
+"sarno-sa--santuario-di-santa-maria-della-foce": {
+"lat": 40.831146,
+"lon": 14.593864,
+"nome": "Parrocchia Santa Maria della Foce",
+"indirizzo": "Viale Santa Maria della Foce, 84087 Sarno SA, Italia",
+"quando": "2026-12-09"
+},
+"sarno-sa--teatro-ellenistico-romano": {
+"lat": 40.831225,
+"lon": 14.597261,
+"nome": "Teatro ellenistico romano di Sarno",
+"indirizzo": "84087 Sarno SA, Italia",
+"quando": "2026-12-09"
+},
 "sarsina-fc--monumento-funerario-di-murcius-obulaccus": {
 "quando": "2026-12-09",
 "visto": "Mausoleo di Obulacco",
@@ -5851,6 +6316,15 @@
 "58010 Sovana GR, Italia"
 ]
 },
+"sorrento-na--villa-comunale": {
+"quando": "2026-12-09",
+"visto": "Villa Comunale di Sorrento",
+"scartato": [
+40.627939,
+14.372724,
+"Via S. Francesco, 80067 Sorrento NA, Italia"
+]
+},
 "sovicille-si--borgo-murato-di-sovicille": {
 "quando": "2026-12-09",
 "visto": "Borgo",
@@ -5990,6 +6464,16 @@
 "indirizzo": "Via Giuseppe Garibaldi, 5, 01016 Tarquinia VT, Italia",
 "quando": "2026-12-09"
 },
+"teggiano-sa--centro-storico-mura-e-belvedere": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"teggiano-sa--lapidario-dianense": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "terracina-lt--centro-storico-alto": {
 "quando": "2026-12-09",
 "visto": "",
@@ -6015,6 +6499,11 @@
 12.76247,
 "Via di Ponte Lucano, 00019 Tivoli RM, Italia"
 ]
+},
+"torre-del-greco-na--convento-dei-camaldoli": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "torrita-di-siena-si--mura-e-porte-di-torrita": {
 "quando": "2026-12-09",
@@ -6240,6 +6729,39 @@
 "indirizzo": "Via Rocca, 1, 47826 Verucchio RN, Italia",
 "quando": "2026-12-09"
 },
+"vetralla-vt--chiesa-e-cripta-di-san-francesco": {
+"quando": "2026-12-09",
+"visto": "Chiesa di San Francesco",
+"scartato": [
+42.322705,
+12.048629,
+"L.go S. Francesco, 11, 01019 Vetralla VT, Italia"
+]
+},
+"vetralla-vt--monte-fogliano-ed-eremo-di-san-girolamo": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"vetralla-vt--necropoli-rupestre-di-norchia": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"vetralla-vt--palazzo-comunale": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"vetralla-vt--santuario-di-demetra-a-macchia-delle-val": {
+"quando": "2026-12-09",
+"visto": "Tempio di Demetra",
+"scartato": [
+42.288235,
+12.065636,
+"01019 Vetralla VT, Italia"
+]
+},
 "viareggio-lu--mercato-di-viareggio": {
 "lat": 43.877771,
 "lon": 10.236996,
@@ -6271,6 +6793,29 @@
 "Piazza Don Milani, 50039 Vicchio FI, Italia"
 ]
 },
+"vico-equense-na--antiquarium-aequano-silio-italico": {
+"quando": "2026-12-09",
+"visto": "Antiquarium Silio Italico & Museo del Cinema",
+"scartato": [
+40.663342,
+14.425351,
+"Corso Filangieri, 98, 80069 Vico Equense NA, Italia"
+]
+},
+"vico-equense-na--centro-storico": {
+"quando": "2026-12-09",
+"visto": "Vico Equense",
+"scartato": [
+40.662414,
+14.426465,
+""
+]
+},
+"vico-equense-na--pizza-al-metro-e-provolone-del-monaco": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "vicopisano-pi--torre-degli-upezzinghi-a-caprona": {
 "quando": "2026-12-09",
 "visto": "Torre degli Upezzinghi",
@@ -6278,6 +6823,20 @@
 43.707301,
 10.507012,
 ""
+]
+},
+"vietri-sul-mare-sa--centro-storico-e-botteghe-della-ceramica": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"vietri-sul-mare-sa--villa-comunale": {
+"quando": "2026-12-09",
+"visto": "Villa Comunale Vietri sul Mare",
+"scartato": [
+40.670959,
+14.732109,
+"V. Enrico de Marinis, 84019 Vietri sul Mare SA, Italia"
 ]
 },
 "villa-minozzo-re--sala-dell-affresco": {
