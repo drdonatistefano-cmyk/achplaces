@@ -19,10 +19,36 @@
 "visto": "",
 "scartato": null
 },
+"aci-castello-ct--scogliere-laviche-e-lungomare-di-aci-cas": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"acireale-ct--teatro-dei-pupi-pennisi-macri-collezione": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "acquapendente-vt--torri-e-palazzi-di-acquapendente": {
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"agrigento-ag--abbazia-di-santo-spirito": {
+"quando": "2026-12-09",
+"visto": "Monache Cistercensi di Santo Spirito",
+"scartato": [
+37.311324,
+13.583554,
+"Cortile Santo Spirito, 9 8, 92100 Agrigento AG, Italia"
+]
+},
+"agrigento-ag--via-atenea": {
+"lat": 37.31103,
+"lon": 13.581789,
+"nome": "Via Atenea",
+"indirizzo": "",
+"quando": "2026-12-09"
 },
 "alatri-fr--cristo-nel-labirinto": {
 "lat": 41.725758,
@@ -559,6 +585,33 @@
 ""
 ]
 },
+"barcellona-pozzo-di-gotto-me--grotta-di-santa-venere": {
+"quando": "2026-12-09",
+"visto": "Santa Venera Grotta",
+"scartato": [
+38.125858,
+15.218932,
+""
+]
+},
+"barcellona-pozzo-di-gotto-me--museo-etno-antropologico-nello-cassata": {
+"quando": "2026-12-09",
+"visto": "Museo Etnostorico Nello Cassata",
+"scartato": [
+38.162579,
+15.237228,
+"Contrada Manno, 10, 98051 Barcellona Pozzo di Gotto ME, Italia"
+]
+},
+"barcellona-pozzo-di-gotto-me--villino-liberty-foti-arcodaci": {
+"quando": "2026-12-09",
+"visto": "Villino Liberty Arcodaci",
+"scartato": [
+38.146492,
+15.214423,
+"98051 Barcellona Pozzo di Gotto ME, Italia"
+]
+},
 "bardi-pr--museo-del-bracconaggio-e-delle-trappole": {
 "quando": "2026-12-09",
 "visto": "Castello di Bardi",
@@ -1049,6 +1102,38 @@
 "indirizzo": "Piazza Guglielmo Marconi, 1, 48013 Brisighella RA, Italia",
 "quando": "2026-12-09"
 },
+"bronte-ct--centro-storico": {
+"quando": "2026-12-09",
+"visto": "Centro Storico Bronte",
+"scartato": [
+37.785418,
+14.831016,
+"Via Madonna di Loreto, 15/24, 95034 Bronte CT, Italia"
+]
+},
+"bronte-ct--chiesa-dell-annunziata": {
+"quando": "2026-12-09",
+"visto": "Santuario Maria SS. Annunziata",
+"scartato": [
+37.785218,
+14.828823,
+"Piazza Antonio Gagini, 95034 Bronte CT, Italia"
+]
+},
+"bronte-ct--ducea-di-nelson-e-castello-nelson": {
+"quando": "2026-12-09",
+"visto": "Castello Nelson - Bronte",
+"scartato": [
+37.858402,
+14.818452,
+"Corso Giorgio Maniace, 1, 95030 Maniace CT, Italia"
+]
+},
+"bronte-ct--pistacchio-verde-di-bronte-dop": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "buccino-sa--parco-archeologico-urbano-dell-antica-vo": {
 "quando": "2026-12-09",
 "visto": "Parco archeologico urbano Buccino (Sa) Anticamente Volcei",
@@ -1112,6 +1197,25 @@
 10.522701,
 "Via Roma, 79, 56011 Calci PI, Italia"
 ]
+},
+"caltagirone-ct--botteghe-dei-ceramisti": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"caltagirone-ct--museo-naturalistico-del-comprensorio-cal": {
+"quando": "2026-12-09",
+"visto": "Museo naturalistico \"Santo Pietro-Caltagirone\"",
+"scartato": [
+37.102601,
+14.501304,
+"Via degli Achei, 25, 95041 Santo Pietro CT, Italia"
+]
+},
+"caltagirone-ct--teatrino": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "campi-bisenzio-fi--museo-antonio-manzi": {
 "lat": 43.819545,
@@ -1215,6 +1319,40 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"capo-d-orlando-me--faro-e-laghetto-costiero": {
+"quando": "2026-12-09",
+"visto": "Faro di Capo d'Orlando",
+"scartato": [
+38.164697,
+14.746908,
+"Via Libertà, 98071 Capo d'Orlando ME, Italia"
+]
+},
+"capo-d-orlando-me--monte-della-madonna-e-ruderi-del-castell": {
+"quando": "2026-12-09",
+"visto": "Ruderi del Castello d'Orlando",
+"scartato": [
+38.164147,
+14.74875,
+"Monte della Madonna, 98071, Capo d'Orlando ME, Italia"
+]
+},
+"capo-d-orlando-me--san-gregorio-e-sentiero-goletta": {
+"quando": "2026-12-09",
+"visto": "Inizio Sentiero Goletta",
+"scartato": [
+38.156286,
+14.760571,
+"Via Andrea Doria, 5, 98071 San Gregorio-bagnoli ME, Italia"
+]
+},
+"capo-d-orlando-me--terme-romane-di-bagnoli": {
+"lat": 38.153656,
+"lon": 14.765948,
+"nome": "Terme Romane di Bagnoli",
+"indirizzo": "98071 San Gregorio-bagnoli ME, Italia",
+"quando": "2026-12-09"
 },
 "capranica-prenestina-rm--centro-storico": {
 "quando": "2026-12-09",
@@ -1748,6 +1886,29 @@
 ""
 ]
 },
+"castelmola-me--chiesa-madre-di-san-nicola-di-bari": {
+"quando": "2026-12-09",
+"visto": "Chiesa di San Nicolò di Bari",
+"scartato": [
+37.858477,
+15.277174,
+"Via Chiesa Madre, 8, 98030 Castelmola ME, Italia"
+]
+},
+"castelmola-me--piazza-sant-antonino-e-arco-antico": {
+"quando": "2026-12-09",
+"visto": "Piazza Sant'Antonio",
+"scartato": [
+37.859099,
+15.278093,
+"98030 Castelmola ME, Italia"
+]
+},
+"castelmola-me--ruderi-del-castello-normanno": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "castelnovo-di-sotto-re--centro-storico-e-via-porticata": {
 "quando": "2026-12-09",
 "visto": "Castelnovo di Sotto",
@@ -1908,6 +2069,15 @@
 "indirizzo": "Via del Voltone, 14, 55033 San Pellegrino MO, Italia",
 "quando": "2026-12-09"
 },
+"castiglione-di-sicilia-ct--castello-di-lauria-ed-enoteca-regionale": {
+"quando": "2026-12-09",
+"visto": "Castello di Lauria",
+"scartato": [
+37.883967,
+15.120844,
+"Via Edoardo Pantano, 46, 95012 Castiglione di Sicilia CT, Italia"
+]
+},
 "castro-dei-volsci-fr--botteghe-della-regina-camilla": {
 "quando": "2026-12-09",
 "visto": "",
@@ -1936,10 +2106,49 @@
 "Via Civita, 1, 03020 Castro dei Volsci FR, Italia"
 ]
 },
+"castroreale-me--biscotto-castricianu": {
+"quando": "2026-12-09",
+"visto": "Le Cose Buone Della Botteguccia",
+"scartato": [
+38.099055,
+15.210672,
+"Corso Umberto I, 98053 Castroreale ME, Italia"
+]
+},
+"castroreale-me--chiesa-madre-dell-assunta-e-campanile": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"castroreale-me--piazza-delle-aquile-via-moschita-e-centr": {
+"quando": "2026-12-09",
+"visto": "Piazza delle Aquile",
+"scartato": [
+38.099448,
+15.210715,
+"Via Guglielmo Siracusa, 2, 98053 Castroreale ME, Italia"
+]
+},
+"castroreale-me--torre-di-federico-ii-d-aragona": {
+"quando": "2026-12-09",
+"visto": "Torre Federico II",
+"scartato": [
+38.098001,
+15.211227,
+"Salita Federico II, 13, 98053 Castroreale ME, Italia"
+]
+},
 "catania-ct--catania-sotterranea": {
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"catania-ct--museo-di-sculture-in-pietra-lavica-valen": {
+"lat": 37.520407,
+"lon": 15.101271,
+"nome": "Museo di sculture in pietra lavica \"Valenziano Santangelo\"",
+"indirizzo": "Via Antonio Santangelo Fulci, 55/A/B/C, 95127 Catania CT, Italia",
+"quando": "2026-12-09"
 },
 "catania-ct--museo-tattile-borges-polo-tattile-multim": {
 "quando": "2026-12-09",
@@ -3298,6 +3507,70 @@
 "Italia"
 ]
 },
+"forza-d-agro-me--arco-durazzesco-e-piazza-carullo": {
+"quando": "2026-12-09",
+"visto": "Scalinata della triade e Arco Durazzesco",
+"scartato": [
+37.914611,
+15.335603,
+"98030 Forza d'Agrò ME, Italia"
+]
+},
+"forza-d-agro-me--castello-normanno-e-guardiola": {
+"quando": "2026-12-09",
+"visto": "Castello Normanno - Svevo",
+"scartato": [
+37.554377,
+15.14924,
+"Piazza Castello, 95021 Aci Castello CT, Italia"
+]
+},
+"forza-d-agro-me--chiesa-della-ss-trinita-ed-ex-convento-a": {
+"lat": 37.914695,
+"lon": 15.335963,
+"nome": "Chiesa della SS Trinità e Convento Agostiniano",
+"indirizzo": "Via Vanellazza, 80, 98030 Forza d'Agrò ME, Italia",
+"quando": "2026-12-09"
+},
+"forza-d-agro-me--chiesa-madre-di-santa-maria-annunziata-e": {
+"lat": 37.914884,
+"lon": 15.334223,
+"nome": "Cattedrale Madre di Santa Maria Annunziata",
+"indirizzo": "Via Santissima Annunziata, 8, 98030 Forza d'Agrò ME, Italia",
+"quando": "2026-12-09"
+},
+"forza-d-agro-me--quartarello-magghia-e-rocca": {
+"quando": "2026-12-09",
+"visto": "Casa Vacanza La Rocca",
+"scartato": [
+37.918263,
+15.332207,
+"Via Rocca, 1, 98030 Forza d'Agrò ME, Italia"
+]
+},
+"forza-d-agro-me--sentieri-della-campagna-forzese": {
+"quando": "2026-12-09",
+"visto": "Forza D'Agrò Area per escursioni",
+"scartato": [
+37.930781,
+15.320899,
+"98030 Sant'Alessio Siculo ME, Italia"
+]
+},
+"forza-d-agro-me--via-ss-annunziata-e-palazzi-nobiliari": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"forza-d-agro-me--ville-comunali-g-falcone-e-d-lombardo": {
+"quando": "2026-12-09",
+"visto": "Comune Forza D'Agrò",
+"scartato": [
+37.914184,
+15.335929,
+"Piazza Giovanni Xxiii, 1, 98030 Forza d'Agrò ME, Italia"
+]
+},
 "fosdinovo-ms--pieve-di-san-remigio-e-oratorio-dei-bian": {
 "quando": "2026-12-09",
 "visto": "",
@@ -3648,6 +3921,47 @@
 41.005851,
 15.069002,
 "Via Cittadella, 83040 Gesualdo AV, Italia"
+]
+},
+"giardini-naxos-me--nike-di-kalkis": {
+"quando": "2026-12-09",
+"visto": "Statua \"La Nike\"",
+"scartato": [
+37.822575,
+15.276439,
+"Via Calcide Eubea, 98035 Giardini-Naxos ME, Italia"
+]
+},
+"giardini-naxos-me--porticciolo-saia": {
+"quando": "2026-12-09",
+"visto": "Porticciolo Saja",
+"scartato": [
+37.84101,
+15.279969,
+"Lungomare Regina Margherita, 98035 Giardini-Naxos ME, Italia"
+]
+},
+"giarre-ct--cattedrale-di-sant-isidoro-agricola-e-pi": {
+"quando": "2026-12-09",
+"visto": "Duomo di Sant’Isidoro Agricola",
+"scartato": [
+37.726448,
+15.184016,
+"Via Sartori, n°34, 95014 Giarre CT, Italia"
+]
+},
+"giarre-ct--centro-storico-tra-via-callipoli-e-corso": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"giarre-ct--chiesa-dell-oratorio-di-san-filippo-neri": {
+"quando": "2026-12-09",
+"visto": "Chiesa San Filippo Neri",
+"scartato": [
+37.728659,
+15.184298,
+"Via Callipoli, 150, 95014 Giarre CT, Italia"
 ]
 },
 "gioia-del-colle-ba--teatro-comunale-gioacchino-rossini": {
@@ -4304,6 +4618,33 @@
 "Via Nazionale, 425, 40051 Malalbergo BO, Italia"
 ]
 },
+"malfa-me--balate-e-baia-di-pollara-casa-di-mario": {
+"quando": "2026-12-09",
+"visto": "Balate di Pollara",
+"scartato": [
+38.581092,
+14.806174,
+"HRM4+3P, 98050 Malfa ME, Italia"
+]
+},
+"malfa-me--piazza-rosa-dei-venti-e-chiesa-dell-imma": {
+"quando": "2026-12-09",
+"visto": "Chiesa dell’Immacolata",
+"scartato": [
+38.578815,
+14.835708,
+"98050 Malfa ME, Italia"
+]
+},
+"malfa-me--pollara-e-la-caldera": {
+"quando": "2026-12-09",
+"visto": "Balate di Pollara",
+"scartato": [
+38.581092,
+14.806174,
+"HRM4+3P, 98050 Malfa ME, Italia"
+]
+},
 "manciano-gr--cascate-del-mulino-e-terme-di-saturnia": {
 "lat": 42.648286,
 "lon": 11.512678,
@@ -4633,6 +4974,51 @@
 "Via Belmonte, 44026 Mesola FE, Italia"
 ]
 },
+"milazzo-me--chiesa-del-santissimo-rosario": {
+"quando": "2026-12-09",
+"visto": "Chiesa del Rosario",
+"scartato": [
+38.230059,
+15.243535,
+"Via S. Domenico, 40, 98057 Milazzo ME, Italia"
+]
+},
+"militello-in-val-di-catania-ct--centro-storico-barocco": {
+"quando": "2026-12-09",
+"visto": "Militello In Val di Catania",
+"scartato": [
+37.273379,
+14.793802,
+""
+]
+},
+"militello-in-val-di-catania-ct--mostarda-di-ficodindia-e-cassatelle": {
+"quando": "2026-12-09",
+"visto": "32° Sagra della Mostarda & del Ficodindia - Militello V.C",
+"scartato": [
+37.271301,
+14.795208,
+"., ., 95043 Militello in Val di Catania CT, Italia"
+]
+},
+"mineo-ct--chiesa-di-santa-maria-d-odigidria": {
+"quando": "2026-12-09",
+"visto": "Chiesa di S. Maria Maggiore",
+"scartato": [
+37.267079,
+14.692572,
+"Largo Santa Maria Maggiore, 1, 95044 Mineo CT, Italia"
+]
+},
+"mineo-ct--museo-etnoantropologico": {
+"quando": "2026-12-09",
+"visto": "Museo Etnoantropologico di Sutera",
+"scartato": [
+37.524003,
+13.736578,
+"Piazza Carmine, 93010 Sutera CL, Italia"
+]
+},
 "minturno-lt--centro-storico-e-chiese": {
 "quando": "2026-12-09",
 "visto": "",
@@ -4778,6 +5164,24 @@
 43.552906,
 10.913117,
 "50050 Montaione FI, Italia"
+]
+},
+"montalbano-elicona-me--castello-e-cappella-reale": {
+"quando": "2026-12-09",
+"visto": "Castello di Montalbano Elicona",
+"scartato": [
+38.023716,
+15.010661,
+"98065 Montalbano Elicona ME, Italia"
+]
+},
+"montalbano-elicona-me--centro-storico-santa-caterina-spirito-sa": {
+"quando": "2026-12-09",
+"visto": "Chiesa di Santa Caterina",
+"scartato": [
+38.02363,
+15.011531,
+"Via Giardino, 98065 Montalbano Elicona ME, Italia"
 ]
 },
 "montalcino-si--museo-del-vetro-e-della-bottiglia-giovan": {
@@ -5294,6 +5698,15 @@
 "indirizzo": "Località Sasso, 31, 43024 Neviano degli Arduini PR, Italia",
 "quando": "2026-12-09"
 },
+"nicolosi-ct--museo-vulcanologico-dell-etna": {
+"quando": "2026-12-09",
+"visto": "Museo dell'Etna",
+"scartato": [
+37.622528,
+15.096248,
+"Via Dietro Serra, 6, 95029 Viagrande CT, Italia"
+]
+},
 "nocera-superiore-sa--teatro-ellenistico-romano-di-pareti": {
 "lat": 40.738707,
 "lon": 14.662494,
@@ -5344,6 +5757,52 @@
 41.582369,
 12.973087,
 "V. della Liberazione, 19, 04010 Norma LT, Italia"
+]
+},
+"novara-di-sicilia-me--altre-chiese-del-centro": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"novara-di-sicilia-me--duomo-di-santa-maria-assunta": {
+"quando": "2026-12-09",
+"visto": "Duomo di Novara di Sicilia - Parrocchia Maria SS Assunta",
+"scartato": [
+38.016109,
+15.130109,
+"Via Duomo, 1, 98058 Novara di Sicilia ME, Italia"
+]
+},
+"novara-di-sicilia-me--maiorchino-nocciole-e-dolci": {
+"quando": "2026-12-09",
+"visto": "Festa Del Maiorchino",
+"scartato": [
+38.01599,
+15.130848,
+"Via Ing. Scandurra, 14, 98058 Novara di Sicilia ME, Italia"
+]
+},
+"novara-di-sicilia-me--museo-etnoantropologico": {
+"quando": "2026-12-09",
+"visto": "Museo Etnografico",
+"scartato": [
+38.014832,
+15.129379,
+"Piazza Michele Bertolami, 1, 98058 Novara di Sicilia ME, Italia"
+]
+},
+"novara-di-sicilia-me--palazzi-del-centro-storico": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"novara-di-sicilia-me--ruderi-del-castello-saraceno": {
+"quando": "2026-12-09",
+"visto": "Ruderi del Castello di Novara di Sicilia",
+"scartato": [
+38.016826,
+15.13066,
+"98058 Novara di Sicilia ME, Italia"
 ]
 },
 "novellara-re--mostra-permanente-della-civilta-contadin": {
@@ -5712,6 +6171,18 @@
 10.326003,
 "Str. Ponte Caprazucca, 4, 43121 Parma PR, Italia"
 ]
+},
+"patti-me--museo-etnografico-di-sorrentini": {
+"lat": 38.142862,
+"lon": 14.939671,
+"nome": "Museo Etnografico di Sorrentini",
+"indirizzo": "Via Salandra, 2, 98066 Sorrentini ME, Italia",
+"quando": "2026-12-09"
+},
+"patti-me--pasticciotti-di-carne-e-prodotti-tipici": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "pavullo-nel-frignano-mo--museo-naturalistico-del-frignano-f-mingh": {
 "quando": "2026-12-09",
@@ -7297,6 +7768,15 @@
 "indirizzo": "47835 Saludecio RN, Italia",
 "quando": "2026-12-09"
 },
+"sambuca-di-sicilia-ag--quartiere-arabo": {
+"quando": "2026-12-09",
+"visto": "I Vicoli Saraceni",
+"scartato": [
+37.650049,
+13.115151,
+"Via Belvedere, 116, 92017 Sambuca di Sicilia AG, Italia"
+]
+},
 "sammichele-di-bari-ba--centro-storico-vignali-e-maschere-apotro": {
 "quando": "2026-12-09",
 "visto": "Sammichele Uno dei Borghi più belli d'Italia",
@@ -7582,6 +8062,25 @@
 "indirizzo": "Via Croara, 21, 40068 San Lazzaro di Savena BO, Italia",
 "quando": "2026-12-09"
 },
+"san-marco-d-alunzio-me--centro-storico-e-piazza-aluntina": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"san-marco-d-alunzio-me--salame-di-san-marco-e-cucina-dei-nebrodi": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"san-marco-d-alunzio-me--tempio-di-ercole-e-chiesa-di-san-marco": {
+"quando": "2026-12-09",
+"visto": "Tempio di Ercole",
+"scartato": [
+38.075972,
+14.695975,
+"D'alunzio, Via Annunziata SS., 2, 98070 San Marco D'alunzio ME, Italia"
+]
+},
 "san-mauro-pascoli-fc--villa-torlonia-parco-poesia-pascoli": {
 "lat": 44.113083,
 "lon": 12.435995,
@@ -7839,6 +8338,43 @@
 "Via San Giovanni, 7, 47039 Savignano sul Rubicone FC, Italia"
 ]
 },
+"savoca-me--cripta-del-convento-dei-cappuccini": {
+"quando": "2026-12-09",
+"visto": "Convento dei Cappuccini",
+"scartato": [
+37.956258,
+15.338125,
+"Via Cappuccini, 98038 Savoca ME, Italia"
+]
+},
+"savoca-me--eremo-del-monte-calvario-e-via-crucis": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"savoca-me--museo-comunale-citta-di-savoca-storico-e": {
+"quando": "2026-12-09",
+"visto": "Museo del Mondo Contadino",
+"scartato": [
+37.954392,
+15.33999,
+"Via S. Michele, 1, 98038 Savoca ME, Italia"
+]
+},
+"savoca-me--palazzo-trimarchi-e-bar-vitelli": {
+"lat": 37.95575,
+"lon": 15.33973,
+"nome": "palazzo Trimarchi",
+"indirizzo": "piazza Fossia, 98038 Savoca ME, Italia",
+"quando": "2026-12-09"
+},
+"savoca-me--porta-della-citta-e-centro-storico": {
+"lat": 37.954502,
+"lon": 15.340335,
+"nome": "Porta della Città di Savoca",
+"indirizzo": "Via S. Michele, 98038 Savoca ME, Italia",
+"quando": "2026-12-09"
+},
 "scandicci-fi--museo-di-paleontologia-e-mineralogia-gam": {
 "quando": "2026-12-09",
 "visto": "Museo Geopaleontologico Gamps",
@@ -7846,6 +8382,22 @@
 43.781647,
 11.145632,
 "Piazza Vittorio Veneto, 1, 50019 Badia a settimo FI, Italia"
+]
+},
+"sciacca-ag--antiquarium-di-monte-kronio": {
+"lat": 37.518842,
+"lon": 13.114145,
+"nome": "Antiquarium di Monte Kronio - Stufe di S. Calogero",
+"indirizzo": "92019 Sciacca AG, Italia",
+"quando": "2026-12-09"
+},
+"sciacca-ag--terravecchia": {
+"quando": "2026-12-09",
+"visto": "Terravecchia di Dolce Dolce Stefano",
+"scartato": [
+37.803871,
+14.04828,
+"Contrada Margi, 90020 Castellana Sicula PA, Italia"
 ]
 },
 "sermoneta-lt--centro-storico-chiese-e-belvedere": {
@@ -8201,6 +8753,33 @@
 "Piazza Aurelio Saffi, 34, 47867 Talamello RN, Italia"
 ]
 },
+"taormina-me--naumachia": {
+"quando": "2026-12-09",
+"visto": "Naumachia di Taormina",
+"scartato": [
+37.852612,
+15.287509,
+"Via Naumachia, 13, 98039 Taormina ME, Italia"
+]
+},
+"taormina-me--odeon-di-taormina": {
+"quando": "2026-12-09",
+"visto": "Odeon teatrino romano",
+"scartato": [
+37.853952,
+15.28803,
+"Via Timeo, 31A, 98039 Taormina ME, Italia"
+]
+},
+"taormina-me--piazza-ix-aprile-sant-agostino-e-san-giu": {
+"quando": "2026-12-09",
+"visto": "Piazza IX Aprile",
+"scartato": [
+37.851618,
+15.285882,
+"Piazza 9 Aprile, 6, 98039 Taormina ME, Italia"
+]
+},
 "taranto-ta--ipogei-e-tomba-degli-atleti": {
 "quando": "2026-12-09",
 "visto": "Tomba degli Atleti",
@@ -8447,6 +9026,22 @@
 "nome": "Museo del Tesoro della Cattedrale di Troia",
 "indirizzo": "Piazza Episcopio, 6, 71029 Troia FG, Italia",
 "quando": "2026-12-09"
+},
+"tusa-me--area-archeologica-di-halaesa-arconidea-e": {
+"lat": 37.997425,
+"lon": 14.262812,
+"nome": "Halaesa Arconidea",
+"indirizzo": "98079 Tusa ME, Italia",
+"quando": "2026-12-09"
+},
+"tusa-me--centro-storico-chiese-e-belvedere": {
+"quando": "2026-12-09",
+"visto": "Belvedere Wine Bar Art Café",
+"scartato": [
+37.987083,
+14.237018,
+"Via Belvedere, 1, 98079 Tusa ME, Italia"
+]
 },
 "tuscania-vt--centro-storico-piazza-basile-e-piazza-ba": {
 "quando": "2026-12-09",
