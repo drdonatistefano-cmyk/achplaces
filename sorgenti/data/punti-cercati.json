@@ -3583,6 +3583,40 @@
 "72014 Cisternino BR, Italia"
 ]
 },
+"citta-della-pieve-pg--chiesa-di-san-francesco-e-oratorio-di-sa": {
+"quando": "2026-12-09",
+"visto": "Oratorio di San Bartolomeo",
+"scartato": [
+42.953737,
+12.006096,
+"Largo della Vittoria, 6, 06062 Città della Pieve PG, Italia"
+]
+},
+"citta-della-pieve-pg--rocca": {
+"quando": "2026-12-09",
+"visto": "Rocca Perugina",
+"scartato": [
+42.953264,
+12.00554,
+"Via Vittorio Veneto, 4, 06062 Città della Pieve PG, Italia"
+]
+},
+"citta-della-pieve-pg--torre-civica": {
+"quando": "2026-12-09",
+"visto": "Torre Civica - Città della Pieve (pg)",
+"scartato": [
+42.952505,
+12.003911,
+"06062 Città della Pieve PG, Italia"
+]
+},
+"citta-della-pieve-pg--vicolo-baciadonne": {
+"lat": 42.955779,
+"lon": 12.00273,
+"nome": "Vicolo Baciadonne",
+"indirizzo": "",
+"quando": "2026-12-09"
+},
 "citta-di-castello-pg--museo-del-duomo": {
 "quando": "2026-12-09",
 "visto": "Museo del Duomo",
@@ -3590,6 +3624,15 @@
 43.456555,
 12.237681,
 "Piazza Gabriotti, 3/a, 06012 Città di Castello PG, Italia"
+]
+},
+"citta-di-castello-pg--museo-della-grafica-tipografia-grifani-d": {
+"quando": "2026-12-09",
+"visto": "Tipografia Grifani Donati dal 1799 - Museo della stampa",
+"scartato": [
+43.457319,
+12.238821,
+"Corso Camillo Benso Conte di Cavour, 4, 06012 Città di Castello PG, Italia"
 ]
 },
 "citta-di-castello-pg--palazzo-comunale": {
@@ -3600,6 +3643,13 @@
 12.238233,
 "P.zza Venanzio Gabriotti, 1A, 06012 Città di Castello PG, Italia"
 ]
+},
+"citta-di-castello-pg--palazzo-del-podesta": {
+"lat": 43.457329,
+"lon": 12.239537,
+"nome": "Palazzo del Podestà",
+"indirizzo": "Piazza Matteotti, 06012 Città di Castello PG, Italia",
+"quando": "2026-12-09"
 },
 "citta-di-castello-pg--torre-civica": {
 "quando": "2026-12-09",
@@ -4763,6 +4813,49 @@
 "Località Maso Spilzi, 38064 Folgaria TN, Italia"
 ]
 },
+"foligno-pg--duomo-di-san-feliciano": {
+"quando": "2026-12-09",
+"visto": "Cattedrale di San Feliciano",
+"scartato": [
+42.956328,
+12.703805,
+"Largo Giosuè Carducci, 06034 Foligno PG, Italia"
+]
+},
+"foligno-pg--museo-archeologico-di-colfiorito-mac": {
+"quando": "2026-12-09",
+"visto": "MAC Museo Archeologico Colfiorito",
+"scartato": [
+43.028475,
+12.891941,
+"06034 Colfiorito PG, Italia"
+]
+},
+"foligno-pg--museo-capitolare-diocesano-e-cripta-di-s": {
+"lat": 42.95626,
+"lon": 12.704098,
+"nome": "Museo Capitolare Diocesano di Foligno e Cripta di S. Feliciano",
+"indirizzo": "Largo Giosuè Carducci, 40, 06034 Foligno PG, Italia",
+"quando": "2026-12-09"
+},
+"foligno-pg--museo-naturalistico-del-parco-di-colfior": {
+"quando": "2026-12-09",
+"visto": "Parco regionale di Colfiorito",
+"scartato": [
+43.027428,
+12.884016,
+"Via della Rinascita, 06034 Colfiorito PG, Italia"
+]
+},
+"foligno-pg--parco-e-palude-di-colfiorito": {
+"quando": "2026-12-09",
+"visto": "Palude di Colfiorito",
+"scartato": [
+43.026137,
+12.875146,
+"Strada Comunale di Forcatura, 06034 Foligno PG, Italia"
+]
+},
 "follina-tv--abbazia-cistercense-di-santa-maria-in-sa": {
 "quando": "2026-12-09",
 "visto": "Abbazia Cistercense di Santa Maria del Rosario",
@@ -5801,6 +5894,29 @@
 44.922581,
 10.654171,
 "Strada Gonzaga, 37/D, 42016 Guastalla RE, Italia"
+]
+},
+"gubbio-pg--loggia-dei-tiratori": {
+"quando": "2026-12-09",
+"visto": "Logge dei tiratoi",
+"scartato": [
+43.352143,
+12.577489,
+"Piazza dei Quaranta Martiri, 45, 06024 Gubbio PG, Italia"
+]
+},
+"gubbio-pg--mura-medievali": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"gubbio-pg--piazza-grande": {
+"quando": "2026-12-09",
+"visto": "Piazza Grande",
+"scartato": [
+43.353417,
+12.578867,
+""
 ]
 },
 "iglesias-su--miniera-di-monteponi": {
@@ -12738,6 +12854,38 @@
 "Via di Ponte Lucano, 00019 Tivoli RM, Italia"
 ]
 },
+"todi-pg--chiesa-di-san-fortunato-e-campanile": {
+"quando": "2026-12-09",
+"visto": "Chiesa di San Fortunato",
+"scartato": [
+42.780254,
+12.40601,
+"Piazza Umberto I, 6, 06059 Todi PG, Italia"
+]
+},
+"todi-pg--mura-urbiche-e-piazzale-iv-novembre": {
+"lat": 42.785304,
+"lon": 12.409131,
+"nome": "Mura Urbiche Est",
+"indirizzo": "Viale Fabbrica, 06059 Todi PG, Italia",
+"quando": "2026-12-09"
+},
+"todi-pg--museo-civico-e-pinacoteca": {
+"quando": "2026-12-09",
+"visto": "Museo Civico di Todi",
+"scartato": [
+42.782089,
+12.406863,
+"Piazza del Popolo, 06059 Todi PG, Italia"
+]
+},
+"todi-pg--parco-beverly-pepper-e-rocca": {
+"lat": 42.779315,
+"lon": 12.403196,
+"nome": "Il Parco di Beverly Pepper",
+"indirizzo": "Viale della Consolazione, 6, 06059 Todi PG, Italia",
+"quando": "2026-12-09"
+},
 "torgiano-pg--macc-museo-arte-ceramica-contemporanea": {
 "quando": "2026-12-09",
 "visto": "MACC Museo d’arte ceramica contemporanea",
@@ -13068,6 +13216,34 @@
 "Via Conte Ruggero, 57, 94018 Troina EN, Italia"
 ]
 },
+"tuoro-sul-trasimeno-pg--lido-di-tuoro-a-punta-navaccia": {
+"quando": "2026-12-09",
+"visto": "Spiaggia di Punta Navaccia",
+"scartato": [
+43.19119,
+12.077561,
+"06069 Tuoro sul Trasimeno PG, Italia"
+]
+},
+"tuoro-sul-trasimeno-pg--palazzo-del-capra": {
+"quando": "2026-12-09",
+"visto": "Museo di Annibale al Trasimeno - Centro Documentazione",
+"scartato": [
+43.208781,
+12.072473,
+"Piazza Garibaldi, 7, 06069 Tuoro sul Trasimeno PG, Italia"
+]
+},
+"tuoro-sul-trasimeno-pg--percorso-storico-della-battaglia-di-anni": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"tuoro-sul-trasimeno-pg--torre-pendente-di-vernazzano": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "tusa-me--area-archeologica-di-halaesa-arconidea-e": {
 "lat": 37.997425,
 "lon": 14.262812,
@@ -13110,6 +13286,11 @@
 18.140767,
 "Unnamed Road, 73059, Ugento LE, Italia"
 ]
+},
+"umbertide-pg--abbazia-di-san-salvatore-di-montecorona": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "valle-aurina-bz--chiesetta-di-santo-spirito-a-casere": {
 "quando": "2026-12-09",
