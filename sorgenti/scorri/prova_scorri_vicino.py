@@ -24,6 +24,21 @@ if sync_playwright and not D:
             if "entro 3 km" not in t: D.append("il filtro «entro 3 km» non è attivo")
             if not km: D.append("nessun luogo con la distanza")
             elif max(km) > 3: D.append(f"un luogo oltre 3 km: {max(km)}")
+            # 10/12/2026 (Stefano 15:34, foto di Modena): il raggio si misura col punto della mappa (coord.json), non dal
+            # centro del comune. Dal Teatro delle Passioni la Collezione Maserati (9 km), Villanova (6 km) e Casa Pavarotti
+            # (5 km) entravano «entro 3 km» perché sono nel comune di Modena. Ogni luogo dell'elenco va misurato col suo punto.
+            pg2 = b.new_page(locale="it-IT")
+            def svela(route):
+                r = route.fetch(); t = r.text()
+                t = t.replace("function lista(){", "window.__T={lista:function(){return lista()},ptM:function(p){return ptM(p)}};function lista(){", 1)
+                route.fulfill(response=r, body=t, headers={**r.headers, "content-type": "text/html; charset=utf-8"})
+            pg2.route("**/scorri/", svela)
+            pg2.goto("http://localhost:8894/scorri/#vicino=44.63933,10.92382,3,Teatro delle Passioni", wait_until="networkidle")
+            pg2.wait_for_timeout(5000)
+            fuori = pg2.evaluate("""()=>{const o=S.near;return __T.lista().map(p=>{const q=__T.ptM(p);return [p.name,hav(o.lat,o.lng,q[0],q[1])]}).filter(x=>x[1]>3)}""")
+            n = pg2.evaluate("()=>__T.lista().length")
+            if not n: D.append("Modena, Teatro delle Passioni: nessun luogo entro 3 km")
+            if fuori: D.append(f"Modena, Teatro delle Passioni: luoghi oltre 3 km sulla mappa: {fuori[:3]}")
             if err: D.append(f"errori JavaScript: {err[:2]}")
             b.close()
     finally:

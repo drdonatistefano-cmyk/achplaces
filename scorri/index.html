@@ -2042,7 +2042,7 @@ function tipiTutti(k,t){if(!CACHE_TIPI||CACHE_TIPI.v!==CUR||CACHE_TIPI.f!==chiav
   S.cat.clear();sal.forEach(function(x){S.cat.add(x)});CACHE_TIPI={v:CUR,f:chiaveF(),o:o}}return CACHE_TIPI.o[k+"|"+t]||0}
 /* velocità (3/12): i conteggi della testata si calcolano una volta per stato dei filtri, non a ogni disegno */
 var CONTA={k:null,v:null,N:null};
-function contaC(){var k=[Array.from(S.cat),Array.from(S.sub),chiaveF(),S.near?S.near.lat+","+S.near.lng:"",S.q||""].join("|");
+function contaC(){var k=[Array.from(S.cat),Array.from(S.sub),chiaveF(),S.near?S.near.lat+","+S.near.lng:"",S.q||"",COORD?1:0].join("|");
   if(CONTA.v!==CUR||CONTA.k!==k){CONTA={k:k,v:CUR,N:contaFiltri()}}return CONTA.N}
 function chiaveF(){return [Array.from(S.price),Array.from(S.ideal),Array.from(S.time),S.near?S.near.km:""].join("/")}
 function sceltaTipo(k,t,b){var x=k+"|"+t;if(!S.cat.has(k))S.cat.add(k);tog(S.sub,x);if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=24;subito(b)}
@@ -2744,6 +2744,10 @@ function mostraSuMappa(p){chiudiScorri();fuoco=p;stato.vista="mappa";segnaBasso(
 var COORD=null;
 /* il punto sulla mappa: coordinate proprie del luogo se le abbiamo, altrimenti il centro del comune (come nella guida) */
 function ptM(p){var i=p.id.indexOf("--"),g=COORD&&COORD[p.id.slice(0,i)],c=g&&g[p.id.slice(i+2)];return c?[c[0],c[1],true]:ptOf(p)}
+/* 10/12/2026 (Stefano 15:34, foto della mappa di Modena entro 3 km con punti a Marzaglia, Villanova, Baggiovara): il filtro
+   «entro N km» misurava dal centro del comune i luoghi che hanno il punto preciso solo nel file della mappa (coord.json), e
+   la mappa li disegnava al loro posto vero, fuori dal raggio. Ora filtro, ordine e distanza usano lo stesso punto della mappa. */
+window.distOf=function(p,o){var q=ptM(p);return q?hav(o.lat,o.lng,q[0],q[1]):Infinity};
 var SEG=[["","Tutti",function(){return true}],["free","🆓 Gratis",function(p){return p.free===true}],["rain","☔ Al coperto",function(p){return !!p.indoor}],["unesco","🌍 UNESCO",function(p){return !!p.unesco}]];
 function vistaMappa(){
   var V=document.getElementById("vista");
@@ -2960,7 +2964,11 @@ function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)
      apre l'elenco col filtro «Vicino a» su quel punto (come «Vicino a me», ma col punto del luogo), in ordine di distanza */
   var v=h.match(/^vicino=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,(\d+(?:\.\d+)?))?/);
   if(v&&Math.abs(+v[1])<=90&&Math.abs(+v[2])<=180){var nm="";try{nm=decodeURIComponent((location.hash||"").slice(1)).split(",").slice(3).join(",").trim()}catch(e){}
-    S.near={lat:+v[1],lng:+v[2],km:Math.min(+(v[3]||3),50),label:nm||"il luogo"};stato.zona="tutti";chiudiScorri();stato.vista="elenco";vista0();tutto();return true}
+    S.near={lat:+v[1],lng:+v[2],km:Math.min(+(v[3]||3),50),label:nm||"il luogo"};stato.zona="tutti";chiudiScorri();stato.vista="elenco";
+    /* i punti precisi (coord.json) servono prima di contare cosa sta nel raggio */
+    if(!COORD){attesa(true,"Cerco cosa c'è entro "+fmtKm(S.near.km)+" km…");if(!window.__coordP)window.__coordP=scaricaCoord().then(function(t){try{COORD=JSON.parse(t)}catch(e){COORD={}}});
+      window.__coordP.then(function(){attesa(false);vista0();tutto()});return true}
+    vista0();tutto();return true}
   if(G.COMUNI.some(function(x){return x.slug===h})){apriComune(h);return true}return false}
 window.addEventListener("hashchange",function(){if(G&&G.COMUNI)daLink()});
 carica().then(function(){vista0();tutto();sistemaLato();attesa(false);daLink();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
