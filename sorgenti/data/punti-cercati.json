@@ -676,6 +676,31 @@
 "Via S. Maria del Cassero, 01022 Bagnoregio VT, Italia"
 ]
 },
+"bagolino-bs--cimitero-vecchio": {
+"quando": "2026-12-09",
+"visto": "Vecchio Cimitero di Bagolino",
+"scartato": [
+45.828188,
+10.458383,
+"Via Cimitero, 9, 25072 Bagolino BS, Italia"
+]
+},
+"bagolino-bs--romanterra-e-il-chiodo-d-oro": {
+"lat": 45.818412,
+"lon": 10.470019,
+"nome": "Sito Geologico Romanterra - Il Chiodo d'Oro",
+"indirizzo": "Via Romanterra, 25072 Bagolino BS, Italia",
+"quando": "2026-12-09"
+},
+"bagolino-bs--via-dei-portici-e-piazze-del-centro": {
+"quando": "2026-12-09",
+"visto": "Piazza Consiglio",
+"scartato": [
+45.821373,
+10.464877,
+"Via dei Portici, 75, 25072 Bagolino BS, Italia"
+]
+},
 "barbarano-romano-vt--necropoli-etrusca-di-san-giuliano": {
 "quando": "2026-12-09",
 "visto": "Necropoli rupestre di San Giuliano - Barbarano Romano",
@@ -878,6 +903,15 @@
 "nome": "Prosciutto di Bassiano Reggiani",
 "indirizzo": "Via Casanatola, 10, 04010 Bassiano LT, Italia",
 "quando": "2026-12-09"
+},
+"bellano-lc--lungolago-e-centro-storico": {
+"quando": "2026-12-09",
+"visto": "Lungolago viale Tommaso Grossi",
+"scartato": [
+46.043526,
+9.301511,
+"Viale Tommaso Grossi, 23822 Bellano LC, Italia"
+]
 },
 "bergamo-bg--museo-civico-archeologico": {
 "quando": "2026-12-09",
@@ -1264,6 +1298,20 @@
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
+},
+"breno-bs--camus-museo-camuno": {
+"lat": 45.95477,
+"lon": 10.302106,
+"nome": "CAMUS - Museo Camuno",
+"indirizzo": "Via Giuseppe Garibaldi, 8, 25043 Breno BS, Italia",
+"quando": "2026-12-09"
+},
+"breno-bs--rifugio-antiaereo": {
+"lat": 45.954339,
+"lon": 10.297622,
+"nome": "Rifugio Antiaereo",
+"indirizzo": "Vicolo Orti, 25043 Breno BS, Italia",
+"quando": "2026-12-09"
 },
 "brescello-re--museo-archeologico-romano-albino-umilta": {
 "quando": "2026-12-09",
@@ -1886,6 +1934,24 @@
 ""
 ]
 },
+"casalmaggiore-cr--argine-e-golena-del-po": {
+"quando": "2026-12-09",
+"visto": "Parco della Golena del Po",
+"scartato": [
+44.990053,
+10.406258,
+"Casalmaggiore CR, Italia"
+]
+},
+"casalmaggiore-cr--teatro-comunale": {
+"quando": "2026-12-09",
+"visto": "Teatro Comunale",
+"scartato": [
+44.984381,
+10.416599,
+"Via Benedetto Cairoli, 53, 26041 Casalmaggiore CR, Italia"
+]
+},
 "casalvieri-fr--area-archeologica-di-pescarola": {
 "quando": "2026-12-09",
 "visto": "Casalvieri",
@@ -2486,6 +2552,36 @@
 "visto": "",
 "scartato": null
 },
+"castiglione-delle-stiviere-mn--chiesa-di-santa-maria-dei-disciplini": {
+"quando": "2026-12-09",
+"visto": "Chiesa dei Disciplini",
+"scartato": [
+45.391795,
+10.487528,
+"Piazzale Repubblica, 46043 Castiglione delle Stiviere MN, Italia"
+]
+},
+"castiglione-delle-stiviere-mn--convento-di-santa-maria-e-villa-romana": {
+"quando": "2026-12-09",
+"visto": "Convento di Santa Maria",
+"scartato": [
+45.398268,
+10.506551,
+"Via S. Maria della Costa, 4, 46043 Santa Maria MN, Italia"
+]
+},
+"castiglione-delle-stiviere-mn--galleria-d-arte-moderna-e-contemporanea-": {
+"lat": 45.389408,
+"lon": 10.490372,
+"nome": "Palazzo Menghini Galleria d'Arte Moderna e Contemporanea",
+"indirizzo": "Via Cesare Battisti, 27, 46043 Castiglione delle Stiviere MN, Italia",
+"quando": "2026-12-09"
+},
+"castiglione-delle-stiviere-mn--piazza-dallo-e-centro-storico": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "castiglione-di-garfagnana-lu--chiese-di-san-pietro-e-san-michele": {
 "quando": "2026-12-09",
 "visto": "",
@@ -3055,6 +3151,36 @@
 "Località Pomposa Sud, 3, 44021 Pomposa FE, Italia"
 ]
 },
+"codogno-lo--chiesa-di-santa-maria-della-neve": {
+"lat": 45.158842,
+"lon": 9.705442,
+"nome": "Santa Maria della Neve",
+"indirizzo": "Via Roma, 64, 26845 Codogno LO, Italia",
+"quando": "2026-12-09"
+},
+"codogno-lo--piazza-xx-settembre-e-centro-storico": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"codogno-lo--raccolta-d-arte-carlo-lamberti": {
+"quando": "2026-12-09",
+"visto": "Raccolta Arte Lamberti",
+"scartato": [
+45.161405,
+9.705282,
+"Via Felice Cavallotti, 6, 26845 Codogno LO, Italia"
+]
+},
+"codogno-lo--santuario-della-madonna-di-caravaggio": {
+"quando": "2026-12-09",
+"visto": "Santuario della Beata Vergine di Caravaggio",
+"scartato": [
+45.163979,
+9.708412,
+"Viale Alessandro Manzoni, 2, 26845 Codogno LO, Italia"
+]
+},
 "collalto-sabino-ri--centro-storico-e-piazza-della-podesteria": {
 "quando": "2026-12-09",
 "visto": "",
@@ -3297,6 +3423,36 @@
 "indirizzo": "Corso Sforza, 24, 48033 Cotignola RA, Italia",
 "quando": "2026-12-09"
 },
+"cremona-cr--battistero-di-san-giovanni": {
+"quando": "2026-12-09",
+"visto": "Battistero",
+"scartato": [
+45.133115,
+10.025057,
+"Piazza Sant'Antonio Maria Zaccaria, 11, 26100 Cremona CR, Italia"
+]
+},
+"cremona-cr--chiesa-della-santissima-trinita": {
+"lat": 45.134416,
+"lon": 10.030546,
+"nome": "Chiesa della Santissima Trinità e San Gregorio",
+"indirizzo": "Via Cesare Speciano, 1, 26100 Cremona CR, Italia",
+"quando": "2026-12-09"
+},
+"cremona-cr--palazzo-raimondi": {
+"lat": 45.139594,
+"lon": 10.016385,
+"nome": "Palazzo Raimondi",
+"indirizzo": "Corso Garibaldi, 178, 26100 Cremona CR, Italia",
+"quando": "2026-12-09"
+},
+"cremona-cr--palazzo-stanga-trecco": {
+"lat": 45.139164,
+"lon": 10.019924,
+"nome": "Palazzo Stanga Trecco",
+"indirizzo": "Via Palestro, 36, 26100 Cremona CR, Italia",
+"quando": "2026-12-09"
+},
 "crevalcore-bo--murales-quadricromie": {
 "quando": "2026-12-09",
 "visto": "Crevalcore",
@@ -3353,6 +3509,21 @@
 18.20146,
 "Piazza Municipio, 10C, 73020 Cutrofiano LE, Italia"
 ]
+},
+"dervio-lc--arche-trecentesche": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"dervio-lc--castello-recinto-degli-andreani": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"dervio-lc--lungolago-e-spiagge-di-dervio": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "desenzano-del-garda-bs--duomo-di-santa-maria-maddalena": {
 "lat": 45.471517,
@@ -4317,6 +4488,20 @@
 "Località Ama in Chianti, 53013 Gaiole in Chianti SI, Italia"
 ]
 },
+"galbiate-lc--area-archeologica-gota-dell-eremo": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"galbiate-lc--villa-bertarelli-e-giardini-storici": {
+"quando": "2026-12-09",
+"visto": "Giardini storici di Villa Bertarelli (sede del Parco Monte Barro)",
+"scartato": [
+45.817859,
+9.371173,
+"Via Bertarelli, 11, 23851 Galbiate LC, Italia"
+]
+},
 "galeata-fc--teatro-comunale": {
 "quando": "2026-12-09",
 "visto": "Teatro Comunale",
@@ -4403,6 +4588,43 @@
 14.207859,
 "C.so Giuseppe Fedele Vitale, 54, 90024 Gangi PA, Italia"
 ]
+},
+"gardone-riviera-bs--ville-e-giardini-liberty-coppede-e-deco": {
+"quando": "2026-12-09",
+"visto": "Gardone Riviera",
+"scartato": [
+45.623397,
+10.56365,
+""
+]
+},
+"gardone-val-trompia-bs--pieve-di-san-giorgio": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"gargnano-bs--chiostro-del-convento-francescano": {
+"quando": "2026-12-09",
+"visto": "Chiostro di San Francesco",
+"scartato": [
+45.687596,
+10.661206,
+"25084 Gargnano BS, Italia"
+]
+},
+"gargnano-bs--limonaie-di-gargnano": {
+"quando": "2026-12-09",
+"visto": "LIMONAIA LA MALORA",
+"scartato": [
+45.685562,
+10.65916,
+"Da Novembre a Marzo aperta su prenotazione, Via della Libertà, 2, 25084 Gargnano BS, Italia"
+]
+},
+"gargnano-bs--porto-e-palazzo-municipale": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
 },
 "gavoi-nu--casa-museo-porcu-satta": {
 "lat": 40.158755,
@@ -5198,6 +5420,25 @@
 "Piazza del Comune, 1, 00061 Anguillara Sabazia RM, Italia"
 ]
 },
+"limone-sul-garda-bs--centro-storico-e-porticciolo": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"limone-sul-garda-bs--ciclopedonale-del-garda": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"limone-sul-garda-bs--museo-dei-pescatori-e-parco-di-villa-bog": {
+"quando": "2026-12-09",
+"visto": "Museo dei Pescatori",
+"scartato": [
+45.813971,
+10.793362,
+"Via Portoragni, 25010 Limone sul Garda BS, Italia"
+]
+},
 "livorno-li--accademia-navale-e-chiesa-di-san-jacopo": {
 "quando": "2026-12-09",
 "visto": "",
@@ -5304,7 +5545,39 @@
 "visto": "",
 "scartato": null
 },
+"lodi-lo--cattedrale-vegetale": {
+"quando": "2026-12-09",
+"visto": "Lodi",
+"scartato": [
+45.309699,
+9.503543,
+""
+]
+},
+"lodi-lo--lodi-in-liberty": {
+"quando": "2026-12-09",
+"visto": "Liberty Bar",
+"scartato": [
+45.314557,
+9.502595,
+"Corso Umberto I, 3, 26900 Lodi LO, Italia"
+]
+},
+"lodi-lo--mercato-di-piazza-della-vittoria": {
+"quando": "2026-12-09",
+"visto": "Piazza della Vittoria",
+"scartato": [
+45.313845,
+9.502406,
+"Piazza della Vittoria, 57/39, 26900 Lodi LO, Italia"
+]
+},
 "loiano-bo--bologna-montana-art-trail-a-loiano": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"lonato-del-garda-bs--la-cittadella-e-la-sala-del-consiglio": {
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
@@ -5588,6 +5861,32 @@
 15.922222,
 "Corso Manfredi, 71043 Manfredonia FG, Italia"
 ]
+},
+"mantova-mn--galleria-museo-valenti-gonzaga": {
+"lat": 45.153611,
+"lon": 10.793889,
+"nome": "Casa Museo Palazzo Valenti Gonzaga",
+"indirizzo": "Via Pietro Frattini, 7, 46100 Mantova MN, Italia",
+"quando": "2026-12-09"
+},
+"mantova-mn--mercato-di-piazza-erbe-e-mercato-contadi": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"mantova-mn--museo-numismatico-e-galleria-arte-e-arti": {
+"lat": 45.157371,
+"lon": 10.788244,
+"nome": "Museo Numismatico",
+"indirizzo": "Corso Vittorio Emanuele II, 30, 46100 Mantova MN, Italia",
+"quando": "2026-12-09"
+},
+"mantova-mn--teatro-scientifico-del-bibiena": {
+"lat": 45.157917,
+"lon": 10.798125,
+"nome": "Teatro Scientifico del Bibiena",
+"indirizzo": "Via Accademia, 47, 46100 Mantova MN, Italia",
+"quando": "2026-12-09"
 },
 "marciana-li--chiesa-romanica-di-san-lorenzo": {
 "quando": "2026-12-09",
@@ -5875,6 +6174,11 @@
 "Via della Rocca, 21, 47014 Meldola FC, Italia"
 ]
 },
+"menaggio-co--lungolago-piazza-garibaldi-e-lido": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "mentana-rm--borgo-medievale-palazzo-borghese-e-palaz": {
 "quando": "2026-12-09",
 "visto": "Palazzo Crescenzio",
@@ -6114,6 +6418,20 @@
 "Corso Giuseppe Mazzini, 201, 40062 Molinella BO, Italia"
 ]
 },
+"moltrasio-co--crotti-di-moltrasio": {
+"quando": "2026-12-09",
+"visto": "Crotto Valdurino",
+"scartato": [
+45.857413,
+9.093259,
+"Via Antonio Besana, 37, 22010 Moltrasio CO, Italia"
+]
+},
+"moltrasio-co--ville-storiche-sul-lago": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "mondaino-rn--rocca-malatestiana-museo-paleontologico-": {
 "quando": "2026-12-09",
 "visto": "",
@@ -6238,6 +6556,32 @@
 42.413428,
 11.244054,
 "Italia"
+]
+},
+"monte-isola-bs--masse-e-chiesa-di-san-rocco": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"monte-isola-bs--museo-delle-reti-e-dei-ricordi": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"monte-isola-bs--passeggiata-degli-ulivi": {
+"lat": 45.698301,
+"lon": 10.079859,
+"nome": "Passeggiata degli ulivi",
+"indirizzo": "Località Sensole, 22-26, 25050 Monte Isola BS, Italia",
+"quando": "2026-12-09"
+},
+"monte-isola-bs--siviano-e-torre-martinengo": {
+"quando": "2026-12-09",
+"visto": "La Torre Martinengo edificio storico",
+"scartato": [
+45.71523,
+10.080037,
+"Siviano, 80, 25050 Monte Isola BS, Italia"
 ]
 },
 "monte-porzio-catone-rm--eremo-tuscolano-di-camaldoli": {
@@ -8037,6 +8381,28 @@
 "Piazza della Fortezza Orsini, 25, 58017 Pitigliano GR, Italia"
 ]
 },
+"pizzighettone-cr--centro-storico-porte-e-palazzo-comunale": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"pizzighettone-cr--chiesa-parrocchiale-di-san-bassiano": {
+"lat": 45.186714,
+"lon": 9.783521,
+"nome": "Chiesa parrocchiale di San Bassiano",
+"indirizzo": "Via Municipio, 6, 26026 Pizzighettone CR, Italia",
+"quando": "2026-12-09"
+},
+"pizzighettone-cr--mura-e-casematte": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"pizzighettone-cr--navigazione-sull-adda": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
 "poggiardo-le--collina-dei-santi-stefani": {
 "quando": "2026-12-09",
 "visto": "Chiesa Rupestre dei Santi Stefani di Vaste",
@@ -8320,6 +8686,20 @@
 "indirizzo": "Via G. Marconi, 13, 47016 Predappio FC, Italia",
 "quando": "2026-12-09"
 },
+"premana-lc--laghi-di-deleguaggio": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"premana-lc--valle-del-varrone-e-rifugi-casera-vecchi": {
+"quando": "2026-12-09",
+"visto": "Rifugio Casera Vecchia di Varrone",
+"scartato": [
+46.034659,
+9.499506,
+"Alpe, Via Varrone, 23834 Premana LC, Italia"
+]
+},
 "premilcuore-fc--pieve-di-san-martino-e-oratori-di-san-lo": {
 "quando": "2026-12-09",
 "visto": "",
@@ -8408,6 +8788,24 @@
 "nome": "Villa Medicea la Magia",
 "indirizzo": "Via Vecchia Fiorentina, 63, 51039 Quarrata PT, Italia",
 "quando": "2026-12-09"
+},
+"quistello-mn--chiesa-di-san-fiorentino-martire-a-nuvol": {
+"quando": "2026-12-09",
+"visto": "Chiesa di San Fiorentino Martire",
+"scartato": [
+45.030584,
+11.010278,
+"46026 Nuvolato MN, Italia"
+]
+},
+"quistello-mn--pinacoteca-civica": {
+"quando": "2026-12-09",
+"visto": "Biblioteca Comunale di Quistello",
+"scartato": [
+45.007155,
+10.980355,
+"Piazza Pio Semeghini, 2, 46026 Quistello MN, Italia"
+]
 },
 "radda-in-chianti-si--parco-archeologico-di-poggio-la-croce": {
 "lat": 43.481367,
@@ -9087,6 +9485,20 @@
 "scartato": null
 },
 "sabaudia-lt--dune-e-spiaggia-di-sabaudia": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"sabbioneta-mn--mura-e-porte-della-citta-ideale": {
+"quando": "2026-12-09",
+"visto": "Mura di Sabbioneta",
+"scartato": [
+44.996058,
+10.487274,
+"Via Giulia Gonzaga, 89, 46018 Sabbioneta MN, Italia"
+]
+},
+"sabbioneta-mn--museo-di-arte-sacra-a-passo-d-uomo": {
 "quando": "2026-12-09",
 "visto": "",
 "scartato": null
@@ -9949,6 +10361,15 @@
 "Piazza Vittorio Veneto, 1, 50019 Badia a settimo FI, Italia"
 ]
 },
+"scandolara-ravara-cr--chiesa-vecchia-madonna-regina-della-pace": {
+"quando": "2026-12-09",
+"visto": "Chiesa della Madonna della Pace o Chiesa Vecchia",
+"scartato": [
+45.056215,
+10.293845,
+"Via Guglielmo Marconi, 1, 26040 Scandolara Ravara CR, Italia"
+]
+},
 "schilpario-bg--anello-nella-pineta": {
 "quando": "2026-12-09",
 "visto": "Albergo Pineta",
@@ -10106,6 +10527,15 @@
 "visto": "",
 "scartato": null
 },
+"sirmione-bs--spiaggia-della-giamaica": {
+"quando": "2026-12-09",
+"visto": "Jamaica Beach",
+"scartato": [
+45.502894,
+10.606492,
+"Lago di Garda, 25019 Sirmione BS, Italia"
+]
+},
 "sogliano-al-rubicone-fc--palazzo-della-cultura-e-museo-del-disco-": {
 "quando": "2026-12-09",
 "visto": "Museo del Disco d'Epoca",
@@ -10131,6 +10561,15 @@
 44.369294,
 11.857757,
 "Via Madonna della Salute, 69, 48027 Solarolo RA, Italia"
+]
+},
+"soncino-cr--mura-e-centro-storico": {
+"quando": "2026-12-09",
+"visto": "Antiche mura di Soncino",
+"scartato": [
+45.401396,
+9.875099,
+"26029 Soncino CR, Italia"
 ]
 },
 "soragna-pr--centro-storico-chiese-e-oratori": {
@@ -10619,6 +11058,51 @@
 "Piazza Cristoforo Colombo, 07046 Porto Torres SS, Italia"
 ]
 },
+"tignale-bs--chiesa-longobarda-di-san-pietro": {
+"quando": "2026-12-09",
+"visto": "Chiesa di San Pietro Apostolo - Gardola di Tignale",
+"scartato": [
+45.738378,
+10.72283,
+"Via S. Pietro, 14, 25080 Gardola BS, Italia"
+]
+},
+"tignale-bs--frazioni-storiche-di-gardola-piovere-e-o": {
+"quando": "2026-12-09",
+"visto": "Gardola",
+"scartato": [
+45.738915,
+10.720239,
+""
+]
+},
+"tignale-bs--oleificio-della-cooperativa-latteria-tur": {
+"quando": "2026-12-09",
+"visto": "Latteria Turnaria di Tignale - Bio Oleificio",
+"scartato": [
+45.740513,
+10.720107,
+"Via XXIV Maggio, 35, 25080 Tignale BS, Italia"
+]
+},
+"tignale-bs--osservatorio-naturalistico-di-prabione": {
+"quando": "2026-12-09",
+"visto": "Osservatorio naturalistico di Tignale",
+"scartato": [
+45.751739,
+10.735451,
+"25080 Tignale BS, Italia"
+]
+},
+"tignale-bs--sito-archeologico-di-san-giorgio-in-varo": {
+"quando": "2026-12-09",
+"visto": "Eremo di San Giorgio",
+"scartato": [
+45.569673,
+10.720617,
+"Contrada la Rocca, 1, 37011 Bardolino VR, Italia"
+]
+},
 "tivoli-rm--mausoleo-dei-plautii": {
 "quando": "2026-12-09",
 "visto": "Mausoleo dei Plauzi",
@@ -10626,6 +11110,15 @@
 41.954576,
 12.76247,
 "Via di Ponte Lucano, 00019 Tivoli RM, Italia"
+]
+},
+"torno-co--lungolago-e-borgo-basso": {
+"quando": "2026-12-09",
+"visto": "Lungolago e Borgo di Cima",
+"scartato": [
+46.024463,
+9.090483,
+"22018 Cima CO, Italia"
 ]
 },
 "torre-del-greco-na--convento-dei-camaldoli": {
@@ -10717,6 +11210,48 @@
 11.740238,
 "Via Carlo Bandini, 4, 47019 Tredozio FC, Italia"
 ]
+},
+"tremezzina-co--portici-sampietro": {
+"lat": 45.983372,
+"lon": 9.226092,
+"nome": "Portici Franco Sampietro",
+"indirizzo": "",
+"quando": "2026-12-09"
+},
+"tremezzina-co--sacro-monte-di-ossuccio": {
+"quando": "2026-12-09",
+"visto": "Sacro Monte della Beata Vergine del Soccorso",
+"scartato": [
+45.974711,
+9.177315,
+"Via Santuario, 22010 Ossuccio CO, Italia"
+]
+},
+"tremezzina-co--volesio-balogno-e-chiesa-di-san-pietro": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"tremosine-sul-garda-bs--chiesa-parrocchiale-di-pieve": {
+"quando": "2026-12-09",
+"visto": "Chiesa di San Giovanni Battista - Pieve di Tremosine sul Garda",
+"scartato": [
+45.770533,
+10.759909,
+"Manca Via IV Novembre, 8, 25010 Pieve BS, Italia"
+]
+},
+"tremosine-sul-garda-bs--mulattiere-e-sentieri-del-confine": {
+"quando": "2026-12-09",
+"visto": "",
+"scartato": null
+},
+"tremosine-sul-garda-bs--pieve-e-piazza-cozzaglio": {
+"lat": 45.770949,
+"lon": 10.760574,
+"nome": "Piazza Cozzaglio",
+"indirizzo": "",
+"quando": "2026-12-09"
 },
 "trequanda-si--museo-della-terracotta-di-petroio": {
 "quando": "2026-12-09",
@@ -10883,6 +11418,24 @@
 45.977786,
 9.535096,
 "Via Roma, 5, 24010 Valtorta BG, Italia"
+]
+},
+"varenna-lc--giardino-botanico-di-villa-cipressi": {
+"quando": "2026-12-09",
+"visto": "Hotel Villa Cipressi",
+"scartato": [
+46.00938,
+9.284826,
+"Via 4 Novembre, 22, 23829 Varenna LC, Italia"
+]
+},
+"varenna-lc--lungolago-e-centro-storico": {
+"quando": "2026-12-09",
+"visto": "Lungolago di Varenna",
+"scartato": [
+46.014185,
+9.282696,
+"Via Imbarcadero, 23829 Varenna LC, Italia"
 ]
 },
 "velletri-rm--area-archeologica-urbana-ss-stimmate": {
