@@ -18,6 +18,9 @@ with tempfile.TemporaryDirectory() as t:
     if set(f) != {"a", "b"} or not f["a"].get("lat"): D.append(f"punti-cercati non unito: {f}")
 src = (pathlib.Path(__file__).resolve().parent / "cerca_mappa.py").read_text()
 if "--parte" not in src: D.append("manca --parte")
+if CM.accorciati("Chiesa e chiostro di San Francesco") != ["Chiesa di San Francesco", "Chiostro di San Francesco"]:
+    D.append(f"nomi accorciati: {CM.accorciati('Chiesa e chiostro di San Francesco')}")
+if CM.accorciati("Museo Elisabettiano (Castello)") != ["Museo Elisabettiano"]: D.append("parentesi non tolta")
 if D:
     print("prova_cerca_mappa_parti: FALLITA"); [print("  -", x) for x in D]; sys.exit(1)
 print("prova_cerca_mappa_parti: riuscita")

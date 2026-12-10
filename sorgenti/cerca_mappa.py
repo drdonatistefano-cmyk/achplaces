@@ -71,6 +71,18 @@ def cerca(pg, nome, comune):
     return None
 
 
+def accorciati(nome):
+    """10/12/2026: nomi più corti per un secondo tentativo: «Chiesa e chiostro di San Francesco» → «Chiesa di San Francesco»,
+    «Torre e palazzo Scuderini Rossi» → «Torre Scuderini Rossi» e «Palazzo Scuderini Rossi», «X (Y)» → «X», «X - Y» → «X»."""
+    out = []
+    base = re.split(r"\s*[(,]|\s+[-–—]\s+", nome)[0].strip()
+    if base and base != nome: out.append(base)
+    m = re.match(r"(?i)^(\w+) e (?:(?:il|la|lo|i|le|gli) )?(\w+)\s+(.*)$", base)
+    if m:
+        out += [f"{m.group(1)} {m.group(3)}", m.group(2).capitalize() + " " + m.group(3)]
+    return [x for x in dict.fromkeys(out) if len(x) > 4 and x != nome]
+
+
 def giusto(p, r):
     if not r or O.km((r["lat"], r["lon"]), p["c"]) > p["r"]:
         return False
@@ -109,7 +121,8 @@ def main(argv):
     lista = []
     for p in O.da_fare():
         f = fatti.get(p["pid"])
-        if f and (oggi - datetime.date.fromisoformat(f["quando"])).days < 30:
+        # 10/12/2026: con --riprova si rifanno i luoghi senza punto anche se provati da poco (coi nomi accorciati)
+        if f and (f.get("lat") or "--riprova" not in argv) and (oggi - datetime.date.fromisoformat(f["quando"])).days < 30:
             continue
         lista.append(p)
     if parte:
@@ -132,6 +145,16 @@ def main(argv):
             except Exception as ex:  # noqa: BLE001
                 print("errore", p["pid"], str(ex)[:80], flush=True)
                 r = None
+            if not giusto(p, r):   # 10/12/2026: secondo tentativo coi nomi accorciati («Chiesa e chiostro di X» → «Chiesa di X»)
+                for v in accorciati(p["nome"])[:2]:
+                    try:
+                        r2 = cerca(pg, v, p["com"])
+                    except Exception:  # noqa: BLE001
+                        r2 = None
+                    if giusto(p, r2):
+                        r = r2
+                        break
+                    time.sleep(1.5)
             if giusto(p, r):
                 fatti[p["pid"]] = miei[p["pid"]] = {**r, "quando": oggi.isoformat()}
                 co[p["pid"]] = [round(r["lat"], 5), round(r["lon"], 5), "m"]
