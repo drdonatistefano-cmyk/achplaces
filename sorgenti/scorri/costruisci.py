@@ -223,7 +223,13 @@ def main():
     sorg = RADICE / "sorgenti" / "data" / "coord-luoghi.json"
     if sorg.exists():
         g = {}
+        # 10/12/2026 (Stefano 15:46): i punti che cadono fuori dal loro comune (sorgenti/punti_fuori_comune.py) sono luoghi
+        # omonimi trovati altrove: non vanno sulla mappa, il luogo resta sul centro del suo comune
+        fc = RADICE / "sorgenti" / "data" / "coord-fuori-comune.json"
+        scarta = set(json.loads(fc.read_text())["punti"]) if fc.exists() else set()
         for k, v in json.loads(sorg.read_text()).items():
+            if k in scarta:
+                continue
             a, b = k.split("--", 1)
             g.setdefault(a, {})[b] = [round(v[0], 4), round(v[1], 4)]
         (dest.parent / "coord.json").write_text(json.dumps(g, separators=(",", ":")))

@@ -2073,7 +2073,11 @@ function azzera(){S.sub.clear();S.price.clear();S.ideal.clear();S.time.clear();S
 function vicinoA(km){
   if(!navigator.geolocation)return avviso("Questo dispositivo non dà la posizione.");
   navigator.geolocation.getCurrentPosition(function(p){S.near={lat:p.coords.latitude,lng:p.coords.longitude,km:km,label:"la tua posizione"};
-    stato.zona="tutti";vista0();tutto()},function(){avviso("Posizione non disponibile: puoi scegliere un comune dalla zona.")},{enableHighAccuracy:true,timeout:8000})}
+    stato.zona="tutti";
+    /* 10/12/2026: anche «Vicino a me» misura col punto della mappa, quindi aspetta coord.json */
+    if(!COORD){if(!window.__coordP)window.__coordP=scaricaCoord().then(function(t){try{COORD=JSON.parse(t)}catch(e){COORD={}}});
+      attesa(true,"Cerco cosa c'è entro "+fmtKm(km)+" km…");window.__coordP.then(function(){attesa(false);vista0();tutto()});return}
+    vista0();tutto()},function(){avviso("Posizione non disponibile: puoi scegliere un comune dalla zona.")},{enableHighAccuracy:true,timeout:8000})}
 /* il foglio dei filtri: tutti i gruppi della guida, a fisarmonica, con i numeri */
 /* il foglio Filtri: un menu ordinato (una voce per riga, con la scelta attuale), ogni voce apre la sua scelta */
 function apriFiltri(dove){
@@ -2342,7 +2346,10 @@ function evqPosto(a){var c=a.parentNode;a.classList.remove("accanto","alto");a.s
 function evqTutte(){document.querySelectorAll("section.carta").forEach(evqCarta)}
 window.addEventListener("resize",function(){document.querySelectorAll(".evqS").forEach(evqPosto)});
 /* come arrivare: OpenStreetMap, con il punto del luogo o del comune */
-function strada(p){var q=ptOf(p);return q?"https://www.openstreetmap.org/directions?to="+q[0]+"%2C"+q[1]+"#map=15/"+q[0]+"/"+q[1]:"https://www.openstreetmap.org/search?query="+encodeURIComponent(p.name+" "+p.com)}
+/* 10/12/2026 (Stefano 15:46 «correggi tutto in tutti i siti»): «Arrivare» portava al centro del comune i luoghi che hanno il
+   punto preciso solo in coord.json (la Collezione Maserati a Marzaglia finiva in piazza a Modena): ora il punto della mappa;
+   se il luogo ha solo il centro del comune, si cerca per nome e comune invece di mandare in piazza */
+function strada(p){var q=ptM(p);if(q&&!q[2])q=null;return q?"https://www.openstreetmap.org/directions?to="+q[0]+"%2C"+q[1]+"#map=15/"+q[0]+"/"+q[1]:"https://www.openstreetmap.org/search?query="+encodeURIComponent(p.name+" "+p.com)}
 var osserva=new IntersectionObserver(function(v){v.forEach(function(e){e.target.classList.toggle("viva",e.isIntersecting&&e.intersectionRatio>.6)})},{threshold:[.6]});
 function vistaScorri(l,da){
   var V=document.getElementById("schermo");V.hidden=false;document.body.classList.add("inscorri");
@@ -2747,7 +2754,9 @@ function ptM(p){var i=p.id.indexOf("--"),g=COORD&&COORD[p.id.slice(0,i)],c=g&&g[
 /* 10/12/2026 (Stefano 15:34, foto della mappa di Modena entro 3 km con punti a Marzaglia, Villanova, Baggiovara): il filtro
    «entro N km» misurava dal centro del comune i luoghi che hanno il punto preciso solo nel file della mappa (coord.json), e
    la mappa li disegnava al loro posto vero, fuori dal raggio. Ora filtro, ordine e distanza usano lo stesso punto della mappa. */
-window.distOf=function(p,o){var q=ptM(p);return q?hav(o.lat,o.lng,q[0],q[1]):Infinity};
+/* Entro un raggio piccolo (meno di 10 km) un luogo che ha solo il centro del comune non si conta: non sappiamo se è davvero
+   lì (Stefano 13:11: «filtra a cosa è presente nel raggio di 3 km»). Con raggi di 10 km e più conta col centro del comune. */
+window.distOf=function(p,o){var q=ptM(p);if(!q)return Infinity;if(!q[2]&&o&&o.km<10)return Infinity;return hav(o.lat,o.lng,q[0],q[1])};
 var SEG=[["","Tutti",function(){return true}],["free","🆓 Gratis",function(p){return p.free===true}],["rain","☔ Al coperto",function(p){return !!p.indoor}],["unesco","🌍 UNESCO",function(p){return !!p.unesco}]];
 function vistaMappa(){
   var V=document.getElementById("vista");
