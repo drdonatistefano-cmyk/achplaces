@@ -1,0 +1,33 @@
+name: Punti dei luoghi da Overture Maps
+# 9/12/2026 (Stefano 20:46: «su Places, tutti i locali che non hanno una localizzazione precisa … colloca tutto sulla
+# mappa»): per i luoghi senza punto, o col punto della sola via o località, si cerca il nome in Overture Maps (elenco aperto
+# e gratuito, diverso da OpenStreetMap e Wikipedia). Parte da solo quando si carica il ramo claude/places-overture con il
+# programma cambiato; niente si pubblica: coord-luoghi.json e overture-esito.json tornano sul ramo.
+on:
+  push:
+    branches: [claude/places-overture]
+    paths: [sorgenti/overture_luoghi.py, .github/workflows/overture-luoghi.yml]
+permissions: { contents: write }
+concurrency: { group: overture-luoghi, cancel-in-progress: true }
+jobs:
+  overture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 1 }
+      - name: DuckDB e prova
+        run: |
+          pip install -q duckdb
+          python3 sorgenti/prova_overture_luoghi.py
+      - name: Luoghi italiani di Overture Maps (solo nome, punto, comune)
+        run: python3 -u sorgenti/overture_luoghi.py scarica /tmp/it.parquet
+      - name: Abbina e salva
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git fetch -q --depth 1 origin main   # si riparte dai punti di main: un abbinamento tolto dalle regole non resta
+          git show origin/main:sorgenti/data/coord-luoghi.json > sorgenti/data/coord-luoghi.json
+          python3 -u sorgenti/overture_luoghi.py abbina /tmp/it.parquet
+          git add sorgenti/data/coord-luoghi.json sorgenti/data/overture-esito.json
+          git diff --cached --quiet || git commit -qm "Punti dei luoghi da Overture Maps (lettera v) [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done

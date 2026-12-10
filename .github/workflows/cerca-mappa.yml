@@ -1,0 +1,58 @@
+name: Cerca mappa (Places)
+# 9/12/2026 (Stefano 20:46 e 21:02): per i luoghi ancora senza punto preciso, sorgenti/cerca_mappa.py apre la mappa in un
+# browser vero, con calma, e legge nome, indirizzo e punto (solo quelli). Parte quando si carica il ramo con il programma o
+# con sorgenti/data/cerca-mappa-giro.txt cambiato; niente si pubblica.
+# 10/12/2026 (Stefano 09:22: «trova l'indirizzo… di tutti i punti e luoghi senza indirizzo»): 6 parti in parallelo (un giro
+# intero in circa 2 ore invece di 12); ogni parte salva il suo file, poi «unisci» mette tutto in punti-cercati.json e coord-luoghi.json.
+on:
+  push:
+    branches: [claude/places-overture]
+    paths: [sorgenti/cerca_mappa.py, sorgenti/data/cerca-mappa-giro.txt, .github/workflows/cerca-mappa.yml]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: cerca-mappa, cancel-in-progress: false }
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 1 }
+      - name: Browser
+        run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium > /dev/null
+      - name: Cerca e salva la parte
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          F=sorgenti/data/punti-cercati-p${{ matrix.parte }}.json
+          salva() {
+            [ -f "$F" ] || return 0
+            git add "$F"; git diff --cached --quiet && return 0
+            git commit -qm "Cerca mappa: parte ${{ matrix.parte }} $1 [skip ci]"
+            for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && return 0; sleep $((5 + RANDOM % 10)); done
+          }
+          python3 -u sorgenti/cerca_mappa.py --minuti 330 --parte ${{ matrix.parte }}/6 $(grep -q riprova sorgenti/data/cerca-mappa-giro.txt && echo --riprova) & P=$!
+          while kill -0 $P 2>/dev/null; do sleep 900; kill -0 $P 2>/dev/null && salva "(a metà)"; done
+          wait $P || true
+          salva "(fine)"
+  unisci:
+    needs: cerca
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 1 }
+      - name: Unisci le parti
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git pull -q --rebase
+          python3 sorgenti/cerca_mappa.py --unisci
+          git add sorgenti/data/coord-luoghi.json sorgenti/data/punti-cercati.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Cerca mappa: parti unite, punti dei luoghi (lettera m) [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done
