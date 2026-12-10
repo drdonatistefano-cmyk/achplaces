@@ -77,6 +77,15 @@
 "visto": "",
 "scartato": null
 },
+"albiano-tn--trekking-delle-cave-di-porfido": {
+"quando": "2026-12-10",
+"visto": "Cava porfido",
+"scartato": [
+46.148791,
+11.205823,
+"Via Roma, 75, 38041 Albiano TN, Italia"
+]
+},
 "alessandria-al--corso-roma-e-piazzetta-della-lega-lombar": {
 "lat": 44.913548,
 "lon": 8.613585,
@@ -117,6 +126,13 @@
 11.902169,
 "Piazza della Repubblica, 00051 Allumiere RM, Italia"
 ]
+},
+"almese-to--parco-robinson": {
+"lat": 45.110644,
+"lon": 7.413653,
+"nome": "Parco Robinson",
+"indirizzo": "Presso Parco Robinson, Via Rivera, 10040 Rivera TO, Italia",
+"quando": "2026-12-10"
 },
 "altavilla-irpina-av--corso-e-palazzi-dell-ottocento-minerario": {
 "quando": "2026-12-10",
@@ -205,6 +221,15 @@
 45.818627,
 7.57838,
 "Frazione Triatel, 95, 11020 Torgnon AO, Italia"
+]
+},
+"antrona-schieranco-vb--miniera-d-oro-del-taglione": {
+"quando": "2026-12-10",
+"visto": "Miniera del Taglione",
+"scartato": [
+46.049115,
+8.136895,
+"V. Prabernardo, 28841 Antrona Schieranco VB, Italia"
 ]
 },
 "anzio-rm--cucina-marinara": {
@@ -347,10 +372,26 @@
 "Corso Umberto I, 26, 84038 Sassano SA, Italia"
 ]
 },
+"attimis-ud--chiesa-di-san-silvestro-papa-a-racchiuso": {
+"quando": "2026-12-10",
+"visto": "Parrocchia di San Silvestro Papa",
+"scartato": [
+46.166649,
+13.326005,
+"Piazza della Chiesa, 2, 33040 Racchiuso UD, Italia"
+]
+},
 "aversa-ce--real-casa-santa-dell-annunziata-e-porta-": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
+},
+"avigliano-umbro-tr--chiesa-della-santissima-trinita": {
+"lat": 42.65146,
+"lon": 12.427587,
+"nome": "Chiesa Santissima Trinità",
+"indirizzo": "Via S.Vici, 25, 05020 Avigliano Umbro TR, Italia",
+"quando": "2026-12-10"
 },
 "ayas-ao--maison-fournier-mostra-dell-artigianato-": {
 "quando": "2026-12-10",
@@ -416,6 +457,15 @@
 44.647757,
 11.535703,
 "Via Roma, 102, 40052 Baricella BO, Italia"
+]
+},
+"bassano-romano-vt--via-maria-giustiniani-e-borgo-san-filipp": {
+"quando": "2026-12-10",
+"visto": "Villa Giustiniani",
+"scartato": [
+42.218239,
+12.192177,
+"Piazza Umberto I, 01030 Bassano Romano VT, Italia"
 ]
 },
 "bedonia-pr--centro-storico-e-sculture-in-pietra": {
@@ -632,6 +682,40 @@
 "Via della Sentinella, 19, 00062 Bracciano RM, Italia"
 ]
 },
+"breganze-vi--villa-malvezzi-ex-laverda-e-antica-ghiac": {
+"quando": "2026-12-10",
+"visto": "Villa Faccioli Laverda",
+"scartato": [
+45.70824,
+11.562829,
+"Piazzetta delle Poste, 7, 36042 Breganze VI, Italia"
+]
+},
+"briatico-vv--chiesa-matrice-di-san-nicola-di-bari": {
+"quando": "2026-12-10",
+"visto": "Chiesa di San Nicola",
+"scartato": [
+38.725244,
+16.032113,
+"Piazza Iv Novembre, 33, 89817 Briatico VV, Italia"
+]
+},
+"bricherasio-to--ecomuseo-della-resistenza": {
+"lat": 44.829733,
+"lon": 7.28696,
+"nome": "Ecomuseo della Resistenza",
+"indirizzo": "Str. S. Michele, 22, 10060 San Michele TO, Italia",
+"quando": "2026-12-10"
+},
+"brinzio-va--sentiero-n-5-brinzio-rasa": {
+"quando": "2026-12-10",
+"visto": "Parco Naturale Regionale Campo dei Fiori",
+"scartato": [
+45.86354,
+8.761621,
+"21030 Brinzio VA, Italia"
+]
+},
 "brunico-bz--lanificio-moessmer-e-ulbrich-textil-manu": {
 "quando": "2026-12-10",
 "visto": "Tuchfabrik Moessmer AG",
@@ -706,10 +790,24 @@
 "visto": "",
 "scartato": null
 },
+"calceranica-al-lago-tn--parco-minerario-di-calceranica": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "caldaro-sulla-strada-del-vino-bz--piazza-del-mercato-e-sentiero-del-vino": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
+},
+"caldes-tn--centro-storico": {
+"quando": "2026-12-10",
+"visto": "Caldes",
+"scartato": [
+46.365328,
+10.943331,
+""
+]
 },
 "calimera-le--centro-storico-e-case-a-corte": {
 "quando": "2026-12-10",
@@ -749,6 +847,15 @@
 42.824241,
 12.842743,
 "Località Acera, 06042 Campello sul Clitunno PG, Italia"
+]
+},
+"campertogno-vc--sentiero-dell-arte-campertogno-cangello": {
+"quando": "2026-12-10",
+"visto": "Cangello",
+"scartato": [
+45.798839,
+8.013389,
+"13023 Campertogno VC, Italia"
 ]
 },
 "campli-te--casa-del-medico-e-casa-del-farmacista": {
@@ -832,6 +939,15 @@
 "visto": "",
 "scartato": null
 },
+"capodimonte-vt--monte-bisenzo-e-resti-di-visentium": {
+"quando": "2026-12-10",
+"visto": "Monte Bisenzio",
+"scartato": [
+42.574682,
+11.874858,
+"01010 Capodimonte VT, Italia"
+]
+},
 "capoliveri-li--chiesa-di-santa-maria-assunta": {
 "lat": 42.745468,
 "lon": 10.376412,
@@ -859,6 +975,15 @@
 "nome": "Museo Alpino Carcare",
 "indirizzo": "Via G. Garibaldi, 17043 Carcare SV, Italia",
 "quando": "2026-12-10"
+},
+"carignano-to--centro-storico-e-casa-del-gran-bastardo": {
+"quando": "2026-12-10",
+"visto": "Carignano",
+"scartato": [
+44.906689,
+7.674283,
+""
+]
 },
 "carlentini-sr--chiesa-di-santa-margherita": {
 "quando": "2026-12-10",
@@ -942,6 +1067,11 @@
 "visto": "",
 "scartato": null
 },
+"castel-viscardo-tr--necropoli-etrusca-di-caldane": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "castelbellino-an--chiesa-di-santa-maria-delle-grazie": {
 "quando": "2026-12-10",
 "visto": "",
@@ -972,6 +1102,15 @@
 44.736129,
 11.206628,
 "Italia"
+]
+},
+"castelfranco-veneto-tv--oratorio-della-beata-vergine-delle-grazi": {
+"quando": "2026-12-10",
+"visto": "Oratorio delle Grazie",
+"scartato": [
+45.671428,
+11.926383,
+"Via Francesco Maria Preti, 36, 31033 Castelfranco Veneto TV, Italia"
 ]
 },
 "castell-arquato-pc--piazza-monumentale-e-collegiata": {
@@ -1100,6 +1239,24 @@
 "visto": "",
 "scartato": null
 },
+"cavaion-veronese-vr--museo-archeologico-civico": {
+"quando": "2026-12-10",
+"visto": "Archaeological Civic Museum of Cavaion Veronese",
+"scartato": [
+45.537737,
+10.769042,
+"Piazza Fracastoro, 8, 37010 Cavaion Veronese VR, Italia"
+]
+},
+"cavalese-tn--parco-della-pieve": {
+"quando": "2026-12-10",
+"visto": "Parco della Pieve",
+"scartato": [
+46.286231,
+11.463043,
+"38033 Cavalese TN, Italia"
+]
+},
 "cavallino-le--museo-diffuso-di-cavallino": {
 "quando": "2026-12-10",
 "visto": "MUDI - Museo Didattico Archeologico",
@@ -1171,6 +1328,15 @@
 "21030 Rancio Valcuvia VA, Italia"
 ]
 },
+"ceres-to--cappella-della-sacra-sindone": {
+"quando": "2026-12-10",
+"visto": "Cappella della Sacra Sindone",
+"scartato": [
+45.073248,
+7.685876,
+"Piazza San Giovanni, 2, 10122 Torino TO, Italia"
+]
+},
 "cernusco-sul-naviglio-mi--villa-alari-visconti-di-saliceto": {
 "lat": 45.522731,
 "lon": 9.334144,
@@ -1239,6 +1405,13 @@
 "lon": 12.434425,
 "nome": "Sentiero della Sensibilità",
 "indirizzo": "32010 Tambre BL, Italia",
+"quando": "2026-12-10"
+},
+"chioggia-ve--museo-diocesano-d-arte-sacra": {
+"lat": 45.216822,
+"lon": 12.276234,
+"nome": "Museo Diocesano d'Arte Sacra di Chioggia",
+"indirizzo": "Rione Duomo, 30015 Chioggia VE, Italia",
 "quando": "2026-12-10"
 },
 "chiusa-di-pesio-cn--museo-della-regia-fabbrica-di-vetri-e-cr": {
@@ -1318,6 +1491,15 @@
 "indirizzo": "Piazza Vittorio Emanuele, 7, 12060 Clavesana CN, Italia",
 "quando": "2026-12-10"
 },
+"coazze-to--miniera-di-talco-garida": {
+"quando": "2026-12-10",
+"visto": "Miniera di Garida",
+"scartato": [
+45.042611,
+7.23888,
+"Borgata Priali - Flizzo, 10050 Coazze TO, Italia"
+]
+},
 "collelongo-aq--museo-della-civilta-contadina-e-del-lavo": {
 "quando": "2026-12-10",
 "visto": "MAC Museo Civico Archeologico",
@@ -1331,6 +1513,15 @@
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
+},
+"condove-to--incisioni-rupestri-di-buia-e-siliodo-cam": {
+"quando": "2026-12-10",
+"visto": "Camporossetto",
+"scartato": [
+45.134364,
+7.314028,
+"10055 Condove TO, Italia"
+]
 },
 "corfinio-aq--centro-storico-e-portali-in-pietra": {
 "quando": "2026-12-10",
@@ -1505,6 +1696,24 @@
 "Via Santa Barbara, 09015 Domusnovas SU, Italia"
 ]
 },
+"drena-tn--castagneti-secolari-e-parco-di-sculture-": {
+"quando": "2026-12-10",
+"visto": "Drena",
+"scartato": [
+45.970053,
+10.946503,
+""
+]
+},
+"drenchia-ud--museo-della-casa-rurale-di-drenchia": {
+"quando": "2026-12-10",
+"visto": "Museo Casa della Manualità Rurale Geis e Riscjei",
+"scartato": [
+46.222774,
+13.000147,
+"Via Muris, 33030 Forgaria nel Friuli UD, Italia"
+]
+},
 "duronia-cb--tratturo-lucera-castel-di-sangro": {
 "quando": "2026-12-10",
 "visto": "Tratturo Lucera-Castel di Sangro",
@@ -1572,6 +1781,13 @@
 "visto": "",
 "scartato": null
 },
+"farnese-vt--chiesa-del-santissimo-salvatore": {
+"lat": 42.549521,
+"lon": 11.723358,
+"nome": "Chiesa del Santissimo Salvatore",
+"indirizzo": "Via XX Settembre, 273, 01010 Farnese VT, Italia",
+"quando": "2026-12-10"
+},
 "felino-pr--anello-del-castello-tra-barbiano-e-la-va": {
 "quando": "2026-12-10",
 "visto": "",
@@ -1629,6 +1845,15 @@
 "Via Mercato, 83040 Fontanarosa AV, Italia"
 ]
 },
+"fornace-tn--chiesetta-di-santo-stefano": {
+"quando": "2026-12-10",
+"visto": "Chiesa di Santo Stefano",
+"scartato": [
+46.130912,
+11.215785,
+"Località Santo Stefano, 15, 38040 Santo Stefano TN, Italia"
+]
+},
 "forza-d-agro-me--ville-comunali-g-falcone-e-d-lombardo": {
 "quando": "2026-12-10",
 "visto": "",
@@ -1662,6 +1887,20 @@
 42.417932,
 14.292772,
 "Piazza San Domenico, 1, 66023 Francavilla al Mare CH, Italia"
+]
+},
+"francavilla-angitola-vv--museo-dell-identita": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
+"francavilla-angitola-vv--ruderi-di-rocca-angitola": {
+"quando": "2026-12-10",
+"visto": "Ruderi \"Pendino\" di Francavilla Angitola",
+"scartato": [
+38.775309,
+16.266867,
+"89815 Francavilla Angitola VV, Italia"
 ]
 },
 "frisanco-pn--piazzetta-pognici-e-chiesa-dei-santi-fos": {
@@ -1750,6 +1989,15 @@
 "Via Libertà, 2, 42043 Praticello RE, Italia"
 ]
 },
+"gavirate-va--sentiero-da-pozzolo-al-forte-di-orino": {
+"quando": "2026-12-10",
+"visto": "Forte di Orino",
+"scartato": [
+45.873054,
+8.737139,
+"21034 Orino VA, Italia"
+]
+},
 "gavoi-nu--centro-storico": {
 "quando": "2026-12-10",
 "visto": "Gavoi",
@@ -1799,6 +2047,15 @@
 "indirizzo": "Corso Vittorio Emanuele, 85013 Genzano di Lucania PZ, Italia",
 "quando": "2026-12-10"
 },
+"germagnano-to--museo-etnografico-degli-oggetti-di-uso-q": {
+"quando": "2026-12-10",
+"visto": "Germagnano",
+"scartato": [
+45.263123,
+7.469681,
+""
+]
+},
 "giarre-ct--centro-storico-tra-via-callipoli-e-corso": {
 "quando": "2026-12-10",
 "visto": "Calliope",
@@ -1806,6 +2063,15 @@
 37.727833,
 15.184203,
 "Via Callipoli, 161, 95014 Giarre CT, Italia"
+]
+},
+"gignese-vb--tempietto-di-san-rocco": {
+"quando": "2026-12-10",
+"visto": "Chiesa di San Rocco",
+"scartato": [
+45.86162,
+8.509942,
+"Via Golf Panorama, 2, 28836 Gignese VB, Italia"
 ]
 },
 "gignod-ao--torre-medievale-di-gignod": {
@@ -1846,6 +2112,15 @@
 "nome": "Giulianova Alta",
 "indirizzo": "P.za Bruno Buozzi, 12, 64021 Giulianova TE, Italia",
 "quando": "2026-12-10"
+},
+"golasecca-va--museo-archeologico-e-antiquarium": {
+"quando": "2026-12-10",
+"visto": "Golasecca Archeologia Multimediale (GAM)",
+"scartato": [
+45.697057,
+8.655088,
+"Vicolo del Torchio, 4, 21010 Golasecca VA, Italia"
+]
 },
 "golferenzo-pv--torretta-del-castello-di-golferenzo": {
 "quando": "2026-12-10",
@@ -1962,6 +2237,15 @@
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
+},
+"jerago-con-orago-va--castello-visconteo-di-jerago": {
+"quando": "2026-12-10",
+"visto": "Castello di Jerago",
+"scartato": [
+45.705999,
+8.784135,
+"Via Castello, 9, 21040 Jerago Con Orago VA, Italia"
+]
 },
 "la-magdeleine-ao--sentiero-dei-mulini": {
 "lat": 45.810112,
@@ -2107,6 +2391,15 @@
 "visto": "",
 "scartato": null
 },
+"lombriasco-to--castello-monastero": {
+"quando": "2026-12-10",
+"visto": "Castello e Monastero di Lombriasco",
+"scartato": [
+44.84242,
+7.635828,
+"10040 Lombriasco TO, Italia"
+]
+},
 "lonato-del-garda-bs--la-cittadella-e-la-sala-del-consiglio": {
 "quando": "2026-12-10",
 "visto": "",
@@ -2121,6 +2414,15 @@
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
+},
+"lubriano-vt--monumento-naturale-balza-di-seppie": {
+"quando": "2026-12-10",
+"visto": "Il giardino della Balza di SEPPIE",
+"scartato": [
+42.639872,
+12.135871,
+"Loc.Santa Caterina, 30, 01020 Lubriano VT, Italia"
+]
 },
 "lucca-lu--mercato-antiquario-di-piazza-san-martino": {
 "quando": "2026-12-10",
@@ -2157,6 +2459,24 @@
 45.994138,
 8.732836,
 "Viale Dante Alighieri, 63/61, 21016 Luino VA, Italia"
+]
+},
+"lusevera-ud--anello-pradielis-micottis": {
+"quando": "2026-12-10",
+"visto": "Pradielis",
+"scartato": [
+46.279757,
+13.258987,
+""
+]
+},
+"lusevera-ud--borghi-di-villanova-e-chiesa-di-san-flor": {
+"quando": "2026-12-10",
+"visto": "Grotte di Villanova",
+"scartato": [
+46.256303,
+13.283327,
+"Fraz. Villanova delle Grotte 3, 33010 Lusevera UD, Italia"
 ]
 },
 "macchia-d-isernia-is--castello-baronale": {
@@ -2216,6 +2536,15 @@
 "58051 Magliano in Toscana GR, Italia"
 ]
 },
+"maglione-to--torre-del-castello": {
+"quando": "2026-12-10",
+"visto": "Torre del Castello",
+"scartato": [
+41.225238,
+15.27168,
+"71020 Panni FG, Italia"
+]
+},
 "maiolati-spontini-an--casa-natale-di-gaspare-spontini": {
 "lat": 43.474344,
 "lon": 13.11385,
@@ -2230,6 +2559,15 @@
 45.251894,
 9.579662,
 "Piazza Roma, 2, 26825 Mairago LO, Italia"
+]
+},
+"majano-ud--chiesa-di-san-giovanni-dei-templari": {
+"quando": "2026-12-10",
+"visto": "Chiesa di San Giovanni",
+"scartato": [
+46.178765,
+13.035783,
+"Piazza S. Giovanni, 10, 33030 Majano UD, Italia"
 ]
 },
 "mammola-rc--musaba-parco-museo-laboratorio-santa-bar": {
@@ -2292,6 +2630,15 @@
 40.322293,
 17.572291,
 ""
+]
+},
+"maser-tv--villa-marini-e-oratorio-di-san-giuseppe": {
+"quando": "2026-12-10",
+"visto": "Villa Marini eventi",
+"scartato": [
+40.83626,
+14.524667,
+"Via del Destino, 10, 80047 San Giuseppe Vesuviano NA, Italia"
 ]
 },
 "masi-torello-fe--borgo-rurale-dei-torelli": {
@@ -2444,6 +2791,15 @@
 "visto": "",
 "scartato": null
 },
+"moena-tn--bottega-del-bottaio-l-pinter": {
+"quando": "2026-12-10",
+"visto": "Enoteca Del Pinter Vinarius",
+"scartato": [
+46.37598,
+11.660197,
+"Localita Strenta De, Str. di Ischiacia, 1, 38035 Moena TN, Italia"
+]
+},
 "mogliano-mc--chiesa-del-ss-crocifisso-d-ete": {
 "quando": "2026-12-10",
 "visto": "Chiesa di Santa Croce d’Ete",
@@ -2538,6 +2894,11 @@
 "indirizzo": "Piazza Sisto V, 8, 63068 Montalto delle Marche AP, Italia",
 "quando": "2026-12-10"
 },
+"montanaro-to--chiese-di-montanaro": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "monte-cerignone-pu--chiese-di-santa-maria-del-soccorso-san-b": {
 "quando": "2026-12-10",
 "visto": "",
@@ -2597,6 +2958,15 @@
 "indirizzo": "Via Giacomo Matteotti, 1, 62010 Montecassiano MC, Italia",
 "quando": "2026-12-10"
 },
+"montecastrilli-tr--chiesa-di-santa-chiara": {
+"quando": "2026-12-10",
+"visto": "Monastero di Santa Chiara",
+"scartato": [
+42.649044,
+12.484075,
+"Piazza Santa Chiara, 16A, 05026 Montecastrilli TR, Italia"
+]
+},
 "montecatini-val-di-cecina-pi--percorso-della-vecchia-ferrovia-delle-mi": {
 "quando": "2026-12-10",
 "visto": "Museo delle Miniere",
@@ -2655,6 +3025,15 @@
 "nome": "Museo internazionale del vetro d'arte e delle terme",
 "indirizzo": "Via Castello, 35036 Montegrotto Terme PD, Italia",
 "quando": "2026-12-10"
+},
+"monteleone-d-orvieto-tr--borgo-medievale-mura-e-porta-nord": {
+"quando": "2026-12-10",
+"visto": "Porta Nord",
+"scartato": [
+42.918962,
+12.051414,
+"05017 Monteleone d'Orvieto TR, Italia"
+]
 },
 "monteleone-di-spoleto-pg--ex-convento-e-chiesa-di-santa-caterina": {
 "quando": "2026-12-10",
@@ -2878,6 +3257,11 @@
 "Corso Serpente Aureo, 76, 63073 Offida AP, Italia"
 ]
 },
+"oglianico-to--ricetto-torre-porta-e-cappella-di-sant-e": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "olbia-ss--museum-civitatense-basilica-di-san-simpl": {
 "quando": "2026-12-10",
 "visto": "Basilica di San Simplicio",
@@ -2988,6 +3372,13 @@
 18.490501,
 "Via D'Aragona A, 20, 73028 Otranto LE, Italia"
 ]
+},
+"otricoli-tr--oratorio-di-san-giuseppe-da-leonessa": {
+"lat": 42.423145,
+"lon": 12.477384,
+"nome": "Oratorio di San Giuseppe da Leonessa",
+"indirizzo": "Via Vittorio Emanuele, 26, 05030 Otricoli TR, Italia",
+"quando": "2026-12-10"
 },
 "ovada-al--centro-storico": {
 "quando": "2026-12-10",
@@ -3155,6 +3546,11 @@
 "Provincia di Foggia, Italia"
 ]
 },
+"peschiera-del-garda-vr--fortezza-veneziana-e-cinta-bastionata": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "petilia-policastro-kr--murales-di-vico-leone": {
 "quando": "2026-12-10",
 "visto": "I Murales di Giuseppe Caruso",
@@ -3241,6 +3637,13 @@
 "SP41, 20, 81052 Pignataro Maggiore CE, Italia"
 ]
 },
+"pinasca-to--museo-abitare-in-valle": {
+"lat": 44.944343,
+"lon": 7.225115,
+"nome": "Abitare In Valle - Museo della Cultura Valligiana",
+"indirizzo": "Corso Galliano Rocco, 2, 10060 Pinasca TO, Italia",
+"quando": "2026-12-10"
+},
 "pino-d-asti-at--museo-del-legno-collezione-di-oggetti-da": {
 "quando": "2026-12-10",
 "visto": "Collezione Roberto Bellocchio di oggetti da falegname ed ebanista",
@@ -3306,6 +3709,22 @@
 40.804186,
 14.535236,
 ""
+]
+},
+"polia-vv--museo-civico-fortunato-gaccetta": {
+"lat": 38.745611,
+"lon": 16.310597,
+"nome": "Museo “Fortunato Gaccetta”",
+"indirizzo": "Via Pace, 19, 89813 Menniti VV, Italia",
+"quando": "2026-12-10"
+},
+"polino-tr--fontana-monumentale": {
+"quando": "2026-12-10",
+"visto": "Fontana monumentale",
+"scartato": [
+42.079761,
+13.775974,
+"67030 Goriano Sicoli AQ, Italia"
 ]
 },
 "polistena-rc--centro-storico": {
@@ -3396,6 +3815,11 @@
 "Viale Dante, 33, 33170 Pordenone PN, Italia"
 ]
 },
+"porto-ceresio-va--siti-fossiliferi-del-monte-san-giorgio": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "posta-fibreno-fr--mulino-ad-acqua-della-sorgentina": {
 "quando": "2026-12-10",
 "visto": "Mulino ad Acqua",
@@ -3419,6 +3843,13 @@
 "lon": 6.93634,
 "nome": "Casa degli Escartons Alex Berton",
 "indirizzo": "Via San Giovanni - Fraz, Via Nazionale in Rivet, 10060 Pragelato TO, Italia",
+"quando": "2026-12-10"
+},
+"pralormo-to--pilone-votivo-di-san-donato": {
+"lat": 44.855425,
+"lon": 7.91256,
+"nome": "Pilone Votivo di San Donato",
+"indirizzo": "10040 Pralormo TO, Italia",
 "quando": "2026-12-10"
 },
 "prato-carnico-ud--piccolo-museo-storico-delle-macchine-per": {
@@ -3465,6 +3896,15 @@
 "11020 Ayas AO, Italia"
 ]
 },
+"rabbi-tn--cascate-valorz-e-percorso-kneipp": {
+"quando": "2026-12-10",
+"visto": "Valorz Cascate",
+"scartato": [
+46.384186,
+10.829753,
+"38020 San Bernardo TN, Italia"
+]
+},
 "racines-bz--cascate-burkhard": {
 "quando": "2026-12-10",
 "visto": "Cascate Burkhard",
@@ -3504,6 +3944,15 @@
 "visto": "",
 "scartato": null
 },
+"riese-pio-x-tv--monumento-all-emigrante": {
+"quando": "2026-12-10",
+"visto": "Monumento all'emigrante",
+"scartato": [
+45.779614,
+11.837504,
+"Via Roma, 31020 San Zenone degli Ezzelini TV, Italia"
+]
+},
 "riesi-cl--monumento-allo-zolfataro": {
 "quando": "2026-12-10",
 "visto": "Monumento allo Zolfataio",
@@ -3512,6 +3961,11 @@
 14.091592,
 "93016 Riesi CL, Italia"
 ]
+},
+"rimella-vc--frazioni-walser-di-rimella": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
 },
 "ripatransone-ap--santuario-della-madonna-di-san-giovanni": {
 "quando": "2026-12-10",
@@ -3527,6 +3981,15 @@
 "Via Roma, 2, 62020 Ripe San Ginesio MC, Italia"
 ]
 },
+"riva-presso-chieri-to--palazzo-grosso": {
+"quando": "2026-12-10",
+"visto": "Palazzo Grosso",
+"scartato": [
+45.261078,
+7.655468,
+""
+]
+},
 "rivisondoli-aq--monte-calvario-e-sentiero-per-monte-rote": {
 "quando": "2026-12-10",
 "visto": "Croce di ghisa sul Monte Calvario",
@@ -3535,6 +3998,11 @@
 14.053294,
 "V3J3+M8, 67036 Pescocostanzo AQ, Italia"
 ]
+},
+"rivoli-veronese-vr--incisioni-rupestri-della-via-corone": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
 },
 "rocca-di-cave-rm--rocca-colonna-e-osservatorio-astronomico": {
 "quando": "2026-12-10",
@@ -3863,6 +4331,15 @@
 "Vico III S. Vitale, 12, 66050 San Salvo CH, Italia"
 ]
 },
+"san-secondo-di-pinerolo-to--centro-storico-e-chiesa-parrocchiale": {
+"quando": "2026-12-10",
+"visto": "Chiesa Parrocchiale di San Secondo",
+"scartato": [
+44.865976,
+7.301254,
+"Via della Parrocchia, 6, 10060 San Secondo di Pinerolo TO, Italia"
+]
+},
 "san-severo-fg--centro-storico": {
 "quando": "2026-12-10",
 "visto": "Centro Storico",
@@ -3969,6 +4446,15 @@
 "nome": "Oasi WWF Riserva Naturale Controllata Lago di Serranella",
 "indirizzo": "Contrada Brecciaio, 66037, 66037 Sant'Eusanio del Sangro CH, Italia",
 "quando": "2026-12-10"
+},
+"sant-omero-te--le-pinciare": {
+"quando": "2026-12-10",
+"visto": "Pinciare",
+"scartato": [
+42.147331,
+14.47506,
+""
+]
 },
 "sant-oreste-rm--ex-monastero-di-santa-croce": {
 "quando": "2026-12-10",
@@ -4085,6 +4571,15 @@
 "SP63, 16010 Savignone GE, Italia"
 ]
 },
+"sedegliano-ud--casa-natale-di-padre-david-maria-turoldo": {
+"quando": "2026-12-10",
+"visto": "Casa natale di Padre Maria Turoldo",
+"scartato": [
+46.029366,
+12.989837,
+"Via Caterina Percoto, 7/1, 33039 Coderno UD, Italia"
+]
+},
 "sedico-bl--percorso-ciclopedonale-antiche-rogge": {
 "quando": "2026-12-10",
 "visto": "Le Antiche Rogge",
@@ -4110,6 +4605,15 @@
 41.84981,
 13.18949,
 "Via Sublacense, 1/G, 00020 Altipiani di Arcinazzo RM, Italia"
+]
+},
+"selva-di-progno-vr--museo-dei-cimbri-di-giazza": {
+"quando": "2026-12-10",
+"visto": "Museo dei Cimbri",
+"scartato": [
+45.653429,
+11.122756,
+"Via Alte Mul, 37030 Selva di Progno VR, Italia"
 ]
 },
 "senales-bz--luogo-del-ritrovamento-di-tzi": {
@@ -4276,6 +4780,11 @@
 "Via Napoli, 15, 03039 Sora FR, Italia"
 ]
 },
+"soriano-calabro-vv--ruderi-dell-antico-convento-di-san-domen": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "sorso-ss--nuraghi-e-pozzo-sacro-di-serra-niedda": {
 "quando": "2026-12-10",
 "visto": "Area Archeologica di Serra Niedda",
@@ -4301,6 +4810,11 @@
 "Strada Comunale delle Grazie, 2, 60019 Senigallia AN, Italia"
 ]
 },
+"sovizzo-vi--chiesetta-di-santa-reparata": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "spinetoli-ap--museo-della-scultura": {
 "quando": "2026-12-10",
 "visto": "",
@@ -4320,6 +4834,13 @@
 "visto": "",
 "scartato": null
 },
+"stenico-tn--boscoartestenico": {
+"lat": 46.05574,
+"lon": 10.854921,
+"nome": "BoscoArteStenico",
+"indirizzo": "Via del Dos Marin, 58, 38070 Stenico TN, Italia",
+"quando": "2026-12-10"
+},
 "stigliano-mt--belvedere-sul-crinale": {
 "quando": "2026-12-10",
 "visto": "Belvedere del Malvento",
@@ -4328,6 +4849,13 @@
 16.137371,
 "87016 Morano Calabro PZ, Italia"
 ]
+},
+"stra-ve--villa-pisani-museo-nazionale": {
+"lat": 45.408305,
+"lon": 12.012549,
+"nome": "Museo Nazionale di Villa Pisani",
+"indirizzo": "Via Doge Pisani, 7, 30039 Stra VE, Italia",
+"quando": "2026-12-10"
 },
 "sulmona-aq--polo-culturale-civico-diocesano-di-santa": {
 "lat": 42.047245,
@@ -4457,6 +4985,15 @@
 "visto": "",
 "scartato": null
 },
+"torre-di-mosto-ve--museo-della-civilta-contadina-di-sant-an": {
+"quando": "2026-12-10",
+"visto": "Museo del Paesaggio di Torre di Mosto",
+"scartato": [
+45.661871,
+12.748925,
+"Via Boccafossa, 11, 30020 Bocca Fossa VE, Italia"
+]
+},
 "torre-pellice-to--sentiero-naturalistico-della-ghiandaia": {
 "quando": "2026-12-10",
 "visto": "Sea di Torre",
@@ -4542,6 +5079,15 @@
 45.527735,
 10.088014,
 "Cimitero di Travagliato, 25039 Travagliato BS, Italia"
+]
+},
+"traversella-to--via-dei-cantoni": {
+"quando": "2026-12-10",
+"visto": "Traversella",
+"scartato": [
+45.509167,
+7.750406,
+""
 ]
 },
 "traversetolo-pr--barboi-di-berzora": {
@@ -4665,6 +5211,15 @@
 "59021 Vaiano PO, Italia"
 ]
 },
+"valdagno-vi--villa-valle-marzotto": {
+"quando": "2026-12-10",
+"visto": "Villa Margherita Fondazione Marzotto",
+"scartato": [
+45.650425,
+11.298713,
+"Via G. Marzotto, 3, 36078 Valdagno VI, Italia"
+]
+},
 "valenza-al--museo-dell-opera-del-duomo": {
 "quando": "2026-12-10",
 "visto": "Duomo di Valenza - Santa Maria Maggiore",
@@ -4722,6 +5277,15 @@
 "39040 Varna BZ, Italia"
 ]
 },
+"vasanello-vt--chiese-di-san-salvatore-e-san-lanno": {
+"quando": "2026-12-10",
+"visto": "Chiesa di San Salvatore",
+"scartato": [
+42.417913,
+12.347545,
+"Via Don Lepido Libriani, 271, 01030 Vasanello VT, Italia"
+]
+},
 "velturno-bz--malga-di-velturno-e-lago-radlsee": {
 "quando": "2026-12-10",
 "visto": "Radlseehütte - Rifugio Lago Rodella",
@@ -4758,6 +5322,15 @@
 "Piazza Palazzo Vecchio, 14, 13100 Vercelli VC, Italia"
 ]
 },
+"vermiglio-tn--forti-mero-e-zaccarana": {
+"quando": "2026-12-10",
+"visto": "Ex Forte Zaccarana (o Tonale)",
+"scartato": [
+46.280057,
+10.623873,
+"38029 Vermiglio TN, Italia"
+]
+},
 "vernazza-sp--santuario-della-madonna-di-reggio": {
 "quando": "2026-12-10",
 "visto": "Santuario di Nostra Signora di Reggio",
@@ -4787,6 +5360,11 @@
 "nome": "Arboretum Borna di Laou",
 "indirizzo": "SR45, 1, 11029 Verrès AO, Italia",
 "quando": "2026-12-10"
+},
+"vestenanova-vr--passeggiata-paleontologica": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
 },
 "vetralla-vt--monte-fogliano-ed-eremo-di-san-girolamo": {
 "quando": "2026-12-10",
@@ -4825,10 +5403,24 @@
 "indirizzo": "Via Carla Erba, 91, 29020 Grazzano Visconti PC, Italia",
 "quando": "2026-12-10"
 },
+"villa-santina-ud--pineta-di-villa-santina": {
+"quando": "2026-12-10",
+"visto": "",
+"scartato": null
+},
 "villacidro-su--lavatoio-pubblico-liberty": {
 "quando": "2026-12-10",
 "visto": "",
 "scartato": null
+},
+"villadossola-vb--frazione-noga-e-torchio-d-armensc": {
+"quando": "2026-12-10",
+"visto": "Chiesa Parrocchiale della Beata Vergine del Rosario",
+"scartato": [
+46.066631,
+8.252833,
+"Piazza Chiesa della, Via Noga, 28844 Villadossola VB, Italia"
+]
 },
 "villalago-aq--centro-storico": {
 "quando": "2026-12-10",
@@ -4871,6 +5463,15 @@
 "nome": "Museo etnografico della Piana del Dragone",
 "indirizzo": "P.za del Teatro, 23, 83050 Volturara Irpina AV, Italia",
 "quando": "2026-12-10"
+},
+"ziano-di-fiemme-tn--parco-fluviale-dell-avisio": {
+"quando": "2026-12-10",
+"visto": "Percorso Avisio",
+"scartato": [
+46.287297,
+11.570751,
+"Via Roda, 9, 38030 Ziano di Fiemme TN, Italia"
+]
 },
 "zogno-bg--casa-museo-bortolo-belotti": {
 "quando": "2026-12-10",
