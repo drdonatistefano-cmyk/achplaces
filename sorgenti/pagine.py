@@ -473,7 +473,7 @@ urls.append((f"{SITO}/comuni/", "0.9"))
 urls.append((f"{SITO}/", "1.0"))
 # 9/12/2026: Metodo e Archivio delle fonti, pagine del sito dal giorno in cui la guida classica non si pubblica più
 # (le scrive sorgenti/pagine_metodo.py a ogni pubblicazione)
-urls += [(f"{SITO}/metodo/", "0.5"), (f"{SITO}/fonti/", "0.4")]
+urls += [(f"{SITO}/metodo/", "0.5"), (f"{SITO}/fonti/", "0.4"), (f"{SITO}/manda-una-foto/", "0.3")]   # 10/12/2026: anche Manda una foto
 DATE[f"{SITO}/"] = max(DATE.values(), default=OGGI)
 
 scrivi("pagine.css", CSS)

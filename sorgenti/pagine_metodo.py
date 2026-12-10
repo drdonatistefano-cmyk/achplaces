@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pagine «Metodo e regole» (/metodo/) e «Archivio delle fonti» (/fonti/) di Places.
+"""Pagine «Metodo e regole» (/metodo/), «Archivio delle fonti» (/fonti/) e «Manda una foto» (/manda-una-foto/) di Places.
 
 9/12/2026 (Stefano: «La guida classica la devi cancellare definitivamente e devi farlo dopo aver fatto tutto quello
 che serve su Scorri»): Metodo e Archivio fonti erano due viste della guida classica (/#metodo, /#fonti). Ora sono due
@@ -50,6 +50,7 @@ details.fsec>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style
 .frow{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}.frow .fsx{flex:1;min-width:0;overflow-wrap:anywhere}
 .frow .fc{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}.frow .fn{color:var(--soft);font-size:12.5px;white-space:nowrap}
 .frow[hidden],.fgrp[hidden],details.fsec[hidden]{display:none}
+.btn{display:inline-block;padding:12px 20px;border-radius:14px;border:1.5px solid var(--acc);background:var(--acc-soft);color:var(--acc-ink);font-weight:700;text-decoration:none}
 </style>"""
 
 
@@ -81,7 +82,8 @@ PIEDE = ('</main><footer><div class="w"><p>Ach\'s Places Guide fa parte delle gu
          '<a href="https://achdinners.com">Dinners</a> · <a href="https://achevents.com">Events</a>.</p><p>'
          '<a href="/metodo/">Metodo e regole</a> · <a href="/fonti/">Archivio delle fonti</a> · '
          '<a href="/chi-siamo/">Chi siamo e come lavoriamo</a> · <a href="/privacy/">Privacy</a> · '
-         '<a href="/sostenitori/">Sostenitori</a> · <a href="/">Guida</a></p></div></footer></body></html>\n')
+         '<a href="/sostenitori/">Sostenitori</a> · <a href="/manda-una-foto/">Manda una foto</a> · '
+         '<a href="/">Guida</a></p></div></footer></body></html>\n')
 
 
 def tabella_arch(A):
@@ -188,8 +190,52 @@ def main():
                  "turismo, Comuni, musei, diocesi, parchi.", "fonti/", boot, conta) + h + CERCA + PIEDE)
     (RADICE / "fonti").mkdir(exist_ok=True)
     (RADICE / "fonti" / "index.html").write_text(pag, encoding="utf-8")
-    print(f"pagine_metodo: metodo/ e fonti/ scritte ({len(F['naz']) + nr} enti, {len(regs)} regioni)")
+    senza = manda_foto(boot, conta, man)
+    print(f"pagine_metodo: metodo/, fonti/ e manda-una-foto/ scritte ({len(F['naz']) + nr} enti, {len(regs)} regioni; "
+          f"{senza} luoghi senza foto propria)")
 
+
+
+# 10/12/2026 (Stefano 10/12 21:44 «fai tutto da 1 in poi», punto 3 del passaggio di consegne: pagina «Manda una foto»;
+# strada nuova per le foto proposta il 6/12: le foto dei lettori). Il sito è statico e i servizi non ricevono file:
+# la foto arriva per email a redazione@achplaces.com (lo stesso indirizzo di Chi siamo), con il testo già pronto.
+MAIL = "redazione@achplaces.com"
+
+
+def manda_foto(boot, conta, man):
+    """/manda-una-foto/: come mandare una foto propria di un luogo, con la licenza scritta nella mail."""
+    import urllib.parse as up
+    F = json.loads((RADICE / man["foto"]).read_text(encoding="utf-8"))
+    tot = sum(r["places"] for r in json.loads((RADICE / man["meta"]).read_text(encoding="utf-8"))["q"])
+    senza = max(tot - sum(1 for v in F.values() if len(v) != 7), 0)
+    corpo = ("Luogo (nome e comune, o il link della scheda): \n\nNome da scrivere sotto la foto: \n\n"
+             "Dichiaro di essere l'autore della foto allegata e la concedo ad Ach's Places Guide con licenza "
+             "Creative Commons Attribuzione - Condividi allo stesso modo 4.0 (CC BY-SA 4.0).\n")
+    href = "mailto:" + MAIL + "?" + up.urlencode({"subject": "Una foto per Ach's Places Guide", "body": corpo},
+                                                 quote_via=up.quote)
+    h = ('<p class="briciole"><a href="/">Italia</a> › Manda una foto</p>\n<h1>Manda una foto</h1>\n'
+         f"<p>Su {nf(tot)} luoghi della guida, <b>{nf(senza)}</b> non hanno ancora una foto propria: al suo posto c'è un "
+         "disegno o nessuna immagine. Usiamo solo foto libere, con l'autore scritto sotto, e per molti luoghi una foto "
+         "libera non esiste. Se ne avete scattata una, potete regalarla alla guida.</p>\n"
+         "<h2>Come fare</h2>\n<ol>"
+         "<li>Scrivete a <a href=\"" + e(href) + "\">" + MAIL + "</a> (il pulsante qui sotto prepara la mail).</li>"
+         "<li>Allegate la foto: in formato JPEG, larga almeno 1200 pixel, che mostri il luogo e si riconosca.</li>"
+         "<li>Indicate il luogo (nome e comune, oppure il link della sua scheda) e il nome da scrivere sotto la foto.</li>"
+         "<li>Lasciate nella mail la frase della licenza: la foto resta vostra, ma chiunque potrà riusarla citando "
+         "voi come autori (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.it\" target=\"_blank\" "
+         "rel=\"noopener\">CC BY-SA 4.0</a>).</li></ol>\n"
+         "<p><a class=\"btn\" href=\"" + e(href) + "\">✉️ Scrivi la mail con la foto</a></p>\n"
+         "<h2>Quali foto</h2>\n<ul><li>Solo foto scattate da voi: niente immagini prese dal web, da libri o da cartoline."
+         "</li><li>Il luogo deve essere quello della scheda: la facciata, l'interno se si può fotografare, il paesaggio.</li>"
+         "<li>Niente persone riconoscibili in primo piano e niente targhe leggibili.</li></ul>\n"
+         "<h2>Che cosa succede dopo</h2>\n<p>Guardiamo ogni foto prima di metterla in guida: se è del luogo giusto e "
+         "rispetta le regole, compare nella scheda con il vostro nome e la licenza. Il vostro indirizzo email non viene "
+         "pubblicato né usato per altro (<a href=\"/privacy/\">Privacy</a>).</p>\n")
+    pag = (testa("Manda una foto", "Regala una foto di un luogo ad Ach's Places Guide: come mandarla, quali foto, con "
+                 "quale licenza.", "manda-una-foto/", boot, conta) + h + PIEDE)
+    (RADICE / "manda-una-foto").mkdir(exist_ok=True)
+    (RADICE / "manda-una-foto" / "index.html").write_text(pag, encoding="utf-8")
+    return senza
 
 if __name__ == "__main__":
     main()

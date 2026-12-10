@@ -15,7 +15,7 @@ try:
     for f in ("index.html", "manifest.json"):
         shutil.copyfile(CASA / f, d / f)
     man = json.loads((CASA / "manifest.json").read_text())
-    for k in ("meta", "fonti"):
+    for k in ("meta", "fonti", "foto"):
         shutil.copyfile(CASA / man[k], d / man[k])
     PM.RADICE = d
     PM.main()
@@ -39,6 +39,15 @@ try:
         if f'<link rel="canonical" href="https://achplaces.com/{nome}/">' not in t: male.append(f"{nome}: indirizzo canonico")
         if "goatcounter" not in t: male.append(f"{nome}: contatore delle visite")
         if 'href="chi-siamo/"' in t or "/classica/" in t or "#metodo" in t: male.append(f"{nome}: link vecchi (relativi o alla classica)")
+    # 10/12/2026: pagina «Manda una foto» (mail già pronta con la frase della licenza, link nel piede di tutte le pagine)
+    mf = (d / "manda-una-foto" / "index.html").read_text(encoding="utf-8")
+    if "mailto:redazione@achplaces.com?subject=" not in mf or "CC%20BY-SA%204.0" not in mf:
+        male.append("manda-una-foto: manca la mail già pronta con la licenza")
+    if not re.search(r"<b>[\d.]+</b> non hanno ancora una foto propria", mf): male.append("manda-una-foto: manca il numero dei luoghi senza foto")
+    for nome, t in (("metodo", m), ("fonti", f), ("manda-una-foto", mf)):
+        if 'href="/manda-una-foto/"' not in t: male.append(f"{nome}: il piede non porta a Manda una foto")
+    if '<link rel="canonical" href="https://achplaces.com/manda-una-foto/">' not in mf or 'id="en-boot"' not in mf:
+        male.append("manda-una-foto: indirizzo canonico o lingua inglese")
 finally:
     shutil.rmtree(d, ignore_errors=True)
 print(f"prova pagine Metodo e Fonti: {len(male)} problemi")
