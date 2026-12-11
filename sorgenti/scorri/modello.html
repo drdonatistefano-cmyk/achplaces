@@ -1057,8 +1057,10 @@ function fotoCol(id){var m=FOTOM[id];return m?m.split(" ")[0]:""}
 function fotoComune(c){return c&&c.istat&&Object.keys(FOTOM).length?"../f/@"+c.istat+".webp":""}
 /* ---------- stato ---------- */
 var stato={zona:"tutti",vista:"elenco",grp:"p",drill:[],mt:"",tanti:24};
-try{var mem=JSON.parse(localStorage.getItem("ach-places-scorri-2")||"{}");if(mem.zona)stato.zona=mem.zona}catch(e){}
-function ricorda(){try{localStorage.setItem("ach-places-scorri-2",JSON.stringify({zona:stato.zona}))}catch(e){}}
+/* 11/12/2026, Stefano: «perché si apre sempre con un filtro impostato? fammelo aprire senza filtri»: la guida non ricorda
+   più la zona dell'ultima visita, si apre sempre su tutta Italia; si cancella anche la memoria vecchia. */
+try{localStorage.removeItem("ach-places-scorri-2")}catch(e){}
+function ricorda(){}
 var V0=null,PID={};
 function slugRegione(r){return G.regProvs(r).map(function(p){return "provincia-"+p.toLowerCase()}).join("+")}
 /* v30 (Stefano 4/12 10:30 «se dalla scheda della Tuscia clicco mappa mi aspetto la mappa della Tuscia e invece vado su
