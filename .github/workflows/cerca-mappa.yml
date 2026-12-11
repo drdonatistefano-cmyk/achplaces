@@ -37,7 +37,12 @@ jobs:
             for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && return 0; sleep $((5 + RANDOM % 10)); done
           }
           python3 -u sorgenti/cerca_mappa.py --minuti 330 --parte ${{ matrix.parte }}/6 $(grep -q riprova sorgenti/data/cerca-mappa-giro.txt && echo --riprova) & P=$!
-          while kill -0 $P 2>/dev/null; do sleep 900; kill -0 $P 2>/dev/null && salva "(a metà)"; done
+          # 11/12/2026: prima dormiva 15 minuti alla volta e aspettava fino a 15 minuti anche a lavoro finito;
+          # ora guarda ogni 10 secondi se ha finito e salva a metà ogni 15 minuti come prima
+          t=0
+          while kill -0 $P 2>/dev/null; do sleep 10; t=$((t+10))
+            if [ $t -ge 900 ] && kill -0 $P 2>/dev/null; then t=0; salva "(a metà)"; fi
+          done
           wait $P || true
           salva "(fine)"
   unisci:
