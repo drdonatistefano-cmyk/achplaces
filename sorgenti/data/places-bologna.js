@@ -228,7 +228,7 @@ const PLACES = [
  official:"https://www.bolognawelcome.com/it/luoghi/vie-e-cammini/finestrella-di-via-piella",
  sources:[["Bologna Welcome, scheda Finestrella di via Piella","https://www.bolognawelcome.com/it/luoghi/vie-e-cammini/finestrella-di-via-piella","uff"]]},
 
-{id:"ducati",name:"Museo Ducati (Borgo Panigale)",mic:"DBUnico.106191",cat:"locale",sub:"Motori",lat:44.51080,lng:11.26960,
+{id:"ducati",name:"Museo Ducati (Borgo Panigale)",mic:"DBUnico.106191",cat:"musei",sub:"Tematici",lat:44.51080,lng:11.26960,
  desc:"Dentro lo stabilimento storico del 1936: la storia Ducati e le moto delle vittorie. Su prenotazione si può aggiungere il tour della fabbrica.",
  why:"Tappa della Motor Valley emiliana, dentro i confini comunali.",
  address:"Via Antonio Cavalieri Ducati 3, 40132 Bologna",price:"€18 intero. Tour fabbrica a parte, su prenotazione",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
