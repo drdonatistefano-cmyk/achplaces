@@ -230,8 +230,8 @@
   },
   {
    "nome": "Dati del Ministero (DBUnico)",
-   "file": ".github/workflows/mic.yml",
-   "quando": "a mano, per provincia",
+   "file": ".github/archivio/mic.yml",
+   "quando": "archiviato il 12/12/2026 (mai partito in 30 giorni); si riaccende con git mv in .github/workflows, vedi .github/archivio/LEGGIMI.md",
    "che_cosa": "luoghi della cultura del Ministero con sito, orari, chiusura",
    "differenza": "confronto dei codici mic= delle schede con mic-<provincia>.json del ramo foto"
   },
