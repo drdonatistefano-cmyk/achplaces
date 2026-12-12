@@ -37,6 +37,17 @@ class Muto(http.server.SimpleHTTPRequestHandler):
 
 
 def main():
+    global LARGO
+    for LARGO in (False, True):
+        uno()
+    print(f"prova eventi sulle slide di Scorri: {ok} su {tot} riuscite (caratteri normali e larghi)")
+    return 0 if ok == tot else 1
+
+
+LARGO = False
+
+
+def uno():
     evq = json.loads((RADICE / "eventi-qui.json").read_text(encoding="utf-8"))
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Muto, directory=str(RADICE)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -48,6 +59,12 @@ def main():
         pg.route("**/c/**", lambda r: r.abort())
         err = []
         pg.on("pageerror", lambda e: err.append(str(e)))
+        if LARGO:   # caratteri senza Georgia, come su Android e sulla macchina delle prove notturne
+            def _largo(route):
+                r = route.fetch()
+                t = r.text().replace('--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif', '--serif:"DejaVu Serif",serif')
+                route.fulfill(response=r, body=t, headers={**r.headers, "content-type": "text/html; charset=utf-8"})
+            pg.route("**/scorri/", _largo)
         pg.goto(f"http://127.0.0.1:{srv.server_port}/scorri/#bologna-bo")
         pg.wait_for_function("document.getElementById('carica').hidden", timeout=120000)
         pg.get_by_text("Sfoglia", exact=True).first.click()   # 9/12/2026: il pulsante non si chiama più «Scorri» (Stefano: «Non la chiamare più scorri»)
@@ -78,20 +95,24 @@ def main():
                 const sopra=(p,z)=>!(p.right<=z.left||p.left>=z.right||p.bottom<=z.top||p.top>=z.bottom);
                 const testo=[...c.querySelectorAll('.testo > *, .tasto')].map(e=>e.getBoundingClientRect()).filter(e=>e.width);
                 const alto=testo.length?Math.min(...testo.map(e=>e.top))-ct.top:999;
-                out.push({id:c._p.id,cls:a.className,h:Math.round(b.height),sotto:b.top>=f.bottom&&Math.abs(b.left-f.left)<=2,
+                let giu=false;if(a.className!=='evqS'){const k=a.className,l=a.style.left;a.className='evqS';a.style.left='';
+                  const g=a.getBoundingClientRect();giu=testo.some(e=>sopra(g,e));a.className=k;a.style.left=l}
+                out.push({id:c._p.id,cls:a.className,h:Math.round(b.height),sotto:b.top>=f.bottom&&Math.abs(b.left-f.left)<=2,giu:giu,
                   dentro:b.left>=ct.left&&b.right<=ct.right&&b.top>=ct.top,copre:testo.some(e=>sopra(b,e)),pieno:alto<64})}return out}""")
             s = f"{w}x{h}"
             for x in r:
                 if w >= 393:
-                    prova(f"{s} {x['id']}: sotto la foto e allineato", x["sotto"] and x["cls"] == "evqS", x)
+                    # 12/12/2026 (chat Cobra): sotto la foto; accanto SOLO se sotto coprirebbe il testo. Con caratteri più larghi
+                    # (telefoni Android, macchina delle prove notturne: niente Georgia) il testo sale e la pagina mette
+                    # giustamente il pulsante accanto: prima la prova lo dava per guasto solo di notte.
+                    prova(f"{s} {x['id']}: sotto la foto e allineato (accanto solo se sotto coprirebbe il testo)",
+                          (x["sotto"] and x["cls"] == "evqS") or (x["cls"] != "evqS" and x["giu"]), x)
                     prova(f"{s} {x['id']}: grande", x["h"] >= 46, x)
                 prova(f"{s} {x['id']}: dentro la slide", x["dentro"], x)
                 if not x["pieno"]:   # slide col testo fino in cima (titolo lunghissimo): non c'è posto libero
                     prova(f"{s} {x['id']}: non copre il testo né i tasti", not x["copre"], x)
         prova("nessun errore nella pagina", not err, err)
         b.close()
-    print(f"prova eventi sulle slide di Scorri: {ok} su {tot} riuscite")
-    return 0 if ok == tot else 1
 
 
 if __name__ == "__main__":
