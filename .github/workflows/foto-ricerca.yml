@@ -1,0 +1,131 @@
+# 12/12/2026 (Stefano: «fai un po' di ordine su GitHub… efficienza, efficacia e snellezza»; «si e si» alle 12:04):
+# UN solo flusso per le ricerche di foto a mano, al posto di otto flussi quasi uguali (foto9, foto10, foto13, foto14,
+# fotoov, fotomap, fotoeu, fotocat), archiviati in .github/archivio/. Le ricerche settimanali «foto» e «foto6» restano.
+# Si lancia a mano (Actions → «Foto: ricerca» → Run workflow) scegliendo la fonte. Come si rifanno le vecchie:
+#   foto9  (nona, coordinate OSM)   fonte=vicine-osm   gruppi=5 ramo=claude/foto-cerca9  uscita=sorgenti/foto/r9/ parametri="MINUTI=300"
+#   foto10 (giro largo)             fonte=vicine       gruppi=5 ramo=claude/foto-cerca10 coda=sorgenti/foto/coda10.json uscita=sorgenti/foto/r10/ parametri="LARGO=1"
+#   foto13 (tredicesima)            fonte=vicine       gruppi=5 ramo=claude/foto-cerca13 coda=sorgenti/foto/coda13.json uscita=sorgenti/foto/r13/ parametri="LARGO=1 LARGO_M=50 GRANDE=800"
+#   foto14 (quattordicesima)        fonte=vicine       gruppi=5 ramo=claude/foto-cerca14 coda=sorgenti/foto/coda14.json uscita=sorgenti/foto/r14/ geocodifica=si parametri="LARGO=1 LARGO_M=100 GRANDE=800"
+#   fotoov (Openverse)              fonte=openverse    gruppi=1 ramo=claude/foto-openverse coda=sorgenti/foto/coda-ov.json uscita=sorgenti/foto/r15/ parametri="PAUSA=3"
+#   fotomap (Mapillary)             fonte=mapillary    gruppi=3 ramo=claude/foto-mapillary coda=sorgenti/foto/coda-map.json uscita=sorgenti/foto/r16/
+#   fotoeu (Europeana)              fonte=europeana    gruppi=2 ramo=claude/foto-europeana coda=sorgenti/foto/coda-eu.json uscita=sorgenti/foto/r18/ parametri="MODO=comune"
+#   fotocat (categorie di Commons)  fonte=commons-cat  gruppi=3 ramo=claude/foto-r19 da=main coda=sorgenti/foto/coda-cat.json uscita=sorgenti/foto/r19/
+# Gratis (repository pubblico). I risultati vanno sul ramo scelto (creato se manca) e come allegato della corsa per 7 giorni.
+name: "Foto: ricerca (a mano, scegli la fonte)"
+on:
+  workflow_dispatch:
+    inputs:
+      fonte:
+        description: "Fonte delle foto"
+        type: choice
+        options: [vicine, vicine-osm, openverse, mapillary, europeana, commons-cat]
+        default: vicine
+      gruppi:
+        description: "Quanti lavori in parallelo (1, 2, 3 o 5)"
+        type: choice
+        options: ["1", "2", "3", "5"]
+        default: "3"
+      ramo:
+        description: "Ramo dove salvare i risultati (claude/...)"
+        default: "claude/foto-ricerca"
+      da:
+        description: "Da quale ramo partire (vuoto = lo stesso ramo dei risultati)"
+        default: ""
+      coda:
+        description: "File con l'elenco dei luoghi da cercare (vuoto per vicine-osm)"
+        default: ""
+      uscita:
+        description: "Cartella dei risultati (es. sorgenti/foto/r20/)"
+        default: "sorgenti/foto/r20/"
+      geocodifica:
+        description: "si = prima cerca le coordinate da OpenStreetMap (come foto14)"
+        type: choice
+        options: ["no", "si"]
+        default: "no"
+      parametri:
+        description: "Altre impostazioni NOME=valore separate da spazi (MINUTI, LARGO, LARGO_M, GRANDE, PAUSA, MODO)"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: foto-ricerca-${{ inputs.ramo }}
+  cancel-in-progress: false
+env:
+  PARTENZA: ${{ inputs.da != '' && inputs.da || inputs.ramo }}
+jobs:
+  geo:
+    if: inputs.geocodifica == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.PARTENZA }}", sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests
+      - name: Coordinate da OpenStreetMap
+        env: { MINUTI: '105', IN_RAMO: "${{ inputs.ramo }}" }
+        run: |
+          python sorgenti/foto/geocodifica14.py
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A sorgenti/foto
+          git commit -q -m "Foto: coordinate da OpenStreetMap per la ricerca" || exit 0
+          for k in 1 2 3 4 5; do git pull -q --rebase origin "$IN_RAMO" 2>/dev/null; git push -q origin "HEAD:refs/heads/$IN_RAMO" && break; sleep 5; done
+  cerca:
+    needs: geo
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        gruppo: ${{ fromJSON('{"1":[0],"2":[0,1],"3":[0,1,2],"5":[0,1,2,3,4]}')[inputs.gruppi] }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.geocodifica == 'si' && inputs.ramo || env.PARTENZA }}", sparse-checkout: "sorgenti/foto\n.github", fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pillow
+      - name: Luoghi d'interesse d'Italia da OpenStreetMap (solo fonte vicine-osm)
+        if: inputs.fonte == 'vicine-osm'
+        run: |
+          sudo apt-get install -y -q osmium-tool >/dev/null
+          curl -sSL -o italia.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf
+          osmium tags-filter italia.osm.pbf nwr/historic nwr/heritage nwr/boundary=protected_area \
+            nwr/tourism=attraction,museum,gallery,artwork,viewpoint \
+            nwr/amenity=place_of_worship,theatre,arts_centre,library,monastery,fountain,townhall \
+            nwr/building=church,cathedral,chapel,basilica,castle,tower,monastery,palace \
+            nwr/leisure=park,garden,nature_reserve \
+            nwr/natural=cave_entrance,peak,waterfall,spring,beach,bay,cape,volcano,gorge \
+            nwr/man_made=tower,lighthouse,bridge,watermill,windmill -o luoghi.osm.pbf --overwrite
+          osmium export luoghi.osm.pbf -f geojsonseq -a type,id -o luoghi.geojsonseq --overwrite
+          rm italia.osm.pbf; ls -la luoghi.geojsonseq
+      - name: Cerca
+        env:
+          IN_FONTE: ${{ inputs.fonte }}
+          IN_GRUPPI: ${{ inputs.gruppi }}
+          IN_CODA: ${{ inputs.coda }}
+          IN_USCITA: ${{ inputs.uscita }}
+          IN_RAMO: ${{ inputs.ramo }}
+          IN_PARAMETRI: ${{ inputs.parametri }}
+          GRUPPO: ${{ matrix.gruppo }}
+          EUROPEANA_KEY: ${{ secrets.EUROPEANA_KEY }}
+          MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
+        run: bash sorgenti/foto/foto_ricerca.sh
+      - name: Salva
+        if: always()
+        env: { IN_USCITA: "${{ inputs.uscita }}", IN_RAMO: "${{ inputs.ramo }}", IN_FONTE: "${{ inputs.fonte }}" }
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "$IN_USCITA" 2>/dev/null || exit 0
+          git commit -q -m "Foto, ricerca ($IN_FONTE), gruppo ${{ matrix.gruppo }}" || exit 0
+          for k in 1 2 3 4 5 6; do
+            if git ls-remote --exit-code --heads origin "$IN_RAMO" >/dev/null; then git pull -q --rebase origin "$IN_RAMO" || { git rebase --abort 2>/dev/null || true; sleep $((k*5)); continue; }; fi
+            git push -q origin "HEAD:refs/heads/$IN_RAMO" && break; sleep $((k*5)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foto-${{ inputs.fonte }}-gruppo-${{ matrix.gruppo }}
+          path: ${{ inputs.uscita }}
+          retention-days: 7
+          if-no-files-found: ignore

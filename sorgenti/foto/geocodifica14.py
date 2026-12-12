@@ -7,7 +7,7 @@ le sue regole: una richiesta al secondo, un solo processo, nome dell'applicazion
 Per ogni luogo: prima «nome, comune», dentro un riquadro di circa 15 km intorno al centro del comune; se non trova nulla e
 l'indirizzo della guida ha una via o una piazza, l'indirizzo. Un risultato a più di 15 km dal centro del comune si scarta.
 Scrive sorgenti/foto/coda14.json con le coordinate trovate (campo «geo»: nome|indirizzo), pronta per actions_foto9.py LARGO.
-Uso (nel flusso foto14.yml): python sorgenti/foto/geocodifica14.py
+Uso (dal 12/12/2026 flusso unico foto-ricerca.yml; prima foto14.yml): python sorgenti/foto/geocodifica14.py
 """
 import json
 import math

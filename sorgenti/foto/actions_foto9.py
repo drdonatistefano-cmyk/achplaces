@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """29/11/2026 nona ricerca foto (Stefano: «voglio le foto su tutta Places»), per i luoghi che hanno solo la foto del comune
-o nessuna. Uso: python actions_foto9.py <gruppo 0-4>. Eseguito da GitHub Actions (foto9.yml) sul ramo claude/foto-cerca9.
+o nessuna. Uso: python actions_foto9.py <gruppo 0-4>. Eseguito da GitHub Actions (dal 12/12/2026 flusso unico foto-ricerca.yml; prima foto9.yml) sul ramo claude/foto-cerca9.
 Le otto ricerche precedenti cercavano per nome (Wikipedia, Commons, Wikidata): nessuno dei luoghi rimasti ha le sue
 coordinate. Via nuova: OpenStreetMap.
  1) i luoghi d'interesse con un nome di tutta Italia (storici, turistici, chiese, musei, teatri, parchi, torri, fari,

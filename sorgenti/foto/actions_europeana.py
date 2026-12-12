@@ -5,7 +5,7 @@ Europeana raccoglie foto di beni culturali da musei, archivi e fototeche europee
 Per ogni luogo cerca «nome del luogo» insieme al comune, solo immagini riusabili liberamente (reusability=open:
 CC0, pubblico dominio, CC BY, CC BY-SA) e con la foto disponibile. Tiene un risultato solo se il titolo ha il comune
 e le parole distintive del luogo (stesse regole di Openverse, actions_openverse.buono). Controllo a vista dopo.
-Uso: python actions_europeana.py <gruppo>   (flusso fotoeu.yml, ramo claude/foto-europeana, segreto EUROPEANA_KEY)
+Uso: python actions_europeana.py <gruppo>   (dal 12/12/2026 flusso unico foto-ricerca.yml; prima fotoeu.yml, ramo claude/foto-europeana, segreto EUROPEANA_KEY)
 """
 import hashlib
 import json

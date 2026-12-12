@@ -6,7 +6,7 @@ cerca «nome del luogo + comune», solo licenze CC BY, CC BY-SA, CC0 e pubblico 
 dalle ricerche 1-14). Tiene un risultato solo se il titolo o le etichette hanno il nome del comune e, quando il nome del
 luogo ha parole distintive (non «chiesa», «museo», «centro storico»…), anche tutte quelle parole. Il controllo a vista
 viene dopo, come sempre. Risultati come le altre ricerche: OUT/meta-<g>.json, OUT/img/ (168), OUT/grande/ (800).
-Uso: python actions_openverse.py <gruppo 0-4>   (flusso fotoov.yml, ramo claude/foto-openverse)
+Uso: python actions_openverse.py <gruppo 0-4>   (dal 12/12/2026 flusso unico foto-ricerca.yml; prima fotoov.yml, ramo claude/foto-openverse)
 """
 import hashlib
 import html

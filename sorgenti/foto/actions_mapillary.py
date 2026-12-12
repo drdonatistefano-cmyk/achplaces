@@ -6,7 +6,7 @@ cerca le foto entro circa 60 m e tiene quella che GUARDA verso il luogo: non pan
 con la direzione della macchina (compass_angle) entro 35 gradi dalla direzione verso il luogo; a parità, la più vicina
 alla direzione giusta e la più recente. Il controllo a vista viene dopo, come sempre.
 Credito: «autore (Mapillary), CC BY-SA 4.0», link alla foto su mapillary.com.
-Uso: python actions_mapillary.py <gruppo>   (flusso fotomap.yml, ramo claude/foto-mapillary, segreto MAPILLARY_TOKEN)
+Uso: python actions_mapillary.py <gruppo>   (dal 12/12/2026 flusso unico foto-ricerca.yml; prima fotomap.yml, ramo claude/foto-mapillary, segreto MAPILLARY_TOKEN)
 """
 import hashlib
 import json

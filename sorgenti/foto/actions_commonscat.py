@@ -6,7 +6,7 @@ Le ricerche 1-14 hanno cercato su Commons per nome, per Wikidata e per vicinanza
 una sottocategoria che ha nel titolo tutte le parole distintive del luogo (stesse regole di actions_openverse.distinte) è
 il luogo; se ne prende la foto migliore: prima le «Quality images»/«Valued images», poi la più grande. Se nessuna
 sottocategoria corrisponde, si guarda il titolo dei file della categoria del comune. Solo file di Commons (licenze libere).
-Uso: python actions_commonscat.py <gruppo>   (flusso fotocat.yml, ramo claude/foto-commonscat)
+Uso: python actions_commonscat.py <gruppo>   (dal 12/12/2026 flusso unico foto-ricerca.yml; prima fotocat.yml, ramo claude/foto-commonscat)
 """
 import hashlib
 import json
