@@ -24,6 +24,7 @@ case "${IN_FONTE:-}" in
   mapillary)   CMD=(python sorgenti/foto/actions_mapillary.py "$GRUPPO") ;;
   europeana)   CMD=(python sorgenti/foto/actions_europeana.py "$GRUPPO") ;;
   commons-cat) CMD=(python sorgenti/foto/actions_commonscat.py "$GRUPPO") ;;
+  wikidata)    CMD=(python sorgenti/foto/actions_wikidata.py "$GRUPPO") ;;   # 13/12/2026: coda da gen_coda_wikidata.py, guardata a vista
   *) echo "fonte sconosciuta: ${IN_FONTE:-}" >&2; exit 2 ;;
 esac
 if [ "${SECCO:-}" = "1" ]; then
