@@ -12,12 +12,15 @@ def sl(s):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')[:40].rstrip('-')
 
 
+coord = json.load(open('sorgenti/data/coord-luoghi.json'))   # 13/12: punto del luogo per MODO=vicine e wikipedia
 m = json.load(open('manifest.json')); r = righe(json.load(open(m['dati']))); fotom = json.load(open(m['fotom']))
 out = []
 for c in r['c']:
     for a in c['places']:
         p = c['slug'] + '--' + (a[0] if a[0] else sl(a[1])); v = fotom.get(p)
         if v and len(v.split(' ')) < 2: continue          # ha già una foto propria
-        out.append({'p': p, 'n': a[1], 'com': c['name']})
+        x = {'p': p, 'n': a[1], 'com': c['name']}
+        if p in coord: x['xy'] = coord[p][:2]
+        out.append(x)
 json.dump(out, open('sorgenti/foto/coda-ct.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'luoghi senza foto propria')

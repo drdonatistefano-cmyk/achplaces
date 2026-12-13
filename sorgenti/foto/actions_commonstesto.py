@@ -6,10 +6,13 @@ le parole distintive del nome (tutte se sono una o due, due terzi se di più) e 
 solo JPEG/PNG larghi almeno 800, licenza libera, niente stemmi, mappe, disegni, dipinti, cartoline. Poi si guarda a vista.
 Scrive OUT_FOTO/meta-ct<gruppo>.json nel formato di actions_foto9.py, img/ (168) e grande/ (GRANDE, 800).
 Nomi solo generici (Centro storico, Borgo, Museo civico): corrisponde_generico().
+MODO=vicine (13/12/2026, Stefano 20:05 «Sì, ok»): foto di Commons entro 300 m dal punto del luogo col nome distintivo nel testo.
+MODO=wikipedia: la foto principale della voce di Wikipedia in italiano che è proprio quel luogo (titolo e comune o coordinate).
 Uso: python sorgenti/foto/actions_commonstesto.py GRUPPO (con GRUPPI, CODA, OUT_FOTO, MINUTI, PAUSA). Prova: prova_commonstesto.py"""
 import hashlib, html, json, os, re, sys, time, unicodedata
 OUT = os.environ.get('OUT_FOTO', 'sorgenti/foto/r21/')
 API = 'https://commons.wikimedia.org/w/api.php'
+WAPI = 'https://it.wikipedia.org/w/api.php'
 UA = {'User-Agent': 'AchsPlacesGuide/0.2 (https://achplaces.com; guida turistica non commerciale) python-requests'}
 STOP = set('di del della dello dei degli delle il lo la i gli le l e ed a al alla allo ai agli alle in nel nella da dal dalla con per su sul sulla tra fra'.split())
 GENERICHE = set('chiesa chiese parrocchiale museo musei civico civica castello palazzo villa torre santuario pieve oratorio cappella '
@@ -56,6 +59,30 @@ def corrisponde_generico(nome, comune, testo):
     return set(tipo) <= BORGO or all(w in t for w in tipo)
 
 
+def parole_trovate(nome, comune, testo):
+    d = distintive(nome, comune); t = set(norm(testo).split())
+    return bool(d) and sum(1 for w in d if w in t) >= (len(d) if len(d) <= 2 else -(-2 * len(d) // 3))
+
+
+def corrisponde_wiki(nome, comune, titolo, km):
+    """13/12/2026 MODO=wikipedia: la voce di Wikipedia è questo luogo se il titolo ha le parole distintive del nome e
+    nomina il comune, oppure se le coordinate della voce sono entro 2 km dal punto del luogo."""
+    if not parole_trovate(nome, comune, titolo): return False
+    com = [w for w in norm(comune).split() if w not in STOP]
+    return all(w in set(norm(titolo).split()) for w in com) or (km is not None and km <= 2)
+
+
+def corrisponde_vicine(nome, comune, testo):
+    """13/12/2026 MODO=vicine: la foto è già entro 300 m dal punto del luogo, basta il nome distintivo nel testo del file."""
+    return parole_trovate(nome, comune, testo)
+
+
+def km(a, b, c, d):
+    import math
+    p = math.radians
+    return 2 * 6371 * math.asin(math.sqrt(math.sin(p(c - a) / 2) ** 2 + math.cos(p(a)) * math.cos(p(c)) * math.sin(p(d - b) / 2) ** 2))
+
+
 def buona(titolo, larg, lic):
     return bool(re.search(r'\.(jpe?g|png)$', titolo, re.I)) and not BRUTTI.search(titolo) and larg >= 800 and bool(LIBERA.search(lic or ''))
 
@@ -76,6 +103,7 @@ def main():
     gruppo, gruppi = int(sys.argv[1]) if len(sys.argv) > 1 else 0, int(os.environ.get('GRUPPI', '1'))
     grande = int(os.environ.get('GRANDE', '800')); pausa = float(os.environ.get('PAUSA', '1'))
     lim = time.time() + 60 * float(os.environ.get('MINUTI', '100'))
+    modo = (os.environ.get('MODO') or 'testo').lower()
     for d in ('img', 'grande'): os.makedirs(OUT + d, exist_ok=True)
     mp, pp = OUT + 'meta-ct%d.json' % gruppo, OUT + 'provati-ct%d.json' % gruppo
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
@@ -98,10 +126,26 @@ def main():
         if time.time() > lim: print('tempo finito'); break
         provati.add(x['p']); n += 1
         generico = not distintive(x['n'], x['com'])
-        r = get(API, params={'action': 'query', 'format': 'json', 'formatversion': 2, 'generator': 'search', 'gsrnamespace': 6,
-                             'gsrlimit': 10, 'gsrsearch': '%s %s filetype:bitmap' % (x['n'], x['com']), 'prop': 'imageinfo|categories',
-                             'cllimit': 'max', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': grande, 'maxlag': 5,
-                             'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription'})
+        if generico and modo != 'testo': continue
+        II = {'prop': 'imageinfo|categories', 'cllimit': 'max', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': grande, 'maxlag': 5,
+              'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription', 'action': 'query', 'format': 'json', 'formatversion': 2}
+        xy = x.get('xy')
+        if modo == 'vicine':
+            if not xy or generico: continue
+            r = get(API, params=dict(II, generator='geosearch', ggscoord='%s|%s' % (xy[0], xy[1]), ggsradius=300, ggsnamespace=6, ggslimit=30))
+        elif modo == 'wikipedia':
+            if generico: continue
+            w = get(WAPI, params={'action': 'query', 'format': 'json', 'formatversion': 2, 'generator': 'search', 'gsrlimit': 5,
+                                  'gsrsearch': '%s %s' % (x['n'], x['com']), 'prop': 'pageimages|coordinates', 'piprop': 'name', 'maxlag': 5})
+            time.sleep(pausa); scelto = None
+            for pg in sorted((w.json().get('query', {}).get('pages', []) if w else []), key=lambda p: p.get('index', 99)):
+                co = (pg.get('coordinates') or [None])[0]
+                d = km(xy[0], xy[1], co['lat'], co['lon']) if co and xy else None
+                if pg.get('pageimage') and corrisponde_wiki(x['n'], x['com'], pg['title'], d): scelto = pg; break
+            if not scelto: continue
+            r = get(API, params=dict(II, titles='File:' + scelto['pageimage']))
+        else:
+            r = get(API, params=dict(II, generator='search', gsrnamespace=6, gsrlimit=10, gsrsearch='%s %s filetype:bitmap' % (x['n'], x['com'])))
         time.sleep(pausa)
         pagine = sorted((r.json().get('query', {}).get('pages', []) if r else []), key=lambda p: p.get('index', 99))
         for pg in pagine:
@@ -109,7 +153,8 @@ def main():
             lic = pulisci(em.get('LicenseShortName', {}).get('value'))
             if not buona(pg['title'], ii.get('width', 0), lic): continue
             testo = ' '.join([pg['title']] + [c['title'] for c in pg.get('categories', [])] + [pulisci(em.get('ImageDescription', {}).get('value'))[:400]])
-            if not (corrisponde_generico if generico else corrisponde)(x['n'], x['com'], testo): continue
+            if modo == 'vicine' and not corrisponde_vicine(x['n'], x['com'], testo): continue
+            if modo == 'testo' and not (corrisponde_generico if generico else corrisponde)(x['n'], x['com'], testo): continue
             t = get(ii.get('thumburl') or ii['url'])
             if not t: break
             try:
@@ -121,7 +166,7 @@ def main():
             im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((168, 168), Image.LANCZOS)
             im.save(OUT + 'img/' + fn, 'WEBP', quality=72, method=6)
             meta[x['p']] = [fn, pulisci(em.get('Artist', {}).get('value'))[:120] or 'vedi pagina del file', lic, ii.get('descriptionurl', ''),
-                            '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], 'commons-testo-generico' if generico else 'commons-testo', '', '']
+                            '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], 'commons-testo-generico' if generico else ('commons-testo' if modo == 'testo' else modo), '', '']
             time.sleep(pausa); break
         if n % 25 == 0:
             json.dump(meta, open(mp, 'w'), ensure_ascii=False, separators=(',', ':')); json.dump(sorted(provati), open(pp, 'w'))
