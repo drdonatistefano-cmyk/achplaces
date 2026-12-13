@@ -11,6 +11,7 @@
 #   fotoeu (Europeana)              fonte=europeana    gruppi=2 ramo=claude/foto-europeana coda=sorgenti/foto/coda-eu.json uscita=sorgenti/foto/r18/ parametri="MODO=comune"
 #   fotocat (categorie di Commons)  fonte=commons-cat  gruppi=3 ramo=claude/foto-r19 da=main coda=sorgenti/foto/coda-cat.json uscita=sorgenti/foto/r19/
 #   wikidata (foto P18 di Wikidata, 13/12/2026)  fonte=wikidata gruppi=1 ramo=claude/places-foto-wikidata coda=sorgenti/foto/coda-wd.json uscita=sorgenti/foto/r20/
+#   commons-testo (nome e comune, 13/12/2026)  fonte=commons-testo gruppi=5 ramo=claude/places-foto-commons coda=sorgenti/foto/coda-ct.json uscita=sorgenti/foto/r21/ parametri="MINUTI=300"
 # Gratis (repository pubblico). I risultati vanno sul ramo scelto (creato se manca) e come allegato della corsa per 7 giorni.
 name: "Foto: ricerca (a mano, scegli la fonte)"
 on:
@@ -19,7 +20,7 @@ on:
       fonte:
         description: "Fonte delle foto"
         type: choice
-        options: [vicine, vicine-osm, openverse, mapillary, europeana, commons-cat, wikidata]
+        options: [vicine, vicine-osm, openverse, mapillary, europeana, commons-cat, wikidata, commons-testo]
         default: vicine
       gruppi:
         description: "Quanti lavori in parallelo (1, 2, 3 o 5)"

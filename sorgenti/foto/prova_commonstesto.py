@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Prova delle regole della ricerca «commons-testo» (actions_commonstesto.py), senza rete."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import actions_commonstesto as A  # noqa: E402
+casi = [
+    (A.distintive('Chiesa di San Rocco', 'Pavia'), ['rocco']),
+    (A.distintive('Centro storico', 'Pavia'), []),                                  # niente di distintivo: non si cerca
+    (A.corrisponde('Chiesa di San Rocco', 'Pavia', 'File:Pavia, chiesa di San Rocco 01.jpg'), True),
+    (A.corrisponde('Chiesa di San Rocco', 'Pavia', 'File:Chiesa di San Rocco (Lodi).jpg'), False),   # altro comune
+    (A.corrisponde('Palazzo Pigorini', 'Parma', 'File:PalazzoPigorini.jpg Category:Palazzo Pigorini (Parma)'), True),
+    (A.corrisponde('Villa Spineda Gasparini Loredan', 'Volpago del Montello', 'File:Villa Spineda Loredan.jpg'), True),   # 2 parole su 3, senza comune
+    (A.corrisponde('Museo della cartolina Salvatore Nesi', 'Isera', 'File:Museo Isera.jpg'), False),
+    (A.buona('File:Rocca.jpg', 1600, 'CC BY-SA 4.0'), True),
+    (A.buona('File:Stemma di Pavia.jpg', 1600, 'CC BY-SA 4.0'), False),
+    (A.buona('File:Rocca 1905 cartolina.jpg', 1600, 'Public domain'), False),
+    (A.buona('File:Rocca.jpg', 600, 'CC BY-SA 4.0'), False),
+    (A.buona('File:Rocca.jpg', 1600, 'All rights reserved'), False),
+    (A.buona('File:Rocca.tif', 1600, 'CC0'), False),
+]
+ok = sum(1 for e, a in casi if e == a)
+for i, (e, a) in enumerate(casi):
+    if e != a: print('SBAGLIATO caso', i, e, a)
+print(f'{ok} su {len(casi)} casi giusti'); sys.exit(0 if ok == len(casi) else 1)
