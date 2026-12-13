@@ -17,6 +17,11 @@ casi = [
     (A.buona('File:Rocca.jpg', 600, 'CC BY-SA 4.0'), False),
     (A.buona('File:Rocca.jpg', 1600, 'All rights reserved'), False),
     (A.buona('File:Rocca.tif', 1600, 'CC0'), False),
+    (A.corrisponde_generico('Centro storico', 'Magliano Sabina', 'File:Magliano Sabina panorama.jpg'), True),
+    (A.corrisponde_generico('Borgo di Calcata', 'Calcata', 'File:Calcata vecchia 03.jpg'), True),
+    (A.corrisponde_generico('Centro storico', 'Magliano Sabina', 'File:Magliano Romano.jpg'), False),
+    (A.corrisponde_generico('Museo civico', 'Castel Bolognese', 'File:Castel Bolognese municipio.jpg'), False),
+    (A.corrisponde_generico('Museo civico', 'Castel Bolognese', 'File:Castel Bolognese, museo civico.jpg'), True),
 ]
 ok = sum(1 for e, a in casi if e == a)
 for i, (e, a) in enumerate(casi):

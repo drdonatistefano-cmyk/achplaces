@@ -5,6 +5,7 @@ e tiene la prima foto che passa le regole di corrisponde(): nel titolo, nelle ca
 le parole distintive del nome (tutte se sono una o due, due terzi se di più) e il comune (o almeno due parole distintive);
 solo JPEG/PNG larghi almeno 800, licenza libera, niente stemmi, mappe, disegni, dipinti, cartoline. Poi si guarda a vista.
 Scrive OUT_FOTO/meta-ct<gruppo>.json nel formato di actions_foto9.py, img/ (168) e grande/ (GRANDE, 800).
+Nomi solo generici (Centro storico, Borgo, Museo civico): corrisponde_generico().
 Uso: python sorgenti/foto/actions_commonstesto.py GRUPPO (con GRUPPI, CODA, OUT_FOTO, MINUTI, PAUSA). Prova: prova_commonstesto.py"""
 import hashlib, html, json, os, re, sys, time, unicodedata
 OUT = os.environ.get('OUT_FOTO', 'sorgenti/foto/r21/')
@@ -40,6 +41,19 @@ def corrisponde(nome, comune, testo):
     if trovate < (len(d) if len(d) <= 2 else -(-2 * len(d) // 3)): return False
     com = [w for w in norm(comune).split() if w not in STOP]
     return all(w in t for w in com) or trovate >= 2
+
+
+BORGO = set('centro storico borgo mura chiese chiesa paese antico vecchio'.split())
+
+
+def corrisponde_generico(nome, comune, testo):
+    """13/12/2026 (Stefano 18:58 «basta abbinare il centro storico al borgo ed a tutto»): per i nomi solo generici il comune
+    fa da nome. «Centro storico», «Borgo di X», «Centro storico e mura»: basta una foto del comune (il comune intero nel testo).
+    «Museo civico», «Torre civica»…: comune e tutte le parole del tipo di luogo."""
+    t = set(norm(testo).split()); com = [w for w in norm(comune).split() if w not in STOP]
+    if not com or not all(w in t for w in com): return False
+    tipo = [w for w in norm(nome).split() if w not in STOP and w not in set(com) and w not in ('s', 'ss', 'san', 'santa', 'santo', 'santi', 'sant')]
+    return set(tipo) <= BORGO or all(w in t for w in tipo)
 
 
 def buona(titolo, larg, lic):
@@ -83,7 +97,7 @@ def main():
     for x in coda:
         if time.time() > lim: print('tempo finito'); break
         provati.add(x['p']); n += 1
-        if not distintive(x['n'], x['com']): continue
+        generico = not distintive(x['n'], x['com'])
         r = get(API, params={'action': 'query', 'format': 'json', 'formatversion': 2, 'generator': 'search', 'gsrnamespace': 6,
                              'gsrlimit': 10, 'gsrsearch': '%s %s filetype:bitmap' % (x['n'], x['com']), 'prop': 'imageinfo|categories',
                              'cllimit': 'max', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': grande, 'maxlag': 5,
@@ -95,7 +109,7 @@ def main():
             lic = pulisci(em.get('LicenseShortName', {}).get('value'))
             if not buona(pg['title'], ii.get('width', 0), lic): continue
             testo = ' '.join([pg['title']] + [c['title'] for c in pg.get('categories', [])] + [pulisci(em.get('ImageDescription', {}).get('value'))[:400]])
-            if not corrisponde(x['n'], x['com'], testo): continue
+            if not (corrisponde_generico if generico else corrisponde)(x['n'], x['com'], testo): continue
             t = get(ii.get('thumburl') or ii['url'])
             if not t: break
             try:
@@ -107,7 +121,7 @@ def main():
             im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((168, 168), Image.LANCZOS)
             im.save(OUT + 'img/' + fn, 'WEBP', quality=72, method=6)
             meta[x['p']] = [fn, pulisci(em.get('Artist', {}).get('value'))[:120] or 'vedi pagina del file', lic, ii.get('descriptionurl', ''),
-                            '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], 'commons-testo', '', '']
+                            '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], 'commons-testo-generico' if generico else 'commons-testo', '', '']
             time.sleep(pausa); break
         if n % 25 == 0:
             json.dump(meta, open(mp, 'w'), ensure_ascii=False, separators=(',', ':')); json.dump(sorted(provati), open(pp, 'w'))
