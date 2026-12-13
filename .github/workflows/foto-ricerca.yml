@@ -12,6 +12,8 @@
 #   fotocat (categorie di Commons)  fonte=commons-cat  gruppi=3 ramo=claude/foto-r19 da=main coda=sorgenti/foto/coda-cat.json uscita=sorgenti/foto/r19/
 #   wikidata (foto P18 di Wikidata, 13/12/2026)  fonte=wikidata gruppi=1 ramo=claude/places-foto-wikidata coda=sorgenti/foto/coda-wd.json uscita=sorgenti/foto/r20/
 #   commons-testo (nome e comune, 13/12/2026)  fonte=commons-testo gruppi=5 ramo=claude/places-foto-commons coda=sorgenti/foto/coda-ct.json uscita=sorgenti/foto/r21/ parametri="MINUTI=300"
+#   wikipedia (foto della voce, 13/12/2026)  fonte=commons-testo gruppi=5 ramo=claude/places-foto-wiki coda=sorgenti/foto/coda-ct.json uscita=sorgenti/foto/r22/ parametri="MINUTI=300 MODO=wikipedia"
+#   vicine col nome (300 m, 13/12/2026)       fonte=commons-testo gruppi=5 ramo=claude/places-foto-vicine coda=sorgenti/foto/coda-ct.json uscita=sorgenti/foto/r23/ parametri="MINUTI=300 MODO=vicine"
 # Gratis (repository pubblico). I risultati vanno sul ramo scelto (creato se manca) e come allegato della corsa per 7 giorni.
 name: "Foto: ricerca (a mano, scegli la fonte)"
 on:

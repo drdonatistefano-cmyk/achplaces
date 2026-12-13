@@ -22,6 +22,13 @@ casi = [
     (A.corrisponde_generico('Centro storico', 'Magliano Sabina', 'File:Magliano Romano.jpg'), False),
     (A.corrisponde_generico('Museo civico', 'Castel Bolognese', 'File:Castel Bolognese municipio.jpg'), False),
     (A.corrisponde_generico('Museo civico', 'Castel Bolognese', 'File:Castel Bolognese, museo civico.jpg'), True),
+    (A.corrisponde_wiki('Palazzo Pigorini', 'Parma', 'Palazzo Pigorini', 0.2), True),          # vicino: basta il titolo
+    (A.corrisponde_wiki('Palazzo Pigorini', 'Parma', 'Palazzo Pigorini', 30), False),          # omonimo lontano
+    (A.corrisponde_wiki('Chiesa di San Rocco', 'Lodi', 'Chiesa di San Rocco (Lodi)', None), True),
+    (A.corrisponde_wiki('Chiesa di San Rocco', 'Lodi', 'Chiesa di San Rocco (Pavia)', None), False),
+    (A.corrisponde_vicine('Torre del Fiscale', 'Roma', 'File:Torre del Fiscale 2.jpg'), True),
+    (A.corrisponde_vicine('Torre del Fiscale', 'Roma', 'File:Parco degli acquedotti.jpg'), False),
+    (round(A.km(44.49, 11.34, 44.50, 11.34), 1), 1.1),
 ]
 ok = sum(1 for e, a in casi if e == a)
 for i, (e, a) in enumerate(casi):
