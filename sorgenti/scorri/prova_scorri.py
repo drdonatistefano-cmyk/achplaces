@@ -193,9 +193,8 @@ async def main():
         h1 = await pr.evaluate("(document.querySelector('.pguide a')||{}).href")
         await pr.evaluate("SCORRI.apriComune('dozza-bo')"); await pr.wait_for_timeout(1200)
         h2 = await pr.evaluate("(document.querySelector('.pguide a')||{}).href")
-        din = set(json.loads((QUI / "dinners-citta.json").read_text()))
-        atteso2 = "https://achdinners.com/citta/dozza-bo/" if "dozza-bo" in din else "https://achdinners.com/provincia/bo/"
-        prova("Dinners dal comune: città o provincia", h1 == "https://achdinners.com/citta/bologna-bo/" and h2 == atteso2, f"{h1} · {h2}")
+        # 13/12/2026 (Stefano 18:47 «collegamenti perfetti»): il comune nella guida nuova di Dinners, col punto per i comuni senza locali
+        prova("Dinners dal comune: il comune nella guida nuova, col punto", h1.startswith("https://achdinners.com/#bologna-bo@44.49") and h2.startswith("https://achdinners.com/#dozza-bo@44.3"), f"{h1} · {h2}")
         brevi = await pr.evaluate("[...document.querySelectorAll('a[href^=\"/\"]')].map(a=>a.getAttribute('href'))")
         prova("nessun link breve che nell'anteprima andrebbe nel posto sbagliato", not brevi, str(brevi[:5]))
         await pr.evaluate("SCORRI.stato.vista='elenco';SCORRI.tutto()")

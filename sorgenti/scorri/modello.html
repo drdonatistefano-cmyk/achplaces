@@ -1665,7 +1665,16 @@ function apriScheda(p,l){
 var AREE=/*@@AREE@@*/{};
 /* v17: i collegamenti verso Dinners vanno alla città (241 pagine /citta/) o alla provincia (/provincia/): elenco del 3/12/2026 */
 var DIN_CITTA=new Set(/*@@DINNERS@@*/[]);
-function dinnersUrl(c){if(c&&DIN_CITTA.has(c.slug))return "https://achdinners.com/citta/"+c.slug+"/";return c&&c.prov?"https://achdinners.com/provincia/"+String(c.prov).toLowerCase()+"/":"https://achdinners.com/"}
+/* 13/12/2026 (Stefano 18:47 «i collegamenti tra le guide devono essere perfetti»): «Ristoranti» apre il comune nella guida
+   nuova di Dinners (#<comune>-<pv>, nome scritto come lo scrive Dinners: Châtillon → chatillon; Reggio Emilia → reggio-nell-emilia)
+   con il punto del comune: se Dinners non ha locali in quel comune mostra quelli entro 10 km. Niente più vecchie pagine
+   /citta/ e /provincia/ (DIN_CITTA qui sopra non serve più). */
+function nomeDin(c){var s=String(c.name||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return (s==="reggio-emilia"?"reggio-nell-emilia":s)+"-"+String(c.prov||"").toLowerCase()}
+function dinnersUrl(c){if(!c||!c.prov)return "https://achdinners.com/";
+  return "https://achdinners.com/#"+nomeDin(c)+(isFinite(c.lat)&&isFinite(c.lng)&&c.lat?"@"+(+c.lat).toFixed(5)+","+(+c.lng).toFixed(5)+","+encodeURIComponent(c.name):"")}
+/* «Ricette» apre la provincia del comune su Dishes (#provincia-<pv>), non la pagina iniziale */
+function dishesUrl(c){return c&&c.prov?"https://achdishes.com/#provincia-"+String(c.prov).toLowerCase():"https://achdishes.com/"}
 function tuttiLuoghi(){var a=[];G.COMUNI.forEach(function(c){c.places.forEach(function(p){a.push(p)})});return a}
 function areaInfo(cod){var t=cod.slice(0,1),k=cod.slice(2),Z=window.ZONE_ACH||{n:{}},ps,nome,tipo,su="";
   if(t==="r"){ps=tuttiLuoghi().filter(function(p){return infoCom(p).regione===k});nome=G.REGN(k);tipo="Regione";su=areaDi(k)}
@@ -1846,7 +1855,7 @@ function vistaComune(){
       '<div class="pazi"><button id="lscorri" class="ppr"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button><button id="lmappa" aria-label="Mappa">'+IC2.mappa+'</button><button id="linvia" aria-label="Invia">'+IC2.invia+'</button><a href="'+esc(urlComune(c.slug))+'" target="_blank" rel="noopener" aria-label="Scheda del comune" class="pii">i</a></div>'+
       (c.lede?'<p class="plede">'+esc(c.lede)+"</p>":"")+(c.notice?'<p class="pavv">⚠️ '+esc(c.notice)+"</p>":"")+
       (aw.length?'<div class="paw">'+aw.map(function(a){return "<span>"+esc(a)+"</span>"}).join("")+"</div>":"")+
-      '<div class="pguide"><span>Qui anche</span><a href="'+dinnersUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg>Ristoranti</a><a href="https://achdishes.com/" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/></g></svg>Ricette</a></div></div>'+
+      '<div class="pguide"><span>Qui anche</span><a href="'+dinnersUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg>Ristoranti</a><a href="'+dishesUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/></g></svg>Ricette</a></div></div>'+
     '<div class="ptabs" role="tablist"><button data-ctab="" class="'+(stato.comCat?"":"on")+'"><span><svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Tutti <small>'+tutti.length+"</small></button>"+cats.map(function(m){return '<button data-ctab="'+m.k+'" style="--cc:'+colCat(m.k)+'" class="'+(stato.comCat===m.k?"on":"")+'"><span class="tic" style="background:'+colCat(m.k)+'">'+ico(m.e)+"</span>"+esc(m.l)+" <small>"+per[m.k]+"</small></button>"}).join("")+"</div>"+
     '<div class="pgrid" id="pgrid"></div>'+PIEDE+"</div>";
   V.innerHTML=h;
@@ -2122,7 +2131,10 @@ function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)
     if(!COORD){attesa(true,"Cerco cosa c'è entro "+fmtKm(S.near.km)+" km…");if(!window.__coordP)window.__coordP=scaricaCoord().then(function(t){try{COORD=JSON.parse(t)}catch(e){COORD={}}});
       window.__coordP.then(function(){attesa(false);vista0();tutto()});return true}
     vista0();tutto();return true}
-  if(G.COMUNI.some(function(x){return x.slug===h})){apriComune(h);return true}return false}
+  if(G.COMUNI.some(function(x){return x.slug===h})){apriComune(h);return true}
+  /* 13/12/2026: l'indirizzo scritto dalle altre guide col nome giusto (#chatillon-ao) per i 5 comuni con l'indirizzo storpiato
+     (Châtillon «ch-tillon», Hône, Jovençan, Rhêmes): si cerca anche per nome */
+  var pn=G.COMUNI.find(function(x){return nomeDin(x)===h});if(pn){apriComune(pn.slug);return true}return false}
 window.addEventListener("hashchange",function(){if(G&&G.COMUNI)daLink()});
 carica().then(function(){vista0();tutto();sistemaLato();attesa(false);daLink();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
