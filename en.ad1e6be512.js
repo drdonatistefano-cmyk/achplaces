@@ -136,12 +136,15 @@ const MO=new MutationObserver(list=>{
   if(!pronto){pronto=true;requestAnimationFrame(svuota);}/* prima del disegno, fuori dal compito della pagina */
 });
 /* memoria delle traduzioni, per provincia */
-const MAN=W.ACH_EN_MAN||{};const caricate={},attese={};
+const MAN=W.ACH_EN_MAN||{};const caricate={},attese={},riprove={};
 function caricaMem(chiave){
   const n=chiave==="ui"?MAN.ui:(MAN.det||{})[chiave];if(!n||caricate[chiave])return attese[chiave]||Promise.resolve();
   caricate[chiave]=1;
   return attese[chiave]=fetch(n).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;for(const k in j)MEM.set(k,j[k]);CACHE.clear();
-    requestAnimationFrame(()=>giroTutto());}).catch(()=>{delete caricate[chiave];delete attese[chiave]});
+    requestAnimationFrame(()=>giroTutto());}).catch(()=>{delete caricate[chiave];delete attese[chiave];
+    /* 15/12/2026 (Stefano «finisci l'inglese»): un file chiesto una volta sola (interfaccia, Bologna, note) dopo un
+       download fallito restava in italiano fino a ricaricare la pagina: si riprova da soli dopo 2, 5, 15 e 30 s */
+    const t=(riprove[chiave]=(riprove[chiave]||0)+1);if(t<=4)setTimeout(()=>caricaMem(chiave),[2e3,5e3,15e3,3e4][t-1]);});
 }
 /* quando la pagina scarica le schede di una provincia, scarico anche le sue traduzioni */
 const f0=W.fetch.bind(W);

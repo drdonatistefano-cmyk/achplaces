@@ -20,7 +20,9 @@ for p in ("sorgenti/scorri/modello.html", "scorri/index.html"):
     if 'location.pathname+"?lang="+n+location.hash' not in t: male.append(f"{p}: il tondo non cambia lingua sulla stessa pagina")
     if "a.tondo#langbtn{" not in t: male.append(f"{p}: manca lo stile che protegge il tondo da quello del pulsante della guida")
 s = open(os.path.join(CASA, "scorri/index.html"), encoding="utf-8").read()
-m = re.search(r'window\.ACH_EN_MAN=(\{.*?\});var s=document\.createElement\("script"\);s\.src="\.\./(en\.[0-9a-f]{10}\.js)"', s)
+# 15/12/2026: fra ACH_EN_MAN e il nome del motore c'è la funzione che riprova il download se cade (en_build.py, BOOT)
+m = re.search(r'window\.ACH_EN_MAN=(\{.*?\});[^<]*?s\.src="\.\./(en\.[0-9a-f]{10}\.js)"', s)
+if m and "s.onerror" not in s[m.end():m.end() + 300]: male.append("scorri/index.html: il motore inglese non riprova se il download cade")
 if not m: male.append("scorri/index.html: manca lo script della lingua della guida con i file in «../»")
 else:
     d = json.loads(m.group(1)); nomi = [m.group(2), d["ui"]] + list(d["det"].values())
