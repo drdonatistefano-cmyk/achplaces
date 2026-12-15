@@ -675,7 +675,7 @@ const sl40=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[
 const DETP={};let MAN=null;
 async function man(){if(MAN)return MAN;try{MAN=await (await fetch('manifest.json',{cache:'no-store'})).json();}catch(e){MAN={};}return MAN;}
 async function dettagli(pi){if(!DATA.U)await PXP;const p=P[pi],c=C[p.ci],x=XG()[pi]||{};let det=x.d||null;
-  if(!det){const m=await man(),n=m.det&&m.det[c.pv];if(n){if(!DETP[n])DETP[n]=fetch(n).then(r=>r.ok?r.json():{}).catch(()=>({}));const dd=await DETP[n];det=(dd[c.sl]||{})[c.sl+'--'+(p.sx||sl40(p.n))]||{};}}
+  if(!det){const m=await man(),n=m.det&&m.det[c.pv];if(n){if(!DETP[n])DETP[n]=fetch(n).then(r=>r.ok?r.json():{}).catch(()=>{delete DETP[n];return {}});const dd=await DETP[n];det=(dd[c.sl]||{})[c.sl+'--'+(p.sx||sl40(p.n))]||{};}}
   det=det||{};const u=k=>k!=null&&k>=0?DATA.U[k]:'';
   return {desc:det.desc||x.ds||'',why:det.why,tip:det.tip,sn:det.statusNote,st:p.fl.includes('w')?'warn':p.fl.includes('x')?'closed':'ok',ac:det.access,du:det.duration,ad:det.address,pc:det.price,
     fr:p.fl.includes('g')?true:p.fl.includes('P')?false:null,cd:p.fl.includes('c'),in:p.fl.includes('i'),vw:p.fl.includes('v'),un:p.fl.includes('u'),fa:p.fl.includes('f'),ps:x.ps,hu:det.hoursUrl,tu:u(x.tu),tf:u(x.tf),tq:u(x.tq),gy:u(x.gy),

@@ -1962,8 +1962,8 @@ function preparaMappa(){
   return Promise.all([window.__mappaP,window.__coordP])}
 /* il file delle posizioni si scarica in anticipo ma si legge (JSON.parse) solo quando si apre la mappa: leggerlo prima
    bloccherebbe per un attimo lo scorrimento dell'elenco */
-var COORDB=null;function scaricaCoord(){if(!COORDB)COORDB=fetch("coord.json").then(function(r){return r.ok?r.blob():new Blob(["{}"])}).catch(function(){return new Blob(["{}"])});return COORDB.then(function(b){return b.text()})}
-function anticipaMappa(){if(!COORDB)COORDB=fetch("coord.json").then(function(r){return r.ok?r.blob():new Blob(["{}"])}).catch(function(){return new Blob(["{}"])});
+var COORDB=null;function scaricaCoord(){if(!COORDB)COORDB=fetch("coord.json").then(function(r){return r.ok?r.blob():new Blob(["{}"])}).catch(function(){COORDB=null;return new Blob(["{}"])});return COORDB.then(function(b){return b.text()})}
+function anticipaMappa(){if(!COORDB)COORDB=fetch("coord.json").then(function(r){return r.ok?r.blob():new Blob(["{}"])}).catch(function(){COORDB=null;return new Blob(["{}"])});
   if(!window.L&&!window.__mappaP)window.__mappaP=new Promise(function(ok){var sc=document.createElement("script");sc.src="../lib/mappa/leaflet.js";sc.onload=ok;sc.onerror=ok;document.head.appendChild(sc)})}
 function anticipaTutto(){anticipaMappa();preparaMappa().then(function(){inQuiete(function(){gruppiInQuiete()})})}
 document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest('[data-v="mappa"]'))anticipaMappa()},true);

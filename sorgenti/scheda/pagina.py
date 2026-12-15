@@ -67,7 +67,7 @@ JS = r'''(function(){var CAR=null,WIKI={},v=document.createElement("div");v.clas
 document.body.appendChild(v);var torna=null;v.addEventListener("click",function(e){if(e.target===v||e.target.closest(".sx"))chiudi()});
 addEventListener("keydown",function(e){if(e.key==="Escape"&&!v.hidden)chiudi()});
 function chiudi(){v.hidden=true;document.documentElement.style.overflow="";if(torna&&torna.focus)try{torna.focus()}catch(x){}}
-function carica(){return CAR||(CAR=fetch("scheda.json").then(function(r){return r.json()}))}
+function carica(){return CAR||(CAR=fetch("scheda.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return new Promise(function(s){setTimeout(s,1200)}).then(function(){return fetch("scheda.json")}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}).catch(function(e){CAR=null;throw e}))}
 function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 /* Events: solo le città che copre (pagina della città = città e provincia); niente numeri, cambiano ogni settimana */
 var EV={BO:["Bologna","https://achevents.com/"],MI:["Milano","https://achevents.com/milano/"],FE:["Ferrara","https://achevents.com/ferrara/"],RA:["Ravenna","https://achevents.com/ravenna/"]};
@@ -123,13 +123,13 @@ function apri(b,liv,k,n,ps,da){torna=da||null;var sub=(b.querySelector(".as")||{
  /* 29/11/2026 (Stefano: «recuperiamo quello spazio per una descrizione e il link a Wikipedia»): l'inizio della voce di
     Wikipedia (wiki/<sigla>.json per comuni e province, wiki/g.json per regioni e zone, scritti da sorgenti/scheda/wiki.py)
     e il link diretto alla voce; senza voce resta il link di ricerca. Testo CC BY-SA, con la fonte. */
- (function(){var f=(liv==="c"||liv==="v")?"wiki/"+pv.toLowerCase()+".json":"wiki/g.json";WIKI[f]=WIKI[f]||fetch(f).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});
+ (function(){var f=(liv==="c"||liv==="v")?"wiki/"+pv.toLowerCase()+".json":"wiki/g.json";WIKI[f]=WIKI[f]||fetch(f).then(function(r){return r.ok?r.json():{}}).catch(function(){delete WIKI[f];return {}});
   WIKI[f].then(function(W){var x=liv==="c"?(W.c||{})[k]:liv==="v"?W.v:liv==="r"?(W.r||{})[k]:(W.z||{})[k],en=window.ACH_LANG==="en",box=v.querySelector("#swiki");
    if(!x||!box)return;var ti=en?x[2]:x[0],tx=en?x[3]:x[1];if(!ti||!tx)return;
    var u="https://"+(en?"en":"it")+".wikipedia.org/wiki/"+encodeURIComponent(ti.replace(/ /g,"_"));
    box.innerHTML='<p class="swt">'+e(tx)+'</p><p class="swc">'+(en?"From Wikipedia, licence CC BY-SA":"Da Wikipedia, licenza CC BY-SA")+'</p>';
    var a=v.querySelector(".swk");if(a)a.href=u})})();
- if(liv==="c"){(window.VIC||(window.VIC=fetch("vicini.json").then(function(r){return r.json()}))).then(function(V){var l=(V[k]||[]).slice(0,6),box=v.querySelector("#svic");if(!box||!l.length)return;
+ if(liv==="c"){(window.VIC||(window.VIC=fetch("vicini.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return new Promise(function(s){setTimeout(s,1200)}).then(function(){return fetch("vicini.json")}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}).catch(function(e){window.VIC=null;throw e}))).then(function(V){var l=(V[k]||[]).slice(0,6),box=v.querySelector("#svic");if(!box||!l.length)return;
   box.innerHTML='<h4>Nei dintorni</h4><div class="sdov">'+l.map(function(x){var nm=window.NOME_COM?NOME_COM(x[0]):x[0];return '<a href="#'+e(x[0])+'">'+e(nm)+' <b>'+String(Math.round(x[1])).replace(".",",")+' km</b></a>'}).join("")+'</div>';
   box.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){torna=null;chiudi()})})}).catch(function(){})}
  v.querySelectorAll(".sdov a").forEach(function(a){a.addEventListener("click",function(){torna=null;chiudi()})});});}

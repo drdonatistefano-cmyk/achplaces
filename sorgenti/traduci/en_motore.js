@@ -141,7 +141,7 @@ function caricaMem(chiave){
   const n=chiave==="ui"?MAN.ui:(MAN.det||{})[chiave];if(!n||caricate[chiave])return attese[chiave]||Promise.resolve();
   caricate[chiave]=1;
   return attese[chiave]=fetch(n).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;for(const k in j)MEM.set(k,j[k]);CACHE.clear();
-    requestAnimationFrame(()=>giroTutto());}).catch(()=>{});
+    requestAnimationFrame(()=>giroTutto());}).catch(()=>{delete caricate[chiave];delete attese[chiave]});
 }
 /* quando la pagina scarica le schede di una provincia, scarico anche le sue traduzioni */
 const f0=W.fetch.bind(W);
