@@ -6,12 +6,18 @@ name: Guardiano della pubblicazione (GitHub Pages)
 # pubblicazione in corso. Se l'ultima pubblicazione dell'ultimo commit di main non e' riuscita, nessuno la rifà e il sito
 # resta indietro. Questo flusso guarda ogni 20 minuti e, se serve, la rilancia (al massimo 3 tentativi per commit).
 on:
+  # 15/12/2026 (Stefano: «semplifica, razionalizza»): guarda quando una pubblicazione finisce (riuscita, fallita o annullata),
+  # cioè proprio quando serve; prima guardava ogni 20 minuti (72 giri programmati al giorno). Ogni 3 ore resta una riserva.
+  workflow_run:
+    workflows: ["Pubblica il sito (GitHub Pages)"]
+    types: [completed]
   schedule:
-    - cron: '7,27,47 * * * *'
+    - cron: '7 */3 * * *'
   workflow_dispatch:
 permissions:
   actions: write
   contents: read
+concurrency: { group: pages-guardiano, cancel-in-progress: false }
 jobs:
   guarda:
     runs-on: ubuntu-latest
