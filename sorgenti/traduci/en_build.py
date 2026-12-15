@@ -76,11 +76,16 @@ def main():
         f = os.path.join(SITO, pag)
         if not os.path.exists(f): continue
         h = open(f, encoding='utf-8').read()
-        h = re.sub(r'<script id="en-boot">.*?</script>\s*<style id="en-boot-css">.*?</style>\n?', '', h, flags=re.S)
-        i = h.index('<head>') + len('<head>')
-        j = h.find('<meta charset="utf-8">', i)
-        if j >= 0: i = j + len('<meta charset="utf-8">')
-        h = h[:i] + '\n' + boot + h[i:]
+        # 15/12/2026: lo script della lingua già presente si sostituisce dov'è (prima si toglieva e si rimetteva in testa:
+        # ogni costruzione spostava le righe della pagina)
+        vecchio = re.search(r'<script id="en-boot">.*?</script>\s*<style id="en-boot-css">.*?</style>\n?', h, flags=re.S)
+        if vecchio:
+            h = h[:vecchio.start()] + boot + h[vecchio.end():]
+        else:
+            i = h.index('<head>') + len('<head>')
+            j = h.find('<meta charset="utf-8">', i)
+            if j >= 0: i = j + len('<meta charset="utf-8">')
+            h = h[:i] + '\n' + boot + h[i:]
         open(f, 'w', encoding='utf-8').write(h)
     print(f'en_build: {tot} testi tradotti in {len(det)} province, {man} ancora da tradurre; interfaccia {len(ui)} testi lunghi; {njs}')
 
@@ -92,7 +97,8 @@ if(L!=="it"&&L!=="en"&&(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse/
 if(L!=="it"&&L!=="en"){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"it"];L="en";for(var i=0;i<ls.length;i++)if(/^it\\b/i.test(ls[i]||"")){L="it";break;}}
 window.ACH_LANG=L;
 if(L==="en"){d.lang="en";d.classList.add("en-wait");setTimeout(function(){d.classList.remove("en-wait");},1200);
-window.ACH_EN_MAN=__MAN__;var s=document.createElement("script");s.src="__JS__";s.async=true;document.head.appendChild(s);}
+window.ACH_EN_MAN=__MAN__;/* 15/12/2026 (Stefano «finisci l'inglese»): se il motore non si scarica si riprova dopo 2, 5, 15 e 30 s */
+var prova=function(n){var s=document.createElement("script");s.src="__JS__";s.async=true;s.onerror=function(){s.remove();if(n<4)setTimeout(function(){prova(n+1);},[2e3,5e3,15e3,3e4][n]);else d.classList.remove("en-wait");};document.head.appendChild(s);};prova(0);}
 function bottone(){if(document.getElementById("langbtn"))return;var b=document.createElement("button");b.id="langbtn";b.type="button";b.setAttribute("data-noen","");
 b.setAttribute("aria-label",L==="en"?"IT, versione italiana":"EN, English version");b.title=L==="en"?"Italiano":"English";
 b.innerHTML=L==="en"?"<span>IT</span>":"<span>EN</span>";
