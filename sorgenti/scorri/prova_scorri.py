@@ -173,6 +173,12 @@ async def main():
             await pr.evaluate("SCORRI.stato.vista='elenco';SCORRI.tutto()")
         # v17: le schede di regioni, province e zone (Stefano 3/12 18:09)
         aree = json.loads((QUI / "aree.json").read_text(encoding="utf-8")); aree.pop("_nota", None)
+        # 16/12/2026: «st:<area>» (cenni storici) e «fn:<area>» (fonti) non sono aree: si controllano a parte
+        storia = {k: v for k, v in aree.items() if k[:3] in ("st:", "fn:")}
+        aree = {k: v for k, v in aree.items() if k[:3] not in ("st:", "fn:")}
+        prova("aree: cenni storici solo per aree che esistono, ognuno con le sue fonti ufficiali",
+              all(k[3:] in aree for k in storia) and all(("fn:" + k[3:]) in storia and storia["fn:" + k[3:]] for k in storia if k.startswith("st:")),
+              str([k for k in storia if k[3:] not in aree]))
         ai = await pr.evaluate("""(cc)=>Object.fromEntries(cc.map(c=>[c,SCORRI.areaInfo(c)]))""", list(aree))
         vuote = [c for c, v in ai.items() if not v["desc"]]
         prova("aree: tutte le 169 con la descrizione", len(ai) == 169 and not vuote, str(vuote[:5]))

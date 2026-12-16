@@ -1,5 +1,5 @@
 {
-"_nota": "Descrizioni delle aree per le schede del prototipo Scorri (Stefano 3/12/2026 18:09). Testi originali di Ach, scritti dalla chat Places il 3/12/2026: bozze da rileggere prima di pubblicare. Chiavi: r:<regione>, v:<sigla provincia>, z:<zona>.",
+"_nota": "Descrizioni delle aree per le schede del prototipo Scorri (Stefano 3/12/2026 18:09). Testi originali di Ach, scritti dalla chat Places il 3/12/2026: bozze da rileggere prima di pubblicare. Chiavi: r:<regione>, v:<sigla provincia>, z:<zona>. 16/12/2026: «st:<area>» = cenni storici, «fn:<area>» = fonti ufficiali [titolo, link] (Stefano 13:46).",
 "r:abruzzo": "Montagne e mare a pochi chilometri: il Gran Sasso e la Majella, tre parchi nazionali e la costa dei trabocchi. Borghi di pietra arroccati, abbazie romaniche, castelli e i tratturi della transumanza.",
 "r:basilicata": "Terra di calanchi, montagne e due mari, lo Ionio e il Tirreno di Maratea. Matera con i Sassi è il cuore di una regione di borghi sospesi, castelli normanni e parchi come il Pollino.",
 "r:calabria": "Una lunga penisola fra Tirreno e Ionio, con l'Aspromonte, la Sila e il Pollino. Coste e borghi a picco sul mare, testimonianze della Magna Grecia, chiese bizantine e castelli.",
@@ -168,5 +168,9 @@
 "z:gallura": "Il nord-est della Sardegna: graniti, la Costa Smeralda, Tempio Pausania e l'arcipelago della Maddalena.",
 "z:tuscia": "Il Lazio settentrionale: Viterbo, le necropoli etrusche, Civita di Bagnoregio, i laghi di Bolsena e Vico.",
 "z:valdichiana": "Una valle fra Toscana e Umbria con Cortona, Montepulciano e borghi su colline affacciate sulla pianura.",
-"z:valle-del-po-mantovana": "La pianura lungo il Po a sud di Mantova: Sabbioneta, San Benedetto Po e i borghi gonzagheschi."
+"z:valle-del-po-mantovana": "La pianura lungo il Po a sud di Mantova: Sabbioneta, San Benedetto Po e i borghi gonzagheschi.",
+"st:z:tuscia": "Era la terra degli Etruschi: sul colle di San Pietro, a Tuscania, sorgeva l'antica città etrusca, e le necropoli di Tarquinia sono patrimonio UNESCO. Sul colle sorse poi la basilica romanica di San Pietro, saccheggiata nel 1495 dalle truppe francesi di Carlo VIII e ferita dal terremoto del 1971, poi restaurata. Nel Rinascimento le grandi famiglie lasciarono Villa Lante a Bagnaia, Palazzo Farnese a Caprarola e il Sacro Bosco di Bomarzo, il «Parco dei Mostri».",
+"fn:z:tuscia": [["italia.it, Viterbo", "https://www.italia.it/en/lazio/viterbo"], ["FAI, Basilica di San Pietro in Tuscania", "https://fondoambiente.it/luoghi/basilica-di-san-pietro-in-tuscania"]],
+"st:z:romagna": "Dopo la fine dell'Impero romano la Romagna restò a lungo bizantina e Ravenna ne fu il cuore, come raccontano i suoi mosaici. Nel tardo Medioevo i Malatesta dominarono tra Rimini e Cesena, che alla fine del Trecento visse il suo momento più alto fino alla Biblioteca Malatestiana; le rocche di Faenza e Forlì ricordano le altre signorie. Più indietro ancora, Sarsina diede i natali al commediografo latino Plauto.",
+"fn:z:romagna": [["Emilia-Romagna Turismo, la Romagna dei Bizantini e dei Longobardi", "https://emiliaromagnaturismo.it/en/itineraries/early-middle-ages-in-romagna-byzantines-lombards"], ["Emilia-Romagna Turismo, l'UNESCO in Romagna", "https://emiliaromagnaturismo.it/en/itineraries/discovering-the-unesco-of-romagna"], ["ENIT, Romagna terra della dolce vita", "https://www.enit.it/storage/202304/20230403164508_mappa-romagna-la-terra-della-dolce-vita.pdf"]]
 }

@@ -1714,13 +1714,16 @@ function apriArea(cod){var A=areaInfo(cod),F=document.getElementById("scheda");i
       '<div class="shtx"><span class="skick">'+esc(A.tipo)+(A.su?" · "+esc(A.su):"")+'</span><h2 id="s-title">'+esc(A.nome)+"</h2></div></div>"+
     '<div class="afatti">'+fatti.map(function(x){return "<div><b>"+x[0].toLocaleString("it-IT")+"</b><span>"+x[1]+"</span></div>"}).join("")+"</div>"+
     (A.desc?'<p class="lead">'+esc(A.desc)+"</p>":"")+
+    /* 16/12/2026 (Stefano: «schede con descrizioni e cenni storici anche per le zone come la Tuscia, la Romagna»):
+       i cenni storici scritti da Ach dalle fonti ufficiali, in aree.json alla chiave «st:<area>», fonti in «fn:<area>» */
+    (AREE["st:"+A.cod]?'<h3 class="atit">Cenni storici</h3><p class="lead">'+esc(AREE["st:"+A.cod])+"</p>":"")+
     '<div class="aazioni"><button class="apri1" data-av="elenco">'+icoT("☰")+" Vedi i "+A.ps.length.toLocaleString("it-IT")+' luoghi</button><button data-av="mappa">'+icoT("🗺️")+" Mappa</button>"+(A.t==="r"?'<a href="https://achplaces.com/regione/'+esc(A.k)+'/" target="_blank" rel="noopener">'+icoT("🔗")+" Pagina ↗</a>":"")+(A.t==="v"?'<a href="https://achdinners.com/provincia/'+esc(A.k.toLowerCase())+'/" target="_blank" rel="noopener">'+icoT("🍽️")+" Ristoranti ↗</a>":"")+"</div>"+
     '<h3 class="atit">Cosa c\'è</h3><div class="acats">'+FVM.filter(function(m){return cat[m.k]}).sort(function(a,b){return cat[b.k]-cat[a.k]}).map(function(m){return '<button data-acat="'+m.k+'" style="--cc:'+colCat(m.k)+'"><span class="tic" style="background:'+colCat(m.k)+'">'+ico(m.e)+"</span><b>"+esc(m.l)+"</b><small>"+cat[m.k]+"</small></button>"}).join("")+"</div>"+
     (ric.length?'<h3 class="atit">Riconoscimenti</h3><div class="aric">'+ric.map(function(x){return "<span>"+icoT(x[1])+" <b>"+x[0]+"</b> "+x[2]+"</span>"}).join("")+"</div>":"")+
     '<h3 class="atit">Da non perdere</h3><div class="atop">'+top.map(function(p){var f=fotoSrc(p.id);return '<button data-ap="'+esc(p.id)+'" style="background:'+(f?sfondoCol(fotoCol(p.id)||colCat(FVG(p)[0])):fondoGraf(50,colCat(FVG(p)[0]),p.id))+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'">':disegno(catDi(p),0,p.id))+"<b>"+esc(p.name)+"</b><small>"+esc(p.com)+"</small></button>"}).join("")+"</div>"+
     (prov.length>1?'<h3 class="atit">Province</h3><div class="acom">'+prov.map(function(x){return '<button data-area="v:'+esc(x[0])+'">'+esc(x[1].nome)+" <small>"+x[1].n+"</small></button>"}).join("")+"</div>":"")+
     '<h3 class="atit">Comuni con più luoghi</h3><div class="acom">'+comK.slice(0,14).map(function(s){var p=A.ps.find(function(x){return x.comSlug===s});return '<button data-acom="'+esc(s)+'">'+esc(p.com)+" <small>"+com[s]+"</small></button>"}).join("")+"</div>"+
-    '<p class="anota">Descrizione: testo originale di Ach\'s Places. Numeri: i luoghi della guida.</p>'+
+    '<p class="anota">Descrizione: testo originale di Ach\'s Places'+((AREE["fn:"+A.cod]||[]).length?", dalle fonti: "+AREE["fn:"+A.cod].map(function(f){return '<a href="'+esc(f[1])+'" target="_blank" rel="noopener">'+esc(f[0])+"</a>"}).join(" · "):"")+'. Numeri: i luoghi della guida.</p>'+
     '<button class="fondo-chiudi" data-chiudi>‹ Torna indietro</button></div>';
   F.hidden=false;F.querySelector(".fcorpo").scrollTop=0;
   F.onclick=function(e){if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;return}
