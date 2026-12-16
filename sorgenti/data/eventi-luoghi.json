@@ -1,5 +1,5 @@
 {
- "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale. 9/12/2026 (chat Places, i 130 luoghi di link-da-fare): lista vuota per gallerie commerciali, accademie, ambasciate, archivi, biblioteche e università senza visita libera, indirizzi e strade, nomi che non sono un luogo; parti di un luogo che ha già la scheda abbinate a quella (Biblioteca Nazionale → Palazzo Reale di Napoli, Casina di Raffaello → Villa Borghese, Palazzina dei Giardini → Palazzina Vigarani, Riviera Nazario Sauro → città vecchia di Gallipoli…). 10/12/2026 sera (chat Places, gli 82 di link-da-fare dopo le province nuove): 52 schede nuove da fonti ufficiali o abbinate a schede esistenti; lista vuota per spazi solo per eventi o affitto (Forte Trionfale, Palazzo Starita, Palazzo Graziani-Baglioni, Fiera di Cagliari), gallerie commerciali (JUS Museum, Artenetwork Orler), sale della Biennale (Palazzo Mora, SPARC*, Palazzetto Marcello), sedi di banche o uffici (Palazzo Taddeoli, Atrio della Provincia di Arezzo), biblioteche universitarie (Complesso degli Angeli), circoli (Casa di Dante), cinema e nomi che non sono un luogo. Casa Luzzati → Palazzo Ducale, che la ospita; Archivio di Stato di Roma → Sant'Ivo alla Sapienza, nel suo cortile; Villa Mussolini è a Riccione. Gagosian, Garage Inferno, Spazio Mecenate, EVOLUX, Officina degli Esordi: gallerie commerciali o spazi per eventi, lista vuota. 10/12/2026 notte: Palazzo Vassè = Palazzo Vassè Pallavicini (via San Felice 24), già in guida; Palazzo Scarciglia è una sala per feste a Minervino di Lecce, Palazzo delle Arti una galleria commerciale, la Madonna del Voltone un'edicola sacra: lista vuota.",
+ "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale. 9/12/2026 (chat Places, i 130 luoghi di link-da-fare): lista vuota per gallerie commerciali, accademie, ambasciate, archivi, biblioteche e università senza visita libera, indirizzi e strade, nomi che non sono un luogo; parti di un luogo che ha già la scheda abbinate a quella (Biblioteca Nazionale → Palazzo Reale di Napoli, Casina di Raffaello → Villa Borghese, Palazzina dei Giardini → Palazzina Vigarani, Riviera Nazario Sauro → città vecchia di Gallipoli…). 10/12/2026 sera (chat Places, gli 82 di link-da-fare dopo le province nuove): 52 schede nuove da fonti ufficiali o abbinate a schede esistenti; lista vuota per spazi solo per eventi o affitto (Forte Trionfale, Palazzo Starita, Palazzo Graziani-Baglioni, Fiera di Cagliari), gallerie commerciali (JUS Museum, Artenetwork Orler), sale della Biennale (Palazzo Mora, SPARC*, Palazzetto Marcello), sedi di banche o uffici (Palazzo Taddeoli, Atrio della Provincia di Arezzo), biblioteche universitarie (Complesso degli Angeli), circoli (Casa di Dante), cinema e nomi che non sono un luogo. Casa Luzzati → Palazzo Ducale, che la ospita; Archivio di Stato di Roma → Sant'Ivo alla Sapienza, nel suo cortile; Villa Mussolini è a Riccione. Gagosian, Garage Inferno, Spazio Mecenate, EVOLUX, Officina degli Esordi: gallerie commerciali o spazi per eventi, lista vuota. 10/12/2026 notte: Palazzo Vassè = Palazzo Vassè Pallavicini (via San Felice 24), già in guida; Palazzo Scarciglia è una sala per feste a Minervino di Lecce, Palazzo delle Arti una galleria commerciale, la Madonna del Voltone un'edicola sacra: lista vuota. 16/12/2026 (chat Places, i 410 di link-da-fare, Stefano «procedi subito e completa la guida»): 11 schede nuove da fonti ufficiali (Gypsotheca Canova a Possagno, Museo Diocesano e Palazzo Martinengo Cesaresco a Brescia, Casa Museo Zani a Cellatica, Teatro della Pergola, Memoriale della Shoah, Museo di Geografia di Padova, Museo dell'Ottocento di Pescara, Biblioteca Capitolare di Verona, Borgo Castello di Andora, Palazzo Boncompagni a Bologna); 50 luoghi abbinati alla scheda che li contiene o li ospita (Reggia di Monza → Villa Reale, Villa Caffarelli → Musei Capitolini, Highline → Galleria Vittorio Emanuele II, Torrione San Giovanni → Mura di Ferrara, Palazzi Lomellino e della Meridiana → Palazzi dei Rolli, Reggia di Portici scritta da Events sotto Napoli…); lista vuota per gallerie commerciali, studi, negozi, alberghi, banche, uffici, archivi e biblioteche di consultazione, sale e spazi solo per mostre o eventi, strade e nomi che non sono un luogo. Villa Bernasconi (Cernobbio) senza scheda: le fonti ufficiali lette non la descrivono, da rivalutare.",
  "Bologna|Palazzo d’Accursio": [
   "torre-orologio"
  ],
@@ -1094,5 +1094,539 @@
  ],
  "Modena|Teatro Comunale Luciano Pavarotti": [
   "modena-mo--teatro-comunale-pavarotti-freni"
+ ],
+ "Bologna|Boa Spazio Arte": [],
+ "Bologna|Cinquerosso Arte": [],
+ "Bologna|Dams Lab": [],
+ "Bologna|Galleria Fondantico - Palazzo Pepoli Bentivoglio": [],
+ "Bologna|Galleria Nebbam": [],
+ "Bologna|Garage Gallery": [],
+ "Bologna|Grabinski Point": [],
+ "Bologna|Neon": [],
+ "Bologna|P420": [],
+ "Bologna|Palazzo Belloni": [],
+ "Minerbio|Galleria Spazia": [],
+ "Agrigento|Centro pluridisciplinare d'arte e comunicazioni visive": [],
+ "Agrigento|Villa Aurea": [
+  "agrigento-ag--valle-dei-templi"
+ ],
+ "Racalmuto|Art Studio": [],
+ "Sambuca di Sicilia|Complesso monimentale di San Sebastiano": [],
+ "Sambuca di Sicilia|Nomad Art Collective": [],
+ "Siculiana|MeTe - Museo della Memoria e del Territorio": [],
+ "Alessandria|Ex Complesso Conventuale di San Francesco": [],
+ "Alessandria|Sale Storiche della Biblioteca Civica “Francesca Calvo” Alessandria": [],
+ "Fubine Monferrato|La Crescentina": [],
+ "Ancona|Magazzino Muse": [],
+ "Fabriano|Polo museale di Zona Conce": [],
+ "Castiglion Fiorentino|Saas – Sant’agostino Art Space": [],
+ "San Giovanni Valdarno|Cappella dei Pellegrini": [],
+ "San Giovanni Valdarno|circolo Arci Marzocco": [],
+ "Ascoli Piceno|Galleria D'arte Moderna Osvaldo Licini": [
+  "ascoli-piceno-ap--galleria-d-arte-contemporanea-osvaldo-li"
+ ],
+ "Ripatransone|Fiuto Art Space": [],
+ "Loazzolo|Borgo Isolabella Wine & Vermouth Relais": [],
+ "Bari|Misia Arte": [],
+ "Monopoli|piazza Vittorio Emanuele e le piazze del centro": [
+  "monopoli-ba--porto-e-centro-storico"
+ ],
+ "Barletta|Palazzo San Domenico": [],
+ "Benevento|Arcos - Museo di Arte Contemporanea del Sannio": [
+  "benevento-bn--arcos-sezione-egizia-del-museo-del-sanni"
+ ],
+ "Bergamo|Spazio Volta - Ex Chiesa di San Rocco": [],
+ "Pollone|Oratorio dei Santi Fabiano e Sebastiano": [],
+ "Bolzano|Ar/ge - Kunst Galleria Museo": [],
+ "Bolzano|Fondazione Antonio Dalle Nogare": [],
+ "Bolzano|Galleria Foto-forum": [],
+ "Ortisei|Galleria Doris Ghetta": [],
+ "Brescia|A Palazzo Gallery": [],
+ "Brescia|Cavallerizza - Centro della Fotografia Italiana": [],
+ "Brescia|Galleria Dell'incisione": [],
+ "Brescia|Galleria Gare82": [],
+ "Brescia|Galleria Massimo Minini": [],
+ "Brescia|Palazzo Martinengo di Villagana": [],
+ "Chiari|Galleria D'arte L'incontro": [],
+ "Cagliari|Fondazione di Sardegna": [],
+ "Campobasso|ARATRO": [],
+ "Campobasso|Sublime": [],
+ "Riardo|Thierry House": [],
+ "Aci Castello|fON Art Gallery – Fondazione OELLE Mediterraneo Antico ETS": [],
+ "Catania|Catanisity – Hub": [],
+ "Catania|Fondazione Brodbeck - Arte Contemporanea": [],
+ "Catania|Museo dei Saperi e delle Mirabilia Siciliane": [],
+ "Catanzaro|Spazio Well Lab": [],
+ "Guardiagrele|Furba": [],
+ "Como|Fondazione Antonio Ratti - Villa Sucota": [],
+ "Como|R/s Studio Project Como": [],
+ "Castrovillari|Teatro Vittoria Castrovillari": [],
+ "Spezzano Albanese|Palazzo Luci Spezzano Albanese": [],
+ "Cremona|Mangano Galleria D'arte": [],
+ "Cremona|San Carlo Cremona": [],
+ "Alba|Chiesa delle Maddalene": [],
+ "Caraglio|Caraglio e Saluzzo": [
+  "caraglio-cn--filatoio-rosso-museo-del-setificio-piemo"
+ ],
+ "Cuneo|Complesso Monumentale di San Francesco": [
+  "cuneo-cn--complesso-di-san-francesco-museo-civico"
+ ],
+ "Monforte d'Alba|Castello di Perno": [],
+ "Centuripe|Centro Culturale il Purgatorio": [],
+ "Ferrara|Jazz Club/Torrione San Giovanni": [
+  "ferrara-fe--mura-di-ferrara"
+ ],
+ "Ferrara|Sala Neo-estense": [],
+ "Ferrara|Via Terranuova 41": [],
+ "Firenze|Archivio di Stato di Firenze": [],
+ "Firenze|Biblioteca Marucelliana": [],
+ "Firenze|Biblioteca Riccardiana di Firenze": [
+  "firenze-fi--palazzo-medici-riccardi"
+ ],
+ "Firenze|Fondazione il Bisonte": [],
+ "Firenze|Frittelli - Arte Contemporanea": [],
+ "Firenze|Gabinetto Vieusseux": [],
+ "Firenze|Galleria d'arte La Fonderia": [],
+ "Firenze|Mudi - Museo Degli Innocenti": [
+  "firenze-fi--museo-degli-innocenti"
+ ],
+ "Firenze|Museo di Storia Naturale La Specola": [
+  "firenze-fi--museo-la-specola"
+ ],
+ "Firenze|Palazzo Castri 1874": [],
+ "Firenze|Rifugio Digitale": [],
+ "Firenze|Spazio Sassetti": [],
+ "Firenze|Srisa Gallery Of Contemporary Art": [],
+ "Firenze|Tornabuoni Arte - Sede Principale": [],
+ "Fucecchio|Fondazione Montanelli Bassi ETS": [
+  "fucecchio-fi--fondazione-montanelli-bassi-studi-di-ind"
+ ],
+ "Foggia|Contemporanea Galleria D'Arte": [],
+ "Foggia|Galleria della Fondazione dei Monti Uniti Foggia": [],
+ "Bertinoro|sala del Popolo": [],
+ "Forlimpopoli|Basilica di San Rufillo": [],
+ "Forlimpopoli|Sala Mostre “Mario Bertozzi” della Rocca di Forlimpopoli": [
+  "forlimpopoli-fc--rocca-albornoziana-e-museo-archeologico-"
+ ],
+ "Forlì|Fondazione Dino Zoli": [],
+ "Forlì|Galleria Manoni 2.0": [],
+ "Forlì|Palazzo dell'Associazione mutilati e invalidi di guerra": [],
+ "Forlì|corso Diaz": [],
+ "Genova|Casa del Mutilato": [],
+ "Genova|PRIMO PIANO di Palazzo Grillo": [],
+ "Genova|Palazzo Nicolosio Lomellino": [
+  "genova-ge--strada-nuova-e-i-palazzi-dei-rolli"
+ ],
+ "Genova|Palazzo della Meridiana": [
+  "genova-ge--strada-nuova-e-i-palazzi-dei-rolli"
+ ],
+ "Gorizia|The Circle": [],
+ "L'Aquila|Fondazione Giorgio de Marchis Bonanni d’Ocre": [],
+ "L'Aquila|Palazzo Ex OMNI": [],
+ "Sarzana|Cardelli & Fontana - Arte Contemporanea": [],
+ "Latina|Omni Art Open Gallery": [],
+ "Martignano|Parco Turistico Culturale Palmieri": [],
+ "Bellano|Museo Giancarlo Vitali": [],
+ "Livorno|Rerum": [],
+ "Lodi|Platea | Palazzo Galeano": [],
+ "Camaiore|Santa Maria della Stella": [],
+ "Lucca|Biblioteca Statale di Lucca": [],
+ "Lucca|Complesso di San Francesco": [],
+ "Lucca|Complesso di San Micheletto": [],
+ "Lucca|Fondazione Ragghianti e varie sedi del centro storico": [],
+ "Pietrasanta|Ex Marmi": [],
+ "Tolentino|Gruppo 21": [],
+ "Mantova|Sonnabend Collection Mantova": [],
+ "Matera|Fondazione Southeritage": [],
+ "Milano|10 Corso Como": [],
+ "Milano|51n4e": [],
+ "Milano|A Arte Invernizzi": [],
+ "Milano|Abc-arte One Of": [],
+ "Milano|Archivio di Stato - Palazzo del Senato": [],
+ "Milano|Assab One": [],
+ "Milano|Bagni Misteriosi del Teatro Franco Parenti": [],
+ "Milano|C+n Canepaneri": [],
+ "Milano|CASVA": [],
+ "Milano|Cadogan Gallery": [],
+ "Milano|Camilla Prini Gallery": [],
+ "Milano|Campus Bocconi": [],
+ "Milano|Candy Snake Gallery": [],
+ "Milano|Cfa": [],
+ "Milano|Chezplinio": [],
+ "Milano|Colombo's Gallery": [],
+ "Milano|C|e Contemporary": [],
+ "Milano|Factory NoLo": [],
+ "Milano|Federico Rui - Arte Contemporanea": [],
+ "Milano|Fondazione Pasquinelli": [],
+ "Milano|Fondazione studio museo Vico Magistretti": [],
+ "Milano|French Place": [],
+ "Milano|Galleria Antonia Jannone": [],
+ "Milano|Galleria Area/b": [],
+ "Milano|Galleria Christian Stein": [],
+ "Milano|Galleria Deambrogi": [],
+ "Milano|Galleria Doris Ghetta": [],
+ "Milano|Galleria Francesca Minini": [],
+ "Milano|Galleria Giovanni Bonelli": [],
+ "Milano|Galleria Lombardi Roma": [],
+ "Milano|Galleria Lorenzo Vatalaro": [],
+ "Milano|Galleria Paola Colombari": [],
+ "Milano|Galleria Rubin": [],
+ "Milano|Galleria Thaddaeus Ropac Milan": [],
+ "Milano|Glenda Cinquegrana Art Consulting": [],
+ "Milano|Highline Galleria Vittorio Emanuele": [
+  "milano-mi--galleria-vittorio-emanuele-ii"
+ ],
+ "Milano|Kaufmann Repetto": [],
+ "Milano|La Casa di Alice Temporary Gallery": [],
+ "Milano|Ma-ec Gallery": [],
+ "Milano|Manifiesto Blanco": [],
+ "Milano|Maroncelli District": [],
+ "Milano|Martina Simeti": [],
+ "Milano|Matta": [],
+ "Milano|Mazzoleni": [],
+ "Milano|Mimmo Scognamiglio Arte Contemporanea": [],
+ "Milano|Montrasio Arte": [],
+ "Milano|Oratorio della Passione": [
+  "milano-mi--basilica-di-sant-ambrogio"
+ ],
+ "Milano|Oxilia Gallery": [],
+ "Milano|Palazzo Moriggia | Museo del Risorgimento": [
+  "milano-mi--museo-del-risorgimento"
+ ],
+ "Milano|Paula Seegy Gallery": [],
+ "Milano|Plan X Art Gallery": [],
+ "Milano|Poleschi Fine Art": [],
+ "Milano|Progetto Arte Elm": [],
+ "Milano|Prometeo Gallery": [],
+ "Milano|Rossana Ciocca": [],
+ "Milano|Salamon Old Masters": [],
+ "Milano|Shazar Gallery - la Stanza Project Room": [],
+ "Milano|Spazio HUS": [],
+ "Milano|Spazio Leonardo": [],
+ "Milano|Stecca3": [],
+ "Milano|Still": [],
+ "Milano|Studio Legale Lca": [],
+ "Milano|Subplace": [],
+ "Milano|Tecno Milano Showroom": [],
+ "Milano|The Flat - Massimo Carasi": [],
+ "Milano|The Pool Nyc": [],
+ "Milano|Tube Culture Hall": [],
+ "Milano|Volvo Studio Milano": [],
+ "Novate Milanese|Casa Testori": [],
+ "San Donato Milanese|Cascina Roma": [],
+ "Carpi|Sala Ex Poste": [],
+ "Fiorano Modenese|Via Statale, 24B, Fiorano Modenese, MO, Italia": [],
+ "Modena|Acetaia Giusti": [],
+ "Modena|Fondazione Ago Modena Fabbriche Culturali": [],
+ "Modena|METRONOM": [],
+ "Modena|Via San Paolo, Modena, MO, Italia": [],
+ "Nonantola|Museo di Nonantola": [],
+ "Pavullo nel Frignano|Galleria D'arte Contemporanea - Palazzo Ducale": [
+  "pavullo-nel-frignano-mo--palazzo-ducale-e-parco"
+ ],
+ "Monza|Leo Galleries": [],
+ "Monza|Reggia di Monza": [
+  "monza-mb--villa-reale"
+ ],
+ "Seregno|Palazzo Landriani": [],
+ "Napoli|Alfonso Artiaco": [],
+ "Napoli|Archivio di Stato di Napoli": [],
+ "Napoli|Casa Morra": [],
+ "Napoli|Complesso monumentale Purgatorio ad Arco": [
+  "napoli-na--santa-maria-delle-anime-del-purgatorio-a"
+ ],
+ "Napoli|Dino Morra Gallery": [],
+ "Napoli|Edicola480": [],
+ "Napoli|Fondazione Made in Cloister": [],
+ "Napoli|Fondazione Paul Thorel": [],
+ "Napoli|Galleria Lia Rumma": [],
+ "Napoli|Gallerie D'italia - Ex Banco di Napoli": [
+  "napoli-na--gallerie-d-italia-napoli"
+ ],
+ "Napoli|Museo \"Diego Aragona Pignatelli Cortes\"": [
+  "napoli-na--museo-pignatelli-e-museo-delle-carrozze"
+ ],
+ "Napoli|Palazzo Degas": [],
+ "Napoli|Palazzo Serra di Cassano / Iisf - Istituto Italiano per Gli Studi Filosofici": [],
+ "Napoli|Reggia di Portici": [
+  "portici-na--reggia-di-portici"
+ ],
+ "Napoli|Soprintendenza Archivistica e Bibliografica della Campania": [],
+ "Napoli|Studio Trisorio": [],
+ "Sorrento|Santuario": [],
+ "Vico Equense|Complesso Monumentale Ss Trinita' e Paradiso": [],
+ "Arona|Museo Fanny Usellini": [],
+ "Borgomanero|Palazzo Tornielli": [],
+ "Fara Novarese|Sala Civica Rosa Portigliotti": [],
+ "Novara|Castello di Novara": [
+  "novara-no--castello-visconteo-sforzesco"
+ ],
+ "Nuoro|Museo della Ceramica di Nuoro": [],
+ "Casalserugo|Biblioteca Comunale Villa Ferri": [],
+ "Padova|21Art Padova - Palazzo Colonne": [],
+ "Padova|Gabriela Herma Art Studio": [],
+ "Padova|Galleria civica Cavour": [],
+ "Padova|Gallery IN Padova": [],
+ "Padova|Loggia della Gran Guardia": [
+  "padova-pd--piazza-dei-signori-e-torre-dell-orologio"
+ ],
+ "Padova|Maco Arte": [],
+ "Padova|Sala Ipogea del Museo Eremitani": [
+  "padova-pd--musei-civici-agli-eremitani"
+ ],
+ "Teolo|MAC Dino Formaggio, Palazzetto dei Vicari": [
+  "teolo-pd--museo-d-arte-contemporanea-dino-formaggi"
+ ],
+ "Castelbuono|Museo Civico di Castelbuono": [
+  "castelbuono-pa--castello-dei-ventimiglia-museo-civico-e-"
+ ],
+ "Palermo|Abaco Prime": [],
+ "Palermo|Casino delle Muse": [],
+ "Palermo|Centro Studi Luigi Giuliana del Real Teatro Santa Cecilia": [],
+ "Palermo|Francesco Pantaleone Artecontemporanea": [],
+ "Palermo|Officine Bellotti": [],
+ "Palermo|Riso - Museo D'arte Contemporanea della Sicilia": [
+  "palermo-pa--museo-riso-arte-moderna-e-contemporanea"
+ ],
+ "Palermo|Spazio Espositivo Experience": [],
+ "Parma|Associazione Remo Gaibazzi": [],
+ "Parma|Niccoli Arte Moderna": [],
+ "Parma|The Hub Cubo": [],
+ "Perugia|Accademia di Belle Arti Pietro Vannucci": [],
+ "Mondolfo|Complesso Monumentale di Sant’agostino": [
+  "mondolfo-pu--chiesa-monumentale-di-sant-agostino"
+ ],
+ "Urbino|Spazio espositivo al secondo piano di DATA – Orto dell’Abbondanza": [
+  "urbino-pu--borgo-mercatale-rampa-elicoidale-e-data"
+ ],
+ "Pescara|Clap Museum": [],
+ "Pescara|Maison des Arts": [],
+ "Piacenza|PalabancaEventi": [],
+ "Piacenza|Sede Associazione \"Amici dell'Arte\"": [],
+ "Pisa|GAMeC CentroArteModerna di Pisa": [],
+ "Montecatini-Terme|Mo.C.A. (Montecatini Terme Contemporary Art)": [],
+ "Pistoia|Me Vannucci Arte Contemporanea": [],
+ "Pistoia|Palazzo Buontalenti": [],
+ "Pistoia|Palazzo de’ Rossi": [],
+ "Pordenone|Museo Civico d'Arte di Palazzo Ricchier": [
+  "pordenone-pn--museo-civico-d-arte-palazzo-ricchieri"
+ ],
+ "Modica|Galleria Sacca": [],
+ "Bagnacavallo|Ecomuseo delle Erbe Palustri": [
+  "bagnacavallo-ra--ecomuseo-della-civilta-palustre"
+ ],
+ "Faenza|MIC - Museo Internazionale della Ceramica in Faenza": [
+  "faenza-ra--museo-internazionale-delle-ceramiche-mic"
+ ],
+ "Ravenna|Mostra diffusa": [],
+ "Reggio di Calabria|Archivio di Stato di Reggio Calabria": [],
+ "Reggio nell'Emilia|Spazioc21": [],
+ "Rimini|Corte della Biblioteca Gambalunga": [
+  "rimini-rn--biblioteca-gambalunga"
+ ],
+ "Verucchio|Pinacoteca di Verucchio": [],
+ "Monterotondo|Galleria Carlo Lucidi": [],
+ "Roma|AAIE Center for Contemporary Art": [],
+ "Roma|Ada Project": [],
+ "Roma|Aleph Rome Hotel": [],
+ "Roma|Amanita": [],
+ "Roma|Banca Generali Private": [],
+ "Roma|Biblioteca Nazionale Centrale di Roma": [
+  "roma-rm--spazi900-biblioteca-nazionale-centrale-d"
+ ],
+ "Roma|Casa Pasolini": [],
+ "Roma|Casa Vuota – Roma": [],
+ "Roma|Cinecittà World": [],
+ "Roma|Cinema del territorio nazionale": [],
+ "Roma|Direzione Generale Archeologia, Belle Arti e Paesaggio": [],
+ "Roma|Drugstore Museum e Circuito Necropoli Portuense": [
+  "roma-rm--drugstore-museum-e-circuito-della-necrop"
+ ],
+ "Roma|Eddart": [],
+ "Roma|Fondazione Volume!": [],
+ "Roma|Forof": [],
+ "Roma|Galleria Alessandra Bonomo": [],
+ "Roma|Galleria Gilda Lavia": [],
+ "Roma|Galleria L'attico - Fabio Sargentini": [],
+ "Roma|Galleria La Porta dell'Arte": [],
+ "Roma|Galleria Latina": [],
+ "Roma|Galleria Lombardi Project": [],
+ "Roma|Galleria Mr. Chance": [],
+ "Roma|Gallerie Nazionali di Arte Antica di Roma - Galleria Corsini": [
+  "roma-rm--gallerie-nazionali-di-arte-antica-palazz"
+ ],
+ "Roma|Gallery Morphè": [],
+ "Roma|IILA": [],
+ "Roma|Instituto Cervantes di Roma": [],
+ "Roma|Kou Gallery": [],
+ "Roma|Magazzino": [],
+ "Roma|Maja Arte Contemporanea": [],
+ "Roma|Medina Art Gallery": [],
+ "Roma|Millepiani coworking": [],
+ "Roma|Monitor": [],
+ "Roma|Monti 8": [],
+ "Roma|Museo delle Mura": [
+  "roma-rm--porta-san-sebastiano-e-museo-delle-mura"
+ ],
+ "Roma|Officine Nove": [],
+ "Roma|PROSA contemporanea": [],
+ "Roma|Palazzo Cipolla": [],
+ "Roma|Palazzo Firenze": [],
+ "Roma|Piazza Mincio": [
+  "roma-rm--quartiere-coppede"
+ ],
+ "Roma|Reception Rome": [],
+ "Roma|Richter Fine Art": [],
+ "Roma|Sant'andrea De Scaphis": [],
+ "Roma|Sic 12 Artstudio": [],
+ "Roma|Spazio Giallo Interiors": [],
+ "Roma|Spazio Supernova": [],
+ "Roma|Spazio in Situ": [],
+ "Roma|Studio Legale Fair Legals": [],
+ "Roma|Studio Sales": [],
+ "Roma|Studio campo boario": [],
+ "Roma|T293": [],
+ "Roma|Takeawaygallery": [],
+ "Roma|Tim Van Laere Gallery": [],
+ "Roma|Villa Caffarelli - Musei Capitolini": [
+  "roma-rm--musei-capitolini"
+ ],
+ "Roma|Z2o Galleria - Sara Zanin": [],
+ "Roma|Z2o Project": [],
+ "Angri|Associazione Culturale Controra": [],
+ "Atrani|Chiesa di Maria Santissima del Monte Carmelo Atrani": [],
+ "Baronissi|F.r.a.c.": [],
+ "Celle Ligure|Palmieri Contemporary": [],
+ "Siena|Palazzo delle Papesse": [],
+ "Carlentini|Complesso Gabriele Alicata": [],
+ "Martina Franca|1m2_Martina Franca": [],
+ "Taranto|Alhambra Rock Music Pub Taranto": [],
+ "Taranto|Auditorium TaTà": [],
+ "Taranto|Corte lo Jucco": [],
+ "Taranto|GATA": [],
+ "Taranto|Parati c/o Campagna Amica (Coldiretti)- via Umbria 147/A": [],
+ "Terni|Archivio di Stato di Terni Terni": [],
+ "Agliè|Castello di Aglie’": [
+  "aglie-to--castello-ducale-di-aglie"
+ ],
+ "Rivarolo Canavese|Villa Vallero": [],
+ "Torino|Almanac": [],
+ "Torino|Associazione Culturale Acribia": [],
+ "Torino|Casa Fiaf": [],
+ "Torino|Fondazione Videoinsight": [],
+ "Torino|Galleria Mazzoleni": [],
+ "Torino|Metroquadro": [],
+ "Torino|Ottofinestre": [],
+ "Torino|Palazzo Bricherasio": [],
+ "Torino|Palazzo della Promotrice delle Belle Arti": [],
+ "Torino|Seconda Soluzione Art Gallery": [],
+ "Torino|Seconda Soluzione Project": [],
+ "Torino|Spazio Musa": [],
+ "Gibellina|Belìce/EpiCentro della Memoria Viva": [],
+ "Trento|Studio D'arte Raffaelli": [],
+ "Castelfranco Veneto|Ca' Amata": [],
+ "Conegliano|Oltrearte Galleria Contemporanea": [],
+ "San Vendemiano|Municipio": [],
+ "Treviso|Casa Robegan": [],
+ "Vedelago|Civitas Vitae Vedelago-Residenza Mons. Crico": [],
+ "Villorba|21Art": [],
+ "Trieste|Econtemporary": [],
+ "Trieste|Magazzino delle Idee": [],
+ "Aquileia|Palazzo Meizlik": [],
+ "Udine|Agenzia Generali piazza Duomo": [],
+ "Udine|LoStudiolo": [],
+ "Udine|Make Spazio espositivo": [],
+ "Angera|Chiesa di Sant'Alessandro": [],
+ "Gallarate|Maga - Museo D'arte di Gallarate": [
+  "gallarate-va--ma-ga-museo-arte-gallarate"
+ ],
+ "Tradate|155 Tradate": [],
+ "Varese|Museo Baroffio": [
+  "varese-va--sacro-monte-di-varese"
+ ],
+ "Varese|Showcases Gallery": [],
+ "Varese|Villa Menafoglio Litta Panza": [
+  "varese-va--villa-e-collezione-panza"
+ ],
+ "Caorle|Centro Civico Bafile": [],
+ "Portogruaro|Museo archeologico nazionale Concordiese di Portogruaro": [
+  "portogruaro-ve--museo-nazionale-concordiese"
+ ],
+ "Venezia|10 & Zero One": [],
+ "Venezia|A Plus a Gallery": [],
+ "Venezia|Biblioteca dell’Accademia di Belle Arti": [],
+ "Venezia|Casa Yali": [],
+ "Venezia|Galleria 200C": [],
+ "Venezia|Galleria Michela Rizzo": [],
+ "Venezia|Galleria d’Arte Contini": [],
+ "Venezia|Kooch Gallery": [],
+ "Venezia|MUVEC – Casa delle Contemporaneità": [],
+ "Venezia|Marignana Arte": [],
+ "Venezia|Marignana Arte Project Room": [],
+ "Venezia|Marina Bastianello Gallery Venice": [],
+ "Venezia|Museo M9": [
+  "venezia-ve--m9-museo-del-900"
+ ],
+ "Venezia|Patricia Low Contemporary": [],
+ "Venezia|Scuola Piccola Zattere": [],
+ "Venezia|Spazio mostre al Magazzino 6": [],
+ "Venezia|Terzospazio": [],
+ "Domodossola|Domodossola – Vogogna": [],
+ "Domodossola|Musei Civici Gian Giacomo Galletti": [
+  "domodossola-vb--palazzo-san-francesco-musei-galletti"
+ ],
+ "Verona|Atelier Alice Voglino": [],
+ "Verona|Biblioteca Arturo Frinzi": [],
+ "Verona|Fondazione Centro Studi Campostrini": [],
+ "Verona|Galleria Dello Scudo": [],
+ "Verona|Peter Frey Gallery": [],
+ "Verona|Studio la Citta'": [],
+ "Bassano del Grappa|Fondazione The Bankets": [],
+ "Bassano del Grappa|Museo Civico di Bassano": [
+  "bassano-del-grappa-vi--museo-civico"
+ ],
+ "Bassano del Grappa|Museo Civico di Bassano del Grappa": [
+  "bassano-del-grappa-vi--museo-civico"
+ ],
+ "Thiene|Fondazione Sandra e Giancarlo Bonollo": [],
+ "Civita Castellana|Complesso MICE": [],
+ "Tuscania|Ex Chiesa Santa Croce": [],
+ "Bologna|Complesso del Baraccano": [],
+ "Bologna|Palazzo Boncompagni": [
+  "palazzo-boncompagni"
+ ],
+ "Brescia|Museo Diocesano Brescia": [
+  "brescia-bs--museo-diocesano-di-brescia"
+ ],
+ "Brescia|Palazzo Martinengo Brescia": [
+  "brescia-bs--palazzo-martinengo-cesaresco-novarino"
+ ],
+ "Cellatica|Fondazione Paolo e Carolina Zani Cellatica": [
+  "cellatica-bs--casa-museo-zani"
+ ],
+ "Cellatica|Sala Esposizioni Fondazione Paolo e Carolina Zani Cellatica": [
+  "cellatica-bs--casa-museo-zani"
+ ],
+ "Cernobbio|Villa Bernasconi": [],
+ "Firenze|Teatro della Pergola": [
+  "firenze-fi--teatro-della-pergola"
+ ],
+ "Milano|Memoriale della Shoah": [
+  "milano-mi--memoriale-della-shoah-binario-21"
+ ],
+ "Padova|Museo di Geografia": [
+  "padova-pd--museo-di-geografia"
+ ],
+ "Pescara|Museo dell’Ottocento": [
+  "pescara-pe--museo-dell-ottocento-fondazione-di-persi"
+ ],
+ "Andora|Castello dei Clavesana Andora": [
+  "andora-sv--borgo-castello-e-castello-dei-clavesana"
+ ],
+ "Possagno|Museo Gypsotheca Antonio Canova": [
+  "possagno-tv--museo-gypsotheca-antonio-canova"
+ ],
+ "Verona|Biblioteca Capitolare di Verona": [
+  "verona-vr--biblioteca-capitolare-e-museo-canonicale"
  ]
 }

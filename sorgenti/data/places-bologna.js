@@ -627,5 +627,15 @@ const PLACES = [
  address:"Via Castiglione 7, 40124 Bologna",price:"Da verificare",free:null,card:false,unesco:false,view:false,indoor:true,status:"closed",statusNote:"Chiuso per lavori di restauro: la Pinacoteca ne prevede la riapertura (pagina ufficiale riletta il 10/12/2026)",
  hours:"Chiuso per restauro",booking:"No",duration:"1 h",access:"Da verificare",
  official:"https://pinacotecabologna.cultura.gov.it/en/le-sedi/palazzo-pepoli-campogrande",
- sources:[["Pinacoteca Nazionale di Bologna, Palazzo Pepoli Campogrande", "https://pinacotecabologna.cultura.gov.it/en/le-sedi/palazzo-pepoli-campogrande", "uff"]]}
+ sources:[["Pinacoteca Nazionale di Bologna, Palazzo Pepoli Campogrande", "https://pinacotecabologna.cultura.gov.it/en/le-sedi/palazzo-pepoli-campogrande", "uff"]]},
+
+{id:"palazzo-boncompagni",name:"Palazzo Boncompagni",cat:"storia",sub:"Palazzi e ville",lat:44.49627,lng:11.344,
+ desc:"Uno dei più begli esempi del Rinascimento bolognese, voluto da Cristoforo Boncompagni: è la casa natale di papa Gregorio XIII, il papa della riforma del calendario, che vi abitò fino all'elezione nel 1572. Si visitano la Sala del Papa con gli affreschi, la loggia con il colonnato intarsiato, la corte con la magnolia e la scala elicoidale del Vignola; sul portale di via del Monte, datato 1545, il drago alato dello stemma papale.",
+ why:"La casa del papa che cambiò il calendario, con la scala del Vignola.",
+ address:"Via del Monte 8, 40126 Bologna",price:"€12 · €9 con Card Cultura Bologna",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
+ hours:"Orari sul sito ufficiale",booking:"Solo per le visite guidate",duration:"45 min",access:"Da verificare",
+ official:"https://palazzoboncompagni.it/",
+ sources:[["Bologna Welcome, Palazzo Boncompagni", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-boncompagni", "uff"],
+          ["Ministero della Cultura, visite guidate a Palazzo Boncompagni", "https://cultura.gov.it/evento/gep-2024-visite-guidate-e-spettacoli-nella-casa-di-papa-gregorio-xiii", "uff"],
+          ["Regione Emilia-Romagna, catalogo del patrimonio: Palazzo Boncompagni", "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/273288", "uff"]]}
 ];

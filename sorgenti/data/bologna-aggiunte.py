@@ -230,6 +230,17 @@ NUOVI = [
       mic="DBUnico.107793", status="closed",
       statusNote="Chiuso per lavori di restauro: la Pinacoteca ne prevede la riapertura (pagina ufficiale riletta il 10/12/2026)",
       hours="Chiuso per restauro", duration="1 h"),
+    # 16/12/2026 (chat Places, luoghi di Events senza scheda): Palazzo Boncompagni, punto dal catalogo del patrimonio
+    # della Regione Emilia-Romagna (scheda 273288).
+    L("palazzo-boncompagni", "Palazzo Boncompagni", "storia", "Palazzi e ville", (44.49627, 11.34400),
+      "Uno dei più begli esempi del Rinascimento bolognese, voluto da Cristoforo Boncompagni: è la casa natale di papa Gregorio XIII, il papa della riforma del calendario, che vi abitò fino all'elezione nel 1572. Si visitano la Sala del Papa con gli affreschi, la loggia con il colonnato intarsiato, la corte con la magnolia e la scala elicoidale del Vignola; sul portale di via del Monte, datato 1545, il drago alato dello stemma papale.",
+      "La casa del papa che cambiò il calendario, con la scala del Vignola.",
+      "Via del Monte 8, 40126 Bologna", "€12 · €9 con Card Cultura Bologna", False,
+      "https://palazzoboncompagni.it/",
+      [["Bologna Welcome, Palazzo Boncompagni", BW + "torri-edifici-storici/palazzo-boncompagni", "uff"],
+       ["Ministero della Cultura, visite guidate a Palazzo Boncompagni", "https://cultura.gov.it/evento/gep-2024-visite-guidate-e-spettacoli-nella-casa-di-papa-gregorio-xiii", "uff"],
+       ["Regione Emilia-Romagna, catalogo del patrimonio: Palazzo Boncompagni", "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/273288", "uff"]],
+      booking="Solo per le visite guidate", duration="45 min"),
 ]
 
 # MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)
