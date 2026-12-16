@@ -1723,7 +1723,8 @@ function apriArea(cod){var A=areaInfo(cod),F=document.getElementById("scheda");i
     '<h3 class="atit">Da non perdere</h3><div class="atop">'+top.map(function(p){var f=fotoSrc(p.id);return '<button data-ap="'+esc(p.id)+'" style="background:'+(f?sfondoCol(fotoCol(p.id)||colCat(FVG(p)[0])):fondoGraf(50,colCat(FVG(p)[0]),p.id))+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'">':disegno(catDi(p),0,p.id))+"<b>"+esc(p.name)+"</b><small>"+esc(p.com)+"</small></button>"}).join("")+"</div>"+
     (prov.length>1?'<h3 class="atit">Province</h3><div class="acom">'+prov.map(function(x){return '<button data-area="v:'+esc(x[0])+'">'+esc(x[1].nome)+" <small>"+x[1].n+"</small></button>"}).join("")+"</div>":"")+
     '<h3 class="atit">Comuni con più luoghi</h3><div class="acom">'+comK.slice(0,14).map(function(s){var p=A.ps.find(function(x){return x.comSlug===s});return '<button data-acom="'+esc(s)+'">'+esc(p.com)+" <small>"+com[s]+"</small></button>"}).join("")+"</div>"+
-    '<p class="anota">Descrizione: testo originale di Ach\'s Places'+((AREE["fn:"+A.cod]||[]).length?", dalle fonti: "+AREE["fn:"+A.cod].map(function(f){return '<a href="'+esc(f[1])+'" target="_blank" rel="noopener">'+esc(f[0])+"</a>"}).join(" · "):"")+'. Numeri: i luoghi della guida.</p>'+
+    '<p class="anota">Descrizione: testo originale di Ach\'s Places. Numeri: i luoghi della guida.</p>'+
+    ((AREE["fn:"+A.cod]||[]).length?'<p class="anota"><span>Fonti</span>: '+AREE["fn:"+A.cod].map(function(f){return '<a href="'+esc(f[1])+'" target="_blank" rel="noopener">'+esc(f[0])+"</a>"}).join(" · ")+"</p>":"")+
     '<button class="fondo-chiudi" data-chiudi>‹ Torna indietro</button></div>';
   F.hidden=false;F.querySelector(".fcorpo").scrollTop=0;
   F.onclick=function(e){if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;return}

@@ -107,7 +107,16 @@
   "‹ Torna alla guida": "‹ Back to the guide",
   "Sfoglia da qui": "Browse from here",
   "Sfoglia": "Browse",
-  "Sfoglia in su ↑": "Swipe up ↑"
+  "Sfoglia in su ↑": "Swipe up ↑",
+  "Cenni storici": "Historical notes",
+  "Descrizione: testo originale di Ach's Places. Numeri: i luoghi della guida.": "Description: original text by Ach's Places. Numbers: the places in the guide.",
+  "Fonti": "Sources",
+  "Cosa c'è": "What's there",
+  "Riconoscimenti": "Recognitions",
+  "Comuni con più luoghi": "Towns with the most places",
+  "Bandiere arancioni": "Orange Flags",
+  "Bandiera arancione": "Orange Flag",
+  "Borghi più belli": "Most beautiful villages"
  },
  "PAT": [
   [
@@ -181,6 +190,10 @@
   [
    "^› (.+)$",
    "› $1"
+  ],
+  [
+   "^Vedi i (\\d[\\d.]*) luoghi$",
+   "See the $1 places"
   ]
  ]
 }

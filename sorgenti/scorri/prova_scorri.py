@@ -179,6 +179,9 @@ async def main():
         prova("aree: cenni storici solo per aree che esistono, ognuno con le sue fonti ufficiali",
               all(k[3:] in aree for k in storia) and all(("fn:" + k[3:]) in storia and storia["fn:" + k[3:]] for k in storia if k.startswith("st:")),
               str([k for k in storia if k[3:] not in aree]))
+        en_aree = json.loads((QUI / "aree_en.json").read_text(encoding="utf-8"))
+        senza_en = [k for k in list(aree) + [k for k in storia if k.startswith("st:")] if not en_aree.get(k)]
+        prova("aree: ogni descrizione e ogni cenno storico ha l'inglese (aree_en.json)", not senza_en, str(senza_en[:5]))
         ai = await pr.evaluate("""(cc)=>Object.fromEntries(cc.map(c=>[c,SCORRI.areaInfo(c)]))""", list(aree))
         vuote = [c for c, v in ai.items() if not v["desc"]]
         prova("aree: tutte le 169 con la descrizione", len(ai) == 169 and not vuote, str(vuote[:5]))

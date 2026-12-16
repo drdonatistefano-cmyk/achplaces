@@ -167,6 +167,13 @@ def lingua(guida):
     # le frasi di Scorri e delle pagine Metodo/Fonti che il dizionario della guida non ha (sorgenti/scorri/scorri_en.json)
     piu = json.loads((QUI / "scorri_en.json").read_text(encoding="utf-8"))
     piu.pop("_nota", None)
+    # 16/12/2026 (Stefano 13:58 «deve essere tutto tradotto in inglese»): le descrizioni e i cenni storici di regioni,
+    # province e zone (aree.json) con il loro inglese (aree_en.json): il motore traduce il testo uguale
+    aree = json.loads((QUI / "aree.json").read_text(encoding="utf-8"))
+    en = json.loads((QUI / "aree_en.json").read_text(encoding="utf-8"))
+    for k, v in aree.items():
+        if isinstance(v, str) and k != "_nota" and en.get(k):
+            piu.setdefault("D", {})[v] = en[k]
     return "<script>window.ACH_EN_PIU=" + json.dumps(piu, ensure_ascii=False, separators=(",", ":")) + ";</script>\n" + s
 
 
