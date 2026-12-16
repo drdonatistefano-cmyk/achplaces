@@ -181,6 +181,7 @@ async def main():
               str([k for k in storia if k[3:] not in aree]))
         en_aree = json.loads((QUI / "aree_en.json").read_text(encoding="utf-8"))
         senza_en = [k for k in list(aree) + [k for k in storia if k.startswith("st:")] if not en_aree.get(k)]
+        senza_en += [k for k in storia if k.startswith("fn:") and len(en_aree.get(k) or []) != len(storia[k])]
         prova("aree: ogni descrizione e ogni cenno storico ha l'inglese (aree_en.json)", not senza_en, str(senza_en[:5]))
         ai = await pr.evaluate("""(cc)=>Object.fromEntries(cc.map(c=>[c,SCORRI.areaInfo(c)]))""", list(aree))
         vuote = [c for c, v in ai.items() if not v["desc"]]

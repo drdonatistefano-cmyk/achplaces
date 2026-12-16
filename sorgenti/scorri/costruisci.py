@@ -174,6 +174,9 @@ def lingua(guida):
     for k, v in aree.items():
         if isinstance(v, str) and k != "_nota" and en.get(k):
             piu.setdefault("D", {})[v] = en[k]
+        elif k.startswith("fn:") and isinstance(en.get(k), list):   # i titoli delle fonti
+            for (titolo, _), t_en in zip(v, en[k]):
+                piu.setdefault("D", {})[titolo] = t_en
     return "<script>window.ACH_EN_PIU=" + json.dumps(piu, ensure_ascii=False, separators=(",", ":")) + ";</script>\n" + s
 
 
