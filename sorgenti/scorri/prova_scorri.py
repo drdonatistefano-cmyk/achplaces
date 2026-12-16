@@ -185,7 +185,11 @@ async def main():
         prova("aree: ogni descrizione e ogni cenno storico ha l'inglese (aree_en.json)", not senza_en, str(senza_en[:5]))
         ai = await pr.evaluate("""(cc)=>Object.fromEntries(cc.map(c=>[c,SCORRI.areaInfo(c)]))""", list(aree))
         vuote = [c for c, v in ai.items() if not v["desc"]]
-        prova("aree: tutte le 169 con la descrizione", len(ai) == 169 and not vuote, str(vuote[:5]))
+        # 16/12/2026: le zone sono quelle dell'elenco comune alle guide (sorgenti/zone/zone-recipes.json, da guida_trasparente):
+        # ognuna deve avere la sua scheda; il numero non è più fisso (169 fino al 16/12, poi 175 con 6 zone nuove)
+        zid = {"z:" + z["id"] for z in json.loads((QUI.parent / "zone" / "zone-recipes.json").read_text(encoding="utf-8"))}
+        prova("aree: tutte con la descrizione, e una scheda per ogni zona dell'elenco comune", len(ai) == len(aree) >= 175 and not vuote
+              and zid == {k for k in aree if k.startswith("z:")}, str(vuote[:5]) + str(zid ^ {k for k in aree if k.startswith("z:")}))
         senza = [c for c, v in ai.items() if not v["n"]]
         print(f"  aree senza luoghi nella guida (non compaiono fra i riquadri): {senza}")
         tutta = await pr.evaluate("(SCORRI.cambiaZona('tutti'), SCORRI.lista().length)")   # 3/12: non più 17162 fisso (luoghi MiC aggiunti)

@@ -1,1055 +1,7155 @@
 [
-{
-"id": "garfagnana",
-"nome": "Garfagnana",
-"tipo": "Storico-geografica",
-"prov": [
-"LU"
-],
-"comuni": [
-[
-"Castelnuovo di Garfagnana",
-"LU"
-],
-[
-"Camporgiano",
-"LU"
-],
-[
-"Castiglione di Garfagnana",
-"LU"
-],
-[
-"Piazza al Serchio",
-"LU"
-]
-]
-},
-{
-"id": "lunigiana",
-"nome": "Lunigiana",
-"tipo": "Storico-geografica",
-"prov": [
-"MS",
-"SP"
-],
-"comuni": [
-[
-"Pontremoli",
-"MS"
-],
-[
-"Aulla",
-"MS"
-],
-[
-"Fivizzano",
-"MS"
-],
-[
-"Podenzana",
-"MS"
-],
-[
-"Villafranca in Lunigiana",
-"MS"
-]
-]
-},
-{
-"id": "brianza",
-"nome": "Brianza",
-"tipo": "Storico-geografica",
-"prov": [
-"MB",
-"CO",
-"LC"
-],
-"comuni": [
-[
-"Monza",
-"MB"
-],
-[
-"Seregno",
-"MB"
-],
-[
-"Cantù",
-"CO"
-],
-[
-"Merate",
-"LC"
-]
-]
-},
-{
-"id": "langhe",
-"nome": "Langhe",
-"tipo": "Vinicola",
-"prov": [
-"CN",
-"AT"
-],
-"comuni": [
-[
-"Alba",
-"CN"
-],
-[
-"Barolo",
-"CN"
-],
-[
-"La Morra",
-"CN"
-],
-[
-"Dogliani",
-"CN"
-]
-]
-},
-{
-"id": "roero",
-"nome": "Roero",
-"tipo": "Vinicola",
-"prov": [
-"CN"
-],
-"comuni": [
-[
-"Canale",
-"CN"
-],
-[
-"Bra",
-"CN"
-]
-]
-},
-{
-"id": "monferrato",
-"nome": "Monferrato",
-"tipo": "Vinicola",
-"prov": [
-"AT",
-"AL"
-],
-"comuni": [
-[
-"Casale Monferrato",
-"AL"
-],
-[
-"Nizza Monferrato",
-"AT"
-]
-]
-},
-{
-"id": "valtellina",
-"nome": "Valtellina",
-"tipo": "Geografica",
-"prov": [
-"SO"
-],
-"comuni": [
-[
-"Sondrio",
-"SO"
-],
-[
-"Teglio",
-"SO"
-],
-[
-"Tirano",
-"SO"
-],
-[
-"Bormio",
-"SO"
-]
-]
-},
-{
-"id": "franciacorta",
-"nome": "Franciacorta",
-"tipo": "Vinicola",
-"prov": [
-"BS"
-],
-"comuni": [
-[
-"Erbusco",
-"BS"
-]
-]
-},
-{
-"id": "lomellina",
-"nome": "Lomellina",
-"tipo": "Storico-geografica",
-"prov": [
-"PV"
-],
-"comuni": [
-[
-"Mortara",
-"PV"
-]
-]
-},
-{
-"id": "valpolicella",
-"nome": "Valpolicella",
-"tipo": "Vinicola",
-"prov": [
-"VR"
-],
-"comuni": [
-[
-"Negrar di Valpolicella",
-"VR"
-]
-]
-},
-{
-"id": "carnia",
-"nome": "Carnia",
-"tipo": "Storico-geografica",
-"prov": [
-"UD"
-],
-"comuni": [
-[
-"Tolmezzo",
-"UD"
-],
-[
-"Paluzza",
-"UD"
-]
-]
-},
-{
-"id": "romagna",
-"nome": "Romagna",
-"tipo": "Storico-geografica",
-"prov": [
-"FC",
-"RA",
-"RN",
-"BO"
-],
-"comuni": [
-[
-"Rimini",
-"RN"
-],
-[
-"Cesena",
-"FC"
-],
-[
-"Imola",
-"BO"
-]
-]
-},
-{
-"id": "golfo-paradiso",
-"nome": "Golfo Paradiso",
-"tipo": "Geografica",
-"prov": [
-"GE"
-],
-"comuni": [
-[
-"Recco",
-"GE"
-],
-[
-"Camogli",
-"GE"
-]
-]
-},
-{
-"id": "mugello",
-"nome": "Mugello",
-"tipo": "Storico-geografica",
-"prov": [
-"FI"
-],
-"comuni": [
-[
-"Borgo San Lorenzo",
-"FI"
-],
-[
-"Scarperia e San Piero",
-"FI"
-]
-]
-},
-{
-"id": "chianti",
-"nome": "Chianti",
-"tipo": "Vinicola",
-"prov": [
-"FI",
-"SI"
-],
-"comuni": [
-[
-"Greve in Chianti",
-"FI"
-],
-[
-"Castellina in Chianti",
-"SI"
-]
-]
-},
-{
-"id": "valdichiana",
-"nome": "Val di Chiana",
-"tipo": "Geografica",
-"prov": [
-"SI",
-"AR"
-],
-"comuni": [
-[
-"Montepulciano",
-"SI"
-],
-[
-"Cortona",
-"AR"
-]
-]
-},
-{
-"id": "val-d-orcia",
-"nome": "Val d'Orcia",
-"tipo": "Geografica",
-"prov": [
-"SI"
-],
-"comuni": [
-[
-"Pienza",
-"SI"
-]
-]
-},
-{
-"id": "maremma",
-"nome": "Maremma",
-"tipo": "Storico-geografica",
-"prov": [
-"GR",
-"LI"
-],
-"comuni": [
-[
-"Grosseto",
-"GR"
-],
-[
-"Pitigliano",
-"GR"
-],
-[
-"Massa Marittima",
-"GR"
-]
-]
-},
-{
-"id": "valnerina",
-"nome": "Valnerina",
-"tipo": "Geografica",
-"prov": [
-"PG",
-"TR"
-],
-"comuni": [
-[
-"Norcia",
-"PG"
-],
-[
-"Cascia",
-"PG"
-]
-]
-},
-{
-"id": "castelli-romani",
-"nome": "Castelli Romani",
-"tipo": "Storico-geografica",
-"prov": [
-"RM"
-],
-"comuni": [
-[
-"Ariccia",
-"RM"
-],
-[
-"Frascati",
-"RM"
-]
-]
-},
-{
-"id": "ciociaria",
-"nome": "Ciociaria",
-"tipo": "Storico-geografica",
-"prov": [
-"FR"
-],
-"comuni": [
-[
-"Alatri",
-"FR"
-]
-]
-},
-{
-"id": "gran-sasso",
-"nome": "Gran Sasso",
-"tipo": "Geografica",
-"prov": [
-"AQ",
-"TE",
-"PE"
-],
-"comuni": [
-[
-"Villa Celiera",
-"PE"
-],
-[
-"Castel del Monte",
-"AQ"
-]
-]
-},
-{
-"id": "alto-molise",
-"nome": "Alto Molise",
-"tipo": "Geografica",
-"prov": [
-"IS"
-],
-"comuni": [
-[
-"Capracotta",
-"IS"
-],
-[
-"Agnone",
-"IS"
-]
-]
-},
-{
-"id": "penisola-sorrentina",
-"nome": "Penisola Sorrentina",
-"tipo": "Geografica",
-"prov": [
-"NA"
-],
-"comuni": [
-[
-"Sorrento",
-"NA"
-],
-[
-"Massa Lubrense",
-"NA"
-]
-]
-},
-{
-"id": "cilento",
-"nome": "Cilento",
-"tipo": "Storico-geografica",
-"prov": [
-"SA"
-],
-"comuni": [
-[
-"Felitto",
-"SA"
-],
-[
-"Pollica",
-"SA"
-],
-[
-"Agropoli",
-"SA"
-]
-]
-},
-{
-"id": "irpinia",
-"nome": "Irpinia",
-"tipo": "Storico-geografica",
-"prov": [
-"AV"
-],
-"comuni": [
-[
-"Avellino",
-"AV"
-]
-]
-},
-{
-"id": "murge",
-"nome": "Murge",
-"tipo": "Geografica",
-"prov": [
-"BA",
-"BT",
-"TA"
-],
-"comuni": [
-[
-"Altamura",
-"BA"
-],
-[
-"Gravina in Puglia",
-"BA"
-]
-]
-},
-{
-"id": "salento",
-"nome": "Salento",
-"tipo": "Storico-geografica",
-"prov": [
-"LE",
-"BR",
-"TA"
-],
-"comuni": [
-[
-"Lecce",
-"LE"
-],
-[
-"Gallipoli",
-"LE"
-],
-[
-"Otranto",
-"LE"
-]
-]
-},
-{
-"id": "pollino",
-"nome": "Pollino",
-"tipo": "Geografica",
-"prov": [
-"PZ",
-"CS"
-],
-"comuni": [
-[
-"Senise",
-"PZ"
-]
-]
-},
-{
-"id": "sila",
-"nome": "Sila",
-"tipo": "Geografica",
-"prov": [
-"CS",
-"CZ",
-"KR"
-],
-"comuni": [
-[
-"Camigliatello Silano",
-"CS"
-]
-]
-},
-{
-"id": "altopiano-del-poro",
-"nome": "Altopiano del Poro",
-"tipo": "Geografica",
-"prov": [
-"VV"
-],
-"comuni": [
-[
-"Spilinga",
-"VV"
-],
-[
-"Tropea",
-"VV"
-]
-]
-},
-{
-"id": "etna",
-"nome": "Etna",
-"tipo": "Geografica",
-"prov": [
-"CT"
-],
-"comuni": [
-[
-"Bronte",
-"CT"
-],
-[
-"Zafferana Etnea",
-"CT"
-]
-]
-},
-{
-"id": "barbagia",
-"nome": "Barbagia",
-"tipo": "Storico-geografica",
-"prov": [
-"NU"
-],
-"comuni": [
-[
-"Fonni",
-"NU"
-],
-[
-"Orgosolo",
-"NU"
-]
-]
-},
-{
-"id": "ogliastra",
-"nome": "Ogliastra",
-"tipo": "Storico-geografica",
-"prov": [
-"NU"
-],
-"comuni": [
-[
-"Lanusei",
-"NU"
-],
-[
-"Tortolì",
-"NU"
-]
-]
-},
-{
-"id": "campidano",
-"nome": "Campidano",
-"tipo": "Geografica",
-"prov": [
-"SU",
-"CA"
-],
-"comuni": [
-[
-"Sanluri",
-"SU"
-],
-[
-"Villacidro",
-"SU"
-]
-]
-},
-{
-"id": "lario",
-"nome": "Lario",
-"tipo": "Geografica",
-"prov": [
-"CO",
-"LC"
-],
-"comuni": [
-[
-"Como",
-"CO"
-],
-[
-"Bellagio",
-"CO"
-],
-[
-"Lecco",
-"LC"
-]
-]
-},
-{
-"id": "alto-garda",
-"nome": "Alto Garda",
-"tipo": "Geografica",
-"prov": [
-"TN"
-],
-"comuni": [
-[
-"Riva del Garda",
-"TN"
-],
-[
-"Arco",
-"TN"
-]
-]
-},
-{
-"id": "costiera-amalfitana",
-"nome": "Costiera Amalfitana",
-"tipo": "Geografica",
-"prov": [
-"SA"
-],
-"comuni": [
-[
-"Amalfi",
-"SA"
-],
-[
-"Positano",
-"SA"
-],
-[
-"Minori",
-"SA"
-]
-]
-},
-{
-"id": "valle-d-itria",
-"nome": "Valle d'Itria",
-"tipo": "Geografica",
-"prov": [
-"BR",
-"BA",
-"TA"
-],
-"comuni": [
-[
-"Cisternino",
-"BR"
-],
-[
-"Locorotondo",
-"BA"
-],
-[
-"Martina Franca",
-"TA"
-]
-]
-},
-{
-"id": "gallura",
-"nome": "Gallura",
-"tipo": "Storico-geografica",
-"prov": [
-"SS"
-],
-"comuni": [
-[
-"Tempio Pausania",
-"SS"
-],
-[
-"Olbia",
-"SS"
-]
-]
-},
-{
-"id": "valle-del-po-mantovana",
-"nome": "Bassa mantovana",
-"tipo": "Geografica",
-"prov": [
-"MN"
-],
-"comuni": [
-[
-"Castel d'Ario",
-"MN"
-],
-[
-"Mantova",
-"MN"
-]
-]
-},
-{
-"id": "tuscia",
-"nome": "Tuscia",
-"tipo": "Storico-geografica",
-"prov": [
-"VT"
-],
-"comuni": [
-[
-"Viterbo",
-"VT"
-],
-[
-"Acquapendente",
-"VT"
-],
-[
-"Arlena di Castro",
-"VT"
-],
-[
-"Bagnoregio",
-"VT"
-],
-[
-"Barbarano Romano",
-"VT"
-],
-[
-"Bassano Romano",
-"VT"
-],
-[
-"Bassano in Teverina",
-"VT"
-],
-[
-"Blera",
-"VT"
-],
-[
-"Bolsena",
-"VT"
-],
-[
-"Bomarzo",
-"VT"
-],
-[
-"Calcata",
-"VT"
-],
-[
-"Canepina",
-"VT"
-],
-[
-"Canino",
-"VT"
-],
-[
-"Capodimonte",
-"VT"
-],
-[
-"Capranica",
-"VT"
-],
-[
-"Caprarola",
-"VT"
-],
-[
-"Carbognano",
-"VT"
-],
-[
-"Castel Sant'Elia",
-"VT"
-],
-[
-"Castiglione in Teverina",
-"VT"
-],
-[
-"Celleno",
-"VT"
-],
-[
-"Cellere",
-"VT"
-],
-[
-"Civita Castellana",
-"VT"
-],
-[
-"Civitella d'Agliano",
-"VT"
-],
-[
-"Corchiano",
-"VT"
-],
-[
-"Fabrica di Roma",
-"VT"
-],
-[
-"Faleria",
-"VT"
-],
-[
-"Farnese",
-"VT"
-],
-[
-"Gallese",
-"VT"
-],
-[
-"Gradoli",
-"VT"
-],
-[
-"Graffignano",
-"VT"
-],
-[
-"Grotte di Castro",
-"VT"
-],
-[
-"Ischia di Castro",
-"VT"
-],
-[
-"Latera",
-"VT"
-],
-[
-"Lubriano",
-"VT"
-],
-[
-"Marta",
-"VT"
-],
-[
-"Montalto di Castro",
-"VT"
-],
-[
-"Monte Romano",
-"VT"
-],
-[
-"Montefiascone",
-"VT"
-],
-[
-"Monterosi",
-"VT"
-],
-[
-"Nepi",
-"VT"
-],
-[
-"Onano",
-"VT"
-],
-[
-"Oriolo Romano",
-"VT"
-],
-[
-"Orte",
-"VT"
-],
-[
-"Piansano",
-"VT"
-],
-[
-"Proceno",
-"VT"
-],
-[
-"Ronciglione",
-"VT"
-],
-[
-"San Lorenzo Nuovo",
-"VT"
-],
-[
-"Soriano nel Cimino",
-"VT"
-],
-[
-"Sutri",
-"VT"
-],
-[
-"Tarquinia",
-"VT"
-],
-[
-"Tessennano",
-"VT"
-],
-[
-"Tuscania",
-"VT"
-],
-[
-"Valentano",
-"VT"
-],
-[
-"Vallerano",
-"VT"
-],
-[
-"Vasanello",
-"VT"
-],
-[
-"Vejano",
-"VT"
-],
-[
-"Vetralla",
-"VT"
-],
-[
-"Vignanello",
-"VT"
-],
-[
-"Villa San Giovanni in Tuscia",
-"VT"
-],
-[
-"Vitorchiano",
-"VT"
-]
-]
-}
+ {
+  "id": "garfagnana",
+  "nome": "Garfagnana",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "LU"
+  ],
+  "comuni": [
+   [
+    "Camporgiano",
+    "LU"
+   ],
+   [
+    "Careggine",
+    "LU"
+   ],
+   [
+    "Castelnuovo di Garfagnana",
+    "LU"
+   ],
+   [
+    "Castiglione di Garfagnana",
+    "LU"
+   ],
+   [
+    "Fabbriche di Vergemoli",
+    "LU"
+   ],
+   [
+    "Fosciandora",
+    "LU"
+   ],
+   [
+    "Gallicano",
+    "LU"
+   ],
+   [
+    "Minucciano",
+    "LU"
+   ],
+   [
+    "Molazzana",
+    "LU"
+   ],
+   [
+    "Piazza al Serchio",
+    "LU"
+   ],
+   [
+    "Pieve Fosciana",
+    "LU"
+   ],
+   [
+    "San Romano in Garfagnana",
+    "LU"
+   ],
+   [
+    "Sillano Giuncugnano",
+    "LU"
+   ],
+   [
+    "Vagli Sotto",
+    "LU"
+   ],
+   [
+    "Villa Collemandina",
+    "LU"
+   ]
+  ]
+ },
+ {
+  "id": "lunigiana",
+  "nome": "Lunigiana",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "MS",
+   "SP"
+  ],
+  "comuni": [
+   [
+    "Aulla",
+    "MS"
+   ],
+   [
+    "Bagnone",
+    "MS"
+   ],
+   [
+    "Casola in Lunigiana",
+    "MS"
+   ],
+   [
+    "Comano",
+    "MS"
+   ],
+   [
+    "Filattiera",
+    "MS"
+   ],
+   [
+    "Fivizzano",
+    "MS"
+   ],
+   [
+    "Fosdinovo",
+    "MS"
+   ],
+   [
+    "Licciana Nardi",
+    "MS"
+   ],
+   [
+    "Mulazzo",
+    "MS"
+   ],
+   [
+    "Podenzana",
+    "MS"
+   ],
+   [
+    "Pontremoli",
+    "MS"
+   ],
+   [
+    "Tresana",
+    "MS"
+   ],
+   [
+    "Villafranca in Lunigiana",
+    "MS"
+   ],
+   [
+    "Zeri",
+    "MS"
+   ],
+   [
+    "Ameglia",
+    "SP"
+   ],
+   [
+    "Arcola",
+    "SP"
+   ],
+   [
+    "Bolano",
+    "SP"
+   ],
+   [
+    "Castelnuovo Magra",
+    "SP"
+   ],
+   [
+    "Luni",
+    "SP"
+   ],
+   [
+    "Santo Stefano di Magra",
+    "SP"
+   ],
+   [
+    "Sarzana",
+    "SP"
+   ],
+   [
+    "Vezzano Ligure",
+    "SP"
+   ]
+  ]
+ },
+ {
+  "id": "brianza",
+  "nome": "Brianza",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "MB",
+   "CO",
+   "LC"
+  ],
+  "comuni": [
+   [
+    "Albavilla",
+    "CO"
+   ],
+   [
+    "Alzate Brianza",
+    "CO"
+   ],
+   [
+    "Anzano del Parco",
+    "CO"
+   ],
+   [
+    "Arosio",
+    "CO"
+   ],
+   [
+    "Brenna",
+    "CO"
+   ],
+   [
+    "Cabiate",
+    "CO"
+   ],
+   [
+    "Cantù",
+    "CO"
+   ],
+   [
+    "Carugo",
+    "CO"
+   ],
+   [
+    "Erba",
+    "CO"
+   ],
+   [
+    "Eupilio",
+    "CO"
+   ],
+   [
+    "Figino Serenza",
+    "CO"
+   ],
+   [
+    "Inverigo",
+    "CO"
+   ],
+   [
+    "Lambrugo",
+    "CO"
+   ],
+   [
+    "Lurago d'Erba",
+    "CO"
+   ],
+   [
+    "Mariano Comense",
+    "CO"
+   ],
+   [
+    "Merone",
+    "CO"
+   ],
+   [
+    "Monguzzo",
+    "CO"
+   ],
+   [
+    "Novedrate",
+    "CO"
+   ],
+   [
+    "Orsenigo",
+    "CO"
+   ],
+   [
+    "Pusiano",
+    "CO"
+   ],
+   [
+    "Annone di Brianza",
+    "LC"
+   ],
+   [
+    "Barzago",
+    "LC"
+   ],
+   [
+    "Barzanò",
+    "LC"
+   ],
+   [
+    "Bosisio Parini",
+    "LC"
+   ],
+   [
+    "Brivio",
+    "LC"
+   ],
+   [
+    "Bulciago",
+    "LC"
+   ],
+   [
+    "Calco",
+    "LC"
+   ],
+   [
+    "Casatenovo",
+    "LC"
+   ],
+   [
+    "Cassago Brianza",
+    "LC"
+   ],
+   [
+    "Castello di Brianza",
+    "LC"
+   ],
+   [
+    "Cernusco Lombardone",
+    "LC"
+   ],
+   [
+    "Colle Brianza",
+    "LC"
+   ],
+   [
+    "Costa Masnaga",
+    "LC"
+   ],
+   [
+    "Cremella",
+    "LC"
+   ],
+   [
+    "Dolzago",
+    "LC"
+   ],
+   [
+    "Ello",
+    "LC"
+   ],
+   [
+    "Garbagnate Monastero",
+    "LC"
+   ],
+   [
+    "Imbersago",
+    "LC"
+   ],
+   [
+    "La Valletta Brianza",
+    "LC"
+   ],
+   [
+    "Lomagna",
+    "LC"
+   ],
+   [
+    "Merate",
+    "LC"
+   ],
+   [
+    "Missaglia",
+    "LC"
+   ],
+   [
+    "Molteno",
+    "LC"
+   ],
+   [
+    "Montevecchia",
+    "LC"
+   ],
+   [
+    "Monticello Brianza",
+    "LC"
+   ],
+   [
+    "Nibionno",
+    "LC"
+   ],
+   [
+    "Oggiono",
+    "LC"
+   ],
+   [
+    "Olgiate Molgora",
+    "LC"
+   ],
+   [
+    "Osnago",
+    "LC"
+   ],
+   [
+    "Paderno d'Adda",
+    "LC"
+   ],
+   [
+    "Robbiate",
+    "LC"
+   ],
+   [
+    "Rogeno",
+    "LC"
+   ],
+   [
+    "Santa Maria Hoè",
+    "LC"
+   ],
+   [
+    "Sirtori",
+    "LC"
+   ],
+   [
+    "Verderio",
+    "LC"
+   ],
+   [
+    "Viganò",
+    "LC"
+   ],
+   [
+    "Agrate Brianza",
+    "MB"
+   ],
+   [
+    "Aicurzio",
+    "MB"
+   ],
+   [
+    "Albiate",
+    "MB"
+   ],
+   [
+    "Arcore",
+    "MB"
+   ],
+   [
+    "Barlassina",
+    "MB"
+   ],
+   [
+    "Bellusco",
+    "MB"
+   ],
+   [
+    "Bernareggio",
+    "MB"
+   ],
+   [
+    "Besana in Brianza",
+    "MB"
+   ],
+   [
+    "Biassono",
+    "MB"
+   ],
+   [
+    "Bovisio-Masciago",
+    "MB"
+   ],
+   [
+    "Briosco",
+    "MB"
+   ],
+   [
+    "Brugherio",
+    "MB"
+   ],
+   [
+    "Burago di Molgora",
+    "MB"
+   ],
+   [
+    "Busnago",
+    "MB"
+   ],
+   [
+    "Camparada",
+    "MB"
+   ],
+   [
+    "Caponago",
+    "MB"
+   ],
+   [
+    "Carate Brianza",
+    "MB"
+   ],
+   [
+    "Carnate",
+    "MB"
+   ],
+   [
+    "Cavenago di Brianza",
+    "MB"
+   ],
+   [
+    "Ceriano Laghetto",
+    "MB"
+   ],
+   [
+    "Cesano Maderno",
+    "MB"
+   ],
+   [
+    "Cogliate",
+    "MB"
+   ],
+   [
+    "Concorezzo",
+    "MB"
+   ],
+   [
+    "Cornate d'Adda",
+    "MB"
+   ],
+   [
+    "Correzzana",
+    "MB"
+   ],
+   [
+    "Desio",
+    "MB"
+   ],
+   [
+    "Giussano",
+    "MB"
+   ],
+   [
+    "Lazzate",
+    "MB"
+   ],
+   [
+    "Lentate sul Seveso",
+    "MB"
+   ],
+   [
+    "Lesmo",
+    "MB"
+   ],
+   [
+    "Limbiate",
+    "MB"
+   ],
+   [
+    "Lissone",
+    "MB"
+   ],
+   [
+    "Macherio",
+    "MB"
+   ],
+   [
+    "Meda",
+    "MB"
+   ],
+   [
+    "Mezzago",
+    "MB"
+   ],
+   [
+    "Misinto",
+    "MB"
+   ],
+   [
+    "Monza",
+    "MB"
+   ],
+   [
+    "Muggiò",
+    "MB"
+   ],
+   [
+    "Nova Milanese",
+    "MB"
+   ],
+   [
+    "Ornago",
+    "MB"
+   ],
+   [
+    "Renate",
+    "MB"
+   ],
+   [
+    "Roncello",
+    "MB"
+   ],
+   [
+    "Ronco Briantino",
+    "MB"
+   ],
+   [
+    "Seregno",
+    "MB"
+   ],
+   [
+    "Seveso",
+    "MB"
+   ],
+   [
+    "Sovico",
+    "MB"
+   ],
+   [
+    "Sulbiate",
+    "MB"
+   ],
+   [
+    "Triuggio",
+    "MB"
+   ],
+   [
+    "Usmate Velate",
+    "MB"
+   ],
+   [
+    "Varedo",
+    "MB"
+   ],
+   [
+    "Vedano al Lambro",
+    "MB"
+   ],
+   [
+    "Veduggio con Colzano",
+    "MB"
+   ],
+   [
+    "Verano Brianza",
+    "MB"
+   ],
+   [
+    "Villasanta",
+    "MB"
+   ],
+   [
+    "Vimercate",
+    "MB"
+   ]
+  ]
+ },
+ {
+  "id": "langhe",
+  "nome": "Langhe",
+  "tipo": "Vinicola",
+  "prov": [
+   "CN",
+   "AT"
+  ],
+  "comuni": [
+   [
+    "Bubbio",
+    "AT"
+   ],
+   [
+    "Cessole",
+    "AT"
+   ],
+   [
+    "Loazzolo",
+    "AT"
+   ],
+   [
+    "Mombaldone",
+    "AT"
+   ],
+   [
+    "Monastero Bormida",
+    "AT"
+   ],
+   [
+    "Olmo Gentile",
+    "AT"
+   ],
+   [
+    "Roccaverano",
+    "AT"
+   ],
+   [
+    "San Giorgio Scarampi",
+    "AT"
+   ],
+   [
+    "Serole",
+    "AT"
+   ],
+   [
+    "Sessame",
+    "AT"
+   ],
+   [
+    "Vesime",
+    "AT"
+   ],
+   [
+    "Alba",
+    "CN"
+   ],
+   [
+    "Albaretto della Torre",
+    "CN"
+   ],
+   [
+    "Arguello",
+    "CN"
+   ],
+   [
+    "Barbaresco",
+    "CN"
+   ],
+   [
+    "Barolo",
+    "CN"
+   ],
+   [
+    "Bastia Mondovì",
+    "CN"
+   ],
+   [
+    "Belvedere Langhe",
+    "CN"
+   ],
+   [
+    "Benevello",
+    "CN"
+   ],
+   [
+    "Bergolo",
+    "CN"
+   ],
+   [
+    "Bonvicino",
+    "CN"
+   ],
+   [
+    "Borgomale",
+    "CN"
+   ],
+   [
+    "Bossolasco",
+    "CN"
+   ],
+   [
+    "Camerana",
+    "CN"
+   ],
+   [
+    "Castelletto Uzzone",
+    "CN"
+   ],
+   [
+    "Castiglione Falletto",
+    "CN"
+   ],
+   [
+    "Castiglione Tinella",
+    "CN"
+   ],
+   [
+    "Castino",
+    "CN"
+   ],
+   [
+    "Cigliè",
+    "CN"
+   ],
+   [
+    "Cissone",
+    "CN"
+   ],
+   [
+    "Clavesana",
+    "CN"
+   ],
+   [
+    "Cortemilia",
+    "CN"
+   ],
+   [
+    "Cossano Belbo",
+    "CN"
+   ],
+   [
+    "Cravanzana",
+    "CN"
+   ],
+   [
+    "Diano d'Alba",
+    "CN"
+   ],
+   [
+    "Dogliani",
+    "CN"
+   ],
+   [
+    "Farigliano",
+    "CN"
+   ],
+   [
+    "Feisoglio",
+    "CN"
+   ],
+   [
+    "Gorzegno",
+    "CN"
+   ],
+   [
+    "Gottasecca",
+    "CN"
+   ],
+   [
+    "Grinzane Cavour",
+    "CN"
+   ],
+   [
+    "Igliano",
+    "CN"
+   ],
+   [
+    "La Morra",
+    "CN"
+   ],
+   [
+    "Lequio Berria",
+    "CN"
+   ],
+   [
+    "Lequio Tanaro",
+    "CN"
+   ],
+   [
+    "Levice",
+    "CN"
+   ],
+   [
+    "Mango",
+    "CN"
+   ],
+   [
+    "Marsaglia",
+    "CN"
+   ],
+   [
+    "Mombarcaro",
+    "CN"
+   ],
+   [
+    "Monchiero",
+    "CN"
+   ],
+   [
+    "Monesiglio",
+    "CN"
+   ],
+   [
+    "Monforte d'Alba",
+    "CN"
+   ],
+   [
+    "Montelupo Albese",
+    "CN"
+   ],
+   [
+    "Murazzano",
+    "CN"
+   ],
+   [
+    "Neive",
+    "CN"
+   ],
+   [
+    "Neviglie",
+    "CN"
+   ],
+   [
+    "Niella Belbo",
+    "CN"
+   ],
+   [
+    "Novello",
+    "CN"
+   ],
+   [
+    "Perletto",
+    "CN"
+   ],
+   [
+    "Pezzolo Valle Uzzone",
+    "CN"
+   ],
+   [
+    "Prunetto",
+    "CN"
+   ],
+   [
+    "Rocchetta Belbo",
+    "CN"
+   ],
+   [
+    "Roddi",
+    "CN"
+   ],
+   [
+    "Roddino",
+    "CN"
+   ],
+   [
+    "Rodello",
+    "CN"
+   ],
+   [
+    "Saliceto",
+    "CN"
+   ],
+   [
+    "Santo Stefano Belbo",
+    "CN"
+   ],
+   [
+    "Serralunga d'Alba",
+    "CN"
+   ],
+   [
+    "Serravalle Langhe",
+    "CN"
+   ],
+   [
+    "Sinio",
+    "CN"
+   ],
+   [
+    "Somano",
+    "CN"
+   ],
+   [
+    "Torresina",
+    "CN"
+   ],
+   [
+    "Treiso",
+    "CN"
+   ],
+   [
+    "Trezzo Tinella",
+    "CN"
+   ],
+   [
+    "Verduno",
+    "CN"
+   ]
+  ]
+ },
+ {
+  "id": "roero",
+  "nome": "Roero",
+  "tipo": "Vinicola",
+  "prov": [
+   "CN"
+  ],
+  "comuni": [
+   [
+    "Cisterna d'Asti",
+    "AT"
+   ],
+   [
+    "Baldissero d'Alba",
+    "CN"
+   ],
+   [
+    "Bra",
+    "CN"
+   ],
+   [
+    "Canale",
+    "CN"
+   ],
+   [
+    "Castagnito",
+    "CN"
+   ],
+   [
+    "Castellinaldo d'Alba",
+    "CN"
+   ],
+   [
+    "Ceresole Alba",
+    "CN"
+   ],
+   [
+    "Corneliano d'Alba",
+    "CN"
+   ],
+   [
+    "Govone",
+    "CN"
+   ],
+   [
+    "Guarene",
+    "CN"
+   ],
+   [
+    "Magliano Alfieri",
+    "CN"
+   ],
+   [
+    "Montaldo Roero",
+    "CN"
+   ],
+   [
+    "Monteu Roero",
+    "CN"
+   ],
+   [
+    "Monticello d'Alba",
+    "CN"
+   ],
+   [
+    "Montà",
+    "CN"
+   ],
+   [
+    "Piobesi d'Alba",
+    "CN"
+   ],
+   [
+    "Pocapaglia",
+    "CN"
+   ],
+   [
+    "Priocca",
+    "CN"
+   ],
+   [
+    "Sanfrè",
+    "CN"
+   ],
+   [
+    "Santa Vittoria d'Alba",
+    "CN"
+   ],
+   [
+    "Santo Stefano Roero",
+    "CN"
+   ],
+   [
+    "Sommariva Perno",
+    "CN"
+   ],
+   [
+    "Sommariva del Bosco",
+    "CN"
+   ],
+   [
+    "Vezza d'Alba",
+    "CN"
+   ]
+  ]
+ },
+ {
+  "id": "monferrato",
+  "nome": "Monferrato",
+  "tipo": "Vinicola",
+  "prov": [
+   "AT",
+   "AL"
+  ],
+  "comuni": [
+   [
+    "Acqui Terme",
+    "AL"
+   ],
+   [
+    "Alfiano Natta",
+    "AL"
+   ],
+   [
+    "Alice Bel Colle",
+    "AL"
+   ],
+   [
+    "Altavilla Monferrato",
+    "AL"
+   ],
+   [
+    "Belforte Monferrato",
+    "AL"
+   ],
+   [
+    "Bistagno",
+    "AL"
+   ],
+   [
+    "Camagna Monferrato",
+    "AL"
+   ],
+   [
+    "Carpeneto",
+    "AL"
+   ],
+   [
+    "Cartosio",
+    "AL"
+   ],
+   [
+    "Casale Monferrato",
+    "AL"
+   ],
+   [
+    "Casaleggio Boiro",
+    "AL"
+   ],
+   [
+    "Cassine",
+    "AL"
+   ],
+   [
+    "Castelletto Merli",
+    "AL"
+   ],
+   [
+    "Castelletto d'Orba",
+    "AL"
+   ],
+   [
+    "Castelnuovo Bormida",
+    "AL"
+   ],
+   [
+    "Cavatore",
+    "AL"
+   ],
+   [
+    "Cella Monte",
+    "AL"
+   ],
+   [
+    "Cereseto",
+    "AL"
+   ],
+   [
+    "Cerrina Monferrato",
+    "AL"
+   ],
+   [
+    "Coniolo",
+    "AL"
+   ],
+   [
+    "Conzano",
+    "AL"
+   ],
+   [
+    "Cremolino",
+    "AL"
+   ],
+   [
+    "Denice",
+    "AL"
+   ],
+   [
+    "Frassinello Monferrato",
+    "AL"
+   ],
+   [
+    "Fubine Monferrato",
+    "AL"
+   ],
+   [
+    "Gabiano",
+    "AL"
+   ],
+   [
+    "Giarole",
+    "AL"
+   ],
+   [
+    "Grognardo",
+    "AL"
+   ],
+   [
+    "Lerma",
+    "AL"
+   ],
+   [
+    "Lu e Cuccaro Monferrato",
+    "AL"
+   ],
+   [
+    "Malvicino",
+    "AL"
+   ],
+   [
+    "Melazzo",
+    "AL"
+   ],
+   [
+    "Merana",
+    "AL"
+   ],
+   [
+    "Mirabello Monferrato",
+    "AL"
+   ],
+   [
+    "Molare",
+    "AL"
+   ],
+   [
+    "Mombello Monferrato",
+    "AL"
+   ],
+   [
+    "Moncestino",
+    "AL"
+   ],
+   [
+    "Montaldo Bormida",
+    "AL"
+   ],
+   [
+    "Montechiaro d'Acqui",
+    "AL"
+   ],
+   [
+    "Morbello",
+    "AL"
+   ],
+   [
+    "Morsasco",
+    "AL"
+   ],
+   [
+    "Murisengo",
+    "AL"
+   ],
+   [
+    "Occimiano",
+    "AL"
+   ],
+   [
+    "Odalengo Grande",
+    "AL"
+   ],
+   [
+    "Odalengo Piccolo",
+    "AL"
+   ],
+   [
+    "Olivola",
+    "AL"
+   ],
+   [
+    "Orsara Bormida",
+    "AL"
+   ],
+   [
+    "Ottiglio",
+    "AL"
+   ],
+   [
+    "Ovada",
+    "AL"
+   ],
+   [
+    "Ozzano Monferrato",
+    "AL"
+   ],
+   [
+    "Pareto",
+    "AL"
+   ],
+   [
+    "Pontestura",
+    "AL"
+   ],
+   [
+    "Ponti",
+    "AL"
+   ],
+   [
+    "Ponzano Monferrato",
+    "AL"
+   ],
+   [
+    "Ponzone",
+    "AL"
+   ],
+   [
+    "Prasco",
+    "AL"
+   ],
+   [
+    "Quargnento",
+    "AL"
+   ],
+   [
+    "Ricaldone",
+    "AL"
+   ],
+   [
+    "Rivalta Bormida",
+    "AL"
+   ],
+   [
+    "Rocca Grimalda",
+    "AL"
+   ],
+   [
+    "Rosignano Monferrato",
+    "AL"
+   ],
+   [
+    "Sala Monferrato",
+    "AL"
+   ],
+   [
+    "San Giorgio Monferrato",
+    "AL"
+   ],
+   [
+    "Serralunga di Crea",
+    "AL"
+   ],
+   [
+    "Sezzadio",
+    "AL"
+   ],
+   [
+    "Silvano d'Orba",
+    "AL"
+   ],
+   [
+    "Spigno Monferrato",
+    "AL"
+   ],
+   [
+    "Strevi",
+    "AL"
+   ],
+   [
+    "Tagliolo Monferrato",
+    "AL"
+   ],
+   [
+    "Terruggia",
+    "AL"
+   ],
+   [
+    "Terzo",
+    "AL"
+   ],
+   [
+    "Treville",
+    "AL"
+   ],
+   [
+    "Trisobbio",
+    "AL"
+   ],
+   [
+    "Valmacca",
+    "AL"
+   ],
+   [
+    "Vignale Monferrato",
+    "AL"
+   ],
+   [
+    "Villadeati",
+    "AL"
+   ],
+   [
+    "Visone",
+    "AL"
+   ],
+   [
+    "Agliano Terme",
+    "AT"
+   ],
+   [
+    "Albugnano",
+    "AT"
+   ],
+   [
+    "Antignano",
+    "AT"
+   ],
+   [
+    "Aramengo",
+    "AT"
+   ],
+   [
+    "Asti",
+    "AT"
+   ],
+   [
+    "Azzano d'Asti",
+    "AT"
+   ],
+   [
+    "Baldichieri d'Asti",
+    "AT"
+   ],
+   [
+    "Belveglio",
+    "AT"
+   ],
+   [
+    "Berzano di San Pietro",
+    "AT"
+   ],
+   [
+    "Bruno",
+    "AT"
+   ],
+   [
+    "Buttigliera d'Asti",
+    "AT"
+   ],
+   [
+    "Calamandrana",
+    "AT"
+   ],
+   [
+    "Calliano",
+    "AT"
+   ],
+   [
+    "Calosso",
+    "AT"
+   ],
+   [
+    "Camerano Casasco",
+    "AT"
+   ],
+   [
+    "Canelli",
+    "AT"
+   ],
+   [
+    "Cantarana",
+    "AT"
+   ],
+   [
+    "Capriglio",
+    "AT"
+   ],
+   [
+    "Casorzo",
+    "AT"
+   ],
+   [
+    "Cassinasco",
+    "AT"
+   ],
+   [
+    "Castagnole Monferrato",
+    "AT"
+   ],
+   [
+    "Castagnole delle Lanze",
+    "AT"
+   ],
+   [
+    "Castel Boglione",
+    "AT"
+   ],
+   [
+    "Castel Rocchero",
+    "AT"
+   ],
+   [
+    "Castell'Alfero",
+    "AT"
+   ],
+   [
+    "Castellero",
+    "AT"
+   ],
+   [
+    "Castelletto Molina",
+    "AT"
+   ],
+   [
+    "Castello di Annone",
+    "AT"
+   ],
+   [
+    "Castelnuovo Belbo",
+    "AT"
+   ],
+   [
+    "Castelnuovo Calcea",
+    "AT"
+   ],
+   [
+    "Castelnuovo Don Bosco",
+    "AT"
+   ],
+   [
+    "Cellarengo",
+    "AT"
+   ],
+   [
+    "Celle Enomondo",
+    "AT"
+   ],
+   [
+    "Cerreto d'Asti",
+    "AT"
+   ],
+   [
+    "Cerro Tanaro",
+    "AT"
+   ],
+   [
+    "Chiusano d'Asti",
+    "AT"
+   ],
+   [
+    "Cinaglio",
+    "AT"
+   ],
+   [
+    "Cisterna d'Asti",
+    "AT"
+   ],
+   [
+    "Coazzolo",
+    "AT"
+   ],
+   [
+    "Cocconato",
+    "AT"
+   ],
+   [
+    "Corsione",
+    "AT"
+   ],
+   [
+    "Cortandone",
+    "AT"
+   ],
+   [
+    "Cortanze",
+    "AT"
+   ],
+   [
+    "Cortazzone",
+    "AT"
+   ],
+   [
+    "Cortiglione",
+    "AT"
+   ],
+   [
+    "Cossombrato",
+    "AT"
+   ],
+   [
+    "Costigliole d'Asti",
+    "AT"
+   ],
+   [
+    "Cunico",
+    "AT"
+   ],
+   [
+    "Dusino San Michele",
+    "AT"
+   ],
+   [
+    "Ferrere",
+    "AT"
+   ],
+   [
+    "Fontanile",
+    "AT"
+   ],
+   [
+    "Frinco",
+    "AT"
+   ],
+   [
+    "Grana",
+    "AT"
+   ],
+   [
+    "Grazzano Badoglio",
+    "AT"
+   ],
+   [
+    "Incisa Scapaccino",
+    "AT"
+   ],
+   [
+    "Isola d'Asti",
+    "AT"
+   ],
+   [
+    "Maranzana",
+    "AT"
+   ],
+   [
+    "Maretto",
+    "AT"
+   ],
+   [
+    "Moasca",
+    "AT"
+   ],
+   [
+    "Mombaruzzo",
+    "AT"
+   ],
+   [
+    "Mombercelli",
+    "AT"
+   ],
+   [
+    "Monale",
+    "AT"
+   ],
+   [
+    "Moncalvo",
+    "AT"
+   ],
+   [
+    "Moncucco Torinese",
+    "AT"
+   ],
+   [
+    "Mongardino",
+    "AT"
+   ],
+   [
+    "Montabone",
+    "AT"
+   ],
+   [
+    "Montafia",
+    "AT"
+   ],
+   [
+    "Montaldo Scarampi",
+    "AT"
+   ],
+   [
+    "Montechiaro d'Asti",
+    "AT"
+   ],
+   [
+    "Montegrosso d'Asti",
+    "AT"
+   ],
+   [
+    "Montemagno",
+    "AT"
+   ],
+   [
+    "Montiglio Monferrato",
+    "AT"
+   ],
+   [
+    "Moransengo",
+    "AT"
+   ],
+   [
+    "Nizza Monferrato",
+    "AT"
+   ],
+   [
+    "Passerano Marmorito",
+    "AT"
+   ],
+   [
+    "Penango",
+    "AT"
+   ],
+   [
+    "Piea",
+    "AT"
+   ],
+   [
+    "Pino d'Asti",
+    "AT"
+   ],
+   [
+    "Piovà Massaia",
+    "AT"
+   ],
+   [
+    "Portacomaro",
+    "AT"
+   ],
+   [
+    "Quaranti",
+    "AT"
+   ],
+   [
+    "Refrancore",
+    "AT"
+   ],
+   [
+    "Revigliasco d'Asti",
+    "AT"
+   ],
+   [
+    "Roatto",
+    "AT"
+   ],
+   [
+    "Robella",
+    "AT"
+   ],
+   [
+    "Rocca d'Arazzo",
+    "AT"
+   ],
+   [
+    "Rocchetta Palafea",
+    "AT"
+   ],
+   [
+    "Rocchetta Tanaro",
+    "AT"
+   ],
+   [
+    "San Damiano d'Asti",
+    "AT"
+   ],
+   [
+    "San Martino Alfieri",
+    "AT"
+   ],
+   [
+    "San Marzano Oliveto",
+    "AT"
+   ],
+   [
+    "San Paolo Solbrito",
+    "AT"
+   ],
+   [
+    "Scurzolengo",
+    "AT"
+   ],
+   [
+    "Settime",
+    "AT"
+   ],
+   [
+    "Soglio",
+    "AT"
+   ],
+   [
+    "Tigliole",
+    "AT"
+   ],
+   [
+    "Tonco",
+    "AT"
+   ],
+   [
+    "Tonengo",
+    "AT"
+   ],
+   [
+    "Vaglio Serra",
+    "AT"
+   ],
+   [
+    "Valfenera",
+    "AT"
+   ],
+   [
+    "Viale",
+    "AT"
+   ],
+   [
+    "Viarigi",
+    "AT"
+   ],
+   [
+    "Vigliano d'Asti",
+    "AT"
+   ],
+   [
+    "Villa San Secondo",
+    "AT"
+   ],
+   [
+    "Villafranca d'Asti",
+    "AT"
+   ],
+   [
+    "Villanova d'Asti",
+    "AT"
+   ],
+   [
+    "Vinchio",
+    "AT"
+   ]
+  ]
+ },
+ {
+  "id": "valtellina",
+  "nome": "Valtellina",
+  "tipo": "Geografica",
+  "prov": [
+   "SO"
+  ],
+  "comuni": [
+   [
+    "Albaredo per San Marco",
+    "SO"
+   ],
+   [
+    "Albosaggia",
+    "SO"
+   ],
+   [
+    "Andalo Valtellino",
+    "SO"
+   ],
+   [
+    "Aprica",
+    "SO"
+   ],
+   [
+    "Ardenno",
+    "SO"
+   ],
+   [
+    "Bema",
+    "SO"
+   ],
+   [
+    "Berbenno di Valtellina",
+    "SO"
+   ],
+   [
+    "Bianzone",
+    "SO"
+   ],
+   [
+    "Bormio",
+    "SO"
+   ],
+   [
+    "Buglio in Monte",
+    "SO"
+   ],
+   [
+    "Caiolo",
+    "SO"
+   ],
+   [
+    "Caspoggio",
+    "SO"
+   ],
+   [
+    "Castello dell'Acqua",
+    "SO"
+   ],
+   [
+    "Castione Andevenno",
+    "SO"
+   ],
+   [
+    "Cedrasco",
+    "SO"
+   ],
+   [
+    "Cercino",
+    "SO"
+   ],
+   [
+    "Chiesa in Valmalenco",
+    "SO"
+   ],
+   [
+    "Chiuro",
+    "SO"
+   ],
+   [
+    "Cino",
+    "SO"
+   ],
+   [
+    "Civo",
+    "SO"
+   ],
+   [
+    "Colorina",
+    "SO"
+   ],
+   [
+    "Cosio Valtellino",
+    "SO"
+   ],
+   [
+    "Dazio",
+    "SO"
+   ],
+   [
+    "Delebio",
+    "SO"
+   ],
+   [
+    "Dubino",
+    "SO"
+   ],
+   [
+    "Faedo Valtellino",
+    "SO"
+   ],
+   [
+    "Forcola",
+    "SO"
+   ],
+   [
+    "Fusine",
+    "SO"
+   ],
+   [
+    "Gerola Alta",
+    "SO"
+   ],
+   [
+    "Grosio",
+    "SO"
+   ],
+   [
+    "Grosotto",
+    "SO"
+   ],
+   [
+    "Lanzada",
+    "SO"
+   ],
+   [
+    "Livigno",
+    "SO"
+   ],
+   [
+    "Lovero",
+    "SO"
+   ],
+   [
+    "Mantello",
+    "SO"
+   ],
+   [
+    "Mazzo di Valtellina",
+    "SO"
+   ],
+   [
+    "Mello",
+    "SO"
+   ],
+   [
+    "Montagna in Valtellina",
+    "SO"
+   ],
+   [
+    "Morbegno",
+    "SO"
+   ],
+   [
+    "Pedesina",
+    "SO"
+   ],
+   [
+    "Piantedo",
+    "SO"
+   ],
+   [
+    "Piateda",
+    "SO"
+   ],
+   [
+    "Poggiridenti",
+    "SO"
+   ],
+   [
+    "Ponte in Valtellina",
+    "SO"
+   ],
+   [
+    "Postalesio",
+    "SO"
+   ],
+   [
+    "Rasura",
+    "SO"
+   ],
+   [
+    "Rogolo",
+    "SO"
+   ],
+   [
+    "Sernio",
+    "SO"
+   ],
+   [
+    "Sondalo",
+    "SO"
+   ],
+   [
+    "Sondrio",
+    "SO"
+   ],
+   [
+    "Spriana",
+    "SO"
+   ],
+   [
+    "Talamona",
+    "SO"
+   ],
+   [
+    "Tartano",
+    "SO"
+   ],
+   [
+    "Teglio",
+    "SO"
+   ],
+   [
+    "Tirano",
+    "SO"
+   ],
+   [
+    "Torre di Santa Maria",
+    "SO"
+   ],
+   [
+    "Tovo di Sant'Agata",
+    "SO"
+   ],
+   [
+    "Traona",
+    "SO"
+   ],
+   [
+    "Tresivio",
+    "SO"
+   ],
+   [
+    "Val Masino",
+    "SO"
+   ],
+   [
+    "Valdidentro",
+    "SO"
+   ],
+   [
+    "Valdisotto",
+    "SO"
+   ],
+   [
+    "Valfurva",
+    "SO"
+   ],
+   [
+    "Vervio",
+    "SO"
+   ],
+   [
+    "Villa di Tirano",
+    "SO"
+   ]
+  ]
+ },
+ {
+  "id": "franciacorta",
+  "nome": "Franciacorta",
+  "tipo": "Vinicola",
+  "prov": [
+   "BS"
+  ],
+  "comuni": [
+   [
+    "Adro",
+    "BS"
+   ],
+   [
+    "Capriolo",
+    "BS"
+   ],
+   [
+    "Cazzago San Martino",
+    "BS"
+   ],
+   [
+    "Cellatica",
+    "BS"
+   ],
+   [
+    "Coccaglio",
+    "BS"
+   ],
+   [
+    "Cologne",
+    "BS"
+   ],
+   [
+    "Corte Franca",
+    "BS"
+   ],
+   [
+    "Erbusco",
+    "BS"
+   ],
+   [
+    "Gussago",
+    "BS"
+   ],
+   [
+    "Iseo",
+    "BS"
+   ],
+   [
+    "Monticelli Brusati",
+    "BS"
+   ],
+   [
+    "Ome",
+    "BS"
+   ],
+   [
+    "Paderno Franciacorta",
+    "BS"
+   ],
+   [
+    "Paratico",
+    "BS"
+   ],
+   [
+    "Passirano",
+    "BS"
+   ],
+   [
+    "Provaglio d'Iseo",
+    "BS"
+   ],
+   [
+    "Rodengo Saiano",
+    "BS"
+   ],
+   [
+    "Rovato",
+    "BS"
+   ]
+  ]
+ },
+ {
+  "id": "lomellina",
+  "nome": "Lomellina",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "PV"
+  ],
+  "comuni": [
+   [
+    "Alagna",
+    "PV"
+   ],
+   [
+    "Albonese",
+    "PV"
+   ],
+   [
+    "Borgo San Siro",
+    "PV"
+   ],
+   [
+    "Breme",
+    "PV"
+   ],
+   [
+    "Candia Lomellina",
+    "PV"
+   ],
+   [
+    "Cassolnovo",
+    "PV"
+   ],
+   [
+    "Castello d'Agogna",
+    "PV"
+   ],
+   [
+    "Castelnovetto",
+    "PV"
+   ],
+   [
+    "Ceretto Lomellina",
+    "PV"
+   ],
+   [
+    "Cergnago",
+    "PV"
+   ],
+   [
+    "Cilavegna",
+    "PV"
+   ],
+   [
+    "Confienza",
+    "PV"
+   ],
+   [
+    "Cozzo",
+    "PV"
+   ],
+   [
+    "Dorno",
+    "PV"
+   ],
+   [
+    "Ferrera Erbognone",
+    "PV"
+   ],
+   [
+    "Frascarolo",
+    "PV"
+   ],
+   [
+    "Galliavola",
+    "PV"
+   ],
+   [
+    "Gambarana",
+    "PV"
+   ],
+   [
+    "Gambolò",
+    "PV"
+   ],
+   [
+    "Garlasco",
+    "PV"
+   ],
+   [
+    "Gravellona Lomellina",
+    "PV"
+   ],
+   [
+    "Gropello Cairoli",
+    "PV"
+   ],
+   [
+    "Langosco",
+    "PV"
+   ],
+   [
+    "Lomello",
+    "PV"
+   ],
+   [
+    "Mede",
+    "PV"
+   ],
+   [
+    "Mezzana Bigli",
+    "PV"
+   ],
+   [
+    "Mortara",
+    "PV"
+   ],
+   [
+    "Nicorvo",
+    "PV"
+   ],
+   [
+    "Olevano di Lomellina",
+    "PV"
+   ],
+   [
+    "Ottobiano",
+    "PV"
+   ],
+   [
+    "Palestro",
+    "PV"
+   ],
+   [
+    "Parona",
+    "PV"
+   ],
+   [
+    "Pieve Albignola",
+    "PV"
+   ],
+   [
+    "Pieve del Cairo",
+    "PV"
+   ],
+   [
+    "Robbio",
+    "PV"
+   ],
+   [
+    "Rosasco",
+    "PV"
+   ],
+   [
+    "San Giorgio di Lomellina",
+    "PV"
+   ],
+   [
+    "Sannazzaro de' Burgondi",
+    "PV"
+   ],
+   [
+    "Sant'Angelo Lomellina",
+    "PV"
+   ],
+   [
+    "Sartirana Lomellina",
+    "PV"
+   ],
+   [
+    "Scaldasole",
+    "PV"
+   ],
+   [
+    "Semiana",
+    "PV"
+   ],
+   [
+    "Suardi",
+    "PV"
+   ],
+   [
+    "Torre Beretti e Castellaro",
+    "PV"
+   ],
+   [
+    "Tromello",
+    "PV"
+   ],
+   [
+    "Valeggio",
+    "PV"
+   ],
+   [
+    "Valle Lomellina",
+    "PV"
+   ],
+   [
+    "Velezzo Lomellina",
+    "PV"
+   ],
+   [
+    "Vigevano",
+    "PV"
+   ],
+   [
+    "Villa Biscossi",
+    "PV"
+   ],
+   [
+    "Zeme",
+    "PV"
+   ],
+   [
+    "Zinasco",
+    "PV"
+   ]
+  ]
+ },
+ {
+  "id": "valpolicella",
+  "nome": "Valpolicella",
+  "tipo": "Vinicola",
+  "prov": [
+   "VR"
+  ],
+  "comuni": [
+   [
+    "Fumane",
+    "VR"
+   ],
+   [
+    "Marano di Valpolicella",
+    "VR"
+   ],
+   [
+    "Negrar di Valpolicella",
+    "VR"
+   ],
+   [
+    "Pescantina",
+    "VR"
+   ],
+   [
+    "San Pietro in Cariano",
+    "VR"
+   ],
+   [
+    "Sant'Ambrogio di Valpolicella",
+    "VR"
+   ],
+   [
+    "Sant'Anna d'Alfaedo",
+    "VR"
+   ]
+  ]
+ },
+ {
+  "id": "carnia",
+  "nome": "Carnia",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "UD"
+  ],
+  "comuni": [
+   [
+    "Amaro",
+    "UD"
+   ],
+   [
+    "Ampezzo",
+    "UD"
+   ],
+   [
+    "Arta Terme",
+    "UD"
+   ],
+   [
+    "Cavazzo Carnico",
+    "UD"
+   ],
+   [
+    "Cercivento",
+    "UD"
+   ],
+   [
+    "Comeglians",
+    "UD"
+   ],
+   [
+    "Enemonzo",
+    "UD"
+   ],
+   [
+    "Forni Avoltri",
+    "UD"
+   ],
+   [
+    "Forni di Sopra",
+    "UD"
+   ],
+   [
+    "Forni di Sotto",
+    "UD"
+   ],
+   [
+    "Lauco",
+    "UD"
+   ],
+   [
+    "Ovaro",
+    "UD"
+   ],
+   [
+    "Paluzza",
+    "UD"
+   ],
+   [
+    "Paularo",
+    "UD"
+   ],
+   [
+    "Prato Carnico",
+    "UD"
+   ],
+   [
+    "Preone",
+    "UD"
+   ],
+   [
+    "Ravascletto",
+    "UD"
+   ],
+   [
+    "Raveo",
+    "UD"
+   ],
+   [
+    "Rigolato",
+    "UD"
+   ],
+   [
+    "Sauris",
+    "UD"
+   ],
+   [
+    "Socchieve",
+    "UD"
+   ],
+   [
+    "Sutrio",
+    "UD"
+   ],
+   [
+    "Tolmezzo",
+    "UD"
+   ],
+   [
+    "Treppo Ligosullo",
+    "UD"
+   ],
+   [
+    "Verzegnis",
+    "UD"
+   ],
+   [
+    "Villa Santina",
+    "UD"
+   ],
+   [
+    "Zuglio",
+    "UD"
+   ]
+  ]
+ },
+ {
+  "id": "romagna",
+  "nome": "Romagna",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "FC",
+   "RA",
+   "RN",
+   "BO"
+  ],
+  "comuni": [
+   [
+    "Borgo Tossignano",
+    "BO"
+   ],
+   [
+    "Casalfiumanese",
+    "BO"
+   ],
+   [
+    "Castel Guelfo di Bologna",
+    "BO"
+   ],
+   [
+    "Castel del Rio",
+    "BO"
+   ],
+   [
+    "Dozza",
+    "BO"
+   ],
+   [
+    "Fontanelice",
+    "BO"
+   ],
+   [
+    "Imola",
+    "BO"
+   ],
+   [
+    "Mordano",
+    "BO"
+   ],
+   [
+    "Bagno di Romagna",
+    "FC"
+   ],
+   [
+    "Bertinoro",
+    "FC"
+   ],
+   [
+    "Borghi",
+    "FC"
+   ],
+   [
+    "Castrocaro Terme e Terra del Sole",
+    "FC"
+   ],
+   [
+    "Cesena",
+    "FC"
+   ],
+   [
+    "Cesenatico",
+    "FC"
+   ],
+   [
+    "Civitella di Romagna",
+    "FC"
+   ],
+   [
+    "Dovadola",
+    "FC"
+   ],
+   [
+    "Forlimpopoli",
+    "FC"
+   ],
+   [
+    "Forlì",
+    "FC"
+   ],
+   [
+    "Galeata",
+    "FC"
+   ],
+   [
+    "Gambettola",
+    "FC"
+   ],
+   [
+    "Gatteo",
+    "FC"
+   ],
+   [
+    "Longiano",
+    "FC"
+   ],
+   [
+    "Meldola",
+    "FC"
+   ],
+   [
+    "Mercato Saraceno",
+    "FC"
+   ],
+   [
+    "Modigliana",
+    "FC"
+   ],
+   [
+    "Montiano",
+    "FC"
+   ],
+   [
+    "Portico e San Benedetto",
+    "FC"
+   ],
+   [
+    "Predappio",
+    "FC"
+   ],
+   [
+    "Premilcuore",
+    "FC"
+   ],
+   [
+    "Rocca San Casciano",
+    "FC"
+   ],
+   [
+    "Roncofreddo",
+    "FC"
+   ],
+   [
+    "San Mauro Pascoli",
+    "FC"
+   ],
+   [
+    "Santa Sofia",
+    "FC"
+   ],
+   [
+    "Sarsina",
+    "FC"
+   ],
+   [
+    "Savignano sul Rubicone",
+    "FC"
+   ],
+   [
+    "Sogliano al Rubicone",
+    "FC"
+   ],
+   [
+    "Tredozio",
+    "FC"
+   ],
+   [
+    "Verghereto",
+    "FC"
+   ],
+   [
+    "Alfonsine",
+    "RA"
+   ],
+   [
+    "Bagnacavallo",
+    "RA"
+   ],
+   [
+    "Bagnara di Romagna",
+    "RA"
+   ],
+   [
+    "Brisighella",
+    "RA"
+   ],
+   [
+    "Casola Valsenio",
+    "RA"
+   ],
+   [
+    "Castel Bolognese",
+    "RA"
+   ],
+   [
+    "Cervia",
+    "RA"
+   ],
+   [
+    "Conselice",
+    "RA"
+   ],
+   [
+    "Cotignola",
+    "RA"
+   ],
+   [
+    "Faenza",
+    "RA"
+   ],
+   [
+    "Fusignano",
+    "RA"
+   ],
+   [
+    "Lugo",
+    "RA"
+   ],
+   [
+    "Massa Lombarda",
+    "RA"
+   ],
+   [
+    "Ravenna",
+    "RA"
+   ],
+   [
+    "Riolo Terme",
+    "RA"
+   ],
+   [
+    "Russi",
+    "RA"
+   ],
+   [
+    "Sant'Agata sul Santerno",
+    "RA"
+   ],
+   [
+    "Solarolo",
+    "RA"
+   ],
+   [
+    "Bellaria-Igea Marina",
+    "RN"
+   ],
+   [
+    "Casteldelci",
+    "RN"
+   ],
+   [
+    "Cattolica",
+    "RN"
+   ],
+   [
+    "Coriano",
+    "RN"
+   ],
+   [
+    "Gemmano",
+    "RN"
+   ],
+   [
+    "Maiolo",
+    "RN"
+   ],
+   [
+    "Misano Adriatico",
+    "RN"
+   ],
+   [
+    "Mondaino",
+    "RN"
+   ],
+   [
+    "Montefiore Conca",
+    "RN"
+   ],
+   [
+    "Montegridolfo",
+    "RN"
+   ],
+   [
+    "Montescudo-Monte Colombo",
+    "RN"
+   ],
+   [
+    "Morciano di Romagna",
+    "RN"
+   ],
+   [
+    "Novafeltria",
+    "RN"
+   ],
+   [
+    "Pennabilli",
+    "RN"
+   ],
+   [
+    "Poggio Torriana",
+    "RN"
+   ],
+   [
+    "Riccione",
+    "RN"
+   ],
+   [
+    "Rimini",
+    "RN"
+   ],
+   [
+    "Saludecio",
+    "RN"
+   ],
+   [
+    "San Clemente",
+    "RN"
+   ],
+   [
+    "San Giovanni in Marignano",
+    "RN"
+   ],
+   [
+    "San Leo",
+    "RN"
+   ],
+   [
+    "Sant'Agata Feltria",
+    "RN"
+   ],
+   [
+    "Santarcangelo di Romagna",
+    "RN"
+   ],
+   [
+    "Talamello",
+    "RN"
+   ],
+   [
+    "Verucchio",
+    "RN"
+   ]
+  ]
+ },
+ {
+  "id": "golfo-paradiso",
+  "nome": "Golfo Paradiso",
+  "tipo": "Geografica",
+  "prov": [
+   "GE"
+  ],
+  "comuni": [
+   [
+    "Avegno",
+    "GE"
+   ],
+   [
+    "Bogliasco",
+    "GE"
+   ],
+   [
+    "Camogli",
+    "GE"
+   ],
+   [
+    "Pieve Ligure",
+    "GE"
+   ],
+   [
+    "Recco",
+    "GE"
+   ],
+   [
+    "Sori",
+    "GE"
+   ],
+   [
+    "Uscio",
+    "GE"
+   ]
+  ]
+ },
+ {
+  "id": "mugello",
+  "nome": "Mugello",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "FI"
+  ],
+  "comuni": [
+   [
+    "Barberino di Mugello",
+    "FI"
+   ],
+   [
+    "Borgo San Lorenzo",
+    "FI"
+   ],
+   [
+    "Dicomano",
+    "FI"
+   ],
+   [
+    "Firenzuola",
+    "FI"
+   ],
+   [
+    "Marradi",
+    "FI"
+   ],
+   [
+    "Palazzuolo sul Senio",
+    "FI"
+   ],
+   [
+    "Scarperia e San Piero",
+    "FI"
+   ],
+   [
+    "Vicchio",
+    "FI"
+   ]
+  ]
+ },
+ {
+  "id": "chianti",
+  "nome": "Chianti",
+  "tipo": "Vinicola",
+  "prov": [
+   "FI",
+   "SI"
+  ],
+  "comuni": [
+   [
+    "Barberino Tavarnelle",
+    "FI"
+   ],
+   [
+    "Greve in Chianti",
+    "FI"
+   ],
+   [
+    "San Casciano in Val di Pesa",
+    "FI"
+   ],
+   [
+    "Castellina in Chianti",
+    "SI"
+   ],
+   [
+    "Castelnuovo Berardenga",
+    "SI"
+   ],
+   [
+    "Gaiole in Chianti",
+    "SI"
+   ],
+   [
+    "Poggibonsi",
+    "SI"
+   ],
+   [
+    "Radda in Chianti",
+    "SI"
+   ]
+  ]
+ },
+ {
+  "id": "valdichiana",
+  "nome": "Val di Chiana",
+  "tipo": "Geografica",
+  "prov": [
+   "SI",
+   "AR"
+  ],
+  "comuni": [
+   [
+    "Castiglion Fiorentino",
+    "AR"
+   ],
+   [
+    "Civitella in Val di Chiana",
+    "AR"
+   ],
+   [
+    "Cortona",
+    "AR"
+   ],
+   [
+    "Foiano della Chiana",
+    "AR"
+   ],
+   [
+    "Lucignano",
+    "AR"
+   ],
+   [
+    "Marciano della Chiana",
+    "AR"
+   ],
+   [
+    "Monte San Savino",
+    "AR"
+   ],
+   [
+    "Cetona",
+    "SI"
+   ],
+   [
+    "Chianciano Terme",
+    "SI"
+   ],
+   [
+    "Chiusi",
+    "SI"
+   ],
+   [
+    "Montepulciano",
+    "SI"
+   ],
+   [
+    "San Casciano dei Bagni",
+    "SI"
+   ],
+   [
+    "Sarteano",
+    "SI"
+   ],
+   [
+    "Sinalunga",
+    "SI"
+   ],
+   [
+    "Torrita di Siena",
+    "SI"
+   ],
+   [
+    "Trequanda",
+    "SI"
+   ]
+  ]
+ },
+ {
+  "id": "val-d-orcia",
+  "nome": "Val d'Orcia",
+  "tipo": "Geografica",
+  "prov": [
+   "SI"
+  ],
+  "comuni": [
+   [
+    "Castiglione d'Orcia",
+    "SI"
+   ],
+   [
+    "Montalcino",
+    "SI"
+   ],
+   [
+    "Pienza",
+    "SI"
+   ],
+   [
+    "Radicofani",
+    "SI"
+   ],
+   [
+    "San Quirico d'Orcia",
+    "SI"
+   ]
+  ]
+ },
+ {
+  "id": "maremma",
+  "nome": "Maremma",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "GR",
+   "LI"
+  ],
+  "comuni": [
+   [
+    "Arcidosso",
+    "GR"
+   ],
+   [
+    "Campagnatico",
+    "GR"
+   ],
+   [
+    "Capalbio",
+    "GR"
+   ],
+   [
+    "Castel del Piano",
+    "GR"
+   ],
+   [
+    "Castell'Azzara",
+    "GR"
+   ],
+   [
+    "Castiglione della Pescaia",
+    "GR"
+   ],
+   [
+    "Cinigiano",
+    "GR"
+   ],
+   [
+    "Civitella Paganico",
+    "GR"
+   ],
+   [
+    "Follonica",
+    "GR"
+   ],
+   [
+    "Gavorrano",
+    "GR"
+   ],
+   [
+    "Grosseto",
+    "GR"
+   ],
+   [
+    "Isola del Giglio",
+    "GR"
+   ],
+   [
+    "Magliano in Toscana",
+    "GR"
+   ],
+   [
+    "Manciano",
+    "GR"
+   ],
+   [
+    "Massa Marittima",
+    "GR"
+   ],
+   [
+    "Monte Argentario",
+    "GR"
+   ],
+   [
+    "Monterotondo Marittimo",
+    "GR"
+   ],
+   [
+    "Montieri",
+    "GR"
+   ],
+   [
+    "Orbetello",
+    "GR"
+   ],
+   [
+    "Pitigliano",
+    "GR"
+   ],
+   [
+    "Roccalbegna",
+    "GR"
+   ],
+   [
+    "Roccastrada",
+    "GR"
+   ],
+   [
+    "Santa Fiora",
+    "GR"
+   ],
+   [
+    "Scansano",
+    "GR"
+   ],
+   [
+    "Scarlino",
+    "GR"
+   ],
+   [
+    "Seggiano",
+    "GR"
+   ],
+   [
+    "Semproniano",
+    "GR"
+   ],
+   [
+    "Sorano",
+    "GR"
+   ],
+   [
+    "Bibbona",
+    "LI"
+   ],
+   [
+    "Campiglia Marittima",
+    "LI"
+   ],
+   [
+    "Castagneto Carducci",
+    "LI"
+   ],
+   [
+    "Cecina",
+    "LI"
+   ],
+   [
+    "Piombino",
+    "LI"
+   ],
+   [
+    "San Vincenzo",
+    "LI"
+   ],
+   [
+    "Sassetta",
+    "LI"
+   ],
+   [
+    "Suvereto",
+    "LI"
+   ]
+  ]
+ },
+ {
+  "id": "valnerina",
+  "nome": "Valnerina",
+  "tipo": "Geografica",
+  "prov": [
+   "PG",
+   "TR"
+  ],
+  "comuni": [
+   [
+    "Cascia",
+    "PG"
+   ],
+   [
+    "Cerreto di Spoleto",
+    "PG"
+   ],
+   [
+    "Monteleone di Spoleto",
+    "PG"
+   ],
+   [
+    "Norcia",
+    "PG"
+   ],
+   [
+    "Poggiodomo",
+    "PG"
+   ],
+   [
+    "Preci",
+    "PG"
+   ],
+   [
+    "Sant'Anatolia di Narco",
+    "PG"
+   ],
+   [
+    "Scheggino",
+    "PG"
+   ],
+   [
+    "Vallo di Nera",
+    "PG"
+   ],
+   [
+    "Arrone",
+    "TR"
+   ],
+   [
+    "Ferentillo",
+    "TR"
+   ],
+   [
+    "Montefranco",
+    "TR"
+   ],
+   [
+    "Polino",
+    "TR"
+   ]
+  ]
+ },
+ {
+  "id": "castelli-romani",
+  "nome": "Castelli Romani",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "RM"
+  ],
+  "comuni": [
+   [
+    "Albano Laziale",
+    "RM"
+   ],
+   [
+    "Ariccia",
+    "RM"
+   ],
+   [
+    "Castel Gandolfo",
+    "RM"
+   ],
+   [
+    "Colonna",
+    "RM"
+   ],
+   [
+    "Frascati",
+    "RM"
+   ],
+   [
+    "Genzano di Roma",
+    "RM"
+   ],
+   [
+    "Grottaferrata",
+    "RM"
+   ],
+   [
+    "Lanuvio",
+    "RM"
+   ],
+   [
+    "Lariano",
+    "RM"
+   ],
+   [
+    "Marino",
+    "RM"
+   ],
+   [
+    "Monte Compatri",
+    "RM"
+   ],
+   [
+    "Monte Porzio Catone",
+    "RM"
+   ],
+   [
+    "Nemi",
+    "RM"
+   ],
+   [
+    "Rocca Priora",
+    "RM"
+   ],
+   [
+    "Rocca di Papa",
+    "RM"
+   ],
+   [
+    "Velletri",
+    "RM"
+   ]
+  ]
+ },
+ {
+  "id": "ciociaria",
+  "nome": "Ciociaria",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "FR"
+  ],
+  "comuni": [
+   [
+    "Acquafondata",
+    "FR"
+   ],
+   [
+    "Acuto",
+    "FR"
+   ],
+   [
+    "Alatri",
+    "FR"
+   ],
+   [
+    "Alvito",
+    "FR"
+   ],
+   [
+    "Amaseno",
+    "FR"
+   ],
+   [
+    "Anagni",
+    "FR"
+   ],
+   [
+    "Aquino",
+    "FR"
+   ],
+   [
+    "Arce",
+    "FR"
+   ],
+   [
+    "Arnara",
+    "FR"
+   ],
+   [
+    "Arpino",
+    "FR"
+   ],
+   [
+    "Atina",
+    "FR"
+   ],
+   [
+    "Ausonia",
+    "FR"
+   ],
+   [
+    "Belmonte Castello",
+    "FR"
+   ],
+   [
+    "Boville Ernica",
+    "FR"
+   ],
+   [
+    "Broccostella",
+    "FR"
+   ],
+   [
+    "Campoli Appennino",
+    "FR"
+   ],
+   [
+    "Casalattico",
+    "FR"
+   ],
+   [
+    "Casalvieri",
+    "FR"
+   ],
+   [
+    "Cassino",
+    "FR"
+   ],
+   [
+    "Castelliri",
+    "FR"
+   ],
+   [
+    "Castelnuovo Parano",
+    "FR"
+   ],
+   [
+    "Castro dei Volsci",
+    "FR"
+   ],
+   [
+    "Castrocielo",
+    "FR"
+   ],
+   [
+    "Ceccano",
+    "FR"
+   ],
+   [
+    "Ceprano",
+    "FR"
+   ],
+   [
+    "Cervaro",
+    "FR"
+   ],
+   [
+    "Colfelice",
+    "FR"
+   ],
+   [
+    "Colle San Magno",
+    "FR"
+   ],
+   [
+    "Collepardo",
+    "FR"
+   ],
+   [
+    "Coreno Ausonio",
+    "FR"
+   ],
+   [
+    "Esperia",
+    "FR"
+   ],
+   [
+    "Falvaterra",
+    "FR"
+   ],
+   [
+    "Ferentino",
+    "FR"
+   ],
+   [
+    "Filettino",
+    "FR"
+   ],
+   [
+    "Fiuggi",
+    "FR"
+   ],
+   [
+    "Fontana Liri",
+    "FR"
+   ],
+   [
+    "Fontechiari",
+    "FR"
+   ],
+   [
+    "Frosinone",
+    "FR"
+   ],
+   [
+    "Fumone",
+    "FR"
+   ],
+   [
+    "Gallinaro",
+    "FR"
+   ],
+   [
+    "Giuliano di Roma",
+    "FR"
+   ],
+   [
+    "Guarcino",
+    "FR"
+   ],
+   [
+    "Isola del Liri",
+    "FR"
+   ],
+   [
+    "Monte San Giovanni Campano",
+    "FR"
+   ],
+   [
+    "Morolo",
+    "FR"
+   ],
+   [
+    "Paliano",
+    "FR"
+   ],
+   [
+    "Pastena",
+    "FR"
+   ],
+   [
+    "Patrica",
+    "FR"
+   ],
+   [
+    "Pescosolido",
+    "FR"
+   ],
+   [
+    "Picinisco",
+    "FR"
+   ],
+   [
+    "Pico",
+    "FR"
+   ],
+   [
+    "Piedimonte San Germano",
+    "FR"
+   ],
+   [
+    "Piglio",
+    "FR"
+   ],
+   [
+    "Pignataro Interamna",
+    "FR"
+   ],
+   [
+    "Pofi",
+    "FR"
+   ],
+   [
+    "Pontecorvo",
+    "FR"
+   ],
+   [
+    "Posta Fibreno",
+    "FR"
+   ],
+   [
+    "Ripi",
+    "FR"
+   ],
+   [
+    "Rocca d'Arce",
+    "FR"
+   ],
+   [
+    "Roccasecca",
+    "FR"
+   ],
+   [
+    "San Biagio Saracinisco",
+    "FR"
+   ],
+   [
+    "San Donato Val di Comino",
+    "FR"
+   ],
+   [
+    "San Giorgio a Liri",
+    "FR"
+   ],
+   [
+    "San Giovanni Incarico",
+    "FR"
+   ],
+   [
+    "San Vittore del Lazio",
+    "FR"
+   ],
+   [
+    "Sant'Ambrogio sul Garigliano",
+    "FR"
+   ],
+   [
+    "Sant'Andrea del Garigliano",
+    "FR"
+   ],
+   [
+    "Sant'Apollinare",
+    "FR"
+   ],
+   [
+    "Sant'Elia Fiumerapido",
+    "FR"
+   ],
+   [
+    "Santopadre",
+    "FR"
+   ],
+   [
+    "Serrone",
+    "FR"
+   ],
+   [
+    "Settefrati",
+    "FR"
+   ],
+   [
+    "Sgurgola",
+    "FR"
+   ],
+   [
+    "Sora",
+    "FR"
+   ],
+   [
+    "Strangolagalli",
+    "FR"
+   ],
+   [
+    "Supino",
+    "FR"
+   ],
+   [
+    "Terelle",
+    "FR"
+   ],
+   [
+    "Torre Cajetani",
+    "FR"
+   ],
+   [
+    "Torrice",
+    "FR"
+   ],
+   [
+    "Trevi nel Lazio",
+    "FR"
+   ],
+   [
+    "Trivigliano",
+    "FR"
+   ],
+   [
+    "Vallecorsa",
+    "FR"
+   ],
+   [
+    "Vallemaio",
+    "FR"
+   ],
+   [
+    "Vallerotonda",
+    "FR"
+   ],
+   [
+    "Veroli",
+    "FR"
+   ],
+   [
+    "Vicalvi",
+    "FR"
+   ],
+   [
+    "Vico nel Lazio",
+    "FR"
+   ],
+   [
+    "Villa Latina",
+    "FR"
+   ],
+   [
+    "Villa Santa Lucia",
+    "FR"
+   ],
+   [
+    "Villa Santo Stefano",
+    "FR"
+   ],
+   [
+    "Viticuso",
+    "FR"
+   ]
+  ]
+ },
+ {
+  "id": "gran-sasso",
+  "nome": "Gran Sasso",
+  "tipo": "Geografica",
+  "prov": [
+   "AQ",
+   "TE",
+   "PE"
+  ],
+  "comuni": [
+   [
+    "Barisciano",
+    "AQ"
+   ],
+   [
+    "Calascio",
+    "AQ"
+   ],
+   [
+    "Capestrano",
+    "AQ"
+   ],
+   [
+    "Carapelle Calvisio",
+    "AQ"
+   ],
+   [
+    "Castel del Monte",
+    "AQ"
+   ],
+   [
+    "Castelvecchio Calvisio",
+    "AQ"
+   ],
+   [
+    "L'Aquila",
+    "AQ"
+   ],
+   [
+    "Ofena",
+    "AQ"
+   ],
+   [
+    "Santo Stefano di Sessanio",
+    "AQ"
+   ],
+   [
+    "Villa Santa Lucia degli Abruzzi",
+    "AQ"
+   ],
+   [
+    "Carpineto della Nora",
+    "PE"
+   ],
+   [
+    "Farindola",
+    "PE"
+   ],
+   [
+    "Montebello di Bertona",
+    "PE"
+   ],
+   [
+    "Villa Celiera",
+    "PE"
+   ],
+   [
+    "Arsita",
+    "TE"
+   ],
+   [
+    "Castelli",
+    "TE"
+   ],
+   [
+    "Crognaleto",
+    "TE"
+   ],
+   [
+    "Fano Adriano",
+    "TE"
+   ],
+   [
+    "Isola del Gran Sasso d'Italia",
+    "TE"
+   ],
+   [
+    "Pietracamela",
+    "TE"
+   ],
+   [
+    "Tossicia",
+    "TE"
+   ]
+  ]
+ },
+ {
+  "id": "alto-molise",
+  "nome": "Alto Molise",
+  "tipo": "Geografica",
+  "prov": [
+   "IS"
+  ],
+  "comuni": [
+   [
+    "Agnone",
+    "IS"
+   ],
+   [
+    "Belmonte del Sannio",
+    "IS"
+   ],
+   [
+    "Capracotta",
+    "IS"
+   ],
+   [
+    "Carovilli",
+    "IS"
+   ],
+   [
+    "Castel del Giudice",
+    "IS"
+   ],
+   [
+    "Castelverrino",
+    "IS"
+   ],
+   [
+    "Pescopennataro",
+    "IS"
+   ],
+   [
+    "Pietrabbondante",
+    "IS"
+   ],
+   [
+    "Poggio Sannita",
+    "IS"
+   ],
+   [
+    "San Pietro Avellana",
+    "IS"
+   ],
+   [
+    "Sant'Angelo del Pesco",
+    "IS"
+   ],
+   [
+    "Vastogirardi",
+    "IS"
+   ]
+  ]
+ },
+ {
+  "id": "penisola-sorrentina",
+  "nome": "Penisola Sorrentina",
+  "tipo": "Geografica",
+  "prov": [
+   "NA"
+  ],
+  "comuni": [
+   [
+    "Massa Lubrense",
+    "NA"
+   ],
+   [
+    "Meta",
+    "NA"
+   ],
+   [
+    "Piano di Sorrento",
+    "NA"
+   ],
+   [
+    "Sant'Agnello",
+    "NA"
+   ],
+   [
+    "Sorrento",
+    "NA"
+   ],
+   [
+    "Vico Equense",
+    "NA"
+   ]
+  ]
+ },
+ {
+  "id": "cilento",
+  "nome": "Cilento",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "SA"
+  ],
+  "comuni": [
+   [
+    "Agropoli",
+    "SA"
+   ],
+   [
+    "Alfano",
+    "SA"
+   ],
+   [
+    "Ascea",
+    "SA"
+   ],
+   [
+    "Camerota",
+    "SA"
+   ],
+   [
+    "Campora",
+    "SA"
+   ],
+   [
+    "Cannalonga",
+    "SA"
+   ],
+   [
+    "Capaccio Paestum",
+    "SA"
+   ],
+   [
+    "Casal Velino",
+    "SA"
+   ],
+   [
+    "Castel San Lorenzo",
+    "SA"
+   ],
+   [
+    "Castellabate",
+    "SA"
+   ],
+   [
+    "Celle di Bulgheria",
+    "SA"
+   ],
+   [
+    "Centola",
+    "SA"
+   ],
+   [
+    "Ceraso",
+    "SA"
+   ],
+   [
+    "Cicerale",
+    "SA"
+   ],
+   [
+    "Corleto Monforte",
+    "SA"
+   ],
+   [
+    "Cuccaro Vetere",
+    "SA"
+   ],
+   [
+    "Felitto",
+    "SA"
+   ],
+   [
+    "Futani",
+    "SA"
+   ],
+   [
+    "Gioi",
+    "SA"
+   ],
+   [
+    "Giungano",
+    "SA"
+   ],
+   [
+    "Ispani",
+    "SA"
+   ],
+   [
+    "Laureana Cilento",
+    "SA"
+   ],
+   [
+    "Laurino",
+    "SA"
+   ],
+   [
+    "Laurito",
+    "SA"
+   ],
+   [
+    "Lustra",
+    "SA"
+   ],
+   [
+    "Magliano Vetere",
+    "SA"
+   ],
+   [
+    "Moio della Civitella",
+    "SA"
+   ],
+   [
+    "Montano Antilia",
+    "SA"
+   ],
+   [
+    "Montecorice",
+    "SA"
+   ],
+   [
+    "Monteforte Cilento",
+    "SA"
+   ],
+   [
+    "Novi Velia",
+    "SA"
+   ],
+   [
+    "Ogliastro Cilento",
+    "SA"
+   ],
+   [
+    "Omignano",
+    "SA"
+   ],
+   [
+    "Orria",
+    "SA"
+   ],
+   [
+    "Perdifumo",
+    "SA"
+   ],
+   [
+    "Piaggine",
+    "SA"
+   ],
+   [
+    "Pisciotta",
+    "SA"
+   ],
+   [
+    "Pollica",
+    "SA"
+   ],
+   [
+    "Prignano Cilento",
+    "SA"
+   ],
+   [
+    "Roccadaspide",
+    "SA"
+   ],
+   [
+    "Roccagloriosa",
+    "SA"
+   ],
+   [
+    "Rofrano",
+    "SA"
+   ],
+   [
+    "Rutino",
+    "SA"
+   ],
+   [
+    "Sacco",
+    "SA"
+   ],
+   [
+    "Salento",
+    "SA"
+   ],
+   [
+    "San Giovanni a Piro",
+    "SA"
+   ],
+   [
+    "San Mauro Cilento",
+    "SA"
+   ],
+   [
+    "Santa Marina",
+    "SA"
+   ],
+   [
+    "Sapri",
+    "SA"
+   ],
+   [
+    "Serramezzana",
+    "SA"
+   ],
+   [
+    "Sessa Cilento",
+    "SA"
+   ],
+   [
+    "Stella Cilento",
+    "SA"
+   ],
+   [
+    "Stio",
+    "SA"
+   ],
+   [
+    "Torchiara",
+    "SA"
+   ],
+   [
+    "Torre Orsaia",
+    "SA"
+   ],
+   [
+    "Trentinara",
+    "SA"
+   ],
+   [
+    "Valle dell'Angelo",
+    "SA"
+   ],
+   [
+    "Vallo della Lucania",
+    "SA"
+   ],
+   [
+    "Vibonati",
+    "SA"
+   ]
+  ]
+ },
+ {
+  "id": "irpinia",
+  "nome": "Irpinia",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "AV"
+  ],
+  "comuni": [
+   [
+    "Aiello del Sabato",
+    "AV"
+   ],
+   [
+    "Altavilla Irpina",
+    "AV"
+   ],
+   [
+    "Andretta",
+    "AV"
+   ],
+   [
+    "Aquilonia",
+    "AV"
+   ],
+   [
+    "Ariano Irpino",
+    "AV"
+   ],
+   [
+    "Atripalda",
+    "AV"
+   ],
+   [
+    "Avella",
+    "AV"
+   ],
+   [
+    "Avellino",
+    "AV"
+   ],
+   [
+    "Bagnoli Irpino",
+    "AV"
+   ],
+   [
+    "Baiano",
+    "AV"
+   ],
+   [
+    "Bisaccia",
+    "AV"
+   ],
+   [
+    "Bonito",
+    "AV"
+   ],
+   [
+    "Cairano",
+    "AV"
+   ],
+   [
+    "Calabritto",
+    "AV"
+   ],
+   [
+    "Calitri",
+    "AV"
+   ],
+   [
+    "Candida",
+    "AV"
+   ],
+   [
+    "Caposele",
+    "AV"
+   ],
+   [
+    "Capriglia Irpina",
+    "AV"
+   ],
+   [
+    "Carife",
+    "AV"
+   ],
+   [
+    "Casalbore",
+    "AV"
+   ],
+   [
+    "Cassano Irpino",
+    "AV"
+   ],
+   [
+    "Castel Baronia",
+    "AV"
+   ],
+   [
+    "Castelfranci",
+    "AV"
+   ],
+   [
+    "Castelvetere sul Calore",
+    "AV"
+   ],
+   [
+    "Cervinara",
+    "AV"
+   ],
+   [
+    "Cesinali",
+    "AV"
+   ],
+   [
+    "Chianche",
+    "AV"
+   ],
+   [
+    "Chiusano di San Domenico",
+    "AV"
+   ],
+   [
+    "Contrada",
+    "AV"
+   ],
+   [
+    "Conza della Campania",
+    "AV"
+   ],
+   [
+    "Domicella",
+    "AV"
+   ],
+   [
+    "Flumeri",
+    "AV"
+   ],
+   [
+    "Fontanarosa",
+    "AV"
+   ],
+   [
+    "Forino",
+    "AV"
+   ],
+   [
+    "Frigento",
+    "AV"
+   ],
+   [
+    "Gesualdo",
+    "AV"
+   ],
+   [
+    "Greci",
+    "AV"
+   ],
+   [
+    "Grottaminarda",
+    "AV"
+   ],
+   [
+    "Grottolella",
+    "AV"
+   ],
+   [
+    "Guardia Lombardi",
+    "AV"
+   ],
+   [
+    "Lacedonia",
+    "AV"
+   ],
+   [
+    "Lapio",
+    "AV"
+   ],
+   [
+    "Lauro",
+    "AV"
+   ],
+   [
+    "Lioni",
+    "AV"
+   ],
+   [
+    "Luogosano",
+    "AV"
+   ],
+   [
+    "Manocalzati",
+    "AV"
+   ],
+   [
+    "Marzano di Nola",
+    "AV"
+   ],
+   [
+    "Melito Irpino",
+    "AV"
+   ],
+   [
+    "Mercogliano",
+    "AV"
+   ],
+   [
+    "Mirabella Eclano",
+    "AV"
+   ],
+   [
+    "Montaguto",
+    "AV"
+   ],
+   [
+    "Montecalvo Irpino",
+    "AV"
+   ],
+   [
+    "Montefalcione",
+    "AV"
+   ],
+   [
+    "Monteforte Irpino",
+    "AV"
+   ],
+   [
+    "Montefredane",
+    "AV"
+   ],
+   [
+    "Montefusco",
+    "AV"
+   ],
+   [
+    "Montella",
+    "AV"
+   ],
+   [
+    "Montemarano",
+    "AV"
+   ],
+   [
+    "Montemiletto",
+    "AV"
+   ],
+   [
+    "Monteverde",
+    "AV"
+   ],
+   [
+    "Montoro",
+    "AV"
+   ],
+   [
+    "Morra De Sanctis",
+    "AV"
+   ],
+   [
+    "Moschiano",
+    "AV"
+   ],
+   [
+    "Mugnano del Cardinale",
+    "AV"
+   ],
+   [
+    "Nusco",
+    "AV"
+   ],
+   [
+    "Ospedaletto d'Alpinolo",
+    "AV"
+   ],
+   [
+    "Pago del Vallo di Lauro",
+    "AV"
+   ],
+   [
+    "Parolise",
+    "AV"
+   ],
+   [
+    "Paternopoli",
+    "AV"
+   ],
+   [
+    "Petruro Irpino",
+    "AV"
+   ],
+   [
+    "Pietradefusi",
+    "AV"
+   ],
+   [
+    "Pietrastornina",
+    "AV"
+   ],
+   [
+    "Prata di Principato Ultra",
+    "AV"
+   ],
+   [
+    "Pratola Serra",
+    "AV"
+   ],
+   [
+    "Quadrelle",
+    "AV"
+   ],
+   [
+    "Quindici",
+    "AV"
+   ],
+   [
+    "Rocca San Felice",
+    "AV"
+   ],
+   [
+    "Roccabascerana",
+    "AV"
+   ],
+   [
+    "Rotondi",
+    "AV"
+   ],
+   [
+    "Salza Irpina",
+    "AV"
+   ],
+   [
+    "San Mango sul Calore",
+    "AV"
+   ],
+   [
+    "San Martino Valle Caudina",
+    "AV"
+   ],
+   [
+    "San Michele di Serino",
+    "AV"
+   ],
+   [
+    "San Nicola Baronia",
+    "AV"
+   ],
+   [
+    "San Potito Ultra",
+    "AV"
+   ],
+   [
+    "San Sossio Baronia",
+    "AV"
+   ],
+   [
+    "Sant'Andrea di Conza",
+    "AV"
+   ],
+   [
+    "Sant'Angelo a Scala",
+    "AV"
+   ],
+   [
+    "Sant'Angelo all'Esca",
+    "AV"
+   ],
+   [
+    "Sant'Angelo dei Lombardi",
+    "AV"
+   ],
+   [
+    "Santa Lucia di Serino",
+    "AV"
+   ],
+   [
+    "Santa Paolina",
+    "AV"
+   ],
+   [
+    "Santo Stefano del Sole",
+    "AV"
+   ],
+   [
+    "Savignano Irpino",
+    "AV"
+   ],
+   [
+    "Scampitella",
+    "AV"
+   ],
+   [
+    "Senerchia",
+    "AV"
+   ],
+   [
+    "Serino",
+    "AV"
+   ],
+   [
+    "Sirignano",
+    "AV"
+   ],
+   [
+    "Solofra",
+    "AV"
+   ],
+   [
+    "Sorbo Serpico",
+    "AV"
+   ],
+   [
+    "Sperone",
+    "AV"
+   ],
+   [
+    "Sturno",
+    "AV"
+   ],
+   [
+    "Summonte",
+    "AV"
+   ],
+   [
+    "Taurano",
+    "AV"
+   ],
+   [
+    "Taurasi",
+    "AV"
+   ],
+   [
+    "Teora",
+    "AV"
+   ],
+   [
+    "Torella dei Lombardi",
+    "AV"
+   ],
+   [
+    "Torre Le Nocelle",
+    "AV"
+   ],
+   [
+    "Torrioni",
+    "AV"
+   ],
+   [
+    "Trevico",
+    "AV"
+   ],
+   [
+    "Tufo",
+    "AV"
+   ],
+   [
+    "Vallata",
+    "AV"
+   ],
+   [
+    "Vallesaccarda",
+    "AV"
+   ],
+   [
+    "Venticano",
+    "AV"
+   ],
+   [
+    "Villamaina",
+    "AV"
+   ],
+   [
+    "Villanova del Battista",
+    "AV"
+   ],
+   [
+    "Volturara Irpina",
+    "AV"
+   ],
+   [
+    "Zungoli",
+    "AV"
+   ]
+  ]
+ },
+ {
+  "id": "murge",
+  "nome": "Murge",
+  "tipo": "Geografica",
+  "prov": [
+   "BA",
+   "BT",
+   "TA"
+  ],
+  "comuni": [
+   [
+    "Altamura",
+    "BA"
+   ],
+   [
+    "Bitonto",
+    "BA"
+   ],
+   [
+    "Cassano delle Murge",
+    "BA"
+   ],
+   [
+    "Corato",
+    "BA"
+   ],
+   [
+    "Gravina in Puglia",
+    "BA"
+   ],
+   [
+    "Grumo Appula",
+    "BA"
+   ],
+   [
+    "Poggiorsini",
+    "BA"
+   ],
+   [
+    "Ruvo di Puglia",
+    "BA"
+   ],
+   [
+    "Santeramo in Colle",
+    "BA"
+   ],
+   [
+    "Toritto",
+    "BA"
+   ],
+   [
+    "Andria",
+    "BT"
+   ],
+   [
+    "Minervino Murge",
+    "BT"
+   ],
+   [
+    "Spinazzola",
+    "BT"
+   ]
+  ]
+ },
+ {
+  "id": "salento",
+  "nome": "Salento",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "LE",
+   "BR",
+   "TA"
+  ],
+  "comuni": [
+   [
+    "Brindisi",
+    "BR"
+   ],
+   [
+    "Carovigno",
+    "BR"
+   ],
+   [
+    "Cellino San Marco",
+    "BR"
+   ],
+   [
+    "Erchie",
+    "BR"
+   ],
+   [
+    "Francavilla Fontana",
+    "BR"
+   ],
+   [
+    "Latiano",
+    "BR"
+   ],
+   [
+    "Mesagne",
+    "BR"
+   ],
+   [
+    "Oria",
+    "BR"
+   ],
+   [
+    "Ostuni",
+    "BR"
+   ],
+   [
+    "San Donaci",
+    "BR"
+   ],
+   [
+    "San Michele Salentino",
+    "BR"
+   ],
+   [
+    "San Pancrazio Salentino",
+    "BR"
+   ],
+   [
+    "San Pietro Vernotico",
+    "BR"
+   ],
+   [
+    "San Vito dei Normanni",
+    "BR"
+   ],
+   [
+    "Torchiarolo",
+    "BR"
+   ],
+   [
+    "Torre Santa Susanna",
+    "BR"
+   ],
+   [
+    "Villa Castelli",
+    "BR"
+   ],
+   [
+    "Alessano",
+    "LE"
+   ],
+   [
+    "Alezio",
+    "LE"
+   ],
+   [
+    "Alliste",
+    "LE"
+   ],
+   [
+    "Andrano",
+    "LE"
+   ],
+   [
+    "Aradeo",
+    "LE"
+   ],
+   [
+    "Arnesano",
+    "LE"
+   ],
+   [
+    "Bagnolo del Salento",
+    "LE"
+   ],
+   [
+    "Botrugno",
+    "LE"
+   ],
+   [
+    "Calimera",
+    "LE"
+   ],
+   [
+    "Campi Salentina",
+    "LE"
+   ],
+   [
+    "Cannole",
+    "LE"
+   ],
+   [
+    "Caprarica di Lecce",
+    "LE"
+   ],
+   [
+    "Carmiano",
+    "LE"
+   ],
+   [
+    "Carpignano Salentino",
+    "LE"
+   ],
+   [
+    "Casarano",
+    "LE"
+   ],
+   [
+    "Castri di Lecce",
+    "LE"
+   ],
+   [
+    "Castrignano de' Greci",
+    "LE"
+   ],
+   [
+    "Castrignano del Capo",
+    "LE"
+   ],
+   [
+    "Castro",
+    "LE"
+   ],
+   [
+    "Cavallino",
+    "LE"
+   ],
+   [
+    "Collepasso",
+    "LE"
+   ],
+   [
+    "Copertino",
+    "LE"
+   ],
+   [
+    "Corigliano d'Otranto",
+    "LE"
+   ],
+   [
+    "Corsano",
+    "LE"
+   ],
+   [
+    "Cursi",
+    "LE"
+   ],
+   [
+    "Cutrofiano",
+    "LE"
+   ],
+   [
+    "Diso",
+    "LE"
+   ],
+   [
+    "Gagliano del Capo",
+    "LE"
+   ],
+   [
+    "Galatina",
+    "LE"
+   ],
+   [
+    "Galatone",
+    "LE"
+   ],
+   [
+    "Gallipoli",
+    "LE"
+   ],
+   [
+    "Giuggianello",
+    "LE"
+   ],
+   [
+    "Giurdignano",
+    "LE"
+   ],
+   [
+    "Guagnano",
+    "LE"
+   ],
+   [
+    "Lecce",
+    "LE"
+   ],
+   [
+    "Lequile",
+    "LE"
+   ],
+   [
+    "Leverano",
+    "LE"
+   ],
+   [
+    "Lizzanello",
+    "LE"
+   ],
+   [
+    "Maglie",
+    "LE"
+   ],
+   [
+    "Martano",
+    "LE"
+   ],
+   [
+    "Martignano",
+    "LE"
+   ],
+   [
+    "Matino",
+    "LE"
+   ],
+   [
+    "Melendugno",
+    "LE"
+   ],
+   [
+    "Melissano",
+    "LE"
+   ],
+   [
+    "Melpignano",
+    "LE"
+   ],
+   [
+    "Miggiano",
+    "LE"
+   ],
+   [
+    "Minervino di Lecce",
+    "LE"
+   ],
+   [
+    "Monteroni di Lecce",
+    "LE"
+   ],
+   [
+    "Montesano Salentino",
+    "LE"
+   ],
+   [
+    "Morciano di Leuca",
+    "LE"
+   ],
+   [
+    "Muro Leccese",
+    "LE"
+   ],
+   [
+    "Nardò",
+    "LE"
+   ],
+   [
+    "Neviano",
+    "LE"
+   ],
+   [
+    "Nociglia",
+    "LE"
+   ],
+   [
+    "Novoli",
+    "LE"
+   ],
+   [
+    "Ortelle",
+    "LE"
+   ],
+   [
+    "Otranto",
+    "LE"
+   ],
+   [
+    "Palmariggi",
+    "LE"
+   ],
+   [
+    "Parabita",
+    "LE"
+   ],
+   [
+    "Patù",
+    "LE"
+   ],
+   [
+    "Poggiardo",
+    "LE"
+   ],
+   [
+    "Porto Cesareo",
+    "LE"
+   ],
+   [
+    "Presicce-Acquarica",
+    "LE"
+   ],
+   [
+    "Racale",
+    "LE"
+   ],
+   [
+    "Ruffano",
+    "LE"
+   ],
+   [
+    "Salice Salentino",
+    "LE"
+   ],
+   [
+    "Salve",
+    "LE"
+   ],
+   [
+    "San Cassiano",
+    "LE"
+   ],
+   [
+    "San Cesario di Lecce",
+    "LE"
+   ],
+   [
+    "San Donato di Lecce",
+    "LE"
+   ],
+   [
+    "San Pietro in Lama",
+    "LE"
+   ],
+   [
+    "Sanarica",
+    "LE"
+   ],
+   [
+    "Sannicola",
+    "LE"
+   ],
+   [
+    "Santa Cesarea Terme",
+    "LE"
+   ],
+   [
+    "Scorrano",
+    "LE"
+   ],
+   [
+    "Seclì",
+    "LE"
+   ],
+   [
+    "Sogliano Cavour",
+    "LE"
+   ],
+   [
+    "Soleto",
+    "LE"
+   ],
+   [
+    "Specchia",
+    "LE"
+   ],
+   [
+    "Spongano",
+    "LE"
+   ],
+   [
+    "Squinzano",
+    "LE"
+   ],
+   [
+    "Sternatia",
+    "LE"
+   ],
+   [
+    "Supersano",
+    "LE"
+   ],
+   [
+    "Surano",
+    "LE"
+   ],
+   [
+    "Surbo",
+    "LE"
+   ],
+   [
+    "Taurisano",
+    "LE"
+   ],
+   [
+    "Taviano",
+    "LE"
+   ],
+   [
+    "Tiggiano",
+    "LE"
+   ],
+   [
+    "Trepuzzi",
+    "LE"
+   ],
+   [
+    "Tricase",
+    "LE"
+   ],
+   [
+    "Tuglie",
+    "LE"
+   ],
+   [
+    "Ugento",
+    "LE"
+   ],
+   [
+    "Uggiano la Chiesa",
+    "LE"
+   ],
+   [
+    "Veglie",
+    "LE"
+   ],
+   [
+    "Vernole",
+    "LE"
+   ],
+   [
+    "Zollino",
+    "LE"
+   ],
+   [
+    "Avetrana",
+    "TA"
+   ],
+   [
+    "Carosino",
+    "TA"
+   ],
+   [
+    "Faggiano",
+    "TA"
+   ],
+   [
+    "Fragagnano",
+    "TA"
+   ],
+   [
+    "Leporano",
+    "TA"
+   ],
+   [
+    "Lizzano",
+    "TA"
+   ],
+   [
+    "Manduria",
+    "TA"
+   ],
+   [
+    "Maruggio",
+    "TA"
+   ],
+   [
+    "Monteiasi",
+    "TA"
+   ],
+   [
+    "Monteparano",
+    "TA"
+   ],
+   [
+    "Pulsano",
+    "TA"
+   ],
+   [
+    "Roccaforzata",
+    "TA"
+   ],
+   [
+    "San Giorgio Ionico",
+    "TA"
+   ],
+   [
+    "San Marzano di San Giuseppe",
+    "TA"
+   ],
+   [
+    "Sava",
+    "TA"
+   ],
+   [
+    "Torricella",
+    "TA"
+   ]
+  ]
+ },
+ {
+  "id": "pollino",
+  "nome": "Pollino",
+  "tipo": "Geografica",
+  "prov": [
+   "PZ",
+   "CS"
+  ],
+  "comuni": [
+   [
+    "Alessandria del Carretto",
+    "CS"
+   ],
+   [
+    "Castrovillari",
+    "CS"
+   ],
+   [
+    "Cerchiara di Calabria",
+    "CS"
+   ],
+   [
+    "Civita",
+    "CS"
+   ],
+   [
+    "Frascineto",
+    "CS"
+   ],
+   [
+    "Laino Borgo",
+    "CS"
+   ],
+   [
+    "Laino Castello",
+    "CS"
+   ],
+   [
+    "Morano Calabro",
+    "CS"
+   ],
+   [
+    "Mormanno",
+    "CS"
+   ],
+   [
+    "Orsomarso",
+    "CS"
+   ],
+   [
+    "Papasidero",
+    "CS"
+   ],
+   [
+    "San Basile",
+    "CS"
+   ],
+   [
+    "San Donato di Ninea",
+    "CS"
+   ],
+   [
+    "Saracena",
+    "CS"
+   ],
+   [
+    "Castelluccio Inferiore",
+    "PZ"
+   ],
+   [
+    "Castelluccio Superiore",
+    "PZ"
+   ],
+   [
+    "Cersosimo",
+    "PZ"
+   ],
+   [
+    "Chiaromonte",
+    "PZ"
+   ],
+   [
+    "Episcopia",
+    "PZ"
+   ],
+   [
+    "Fardella",
+    "PZ"
+   ],
+   [
+    "Francavilla in Sinni",
+    "PZ"
+   ],
+   [
+    "Latronico",
+    "PZ"
+   ],
+   [
+    "Noepoli",
+    "PZ"
+   ],
+   [
+    "Rotonda",
+    "PZ"
+   ],
+   [
+    "San Costantino Albanese",
+    "PZ"
+   ],
+   [
+    "San Paolo Albanese",
+    "PZ"
+   ],
+   [
+    "San Severino Lucano",
+    "PZ"
+   ],
+   [
+    "Senise",
+    "PZ"
+   ],
+   [
+    "Terranova di Pollino",
+    "PZ"
+   ],
+   [
+    "Viggianello",
+    "PZ"
+   ]
+  ]
+ },
+ {
+  "id": "sila",
+  "nome": "Sila",
+  "tipo": "Geografica",
+  "prov": [
+   "CS",
+   "CZ",
+   "KR"
+  ],
+  "comuni": [
+   [
+    "Acri",
+    "CS"
+   ],
+   [
+    "Bocchigliero",
+    "CS"
+   ],
+   [
+    "Camigliatello Silano",
+    "CS"
+   ],
+   [
+    "Casali del Manco",
+    "CS"
+   ],
+   [
+    "Celico",
+    "CS"
+   ],
+   [
+    "Longobucco",
+    "CS"
+   ],
+   [
+    "San Giovanni in Fiore",
+    "CS"
+   ],
+   [
+    "Spezzano della Sila",
+    "CS"
+   ],
+   [
+    "Albi",
+    "CZ"
+   ],
+   [
+    "Magisano",
+    "CZ"
+   ],
+   [
+    "Sersale",
+    "CZ"
+   ],
+   [
+    "Sorbo San Basile",
+    "CZ"
+   ],
+   [
+    "Taverna",
+    "CZ"
+   ],
+   [
+    "Zagarise",
+    "CZ"
+   ],
+   [
+    "Caccuri",
+    "KR"
+   ],
+   [
+    "Castelsilano",
+    "KR"
+   ],
+   [
+    "Cotronei",
+    "KR"
+   ],
+   [
+    "Mesoraca",
+    "KR"
+   ],
+   [
+    "Petilia Policastro",
+    "KR"
+   ],
+   [
+    "Savelli",
+    "KR"
+   ]
+  ]
+ },
+ {
+  "id": "altopiano-del-poro",
+  "nome": "Altopiano del Poro",
+  "tipo": "Geografica",
+  "prov": [
+   "VV"
+  ],
+  "comuni": [
+   [
+    "Cessaniti",
+    "VV"
+   ],
+   [
+    "Drapia",
+    "VV"
+   ],
+   [
+    "Filandari",
+    "VV"
+   ],
+   [
+    "Joppolo",
+    "VV"
+   ],
+   [
+    "Limbadi",
+    "VV"
+   ],
+   [
+    "Nicotera",
+    "VV"
+   ],
+   [
+    "Parghelia",
+    "VV"
+   ],
+   [
+    "Ricadi",
+    "VV"
+   ],
+   [
+    "Rombiolo",
+    "VV"
+   ],
+   [
+    "Spilinga",
+    "VV"
+   ],
+   [
+    "Tropea",
+    "VV"
+   ],
+   [
+    "Zaccanopoli",
+    "VV"
+   ],
+   [
+    "Zambrone",
+    "VV"
+   ],
+   [
+    "Zungri",
+    "VV"
+   ]
+  ]
+ },
+ {
+  "id": "etna",
+  "nome": "Etna",
+  "tipo": "Geografica",
+  "prov": [
+   "CT"
+  ],
+  "comuni": [
+   [
+    "Adrano",
+    "CT"
+   ],
+   [
+    "Belpasso",
+    "CT"
+   ],
+   [
+    "Biancavilla",
+    "CT"
+   ],
+   [
+    "Bronte",
+    "CT"
+   ],
+   [
+    "Castiglione di Sicilia",
+    "CT"
+   ],
+   [
+    "Giarre",
+    "CT"
+   ],
+   [
+    "Linguaglossa",
+    "CT"
+   ],
+   [
+    "Maletto",
+    "CT"
+   ],
+   [
+    "Maniace",
+    "CT"
+   ],
+   [
+    "Milo",
+    "CT"
+   ],
+   [
+    "Nicolosi",
+    "CT"
+   ],
+   [
+    "Pedara",
+    "CT"
+   ],
+   [
+    "Piedimonte Etneo",
+    "CT"
+   ],
+   [
+    "Ragalna",
+    "CT"
+   ],
+   [
+    "Randazzo",
+    "CT"
+   ],
+   [
+    "Sant'Alfio",
+    "CT"
+   ],
+   [
+    "Santa Maria di Licodia",
+    "CT"
+   ],
+   [
+    "Trecastagni",
+    "CT"
+   ],
+   [
+    "Viagrande",
+    "CT"
+   ],
+   [
+    "Zafferana Etnea",
+    "CT"
+   ]
+  ]
+ },
+ {
+  "id": "barbagia",
+  "nome": "Barbagia",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "NU"
+  ],
+  "comuni": [
+   [
+    "Aritzo",
+    "NU"
+   ],
+   [
+    "Atzara",
+    "NU"
+   ],
+   [
+    "Austis",
+    "NU"
+   ],
+   [
+    "Belvì",
+    "NU"
+   ],
+   [
+    "Desulo",
+    "NU"
+   ],
+   [
+    "Fonni",
+    "NU"
+   ],
+   [
+    "Gadoni",
+    "NU"
+   ],
+   [
+    "Gavoi",
+    "NU"
+   ],
+   [
+    "Lodine",
+    "NU"
+   ],
+   [
+    "Mamoiada",
+    "NU"
+   ],
+   [
+    "Meana Sardo",
+    "NU"
+   ],
+   [
+    "Oliena",
+    "NU"
+   ],
+   [
+    "Ollolai",
+    "NU"
+   ],
+   [
+    "Olzai",
+    "NU"
+   ],
+   [
+    "Orani",
+    "NU"
+   ],
+   [
+    "Orgosolo",
+    "NU"
+   ],
+   [
+    "Ortueri",
+    "NU"
+   ],
+   [
+    "Ovodda",
+    "NU"
+   ],
+   [
+    "Sarule",
+    "NU"
+   ],
+   [
+    "Sorgono",
+    "NU"
+   ],
+   [
+    "Teti",
+    "NU"
+   ],
+   [
+    "Tiana",
+    "NU"
+   ],
+   [
+    "Tonara",
+    "NU"
+   ],
+   [
+    "Ussassai",
+    "NU"
+   ],
+   [
+    "Esterzili",
+    "SU"
+   ],
+   [
+    "Sadali",
+    "SU"
+   ],
+   [
+    "Seui",
+    "SU"
+   ],
+   [
+    "Seulo",
+    "SU"
+   ]
+  ]
+ },
+ {
+  "id": "ogliastra",
+  "nome": "Ogliastra",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "NU"
+  ],
+  "comuni": [
+   [
+    "Arzana",
+    "NU"
+   ],
+   [
+    "Bari Sardo",
+    "NU"
+   ],
+   [
+    "Baunei",
+    "NU"
+   ],
+   [
+    "Cardedu",
+    "NU"
+   ],
+   [
+    "Elini",
+    "NU"
+   ],
+   [
+    "Gairo",
+    "NU"
+   ],
+   [
+    "Girasole",
+    "NU"
+   ],
+   [
+    "Ilbono",
+    "NU"
+   ],
+   [
+    "Jerzu",
+    "NU"
+   ],
+   [
+    "Lanusei",
+    "NU"
+   ],
+   [
+    "Loceri",
+    "NU"
+   ],
+   [
+    "Lotzorai",
+    "NU"
+   ],
+   [
+    "Osini",
+    "NU"
+   ],
+   [
+    "Perdasdefogu",
+    "NU"
+   ],
+   [
+    "Talana",
+    "NU"
+   ],
+   [
+    "Tertenia",
+    "NU"
+   ],
+   [
+    "Tortolì",
+    "NU"
+   ],
+   [
+    "Triei",
+    "NU"
+   ],
+   [
+    "Ulassai",
+    "NU"
+   ],
+   [
+    "Urzulei",
+    "NU"
+   ],
+   [
+    "Ussassai",
+    "NU"
+   ],
+   [
+    "Villagrande Strisaili",
+    "NU"
+   ],
+   [
+    "Seui",
+    "SU"
+   ]
+  ]
+ },
+ {
+  "id": "campidano",
+  "nome": "Campidano",
+  "tipo": "Geografica",
+  "prov": [
+   "SU",
+   "CA"
+  ],
+  "comuni": [
+   [
+    "Assemini",
+    "CA"
+   ],
+   [
+    "Decimomannu",
+    "CA"
+   ],
+   [
+    "Sestu",
+    "CA"
+   ],
+   [
+    "Uta",
+    "CA"
+   ],
+   [
+    "Arbus",
+    "SU"
+   ],
+   [
+    "Barumini",
+    "SU"
+   ],
+   [
+    "Collinas",
+    "SU"
+   ],
+   [
+    "Decimoputzu",
+    "SU"
+   ],
+   [
+    "Furtei",
+    "SU"
+   ],
+   [
+    "Genuri",
+    "SU"
+   ],
+   [
+    "Gesturi",
+    "SU"
+   ],
+   [
+    "Gonnosfanadiga",
+    "SU"
+   ],
+   [
+    "Guspini",
+    "SU"
+   ],
+   [
+    "Las Plassas",
+    "SU"
+   ],
+   [
+    "Lunamatrona",
+    "SU"
+   ],
+   [
+    "Monastir",
+    "SU"
+   ],
+   [
+    "Nuraminis",
+    "SU"
+   ],
+   [
+    "Pabillonis",
+    "SU"
+   ],
+   [
+    "Pauli Arbarei",
+    "SU"
+   ],
+   [
+    "Samassi",
+    "SU"
+   ],
+   [
+    "Samatzai",
+    "SU"
+   ],
+   [
+    "San Gavino Monreale",
+    "SU"
+   ],
+   [
+    "San Sperate",
+    "SU"
+   ],
+   [
+    "Sanluri",
+    "SU"
+   ],
+   [
+    "Sardara",
+    "SU"
+   ],
+   [
+    "Segariu",
+    "SU"
+   ],
+   [
+    "Serdiana",
+    "SU"
+   ],
+   [
+    "Serramanna",
+    "SU"
+   ],
+   [
+    "Serrenti",
+    "SU"
+   ],
+   [
+    "Setzu",
+    "SU"
+   ],
+   [
+    "Siddi",
+    "SU"
+   ],
+   [
+    "Tuili",
+    "SU"
+   ],
+   [
+    "Turri",
+    "SU"
+   ],
+   [
+    "Ussana",
+    "SU"
+   ],
+   [
+    "Ussaramanna",
+    "SU"
+   ],
+   [
+    "Vallermosa",
+    "SU"
+   ],
+   [
+    "Villacidro",
+    "SU"
+   ],
+   [
+    "Villamar",
+    "SU"
+   ],
+   [
+    "Villanovaforru",
+    "SU"
+   ],
+   [
+    "Villanovafranca",
+    "SU"
+   ],
+   [
+    "Villasor",
+    "SU"
+   ],
+   [
+    "Villaspeciosa",
+    "SU"
+   ]
+  ]
+ },
+ {
+  "id": "lario",
+  "nome": "Lario",
+  "tipo": "Geografica",
+  "prov": [
+   "CO",
+   "LC"
+  ],
+  "comuni": [
+   [
+    "Argegno",
+    "CO"
+   ],
+   [
+    "Bellagio",
+    "CO"
+   ],
+   [
+    "Blevio",
+    "CO"
+   ],
+   [
+    "Brienno",
+    "CO"
+   ],
+   [
+    "Carate Urio",
+    "CO"
+   ],
+   [
+    "Cernobbio",
+    "CO"
+   ],
+   [
+    "Colonno",
+    "CO"
+   ],
+   [
+    "Como",
+    "CO"
+   ],
+   [
+    "Cremia",
+    "CO"
+   ],
+   [
+    "Domaso",
+    "CO"
+   ],
+   [
+    "Dongo",
+    "CO"
+   ],
+   [
+    "Faggeto Lario",
+    "CO"
+   ],
+   [
+    "Gera Lario",
+    "CO"
+   ],
+   [
+    "Gravedona ed Uniti",
+    "CO"
+   ],
+   [
+    "Griante",
+    "CO"
+   ],
+   [
+    "Laglio",
+    "CO"
+   ],
+   [
+    "Lezzeno",
+    "CO"
+   ],
+   [
+    "Menaggio",
+    "CO"
+   ],
+   [
+    "Moltrasio",
+    "CO"
+   ],
+   [
+    "Musso",
+    "CO"
+   ],
+   [
+    "Nesso",
+    "CO"
+   ],
+   [
+    "Pianello del Lario",
+    "CO"
+   ],
+   [
+    "Pognana Lario",
+    "CO"
+   ],
+   [
+    "Sala Comacina",
+    "CO"
+   ],
+   [
+    "San Siro",
+    "CO"
+   ],
+   [
+    "Sorico",
+    "CO"
+   ],
+   [
+    "Torno",
+    "CO"
+   ],
+   [
+    "Tremezzina",
+    "CO"
+   ],
+   [
+    "Abbadia Lariana",
+    "LC"
+   ],
+   [
+    "Bellano",
+    "LC"
+   ],
+   [
+    "Colico",
+    "LC"
+   ],
+   [
+    "Dervio",
+    "LC"
+   ],
+   [
+    "Dorio",
+    "LC"
+   ],
+   [
+    "Lecco",
+    "LC"
+   ],
+   [
+    "Lierna",
+    "LC"
+   ],
+   [
+    "Malgrate",
+    "LC"
+   ],
+   [
+    "Mandello del Lario",
+    "LC"
+   ],
+   [
+    "Oliveto Lario",
+    "LC"
+   ],
+   [
+    "Perledo",
+    "LC"
+   ],
+   [
+    "Valmadrera",
+    "LC"
+   ],
+   [
+    "Varenna",
+    "LC"
+   ]
+  ]
+ },
+ {
+  "id": "alto-garda",
+  "nome": "Alto Garda",
+  "tipo": "Geografica",
+  "prov": [
+   "TN"
+  ],
+  "comuni": [
+   [
+    "Arco",
+    "TN"
+   ],
+   [
+    "Drena",
+    "TN"
+   ],
+   [
+    "Dro",
+    "TN"
+   ],
+   [
+    "Ledro",
+    "TN"
+   ],
+   [
+    "Nago-Torbole",
+    "TN"
+   ],
+   [
+    "Riva del Garda",
+    "TN"
+   ],
+   [
+    "Tenno",
+    "TN"
+   ]
+  ]
+ },
+ {
+  "id": "costiera-amalfitana",
+  "nome": "Costiera Amalfitana",
+  "tipo": "Geografica",
+  "prov": [
+   "SA"
+  ],
+  "comuni": [
+   [
+    "Amalfi",
+    "SA"
+   ],
+   [
+    "Atrani",
+    "SA"
+   ],
+   [
+    "Cetara",
+    "SA"
+   ],
+   [
+    "Conca dei Marini",
+    "SA"
+   ],
+   [
+    "Furore",
+    "SA"
+   ],
+   [
+    "Maiori",
+    "SA"
+   ],
+   [
+    "Minori",
+    "SA"
+   ],
+   [
+    "Positano",
+    "SA"
+   ],
+   [
+    "Praiano",
+    "SA"
+   ],
+   [
+    "Ravello",
+    "SA"
+   ],
+   [
+    "Scala",
+    "SA"
+   ],
+   [
+    "Tramonti",
+    "SA"
+   ],
+   [
+    "Vietri sul Mare",
+    "SA"
+   ]
+  ]
+ },
+ {
+  "id": "valle-d-itria",
+  "nome": "Valle d'Itria",
+  "tipo": "Geografica",
+  "prov": [
+   "BR",
+   "BA",
+   "TA"
+  ],
+  "comuni": [
+   [
+    "Alberobello",
+    "BA"
+   ],
+   [
+    "Locorotondo",
+    "BA"
+   ],
+   [
+    "Ceglie Messapica",
+    "BR"
+   ],
+   [
+    "Cisternino",
+    "BR"
+   ],
+   [
+    "Martina Franca",
+    "TA"
+   ]
+  ]
+ },
+ {
+  "id": "gallura",
+  "nome": "Gallura",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "SS"
+  ],
+  "comuni": [
+   [
+    "Aggius",
+    "SS"
+   ],
+   [
+    "Aglientu",
+    "SS"
+   ],
+   [
+    "Arzachena",
+    "SS"
+   ],
+   [
+    "Badesi",
+    "SS"
+   ],
+   [
+    "Bortigiadas",
+    "SS"
+   ],
+   [
+    "Budoni",
+    "SS"
+   ],
+   [
+    "Calangianus",
+    "SS"
+   ],
+   [
+    "Golfo Aranci",
+    "SS"
+   ],
+   [
+    "La Maddalena",
+    "SS"
+   ],
+   [
+    "Loiri Porto San Paolo",
+    "SS"
+   ],
+   [
+    "Luogosanto",
+    "SS"
+   ],
+   [
+    "Luras",
+    "SS"
+   ],
+   [
+    "Monti",
+    "SS"
+   ],
+   [
+    "Olbia",
+    "SS"
+   ],
+   [
+    "Padru",
+    "SS"
+   ],
+   [
+    "Palau",
+    "SS"
+   ],
+   [
+    "San Teodoro",
+    "SS"
+   ],
+   [
+    "Sant'Antonio di Gallura",
+    "SS"
+   ],
+   [
+    "Santa Teresa Gallura",
+    "SS"
+   ],
+   [
+    "Telti",
+    "SS"
+   ],
+   [
+    "Tempio Pausania",
+    "SS"
+   ],
+   [
+    "Trinità d'Agultu e Vignola",
+    "SS"
+   ]
+  ]
+ },
+ {
+  "id": "valle-del-po-mantovana",
+  "nome": "Bassa mantovana",
+  "tipo": "Geografica",
+  "prov": [
+   "MN"
+  ],
+  "comuni": [
+   [
+    "Bagnolo San Vito",
+    "MN"
+   ],
+   [
+    "Borgo Mantovano",
+    "MN"
+   ],
+   [
+    "Borgo Virgilio",
+    "MN"
+   ],
+   [
+    "Borgocarbonara",
+    "MN"
+   ],
+   [
+    "Castel d'Ario",
+    "MN"
+   ],
+   [
+    "Gonzaga",
+    "MN"
+   ],
+   [
+    "Magnacavallo",
+    "MN"
+   ],
+   [
+    "Mantova",
+    "MN"
+   ],
+   [
+    "Moglia",
+    "MN"
+   ],
+   [
+    "Motteggiana",
+    "MN"
+   ],
+   [
+    "Ostiglia",
+    "MN"
+   ],
+   [
+    "Pegognaga",
+    "MN"
+   ],
+   [
+    "Poggio Rusco",
+    "MN"
+   ],
+   [
+    "Quingentole",
+    "MN"
+   ],
+   [
+    "Quistello",
+    "MN"
+   ],
+   [
+    "Roncoferraro",
+    "MN"
+   ],
+   [
+    "San Benedetto Po",
+    "MN"
+   ],
+   [
+    "San Giacomo delle Segnate",
+    "MN"
+   ],
+   [
+    "San Giovanni del Dosso",
+    "MN"
+   ],
+   [
+    "Schivenoglia",
+    "MN"
+   ],
+   [
+    "Sermide e Felonica",
+    "MN"
+   ],
+   [
+    "Serravalle a Po",
+    "MN"
+   ],
+   [
+    "Sustinente",
+    "MN"
+   ],
+   [
+    "Suzzara",
+    "MN"
+   ]
+  ]
+ },
+ {
+  "id": "tuscia",
+  "nome": "Tuscia",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "VT"
+  ],
+  "comuni": [
+   [
+    "Acquapendente",
+    "VT"
+   ],
+   [
+    "Arlena di Castro",
+    "VT"
+   ],
+   [
+    "Bagnoregio",
+    "VT"
+   ],
+   [
+    "Barbarano Romano",
+    "VT"
+   ],
+   [
+    "Bassano Romano",
+    "VT"
+   ],
+   [
+    "Bassano in Teverina",
+    "VT"
+   ],
+   [
+    "Blera",
+    "VT"
+   ],
+   [
+    "Bolsena",
+    "VT"
+   ],
+   [
+    "Bomarzo",
+    "VT"
+   ],
+   [
+    "Calcata",
+    "VT"
+   ],
+   [
+    "Canepina",
+    "VT"
+   ],
+   [
+    "Canino",
+    "VT"
+   ],
+   [
+    "Capodimonte",
+    "VT"
+   ],
+   [
+    "Capranica",
+    "VT"
+   ],
+   [
+    "Caprarola",
+    "VT"
+   ],
+   [
+    "Carbognano",
+    "VT"
+   ],
+   [
+    "Castel Sant'Elia",
+    "VT"
+   ],
+   [
+    "Castiglione in Teverina",
+    "VT"
+   ],
+   [
+    "Celleno",
+    "VT"
+   ],
+   [
+    "Cellere",
+    "VT"
+   ],
+   [
+    "Civita Castellana",
+    "VT"
+   ],
+   [
+    "Civitella d'Agliano",
+    "VT"
+   ],
+   [
+    "Corchiano",
+    "VT"
+   ],
+   [
+    "Fabrica di Roma",
+    "VT"
+   ],
+   [
+    "Faleria",
+    "VT"
+   ],
+   [
+    "Farnese",
+    "VT"
+   ],
+   [
+    "Gallese",
+    "VT"
+   ],
+   [
+    "Gradoli",
+    "VT"
+   ],
+   [
+    "Graffignano",
+    "VT"
+   ],
+   [
+    "Grotte di Castro",
+    "VT"
+   ],
+   [
+    "Ischia di Castro",
+    "VT"
+   ],
+   [
+    "Latera",
+    "VT"
+   ],
+   [
+    "Lubriano",
+    "VT"
+   ],
+   [
+    "Marta",
+    "VT"
+   ],
+   [
+    "Montalto di Castro",
+    "VT"
+   ],
+   [
+    "Monte Romano",
+    "VT"
+   ],
+   [
+    "Montefiascone",
+    "VT"
+   ],
+   [
+    "Monterosi",
+    "VT"
+   ],
+   [
+    "Nepi",
+    "VT"
+   ],
+   [
+    "Onano",
+    "VT"
+   ],
+   [
+    "Oriolo Romano",
+    "VT"
+   ],
+   [
+    "Orte",
+    "VT"
+   ],
+   [
+    "Piansano",
+    "VT"
+   ],
+   [
+    "Proceno",
+    "VT"
+   ],
+   [
+    "Ronciglione",
+    "VT"
+   ],
+   [
+    "San Lorenzo Nuovo",
+    "VT"
+   ],
+   [
+    "Soriano nel Cimino",
+    "VT"
+   ],
+   [
+    "Sutri",
+    "VT"
+   ],
+   [
+    "Tarquinia",
+    "VT"
+   ],
+   [
+    "Tessennano",
+    "VT"
+   ],
+   [
+    "Tuscania",
+    "VT"
+   ],
+   [
+    "Valentano",
+    "VT"
+   ],
+   [
+    "Vallerano",
+    "VT"
+   ],
+   [
+    "Vasanello",
+    "VT"
+   ],
+   [
+    "Vejano",
+    "VT"
+   ],
+   [
+    "Vetralla",
+    "VT"
+   ],
+   [
+    "Vignanello",
+    "VT"
+   ],
+   [
+    "Villa San Giovanni in Tuscia",
+    "VT"
+   ],
+   [
+    "Viterbo",
+    "VT"
+   ],
+   [
+    "Vitorchiano",
+    "VT"
+   ]
+  ]
+ },
+ {
+  "id": "cinque-terre",
+  "nome": "Cinque Terre",
+  "tipo": "Geografica",
+  "prov": [
+   "SP"
+  ],
+  "comuni": [
+   [
+    "Monterosso al Mare",
+    "SP"
+   ],
+   [
+    "Riomaggiore",
+    "SP"
+   ],
+   [
+    "Vernazza",
+    "SP"
+   ]
+  ]
+ },
+ {
+  "id": "casentino",
+  "nome": "Casentino",
+  "tipo": "Geografica",
+  "prov": [
+   "AR"
+  ],
+  "comuni": [
+   [
+    "Bibbiena",
+    "AR"
+   ],
+   [
+    "Capolona",
+    "AR"
+   ],
+   [
+    "Castel Focognano",
+    "AR"
+   ],
+   [
+    "Castel San Niccolò",
+    "AR"
+   ],
+   [
+    "Chitignano",
+    "AR"
+   ],
+   [
+    "Chiusi della Verna",
+    "AR"
+   ],
+   [
+    "Montemignaio",
+    "AR"
+   ],
+   [
+    "Ortignano Raggiolo",
+    "AR"
+   ],
+   [
+    "Poppi",
+    "AR"
+   ],
+   [
+    "Pratovecchio Stia",
+    "AR"
+   ],
+   [
+    "Subbiano",
+    "AR"
+   ],
+   [
+    "Talla",
+    "AR"
+   ]
+  ]
+ },
+ {
+  "id": "montefeltro",
+  "nome": "Montefeltro",
+  "tipo": "Storico-geografica",
+  "prov": [
+   "PU"
+  ],
+  "comuni": [
+   [
+    "Belforte all'Isauro",
+    "PU"
+   ],
+   [
+    "Carpegna",
+    "PU"
+   ],
+   [
+    "Frontino",
+    "PU"
+   ],
+   [
+    "Lunano",
+    "PU"
+   ],
+   [
+    "Macerata Feltria",
+    "PU"
+   ],
+   [
+    "Mercatino Conca",
+    "PU"
+   ],
+   [
+    "Monte Cerignone",
+    "PU"
+   ],
+   [
+    "Monte Grimano Terme",
+    "PU"
+   ],
+   [
+    "Piandimeleto",
+    "PU"
+   ],
+   [
+    "Pietrarubbia",
+    "PU"
+   ],
+   [
+    "Sassocorvaro Auditore",
+    "PU"
+   ],
+   [
+    "Tavoleto",
+    "PU"
+   ]
+  ]
+ },
+ {
+  "id": "oltrepo-pavese",
+  "nome": "Oltrepò Pavese",
+  "tipo": "Geografica",
+  "prov": [
+   "PV"
+  ],
+  "comuni": [
+   [
+    "Bagnaria",
+    "PV"
+   ],
+   [
+    "Borgoratto Mormorolo",
+    "PV"
+   ],
+   [
+    "Brallo di Pregola",
+    "PV"
+   ],
+   [
+    "Colli Verdi",
+    "PV"
+   ],
+   [
+    "Fortunago",
+    "PV"
+   ],
+   [
+    "Menconico",
+    "PV"
+   ],
+   [
+    "Montesegale",
+    "PV"
+   ],
+   [
+    "Ponte Nizza",
+    "PV"
+   ],
+   [
+    "Rocca Susella",
+    "PV"
+   ],
+   [
+    "Romagnese",
+    "PV"
+   ],
+   [
+    "Santa Margherita di Staffora",
+    "PV"
+   ],
+   [
+    "Val di Nizza",
+    "PV"
+   ],
+   [
+    "Varzi",
+    "PV"
+   ],
+   [
+    "Zavattarello",
+    "PV"
+   ]
+  ]
+ },
+ {
+  "id": "gargano",
+  "nome": "Gargano",
+  "tipo": "Geografica",
+  "prov": [
+   "FG"
+  ],
+  "comuni": [
+   [
+    "Apricena",
+    "FG"
+   ],
+   [
+    "Cagnano Varano",
+    "FG"
+   ],
+   [
+    "Carpino",
+    "FG"
+   ],
+   [
+    "Ischitella",
+    "FG"
+   ],
+   [
+    "Isole Tremiti",
+    "FG"
+   ],
+   [
+    "Lesina",
+    "FG"
+   ],
+   [
+    "Manfredonia",
+    "FG"
+   ],
+   [
+    "Mattinata",
+    "FG"
+   ],
+   [
+    "Monte Sant'Angelo",
+    "FG"
+   ],
+   [
+    "Peschici",
+    "FG"
+   ],
+   [
+    "Rignano Garganico",
+    "FG"
+   ],
+   [
+    "Rodi Garganico",
+    "FG"
+   ],
+   [
+    "San Giovanni Rotondo",
+    "FG"
+   ],
+   [
+    "San Marco in Lamis",
+    "FG"
+   ],
+   [
+    "San Nicandro Garganico",
+    "FG"
+   ],
+   [
+    "Serracapriola",
+    "FG"
+   ],
+   [
+    "Vico del Gargano",
+    "FG"
+   ],
+   [
+    "Vieste",
+    "FG"
+   ]
+  ]
+ },
+ {
+  "id": "madonie",
+  "nome": "Madonie",
+  "tipo": "Geografica",
+  "prov": [
+   "PA"
+  ],
+  "comuni": [
+   [
+    "Caltavuturo",
+    "PA"
+   ],
+   [
+    "Castelbuono",
+    "PA"
+   ],
+   [
+    "Castellana Sicula",
+    "PA"
+   ],
+   [
+    "Cefalù",
+    "PA"
+   ],
+   [
+    "Collesano",
+    "PA"
+   ],
+   [
+    "Geraci Siculo",
+    "PA"
+   ],
+   [
+    "Gratteri",
+    "PA"
+   ],
+   [
+    "Isnello",
+    "PA"
+   ],
+   [
+    "Petralia Soprana",
+    "PA"
+   ],
+   [
+    "Petralia Sottana",
+    "PA"
+   ],
+   [
+    "Polizzi Generosa",
+    "PA"
+   ],
+   [
+    "Pollina",
+    "PA"
+   ],
+   [
+    "San Mauro Castelverde",
+    "PA"
+   ],
+   [
+    "Scillato",
+    "PA"
+   ],
+   [
+    "Sclafani Bagni",
+    "PA"
+   ]
+  ]
+ }
 ]
