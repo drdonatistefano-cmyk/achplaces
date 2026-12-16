@@ -48,6 +48,10 @@ try:
         if 'href="/manda-una-foto/"' not in t: male.append(f"{nome}: il piede non porta a Manda una foto")
     if '<link rel="canonical" href="https://achplaces.com/manda-una-foto/">' not in mf or 'id="en-boot"' not in mf:
         male.append("manda-una-foto: indirizzo canonico o lingua inglese")
+    # 16/12/2026 (Cobra: pagina oltre 400 KB): righe senza data-q e senza rel ripetuti, ricerca dal testo della riga
+    if "data-q=" in f or 'rel="noopener"' in f: male.append("fonti: tornati data-q o rel ripetuti su ogni riga (pagina pesante)")
+    if len(f.encode()) > 650_000: male.append(f"fonti: pagina di {len(f.encode()) // 1000} KB (era 541 KB dopo l'alleggerimento)")
+    if "a.hostname" not in f or "x.parentNode.dataset.t" not in f: male.append("fonti: la ricerca non legge nome, dominio e tipo dalla riga")
 finally:
     shutil.rmtree(d, ignore_errors=True)
 print(f"prova pagine Metodo e Fonti: {len(male)} problemi")

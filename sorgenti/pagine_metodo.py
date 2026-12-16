@@ -111,29 +111,35 @@ def tabella_qc(Q):
             f"contati nel totale ma non nelle percentuali. {senza}</small>")
 
 
-def frow(v, reg):
+def frow(v, reg, tipo_nel_gruppo=False):
     cs = ""
     if v.get("c"):
         altri = f" e altri {v['nc'] - len(v['c'])}" if v.get("nc", 0) > len(v["c"]) else ""
         cs = f'<span class="fc">{"Comuni: " if v.get("nc", 0) > 1 else "Comune: "}{e(", ".join(v["c"]))}{altri}</span>'
     n = (f"{v['l']} luoghi" if v.get("l") else "scheda del comune") if reg else f"{nf(v['nc'])} comuni · {v['nr']} regioni"
     sec = "" if v.get("u") else ' <span class="fsecd">🟠 secondaria</span>'
-    q = e(" ".join([v["n"], v["d"]] + list(v.get("c") or [])).lower())
-    return (f'<div class="frow" data-t="{e(v["t"])}" data-q="{q}"><div class="fsx"><a href="https://{e(v["d"])}" target="_blank" '
-            f'rel="noopener">{e(v["n"])}</a>{sec}{cs}</div><span class="fn">{n}</span></div>')
+    # 16/12/2026 (Cobra: pagina oltre 400 KB): niente data-q (la ricerca lo ricava dal nome, dal dominio del link e dai
+    # comuni scritti nella riga), niente rel="noopener" (i browser lo mettono da soli con target=_blank), data-t solo dove
+    # la riga non sta già in un gruppo del suo tipo (nazionali).
+    dt = "" if tipo_nel_gruppo else f' data-t="{e(v["t"])}"'
+    return (f'<div class="frow"{dt}><div class="fsx"><a href="https://{e(v["d"])}" target="_blank">'
+            f'{e(v["n"])}</a>{sec}{cs}</div><span class="fn">{n}</span></div>')
 
 
 def gruppi(L, reg):
-    return "".join(f'<div class="fgrp"><h4>{e(l)} · {len(g)}</h4>{"".join(frow(v, reg) for v in g)}</div>'
+    return "".join(f'<div class="fgrp" data-t="{k}"><h4>{e(l)} · {len(g)}</h4>{"".join(frow(v, reg, True) for v in g)}</div>'
                    for k, l in FT for g in [[v for v in L if v["t"] == k]] if g)
 
 
 CERCA = """<script>/* filtri dell'archivio: testo, regione, tipo */
 (function(){var q=document.getElementById("srcq"),r=document.getElementById("srcr"),t=document.getElementById("srct"),c=document.getElementById("srccount");
 var fold=function(s){return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")};
+/* 16/12/2026: tipo dalla riga o dal suo gruppo; testo cercato = nome, dominio del link e comuni (come il vecchio data-q) */
+var tipo=function(x){return x.dataset.t!=null?x.dataset.t:(x.parentNode.dataset.t||"")};
+var testo=function(x){if(x._q==null){var a=x.querySelector("a"),c=x.querySelector(".fc");x._q=fold((a?a.textContent+" "+a.hostname:"")+" "+(c?c.textContent:""))}return x._q};
 function va(){var Q=fold(q.value.trim()),R=r.value,T=t.value,n=0;
  document.querySelectorAll("details.fsec").forEach(function(d){var ok=!R||d.dataset.r===R||(!d.dataset.r&&!R);var m=0;
-  d.querySelectorAll(".frow").forEach(function(x){var s=ok&&(!T||x.dataset.t===T)&&(!Q||fold(x.dataset.q).indexOf(Q)>=0);x.hidden=!s;if(s)m++});
+  d.querySelectorAll(".frow").forEach(function(x){var s=ok&&(!T||tipo(x)===T)&&(!Q||testo(x).indexOf(Q)>=0);x.hidden=!s;if(s)m++});
   d.querySelectorAll(".fgrp").forEach(function(g){g.hidden=!g.querySelector(".frow:not([hidden])")});
   d.hidden=!m;if(Q||R)d.open=m>0;n+=m});
  c.textContent=(Q||R||T)?n.toLocaleString("it")+" enti trovati":c.dataset.tutti}
@@ -180,8 +186,8 @@ def main():
         h += (f'<details class="fsec" data-r="{e(r)}"><summary>🗺️ {e(RN.get(r, r))} <small>{len(L)} enti · {nc} comuni</small>'
               f"</summary>{gruppi(L, True)}</details>\n")
     if F["lav"]:
-        righe = "".join(f'<div class="frow" data-t="" data-q="{e((s["n"] + " " + s.get("note", "")).lower())}"><div class="fsx">'
-                        f'<a href="{e(s["h"])}" target="_blank" rel="noopener">{e(s["n"])}</a><span class="fc">'
+        righe = "".join(f'<div class="frow" data-t=""><div class="fsx">'
+                        f'<a href="{e(s["h"])}" target="_blank">{e(s["n"])}</a><span class="fc">'
                         f'{"🔜 da consultare" if s["uso"] == "da consultare" else "👁️ consultata, non usata"}'
                         f'{" · " + e(s["note"]) if s.get("note") else ""}</span></div></div>' for s in F["lav"])
         h += (f'<details class="fsec" data-r="-"><summary>🗂️ Da consultare o scartate <small>{len(F["lav"])}</small></summary>'
