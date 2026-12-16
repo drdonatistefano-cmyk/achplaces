@@ -764,20 +764,30 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Empoli|Sincresis - D'a Spazio D'arte",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-12-15",
-   "vedi": "https://achevents.com/firenze/?luogo=Sincresis%20-%20D%27a%20Spazio%20D%27arte&modo=m",
+   "chiave": "Firenze|Archivio di Stato di Firenze",
+   "dettaglio": "2 mostra/e",
+   "dal": "2026-12-14",
+   "vedi": "https://achevents.com/firenze/?luogo=Archivio%20di%20Stato%20di%20Firenze&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Firenze|Archivio di Stato di Firenze",
-   "dettaglio": "2 mostra/e",
-   "dal": "2026-12-14",
-   "vedi": "https://achevents.com/firenze/?luogo=Archivio%20di%20Stato%20di%20Firenze&modo=m",
+   "chiave": "Firenze|Biblioteca Marucelliana",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/firenze/?luogo=Biblioteca%20Marucelliana&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Firenze|Biblioteca Riccardiana di Firenze",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/firenze/?luogo=Biblioteca%20Riccardiana%20di%20Firenze&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -1138,6 +1148,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-15",
    "vedi": "https://achevents.com/lucca/?luogo=Santa%20Maria%20della%20Stella&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Lucca|Biblioteca Statale di Lucca",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/lucca/?luogo=Biblioteca%20Statale%20di%20Lucca&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -2044,10 +2064,30 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Napoli|Archivio di Stato di Napoli",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/napoli/?luogo=Archivio%20di%20Stato%20di%20Napoli&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Napoli|Casa Morra",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-15",
    "vedi": "https://achevents.com/napoli/?luogo=Casa%20Morra&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Napoli|Complesso monumentale Purgatorio ad Arco",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/napoli/?luogo=Complesso%20monumentale%20Purgatorio%20ad%20Arco&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -2114,6 +2154,16 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Napoli|Museo \"Diego Aragona Pignatelli Cortes\"",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/napoli/?luogo=Museo%20%22Diego%20Aragona%20Pignatelli%20Cortes%22&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Napoli|Palazzo Degas",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-15",
@@ -2138,6 +2188,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-15",
    "vedi": "https://achevents.com/napoli/?luogo=Reggia%20di%20Portici&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Napoli|Soprintendenza Archivistica e Bibliografica della Campania",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/napoli/?luogo=Soprintendenza%20Archivistica%20e%20Bibliografica%20della%20Campania&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -2338,16 +2398,6 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-14",
    "vedi": "https://achevents.com/palermo/?luogo=Abaco%20Prime&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Palermo|Cappella dell’Incoronata",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-12-14",
-   "vedi": "https://achevents.com/palermo/?luogo=Cappella%20dell%E2%80%99Incoronata&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -2624,6 +2674,16 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Reggio di Calabria|Archivio di Stato di Reggio Calabria",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/reggio-calabria/?luogo=Archivio%20di%20Stato%20di%20Reggio%20Calabria&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Reggio nell'Emilia|Spazioc21",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-15",
@@ -2764,6 +2824,26 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Roma|Direzione Generale Archeologia, Belle Arti e Paesaggio",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/roma/?luogo=Direzione%20Generale%20Archeologia%2C%20Belle%20Arti%20e%20Paesaggio&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Roma|Drugstore Museum e Circuito Necropoli Portuense",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/roma/?luogo=Drugstore%20Museum%20e%20Circuito%20Necropoli%20Portuense&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Roma|Eddart",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-15",
@@ -2864,6 +2944,16 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Roma|Gallerie Nazionali di Arte Antica di Roma - Galleria Corsini",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/roma/?luogo=Gallerie%20Nazionali%20di%20Arte%20Antica%20di%20Roma%20-%20Galleria%20Corsini&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Roma|Gallery Morphè",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-14",
@@ -2875,7 +2965,7 @@
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Roma|IILA",
-   "dettaglio": "1 mostra/e, 1 spettacolo/i",
+   "dettaglio": "1 mostra/e",
    "dal": "2026-12-14",
    "vedi": "https://achevents.com/roma/?luogo=IILA&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
@@ -2995,7 +3085,7 @@
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Roma|Palazzo Cipolla",
-   "dettaglio": "1 mostra/e, 4 spettacolo/i",
+   "dettaglio": "1 mostra/e, 3 spettacolo/i",
    "dal": "2026-12-14",
    "vedi": "https://achevents.com/roma/?luogo=Palazzo%20Cipolla&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
@@ -3154,6 +3244,16 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Roma|Villa Caffarelli - Musei Capitolini",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/roma/?luogo=Villa%20Caffarelli%20-%20Musei%20Capitolini&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Roma|Z2o Galleria - Sara Zanin",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-15",
@@ -3288,16 +3388,6 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-14",
    "vedi": "https://achevents.com/taranto/?luogo=GATA&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Taranto|Parati",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-12-15",
-   "vedi": "https://achevents.com/taranto/?luogo=Parati&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -3678,6 +3768,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-15",
    "vedi": "https://achevents.com/venezia/?luogo=Centro%20Civico%20Bafile&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Portogruaro|Museo archeologico nazionale Concordiese di Portogruaro",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-16",
+   "vedi": "https://achevents.com/venezia/?luogo=Museo%20archeologico%20nazionale%20Concordiese%20di%20Portogruaro&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
