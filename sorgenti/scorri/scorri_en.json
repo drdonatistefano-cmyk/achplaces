@@ -116,7 +116,10 @@
   "Comuni con più luoghi": "Towns with the most places",
   "Bandiere arancioni": "Orange Flags",
   "Bandiera arancione": "Orange Flag",
-  "Borghi più belli": "Most beautiful villages"
+  "Borghi più belli": "Most beautiful villages",
+  "Ingresso da verificare": "Admission to be checked",
+  "Probabilmente gratis": "Probably free",
+  "A pagamento": "Paid admission"
  },
  "PAT": [
   [
@@ -194,6 +197,10 @@
   [
    "^Vedi i (\\d[\\d.]*) luoghi$",
    "See the $1 places"
+  ],
+  [
+   "^(.+) · entra nel comune ›$",
+   "$1 · open the town page ›"
   ]
  ]
 }
