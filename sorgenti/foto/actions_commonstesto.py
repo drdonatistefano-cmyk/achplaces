@@ -7,6 +7,8 @@ solo JPEG/PNG larghi almeno 800, licenza libera, niente stemmi, mappe, disegni, 
 Scrive OUT_FOTO/meta-ct<gruppo>.json nel formato di actions_foto9.py, img/ (168) e grande/ (GRANDE, 800).
 Nomi solo generici (Centro storico, Borgo, Museo civico): corrisponde_generico().
 MODO=vicine (13/12/2026, Stefano 20:05 «Sì, ok»): foto di Commons entro 300 m dal punto del luogo col nome distintivo nel testo.
+MODO=file (17/12/2026, controllo di qualità delle schede nuove): la coda dice il file di Commons scelto ("file"):
+si scarica proprio quello, con autore e licenza; poi il controllo a vista come sempre.
 MODO=wikipedia: la foto principale della voce di Wikipedia in italiano che è proprio quel luogo (titolo e comune o coordinate).
 Uso: python sorgenti/foto/actions_commonstesto.py GRUPPO (con GRUPPI, CODA, OUT_FOTO, MINUTI, PAUSA). Prova: prova_commonstesto.py"""
 import hashlib, html, json, os, re, sys, time, unicodedata
@@ -96,6 +98,14 @@ def nome_img(p):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')[:40] + '-' + hashlib.md5(p.encode()).hexdigest()[:6] + '.webp'
 
 
+def domanda_file(x, II):
+    """MODO=file: i parametri per leggere il file scelto nella coda (None se la riga non ne ha uno)."""
+    f = (x.get('file') or '').strip()
+    if not f:
+        return None
+    return dict(II, titles=f if f.startswith('File:') else 'File:' + f)
+
+
 def main():
     import requests
     from io import BytesIO
@@ -126,11 +136,15 @@ def main():
         if time.time() > lim: print('tempo finito'); break
         provati.add(x['p']); n += 1
         generico = not distintive(x['n'], x['com'])
-        if generico and modo != 'testo': continue
+        if generico and modo not in ('testo', 'file'): continue
         II = {'prop': 'imageinfo|categories', 'cllimit': 'max', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': grande, 'maxlag': 5,
               'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription', 'action': 'query', 'format': 'json', 'formatversion': 2}
         xy = x.get('xy')
-        if modo == 'vicine':
+        if modo == 'file':
+            q = domanda_file(x, II)
+            if not q: continue
+            r = get(API, params=q)
+        elif modo == 'vicine':
             if not xy or generico: continue
             r = get(API, params=dict(II, generator='geosearch', ggscoord='%s|%s' % (xy[0], xy[1]), ggsradius=300, ggsnamespace=6, ggslimit=30))
         elif modo == 'wikipedia':

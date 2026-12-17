@@ -29,6 +29,9 @@ casi = [
     (A.corrisponde_vicine('Torre del Fiscale', 'Roma', 'File:Torre del Fiscale 2.jpg'), True),
     (A.corrisponde_vicine('Torre del Fiscale', 'Roma', 'File:Parco degli acquedotti.jpg'), False),
     (round(A.km(44.49, 11.34, 44.50, 11.34), 1), 1.1),
+    (A.domanda_file({'file': 'Mores - Dolmen di Sa Coveccada (01).JPG'}, {'a': 1}), {'a': 1, 'titles': 'File:Mores - Dolmen di Sa Coveccada (01).JPG'}),
+    (A.domanda_file({'file': 'File:X.jpg'}, {})['titles'], 'File:X.jpg'),
+    (A.domanda_file({}, {}), None),
 ]
 ok = sum(1 for e, a in casi if e == a)
 for i, (e, a) in enumerate(casi):
