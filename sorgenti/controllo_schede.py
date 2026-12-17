@@ -5,7 +5,7 @@ corretto indirizzo dei link, biglietti, interazione con altri siti»).
 
 Apre ogni scheda in Scorri come la vede chi visita il sito (browser vero, telefono 390 px) e guarda:
   foto       c'è una foto propria (non quella del comune) con autore e licenza nei crediti
-  mappa      il punto è preciso (lettere o, w, v, m, n di coord-luoghi.json) e non è fra i punti fuori comune
+  mappa      il punto è preciso (lettere o, w, v, m, n di coord-luoghi.json); i punti fuori comune non vanno sulla mappa (avviso)
   indirizzo  non è solo il nome del comune
   fonti      almeno una fonte, tutte https; con --esiti, ogni pagina è stata letta davvero (Xweb: «pagina | url»)
   link       i tasti Orari, Tariffe, Sito/Portale non portano alla pagina generica del comune quando la scheda ne ha una propria
@@ -30,7 +30,8 @@ def giudica(s, punto, fuori, esiti):
     if not punto:
         r["mappa"] = ("AVVISO", "senza punto: sulla mappa al centro del comune")
     elif fuori:
-        r["mappa"] = ("NO", "punto fuori dal comune")
+        # costruisci.py non mette sulla mappa i punti fuori comune (luoghi omonimi altrove): il luogo resta sul centro del comune
+        r["mappa"] = ("AVVISO", "punto trovato fuori dal comune, scartato: sulla mappa al centro del comune")
     else:
         r["mappa"] = ("OK", "%.5f %.5f (%s)" % (punto[0], punto[1], punto[2])) if punto[2] in PRECISI else ("AVVISO", "punto non preciso (%s)" % punto[2])
     ind = (s.get("indirizzo") or "").strip()
