@@ -1606,7 +1606,7 @@ function apriScheda(p,l){
   var pr=provDi(p);if(!DETOK[pr]){attesa(true,"Apro la scheda…");caricaDet(pr).then(function(){apriScheda(p,l)});return}
   attesa(false);
   var gm="https://www.google.com/maps/dir/?api=1&destination="+((p.lat!=null&&p.lng!=null)?p.lat+"%2C"+p.lng:encodeURIComponent(p.name.split(/[:(]/)[0].trim()+", "+(String(p.address||"").indexOf(p.com)>=0?p.address:(p.address||"")+", "+p.com)));
-  var cm=comuneDi(p),ver=cm.verified||"",t=tkUrl(p),c=catDi(p);
+  var cm=comuneDi(p),ver=p.ver||cm.verified||"",t=tkUrl(p),c=catDi(p);
   function cel(h,icn,lab,cls,extra){cls=cls||"";return '<a class="sgb'+cls+'" href="'+esc(h)+'" target="_blank" rel="noopener'+(cls.indexOf("par")>=0?" sponsored":"")+'"'+(extra||"")+">"+ic(icn)+"<span>"+lab+"</span></a>"}
   var tk;
   if(p.free===true)tk=p.ticketUrl?cel(p.ticketUrl,"check","Gratis · prenota"," pri"):'<div class="sgb pri" role="note">'+ic("check")+"<span>Ingresso gratuito</span></div>";

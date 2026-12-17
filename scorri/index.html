@@ -1878,7 +1878,7 @@ var MAN=null,G=null,FOTOM={},DETOK={},DETP={},CR={},SCHEDE=null,CARB={};
    dati (pagina non ricostruita), si usano dati e fotom della guida come prima.
    Foto compatte: un valore per luogo nell'ordine dei dati (id = comune--luogo), più i luoghi fuori dai dati (r); l'impronta
    degli id (FNV-1a) dice se l'ordine è lo stesso con cui è stato scritto: se no, fotoDaA dà null e si usa fotom. */
-var LEGGERI={"s": "datis.b5c4a2cf5b.json", "f": "fotoa.5f7afdc929.json", "d": "dati.af6ab2fd1d.json"};
+var LEGGERI={"s": "datis.b5c4a2cf5b.json", "f": "fotoa.5f7afdc929.json", "d": "dati.2cc3bdd93c.json"};
 function fotoDaA(D,A){if(!A||!A.a)return null;var F={},g=0,h=2166136261,v,id,i,j,k,c;
   for(i=0;i<D.c.length;i++){c=D.c[i];for(j=0;j<c.places.length;j++,g++){id=c.slug+"--"+c.places[j][0];
     for(k=0;k<id.length;k++){h^=id.charCodeAt(k);h=Math.imul(h,16777619)}h^=10;h=Math.imul(h,16777619);
@@ -2483,7 +2483,7 @@ function apriScheda(p,l){
   var pr=provDi(p);if(!DETOK[pr]){attesa(true,"Apro la scheda…");caricaDet(pr).then(function(){apriScheda(p,l)});return}
   attesa(false);
   var gm="https://www.google.com/maps/dir/?api=1&destination="+((p.lat!=null&&p.lng!=null)?p.lat+"%2C"+p.lng:encodeURIComponent(p.name.split(/[:(]/)[0].trim()+", "+(String(p.address||"").indexOf(p.com)>=0?p.address:(p.address||"")+", "+p.com)));
-  var cm=comuneDi(p),ver=cm.verified||"",t=tkUrl(p),c=catDi(p);
+  var cm=comuneDi(p),ver=p.ver||cm.verified||"",t=tkUrl(p),c=catDi(p);
   function cel(h,icn,lab,cls,extra){cls=cls||"";return '<a class="sgb'+cls+'" href="'+esc(h)+'" target="_blank" rel="noopener'+(cls.indexOf("par")>=0?" sponsored":"")+'"'+(extra||"")+">"+ic(icn)+"<span>"+lab+"</span></a>"}
   var tk;
   if(p.free===true)tk=p.ticketUrl?cel(p.ticketUrl,"check","Gratis · prenota"," pri"):'<div class="sgb pri" role="note">'+ic("check")+"<span>Ingresso gratuito</span></div>";

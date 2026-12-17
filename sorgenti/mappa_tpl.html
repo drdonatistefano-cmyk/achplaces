@@ -575,7 +575,7 @@ async function dettagli(pi){if(!DATA.U)await PXP;const p=P[pi],c=C[p.ci],x=XG()[
   det=det||{};const u=k=>k!=null&&k>=0?DATA.U[k]:'';
   return {desc:det.desc||x.ds||'',why:det.why,tip:det.tip,sn:det.statusNote,st:p.fl.includes('w')?'warn':p.fl.includes('x')?'closed':'ok',ac:det.access,du:det.duration,ad:det.address,pc:det.price,
     fr:p.fl.includes('g')?true:p.fl.includes('P')?false:null,cd:p.fl.includes('c'),in:p.fl.includes('i'),vw:p.fl.includes('v'),un:p.fl.includes('u'),fa:p.fl.includes('f'),ps:x.ps,hu:det.hoursUrl,tu:u(x.tu),tf:u(x.tf),tq:u(x.tq),gy:u(x.gy),
-    of:det.official,os:det.ownSite,wh:det.wh,whn:det.whn,wk:det.wk,src:det.sources,cs:c.sl,id:c.sl+'--'+(p.sx||sl40(p.n)),vf:DATA.VER[c.v],lk:'index.html#'+c.sl,la:x.ll?x.ll[0]:null,lo:x.ll?x.ll[1]:null};}
+    of:det.official,os:det.ownSite,wh:det.wh,whn:det.whn,wk:det.wk,src:det.sources,cs:c.sl,id:c.sl+'--'+(p.sx||sl40(p.n)),vf:det.ver||DATA.VER[c.v],lk:'index.html#'+c.sl,la:x.ll?x.ll[0]:null,lo:x.ll?x.ll[1]:null};}
 const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 function tkUrl(d){if(d.tq)return [d.tq,'Tiqets'];if(d.gy&&/biglietto|ingresso|salta|ticket/.test(d.gy))return [d.gy,'GetYourGuide'];return d.tu?[d.tu,'']:null;}
 /* 20/11/2026: clic sui partner per la pagina delle visite (stessa forma della guida: partner/<dominio di arrivo>/<luogo>) */

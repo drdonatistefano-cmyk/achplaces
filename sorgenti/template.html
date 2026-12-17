@@ -1626,7 +1626,7 @@ document.addEventListener("keydown",e=>{if(!$("sheet").classList.contains("open"
 function openSheet(id,from){
   const p=CUR.find(x=>x.id===id);if(!p)return;lastFocus=from||null;
   const gm=`https://www.google.com/maps/dir/?api=1&destination=${(p.lat!=null&&p.lng!=null)?p.lat+"%2C"+p.lng:encodeURIComponent(p.name.split(/[:(]/)[0].trim()+", "+(p.address.includes(p.com)?p.address:p.address+", "+p.com))}`;
-  const ver=(COMUNI.find(c=>c.slug===p.comSlug)||C).verified;
+  const ver=p.ver||(COMUNI.find(c=>c.slug===p.comSlug)||C).verified;
   const sh=$("sheet");sh.style.setProperty("--g",gcol(p.cat));
   sh.innerHTML=(()=>{
     /* 16/11/2026 prototipo «Scheda C» (scelta di Stefano): testa con la miniatura gia' scaricata, testo, poi tutti i link

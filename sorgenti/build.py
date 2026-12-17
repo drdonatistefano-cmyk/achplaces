@@ -5,6 +5,7 @@ import json, re, os, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, "data")
 VERIFIED = "6 novembre 2026"
+import link_scheda as _LS   # 17/12/2026
 PROV = {"BO": ("Bologna", "Città metropolitana", "emilia-romagna"), "RA": ("Ravenna", "Provincia", "emilia-romagna"),
         "FE": ("Ferrara", "Provincia", "emilia-romagna"), "FC": ("Forlì-Cesena", "Provincia", "emilia-romagna"),
         "RN": ("Rimini", "Provincia", "emilia-romagna"), "FI": ("Firenze", "Città metropolitana", "toscana"),
@@ -161,7 +162,9 @@ def parse(path):
             if price == "free" and "price" in extra: free = True
             status = "closed" if "c" in flags else ("warn" if "w" in flags else "ok")
             pid = c["slug"] + "--" + slugify(name)[:40]
-            off = extra.get("off", c["ert"])
+            # 17/12/2026 (Stefano 10:14, link corretti): senza sito proprio, la pagina ufficiale del luogo nelle sue fonti
+            # (sorgenti/link_scheda.py), non quella del comune
+            off = extra.get("off") or _LS.pagina_del_luogo(srcs, c["ert"], extra.get("nome") or name)
             base_src = [f"{c['rname']}, {c['name']}", c["ert"], "uff"]
             if not any(s[1] == c["ert"] for s in srcs):
                 srcs.append(base_src)
@@ -175,6 +178,7 @@ def parse(path):
                      hours=extra.get("hours", "Verifica sul sito ufficiale prima di partire" if free is not True else "Spazio aperto o accesso libero; verifica eventuali limitazioni"),
                      booking=extra.get("book", "Non indicata dalle fonti"), duration=extra.get("durata", DUR[t]), t=t,
                      access=extra.get("access", "Da verificare con il gestore"), official=off, ownSite=("off" in extra or extra.get("book","").startswith("http")), sources=srcs)
+            if extra.get("ver"): p["ver"] = _LS.data_verifica(extra["ver"], VERIFIED)   # 17/12/2026: data di verifica della riga
             lk = LINKS["spec"].get(c["name"] + "|" + name, {})
             p["hoursUrl"] = extra.get("orari") or lk.get("orari", "")
             p["ticketUrl"] = extra.get("biglietti") or lk.get("biglietti", "")
@@ -355,7 +359,7 @@ for _c in comuni:
 _tqp=[_p for _c in comuni for _p in _c["places"] if _p.get("tq")]
 print("GetYourGuide: luoghi abbinati", sum(1 for _c in comuni for _p in _c["places"] if _p.get("gy")))
 print("Tiqets: luoghi abbinati", len(_tqp), "| bottone in card", sum(1 for _p in _tqp if _p.get("free") is not True and not _p.get("ticketUrl")), "| link in scheda", sum(1 for _p in _tqp if _p.get("free") is not True), "| gratuiti esclusi", sum(1 for _p in _tqp if _p.get("free") is True))
-PESANTI = ("why", "access", "official", "ownSite", "sources", "tip", "statusNote", "hoursUrl", "wk", "wh", "whn")   # ticketUrl resta nell'indice: tasto Ticket nelle card (8/11)
+PESANTI = ("ver", "why", "access", "official", "ownSite", "sources", "tip", "statusNote", "hoursUrl", "wk", "wh", "whn")   # ticketUrl resta nell'indice: tasto Ticket nelle card (8/11)
 VIA = ("hours", "booking", "rev", "mic")          # non usati dalla pagina
 # 9/11/2026 prezzo stimato (richiesta di Stefano) per i luoghi con ingresso «da verificare»: dai luoghi verificati dello stesso
 # tipo (nella stessa regione se ce ne sono almeno 8, altrimenti in tutta la guida). Se almeno 3 su 4 sono gratuiti → «probabilmente
