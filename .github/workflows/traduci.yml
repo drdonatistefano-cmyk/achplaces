@@ -30,7 +30,9 @@ jobs:
         with: { python-version: '3.12' }
       - name: Modello
         run: |
-          pip install -q ctranslate2 sentencepiece sacremoses "transformers[torch]" --extra-index-url https://download.pytorch.org/whl/cpu
+          # 17/12/2026: dal 12/12 torch 2.6 legge i modelli solo con weights_only=True e la conversione di opus-mt-it-en
+          # (pesi .bin vecchio formato) si fermava: torch resta alla 2.5, ultima che li legge
+          pip install -q ctranslate2 sentencepiece sacremoses "torch==2.5.1" "transformers[torch]<4.50" --extra-index-url https://download.pytorch.org/whl/cpu
           ct2-transformers-converter --model Helsinki-NLP/opus-mt-it-en --output_dir modello --quantization int8
       - name: Traduci
         run: python sorgenti/traduci/traduci.py sorgenti/traduci/testi_it.jsonl out/memoria ${{ matrix.parte }} 12
