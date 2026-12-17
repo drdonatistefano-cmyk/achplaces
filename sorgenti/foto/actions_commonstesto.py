@@ -10,7 +10,7 @@ MODO=vicine (13/12/2026, Stefano 20:05 «Sì, ok»): foto di Commons entro 300 m
 MODO=file (17/12/2026, controllo di qualità delle schede nuove): la coda dice il file di Commons scelto ("file"):
 si scarica proprio quello, con autore e licenza; poi il controllo a vista come sempre.
 MODO=tutte (17/12/2026, Stefano 14:17 «cerca tutte le foto possibili»): per ogni luogo fino a 8 foto diverse da più
-ricerche (categorie di Commons e altri nomi indicati nella coda, nome e comune, parole distintive e comune, nome da solo,
+ricerche (file proposti da Orchestra, categorie di Commons e altri nomi indicati nella coda, nome e comune, parole distintive e comune, nome da solo,
 Commons entro 1 km dal punto); le chiavi sono «id~1», «id~2»…
 Nessun filtro automatico sul testo: si sceglie a vista sul foglio e solo la scelta entra nella guida.
 MODO=wikipedia: la foto principale della voce di Wikipedia in italiano che è proprio quel luogo (titolo e comune o coordinate).
@@ -159,7 +159,9 @@ def main():
             visti, k = set(), 0
             ric = [dict(II, generator='search', gsrnamespace=6, gsrlimit=15, gsrsearch=v + ' filetype:bitmap') for v in ricerche_tutte(x)]
             # categorie di Commons e altri nomi noti del luogo (dalla coda: "cat", "altri"), prima delle ricerche larghe
-            ric = [dict(II, generator='categorymembers', gcmtitle=c, gcmtype='file', gcmlimit=20) for c in x.get('cat', [])] + \
+            # i file proposti da Orchestra (foto-motori: motori di ricerca → pagine File: di Commons) vengono prima di tutto
+            ric = ([dict(II, titles='|'.join(x['files'][:8]))] if x.get('files') else []) + \
+                  [dict(II, generator='categorymembers', gcmtitle=c, gcmtype='file', gcmlimit=20) for c in x.get('cat', [])] + \
                   [dict(II, generator='search', gsrnamespace=6, gsrlimit=15, gsrsearch=v + ' filetype:bitmap') for v in x.get('altri', [])] + ric
             if xy: ric.append(dict(II, generator='geosearch', ggscoord='%s|%s' % (xy[0], xy[1]), ggsradius=1000, ggsnamespace=6, ggslimit=30))
             for q in ric:
