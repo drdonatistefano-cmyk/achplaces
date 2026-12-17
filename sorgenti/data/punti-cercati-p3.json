@@ -1,4 +1,9 @@
 {
+"alberona-fg--belvedere-del-muraglione": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "anghiari-ar--borghetto-e-campano": {
 "quando": "2026-12-17",
 "visto": "Museo della Battaglia e di Anghiari",
@@ -13,12 +18,30 @@
 "visto": "",
 "scartato": null
 },
+"ardauli-or--necropoli-di-mandras-mrandas": {
+"quando": "2026-12-17",
+"visto": "Domus de Janas di Mandras",
+"scartato": [
+40.085173,
+8.951335,
+"strada Mandras, 09081 Ardauli OR, Italia"
+]
+},
 "ardea-rm--pomodoro-pantano-e-boccacce": {
 "quando": "2026-12-17",
 "visto": "Ardea",
 "scartato": [
 41.606907,
 12.510789,
+""
+]
+},
+"atrani-sa--centro-storico-e-piazza-umberto-i": {
+"quando": "2026-12-17",
+"visto": "Atrani",
+"scartato": [
+40.635793,
+14.60862,
 ""
 ]
 },
@@ -31,6 +54,13 @@
 "Via Bruno Buozzi, 2, 42025 Corte Tegge RE, Italia"
 ]
 },
+"bari-ba--chiesa-di-santa-teresa-dei-maschi": {
+"lat": 41.12772,
+"lon": 16.870393,
+"nome": "Parrocchia Santa Teresa dei Maschi",
+"indirizzo": "Str. Santa Teresa dei Maschi, 26, 70122 Bari BA, Italia",
+"quando": "2026-12-17"
+},
 "baricella-bo--cappella-zucchini": {
 "quando": "2026-12-17",
 "visto": "Oratorio di San Marco",
@@ -40,12 +70,31 @@
 "Via Roma, 102, 40052 Baricella BO, Italia"
 ]
 },
+"barletta-bt--castello-e-museo-civico": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "bibbona-li--borgo-medievale-e-arco-di-bacco": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
 },
+"bisacquino-pa--campagna-dei-monti-sicani": {
+"quando": "2026-12-17",
+"visto": "Monti Sicani",
+"scartato": [
+37.8167,
+13.1667,
+"90040 Roccamena PA, Italia"
+]
+},
 "boville-ernica-fr--centro-storico-e-mura-medievali": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"caltagirone-ct--botteghe-dei-ceramisti": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
@@ -59,6 +108,16 @@
 "Via Carlo Piaggia, 74, 55012 Capannori LU, Italia"
 ]
 },
+"carbonia-su--museo-etnografico-delle-attivita-agropas": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"carloforte-su--centro-storico-e-caruggi": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "casalvieri-fr--centro-storico-porta-di-san-giovanni-e-p": {
 "quando": "2026-12-17",
 "visto": "Porta S. Giovanni",
@@ -67,6 +126,11 @@
 12.509362,
 "P.za di S. Giovanni in Laterano, 00100 Roma RM, Italia"
 ]
+},
+"cassinetta-di-lugagnano-mi--ponte-sul-naviglio-grande-e-statua-di-sa": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
 },
 "castelfranco-emilia-mo--percorso-lungo-il-panaro": {
 "quando": "2026-12-17",
@@ -92,6 +156,18 @@
 ]
 },
 "cesena-fc--villa-silvia-carducci-musicalia-e-museo-": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"cheremule-ss--parco-dei-petroglifi": {
+"lat": 40.486436,
+"lon": 8.730242,
+"nome": "Parco dei Petroglifi",
+"indirizzo": "07040 Cheremule SS, Italia",
+"quando": "2026-12-17"
+},
+"chiaramonte-gulfi-rg--museo-d-arte-sacra": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
@@ -136,6 +212,34 @@
 "visto": "",
 "scartato": null
 },
+"forza-d-agro-me--ville-comunali-g-falcone-e-d-lombardo": {
+"quando": "2026-12-17",
+"visto": "Villa comunale Gino Prudente",
+"scartato": [
+38.208476,
+15.558435,
+"Viale Regina Elena, 98121 Messina ME, Italia"
+]
+},
+"gallipoli-le--citta-vecchia-mura-e-riviera": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"gangi-pa--musei-di-palazzo-sgadari": {
+"quando": "2026-12-17",
+"visto": "Museo Civico Santi Naselli",
+"scartato": [
+37.795202,
+14.207859,
+"C.so Giuseppe Fedele Vitale, 54, 90024 Gangi PA, Italia"
+]
+},
+"giarre-ct--centro-storico-tra-via-callipoli-e-corso": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "greccio-ri--chiesa-di-santa-maria-del-giglio": {
 "quando": "2026-12-17",
 "visto": "Santuario Francescano del Presepe di Greccio",
@@ -149,6 +253,33 @@
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
+},
+"irgoli-nu--monte-albo-e-bosco-di-talache": {
+"quando": "2026-12-17",
+"visto": "Monte Albo",
+"scartato": [
+40.533333,
+9.583333,
+"08020 Lodè NU, Italia"
+]
+},
+"ischia-di-castro-vt--torre-dell-orologio-e-borgo-medievale": {
+"quando": "2026-12-17",
+"visto": "Castello Aragonese d'Ischia",
+"scartato": [
+40.731281,
+13.963613,
+"Castello Aragonese d, 80077 Ischia NA, Italia"
+]
+},
+"lesina-fg--museo-etnografico-casa-del-pescatore": {
+"quando": "2026-12-17",
+"visto": "Centro storico di Lesina",
+"scartato": [
+41.86533,
+15.351736,
+"Via Massimiliano Biscotti, 2/24, 71010 Lesina FG, Italia"
+]
 },
 "livorno-li--quartiere-venezia-nuova": {
 "quando": "2026-12-17",
@@ -164,7 +295,31 @@
 "visto": "",
 "scartato": null
 },
+"mazara-del-vallo-tp--lungomare-e-porto-peschereccio": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "minturno-lt--centro-storico-e-chiese": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"monopoli-ba--monopoli-sotterranea": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"monreale-pa--galleria-d-arte-civica-giuseppe-sciortin": {
+"quando": "2026-12-17",
+"visto": "Galleria d'Arte Moderna",
+"scartato": [
+38.115086,
+13.365857,
+"Via Sant'Anna, 21, 90133 Palermo PA, Italia"
+]
+},
+"monte-sant-angelo-fg--quartiere-junno": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
@@ -179,6 +334,60 @@
 "visto": "",
 "scartato": null
 },
+"mores-ss--dolmen-di-sa-coveccada": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"napoli-na--gallerie-d-italia-napoli": {
+"lat": 40.84057,
+"lon": 14.248718,
+"nome": "Gallerie d'Italia | Napoli",
+"indirizzo": "Via Toledo, 177, 80134 Napoli NA, Italia",
+"quando": "2026-12-17"
+},
+"nusco-av--osservatorio-della-biodiversita": {
+"quando": "2026-12-17",
+"visto": "Abbazia di Fontigliano",
+"scartato": [
+40.8578,
+15.099868,
+"83051 Nusco AV, Italia"
+]
+},
+"oniferi-nu--ex-parrocchiale-di-san-gavino-martire": {
+"quando": "2026-12-17",
+"visto": "Chiesa di San Gavino",
+"scartato": [
+40.272648,
+9.170348,
+"Via Fratelli Cambosu, 4, 08020 Oniferi NU, Italia"
+]
+},
+"oria-br--mam-museo-archeologico-e-dei-messapi-dem": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"orsara-di-puglia-fg--museo-diocesano-a-palazzo-varo": {
+"quando": "2026-12-17",
+"visto": "Museo Diocesano di Bovino",
+"scartato": [
+41.251151,
+15.33968,
+"Via Guevara, 55, 71023 Bovino FG, Italia"
+]
+},
+"osini-nu--nuraghi-sanu-e-orruttu": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"palazzolo-acreide-sr--salsiccia-di-palazzolo-e-cucina-iblea": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "palazzuolo-sul-senio-fi--in-mountain-bike-a-lozzole": {
 "quando": "2026-12-17",
 "visto": "Seniobike",
@@ -188,6 +397,15 @@
 "Via Roma, 47, 50035 Palazzuolo Sul Senio FI, Italia"
 ]
 },
+"palermo-pa--ciaculli-e-le-malaseni": {
+"quando": "2026-12-17",
+"visto": "Ciaculli",
+"scartato": [
+38.076735,
+13.405058,
+""
+]
+},
 "palestrina-rm--villa-imperiale-e-chiesa-di-santa-maria-": {
 "quando": "2026-12-17",
 "visto": "Chiesetta di Santa Maria in Villa",
@@ -195,6 +413,15 @@
 42.217234,
 13.050886,
 "02020 Marcetelli RI, Italia"
+]
+},
+"parabita-le--centro-storico-e-palazzi": {
+"quando": "2026-12-17",
+"visto": "Palazzo Ferrari (xvi sec.)",
+"scartato": [
+40.049171,
+18.127286,
+"Via S. Nicola, 22, 73052 Parabita LE, Italia"
 ]
 },
 "parma-pr--palazzo-pigorini": {
@@ -213,6 +440,15 @@
 "Via Giacomo Matteotti, 27, 43016 Polesine Zibello PR, Italia"
 ]
 },
+"piazza-armerina-en--centro-storico": {
+"quando": "2026-12-17",
+"visto": "Piazza Armerina",
+"scartato": [
+37.385618,
+14.370557,
+""
+]
+},
 "pienza-si--tepotratos-scene-del-teatro-popolare-tra": {
 "quando": "2026-12-17",
 "visto": "Teatro Povero di Monticchiello",
@@ -221,6 +457,20 @@
 11.725718,
 "Piazza Nuova, 1, 53026 Monticchiello SI, Italia"
 ]
+},
+"pontelandolfo-bn--borgo-antico": {
+"quando": "2026-12-17",
+"visto": "Borgo Antico",
+"scartato": [
+41.424393,
+14.778276,
+"82024 Castelpagano BN, Italia"
+]
+},
+"prata-sannita-ce--museo-storico-militare": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
 },
 "prato-po--settembre-pratese-e-ostensione-del-cingo": {
 "quando": "2026-12-17",
@@ -257,6 +507,11 @@
 "visto": "",
 "scartato": null
 },
+"rocchetta-sant-antonio-fg--taralli-scaldatelli-e-formaggi-locali": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "roma-rm--arco-di-giano": {
 "lat": 41.889375,
 "lon": 12.482785,
@@ -271,6 +526,20 @@
 41.885726,
 12.715642,
 "accesso lungo, Via Prenestina Nuova, Km 2, 00132 Monte Compatri RM, Italia"
+]
+},
+"sala-consilina-sa--castello-normanno-e-chiesa-della-madonna": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"sambuca-di-sicilia-ag--salotto-politico-letterario-sambuchese-d": {
+"quando": "2026-12-17",
+"visto": "PUNTO VENDITA CANTINA CELLARO",
+"scartato": [
+37.651239,
+13.095192,
+"SS 188, C.da Anguilla, snc, 92017 Sambuca di Sicilia AG, Italia"
 ]
 },
 "san-benedetto-val-di-sambro-bo--monte-bastione-e-la-strada-romana": {
@@ -297,10 +566,38 @@
 "visto": "",
 "scartato": null
 },
+"san-marco-d-alunzio-me--centro-storico-e-piazza-aluntina": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "san-miniato-pi--mercato-dell-antiquariato-e-dell-artigia": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
+},
+"santadi-su--foresta-di-pantaleo-e-parco-di-gutturu-m": {
+"quando": "2026-12-17",
+"visto": "Parco Naturale Regionale di Gutturu Mannu",
+"scartato": [
+39.17247,
+8.915619,
+"09032 Assemini CA, Italia"
+]
+},
+"sarnico-bg--contrada-il-centro-medievale": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"sassari-ss--domus-de-janas-di-montale": {
+"quando": "2026-12-17",
+"visto": "Domus de janas",
+"scartato": [
+40.713535,
+8.597757,
+"Scala di Nalva, 07100 Sassari SS, Italia"
+]
 },
 "sermoneta-lt--mura-urbane-e-bastioni": {
 "quando": "2026-12-17",
@@ -323,6 +620,25 @@
 43.705503,
 13.186351,
 "Strada Comunale delle Grazie, 2, 60019 Senigallia AN, Italia"
+]
+},
+"teggiano-sa--lapidario-dianense": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"tempio-pausania-ss--centro-storico-di-granito": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"thiesi-ss--torre-prigione-aragonese": {
+"quando": "2026-12-17",
+"visto": "Torre Aragonese",
+"scartato": [
+40.839535,
+8.40151,
+"Piazza Cristoforo Colombo, 07046 Porto Torres SS, Italia"
 ]
 },
 "torrita-di-siena-si--mura-e-porte-di-torrita": {
@@ -348,9 +664,41 @@
 "Via della Cordonala, 00060 Mazzano Romano RM, Italia"
 ]
 },
+"tuscania-vt--raccolta-di-montebello-del-maestro-giuse": {
+"quando": "2026-12-17",
+"visto": "Tuscania",
+"scartato": [
+42.418541,
+11.870443,
+""
+]
+},
+"vico-equense-na--centro-storico": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"villaperuccio-su--parrocchiale-della-madonna-del-rosario": {
+"quando": "2026-12-17",
+"visto": "Chiesa Parrocchiale Beata Vergine del Rosario",
+"scartato": [
+39.111937,
+8.669115,
+"Piazza Chiesa, 5, 09010 Villaperuccio CA, Italia"
+]
+},
 "vinci-fi--percorso-d-arte-contemporanea-cavallo-pi": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
+},
+"zungoli-av--centro-storico": {
+"quando": "2026-12-17",
+"visto": "Zungoli",
+"scartato": [
+41.125776,
+15.203118,
+""
+]
 }
 }
