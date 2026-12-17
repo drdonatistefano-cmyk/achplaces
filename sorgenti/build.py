@@ -173,7 +173,7 @@ def parse(path):
             # 26/11/2026 (Collezione Panini chiede «APS» nel nome): l'indirizzo della pagina (id) nasce dal nome in testa alla
             # riga, che quindi NON si cambia mai; il nome che si vede si cambia con l'extra «nome=…» e l'indirizzo resta.
             p = dict(id=pid, name=extra.get("nome") or name, cat=cat, sub=sub, desc=desc, why=why, address=addr, price=ptxt, free=free,
-                     card="k" in flags, unesco="u" in flags, view="v" in flags, indoor="i" in flags, status=status,
+                     card="k" in flags, unesco="u" in flags, view="v" in flags, indoor="i" in flags, borgo="b" in flags, status=status,
                      statusNote=extra.get("note", "") if status != "ok" else "", rev=extra.get("rev", ""), tip=notip(extra.get("tip") or (extra.get("note", "") if status == "ok" else "")),
                      hours=extra.get("hours", "Verifica sul sito ufficiale prima di partire" if free is not True else "Spazio aperto o accesso libero; verifica eventuali limitazioni"),
                      booking=extra.get("book", "Non indicata dalle fonti"), duration=extra.get("durata", DUR[t]), t=t,
@@ -578,7 +578,7 @@ for _c in _leggeri:
     for k in ("scarti", "copertura", "minimo", "inv"): _c.pop(k, None)
     _pl = []
     for _p in _c["places"]:
-        f = ("F" if _p.get("free") is True else "P" if _p.get("free") is False else "") + ("c" if _p.get("card") else "") + ("u" if _p.get("unesco") else "") + ("v" if _p.get("view") else "") + ("i" if _p.get("indoor") else "")
+        f = ("F" if _p.get("free") is True else "P" if _p.get("free") is False else "") + ("c" if _p.get("card") else "") + ("u" if _p.get("unesco") else "") + ("v" if _p.get("view") else "") + ("i" if _p.get("indoor") else "") + ("b" if _p.get("borgo") else "")
         a = [_p["id"][len(_c["slug"]) + 2:], _p["name"], CK.index(_p["cat"]), _p["sub"], _p.get("desc", ""), f, "" if _p.get("status", "ok") == "ok" else _p["status"], _p.get("t", ""), _p.get("r", 0)]
         extra = {k: v for k, v in _p.items() if k not in ("id", "name", "cat", "sub", "desc", "free", "card", "unesco", "view", "indoor", "status", "t", "r")}
         if extra: a.append(extra)

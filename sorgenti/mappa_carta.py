@@ -51,6 +51,8 @@ html.sopra #map{cursor:auto}
 .mpin span{display:grid;place-items:center;min-width:16px;height:16px;padding:0;border-radius:999px;background:var(--pc);color:#1d160f;font:700 12px/1 system-ui,sans-serif;border:2px solid #fff;box-shadow:0 2px 8px -2px rgba(0,0,0,.5);transform:translate(-50%,-50%);width:max-content}
 .mpin span:not(:empty){min-width:26px;height:26px;padding:0 6px}
 .mpin.comune span{border-style:dashed}
+.mpin.borgo span{background:#e8b923;border:3px solid #7a4b00;min-width:22px;height:22px;box-shadow:0 0 0 3px rgba(232,185,35,.35),0 2px 8px -2px rgba(0,0,0,.5)}
+.mpin.borgo span:empty::after{content:'\1F3D8';font-size:12px;line-height:1}
 .mgru{background:none;border:0}
 .mgru span{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--ac,COLORE);color:#fff;font:700 13px/1 system-ui,sans-serif;border:3px solid rgba(255,255,255,.85);box-shadow:0 3px 12px -3px rgba(0,0,0,.5);transform:translate(-50%,-50%);width:max-content}
 .mpop{display:flex;flex-direction:column;gap:2px;min-width:200px}
