@@ -32,6 +32,8 @@ casi = [
     (A.domanda_file({'file': 'Mores - Dolmen di Sa Coveccada (01).JPG'}, {'a': 1}), {'a': 1, 'titles': 'File:Mores - Dolmen di Sa Coveccada (01).JPG'}),
     (A.domanda_file({'file': 'File:X.jpg'}, {})['titles'], 'File:X.jpg'),
     (A.domanda_file({}, {}), None),
+    (A.ricerche_tutte({'n': 'Necropoli di Brodu', 'com': 'Oniferi'})[0], '"Necropoli di Brodu" Oniferi'),
+    (A.ricerche_tutte({'n': 'Necropoli di Brodu', 'com': 'Oniferi'})[-1], 'Necropoli di Brodu'),
 ]
 ok = sum(1 for e, a in casi if e == a)
 for i, (e, a) in enumerate(casi):
