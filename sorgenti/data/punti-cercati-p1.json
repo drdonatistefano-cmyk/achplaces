@@ -1,4 +1,18 @@
 {
+"aci-castello-ct--scogliere-laviche-e-lungomare-di-aci-cas": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"anela-ss--foresta-di-anela": {
+"quando": "2026-12-17",
+"visto": "Forest'Anela",
+"scartato": [
+40.453047,
+9.026562,
+"07010 Anela SS, Italia"
+]
+},
 "arcinazzo-romano-rm--marrone-e-sagra-delle-castagne": {
 "quando": "2026-12-17",
 "visto": "Arcinazzo Romano",
@@ -41,12 +55,22 @@
 "Via di Mezzo, 17, 55051 Barga LU, Italia"
 ]
 },
+"bari-ba--musei-dell-universita-di-bari": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "bibbiena-ar--raccolta-rurale-casa-rossi-e-sentiero-de": {
 "lat": 43.730416,
 "lon": 11.811985,
 "nome": "Sentiero delle bonifiche agrarie e raccolta rurale \"Casa Rossi\"",
 "indirizzo": "Via Nazionale, 32, 52011 Soci AR, Italia",
 "quando": "2026-12-17"
+},
+"biccari-fg--museo-etnografico-della-civilta-contadin": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
 },
 "borghi-fc--poggio-dei-borghi": {
 "quando": "2026-12-17",
@@ -57,10 +81,24 @@
 "Contrada Poggio, 7, 63825 Monterubbiano FM, Italia"
 ]
 },
+"bovino-fg--centro-storico-e-portali-in-pietra": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "bracciano-rm--pesce-di-lago": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
+},
+"cagliari-ca--il-ghetto-centro-comunale-d-arte-e-cultu": {
+"quando": "2026-12-17",
+"visto": "Centro Comunale d'Arte il Ghetto di Cagliari",
+"scartato": [
+39.220405,
+9.114793,
+"Via Santa Croce, 18, 09124 Cagliari CA, Italia"
+]
 },
 "campi-bisenzio-fi--museo-d-arte-sacra-di-san-donnino": {
 "quando": "2026-12-17",
@@ -95,6 +133,11 @@
 "visto": "",
 "scartato": null
 },
+"cisternino-br--chiese-del-borgo-purgatorio-santa-lucia-": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "civitavecchia-rm--piazza-leandra-e-chiesa-della-stella": {
 "quando": "2026-12-17",
 "visto": "",
@@ -122,6 +165,25 @@
 12.602959,
 ""
 ]
+},
+"cusano-mutri-bn--museo-civico-del-territorio": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"felitto-sa--chiesa-di-santa-maria-assunta": {
+"quando": "2026-12-17",
+"visto": "Chiesa Madre di Santa Maria Assunta",
+"scartato": [
+40.628381,
+14.486838,
+"P.za Flavio Gioia, 84017 Positano SA, Italia"
+]
+},
+"ferla-sr--necropoli-di-san-martino": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
 },
 "fiesole-fi--villa-peyron-al-bosco-di-fontelucente": {
 "quando": "2026-12-17",
@@ -155,12 +217,83 @@
 "Italia"
 ]
 },
+"forza-d-agro-me--castello-normanno-e-guardiola": {
+"quando": "2026-12-17",
+"visto": "Castello Normanno - Svevo",
+"scartato": [
+37.554377,
+15.14924,
+"Piazza Castello, 95021 Aci Castello CT, Italia"
+]
+},
 "fumone-fr--borgo-mura-e-porte-del-castrum": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
 },
+"furore-sa--muri-d-artista-il-paese-dipinto": {
+"quando": "2026-12-17",
+"visto": "Fiordo di Furore",
+"scartato": [
+40.614616,
+14.554713,
+"Via Marina di Praia, 84010 Furore SA, Italia"
+]
+},
+"genoni-su--paleo-archeo-centro-p-ar-c": {
+"quando": "2026-12-17",
+"visto": "Museo P.Ar.C. Museo Paleontologico, Archeologico e Laboratorio didattico",
+"scartato": [
+39.798285,
+9.002307,
+"località Santu Antine, 09054 Genoni OR, Italia"
+]
+},
+"gravina-in-puglia-ba--ponte-dell-acquedotto": {
+"quando": "2026-12-17",
+"visto": "Ponte Acquedotto",
+"scartato": [
+40.819985,
+16.41316,
+""
+]
+},
+"la-maddalena-ss--fortificazioni-dell-arcipelago": {
+"quando": "2026-12-17",
+"visto": "Batterie di Punta Rossa",
+"scartato": [
+41.174827,
+9.468643,
+"Caprera, 07024 La Maddalena OT, Italia"
+]
+},
 "latina-lt--prefettura-ex-palazzo-del-governo": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"lecce-le--must-museo-storico-della-citta-di-lecce": {
+"lat": 40.351847,
+"lon": 18.170772,
+"nome": "MUST | Museo Storico della Città di Lecce",
+"indirizzo": "Via Degli Ammirati, 11, 73100 Lecce LE, Italia",
+"quando": "2026-12-17"
+},
+"letino-ce--centro-storico": {
+"quando": "2026-12-17",
+"visto": "Letino",
+"scartato": [
+41.452783,
+14.25546,
+""
+]
+},
+"lovere-bg--borgo-antico-e-torri-medievali": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"macomer-nu--monte-e-chiesetta-di-sant-antonio": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
@@ -172,6 +305,15 @@
 44.517258,
 11.33335,
 "Via Yuri Gagarin, 15-23, 40131 Bologna BO, Italia"
+]
+},
+"maruggio-ta--palazzo-del-commendatore": {
+"quando": "2026-12-17",
+"visto": "Palazzo dei Commendatori (XV sec.)",
+"scartato": [
+40.322293,
+17.572291,
+""
 ]
 },
 "montecatini-terme-pt--museo-della-propositura-di-san-pietro-ap": {
@@ -189,6 +331,15 @@
 "visto": "",
 "scartato": null
 },
+"monteverde-av--lago-di-san-pietro-fiume-ofanto-e-bosco-": {
+"quando": "2026-12-17",
+"visto": "Lago di San Pietro",
+"scartato": [
+41.011172,
+15.499083,
+"Provincia di Avellino, Italia"
+]
+},
 "monticelli-d-ongina-pc--torrente-chiavenna-e-oasi-di-pinedo": {
 "quando": "2026-12-17",
 "visto": "",
@@ -203,6 +354,50 @@
 ""
 ]
 },
+"morimondo-mi--borgo-cascine-e-grange": {
+"quando": "2026-12-17",
+"visto": "La Grancia",
+"scartato": [
+45.352523,
+8.955348,
+"Corte dei Cistercensi, 9, 20081 Morimondo MI, Italia"
+]
+},
+"napoli-na--musa-museo-degli-strumenti-astronomici": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"nicolosi-ct--museo-vulcanologico-dell-etna": {
+"quando": "2026-12-17",
+"visto": "Museo dell'Etna",
+"scartato": [
+37.622528,
+15.096248,
+"Via Dietro Serra, 6, 95029 Viagrande CT, Italia"
+]
+},
+"novara-di-sicilia-me--altre-chiese-del-centro": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"oliena-nu--centro-storico-e-rione-di-sa-maddalena": {
+"quando": "2026-12-17",
+"visto": "Oliena",
+"scartato": [
+40.27634,
+9.402089,
+""
+]
+},
+"oniferi-nu--necropoli-di-brodu": {
+"lat": 40.322119,
+"lon": 9.173527,
+"nome": "Necropoli di Brodu",
+"indirizzo": "SP47, 08020 Oniferi NU, Italia",
+"quando": "2026-12-17"
+},
 "orbetello-gr--tombolo-della-feniglia": {
 "quando": "2026-12-17",
 "visto": "Feniglia",
@@ -212,12 +407,34 @@
 "Italia"
 ]
 },
+"palazzolo-acreide-sr--palazzi-barocchi-del-centro": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"palermo-pa--palazzo-sant-elia": {
+"lat": 38.112398,
+"lon": 13.363692,
+"nome": "Fondazione Sant'Elia",
+"indirizzo": "Via Maqueda, 81, 90133 Palermo PA, Italia",
+"quando": "2026-12-17"
+},
 "parma-pr--museo-diffuso-delle-scienze-dell-univers": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
 },
 "percile-rm--ruderi-di-castel-del-lago-colle-morella": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"petralia-soprana-pa--miniera-di-salgemma-e-museo-del-sale-di-": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"petralia-sottana-pa--percorso-geologico-urbano": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
@@ -248,6 +465,15 @@
 "indirizzo": "Piazza Caduti Divisione Acqui Cefalonia e Corfu, 40, 56025 Pontedera PI, Italia",
 "quando": "2026-12-17"
 },
+"porto-torres-ss--cala-d-oliva": {
+"quando": "2026-12-17",
+"visto": "Cala d'Oliva",
+"scartato": [
+41.080272,
+8.334932,
+""
+]
+},
 "portomaggiore-fe--museo-del-sepolcreto-dei-fadieni": {
 "quando": "2026-12-17",
 "visto": "",
@@ -267,6 +493,20 @@
 ""
 ]
 },
+"presicce-acquarica-le--centro-storico-e-palazzi-nobiliari": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"ravello-sa--giardini-di-villa-cimbrone": {
+"quando": "2026-12-17",
+"visto": "Terrazza dell'Infinito",
+"scartato": [
+40.642198,
+14.610131,
+"Via Santa Chiara, 26, 84010 Ravello SA, Italia"
+]
+},
 "reggio-emilia-re--stazione-mediopadana-e-ponti-di-calatrav": {
 "quando": "2026-12-17",
 "visto": "",
@@ -281,6 +521,11 @@
 "Via Belvedere, 20, 48025 Riolo Terme RA, Italia"
 ]
 },
+"rocchetta-sant-antonio-fg--centro-storico-torre-civica-e-palazzo-ba": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "roma-rm--museo-francescano-dell-istituto-storico-": {
 "quando": "2026-12-17",
 "visto": "",
@@ -293,6 +538,33 @@
 41.884666,
 12.472079,
 "Largo Ascianghi, 5, 00153 Roma RM, Italia"
+]
+},
+"roseto-valfortore-fg--mulini-ad-acqua-e-museo-di-arte-antica": {
+"quando": "2026-12-17",
+"visto": "Antico Mulino ad Acqua",
+"scartato": [
+41.595031,
+14.911822,
+"SP39, 86040 Macchia Valfortore CB, Italia"
+]
+},
+"sambuca-di-sicilia-ag--quartiere-arabo": {
+"quando": "2026-12-17",
+"visto": "I Vicoli Saraceni",
+"scartato": [
+37.650049,
+13.115151,
+"Via Belvedere, 116, 92017 Sambuca di Sicilia AG, Italia"
+]
+},
+"sammichele-di-bari-ba--centro-storico-vignali-e-maschere-apotro": {
+"quando": "2026-12-17",
+"visto": "Sammichele di Bari",
+"scartato": [
+40.887319,
+16.948917,
+""
 ]
 },
 "san-casciano-dei-bagni-si--fonte-della-ficoncella": {
@@ -323,12 +595,94 @@
 "Via Cavour, 84, 40026 Imola BO, Italia"
 ]
 },
+"santa-margherita-di-belice-ag--villa-comunale": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"sardara-su--centro-storico": {
+"quando": "2026-12-17",
+"visto": "Area archeologica di Santa Anastasia",
+"scartato": [
+39.616651,
+8.820237,
+"Via Eleonora d'Arborea, 09030 Sardara VS, Italia"
+]
+},
+"sedilo-or--parco-archeologico-di-iloi": {
+"lat": 40.160171,
+"lon": 8.899622,
+"nome": "Parco archeologico di Iloi",
+"indirizzo": "5V8M+W8, 09076 Sedilo OR, Italia",
+"quando": "2026-12-17"
+},
+"sennori-ss--parrocchiale-di-san-basilio-magno": {
+"lat": 40.78933,
+"lon": 8.595326,
+"nome": "Chiesa Madre di San Basilio Magno",
+"indirizzo": "Largo Asproni, 9, 07036 Sennori SS, Italia",
+"quando": "2026-12-17"
+},
 "spilamberto-mo--centro-storico-e-via-romea": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
 },
+"spinazzola-bt--miniere-di-bauxite": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"summonte-av--grancia-di-santa-maria-del-preposito": {
+"quando": "2026-12-17",
+"visto": "Summonte",
+"scartato": [
+40.949565,
+14.744897,
+""
+]
+},
+"suni-or--stagno-di-pischina-e-paule": {
+"quando": "2026-12-17",
+"visto": "Stagno di Pauli 'e Sali",
+"scartato": [
+39.947015,
+8.507838,
+"09072 Cabras OR, Italia"
+]
+},
+"torre-del-greco-na--convento-dei-camaldoli": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"troina-en--chiesa-del-carmine": {
+"quando": "2026-12-17",
+"visto": "Parrocchia Maria SS del Carmelo",
+"scartato": [
+37.781863,
+14.598372,
+"Corso Vittorio Emanuele II, 153, 94018 Troina EN, Italia"
+]
+},
+"vetralla-vt--palazzo-comunale": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
 "viareggio-lu--pineta-di-levante": {
+"quando": "2026-12-17",
+"visto": "",
+"scartato": null
+},
+"villaperuccio-su--necropoli-di-montessu": {
+"lat": 39.131114,
+"lon": 8.671525,
+"nome": "Necropoli di Montessu",
+"indirizzo": "SP80, 09010 Villaperuccio SU, Italia",
+"quando": "2026-12-17"
+},
+"vitorchiano-vt--palazzo-comunale-e-case-del-podesta-e-de": {
 "quando": "2026-12-17",
 "visto": "",
 "scartato": null
