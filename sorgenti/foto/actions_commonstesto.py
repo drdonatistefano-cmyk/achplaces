@@ -7,6 +7,12 @@ solo JPEG/PNG larghi almeno 800, licenza libera, niente stemmi, mappe, disegni, 
 Scrive OUT_FOTO/meta-ct<gruppo>.json nel formato di actions_foto9.py, img/ (168) e grande/ (GRANDE, 800).
 Nomi solo generici (Centro storico, Borgo, Museo civico): corrisponde_generico().
 MODO=vicine (13/12/2026, Stefano 20:05 «Sì, ok»): foto di Commons entro 300 m dal punto del luogo col nome distintivo nel testo.
+MODO=file (17/12/2026, controllo di qualità delle schede nuove): la coda dice il file di Commons scelto ("file"):
+si scarica proprio quello, con autore e licenza; poi il controllo a vista come sempre.
+MODO=tutte (17/12/2026, Stefano 14:17 «cerca tutte le foto possibili»): per ogni luogo fino a 8 foto diverse da più
+ricerche (categorie di Commons e altri nomi indicati nella coda, nome e comune, parole distintive e comune, nome da solo,
+Commons entro 1 km dal punto); le chiavi sono «id~1», «id~2»…
+Nessun filtro automatico sul testo: si sceglie a vista sul foglio e solo la scelta entra nella guida.
 MODO=wikipedia: la foto principale della voce di Wikipedia in italiano che è proprio quel luogo (titolo e comune o coordinate).
 Uso: python sorgenti/foto/actions_commonstesto.py GRUPPO (con GRUPPI, CODA, OUT_FOTO, MINUTI, PAUSA). Prova: prova_commonstesto.py"""
 import hashlib, html, json, os, re, sys, time, unicodedata
@@ -96,6 +102,25 @@ def nome_img(p):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')[:40] + '-' + hashlib.md5(p.encode()).hexdigest()[:6] + '.webp'
 
 
+def domanda_file(x, II):
+    """MODO=file: i parametri per leggere il file scelto nella coda (None se la riga non ne ha uno)."""
+    f = (x.get('file') or '').strip()
+    if not f:
+        return None
+    return dict(II, titles=f if f.startswith('File:') else 'File:' + f)
+
+
+def ricerche_tutte(x):
+    """MODO=tutte: le ricerche su Commons per un luogo, dalla più precisa alla più larga (senza doppioni)."""
+    dist = ' '.join(sorted(distintive(x['n'], x['com']) or []))
+    q = ['"%s" %s' % (x['n'], x['com']), '%s %s' % (dist, x['com']) if dist else '', x['n']]
+    out = []
+    for v in q:
+        v = v.strip()
+        if v and v not in out: out.append(v)
+    return out
+
+
 def main():
     import requests
     from io import BytesIO
@@ -126,11 +151,45 @@ def main():
         if time.time() > lim: print('tempo finito'); break
         provati.add(x['p']); n += 1
         generico = not distintive(x['n'], x['com'])
-        if generico and modo != 'testo': continue
+        if generico and modo not in ('testo', 'file', 'tutte'): continue
         II = {'prop': 'imageinfo|categories', 'cllimit': 'max', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': grande, 'maxlag': 5,
               'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription', 'action': 'query', 'format': 'json', 'formatversion': 2}
         xy = x.get('xy')
-        if modo == 'vicine':
+        if modo == 'tutte':
+            visti, k = set(), 0
+            ric = [dict(II, generator='search', gsrnamespace=6, gsrlimit=15, gsrsearch=v + ' filetype:bitmap') for v in ricerche_tutte(x)]
+            # categorie di Commons e altri nomi noti del luogo (dalla coda: "cat", "altri"), prima delle ricerche larghe
+            ric = [dict(II, generator='categorymembers', gcmtitle=c, gcmtype='file', gcmlimit=20) for c in x.get('cat', [])] + \
+                  [dict(II, generator='search', gsrnamespace=6, gsrlimit=15, gsrsearch=v + ' filetype:bitmap') for v in x.get('altri', [])] + ric
+            if xy: ric.append(dict(II, generator='geosearch', ggscoord='%s|%s' % (xy[0], xy[1]), ggsradius=1000, ggsnamespace=6, ggslimit=30))
+            for q in ric:
+                if k >= 8: break
+                r = get(API, params=q); time.sleep(pausa)
+                for pg in sorted((r.json().get('query', {}).get('pages', []) if r else []), key=lambda p: p.get('index', 99)):
+                    if k >= 8 or pg['title'] in visti: continue
+                    ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata', {})
+                    lic = pulisci(em.get('LicenseShortName', {}).get('value'))
+                    if not buona(pg['title'], ii.get('width', 0), lic): continue
+                    t = get(ii.get('thumburl') or ii['url'])
+                    if not t: continue
+                    try:
+                        im = Image.open(BytesIO(t.content)).convert('RGB')
+                    except Exception as e:
+                        print('immagine illeggibile', pg['title'], e); continue
+                    visti.add(pg['title']); k += 1; chiave = '%s~%d' % (x['p'], k)
+                    w, h = im.size; s2 = min(w, h); fn = nome_img(chiave)
+                    g = im.copy(); g.thumbnail((grande, grande), Image.LANCZOS); g.save(OUT + 'grande/' + fn, 'WEBP', quality=80, method=6)
+                    im = im.crop(((w - s2) // 2, (h - s2) // 2, (w - s2) // 2 + s2, (h - s2) // 2 + s2)).resize((168, 168), Image.LANCZOS)
+                    im.save(OUT + 'img/' + fn, 'WEBP', quality=72, method=6)
+                    meta[chiave] = [fn, pulisci(em.get('Artist', {}).get('value'))[:120] or 'vedi pagina del file', lic, ii.get('descriptionurl', ''),
+                                    '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], 'commons-tutte', '', '']
+                    time.sleep(pausa)
+            continue
+        if modo == 'file':
+            q = domanda_file(x, II)
+            if not q: continue
+            r = get(API, params=q)
+        elif modo == 'vicine':
             if not xy or generico: continue
             r = get(API, params=dict(II, generator='geosearch', ggscoord='%s|%s' % (xy[0], xy[1]), ggsradius=300, ggsnamespace=6, ggslimit=30))
         elif modo == 'wikipedia':

@@ -5,6 +5,7 @@ import json, re, os, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, "data")
 VERIFIED = "6 novembre 2026"
+import link_scheda as _LS   # 17/12/2026
 PROV = {"BO": ("Bologna", "Città metropolitana", "emilia-romagna"), "RA": ("Ravenna", "Provincia", "emilia-romagna"),
         "FE": ("Ferrara", "Provincia", "emilia-romagna"), "FC": ("Forlì-Cesena", "Provincia", "emilia-romagna"),
         "RN": ("Rimini", "Provincia", "emilia-romagna"), "FI": ("Firenze", "Città metropolitana", "toscana"),
@@ -92,7 +93,7 @@ for g in json.load(open(os.path.join(D,"geo","italy_geo.json"),encoding="utf-8")
     try: GEOI[str(int(g["istat"]))]=(float(g["lat"]),float(g["lng"]))
     except: pass
 # comuni nati da fusioni dopo il 2018: media dei comuni d'origine
-FUS={"barberinotavarnelle":["barberinovaldelsa","tavarnellevaldipesa"],"rivadelpo":["berra","ro"],"tresignana":["formignana","tresigallo"],"presicceacquarica":["presicce","acquaricadelcapo"],"sangiovannidifassa":["pozzadifassa","vigodifassa"],"borgovalbelluna":["mel","lentiai","trichiana"],"luecuccaromonferrato":["lu","cuccaromonferrato"]}
+FUS={"barberinotavarnelle":["barberinovaldelsa","tavarnellevaldipesa"],"rivadelpo":["berra","ro"],"tresignana":["formignana","tresigallo"],"presicceacquarica":["presicce","acquaricadelcapo"],"sangiovannidifassa":["pozzadifassa","vigodifassa"],"borgovalbelluna":["mel","lentiai","trichiana"],"luecuccaromonferrato":["lu","cuccaromonferrato"],"alluvionipiovera":["alluvionicambio","piovera"]}
 ISTAT={}
 for r in csv.DictReader(open(os.path.join(D,"geo","comuni_istat.csv"),encoding="utf-8")):
     ISTAT[(norm(r["comune"]),r["sigla"])]=r["pro_com_t"]
@@ -161,7 +162,9 @@ def parse(path):
             if price == "free" and "price" in extra: free = True
             status = "closed" if "c" in flags else ("warn" if "w" in flags else "ok")
             pid = c["slug"] + "--" + slugify(name)[:40]
-            off = extra.get("off", c["ert"])
+            # 17/12/2026 (Stefano 10:14, link corretti): senza sito proprio, la pagina ufficiale del luogo nelle sue fonti
+            # (sorgenti/link_scheda.py), non quella del comune
+            off = extra.get("off") or _LS.pagina_del_luogo(srcs, c["ert"], extra.get("nome") or name)
             base_src = [f"{c['rname']}, {c['name']}", c["ert"], "uff"]
             if not any(s[1] == c["ert"] for s in srcs):
                 srcs.append(base_src)
@@ -170,11 +173,12 @@ def parse(path):
             # 26/11/2026 (Collezione Panini chiede «APS» nel nome): l'indirizzo della pagina (id) nasce dal nome in testa alla
             # riga, che quindi NON si cambia mai; il nome che si vede si cambia con l'extra «nome=…» e l'indirizzo resta.
             p = dict(id=pid, name=extra.get("nome") or name, cat=cat, sub=sub, desc=desc, why=why, address=addr, price=ptxt, free=free,
-                     card="k" in flags, unesco="u" in flags, view="v" in flags, indoor="i" in flags, status=status,
+                     card="k" in flags, unesco="u" in flags, view="v" in flags, indoor="i" in flags, borgo="b" in flags, status=status,
                      statusNote=extra.get("note", "") if status != "ok" else "", rev=extra.get("rev", ""), tip=notip(extra.get("tip") or (extra.get("note", "") if status == "ok" else "")),
                      hours=extra.get("hours", "Verifica sul sito ufficiale prima di partire" if free is not True else "Spazio aperto o accesso libero; verifica eventuali limitazioni"),
                      booking=extra.get("book", "Non indicata dalle fonti"), duration=extra.get("durata", DUR[t]), t=t,
                      access=extra.get("access", "Da verificare con il gestore"), official=off, ownSite=("off" in extra or extra.get("book","").startswith("http")), sources=srcs)
+            if extra.get("ver"): p["ver"] = _LS.data_verifica(extra["ver"], VERIFIED)   # 17/12/2026: data di verifica della riga
             lk = LINKS["spec"].get(c["name"] + "|" + name, {})
             p["hoursUrl"] = extra.get("orari") or lk.get("orari", "")
             p["ticketUrl"] = extra.get("biglietti") or lk.get("biglietti", "")
@@ -355,7 +359,7 @@ for _c in comuni:
 _tqp=[_p for _c in comuni for _p in _c["places"] if _p.get("tq")]
 print("GetYourGuide: luoghi abbinati", sum(1 for _c in comuni for _p in _c["places"] if _p.get("gy")))
 print("Tiqets: luoghi abbinati", len(_tqp), "| bottone in card", sum(1 for _p in _tqp if _p.get("free") is not True and not _p.get("ticketUrl")), "| link in scheda", sum(1 for _p in _tqp if _p.get("free") is not True), "| gratuiti esclusi", sum(1 for _p in _tqp if _p.get("free") is True))
-PESANTI = ("why", "access", "official", "ownSite", "sources", "tip", "statusNote", "hoursUrl", "wk", "wh", "whn")   # ticketUrl resta nell'indice: tasto Ticket nelle card (8/11)
+PESANTI = ("ver", "why", "access", "official", "ownSite", "sources", "tip", "statusNote", "hoursUrl", "wk", "wh", "whn")   # ticketUrl resta nell'indice: tasto Ticket nelle card (8/11)
 VIA = ("hours", "booking", "rev", "mic")          # non usati dalla pagina
 # 9/11/2026 prezzo stimato (richiesta di Stefano) per i luoghi con ingresso «da verificare»: dai luoghi verificati dello stesso
 # tipo (nella stessa regione se ce ne sono almeno 8, altrimenti in tutta la guida). Se almeno 3 su 4 sono gratuiti → «probabilmente
@@ -574,7 +578,7 @@ for _c in _leggeri:
     for k in ("scarti", "copertura", "minimo", "inv"): _c.pop(k, None)
     _pl = []
     for _p in _c["places"]:
-        f = ("F" if _p.get("free") is True else "P" if _p.get("free") is False else "") + ("c" if _p.get("card") else "") + ("u" if _p.get("unesco") else "") + ("v" if _p.get("view") else "") + ("i" if _p.get("indoor") else "")
+        f = ("F" if _p.get("free") is True else "P" if _p.get("free") is False else "") + ("c" if _p.get("card") else "") + ("u" if _p.get("unesco") else "") + ("v" if _p.get("view") else "") + ("i" if _p.get("indoor") else "") + ("b" if _p.get("borgo") else "")
         a = [_p["id"][len(_c["slug"]) + 2:], _p["name"], CK.index(_p["cat"]), _p["sub"], _p.get("desc", ""), f, "" if _p.get("status", "ok") == "ok" else _p["status"], _p.get("t", ""), _p.get("r", 0)]
         extra = {k: v for k, v in _p.items() if k not in ("id", "name", "cat", "sub", "desc", "free", "card", "unesco", "view", "indoor", "status", "t", "r")}
         if extra: a.append(extra)

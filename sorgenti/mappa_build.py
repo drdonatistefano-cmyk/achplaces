@@ -54,10 +54,11 @@ def tk(p):
     if p.get('ticketUrl'): return p['ticketUrl'], 0
     return None
 def aggiungi(ci, p, pid_suffix, full):
-    """p: dict con i campi della Guida; full: dettagli completi (solo Bologna)"""
+    """p: dict con i campi della Guida; full: dettagli completi (solo Bologna).
+    17/12/2026 (Stefano 22:49): la lettera b in fl segna il punto del Borgo più bello d'Italia (filtro «Borghi più belli»)."""
     g, ts = tipo(dict(name=p['name'], desc=p.get('desc', '') or '', sub=p['sub'], cat=p['cat']))
     fl = ('g' if p.get('free') is True else 'P' if p.get('free') is False else '') + ('c' if p.get('card') else '') + ('u' if p.get('unesco') else '') + ('f' if p.get('fai') else '') + \
-         ('i' if p.get('indoor') else '') + ('v' if p.get('view') else '') + ('w' if p.get('status') == 'warn' else 'x' if p.get('status') == 'closed' else '')
+         ('i' if p.get('indoor') else '') + ('v' if p.get('view') else '') + ('b' if p.get('borgo') else '') +  ('w' if p.get('status') == 'warn' else 'x' if p.get('status') == 'closed' else '')
     i = len(P)
     t = tk(p)
     card = -2 if p.get('free') is True else (ui(t[0]) * 2 + t[1] if t else (ui(p['tf']) * 2 if p.get('tf') else -1))
@@ -90,7 +91,7 @@ for c in d['c']:
     for a in c['places']:
         p = dict(id=c['slug'] + '--' + a[0], name=a[1], cat=CK[a[2]], sub=a[3], desc=a[4] or DET.get(c['slug'] + '--' + a[0], {}).get('desc', ''))
         f = a[5]
-        p.update(free=True if 'F' in f else False if 'P' in f else None, card='c' in f, unesco='u' in f, view='v' in f, indoor='i' in f, status=a[6] or 'ok')
+        p.update(free=True if 'F' in f else False if 'P' in f else None, card='c' in f, unesco='u' in f, view='v' in f, indoor='i' in f, borgo='b' in f, status=a[6] or 'ok')
         if len(a) > 9 and isinstance(a[9], dict): p.update(a[9])
         sfx = 0 if a[0] == slug40(a[1]) else a[0]
         q = dict(p); q['desc'] = a[4]   # nella mappa la descrizione va solo per i luoghi che la hanno nell'indice
