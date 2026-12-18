@@ -1,384 +1,623 @@
 {
-"aiello-calabro-cs--palazzo-cybo-malaspina": {
-"lat": 39.11753,
-"lon": 16.166513,
-"nome": "Palazzo Cybo Malaspina",
-"indirizzo": "Piazza Plebiscito, 1, 87031 Aiello Calabro CS, Italia",
-"quando": "2026-12-18"
-},
-"aieta-cs--area-archeologica-di-monte-calimaro": {
-"quando": "2026-12-18",
-"visto": "Valle dei Mulini",
-"scartato": [
-39.925601,
-15.828586,
-"87020 Aieta CS, Italia"
-]
-},
-"alluvioni-piovera-al--castello-di-piovera": {
-"lat": 44.961107,
-"lon": 8.736371,
-"nome": "Castello di Piovera",
-"indirizzo": "Via Balbi, 2/4, 15047 Piovera AL, Italia",
-"quando": "2026-12-18"
-},
-"apricale-im--borgo-di-apricale": {
-"quando": "2026-12-18",
-"visto": "Apricale",
-"scartato": [
-43.87987,
-7.662588,
-""
-]
-},
-"atina-fr--borgo-di-atina": {
-"quando": "2026-12-18",
-"visto": "Atina",
-"scartato": [
-41.61923,
-13.801622,
-""
-]
-},
-"barga-lu--borgo-di-barga": {
-"quando": "2026-12-18",
-"visto": "Barga",
-"scartato": [
-44.075516,
-10.482399,
-""
-]
-},
-"bova-rc--borgo-di-bova": {
-"quando": "2026-12-18",
-"visto": "Bova",
-"scartato": [
-37.993799,
-15.931122,
-""
-]
-},
-"brisighella-ra--borgo-di-brisighella": {
-"quando": "2026-12-18",
-"visto": "Brisighella",
-"scartato": [
-44.221757,
-11.76907,
-""
-]
-},
-"buonconvento-si--borgo-di-buonconvento": {
-"quando": "2026-12-18",
-"visto": "Buonconvento",
-"scartato": [
-43.1368,
-11.483376,
-""
-]
-},
-"buonvicino-cs--grotta-e-chiesa-di-san-ciriaco": {
-"lat": 39.695178,
-"lon": 15.885164,
-"nome": "Chiesa delle grotte di San Ciriaco",
-"indirizzo": "87020 Buonvicino CS, Italia",
-"quando": "2026-12-18"
-},
-"caccuri-kr--chiesa-della-riforma-e-badia-di-santa-ma": {
-"quando": "2026-12-18",
-"visto": "Chiesa di Santa Maria del Soccorso",
-"scartato": [
-39.224943,
-16.775878,
-"Via Convento, 18, 88833 Caccuri KR, Italia"
-]
-},
-"calosso-at--castello-di-calosso": {
-"lat": 44.739977,
-"lon": 8.226922,
-"nome": "Castello di Calosso",
-"indirizzo": "Piazza Castello, 7, 14052 Calosso AT, Italia",
-"quando": "2026-12-18"
-},
-"campo-ligure-ge--borgo-di-campo-ligure": {
-"quando": "2026-12-18",
-"visto": "Campo Ligure",
-"scartato": [
-44.535869,
-8.699083,
-""
-]
-},
-"castelmezzano-pz--volo-dell-angelo": {
-"quando": "2026-12-18",
-"visto": "",
-"scartato": null
-},
-"castelvetro-di-modena-mo--borgo-di-castelvetro-di-modena": {
-"quando": "2026-12-18",
-"visto": "Borgo Medievale di Castelvetro",
-"scartato": [
-44.503469,
-10.943145,
-"Piazza Roma, 1, 41014 Castelvetro di Modena MO, Italia"
-]
-},
-"conca-dei-marini-sa--borgo-di-conca-dei-marini": {
-"quando": "2026-12-18",
-"visto": "Conca dei Marini",
-"scartato": [
-40.616324,
-14.575391,
-""
-]
-},
-"corciano-pg--borgo-di-corciano": {
-"quando": "2026-12-18",
-"visto": "Corciano",
-"scartato": [
-43.128941,
-12.285977,
-""
-]
-},
-"fornelli-is--borgo-di-fornelli": {
-"quando": "2026-12-18",
-"visto": "Borgo Medievale di Fornelli",
-"scartato": [
-41.606662,
-14.139538,
-"Vico Ercole, 3, 86070 Fornelli IS, Italia"
-]
-},
-"gardone-riviera-bs--borgo-di-gardone-riviera": {
-"quando": "2026-12-18",
-"visto": "Gardone Riviera",
-"scartato": [
-45.623397,
-10.56365,
-""
-]
-},
-"giano-dell-umbria-pg--borgo-murato-e-palazzo-pubblico": {
-"quando": "2026-12-18",
-"visto": "Giano dell'Umbria",
-"scartato": [
-42.83376,
-12.578055,
-"Piazza Municipale, 1, 06030 Giano Dell'umbria PG, Italia"
-]
-},
-"grottammare-ap--borgo-di-grottammare": {
-"quando": "2026-12-18",
-"visto": "Borgo Grottammare Alta",
-"scartato": [
-42.994829,
-13.865718,
-"Piazza Peretti, 63066 Grottammare AP, Italia"
-]
-},
-"ingria-to--chiesa-di-mombianco": {
-"quando": "2026-12-18",
-"visto": "Mombianco",
-"scartato": [
-45.474044,
-7.576939,
-"FHFG+JQ, 10080 Ingria TO, Italia"
-]
-},
-"miglionico-mt--centro-storico-e-quartieri": {
-"quando": "2026-12-18",
-"visto": "",
-"scartato": null
-},
-"monte-sant-angelo-fg--borgo-di-monte-sant-angelo": {
-"quando": "2026-12-18",
-"visto": "Monte Sant'Angelo",
-"scartato": [
-41.706478,
-15.9598,
-""
-]
-},
-"monterosso-almo-rg--borgo-di-monterosso-almo": {
-"quando": "2026-12-18",
-"visto": "Monterosso Almo",
-"scartato": [
-37.090317,
-14.765833,
-""
-]
-},
-"montescudaio-pi--borgo-di-montescudaio": {
-"quando": "2026-12-18",
-"visto": "Montescudaio",
-"scartato": [
-43.32604,
-10.626458,
-""
-]
-},
-"morimondo-mi--borgo-di-morimondo": {
-"quando": "2026-12-18",
-"visto": "Morimondo",
-"scartato": [
-45.353181,
-8.955562,
-""
-]
-},
-"morro-d-alba-an--borgo-di-morro-d-alba": {
-"quando": "2026-12-18",
-"visto": "Morro d'Alba",
-"scartato": [
-43.601913,
-13.213503,
-""
-]
-},
-"novara-di-sicilia-me--borgo-di-novara-di-sicilia": {
-"quando": "2026-12-18",
-"visto": "Novara di Sicilia",
-"scartato": [
-38.015971,
-15.130983,
-""
-]
-},
-"oratino-cb--palazzo-ducale-e-portali-in-pietra": {
-"quando": "2026-12-18",
-"visto": "",
-"scartato": null
-},
-"orta-san-giulio-no--borgo-di-orta-san-giulio": {
-"quando": "2026-12-18",
-"visto": "Orta San Giulio",
-"scartato": [
-45.796539,
-8.416949,
-""
-]
-},
-"ossana-tn--borgo-di-ossana": {
-"quando": "2026-12-18",
-"visto": "",
-"scartato": null
-},
-"penne-pe--borgo-di-penne": {
-"quando": "2026-12-18",
-"visto": "Penne",
-"scartato": [
-42.455903,
-13.930434,
-""
-]
-},
-"petritoli-fm--teatro-iride": {
-"lat": 43.067471,
-"lon": 13.654291,
-"nome": "Teatro Comunale dell'Iride",
-"indirizzo": "Via Teatro, 4, 63848 Petritoli FM, Italia",
-"quando": "2026-12-18"
-},
-"pettorano-sul-gizio-aq--borgo-di-pettorano-sul-gizio": {
-"quando": "2026-12-18",
-"visto": "Pettorano sul Gizio",
-"scartato": [
-41.973426,
-13.960523,
-""
-]
-},
-"rivello-pz--centro-storico-sui-tre-poggi": {
-"quando": "2026-12-18",
-"visto": "Centro storico",
-"scartato": [
-40.07771,
-15.75809,
-"Via Zanardelli, 68c, 85040 Rivello PZ, Italia"
-]
-},
-"rocca-imperiale-cs--castello-svevo": {
-"lat": 40.109416,
-"lon": 16.577028,
-"nome": "Castello Svevo Rocca Imperiale",
-"indirizzo": "via, Trav .C Castello A., 2, 87074 Rocca Imperiale CS, Italia",
-"quando": "2026-12-18"
-},
-"san-benedetto-po-mn--borgo-di-san-benedetto-po": {
-"quando": "2026-12-18",
-"visto": "San Benedetto Po",
-"scartato": [
-45.040771,
-10.928535,
-""
-]
-},
-"san-ginesio-mc--borgo-di-san-ginesio": {
-"quando": "2026-12-18",
-"visto": "San Ginesio",
-"scartato": [
-43.108503,
-13.318494,
-""
-]
-},
-"scheggino-pg--fiume-nera": {
-"lat": 42.71162,
-"lon": 12.830217,
-"nome": "fiume Nera",
+"abbadia-san-salvatore-si--abbazia-di-san-salvatore-e-cripta": {
+"lat": 42.876801,
+"lon": 11.67278,
+"nome": "Via Fosso Canali, 44",
 "indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
 "quando": "2026-12-18"
 },
-"sellano-pg--borgo-di-sellano": {
-"quando": "2026-12-18",
-"visto": "Sellano",
-"scartato": [
-42.888469,
-12.926294,
-""
-]
-},
-"spello-pg--borgo-di-spello": {
-"quando": "2026-12-18",
-"visto": "Spello",
-"scartato": [
-42.988155,
-12.672517,
-""
-]
-},
-"stroncone-tr--convento-di-san-francesco": {
-"lat": 42.498433,
-"lon": 12.658648,
-"nome": "Convento San Francesco - Frati minori",
-"indirizzo": "05039 Stroncone TR, Italia",
+"alba-cn--torri-medievali": {
+"lat": 44.700867,
+"lon": 8.035801,
+"nome": "Piazza Risorgimento",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
 "quando": "2026-12-18"
 },
-"vernazza-sp--borgo-di-vernazza": {
-"quando": "2026-12-18",
-"visto": "Vernazza",
-"scartato": [
-44.13535,
-9.682796,
-""
-]
+"ancona-an--museo-diocesano-cesare-recanatini": {
+"lat": 43.625059,
+"lon": 13.510238,
+"nome": "Piazzale del Duomo",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
 },
-"viggianello-pz--castello-di-viggianello": {
-"quando": "2026-12-18",
-"visto": "Castello dei Principi | Ristorante Albergo Viggianello",
-"scartato": [
-39.973716,
-16.086919,
-"Via Guglielmo Marconi, 6, 85040 Viggianello PZ, Italia"
-]
+"ardea-rm--aree-archeologiche-di-ardea": {
+"lat": 41.610662,
+"lon": 12.549593,
+"nome": "Via Francesco Crispi, 1",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
 },
-"zuccarello-sv--borgo-di-zuccarello": {
-"quando": "2026-12-18",
-"visto": "Zuccarello",
-"scartato": [
-44.109735,
-8.11547,
-""
-]
+"bari-ba--palazzo-san-michele": {
+"lat": 41.126847,
+"lon": 16.871073,
+"nome": "Strada S. Benedetto, 15",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"baschi-tr--museo-ovoteca-di-civitella-del-lago": {
+"lat": 42.711371,
+"lon": 12.281126,
+"nome": "Piazza Giuseppe Mazzini",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"biccari-fg--museo-etnografico-della-civilta-contadin": {
+"lat": 41.397638,
+"lon": 15.195337,
+"nome": "Via Municipio, 7",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"boves-cn--museo-del-fungo-e-di-scienze-naturali": {
+"lat": 44.329851,
+"lon": 7.551634,
+"nome": "Piazza Borelli, 6",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"brescia-bs--duomo-nuovo": {
+"lat": 45.538535,
+"lon": 10.221322,
+"nome": "P.za Paolo VI",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"budrio-bo--torrioni-della-canapa-e-del-risorgimento": {
+"lat": 44.537575,
+"lon": 11.533956,
+"nome": "Via 3 Novembre",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"capannori-lu--museo-contadino-della-piana-di-lucca": {
+"lat": 43.8426,
+"lon": 10.617595,
+"nome": "Via Romana Ovest, 16",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"castelleone-di-suasa-an--castello-e-centro-storico": {
+"lat": 43.607248,
+"lon": 12.97638,
+"nome": "Piazza Principe di Suasa",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"castelnovo-di-sotto-re--museo-delle-tappatrici-d-epoca": {
+"lat": 44.811865,
+"lon": 10.565643,
+"nome": "Viale Repubblica, 4",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"cellatica-bs--casa-museo-zani": {
+"lat": 45.574841,
+"lon": 10.178535,
+"nome": "Via Fantasina, 8",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"chieri-to--arco-di-trionfo": {
+"lat": 45.011584,
+"lon": 7.824912,
+"nome": "Piazza Umberto I",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"civitella-del-tronto-te--chiesa-di-san-lorenzo-martire": {
+"lat": 42.7725,
+"lon": 13.66925,
+"nome": "Piazza Franciscus Filippi Pepe",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"cusano-mutri-bn--museo-civico-del-territorio": {
+"lat": 41.33924,
+"lon": 14.50577,
+"nome": "Via Municipio",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"dovadola-fc--museo-di-benedetta": {
+"lat": 44.122059,
+"lon": 11.886987,
+"nome": "Piazza Cesare Battisti, 1",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"fabbrica-curone-al--museo-della-civilta-contadina-di-morigli": {
+"lat": 44.761275,
+"lon": 9.153796,
+"nome": "Frazione Morigliassi",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"fano-pu--spiagge-del-lido-e-della-sassonia": {
+"lat": 43.849103,
+"lon": 13.021006,
+"nome": "Lungomare Sassonia",
+"indirizzo": "Viale Adriatico, 61032 Fano PU, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"ferla-sr--museo-della-parrocchia-e-casa-della-memo": {
+"lat": 37.119376,
+"lon": 14.938606,
+"nome": "Via Garibaldi",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"fiesole-fi--villa-peyron-al-bosco-di-fontelucente": {
+"lat": 43.807254,
+"lon": 11.323624,
+"nome": "Via Vincigliata, 2",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"genova-ge--raccolta-ighiniana": {
+"lat": 44.417841,
+"lon": 8.871052,
+"nome": "Via Nino Cervetto",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"grottammare-ap--mic-museo-dell-illustrazione-comica": {
+"lat": 42.991391,
+"lon": 13.870964,
+"nome": "Piazza Kursaal",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"gubbio-pg--piazza-grande": {
+"lat": 43.353417,
+"lon": 12.578867,
+"nome": "Piazza Grande",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"la-maddalena-ss--fortificazioni-dell-arcipelago": {
+"lat": 41.233807,
+"lon": 9.423504,
+"nome": "Strada Panoramica",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"lana-bz--parrocchiale-dell-assunta-e-altare-di-sc": {
+"lat": 46.60065,
+"lon": 11.16309,
+"nome": "Lana di sotto",
+"indirizzo": "Via Schnatterpeck, 39011 Lana BZ, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"lavagna-ge--torre-del-borgo": {
+"lat": 44.308625,
+"lon": 9.344458,
+"nome": "Via XX Settembre",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"lecce-le--chiesa-di-sant-irene": {
+"lat": 40.35276,
+"lon": 18.170251,
+"nome": "Via Vittorio Emanuele II",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"levanto-sp--lungomare-e-spiagge": {
+"lat": 44.170218,
+"lon": 9.608289,
+"nome": "Spiaggia Levanto",
+"indirizzo": "Passeggiata a Mare, 4, 19015 Levanto SP, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"livorno-li--accademia-navale-e-chiesa-di-san-jacopo": {
+"lat": 43.527152,
+"lon": 10.310204,
+"nome": "Viale Italia",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"locana-to--centro-visitatori-antichi-e-nuovi-mestie": {
+"lat": 45.416913,
+"lon": 7.460962,
+"nome": "Via Roma, 4",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"manoppello-pe--centro-storico-e-chiese": {
+"lat": 42.257927,
+"lon": 14.060274,
+"nome": "Corso Santarelli",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"mantova-mn--mercato-di-piazza-erbe-e-mercato-contadi": {
+"lat": 45.158355,
+"lon": 10.794297,
+"nome": "Piazza Erbe",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"matelica-mc--museo-archeologico-comunale-e-globo-di-m": {
+"lat": 43.257457,
+"lon": 13.0104,
+"nome": "Via S. Francesco",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"mede-pv--museo-regina-cassolo-bracchi": {
+"lat": 45.096636,
+"lon": 8.736962,
+"nome": "Castello sangiuliani",
+"indirizzo": "Via Dante Alighieri, 14, 27035 Mede PV, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"mombaldone-at--la-portiola": {
+"lat": 44.567805,
+"lon": 8.327131,
+"nome": "Ristorante L'Aldilà Di Scaliti Umberto",
+"indirizzo": "Via Roma, 2, 14050 Mombaldone AT, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"mondavio-pu--museo-civico-e-pinacoteca": {
+"lat": 43.674284,
+"lon": 12.969288,
+"nome": "Piazza Giacomo Matteotti",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"monteprandone-ap--museo-civico-dei-codici-di-san-giacomo-d": {
+"lat": 42.919934,
+"lon": 13.83442,
+"nome": "Via Corso",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"moresco-fm--pinacoteca-patrizio-gennari": {
+"lat": 43.085715,
+"lon": 13.732125,
+"nome": "Piazza Castello",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"morsasco-al--chiesa-campestre-di-san-pasquale": {
+"lat": 44.663752,
+"lon": 8.551869,
+"nome": "Via S. Pasquale",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"napoli-na--acquedotto-augusteo-del-serino": {
+"lat": 40.857402,
+"lon": 14.252574,
+"nome": "Via Arena della Sanità, 5",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"nicolosi-ct--museo-vulcanologico-dell-etna": {
+"lat": 37.614286,
+"lon": 15.03293,
+"nome": "Via Cesare Battisti",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"nocera-umbra-pg--passeggiata-delle-antiche-mura": {
+"lat": 43.112702,
+"lon": 12.788878,
+"nome": "Osteria del campanaccio",
+"indirizzo": "Via dei belgi, 4, 06025 Nocera Umbra PG, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"novara-di-sicilia-me--palazzi-del-centro-storico": {
+"lat": 38.015065,
+"lon": 15.129551,
+"nome": "Via Duomo",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"orta-san-giulio-no--piazza-motta-e-il-palazzotto": {
+"lat": 45.797877,
+"lon": 8.406126,
+"nome": "Piazza Mario Motta",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"padova-pd--cittadella-antoniana": {
+"lat": 45.401685,
+"lon": 11.879801,
+"nome": "Piazza del Santo",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"palmanova-ud--duomo": {
+"lat": 45.905353,
+"lon": 13.309928,
+"nome": "Piazza Grande",
+"indirizzo": "Piazza Grande, 33057 Palmanova UD, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"piacenza-pc--piazza-duomo": {
+"lat": 45.051971,
+"lon": 9.69273,
+"nome": "Comune di Piacenza",
+"indirizzo": "Piazza Cavalli, 2, 29121 Piacenza PC, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"piandimeleto-pu--museo-del-lavoro-contadino-e-museo-di-sc": {
+"lat": 43.72563,
+"lon": 12.414912,
+"nome": "Piazza dei Conti Oliva",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"piazza-armerina-en--centro-storico": {
+"lat": 37.385618,
+"lon": 14.370557,
+"nome": "Piazza Armerina",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"pieve-di-teco-im--portici-di-corso-ponzoni": {
+"lat": 44.046556,
+"lon": 7.916026,
+"nome": "Corso Mario Ponzoni",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"prato-po--gipsoteca-lorenzo-bartolini": {
+"lat": 43.880789,
+"lon": 11.096741,
+"nome": "Piazza del Comune",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"ravello-sa--giardini-di-villa-cimbrone": {
+"lat": 40.642679,
+"lon": 14.610542,
+"nome": "Via Santa Chiara, 26",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"sabaudia-lt--dune-e-spiaggia-di-sabaudia": {
+"lat": 41.272733,
+"lon": 13.026333,
+"nome": "Lungomare di Sabaudia",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"santadi-su--foresta-di-pantaleo-e-parco-di-gutturu-m": {
+"lat": 39.090964,
+"lon": 8.802934,
+"nome": "Pantaleo",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"sarnico-bg--contrada-il-centro-medievale": {
+"lat": 45.666735,
+"lon": 9.95836,
+"nome": "Via Lantieri",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"sequals-pn--museo-vecchie-arti-e-mestieri-e-civilta-": {
+"lat": 46.161123,
+"lon": 12.889732,
+"nome": "Vicolo della Latteria",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"serrapetrona-mc--pinacoteca-d-arte-sacra-contemporanea-ga": {
+"lat": 43.175398,
+"lon": 13.18565,
+"nome": "Via S. Francesco",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"serravalle-scrivia-al--sala-dei-reperti-di-libarna": {
+"lat": 44.719484,
+"lon": 8.858895,
+"nome": "Via Berthoud, 49",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"spello-pg--collezione-permanente-emilio-greco": {
+"lat": 42.991866,
+"lon": 12.671527,
+"nome": "Palazzo Comunale di Spello",
+"indirizzo": "Piazza della Repubblica, 06038 Spello PG, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"terracina-lt--centro-storico-alto": {
+"lat": 41.291751,
+"lon": 13.248841,
+"nome": "Piazza Municipio",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"trento-tn--mercatini-di-natale": {
+"lat": 46.065365,
+"lon": 11.123895,
+"nome": "Piazza di Fiera",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"valenza-al--museo-dell-opera-del-duomo": {
+"lat": 45.014922,
+"lon": 8.645572,
+"nome": "Piazza 31 Martiri",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"valfornace-mc--gualchiera-tintoria-cianni": {
+"lat": 43.062352,
+"lon": 13.108696,
+"nome": "Strada Provinciale 95",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"varese-va--villa-e-parco-toeplitz-con-museo-castigl": {
+"lat": 45.844185,
+"lon": 8.814834,
+"nome": "Vico Giambattista, 46",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"vercelli-vc--antico-broletto-e-piazza-dei-pesci": {
+"lat": 45.325882,
+"lon": 8.424382,
+"nome": "Piazza Palazzo Vecchio",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"vernazza-sp--via-roma-e-piazza-del-porticciolo": {
+"lat": 44.150743,
+"lon": 9.761573,
+"nome": "Via Roma",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
+},
+"villalago-aq--centro-storico": {
+"lat": 41.935122,
+"lon": 13.838115,
+"nome": "Piazza Celestino Lupi",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-18"
 }
 }
