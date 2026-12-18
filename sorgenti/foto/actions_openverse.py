@@ -90,7 +90,7 @@ def buono(x, r):
     return all(w in testo.split() for w in ws)
 
 
-LARGO = os.environ.get('LARGO_OV') == '1'   # 18/12/2026 (Stefano 15:08 «prova altri motori»): giro largo
+LARGO = (os.environ.get('MODO') or '').lower() == 'largo'   # 18/12/2026 (Stefano 15:08 «prova altri motori»): giro largo
 
 
 def buono_largo(x, r):
