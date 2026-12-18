@@ -1885,6 +1885,7 @@ function fotoDaA(D,A){if(!A||!A.a)return null;var F={},g=0,h=2166136261,v,id,i,j
     v=A.a[g];if(v)F[id]="#"+v}}
   if(g!==A.a.length||(h>>>0)!==A.h)return null;
   for(k in A.r)F[k]=A.r[k];return F}
+function pausa0(v){return new Promise(function(ok){setTimeout(function(){ok(v)},0)})}
 function carica(){
   return fetch("../manifest.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(m){MAN=m;
     var leg=!!(LEGGERI&&LEGGERI.d===m.dati);
@@ -1893,7 +1894,7 @@ function carica(){
       (leg?fetch(LEGGERI.f):fetch("../"+(m.fotom||m.foto))).then(function(r){return r.json()}).catch(function(){return {}}),
       fetch("carboncini.json").then(function(r){return r.ok?r.json():[]}).catch(function(){return []})]).then(function(a){a.push(leg);return a})})
   .then(function(a){var D=a[0];(a[2]||[]).forEach(function(k){CARB[k]=1});
-    COLONNE(D);DECODIFICA(D);
+    COLONNE(D);DECODIFICA(D);return pausa0([D,a])}).then(function(da){var D=da[0],a=da[1];
     if(!a[3]){FOTOM=a[1]||{};return D}
     var F=fotoDaA(D,a[1]);if(F){FOTOM=F;return D}
     return fetch("../"+(MAN.fotom||MAN.foto)).then(function(r){return r.json()}).catch(function(){return {}}).then(function(f){FOTOM=f||{};return D})})
@@ -3031,7 +3032,9 @@ function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)
      (Châtillon «ch-tillon», Hône, Jovençan, Rhêmes): si cerca anche per nome */
   var pn=G.COMUNI.find(function(x){return nomeDin(x)===h});if(pn){apriComune(pn.slug);return true}return false}
 window.addEventListener("hashchange",function(){if(G&&G.COMUNI)daLink()});
-carica().then(function(){vista0();tutto();sistemaLato();attesa(false);daLink();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
+/* 18/12/2026 (Cobra, indice di efficienza: «blocco» giallo all'apertura): lettura dei dati, foto e primo disegno in compiti
+   separati da una pausa (pausa0), e i conteggi delle categorie fatti prima del disegno (contaC ha la sua cache). Stesso risultato. */
+carica().then(pausa0).then(function(){vista0();try{contaC()}catch(e){}}).then(pausa0).then(function(){tutto();sistemaLato();attesa(false);daLink();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
 })();
 </script>
