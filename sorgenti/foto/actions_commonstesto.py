@@ -15,7 +15,7 @@ Commons entro 1 km dal punto); le chiavi sono «id~1», «id~2»…
 Nessun filtro automatico sul testo: si sceglie a vista sul foglio e solo la scelta entra nella guida.
 MODO=wikipedia: la foto principale della voce di Wikipedia in italiano che è proprio quel luogo (titolo e comune o coordinate).
 Uso: python sorgenti/foto/actions_commonstesto.py GRUPPO (con GRUPPI, CODA, OUT_FOTO, MINUTI, PAUSA). Prova: prova_commonstesto.py"""
-import hashlib, html, json, os, re, sys, time, unicodedata
+import urllib.parse, hashlib, html, json, os, re, sys, time, unicodedata
 OUT = os.environ.get('OUT_FOTO', 'sorgenti/foto/r21/')
 API = 'https://commons.wikimedia.org/w/api.php'
 WAPI = 'https://it.wikipedia.org/w/api.php'
@@ -102,6 +102,13 @@ def nome_img(p):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')[:40] + '-' + hashlib.md5(p.encode()).hexdigest()[:6] + '.webp'
 
 
+def domande_files(x, II):
+    """MODO=tutte: le pagine File: proposte da Orchestra (campo "files" della coda), lette a gruppi di 20 titoli."""
+    t = [v if v.startswith('File:') else 'File:' + v for v in x.get('files', []) if v]
+    t = list(dict.fromkeys(urllib.parse.unquote(v).replace('_', ' ') for v in t))
+    return [dict(II, titles='|'.join(t[i:i + 20])) for i in range(0, len(t), 20)]
+
+
 def domanda_file(x, II):
     """MODO=file: i parametri per leggere il file scelto nella coda (None se la riga non ne ha uno)."""
     f = (x.get('file') or '').strip()
@@ -161,6 +168,9 @@ def main():
             # categorie di Commons e altri nomi noti del luogo (dalla coda: "cat", "altri"), prima delle ricerche larghe
             ric = [dict(II, generator='categorymembers', gcmtitle=c, gcmtype='file', gcmlimit=20) for c in x.get('cat', [])] + \
                   [dict(II, generator='search', gsrnamespace=6, gsrlimit=15, gsrsearch=v + ' filetype:bitmap') for v in x.get('altri', [])] + ric
+            # 18/12/2026 (Stefano 14:27 «mi mancano ancora una marea di foto»): prima di tutto le pagine File: trovate da
+            # Orchestra (foto-motori, "files"), a gruppi di 20; passano poi gli stessi controlli (buona, corrisponde, a vista)
+            ric = domande_files(x, II) + ric
             if xy: ric.append(dict(II, generator='geosearch', ggscoord='%s|%s' % (xy[0], xy[1]), ggsradius=1000, ggsnamespace=6, ggslimit=30))
             for q in ric:
                 if k >= 8: break

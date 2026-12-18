@@ -34,6 +34,9 @@ casi = [
     (A.domanda_file({}, {}), None),
     (A.ricerche_tutte({'n': 'Necropoli di Brodu', 'com': 'Oniferi'})[0], '"Necropoli di Brodu" Oniferi'),
     (A.ricerche_tutte({'n': 'Necropoli di Brodu', 'com': 'Oniferi'})[-1], 'Necropoli di Brodu'),
+    (A.domande_files({'files': ['File:Nuraghe_Iloi.jpg', 'Iloi%202.jpg']}, {'a': 1}), [{'a': 1, 'titles': 'File:Nuraghe Iloi.jpg|File:Iloi 2.jpg'}]),
+    (len(A.domande_files({'files': ['File:%d.jpg' % i for i in range(45)]}, {})), 3),
+    (A.domande_files({}, {}), []),
 ]
 ok = sum(1 for e, a in casi if e == a)
 for i, (e, a) in enumerate(casi):
