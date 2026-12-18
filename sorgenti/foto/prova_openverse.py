@@ -20,5 +20,15 @@ for x, r, atteso in casi:
     e = A.buono(x, r)
     if e == atteso: ok += 1
     else: print('SBAGLIATO:', x, r, '→', e)
+# 18/12/2026 giro largo: basta il comune (la foto si guarda poi a vista)
+largo = [
+    ({'n': 'Lavatoio pubblico liberty', 'com': 'Villacidro'}, {'title': 'Villacidro, Sud Sardegna', 'tags': []}, True),
+    ({'n': 'Lavatoio pubblico liberty', 'com': 'Villacidro'}, {'title': 'Sud Sardegna', 'tags': [{'name': 'sardinia'}]}, False),
+    ({'n': 'Castello Ruspoli', 'com': 'Nemi'}, {'title': 'Nemi mappa', 'tags': []}, False),
+]
+for x, r, atteso in largo:
+    e = A.buono_largo(x, r); casi.append(None)
+    if e == atteso: ok += 1
+    else: print('SBAGLIATO (largo):', x, r, '→', e)
 print(f'{ok} su {len(casi)} casi giusti')
 sys.exit(0 if ok == len(casi) else 1)

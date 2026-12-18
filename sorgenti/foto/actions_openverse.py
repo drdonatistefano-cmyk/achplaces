@@ -90,7 +90,21 @@ def buono(x, r):
     return all(w in testo.split() for w in ws)
 
 
-def scarica(x, r):
+LARGO = os.environ.get('LARGO_OV') == '1'   # 18/12/2026 (Stefano 15:08 «prova altri motori»): giro largo
+
+
+def buono_largo(x, r):
+    """18/12/2026: giro largo di Openverse (Flickr e gli altri archivi con licenza libera): basta il comune nel titolo o nelle
+    etichette (le foto dei viaggiatori si chiamano spesso solo «Villacidro, Sud Sardegna»); fino a 4 foto per luogo, poi
+    ognuna si guarda a vista (il controllo vero è quello)."""
+    if BRUTTI.search(r.get('title') or ''):
+        return False
+    testo = norm(' '.join([r.get('title') or '', ' '.join(t.get('name', '') for t in (r.get('tags') or []))]))
+    com = norm(x['com'])
+    return com in testo or all(w in testo.split() for w in com.split() if len(w) > 3)
+
+
+def scarica(x, r, k=0):
     try:
         t = S.get(r.get('url') or r.get('thumbnail'), timeout=60)
         im = Image.open(BytesIO(t.content)).convert('RGB')
@@ -99,7 +113,7 @@ def scarica(x, r):
     w, h = im.size
     if max(w, h) < 400:
         return False
-    fn = slug40(x['p'].replace('--', '-')) + '-' + hashlib.md5(x['p'].encode()).hexdigest()[:6] + '.webp'
+    fn = slug40(x['p'].replace('--', '-')) + (f'-{k}' if k else '') + '-' + hashlib.md5((x['p'] + str(k)).encode()).hexdigest()[:6] + '.webp'
     g = im.copy(); g.thumbnail((800, 800), Image.LANCZOS); g.save(OUT + 'grande/' + fn, 'WEBP', quality=80, method=6)
     s = min(w, h)
     q = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((168, 168), Image.LANCZOS)
@@ -107,7 +121,7 @@ def scarica(x, r):
     col = '#%02x%02x%02x' % q.resize((1, 1)).getpixel((0, 0))
     lic = ('CC0' if r['license'] == 'cc0' else 'Public domain' if r['license'] == 'pdm' else f"CC {r['license'].upper()} {r.get('license_version') or ''}".strip())
     aut = html.unescape(r.get('creator') or 'vedi pagina della foto')[:120]
-    meta[x['p']] = [fn, aut, lic, r.get('foreign_landing_url') or '', col, r.get('title') or '', 'openverse-' + (r.get('source') or ''), r.get('id', ''), '']
+    meta[x['p'] + (f'~{k}' if k else '')] = [fn, aut, lic, r.get('foreign_landing_url') or '', col, r.get('title') or '', 'openverse-' + (r.get('source') or ''), r.get('id', ''), '']
     return True
 
 
@@ -121,11 +135,17 @@ def main():
     for i, x in enumerate(coda):
         if time.time() > LIM:
             break
-        j = get({'q': f"{re.split(r'[:(]', x['n'])[0].strip()} {x['com']}", 'license': 'by,by-sa,cc0,pdm', 'page_size': 20,
+        q = (' '.join(distinte(x['n'])[:3]) + ' ' + x['com']).strip() if LARGO and distinte(x['n']) else f"{re.split(r'[:(]', x['n'])[0].strip()} {x['com']}"
+        j = get({'q': q, 'license': 'by,by-sa,cc0,pdm', 'page_size': 20,
                  'excluded_source': 'wikimedia', 'mature': 'false'})
         if j == 'stop':
             break
-        if j:
+        if j and LARGO:
+            k = 0
+            for r in j.get('results', []):
+                if k < 4 and buono_largo(x, r) and scarica(x, r, k + 1):
+                    k += 1; stat['trovate'] += 1
+        elif j:
             for r in j.get('results', []):
                 if buono(x, r) and scarica(x, r):
                     stat['trovate'] += 1
