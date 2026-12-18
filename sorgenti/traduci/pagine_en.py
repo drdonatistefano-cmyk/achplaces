@@ -76,7 +76,7 @@ SCHEMI = [
      lambda m: f"{m[1]}, {R(m[2])} ({m[3]}): what to know{m[4] or ''}"),
     (r"^(.+), (.+) \((\w\w)\): cosa sapere prima di andarci( \| Ach's Places Guide)?$",
      lambda m: f"{m[1]}, {R(m[2])} ({m[3]}): what to know before you go{m[4] or ''}"),
-    (r"^Aggiornato il ([\d-]+)$", lambda m: f"Updated on {m[1]}"),
+    (r"^Aggiornato il ([\d-]+)( ·)?$", lambda m: f"Updated on {m[1]}{m[2] or ''}"),   # 18/12/2026: il piè ha « · » dopo la data
     (r"^(\d+) comuni$", lambda m: f"{m[1]} towns"), (r"^(\d+) luoghi$", lambda m: f"{m[1]} places"),
     (r"^(\d+)-(\d+) minuti$", lambda m: f"{m[1]}-{m[2]} minutes"),
     (r"^([\d,]+)-([\d,]+) ore$", lambda m: f"{m[1].replace(',', '.')}-{m[2].replace(',', '.')} hours"),
@@ -100,12 +100,12 @@ def T0(s):
     if a in FRASI: return FRASI[a]
     if a in D: return D[a]
     k = estrai.en_k(a)
-    if k in MEM: return MEM[k]
+    if k in MEM: return en_build.pulisci(MEM[k])   # 18/12/2026: stesse correzioni della guida
     if a.endswith("…") and len(a) > 40:
         full = IT.get(a[:60])
         if full and full.startswith(a[:-1].rstrip()):
             k = estrai.en_k(full)
-            if k in MEM: return taglia(MEM[k])
+            if k in MEM: return taglia(en_build.pulisci(MEM[k]))
     for re_, f in SCHEMI:
         m = re_.match(a)
         if m:
@@ -149,6 +149,8 @@ def tr_html(h, url_it, url_en, prof):
     h = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld, h, flags=re.S)
     # collegamenti interni
     h = re.sub(r'href="/(comune|luogo|regione|comuni)/', r'href="/en/\1/', h)
+    # 18/12/2026: «Chi siamo», «Privacy», «Sostenitori» hanno la loro pagina inglese (info_en.py)
+    h = re.sub(r'href="(?:https://achplaces\.com)?/(chi-siamo|privacy|sostenitori)/"', r'href="/en/\1/"', h)
     h = h.replace('href="/metodo/"', 'href="/metodo/?lang=en"').replace('href="/#', 'href="/?lang=en#').replace('href="/"', 'href="/?lang=en"')
     # testi
     i = h.index("<body>")
@@ -200,6 +202,14 @@ def main():
     # pagine inglesi di luoghi o comuni che non esistono piu'
     for f in glob.glob(os.path.join(RAD, "en", "*", "*", "index.html")):
         if os.path.normpath(f) not in vivi: os.remove(f);
+    # 18/12/2026 (Stefano 11:42): pagine «Chi siamo», «Privacy», «Sostenitori» in inglese
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import info_en
+        info_en.RAD = RAD
+        for nome in info_en.main()[0]: urls.append((f"{SITO}/en/{nome}/", "0.3", prima.get(f"{SITO}/en/{nome}/") or OGGI))
+    except Exception as e:
+        print("pagine_en: pagine Chi siamo/Privacy/Sostenitori in inglese non fatte:", e)
     # mappa del sito
     for f in glob.glob(os.path.join(RAD, "sitemap-en-*.xml")): os.remove(f)
     parti = [urls[i:i + 40000] for i in range(0, len(urls), 40000)]
