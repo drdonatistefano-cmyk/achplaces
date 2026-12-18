@@ -54,16 +54,6 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Casamassima|Chiesa dell'Addolorata",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-12-17",
-   "vedi": "https://achevents.com/bari/?luogo=Chiesa%20dell%27Addolorata&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Barletta|Zerouno",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
@@ -124,6 +114,16 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Ostuni|House Of Lucie Ostuni",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/brindisi/?luogo=House%20Of%20Lucie%20Ostuni&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Caserta|Archivio di Stato di Caserta",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
@@ -134,10 +134,30 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Empoli|Sincresis - D'a Spazio D'arte",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/firenze/?luogo=Sincresis%20-%20D%27a%20Spazio%20D%27arte&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Modigliana|ex Chiesa di San Rocco",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
    "vedi": "https://achevents.com/forli-cesena/?luogo=ex%20Chiesa%20di%20San%20Rocco&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Genova|Palazzo Ducale di Genova",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/genova/?luogo=Palazzo%20Ducale%20di%20Genova&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -168,6 +188,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
    "vedi": "https://achevents.com/latina/?luogo=Porta%20del%20Parco%20San%20Felice%20Circeo&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Lecce|Artpoetry",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/lecce/?luogo=Artpoetry&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -218,6 +248,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
    "vedi": "https://achevents.com/milano/?luogo=Gi%C3%B3MARCONI&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Milano|Manuel Zoia Gallery",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/milano/?luogo=Manuel%20Zoia%20Gallery&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -384,6 +424,36 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Roma|Societa' Dante Alighieri",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/roma/?luogo=Societa%27%20Dante%20Alighieri&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Roma|Studio Ema Stokholma e Antonio Catalani",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/roma/?luogo=Studio%20Ema%20Stokholma%20e%20Antonio%20Catalani&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Sassari|Biblioteca Universitaria di Sassari",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/sassari/?luogo=Biblioteca%20Universitaria%20di%20Sassari&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Siena|Archivio di Stato di Siena",
    "dettaglio": "2 mostra/e",
    "dal": "2026-12-17",
@@ -398,6 +468,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
    "vedi": "https://achevents.com/siracusa/?luogo=Museo%20Civico%20Ex%20Convento%20di%20Santa%20Chiara&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Leporano|Supermercato La Mela",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/taranto/?luogo=Supermercato%20La%20Mela&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -428,6 +508,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
    "vedi": "https://achevents.com/torino/?luogo=Musei%20reali%20di%20Torino&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Torino|Swann Art Gallery",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/torino/?luogo=Swann%20Art%20Gallery&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -468,6 +558,36 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
    "vedi": "https://achevents.com/trieste/?luogo=Archivio%20di%20Stato%20di%20Trieste&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Venezia|Galleria Internazionale D'arte Moderna di Ca' Pesaro",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/venezia/?luogo=Galleria%20Internazionale%20D%27arte%20Moderna%20di%20Ca%27%20Pesaro&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Venezia|L'era Gallery",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/venezia/?luogo=L%27era%20Gallery&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Venezia|Munav - Museo Storico Navale",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-18",
+   "vedi": "https://achevents.com/venezia/?luogo=Munav%20-%20Museo%20Storico%20Navale&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
