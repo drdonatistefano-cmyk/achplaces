@@ -39,8 +39,21 @@ def memoria():
             except Exception: pass
     return mem
 
+# 18/12/2026 (Stefano 11:42, verifica dell'inglese): errori fissi della traduzione automatica, corretti dopo
+CORREZIONI = [(re.compile(r'\bEmperor Tito\b'), 'Emperor Titus'),
+              (re.compile(r'^Common (on|in|of|among|at|near|with|between|above|below|along|overlooking|nestled|set|perched|located)\b'), r'Town \1'),
+              # «Comune» come ufficio (telefono, orari): Town Hall
+              (re.compile(r'\bURP Common\b'), 'Town Hall information office'),
+              (re.compile(r'\b(tel\.|phone) Common\b'), r'\1 Town Hall'),
+              (re.compile(r'\bCommon(?=\)|:| tel\b| \d)'), 'Town Hall'),
+              (re.compile(r'^Common (?=[a-z])'), 'Town '),
+              # «paese» tradotto «Country»: qui è sempre un paese, cioè un villaggio
+              (re.compile(r'^Country\b'), 'Village'),
+              (re.compile(r'(?<! the )(?<!Basque )\bCountry\b(?! Park)'), 'village')]
+
 def pulisci(t):
     t = re.sub(r'\s+', ' ', t).strip()
+    for e, r in CORREZIONI: t = e.sub(r, t)
     return t
 
 def scrivi(pref, obj, ext='json'):

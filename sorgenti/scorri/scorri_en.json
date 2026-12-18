@@ -1,5 +1,5 @@
 {
- "_nota": "9/12/2026: frasi di Scorri (e delle pagine Metodo e Fonti) per l'inglese, oltre al dizionario della guida (traduci/en_diz.json). Le legge il motore (en_motore.js, ACH_EN_PIU).",
+ "_nota": "9/12/2026: frasi di Scorri (e delle pagine Metodo e Fonti) per l'inglese, oltre al dizionario della guida (traduci/en_diz.json). Le legge il motore (en_motore.js, ACH_EN_PIU). 18/12/2026: province con regione, Città metropolitana, prezzo stimato, chiuso ora (Stefano 11:42, verifica dell'inglese).",
  "D": {
   "Cerca gli orari sul sito": "Find opening hours on the website",
   "Cerca gli orari sul sito ↗": "Find opening hours on the website ↗",
@@ -119,7 +119,11 @@
   "Borghi più belli": "Most beautiful villages",
   "Ingresso da verificare": "Admission to be checked",
   "Probabilmente gratis": "Probably free",
-  "A pagamento": "Paid admission"
+  "A pagamento": "Paid entry",
+  "Ingresso: vedi sito": "Entry: see the website",
+  "Chiuso ora": "Closed now",
+  "Avviso": "Notice",
+  "Sud Sardegna": "South Sardinia"
  },
  "PAT": [
   [
@@ -137,6 +141,22 @@
   [
    "^ne restano (\\d[\\d.]*)$",
    "$1 left"
+  ],
+  [
+   "^Provincia di Valle d'Aosta · (.+)$",
+   "Aosta Valley"
+  ],
+  [
+   "^Provincia di (.+) · (.+)$",
+   "Province of $1 · $2"
+  ],
+  [
+   "^Città metropolitana di (.+) · (.+)$",
+   "Metropolitan City of $1 · $2"
+  ],
+  [
+   "^Città metropolitana di (.+)$",
+   "Metropolitan City of $1"
   ],
   [
    "^Provincia di (.+)$",
@@ -201,6 +221,10 @@
   [
    "^(.+) · entra nel comune ›$",
    "$1 · open the town page ›"
+  ],
+  [
+   "^Circa (\\d+) € \\(stima\\)$",
+   "About $1 € (estimate)"
   ]
  ]
 }

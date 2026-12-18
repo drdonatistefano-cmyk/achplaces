@@ -1547,7 +1547,7 @@ function riempiFoto(){document.querySelectorAll("img.cph[data-fid]:not([src])").
 const CRED={},CREDP={};
 function credHtml(id){const c=CRED[id];if(!FOTOM[id]||!c)return "";
   const com=c[3]?`Foto del comune di ${esc(c[3])}, non del luogo \u00b7 `:"";
-  return `<a class="fcred" href="${esc(c[2])}" target="_blank" rel="noopener">\ud83d\udcf7 ${com}Foto: ${esc(c[0]||"vedi pagina del file")} \u00b7 ${esc(c[1])} \u00b7 Wikimedia Commons \u2197</a>`;}
+  return `<a class="fcred" href="${esc(c[2])}" target="_blank" rel="noopener">\ud83d\udcf7 ${com}Foto: ${esc(window.ACH_LANG==="en"&&(!c[0]||c[0]==="vedi pagina del file")?"see the file page":(c[0]||"vedi pagina del file"))} \u00b7 ${esc(c[1])} \u00b7 Wikimedia Commons \u2197</a>`;}
 function caricaCred(pr){if(CREDP[pr])return CREDP[pr];
   const n=MAN&&MAN.cr&&MAN.cr[pr];if(!n)return CREDP[pr]=Promise.resolve();
   return CREDP[pr]=(async()=>{try{let t=await MEMO.leggi(n);if(!t){const r=await fetch(n);if(!r.ok)return;t=await leggiAPezzi(r);MEMO.scrivi(n,t);}
@@ -2171,5 +2171,8 @@ window.SCHEDA_AGG=function(b,liv,k,n,ps){if("cvrz".indexOf(liv)<0)return;var ab=
  /* pulsante vero per tastiera e lettori di schermo, subito dopo la scheda del gruppo */
  var q=document.createElement("button");q.type="button";q.className="schk";q.textContent="Scheda di "+n;
  q.addEventListener("click",function(){apri(b,liv,k,n,ps,q)});q.addEventListener("focus",function(){carica()});
- queueMicrotask(function(){if(b.parentNode)b.after(q)});};})();</script><!--/SCHEDA--></body>
+ queueMicrotask(function(){if(b.parentNode)b.after(q)});};})();</script><!--/SCHEDA--><script>/* 18/12/2026 (Stefano 11:42): in inglese Chi siamo, Privacy e Sostenitori portano alle pagine inglesi /en/; si corregge anche al clic per i collegamenti scritti dopo */
+(function(){if(window.ACH_LANG!=="en")return;var R=/^(?:https:\/\/achplaces\.com)?\/?(chi-siamo|privacy|sostenitori)\/$/;
+function fx(a){var h=a.getAttribute("href");if(h&&R.test(h))a.setAttribute("href",h.replace(R,"/en/$1/"))}
+document.querySelectorAll("a[href]").forEach(fx);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)fx(a)},true)})();</script></body>
 </html>
