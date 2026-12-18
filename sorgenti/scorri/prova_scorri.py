@@ -281,7 +281,9 @@ async def main():
         await pr.wait_for_timeout(1500)
         link += await pr.evaluate("()=>[...document.querySelectorAll('a[href*=\"achplaces.com/\"]')].map(a=>a.href)")
         schede = [u for u in link if "/luogo/" in u or "/comune/" in u]
-        prova("ci sono schede vere nell'elenco", len(schede) > 0)
+        # 18/12/2026 (Stefano 13:18): tolto dalla scheda il link «Pagina del luogo su achplaces.com», che ripeteva la scheda;
+        # restano da controllare gli altri link alle pagine vere (comuni), che devono essere nella mappa del sito
+        prova("nessun link «Pagina del luogo» doppio nella scheda", not [u for u in schede if "/luogo/" in u])
         mancano = [u for u in schede if f"<loc>{u}</loc>" not in sitemap]
         prova("le schede vere esistono", not mancano, str(mancano[:5]))
         prova("nessun link all'anteprima", not any("/anteprima/" in u for u in link))

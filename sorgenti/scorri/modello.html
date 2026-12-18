@@ -586,7 +586,6 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .rel{flex:none;font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;background:#e3f1e6;color:#2f6b3f}.rel.ric,.rel:not(.uff){background:#fff0c9;color:#7a5600}
 .scorr{font-size:13px;color:var(--mute);margin-top:6px}.scorr a{color:var(--terra-ink);font-weight:700}
 .fcred{display:block;font-size:11.5px;color:var(--mute);margin-top:10px}
-.spag{display:inline-block;margin-top:8px;font-weight:800;color:var(--terra-ink)}
 @media (min-width:700px){.sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#scheda>div{max-width:640px}}
 @media (min-width:1600px){.elenco-pag,.luogo-pag{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ---------- v9 (3/12 11:15): scheda più ordinata, informazioni in alto; velocità ---------- */
@@ -687,7 +686,6 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 .sch .srcd summary{list-style:none;display:flex;align-items:center;gap:8px}.sch .srcd summary::-webkit-details-marker{display:none}
 .sch .srcd summary::before{content:"";width:22px;height:22px;flex:none;background:var(--terra-ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/%3E%3C/svg%3E") center/contain no-repeat}
 .sch .srcd summary::after{content:"›";margin-left:auto;font-size:20px;color:var(--mute);transition:transform .2s}.sch .srcd[open] summary::after{transform:rotate(90deg)}
-.sch .spag{display:flex!important;align-items:center;justify-content:center;gap:8px;margin:12px 12px 6px!important;padding:13px 16px!important;border-radius:999px;border:1.5px solid var(--terra-ink);color:var(--terra-ink)!important;font-weight:800!important;font-size:14.5px!important;text-decoration:none!important;text-align:center}
 .sch .scorr{margin:8px 18px!important;font-size:12.5px!important;color:var(--mute);text-align:center;line-height:1.45}
 .sch .scorr a{font-weight:750;text-decoration:none!important;color:var(--terra-ink)}
 .sch #fcredw{display:block;margin:14px 18px 0;font-size:11px;color:var(--mute);text-align:center;line-height:1.4;overflow-wrap:anywhere}
@@ -1627,7 +1625,7 @@ function apriScheda(p,l){
   var vg=p.gy&&!(t&&t[0]===p.gy)?cel(p.gy,"compass","Visite guidate<small>GetYourGuide · partner</small>"," par",gcPar(p.gy,p,"GetYourGuide")):"";
   var ho=p.hoursUrl?cel(p.hoursUrl,"clock","Orari"):p.free===true&&!p.indoor?"":cel(p.official,"clock","Orari");
   var un=p.wh?cel("https://whc.unesco.org/en/list/"+encodeURIComponent(p.wh)+"/","globe","UNESCO<small>pagina ufficiale</small>"):"";
-  var pn=(t&&t[1])||vg,sc=urlScheda(p),fav=eSalvato(p),src=p.sources||[];
+  var pn=(t&&t[1])||vg,fav=eSalvato(p),src=p.sources||[];
   var tg=tags(p).replace(/(<span class="mst[^"]*">)([^<A-Za-zÀ-ÿ0-9«(€]+)/gu,'$1<i class="em">$2</i>');
   var nav=l.length>1?'<nav class="gnav" aria-label="Luoghi della selezione"><button data-sn="-1"'+(SCH.i?"":" disabled")+'>‹ Precedente</button><span>'+(SCH.i+1).toLocaleString("it-IT")+" di "+l.length.toLocaleString("it-IT")+'</span><button data-sn="1"'+(SCH.i<l.length-1?"":" disabled")+">Successivo ›</button></nav>":"";
   var F=document.getElementById("scheda");
@@ -1657,7 +1655,7 @@ function apriScheda(p,l){
       '<div class="srow"><span>Comune</span><div><button class="flink" data-comune>'+esc(p.com)+" · entra nel comune ›</button></div></div>"+
     "</div>"+
     '<details class="srcd"><summary>Fonti <span>· '+src.length+(ver?" · verificate il "+esc(ver):"")+"</span></summary><ul>"+src.map(function(x){return '<li><a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a><span class="rel '+esc(x[2])+'">'+(x[2]==="uff"?"ufficiale":"da ricontrollare")+"</span></li>"}).join("")+"</ul></details>"+
-    (sc?'<a class="spag" href="'+esc(sc)+'" target="_blank" rel="noopener">Pagina del luogo su achplaces.com ↗</a>':"")+
+    /* 18/12/2026 (Stefano 13:18): tolto «Pagina del luogo su achplaces.com ↗», ripeteva la scheda già aperta */
     '<p class="scorr">Gestite questo luogo o qualcosa è cambiato? <a href="https://servizi.achplaces.com/correggi/?luogo='+encodeURIComponent(p.id)+"&amp;nome="+encodeURIComponent(p.name)+'" target="_blank" rel="noopener">Segnala una correzione ↗</a></p>'+
     '<span id="fcredw" data-pid="'+esc(p.id)+'">'+credHtml(p.id)+'</span><button class="fondo-chiudi" data-chiudi>‹ Torna indietro</button></div>';
   caricaCred(fotoProv(p.id));abbellisci(F);
