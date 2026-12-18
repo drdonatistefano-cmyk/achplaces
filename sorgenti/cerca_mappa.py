@@ -40,7 +40,7 @@ def leggi_scheda(pg):
 
 
 def cerca(pg, nome, comune):
-    pg.goto("https://www.google.com/maps/search/" + urllib.parse.quote(f"{nome}, {comune}") + "?hl=it", timeout=45000)
+    pg.goto("https://www.google.com/maps/search/" + urllib.parse.quote(f"{nome}, {comune}" if comune else nome) + "?hl=it", timeout=45000)
     for testo in ("Rifiuta tutto", "Reject all", "Accetta tutto", "Accept all"):
         try:
             b = pg.get_by_role("button", name=testo)
@@ -90,6 +90,19 @@ def giusto(p, r):
                for v in O.varianti(p["nome"]))
 
 
+def giusto_ind(p, r):
+    """18/12/2026 (Stefano 14:57 «usa Google Maps per il punto preciso… ci sono gli indirizzi»): per i luoghi ancora senza
+    punto si cerca l'INDIRIZZO della scheda (fonte ufficiale): basta che la mappa dia un punto dentro il raggio del comune e che
+    il suo indirizzo abbia la via o la piazza della scheda (o il comune). Lettera «i»: punto dell'indirizzo, non del luogo."""
+    if not r or O.km((r["lat"], r["lon"]), p["c"]) > p["r"]:
+        return False
+    via = re.match(r"(?i)\s*((?:via|viale|piazza|piazzale|largo|corso|vicolo|contrada|località|loc\.|strada|frazione|salita|vico|lungomare|piazzetta)\s+[^,\d(]+)", p["ind"])
+    testo = (r.get("indirizzo", "") + " " + r.get("nome", "")).lower()
+    if via and O.norm(via.group(1)).split()[-1] in O.norm(testo).split():
+        return True
+    return O.norm(p["com"]) in O.norm(testo)
+
+
 def unisci():
     """10/12/2026: le parti del giro (punti-cercati-p<K>.json, una per lavoro in parallelo) entrano in punti-cercati.json
     e i punti trovati in coord-luoghi.json con la lettera «m». Vince il risultato più recente."""
@@ -102,7 +115,7 @@ def unisci():
                 continue
             fatti[pid] = r; n += 1
             if r.get("lat"):
-                co[pid] = [round(r["lat"], 5), round(r["lon"], 5), "m"]; t += 1
+                co[pid] = [round(r["lat"], 5), round(r["lon"], 5), r.get("lettera", "m")]; t += 1
     OUT.write_text(json.dumps(dict(sorted(fatti.items())), ensure_ascii=False, indent=0))
     (DATI / "coord-luoghi.json").write_text(json.dumps(dict(sorted(co.items())), ensure_ascii=False, separators=(",", ":")))
     print(f"unione delle parti: {n} risultati, {t} punti trovati")
@@ -120,7 +133,11 @@ def main(argv):
     co = json.loads((DATI / "coord-luoghi.json").read_text())
     oggi = datetime.date.today()
     lista = []
-    for p in O.da_fare():
+    indir = "--indirizzi" in argv   # 18/12/2026: giro degli indirizzi (cerca-mappa-indirizzi.json)
+    for p in (json.loads((DATI / "cerca-mappa-indirizzi.json").read_text()) if indir else O.da_fare()):
+        if indir:
+            if not (fatti.get(p["pid"]) or {}).get("lat"): lista.append(p)
+            continue
         f = fatti.get(p["pid"])
         # 10/12/2026: con --riprova si rifanno i luoghi senza punto anche se provati da poco (coi nomi accorciati)
         if f and (f.get("lat") or "--riprova" not in argv) and (oggi - datetime.date.fromisoformat(f["quando"])).days < 30:
@@ -141,6 +158,22 @@ def main(argv):
             if time.time() - t0 > minuti * 60:
                 print("tempo finito", flush=True)
                 break
+            if indir:
+                try:
+                    r = cerca(pg, p["ind"], "")
+                except Exception as ex:  # noqa: BLE001
+                    r = None
+                if giusto_ind(p, r):
+                    r = {**r, "lettera": "i", "via": "indirizzo"}
+                    fatti[p["pid"]] = miei[p["pid"]] = {**r, "quando": oggi.isoformat()}
+                    co[p["pid"]] = [round(r["lat"], 5), round(r["lon"], 5), "i"]; si += 1
+                else:
+                    no += 1
+                if out_p and n % 25 == 24:
+                    out_p.write_text(json.dumps(dict(sorted(miei.items())), ensure_ascii=False, indent=0))
+                    print(f"{n + 1}/{len(lista)}: {si} trovati, {no} no", flush=True)
+                time.sleep(2.5)
+                continue
             try:
                 r = cerca(pg, p["nome"], p["com"])
             except Exception as ex:  # noqa: BLE001
