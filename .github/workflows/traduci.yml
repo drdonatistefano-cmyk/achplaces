@@ -41,7 +41,7 @@ jobs:
         run: |
           cd out
           [ -f memoria/${{ matrix.parte }}.jsonl ] || exit 0
-          git add memoria/${{ matrix.parte }}.jsonl
+          git add --sparse memoria/${{ matrix.parte }}.jsonl
           git commit -q -m "Traduzioni inglesi, parte ${{ matrix.parte }}" || exit 0
           for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q origin traduzioni 2>/dev/null; git push -q origin HEAD:traduzioni && exit 0; sleep $((RANDOM % 20 + 5)); done
           exit 1

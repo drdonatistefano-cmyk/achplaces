@@ -94,6 +94,36 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Casnigo|Ex Chiesa di Santo Spirito",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-20",
+   "vedi": "https://achevents.com/bergamo/?luogo=Ex%20Chiesa%20di%20Santo%20Spirito&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Gromo|MAP",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-20",
+   "vedi": "https://achevents.com/bergamo/?luogo=MAP&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Ponte San Pietro|Sala Fallaci",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-20",
+   "vedi": "https://achevents.com/bergamo/?luogo=Sala%20Fallaci&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Brescia|Archivio di Stato di Brescia",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
@@ -184,30 +214,10 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "San Felice Circeo|Porta del Parco San Felice Circeo",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-12-17",
-   "vedi": "https://achevents.com/latina/?luogo=Porta%20del%20Parco%20San%20Felice%20Circeo&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Lecce|Artpoetry",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-18",
    "vedi": "https://achevents.com/lecce/?luogo=Artpoetry&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Lecce|Galleria Piazza Mazzini",
-   "dettaglio": "1 mostra/e, 1 spettacolo/i",
-   "dal": "2026-12-17",
-   "vedi": "https://achevents.com/lecce/?luogo=Galleria%20Piazza%20Mazzini&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -334,6 +344,26 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Moon Gallery",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-20",
+   "vedi": "https://achevents.com/pistoia/?luogo=Moon%20Gallery&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Palazzo Achilli",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-20",
+   "vedi": "https://achevents.com/pistoia/?luogo=Palazzo%20Achilli&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Pordenone|Palazzo del Fumetto",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
@@ -368,6 +398,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-17",
    "vedi": "https://achevents.com/roma/?luogo=Galleria%20La%20Nuvola&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Roma|Istituto Svizzero di Roma",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-20",
+   "vedi": "https://achevents.com/roma/?luogo=Istituto%20Svizzero%20di%20Roma&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
