@@ -11205,13 +11205,13 @@
 ]
 },
 "cerva-cz--museo-della-castagna-e-dell-arte-contadi": {
-"quando": "2026-12-17",
-"visto": "Museo della Castagna",
-"scartato": [
-39.020594,
-16.742653,
-"Via del Sole, 7, 88050 Cerva CZ, Italia"
-]
+"lat": 39.020358,
+"lon": 16.742249,
+"nome": "Via Roma",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-20"
 },
 "cervara-di-roma-rm--collegiata-di-santa-maria-della-visitazi": {
 "lat": 41.987932,
@@ -13331,13 +13331,13 @@
 "controllo": "10/12/2026: scartato dalla ricerca, accettato a mano (nome simile, punto dentro il confine ISTAT del comune)"
 },
 "corleto-monforte-sa--santuario-di-maria-ss-ma-della-selice": {
-"quando": "2026-12-17",
-"visto": "Santuario di Maria Santissima del Monte Saraceno",
-"scartato": [
-40.413128,
-15.842437,
-"85010 Calvello PZ, Italia"
-]
+"lat": 40.488555,
+"lon": 15.380417,
+"nome": "Santa Maria",
+"indirizzo": "84020 Corleto Monforte SA, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-20"
 },
 "cormons-go--monte-quarin-chiesa-del-soccorso-e-resti": {
 "quando": "2026-12-17",
@@ -14099,9 +14099,13 @@
 ]
 },
 "dalmine-bg--company-town-di-dalmine": {
-"quando": "2026-12-17",
-"visto": "",
-"scartato": null
+"lat": 45.647905,
+"lon": 9.601595,
+"nome": "Piazza della Libertà",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-20"
 },
 "darfo-boario-terme-bs--corni-freschi-e-colle-monticolo": {
 "lat": 45.893628,
@@ -23816,13 +23820,13 @@
 "quando": "2026-12-18"
 },
 "mazzano-bs--museo-della-moda-e-del-costume": {
-"quando": "2026-12-17",
-"visto": "Museo della Moda e del Costume",
-"scartato": [
-43.764813,
-11.249531,
-"Piazza de' Pitti, 1, 50125 Firenze FI, Italia"
-]
+"lat": 45.490113,
+"lon": 10.357012,
+"nome": "Via G. Mazzucchelli, 2",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-20"
 },
 "mazzano-bs--pinacoteca-giuseppe-alessandra": {
 "lat": 45.490113,
@@ -26183,13 +26187,13 @@
 "scartato": null
 },
 "montefiorino-mo--museo-della-repubblica-partigiana-e-dell": {
-"quando": "2026-12-17",
-"visto": "Museo della Repubblica di Montefiorino e della Resistenza Italiana",
-"scartato": [
-44.359479,
-10.625207,
-"Via Rocca, 1, 41045 Montefiorino MO, Italia"
-]
+"lat": 44.359479,
+"lon": 10.625207,
+"nome": "Museo della Repubblica di Montefiorino e della Resistenza Italiana",
+"indirizzo": "Via Rocca, 1, 41045 Montefiorino MO, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-20"
 },
 "montefiorino-mo--via-bibulca": {
 "quando": "2026-12-10",
@@ -35647,13 +35651,13 @@
 "controllo": "10/12/2026: scartato dalla ricerca, accettato a mano (nome simile, punto dentro il confine ISTAT del comune)"
 },
 "rivoli-veronese-vr--incisioni-rupestri-della-via-corone": {
-"quando": "2026-12-17",
-"visto": "incisioni rupestri di Crero",
-"scartato": [
-45.63594,
-10.712315,
-"37010 Torri del Benaco VR, Italia"
-]
+"lat": 45.584838,
+"lon": 10.824922,
+"nome": "Tagliata di Incanale",
+"indirizzo": "37010 Rivoli Veronese VR, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-20"
 },
 "roasio-vc--resti-della-torre-del-castello": {
 "quando": "2026-12-17",
@@ -37802,13 +37806,13 @@
 "controllo": "10/12/2026: scartato dalla ricerca, accettato a mano (nome simile, punto dentro il confine ISTAT del comune)"
 },
 "san-colombano-al-lambro-mi--castello-belgiojoso": {
-"quando": "2026-12-17",
-"visto": "Castello di San Colombano al Lambro",
-"scartato": [
-45.179904,
-9.488087,
-"Via Principessa Maddalena Belgioioso, 77, 20078 San Colombano al Lambro MI, Italia"
-]
+"lat": 45.179904,
+"lon": 9.488087,
+"nome": "Castello di San Colombano al Lambro",
+"indirizzo": "Via Principessa Maddalena Belgioioso, 77, 20078 San Colombano al Lambro MI, Italia",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-20"
 },
 "san-colombano-certenoli-ge--chiesa-di-santa-maria-a-camposasco": {
 "lat": 44.361001,
@@ -45550,9 +45554,13 @@
 "quando": "2026-12-10"
 },
 "vaie-to--riparo-rumiano-e-percorso-archeologico": {
-"quando": "2026-12-17",
-"visto": "",
-"scartato": null
+"lat": 45.102116,
+"lon": 7.305082,
+"nome": "Strada Antica di Francia",
+"indirizzo": "",
+"lettera": "i",
+"via": "indirizzo",
+"quando": "2026-12-20"
 },
 "val-masino-so--sentiero-roma-e-monte-disgrazia": {
 "quando": "2026-12-17",
