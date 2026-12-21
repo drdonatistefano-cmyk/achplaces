@@ -13,6 +13,9 @@ MODO=tutte (17/12/2026, Stefano 14:17 «cerca tutte le foto possibili»): per og
 ricerche (categorie di Commons e altri nomi indicati nella coda, nome e comune, parole distintive e comune, nome da solo,
 Commons entro 1 km dal punto); le chiavi sono «id~1», «id~2»…
 Nessun filtro automatico sul testo: si sceglie a vista sul foglio e solo la scelta entra nella guida.
+MODO=voce (21/12/2026, Stefano 19:48 «Dai, allora, inizia»): la coda dà le voci di Wikipedia trovate da Orchestra ("wiki":
+["it:Titolo", ...]); si prende la foto principale di ciascuna voce, saltando la voce del comune; chiavi «id~1», «id~2»…;
+nessun filtro sul testo, si sceglie a vista.
 MODO=wikipedia: la foto principale della voce di Wikipedia in italiano che è proprio quel luogo (titolo e comune o coordinate).
 Uso: python sorgenti/foto/actions_commonstesto.py GRUPPO (con GRUPPI, CODA, OUT_FOTO, MINUTI, PAUSA). Prova: prova_commonstesto.py"""
 import hashlib, html, json, os, re, sys, time, unicodedata
@@ -110,6 +113,17 @@ def domanda_file(x, II):
     return dict(II, titles=f if f.startswith('File:') else 'File:' + f)
 
 
+def voci_wiki(x):
+    """MODO=voce: le voci (lingua, titolo) della coda, senza doppioni e senza la voce del comune."""
+    out, com = [], norm(x.get('com', ''))
+    for v in x.get('wiki', []):
+        if ':' not in v: continue
+        l, t = v.split(':', 1)
+        if norm(t) == com or (l, t) in out: continue
+        out.append((l, t))
+    return out
+
+
 def ricerche_tutte(x):
     """MODO=tutte: le ricerche su Commons per un luogo, dalla più precisa alla più larga (senza doppioni)."""
     dist = ' '.join(sorted(distintive(x['n'], x['com']) or []))
@@ -151,7 +165,7 @@ def main():
         if time.time() > lim: print('tempo finito'); break
         provati.add(x['p']); n += 1
         generico = not distintive(x['n'], x['com'])
-        if generico and modo not in ('testo', 'file', 'tutte'): continue
+        if generico and modo not in ('testo', 'file', 'tutte', 'voce'): continue
         II = {'prop': 'imageinfo|categories', 'cllimit': 'max', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': grande, 'maxlag': 5,
               'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription', 'action': 'query', 'format': 'json', 'formatversion': 2}
         xy = x.get('xy')
@@ -184,6 +198,33 @@ def main():
                     meta[chiave] = [fn, pulisci(em.get('Artist', {}).get('value'))[:120] or 'vedi pagina del file', lic, ii.get('descriptionurl', ''),
                                     '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], 'commons-tutte', '', '']
                     time.sleep(pausa)
+            continue
+        if modo == 'voce':
+            k = 0
+            for l, t in voci_wiki(x)[:6]:
+                w = get('https://%s.wikipedia.org/w/api.php' % l, params={'action': 'query', 'format': 'json', 'formatversion': 2,
+                        'titles': t, 'prop': 'pageimages', 'piprop': 'name', 'redirects': 1, 'maxlag': 5})
+                time.sleep(pausa)
+                pi = [pg.get('pageimage') for pg in (w.json().get('query', {}).get('pages', []) if w else []) if pg.get('pageimage')]
+                if not pi: continue
+                r = get(API, params=dict(II, titles='File:' + pi[0])); time.sleep(pausa)
+                for pg in (r.json().get('query', {}).get('pages', []) if r else []):
+                    ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata', {})
+                    lic = pulisci(em.get('LicenseShortName', {}).get('value'))
+                    if not buona(pg['title'], ii.get('width', 0), lic): continue
+                    tt = get(ii.get('thumburl') or ii['url'])
+                    if not tt: continue
+                    try:
+                        im = Image.open(BytesIO(tt.content)).convert('RGB')
+                    except Exception as e:
+                        print('immagine illeggibile', pg['title'], e); continue
+                    k += 1; chiave = '%s~%d' % (x['p'], k)
+                    w2, h = im.size; s2 = min(w2, h); fn = nome_img(chiave)
+                    g = im.copy(); g.thumbnail((grande, grande), Image.LANCZOS); g.save(OUT + 'grande/' + fn, 'WEBP', quality=80, method=6)
+                    im = im.crop(((w2 - s2) // 2, (h - s2) // 2, (w2 - s2) // 2 + s2, (h - s2) // 2 + s2)).resize((168, 168), Image.LANCZOS)
+                    im.save(OUT + 'img/' + fn, 'WEBP', quality=72, method=6)
+                    meta[chiave] = [fn, pulisci(em.get('Artist', {}).get('value'))[:120] or 'vedi pagina del file', lic, ii.get('descriptionurl', ''),
+                                    '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], 'voce-' + l + ':' + t[:60], '', '']
             continue
         if modo == 'file':
             q = domanda_file(x, II)

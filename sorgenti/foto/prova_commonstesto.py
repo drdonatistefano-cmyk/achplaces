@@ -34,6 +34,8 @@ casi = [
     (A.domanda_file({}, {}), None),
     (A.ricerche_tutte({'n': 'Necropoli di Brodu', 'com': 'Oniferi'})[0], '"Necropoli di Brodu" Oniferi'),
     (A.ricerche_tutte({'n': 'Necropoli di Brodu', 'com': 'Oniferi'})[-1], 'Necropoli di Brodu'),
+    (A.voci_wiki({'com': 'Oniferi', 'wiki': ['it:Necropoli di Brodu', 'it:Oniferi', 'it:Necropoli di Brodu']}), [('it', 'Necropoli di Brodu')]),
+    (A.voci_wiki({'com': 'Pandino', 'wiki': ['it:Parco del Tormo', 'en:Tormo', 'senza']}), [('it', 'Parco del Tormo'), ('en', 'Tormo')]),
 ]
 ok = sum(1 for e, a in casi if e == a)
 for i, (e, a) in enumerate(casi):
