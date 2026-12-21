@@ -28,6 +28,8 @@ jobs:
           git fetch -q --depth 1 origin main   # si riparte dai punti di main: un abbinamento tolto dalle regole non resta
           git show origin/main:sorgenti/data/coord-luoghi.json > sorgenti/data/coord-luoghi.json
           python3 -u sorgenti/overture_luoghi.py abbina /tmp/it.parquet
-          git add sorgenti/data/coord-luoghi.json sorgenti/data/overture-esito.json
+          # 21/12/2026: l'elenco dei punti fuori comune si rifà insieme ai punti (prova_punti_fuori_comune)
+          pip install -q shapely && python3 sorgenti/punti_fuori_comune.py --se-serve
+          git add sorgenti/data/coord-luoghi.json sorgenti/data/overture-esito.json sorgenti/data/coord-fuori-comune.json
           git diff --cached --quiet || git commit -qm "Punti dei luoghi da Overture Maps (lettera v) [skip ci]"
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done

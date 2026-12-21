@@ -1,0 +1,45 @@
+name: Punti fuori comune (elenco rifatto da solo)
+# 21/12/2026 (Stefano: «va risolto alla radice e fatto in modo che non accada più»): il 20/12 coord-luoghi.json era
+# cambiato senza rifare sorgenti/data/coord-fuori-comune.json e la prova notturna prova_punti_fuori_comune è caduta.
+# Ora, a ogni push che tocca il file dei punti (su qualunque ramo), questo flusso rifà l'elenco degli scartati e lo salva
+# sullo stesso ramo. Se l'elenco ha già la firma giusta finisce in pochi secondi. Due volte al giorno controlla anche
+# main, per i commit dei flussi (col GITHUB_TOKEN non fanno partire i push). Niente si pubblica: tocca solo sorgenti/.
+on:
+  push:
+    paths: [sorgenti/data/coord-luoghi.json, sorgenti/punti_fuori_comune.py, .github/workflows/punti-fuori-comune.yml]
+  schedule:
+    - cron: '37 4,15 * * *'
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: 'punti-fuori-comune-${{ github.ref_name }}', cancel-in-progress: false }
+jobs:
+  elenco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 1 }
+      - name: Serve rifarlo?
+        id: serve
+        run: |
+          if python3 sorgenti/punti_fuori_comune.py --se-serve | grep -q "già aggiornato"; then echo rifare=no >> "$GITHUB_OUTPUT"
+          else echo rifare=si >> "$GITHUB_OUTPUT"; fi
+      - name: Rifai l'elenco e salva
+        if: steps.serve.outputs.rifare == 'si'
+        run: |
+          pip install -q shapely
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 sorgenti/punti_fuori_comune.py
+          python3 sorgenti/prova_punti_fuori_comune.py
+          git add sorgenti/data/coord-fuori-comune.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Punti fuori comune: elenco rifatto sul file dei punti di adesso [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase && git push -q; then exit 0; fi
+            # se nel frattempo è cambiato il file dei punti, si rifà l'elenco sui punti nuovi
+            git rebase --abort 2>/dev/null; git reset -q --hard "origin/${{ github.ref_name }}"
+            python3 sorgenti/punti_fuori_comune.py --se-serve && git add sorgenti/data/coord-fuori-comune.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Punti fuori comune: elenco rifatto sul file dei punti di adesso [skip ci]"; sleep 5
+          done
+          echo "::error::elenco dei punti fuori comune non salvato dopo 5 tentativi"; exit 1
