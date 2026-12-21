@@ -16,6 +16,10 @@ Nessun filtro automatico sul testo: si sceglie a vista sul foglio e solo la scel
 MODO=voce (21/12/2026, Stefano 19:48 «Dai, allora, inizia»): la coda dà le voci di Wikipedia trovate da Orchestra ("wiki":
 ["it:Titolo", ...]); si prende la foto principale di ciascuna voce, saltando la voce del comune; chiavi «id~1», «id~2»…;
 nessun filtro sul testo, si sceglie a vista.
+MODO=altre (21/12/2026, Stefano 20:29 «continua a cercare»): due strade mai usate prima. 1) Wikipedia in tedesco, inglese
+e francese: voce trovata con «nome comune», tenuta se ha le parole distintive o le coordinate entro 1 km dal punto; si prende
+la sua foto principale. 2) Wikidata: l'elemento del luogo (cercato per nome, coordinate entro 1 km dal punto) e su Commons le
+foto che lo «raffigurano» (P180) o la sua P18. Fino a 4 foto per luogo, chiavi «id~1»…; si sceglie a vista.
 MODO=wikipedia: la foto principale della voce di Wikipedia in italiano che è proprio quel luogo (titolo e comune o coordinate).
 Uso: python sorgenti/foto/actions_commonstesto.py GRUPPO (con GRUPPI, CODA, OUT_FOTO, MINUTI, PAUSA). Prova: prova_commonstesto.py"""
 import hashlib, html, json, os, re, sys, time, unicodedata
@@ -84,6 +88,11 @@ def corrisponde_wiki(nome, comune, titolo, km):
 def corrisponde_vicine(nome, comune, testo):
     """13/12/2026 MODO=vicine: la foto è già entro 300 m dal punto del luogo, basta il nome distintivo nel testo del file."""
     return parole_trovate(nome, comune, testo)
+
+
+def tiene_voce(nome, comune, titolo, d):
+    """MODO=altre: la voce in altra lingua è questo luogo se ha le parole distintive o sta entro 1 km dal punto."""
+    return (d is not None and d <= 1) or corrisponde_wiki(nome, comune, titolo, d)
 
 
 def km(a, b, c, d):
@@ -165,7 +174,7 @@ def main():
         if time.time() > lim: print('tempo finito'); break
         provati.add(x['p']); n += 1
         generico = not distintive(x['n'], x['com'])
-        if generico and modo not in ('testo', 'file', 'tutte', 'voce'): continue
+        if generico and modo not in ('testo', 'file', 'tutte', 'voce', 'altre'): continue
         II = {'prop': 'imageinfo|categories', 'cllimit': 'max', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': grande, 'maxlag': 5,
               'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription', 'action': 'query', 'format': 'json', 'formatversion': 2}
         xy = x.get('xy')
@@ -198,6 +207,64 @@ def main():
                     meta[chiave] = [fn, pulisci(em.get('Artist', {}).get('value'))[:120] or 'vedi pagina del file', lic, ii.get('descriptionurl', ''),
                                     '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], 'commons-tutte', '', '']
                     time.sleep(pausa)
+            continue
+        if modo == 'altre':
+            if not xy: continue
+            file_trovati = []
+            for l in ('de', 'en', 'fr'):
+                w = get('https://%s.wikipedia.org/w/api.php' % l, params={'action': 'query', 'format': 'json', 'formatversion': 2,
+                        'generator': 'search', 'gsrlimit': 3, 'gsrsearch': '%s %s' % (x['n'], x['com']), 'prop': 'pageimages|coordinates',
+                        'piprop': 'name', 'maxlag': 5})
+                time.sleep(pausa)
+                for pg in sorted((w.json().get('query', {}).get('pages', []) if w else []), key=lambda p: p.get('index', 99)):
+                    co = (pg.get('coordinates') or [None])[0]
+                    d = km(xy[0], xy[1], co['lat'], co['lon']) if co else None
+                    if pg.get('pageimage') and tiene_voce(x['n'], x['com'], pg['title'], d):
+                        file_trovati.append(('File:' + pg['pageimage'], 'lingue-%s:%s' % (l, pg['title'][:50]))); break
+            wd = get('https://www.wikidata.org/w/api.php', params={'action': 'wbsearchentities', 'format': 'json', 'language': 'it',
+                     'uselang': 'it', 'type': 'item', 'limit': 5, 'search': x['n']})
+            time.sleep(pausa)
+            ids = [e['id'] for e in (wd.json().get('search', []) if wd else [])]
+            if ids:
+                en = get('https://www.wikidata.org/w/api.php', params={'action': 'wbgetentities', 'format': 'json', 'ids': '|'.join(ids), 'props': 'claims'})
+                time.sleep(pausa)
+                for q in ids:
+                    cl = ((en.json().get('entities', {}) if en else {}).get(q) or {}).get('claims', {})
+                    try:
+                        v = cl['P625'][0]['mainsnak']['datavalue']['value']
+                    except (KeyError, IndexError, TypeError):
+                        continue
+                    if km(xy[0], xy[1], v['latitude'], v['longitude']) > 1: continue
+                    for c in cl.get('P18', [])[:1]:
+                        try: file_trovati.append(('File:' + c['mainsnak']['datavalue']['value'], 'raffigura-' + q))
+                        except (KeyError, TypeError): pass
+                    r = get(API, params={'action': 'query', 'format': 'json', 'formatversion': 2, 'list': 'search', 'srnamespace': 6,
+                            'srlimit': 4, 'srsearch': 'haswbstatement:P180=%s' % q})
+                    time.sleep(pausa)
+                    for h in (r.json().get('query', {}).get('search', []) if r else []): file_trovati.append((h['title'], 'raffigura-' + q))
+                    break
+            visti, k = set(), 0
+            for titolo, fonte in file_trovati:
+                if k >= 4 or titolo in visti: continue
+                visti.add(titolo)
+                r = get(API, params=dict(II, titles=titolo)); time.sleep(pausa)
+                for pg in (r.json().get('query', {}).get('pages', []) if r else []):
+                    ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata', {})
+                    lic = pulisci(em.get('LicenseShortName', {}).get('value'))
+                    if not buona(pg['title'], ii.get('width', 0), lic): continue
+                    tt = get(ii.get('thumburl') or ii['url'])
+                    if not tt: continue
+                    try:
+                        im = Image.open(BytesIO(tt.content)).convert('RGB')
+                    except Exception as e:
+                        print('immagine illeggibile', pg['title'], e); continue
+                    k += 1; chiave = '%s~%d' % (x['p'], k)
+                    w2, h = im.size; s2 = min(w2, h); fn = nome_img(chiave)
+                    g = im.copy(); g.thumbnail((grande, grande), Image.LANCZOS); g.save(OUT + 'grande/' + fn, 'WEBP', quality=80, method=6)
+                    im = im.crop(((w2 - s2) // 2, (h - s2) // 2, (w2 - s2) // 2 + s2, (h - s2) // 2 + s2)).resize((168, 168), Image.LANCZOS)
+                    im.save(OUT + 'img/' + fn, 'WEBP', quality=72, method=6)
+                    meta[chiave] = [fn, pulisci(em.get('Artist', {}).get('value'))[:120] or 'vedi pagina del file', lic, ii.get('descriptionurl', ''),
+                                    '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], fonte, '', '']
             continue
         if modo == 'voce':
             k = 0

@@ -36,6 +36,9 @@ casi = [
     (A.ricerche_tutte({'n': 'Necropoli di Brodu', 'com': 'Oniferi'})[-1], 'Necropoli di Brodu'),
     (A.voci_wiki({'com': 'Oniferi', 'wiki': ['it:Necropoli di Brodu', 'it:Oniferi', 'it:Necropoli di Brodu']}), [('it', 'Necropoli di Brodu')]),
     (A.voci_wiki({'com': 'Pandino', 'wiki': ['it:Parco del Tormo', 'en:Tormo', 'senza']}), [('it', 'Parco del Tormo'), ('en', 'Tormo')]),
+    (A.tiene_voce('Chiesa di San Giovanni', 'Gais', 'Pfarrkirche St. Johannes (Gais)', 0.3), True),     # vicina: va bene in tedesco
+    (A.tiene_voce('Chiesa di San Giovanni', 'Gais', 'Pfarrkirche St. Johannes', 5), False),             # lontana e parole diverse
+    (A.tiene_voce('Palazzo Pigorini', 'Parma', 'Palazzo Pigorini (Parma)', None), True),
 ]
 ok = sum(1 for e, a in casi if e == a)
 for i, (e, a) in enumerate(casi):
