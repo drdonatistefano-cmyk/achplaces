@@ -9,15 +9,48 @@ non lo mette nella mappa. Il luogo torna sul centro del suo comune finché un gi
 Il file dei punti non si tocca: l'elenco degli scartati si rifà ogni volta che cambiano i punti (porta la firma del file dei
 punti: sorgenti/prova_punti_fuori_comune.py avvisa se è vecchio).
 
-uso: python3 sorgenti/punti_fuori_comune.py CARTELLA_geojson   (serve shapely; la cartella è geojson-italy/geojson)
+uso: python3 sorgenti/punti_fuori_comune.py [CARTELLA_geojson] [--se-serve]
+  (serve shapely; la cartella è geojson-italy/geojson. Se manca, i confini si scaricano da soli in ~/.cache/confini.)
+  --se-serve: se l'elenco ha già la firma del file dei punti di adesso non fa niente (un secondo, senza shapely).
+21/12/2026 (Stefano «va risolto alla radice e fatto in modo che non accada più»): il 20/12 il file dei punti era cambiato
+senza rifare l'elenco e la prova notturna è caduta. Ora lo rifà da solo il flusso .github/workflows/punti-fuori-comune.yml
+a ogni push che tocca coord-luoghi.json, e i due flussi che scrivono i punti (cerca-mappa, overture-luoghi) lo chiamano
+prima di salvare.
 """
-import hashlib, json, pathlib, re, sys, unicodedata
-from shapely.geometry import shape, Point
-from shapely.strtree import STRtree
+import hashlib, json, pathlib, re, sys, unicodedata, urllib.request
 
 R = pathlib.Path(__file__).resolve().parents[1]
-SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/home/claude/confini/src/geojson")
+ARG = [a for a in sys.argv[1:] if not a.startswith("--")]
+SE_SERVE = "--se-serve" in sys.argv
+URL_CONFINI = "https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson/limits_IT_municipalities.geojson"
 SOGLIA_KM = 1.0
+PUNTI = R / "sorgenti" / "data" / "coord-luoghi.json"
+OUT = R / "sorgenti" / "data" / "coord-fuori-comune.json"
+
+
+def firma_punti():
+    return hashlib.sha1(PUNTI.read_bytes()).hexdigest()[:12]
+
+
+def aggiornato():
+    """True se l'elenco degli scartati è già fatto sul file dei punti di adesso."""
+    try:
+        return json.loads(OUT.read_text()).get("firma_coord_luoghi") == firma_punti()
+    except (OSError, ValueError):   # elenco assente o rotto: va rifatto
+        return False
+
+
+def cartella_confini():
+    if ARG:
+        return pathlib.Path(ARG[0])
+    for c in (pathlib.Path("/home/claude/confini/src/geojson"), pathlib.Path.home() / ".cache" / "confini"):
+        if (c / "limits_IT_municipalities.geojson").exists():
+            return c
+    c = pathlib.Path.home() / ".cache" / "confini"
+    c.mkdir(parents=True, exist_ok=True)
+    print("scarico i confini dei comuni (openpolis, CC BY 4.0)…")
+    urllib.request.urlretrieve(URL_CONFINI, c / "limits_IT_municipalities.geojson")
+    return c
 ALIAS = {"reggio-emilia": "reggionellemilia", "ch-tillon": "chatillon"}   # slug della guida -> nome ISTAT
 
 
@@ -28,6 +61,12 @@ def norm(s):
 
 
 def main():
+    if SE_SERVE and aggiornato():
+        print("elenco dei punti fuori comune già aggiornato (firma " + firma_punti() + ")")
+        return
+    from shapely.geometry import shape, Point
+    from shapely.strtree import STRtree
+    SRC = cartella_confini()
     F = json.loads((SRC / "limits_IT_municipalities.geojson").read_text())["features"]
     per_slug, tutti, nomi = {}, [], []
     for f in F:
@@ -36,7 +75,7 @@ def main():
         per_slug.setdefault((norm(p["name"]), None), []).append(g)   # province cambiate (Sardegna): basta il nome
         tutti.append(g); nomi.append(f'{p["name"]} ({p["prov_acr"]})')
     albero = STRtree(tutti)
-    punti = json.loads((R / "sorgenti" / "data" / "coord-luoghi.json").read_text())
+    punti = json.loads(PUNTI.read_text())
     fuori, ignoti = {}, 0
     for k, v in punti.items():
         slug = k.split("--", 1)[0]; pv = slug[-2:]
@@ -50,9 +89,8 @@ def main():
             continue
         dove = next((nomi[i] for i in albero.query(pt) if tutti[i].contains(pt)), "mare o fuori Italia")
         fuori[k] = [round(d, 1), dove]
-    out = R / "sorgenti" / "data" / "coord-fuori-comune.json"
-    firma = hashlib.sha1((R / "sorgenti" / "data" / "coord-luoghi.json").read_bytes()).hexdigest()[:12]
-    out.write_text(json.dumps({"firma_coord_luoghi": firma, "soglia_km": SOGLIA_KM, "punti": dict(sorted(fuori.items()))},
+    firma = firma_punti()
+    OUT.write_text(json.dumps({"firma_coord_luoghi": firma, "soglia_km": SOGLIA_KM, "punti": dict(sorted(fuori.items()))},
                               ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     print(f"punti {len(punti)}: fuori dal comune di oltre {SOGLIA_KM:g} km {len(fuori)}; comune non riconosciuto {ignoti}")
 

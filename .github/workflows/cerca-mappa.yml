@@ -57,7 +57,9 @@ jobs:
           git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
           git pull -q --rebase
           python3 sorgenti/cerca_mappa.py --unisci
-          git add sorgenti/data/coord-luoghi.json sorgenti/data/punti-cercati.json
+          # 21/12/2026: l'elenco dei punti fuori comune si rifà insieme ai punti (prova_punti_fuori_comune)
+          pip install -q shapely && python3 sorgenti/punti_fuori_comune.py --se-serve
+          git add sorgenti/data/coord-luoghi.json sorgenti/data/punti-cercati.json sorgenti/data/coord-fuori-comune.json
           git diff --cached --quiet && exit 0
           git commit -qm "Cerca mappa: parti unite, punti dei luoghi (lettera m) [skip ci]"
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done
