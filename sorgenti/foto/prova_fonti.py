@@ -13,6 +13,11 @@ PAG = ('<html><head><meta property="og:image" content="/img/logo-comune.png"><me
        'srcset="/media/rocca-400.jpg 400w, /media/rocca-1600.jpg 1600w"><p>La rocca</p></main><footer>'
        '<a href="/it/note-legali">Note legali</a> <a href="/privacy">Privacy</a> <a href="https://altro.it/legal">Legal</a> '
        '<a href="/crediti.pdf">Crediti</a><a href="mailto:a@b.it">Scrivi</a><a href="/it/copyright">©</a></footer><script>var cc="CC BY";</script></body></html>')
+# integra13.py è un programma che scrive subito: della sua regola «stesso file» si prova la sola funzione
+import re as _re, pathlib as _pl
+_ns = {}
+exec(_re.search(r'(?s)def stesso_file.*?\n\n', (_pl.Path(F.__file__).parent / 'integra13.py').read_text(encoding='utf-8')).group(0), _ns)
+stesso = _ns['stesso_file']
 CASA = ('<html><head><meta property="og:image" content="/upload/Seo2.jpg"><meta name="twitter:image" content="/upload/Seo2.jpg"></head>'
         '<body><img src="/media/rocca.jpg"></body></html>')
 CASI = [
@@ -55,6 +60,8 @@ CASI = [
     (F.collegamenti('<a href="/it/luoghi/1#x">Rocca</a><a href="/a.pdf">P</a><a href="https://altro.it/">A</a>', 'https://www.comune.x.it/'),
      [('https://www.comune.x.it/it/luoghi/1', 'Rocca')]),
     (F.scritta_da_indirizzo('https://www.comune.x.it/luogo/chiesa-di-san-rocco/'), 'chiesa di san rocco'),
+    (stesso([0, 0, 0, 'https://www.comune.a.it/x', 0, 'museo.jpg', 0, 0, 'aaa']) == stesso([0, 0, 0, 'https://www.comune.b.it/x', 0, 'museo.jpg', 0, 0, 'bbb']), False),
+    (stesso([0, 0, 0, 'https://commons.wikimedia.org/wiki/File:X.jpg', 0, 'X.jpg', 'piste']), 'X.jpg'),
 ]
 ok = sum(1 for a, b in CASI if a == b)
 for i, (a, b) in enumerate(CASI):

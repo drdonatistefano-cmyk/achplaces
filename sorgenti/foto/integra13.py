@@ -23,12 +23,18 @@ C = {x['p']: x for x in json.load(open(os.environ.get('INTEGRA_CODA', 'sorgenti/
 # Scartate a vista il 22/11/2026 (fogli di controllo): dipinti, oggetti e reperti, un cartello, una foto di un altro posto.
 # Scartate a vista il 29/11/2026 (fogli di controllo di tutte le 297 foto): dipinti, statue, cartelli, oggetti, altri posti.
 A_VISTA = json.load(open(R + 'a_vista.json'))
-uso = collections.Counter(v[5] for v in M.values())
+def stesso_file(v):
+    """Fuori da Commons lo stesso nome («museo.jpg») può essere una foto diversa di un altro sito: conta l'impronta o l'indirizzo
+    dell'immagine (22/12/2026, giro r67: 5 foto buone scartate per il nome uguale)."""
+    return v[5] if 'commons.wikimedia.org/' in (v[3] or '') or len(v) < 9 else v[8]
+
+
+uso = collections.Counter(stesso_file(v) for v in M.values())
 tolti = collections.Counter(); buoni = {}
 for p, v in sorted(M.items()):
     fil = v[5]
     if p in A_VISTA: tolti['a vista: ' + A_VISTA[p]] += 1; continue
-    if uso[fil] > 1: tolti['stesso file su più luoghi'] += 1; continue
+    if uso[stesso_file(v)] > 1: tolti['stesso file su più luoghi'] += 1; continue
     if NO.search(fil): tolti['esemplari o cartelli'] += 1; continue
     if v[6] in ('categoria', 'osm-categoria', 'osm-wikidata-P373'):
         cat = v[7][9:] if len(v) > 7 else ''
