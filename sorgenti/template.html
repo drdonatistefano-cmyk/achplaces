@@ -1547,7 +1547,7 @@ function riempiFoto(){document.querySelectorAll("img.cph[data-fid]:not([src])").
 const CRED={},CREDP={};
 function credHtml(id){const c=CRED[id];if(!FOTOM[id]||!c)return "";
   const com=c[3]?`Foto del comune di ${esc(c[3])}, non del luogo \u00b7 `:"";
-  return `<a class="fcred" href="${esc(c[2])}" target="_blank" rel="noopener">\ud83d\udcf7 ${com}Foto: ${esc(window.ACH_LANG==="en"&&(!c[0]||c[0]==="vedi pagina del file")?"see the file page":(c[0]||"vedi pagina del file"))} \u00b7 ${esc(c[1])} \u00b7 Wikimedia Commons \u2197</a>`;}
+  return `<a class="fcred" href="${esc(c[2])}" target="_blank" rel="noopener">\ud83d\udcf7 ${com}Foto: ${esc(window.ACH_LANG==="en"&&(!c[0]||c[0]==="vedi pagina del file")?"see the file page":(c[0]||"vedi pagina del file"))} \u00b7 ${esc(c[1])} \u00b7 ${esc((function(u){var m=/^https?:\/\/([^\/]+)/i.exec(u||"");return(!m||/(^|\.)wikimedia\.org$/i.test(m[1]))?"Wikimedia Commons":/(^|\.)flickr\.com$/i.test(m[1])?"Flickr":/(^|\.)mapillary\.com$/i.test(m[1])?"Mapillary":m[1].replace(/^www\./i,"")})(c[2]))} \u2197</a>`;}
 function caricaCred(pr){if(CREDP[pr])return CREDP[pr];
   const n=MAN&&MAN.cr&&MAN.cr[pr];if(!n)return CREDP[pr]=Promise.resolve();
   return CREDP[pr]=(async()=>{try{let t=await MEMO.leggi(n);if(!t){const r=await fetch(n);if(!r.ok)return;t=await leggiAPezzi(r);MEMO.scrivi(n,t);}

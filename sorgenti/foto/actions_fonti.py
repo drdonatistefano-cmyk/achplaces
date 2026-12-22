@@ -28,7 +28,10 @@ FRASE = re.compile(r'creative\s*commons|\bCC[\s-]?BY\b|\bCC0\b|\bIODL\b|italian 
                    r'licenza d.uso|©', re.I)
 SCARTA_IMG = re.compile(r'logo|loghi|stemma|icon|sprite|banner|placeholder|avatar|footer|header|social|facebook|instagram|twitter|'
                         r'pnrr|finanziato|unione-europea|eu-|bandiera|flag|default|no-?image|noname|spinner|loader|\.svg|\.gif|\.ico|'
-                        r'whatsapp|w2b|telegram|youtube|linkedin|pagopa|spid|app-?io\b|\bcie\b', re.I)
+                        r'whatsapp|w2b|telegram|youtube|linkedin|pagopa|spid|app-?io\b|\bcie\b|'
+                        # 22/12/2026 (giro r65): foto di altri riusate dal sito (Wikimedia, archivi a pagamento): non sono del Comune
+                        r'raboe|wikimedia|wikipedia|panoramio|flickr|shutterstock|istock|getty|pixabay|unsplash|pexels|freepik|'
+                        r'adobe-?stock|depositphotos|dreamstime|123rf', re.I)
 
 
 def testo_di(pagina):

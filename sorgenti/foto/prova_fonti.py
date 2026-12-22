@@ -41,6 +41,10 @@ CASI = [
     (F.immagini_pagina('<img src="/img/okW2B2.png"><img src="/img/pollicaNoName.webp"><img src="/img/SPID-accesso.png">'
                        '<img src="/img/pagoPA.png"><img src="/foto/pieve.jpg">', 'https://www.comune.x.it/it/luoghi/pieve'),
      ['https://www.comune.x.it/foto/pieve.jpg']),
+    # foto di altri riusate dal sito (giro r65: una chiesa fotografata da RaBoe per Wikimedia sul sito di un Comune)
+    (F.immagini_pagina('<img src="/img/S_Benedetto_in_Perillis_20RaBoe.jpg"><img src="/img/shutterstock_123.jpg">'
+                       '<img src="/img/pixabay-cervo.jpg"><img src="/foto/museo.jpg">', 'https://www.comune.x.it/it/luoghi/museo'),
+     ['https://www.comune.x.it/foto/museo.jpg']),
 ]
 ok = sum(1 for a, b in CASI if a == b)
 for i, (a, b) in enumerate(CASI):

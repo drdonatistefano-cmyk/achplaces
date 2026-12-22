@@ -67,6 +67,10 @@ def main():
                 v[3] if len(v) > 3 else ""]
         if len(v) > 6 and v[6]:
             riga.append(v[6])
+        elif os.path.exists(os.path.join(RADICE, "g", k + ".webp")):
+            # 22/12/2026: foto propria con la copia grande in g/ (non viene da Commons): quarto dato vuoto (non è la foto
+            # del comune) e quinto 1; Scorri la mostra grande da lì (fotoGrande in sorgenti/scorri/modello.html)
+            riga += ["", 1]
         # 20/11/2026: foto date dall'ente stesso (prima: Massa Marittima, polo Subterraneo), senza autore, licenza né
         # pagina: nessuna riga di crediti, così sulla scheda non compare nessuna dicitura (decisione di Stefano)
         if not any(riga[:3]):

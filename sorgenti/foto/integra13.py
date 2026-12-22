@@ -44,6 +44,13 @@ for p, v in buoni.items():
     ch = p.split('--')[0].rsplit('-', 1)[-1]
     F[p] = [ch, v[1], v[2], v[3], v[4]]
     shutil.copyfile(R + 'img/' + v[0], 'f/' + p + '.webp'); nuove += 1
+    if 'commons.wikimedia.org/' not in v[3]:
+        # 22/12/2026: una foto che non è di Commons (sito di un Comune con CC BY, Stefano «Sì») non ha una miniatura grande da
+        # chiedere a Wikimedia: Scorri la prende da g/<luogo>.webp, larga al massimo 500 pixel (fotoGrande in modello.html)
+        from PIL import Image
+        os.makedirs('g', exist_ok=True)
+        gr = Image.open(R + 'grande/' + v[0]).convert('RGB'); gr.thumbnail((500, 1200), Image.LANCZOS)
+        gr.save('g/' + p + '.webp', 'WEBP', quality=78, method=6)
 via = 0   # le foto dei comuni restano (pagine dei comuni)
 b = json.dumps(dict(sorted(F.items())), ensure_ascii=False, separators=(',', ':')).encode()
 nome = 'foto.%s.json' % hashlib.sha256(b).hexdigest()[:10]
