@@ -30,7 +30,9 @@ jobs:
           pip install -q shapely
           git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
           python3 sorgenti/punti_fuori_comune.py
-          python3 sorgenti/prova_punti_fuori_comune.py
+          # 22/12/2026: qui si prova solo l'elenco; la mappa la rifà chi costruisce (costruisci.py si ferma se l'elenco è vecchio).
+          # Prima la prova intera cadeva sui punti scartati nuovi ancora nella mappa e l'elenco non si salvava mai (3 giri falliti).
+          python3 sorgenti/prova_punti_fuori_comune.py --solo-elenco
           git add sorgenti/data/coord-fuori-comune.json
           git diff --cached --quiet && exit 0
           git commit -qm "Punti fuori comune: elenco rifatto sul file dei punti di adesso [skip ci]"

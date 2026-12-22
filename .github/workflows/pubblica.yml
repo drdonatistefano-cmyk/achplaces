@@ -28,8 +28,11 @@ jobs:
       # 7/12/2026 (Stefano «Velocizza il sito»): Scorri si ricostruisce coi dati del momento, così i suoi file leggeri
       # (dati senza tf e foto compatte, ~270 KB compressi in meno al primo avvio) corrispondono sempre al manifest.
       # Se la guida è cambiata in un pezzo che Scorri copia, costruisci.py si ferma e il sito resta com'era.
+      # 22/12/2026: se l'elenco dei punti fuori comune è vecchio, costruisci.py lo rifà (gli serve shapely, messo solo allora).
       - name: Scorri ricostruita coi dati del momento
-        run: python3 sorgenti/scorri/costruisci.py
+        run: |
+          python3 sorgenti/punti_fuori_comune.py --se-serve >/dev/null 2>&1 || pip install -q shapely
+          python3 sorgenti/scorri/costruisci.py
       # 9/12/2026 (Stefano: «La guida classica la devi cancellare definitivamente»): Metodo e Archivio delle fonti,
       # che erano viste della guida classica, sono pagine del sito (/metodo/, /fonti/) rifatte coi dati del momento.
       - name: Pagine Metodo e Archivio delle fonti

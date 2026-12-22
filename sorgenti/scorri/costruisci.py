@@ -180,7 +180,31 @@ def lingua(guida):
     return "<script>window.ACH_EN_PIU=" + json.dumps(piu, ensure_ascii=False, separators=(",", ":")) + ";</script>\n" + s
 
 
+def elenco_scartati_pronto(pfc=None):
+    """'' se sorgenti/data/coord-fuori-comune.json è fatto sul file dei punti di adesso (rifacendolo se è vecchio);
+    altrimenti il motivo per cui la mappa non si può costruire."""
+    if pfc is None:
+        sys.path.insert(0, str(RADICE / "sorgenti"))
+        import punti_fuori_comune as pfc
+    if pfc.aggiornato():
+        return ""
+    try:
+        pfc.main()
+    except Exception as e:   # manca shapely o la rete per i confini: la mappa non si costruisce con l'elenco vecchio
+        return ("l'elenco dei punti fuori comune è vecchio rispetto a coord-luoghi.json e non si è rifatto (" + type(e).__name__
+                + ": " + str(e)[:120] + "). Fare: pip install shapely && python3 sorgenti/punti_fuori_comune.py")
+    return "" if pfc.aggiornato() else "l'elenco dei punti fuori comune non risulta aggiornato dopo averlo rifatto"
+
+
 def main():
+    # 22/12/2026: il 21/12 282 punti nuovi sono entrati nella mappa con l'elenco degli scartati vecchio (2 fuori comune
+    # online). Ora la mappa non si costruisce con un elenco vecchio: se serve si rifà qui, prima di scrivere qualunque
+    # cosa; se non si riesce ci si ferma col motivo (prova_punti_fuori_comune.py).
+    if (RADICE / "sorgenti" / "data" / "coord-luoghi.json").exists():
+        errore = elenco_scartati_pronto()
+        if errore:
+            print("costruisci: " + errore)
+            return 1
     guida = (RADICE / "index.html").read_text(encoding="utf-8")
     modello = (QUI / "modello.html").read_text(encoding="utf-8")
     if "/*@@MOTORE@@*/" not in modello:
