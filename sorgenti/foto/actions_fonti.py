@@ -231,7 +231,7 @@ def main():
                     j.raise_for_status(); u, lic = j.json()['thumb_1024_url'], 'CC BY-SA 4.0'
                 r = S.get(u, timeout=40); r.raise_for_status()
                 im = Image.open(BytesIO(r.content)).convert('RGB'); esiti[x['p']] = [im.size, lic]
-                im.thumbnail((500, 1200), Image.LANCZOS); im.save(OUT + 'g/' + x['p'] + '.webp', 'WEBP', quality=78, method=6)
+                im.thumbnail((500 if im.size[1] * 2 >= im.size[0] else 1024, 1200), Image.LANCZOS); im.save(OUT + 'g/' + x['p'] + '.webp', 'WEBP', quality=78, method=6)
             except Exception as e:      # l'indirizzo non si stampa: per Mapillary porta il token
                 esiti[x['p']] = type(e).__name__ + ' ' + str(getattr(getattr(e, 'response', None), 'status_code', ''))
             print(x['p'], esiti[x['p']]); time.sleep(pausa)
