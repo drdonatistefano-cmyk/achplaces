@@ -77,5 +77,11 @@ for g in gruppi:
     if f'"{g}":' not in mat:
         errori.append(f"gruppi={g} senza matrice")
 
+# 22/12/2026: il salvataggio non può più fallire in silenzio (un gruppo perso il 22/12): niente «pull --rebase» del
+# lavoro, e se dopo i tentativi non ha salvato il lavoro deve finire in errore
+salva = next(p["run"] for p in wf["jobs"]["cerca"]["steps"] if p.get("name") == "Salva")
+if "pull -q --rebase" in salva or "::error::" not in salva or not salva.rstrip().endswith("exit 1"):
+    errori.append("il passo «Salva» deve salvare sul ramo dei risultati senza rebase e finire in errore se non ci riesce")
+
 print("prova_foto_ricerca: " + ("tutto ok (8 ricerche di prima rifatte uguali, 2 nuove)" if not errori else "ERRORI:\n  " + "\n  ".join(errori)))
 sys.exit(1 if errori else 0)

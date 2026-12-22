@@ -119,16 +119,27 @@ jobs:
           EUROPEANA_KEY: ${{ secrets.EUROPEANA_KEY }}
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
         run: bash sorgenti/foto/foto_ricerca.sh
+      # 22/12/2026: i risultati si salvano sul ramo dei risultati così com'è in quel momento (non più «pull --rebase» del
+      # lavoro): un gruppo partito dopo un commit nuovo sul ramo di partenza non riusciva a salvare e il lavoro restava
+      # verde (135 luoghi persi in silenzio). Ora, se non salva, il lavoro diventa rosso e i risultati restano nell'allegato.
       - name: Salva
         if: always()
         env: { IN_USCITA: "${{ inputs.uscita }}", IN_RAMO: "${{ inputs.ramo }}", IN_FONTE: "${{ inputs.fonte }}" }
         run: |
           git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
-          git add "$IN_USCITA" 2>/dev/null || exit 0
-          git commit -q -m "Foto, ricerca ($IN_FONTE), gruppo ${{ matrix.gruppo }}" || exit 0
+          [ -d "$IN_USCITA" ] || { echo "nessun risultato da salvare"; exit 0; }
+          rm -rf /tmp/risultati && cp -r "$IN_USCITA" /tmp/risultati
           for k in 1 2 3 4 5 6; do
-            if git ls-remote --exit-code --heads origin "$IN_RAMO" >/dev/null; then git pull -q --rebase origin "$IN_RAMO" || { git rebase --abort 2>/dev/null || true; sleep $((k*5)); continue; }; fi
-            git push -q origin "HEAD:refs/heads/$IN_RAMO" && break; sleep $((k*5)); done
+            if git ls-remote --exit-code --heads origin "$IN_RAMO" >/dev/null; then
+              git fetch -q --depth 1 origin "$IN_RAMO" && git checkout -q -f -B salva FETCH_HEAD || { sleep $((k*5)); continue; }
+            fi
+            mkdir -p "$IN_USCITA" && cp -r /tmp/risultati/. "$IN_USCITA"/
+            git add "$IN_USCITA"
+            git commit -q -m "Foto, ricerca ($IN_FONTE), gruppo ${{ matrix.gruppo }}" || { echo "niente di nuovo da salvare"; exit 0; }
+            git push -q origin "HEAD:refs/heads/$IN_RAMO" && exit 0
+            sleep $((k*5))
+          done
+          echo "::error::risultati del gruppo ${{ matrix.gruppo }} non salvati sul ramo $IN_RAMO: restano nell'allegato della corsa"; exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
