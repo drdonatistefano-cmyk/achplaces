@@ -1,5 +1,5 @@
 {
- "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale. 9/12/2026 (chat Places, i 130 luoghi di link-da-fare): lista vuota per gallerie commerciali, accademie, ambasciate, archivi, biblioteche e università senza visita libera, indirizzi e strade, nomi che non sono un luogo; parti di un luogo che ha già la scheda abbinate a quella (Biblioteca Nazionale → Palazzo Reale di Napoli, Casina di Raffaello → Villa Borghese, Palazzina dei Giardini → Palazzina Vigarani, Riviera Nazario Sauro → città vecchia di Gallipoli…). 10/12/2026 sera (chat Places, gli 82 di link-da-fare dopo le province nuove): 52 schede nuove da fonti ufficiali o abbinate a schede esistenti; lista vuota per spazi solo per eventi o affitto (Forte Trionfale, Palazzo Starita, Palazzo Graziani-Baglioni, Fiera di Cagliari), gallerie commerciali (JUS Museum, Artenetwork Orler), sale della Biennale (Palazzo Mora, SPARC*, Palazzetto Marcello), sedi di banche o uffici (Palazzo Taddeoli, Atrio della Provincia di Arezzo), biblioteche universitarie (Complesso degli Angeli), circoli (Casa di Dante), cinema e nomi che non sono un luogo. Casa Luzzati → Palazzo Ducale, che la ospita; Archivio di Stato di Roma → Sant'Ivo alla Sapienza, nel suo cortile; Villa Mussolini è a Riccione. Gagosian, Garage Inferno, Spazio Mecenate, EVOLUX, Officina degli Esordi: gallerie commerciali o spazi per eventi, lista vuota. 10/12/2026 notte: Palazzo Vassè = Palazzo Vassè Pallavicini (via San Felice 24), già in guida; Palazzo Scarciglia è una sala per feste a Minervino di Lecce, Palazzo delle Arti una galleria commerciale, la Madonna del Voltone un'edicola sacra: lista vuota. 16/12/2026 (chat Places, i 410 di link-da-fare, Stefano «procedi subito e completa la guida»): 11 schede nuove da fonti ufficiali (Gypsotheca Canova a Possagno, Museo Diocesano e Palazzo Martinengo Cesaresco a Brescia, Casa Museo Zani a Cellatica, Teatro della Pergola, Memoriale della Shoah, Museo di Geografia di Padova, Museo dell'Ottocento di Pescara, Biblioteca Capitolare di Verona, Borgo Castello di Andora, Palazzo Boncompagni a Bologna); 50 luoghi abbinati alla scheda che li contiene o li ospita (Reggia di Monza → Villa Reale, Villa Caffarelli → Musei Capitolini, Highline → Galleria Vittorio Emanuele II, Torrione San Giovanni → Mura di Ferrara, Palazzi Lomellino e della Meridiana → Palazzi dei Rolli, Reggia di Portici scritta da Events sotto Napoli…); lista vuota per gallerie commerciali, studi, negozi, alberghi, banche, uffici, archivi e biblioteche di consultazione, sale e spazi solo per mostre o eventi, strade e nomi che non sono un luogo. Villa Bernasconi (Cernobbio) senza scheda: le fonti ufficiali lette non la descrivono, da rivalutare. 20/12/2026 (chat Places, i 65 di link-da-fare, Stefano «Sì»): 3 schede nuove da fonti ufficiali (Villa Bottini a Lucca, Museo Civico di Noto, Arsenali Repubblicani di Pisa); 18 abbinate a schede esistenti (Megamuseo = Area megalitica di Aosta; MAP = Museo delle Armi bianche di Gromo; Museo Civico Sebastiano Ricci = Palazzo Fulcis; Palazzo Achilli è a Gavinana, San Marcello Piteglio; Archivio di Stato di Siena = Museo delle Biccherne; Palazzo Caffarelli = Musei Capitolini; Palazzo Guinigi = Torre Guinigi…). Lista vuota per archivi di Stato e biblioteche senza visita libera, gallerie commerciali (La Nuvola di via Margutta, GióMARCONI, Manuel Zoia, Swann, L'era, Antonacci Lapiccirella, Moon Gallery, Sincresis, House of Lucie), spazi per mostre o eventi (Palazzo delle Esposizioni di Lucca, Palazzo Franchetti, Spazio Malvasia, Galleria della Molinella, Zerouno, Pastificio Cerere, ex chiese di Casnigo e Modigliana, Sala Fallaci, Palazzo Santo Stefano), istituti e associazioni (Istituto Svizzero, Dante Alighieri, MedicalMente, Santa Spazio Culturale, Artpoetry), cinema, supermercati, piazze e nomi che non sono un luogo (Musei Civici di Roma, Sedi varie). Da rivalutare se compare una fonte ufficiale di visita: Palazzo Gallo di Osimo (affreschi del Pomarancio, aperto con le mostre) e Centro Internazionale di Fotografia «Letizia Battaglia» ai Cantieri della Zisa.",
+ "_nota": "Abbinamenti a mano tra i luoghi di Achs Events e le schede di Places (29/11/2026). Chiave «Comune|Luogo come scritto in Events»; valore: id delle schede (lista vuota = luogo senza scheda, da non abbinare). Gli altri si abbinano da soli in sorgenti/eventi_qui.py. 29/11/2026: Galleria Lacerba (Ferrara, galleria soprattutto online), Galleria Area\\B (Milano, galleria commerciale, indirizzo incerto, nessuna fonte ufficiale) e Studio d'Arte Del Lauro (Milano, solo su appuntamento) senza scheda: da rivalutare se compare una fonte ufficiale. 9/12/2026 (chat Places, i 130 luoghi di link-da-fare): lista vuota per gallerie commerciali, accademie, ambasciate, archivi, biblioteche e università senza visita libera, indirizzi e strade, nomi che non sono un luogo; parti di un luogo che ha già la scheda abbinate a quella (Biblioteca Nazionale → Palazzo Reale di Napoli, Casina di Raffaello → Villa Borghese, Palazzina dei Giardini → Palazzina Vigarani, Riviera Nazario Sauro → città vecchia di Gallipoli…). 10/12/2026 sera (chat Places, gli 82 di link-da-fare dopo le province nuove): 52 schede nuove da fonti ufficiali o abbinate a schede esistenti; lista vuota per spazi solo per eventi o affitto (Forte Trionfale, Palazzo Starita, Palazzo Graziani-Baglioni, Fiera di Cagliari), gallerie commerciali (JUS Museum, Artenetwork Orler), sale della Biennale (Palazzo Mora, SPARC*, Palazzetto Marcello), sedi di banche o uffici (Palazzo Taddeoli, Atrio della Provincia di Arezzo), biblioteche universitarie (Complesso degli Angeli), circoli (Casa di Dante), cinema e nomi che non sono un luogo. Casa Luzzati → Palazzo Ducale, che la ospita; Archivio di Stato di Roma → Sant'Ivo alla Sapienza, nel suo cortile; Villa Mussolini è a Riccione. Gagosian, Garage Inferno, Spazio Mecenate, EVOLUX, Officina degli Esordi: gallerie commerciali o spazi per eventi, lista vuota. 10/12/2026 notte: Palazzo Vassè = Palazzo Vassè Pallavicini (via San Felice 24), già in guida; Palazzo Scarciglia è una sala per feste a Minervino di Lecce, Palazzo delle Arti una galleria commerciale, la Madonna del Voltone un'edicola sacra: lista vuota. 16/12/2026 (chat Places, i 410 di link-da-fare, Stefano «procedi subito e completa la guida»): 11 schede nuove da fonti ufficiali (Gypsotheca Canova a Possagno, Museo Diocesano e Palazzo Martinengo Cesaresco a Brescia, Casa Museo Zani a Cellatica, Teatro della Pergola, Memoriale della Shoah, Museo di Geografia di Padova, Museo dell'Ottocento di Pescara, Biblioteca Capitolare di Verona, Borgo Castello di Andora, Palazzo Boncompagni a Bologna); 50 luoghi abbinati alla scheda che li contiene o li ospita (Reggia di Monza → Villa Reale, Villa Caffarelli → Musei Capitolini, Highline → Galleria Vittorio Emanuele II, Torrione San Giovanni → Mura di Ferrara, Palazzi Lomellino e della Meridiana → Palazzi dei Rolli, Reggia di Portici scritta da Events sotto Napoli…); lista vuota per gallerie commerciali, studi, negozi, alberghi, banche, uffici, archivi e biblioteche di consultazione, sale e spazi solo per mostre o eventi, strade e nomi che non sono un luogo. Villa Bernasconi (Cernobbio) senza scheda: le fonti ufficiali lette non la descrivono, da rivalutare. 20/12/2026 (chat Places, i 65 di link-da-fare, Stefano «Sì»): 3 schede nuove da fonti ufficiali (Villa Bottini a Lucca, Museo Civico di Noto, Arsenali Repubblicani di Pisa); 18 abbinate a schede esistenti (Megamuseo = Area megalitica di Aosta; MAP = Museo delle Armi bianche di Gromo; Museo Civico Sebastiano Ricci = Palazzo Fulcis; Palazzo Achilli è a Gavinana, San Marcello Piteglio; Archivio di Stato di Siena = Museo delle Biccherne; Palazzo Caffarelli = Musei Capitolini; Palazzo Guinigi = Torre Guinigi…). Lista vuota per archivi di Stato e biblioteche senza visita libera, gallerie commerciali (La Nuvola di via Margutta, GióMARCONI, Manuel Zoia, Swann, L'era, Antonacci Lapiccirella, Moon Gallery, Sincresis, House of Lucie), spazi per mostre o eventi (Palazzo delle Esposizioni di Lucca, Palazzo Franchetti, Spazio Malvasia, Galleria della Molinella, Zerouno, Pastificio Cerere, ex chiese di Casnigo e Modigliana, Sala Fallaci, Palazzo Santo Stefano), istituti e associazioni (Istituto Svizzero, Dante Alighieri, MedicalMente, Santa Spazio Culturale, Artpoetry), cinema, supermercati, piazze e nomi che non sono un luogo (Musei Civici di Roma, Sedi varie). Da rivalutare se compare una fonte ufficiale di visita: Palazzo Gallo di Osimo (affreschi del Pomarancio, aperto con le mostre) e Centro Internazionale di Fotografia «Letizia Battaglia» ai Cantieri della Zisa. 22/12/2026: altri 46 luoghi di Events (16 abbinati a schede esistenti, 30 senza scheda: gallerie private, archivi, biblioteche, chiese usate come sale, alberghi, «sedi varie»). Da creare come schede nuove alla prossima costruzione della guida: Padiglione de l’Esprit Nouveau (Bologna) e Palazzo Pirelli (Milano).",
  "Bologna|Palazzo d’Accursio": [
   "torre-orologio"
  ],
@@ -1735,5 +1735,83 @@
   "venezia-ve--museo-storico-navale"
  ],
  "Venezia|Palazzo Franchetti": [],
- "Venezia|Spazio Malvasia": []
+ "Venezia|Spazio Malvasia": [],
+ "Bologna|Padiglione de l’Esprit Nouveau": [],
+ "Novi Ligure|Biblioteca Civica Novi Ligure": [],
+ "Modugno|Casale Medievale di Balsignano": [
+  "modugno-ba--casale-fortificato-di-balsignano"
+ ],
+ "Brindisi|Chiesa Madonna della Fontana (ex Cappuccini)": [],
+ "Cosenza|Archivio di Stato di Cosenza": [],
+ "Mondovì|Polo Espositivo Chiesa di Santo Stefano": [],
+ "Ferrara|Palazzo Paradiso (via delle Scienze 1": [
+  "ferrara-fe--palazzo-paradiso-e-biblioteca-ariostea"
+ ],
+ "Ferrara|Via Garibaldi, 22": [],
+ "Firenze|Galleria delle Carrozze - Palazzo Medici Riccardi": [
+  "firenze-fi--palazzo-medici-riccardi"
+ ],
+ "Firenze|Sala espositiva dell’Accademia delle Arti del Disegno": [],
+ "Cerignola|Chiesa del Purgatorio Cerignola": [],
+ "Forlì|chiesa della Beata Vergine Addolorata": [],
+ "Genova|Museo Diocesano di Genova": [
+  "genova-ge--museo-diocesano-e-chiostro-dei-canonici-"
+ ],
+ "Genova|Palazzo Doria Carcassi": [],
+ "Genova|Palazzo Rosso e Palazzo Bianco": [
+  "genova-ge--musei-di-strada-nuova-palazzo-rosso-pala"
+ ],
+ "Genova|SATURA - Palazzo Stella": [],
+ "Imperia|Archivio di Stato di Imperia": [],
+ "Galatina|centro storico Galatina": [
+  "galatina-le--borgo-antico-e-porte"
+ ],
+ "Bellano|diverse location Bellano": [],
+ "Milano|Palazzo Pirelli": [],
+ "Milano|PoliArt Contemporary Milano": [],
+ "Castelnuovo Rangone|CRAC": [],
+ "Casoria|CAM": [
+  "casoria-na--cam-casoria-contemporary-art-museum"
+ ],
+ "Padova|Cortile Antico di Palazzo Bo": [
+  "padova-pd--palazzo-del-bo-e-teatro-anatomico"
+ ],
+ "Piove di Sacco|Palazzo Pinato Valeri": [],
+ "Monreale|Complesso monumentale Guglielmo II": [
+  "monreale-pa--galleria-d-arte-civica-giuseppe-sciortin"
+ ],
+ "Palermo|Arvis": [],
+ "Palermo|Galleria Almareni": [],
+ "Palermo|Kéramos Studio d’Arte e Restauro": [],
+ "Palermo|Palazzo Reale": [
+  "palermo-pa--palazzo-dei-normanni"
+ ],
+ "Palermo|RizzutoGallerY": [],
+ "Palermo|chiesa dei Santi Euno e Giuliano": [],
+ "Termini Imerese|Museo Pirro Marconi del Parco Archeologico di Himera": [
+  "termini-imerese-pa--area-archeologica-e-antiquarium-di-himer"
+ ],
+ "Melfi|Museo Archeologico Nazionale \"Massimo Pallottino\"": [
+  "melfi-pz--museo-archeologico-nazionale-del-melfese"
+ ],
+ "Rimini|Palazzi dell’Arte": [
+  "rimini-rn--part-palazzi-dell-arte-rimini"
+ ],
+ "Roma|Museo dell’Arte Salvata - Aula Ottagona delle Terme di Diocleziano - Museo Nazionale Romano": [
+  "roma-rm--terme-di-diocleziano"
+ ],
+ "Taranto|La Saletta dell'Arte": [],
+ "Terni|Biblioteca Comunale di Terni": [],
+ "Torino|Accademia Albertina di Belle Arti": [
+  "torino-to--pinacoteca-dell-accademia-albertina"
+ ],
+ "Gibellina|Granaio del Baglio Di Stefano": [
+  "gibellina-tp--museo-delle-trame-mediterranee-baglio-di"
+ ],
+ "Trieste|Sedi varie": [],
+ "Venezia|Dantebus": [],
+ "Venezia|Espace Louis Vuitton": [],
+ "Venezia|Fondazione Maddalena Di Giacomo": [],
+ "Venezia|Giardino Bianco Art Space": [],
+ "Venezia|Sina Centurion Palace": []
 }
