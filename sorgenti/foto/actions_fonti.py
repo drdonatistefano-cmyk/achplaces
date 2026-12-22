@@ -14,6 +14,11 @@ MODO=foto     per i luoghi dei siti con licenza libera, già confermata dalla ch
               "com", "url", "lic", "aut"}): scarica la foto della pagina del luogo (og:image o la prima immagine grande
               del contenuto), larga almeno 800. Si guarda a vista come tutte le altre. Uscita: meta-fu<gruppo>.json con
               [file, autore, licenza, pagina, colore, nome dell'immagine, "fonte-ufficiale", indirizzo dell'immagine, md5].
+MODO=comuni   (22/12/2026, Stefano 15:27 «continua a cercare») per i luoghi che NON citano il sito del loro Comune. Coda per
+              comune: {"slug", "com", "istat", "sito" (facoltativo), "luoghi": [{"p", "n"}]}. Trova il sito ufficiale
+              (Wikidata, dal codice ISTAT; altrimenti comune.<nome>.<prov>.it), tiene solo quelli con la nota nazionale
+              «rilasciati con licenza CC-BY 4.0» e nessun divieto, cerca la pagina del luogo (sezione Luoghi, mappa del
+              sito, ricerca interna di WordPress) e ne scarica la foto come MODO=foto. Uscita in più: siti-<gruppo>.json.
 Rispetta robots.txt; una pagina alla volta per sito, con PAUSA secondi tra le richieste.
 Uso: python sorgenti/foto/actions_fonti.py GRUPPO (con GRUPPI, CODA, OUT_FOTO, MINUTI, PAUSA, MODO). Prova: prova_fonti.py
 """
@@ -135,6 +140,48 @@ def senza_quelle_del_sito(candidate, di_casa):
     return [u for u in candidate if chiave_img(u) not in via]
 
 
+VIETA = re.compile(r'non[\s-]?commercial|by[\s-]nc|by[\s-]nd|non opere derivate|riservat[ie]|vietat|rights reserved|previa autorizzazione|'
+                   r'senza (?:il )?(?:consenso|autorizzazione)|non possono essere (?:riprodott|utilizzat|copiat)|uso personale', re.I)
+SEZIONE = re.compile(r'luogh[io]|vivere|turis|visita|cosa[\s_-]?vedere|monument|chies[ae]|muse[oi]|cultura|territorio|scopri|itinerar|patrimonio', re.I)
+
+
+def licenza_stretta(frasi):
+    """Vero solo con la nota del modello nazionale (contenuti del sito rilasciati in CC BY 4.0) e nessuna frase che vieta."""
+    t = ' '.join(frasi)
+    return bool(re.search(r'rilasciat\w*[^.]{0,60}licenza[^.]{0,40}(?:CC[\s-]?BY|Attribuzione)[^.]{0,30}4\.0', t, re.I)) and not VIETA.search(t)
+
+
+def collegamenti(pagina, base):
+    """[(indirizzo, scritta)] dei link interni della pagina, senza file e senza doppioni."""
+    host = urllib.parse.urlsplit(base).netloc.lower().removeprefix('www.'); out, visti = [], set()
+    for m in re.finditer(r'(?is)<a\b[^>]*?href=["\']([^"\'#]+)[^"\']*["\'][^>]*>(.*?)</a>', pagina or ''):
+        h = html.unescape(m.group(1)).strip()
+        if h.lower().startswith(('mailto:', 'tel:', 'javascript:', 'whatsapp:')): continue
+        u = urllib.parse.urljoin(base, h)
+        if urllib.parse.urlsplit(u).netloc.lower().removeprefix('www.') != host: continue
+        if re.search(r'\.(pdf|docx?|zip|jpe?g|png|webp|xlsx?|p7m|ics)$', urllib.parse.urlsplit(u).path, re.I): continue
+        t = testo_di(m.group(2))[:160]
+        if (u, t) not in visti: visti.add((u, t)); out.append((u, t))
+    return out
+
+
+def e_la_pagina(nome, comune, titolo):
+    """Il titolo della pagina (o la scritta del link, o la fine dell'indirizzo) è proprio quel luogo: stesso tipo e almeno due
+    terzi delle parole distintive; con una parola sola serve anche il tipo nel nome."""
+    from actions_commonstesto import distintive, norm, TIPI
+    d = distintive(nome, comune); t = set(norm(titolo).split())
+    if not d or not t: return False
+    tipo = [w for w in norm(nome).split() if w in TIPI]
+    if tipo and not any(w in t for w in tipo): return False
+    if len(t) > 22: return False
+    if len(d) == 1 and not tipo and len(t) > 6: return False
+    return sum(1 for w in d if w in t) >= max(1, -(-2 * len(d) // 3))
+
+
+def scritta_da_indirizzo(u):
+    return re.sub(r'[-_+/.]+', ' ', urllib.parse.unquote(urllib.parse.urlsplit(u).path.rstrip('/').rsplit('/', 1)[-1])).strip()
+
+
 def main():
     import requests
     from io import BytesIO
@@ -195,6 +242,102 @@ def main():
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
     provati = set(json.load(open(pp))) if os.path.exists(pp) else set()
     CASA = {}
+
+    def scarica(p, pag, url, di_casa, aut, lic):
+        for u in senza_quelle_del_sito(immagini_pagina(pag, url), di_casa)[:4]:
+            r = get(u, binario=True)
+            if not r: continue
+            try:
+                im = Image.open(BytesIO(r.content)).convert('RGB')
+            except Exception as e:
+                print('immagine illeggibile', u[:90], type(e).__name__); continue
+            w, h = im.size
+            if w < 800 or h < 450: continue
+            s = unicodedata_slug(p)
+            g = im.copy(); g.thumbnail((grande, grande), Image.LANCZOS); g.save(OUT + 'grande/' + s, 'WEBP', quality=80, method=6)
+            q = min(w, h); im2 = im.crop(((w - q) // 2, (h - q) // 2, (w - q) // 2 + q, (h - q) // 2 + q)).resize((168, 168), Image.LANCZOS)
+            im2.save(OUT + 'img/' + s, 'WEBP', quality=72, method=6)
+            meta[p] = [s, aut, lic, url, '#%02x%02x%02x' % im2.resize((1, 1)).getpixel((0, 0)),
+                       os.path.basename(urllib.parse.urlsplit(u).path)[:80], 'fonte-ufficiale', u, hashlib.md5(r.content).hexdigest()[:12]]
+            return True
+        return False
+
+    if modo == 'comuni':
+        fp = OUT + 'siti-%d.json' % gruppo
+        siti = json.load(open(fp)) if os.path.exists(fp) else {}
+        def salva():
+            json.dump(siti, open(fp, 'w'), ensure_ascii=False, indent=0)
+            json.dump(meta, open(mp, 'w'), ensure_ascii=False, separators=(',', ':')); json.dump(sorted(provati), open(pp, 'w'))
+        uff = {}
+        cod = [c['istat'] for c in coda if c.get('istat') and not c.get('sito') and c['slug'] not in siti]
+        for k in range(0, len(cod), 150):
+            q = 'SELECT ?c ?s WHERE { VALUES ?c { %s } ?i wdt:P635 ?c; wdt:P856 ?s }' % ' '.join('"%s"' % c for c in cod[k:k + 150])
+            try:
+                r = S.get('https://query.wikidata.org/sparql', params={'format': 'json', 'query': q}, timeout=60)
+                for b in r.json()['results']['bindings']: uff.setdefault(b['c']['value'], b['s']['value'])
+            except Exception as e:
+                print('Wikidata non letto:', type(e).__name__)
+        print('siti ufficiali da Wikidata', len(uff), 'su', len(cod))
+        for c in [c for c in coda if c['slug'] not in siti]:
+            if time.time() > lim: print('tempo finito'); break
+            nome, prov = c['slug'].rsplit('-', 1)
+            prove = [c.get('sito'), uff.get(c.get('istat')), 'https://www.comune.%s.%s.it/' % (nome.replace('-', ''), prov)]
+            home = base = None
+            for u in dict.fromkeys(x for x in prove if x):
+                home = get(u if u.startswith('http') else 'https://' + u)
+                if home: base = u if u.startswith('http') else 'https://' + u; break
+            e = siti[c['slug']] = {'sito': base, 'esito': 'sito non letto', 'pagine': 0, 'trovati': {}}
+            if not home: continue
+            frasi = frasi_licenza(testo_di(home), 4)
+            for u in link_legali(home, base):
+                if licenza_stretta(frasi): break
+                t = get(u)
+                if t: frasi += [f for f in frasi_licenza(testo_di(t)) if f not in frasi]
+            if not licenza_stretta(frasi):
+                e['esito'] = 'licenza: ' + classifica(frasi); continue
+            e['esito'] = 'libera'; e['frase'] = next((f for f in frasi if licenza_stretta([f])), '')[:300]
+            radice = '{0.scheme}://{0.netloc}/'.format(urllib.parse.urlsplit(base))
+            tutti = collegamenti(home, base); letti = {base}
+            coda_p = [u for u, t in tutti if SEZIONE.search(u + ' ' + t)]
+            coda_p.sort(key=lambda u: 0 if re.search(r'luogh', u, re.I) else 1 if re.search(r'viver|turis|vedere|visita', u, re.I) else 2)
+            while coda_p and len(letti) < 14:
+                u = coda_p.pop(0)
+                if u in letti: continue
+                letti.add(u); pag = get(u)
+                if not pag: continue
+                nuovi = collegamenti(pag, u); tutti += nuovi
+                prima = [v for v, t in nuovi if v not in letti and re.search(r'luogh', v, re.I)
+                         and (re.search(r'page|pagina|start=|/luoghi/?$|categor|tipo|argoment', v, re.I))]
+                coda_p = prima[:8] + coda_p
+            mappe = [radice + 'sitemap.xml']; fatte = 0
+            while mappe and fatte < 8:
+                t = get(mappe.pop(0)); fatte += 1
+                loc = [html.unescape(x.strip()) for x in re.findall(r'(?is)<loc>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</loc>', t or '')]
+                sotto = [x for x in loc if x.lower().endswith('.xml')]
+                mappe += sorted(sotto, key=lambda x: 0 if re.search(r'luog', x, re.I) else 1)
+                tutti += [(x, '') for x in loc if not x.lower().endswith('.xml') and not re.search(r'\.(pdf|jpe?g|png)$', x, re.I)]
+            e['pagine'] = len({u for u, _ in tutti}); wp = 'wp-content' in home
+            sociali = sociali_pagina(home, base)
+            for l in c['luoghi']:
+                if l['p'] in provati: continue
+                provati.add(l['p'])
+                def buone(elenco):
+                    return list(dict.fromkeys(u for u, t in elenco if (e_la_pagina(l['n'], c['com'], t) or e_la_pagina(l['n'], c['com'], scritta_da_indirizzo(u)))
+                                              and not re.search(r'notizi|news|event|avvis|albo|delibera|bando|document|servizi|amministrazione', u, re.I)))
+                b = buone(tutti)
+                if not b and wp: b = buone(collegamenti(get(radice + '?s=' + urllib.parse.quote_plus(l['n'][:60])) or '', radice))
+                b.sort(key=lambda u: 0 if re.search(r'luog', u, re.I) else 1)
+                for u in b[:3]:
+                    pag = get(u)
+                    if not pag: continue
+                    e['trovati'][l['p']] = u
+                    if scarica(l['p'], pag, u, sociali, 'Comune di ' + c['com'], 'CC BY 4.0'): break
+            salva()
+        salva()
+        import collections
+        print('gruppo', gruppo, 'comuni', len(siti), dict(collections.Counter(v['esito'] for v in siti.values())), 'pagine di luoghi',
+              sum(len(v['trovati']) for v in siti.values()), 'foto', len(meta))
+        return
     for x in [x for x in coda if x['p'] not in provati]:
         if time.time() > lim: print('tempo finito'); break
         provati.add(x['p'])
@@ -204,23 +347,7 @@ def main():
         radice = '{0.scheme}://{0.netloc}/'.format(urllib.parse.urlsplit(x['url']))
         if radice not in CASA:                              # una volta per sito
             CASA[radice] = sociali_pagina(get(radice) or '', radice)
-        for u in senza_quelle_del_sito(immagini_pagina(pag, x['url']), CASA[radice])[:4]:
-            r = get(u, binario=True)
-            if not r: continue
-            try:
-                im = Image.open(BytesIO(r.content)).convert('RGB')
-            except Exception as e:
-                print('immagine illeggibile', u[:90], type(e).__name__); continue
-            w, h = im.size
-            if w < 800 or h < 450: continue
-            s = unicodedata_slug(x['p'])
-            g = im.copy(); g.thumbnail((grande, grande), Image.LANCZOS); g.save(OUT + 'grande/' + s, 'WEBP', quality=80, method=6)
-            q = min(w, h); im2 = im.crop(((w - q) // 2, (h - q) // 2, (w - q) // 2 + q, (h - q) // 2 + q)).resize((168, 168), Image.LANCZOS)
-            im2.save(OUT + 'img/' + s, 'WEBP', quality=72, method=6)
-            meta[x['p']] = [s, x.get('aut') or urllib.parse.urlsplit(x['url']).netloc, x['lic'], x['url'],
-                            '#%02x%02x%02x' % im2.resize((1, 1)).getpixel((0, 0)), os.path.basename(urllib.parse.urlsplit(u).path)[:80],
-                            'fonte-ufficiale', u, hashlib.md5(r.content).hexdigest()[:12]]
-            break
+        scarica(x['p'], pag, x['url'], CASA[radice], x.get('aut') or urllib.parse.urlsplit(x['url']).netloc, x['lic'])
         if len(provati) % 20 == 0:
             json.dump(meta, open(mp, 'w'), ensure_ascii=False, separators=(',', ':')); json.dump(sorted(provati), open(pp, 'w'))
     json.dump(meta, open(mp, 'w'), ensure_ascii=False, separators=(',', ':')); json.dump(sorted(provati), open(pp, 'w'))

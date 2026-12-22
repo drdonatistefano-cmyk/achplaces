@@ -45,6 +45,16 @@ CASI = [
     (F.immagini_pagina('<img src="/img/S_Benedetto_in_Perillis_20RaBoe.jpg"><img src="/img/shutterstock_123.jpg">'
                        '<img src="/img/pixabay-cervo.jpg"><img src="/foto/museo.jpg">', 'https://www.comune.x.it/it/luoghi/museo'),
      ['https://www.comune.x.it/foto/museo.jpg']),
+    # MODO=comuni (22/12/2026): licenza solo con la nota nazionale e senza divieti; pagina proprio di quel luogo
+    (F.licenza_stretta([NOTE]), True),
+    (F.licenza_stretta([NOTE, 'Le immagini non possono essere riprodotte: tutti i diritti riservati']), False),
+    (F.licenza_stretta(['Contenuti in Creative Commons']), False),
+    (F.e_la_pagina('Chiesa di San Rocco', 'Chiari', 'Chiesa di San Rocco'), True),
+    (F.e_la_pagina('Chiesa di San Rocco', 'Chiari', 'Chiesa di San Lorenzo'), False),
+    (F.e_la_pagina('Chiesa di San Rocco', 'Chiari', 'Via San Rocco'), False),
+    (F.collegamenti('<a href="/it/luoghi/1#x">Rocca</a><a href="/a.pdf">P</a><a href="https://altro.it/">A</a>', 'https://www.comune.x.it/'),
+     [('https://www.comune.x.it/it/luoghi/1', 'Rocca')]),
+    (F.scritta_da_indirizzo('https://www.comune.x.it/luogo/chiesa-di-san-rocco/'), 'chiesa di san rocco'),
 ]
 ok = sum(1 for a, b in CASI if a == b)
 for i, (a, b) in enumerate(CASI):
