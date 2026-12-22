@@ -22,6 +22,15 @@ for nome in ("cerca-mappa.yml", "overture-luoghi.yml"):
     if t and ("punti_fuori_comune.py" not in t or "coord-fuori-comune.json" not in t.split("punti_fuori_comune.py", 1)[-1]):
         D.append(f"{nome} scrive i punti ma non rifà e non salva l'elenco dei punti fuori comune")
 
+# 22/12/2026: chi costruisce la mappa rifà prima l'elenco (il 21/12 il lavoro delle foto aveva aggiunto punti e la mappa
+# era stata costruita con l'elenco vecchio: 2 punti scartati in mappa)
+c = (R / "sorgenti" / "scorri" / "costruisci.py").read_text(encoding="utf-8")
+if "aggiorna_se_serve()" not in c or "scarta = set(" not in c or c.index("aggiorna_se_serve()") > c.index("scarta = set("):
+    D.append("costruisci.py non rifà l'elenco dei punti fuori comune prima di costruire la mappa")
+wf = (W / "punti-fuori-comune.yml").read_text(encoding="utf-8") if (W / "punti-fuori-comune.yml").exists() else ""
+if "prova_punti_fuori_comune.py ||" not in wf:
+    D.append("punti-fuori-comune.yml non salva l'elenco giusto quando la mappa va ancora ricostruita")
+
 # --se-serve: elenco aggiornato riconosciuto senza shapely; elenco vecchio da rifare
 spec = importlib.util.spec_from_file_location("pfc", R / "sorgenti" / "punti_fuori_comune.py")
 m = importlib.util.module_from_spec(spec)

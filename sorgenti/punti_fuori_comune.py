@@ -49,8 +49,36 @@ def cartella_confini():
     c = pathlib.Path.home() / ".cache" / "confini"
     c.mkdir(parents=True, exist_ok=True)
     print("scarico i confini dei comuni (openpolis, CC BY 4.0)…")
-    urllib.request.urlretrieve(URL_CONFINI, c / "limits_IT_municipalities.geojson")
+    try:
+        urllib.request.urlretrieve(URL_CONFINI, c / "limits_IT_municipalities.geojson")
+    except OSError:   # nelle chat la rete apre solo GitHub: copia leggera con git
+        import shutil, subprocess
+        g = c / "git"
+        shutil.rmtree(g, ignore_errors=True)
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse",
+                        "https://github.com/openpolis/geojson-italy", str(g)], check=True)
+        subprocess.run(["git", "-C", str(g), "sparse-checkout", "set", "--no-cone",
+                        "geojson/limits_IT_municipalities.geojson"], check=True)
+        shutil.copy(g / "geojson" / "limits_IT_municipalities.geojson", c / "limits_IT_municipalities.geojson")
     return c
+
+
+def aggiorna_se_serve():
+    """22/12/2026 (Stefano «fatto in modo che non si verifichi più»): chi costruisce la mappa (sorgenti/scorri/costruisci.py)
+    chiama questo prima di leggere l'elenco. Il 21/12 il lavoro delle foto aveva aggiunto 31 punti e la mappa era stata rifatta
+    con l'elenco vecchio: 2 punti scartati sono finiti in mappa. -> True se l'elenco è aggiornato (anche dopo averlo rifatto)."""
+    if aggiornato():
+        return True
+    try:
+        import shapely  # noqa: F401
+    except ImportError:
+        import subprocess
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "shapely"], capture_output=True)
+    try:
+        main()
+    except Exception as e:   # muto no: lo dice chi chiama (costruisci.py) con un avviso a tutto schermo
+        print(f"elenco dei punti fuori comune NON rifatto: {e}")
+    return aggiornato()
 ALIAS = {"reggio-emilia": "reggionellemilia", "ch-tillon": "chatillon"}   # slug della guida -> nome ISTAT
 
 
@@ -61,6 +89,8 @@ def norm(s):
 
 
 def main():
+    from importlib import invalidate_caches
+    invalidate_caches()
     if SE_SERVE and aggiornato():
         print("elenco dei punti fuori comune già aggiornato (firma " + firma_punti() + ")")
         return
