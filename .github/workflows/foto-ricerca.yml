@@ -14,6 +14,9 @@
 #   commons-testo (nome e comune, 13/12/2026)  fonte=commons-testo gruppi=5 ramo=claude/places-foto-commons coda=sorgenti/foto/coda-ct.json uscita=sorgenti/foto/r21/ parametri="MINUTI=300"
 #   wikipedia (foto della voce, 13/12/2026)  fonte=commons-testo gruppi=5 ramo=claude/places-foto-wiki coda=sorgenti/foto/coda-ct.json uscita=sorgenti/foto/r22/ parametri="MINUTI=300 MODO=wikipedia"
 #   vicine col nome (300 m, 13/12/2026)       fonte=commons-testo gruppi=5 ramo=claude/places-foto-vicine coda=sorgenti/foto/coda-ct.json uscita=sorgenti/foto/r23/ parametri="MINUTI=300 MODO=vicine"
+#   piste di Orchestra (22/12/2026)            fonte=commons-testo gruppi=5 ramo=claude/places-foto-piste coda=sorgenti/foto/coda-piste.json uscita=sorgenti/foto/r58/ parametri="MINUTI=300 MODO=piste"
+#   didascalie della voce del comune (22/12)   fonte=commons-testo gruppi=1 ramo=claude/places-foto-didascalie coda=sorgenti/foto/coda-didascalie.json uscita=sorgenti/foto/r59/ parametri="MODO=didascalie"
+#   licenze dei siti ufficiali (22/12/2026)    fonte=fonti-ufficiali gruppi=5 ramo=claude/places-foto-fonti coda=sorgenti/foto/coda-licenze.json uscita=sorgenti/foto/r60/ parametri="MODO=licenze PAUSA=0.5"
 # Gratis (repository pubblico). I risultati vanno sul ramo scelto (creato se manca) e come allegato della corsa per 7 giorni.
 name: "Foto: ricerca (a mano, scegli la fonte)"
 on:
@@ -22,7 +25,7 @@ on:
       fonte:
         description: "Fonte delle foto"
         type: choice
-        options: [vicine, vicine-osm, openverse, mapillary, europeana, commons-cat, wikidata, commons-testo]
+        options: [vicine, vicine-osm, openverse, mapillary, europeana, commons-cat, wikidata, commons-testo, fonti-ufficiali]
         default: vicine
       gruppi:
         description: "Quanti lavori in parallelo (1, 2, 3 o 5)"

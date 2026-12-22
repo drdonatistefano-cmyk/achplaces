@@ -37,6 +37,11 @@ CASI = {
                "actions_europeana.py", {"GRUPPI": "2", "MODO": "comune", "CODA_EU": "sorgenti/foto/coda-eu.json", "OUT_FOTO": "sorgenti/foto/r18/"}),
     "fotocat": (dict(IN_FONTE="commons-cat", IN_GRUPPI=3, IN_RAMO="claude/foto-r19", IN_CODA="sorgenti/foto/coda-cat.json", IN_USCITA="sorgenti/foto/r19/"),
                 "actions_commonscat.py", {"GRUPPI": "3", "CODA_CAT": "sorgenti/foto/coda-cat.json", "OUT_FOTO": "sorgenti/foto/r19/"}),
+    # 22/12/2026: le tre ricerche nuove (piste di Orchestra, didascalie, licenze dei siti ufficiali)
+    "piste": (dict(IN_FONTE="commons-testo", IN_GRUPPI=5, IN_RAMO="claude/places-foto-piste", IN_CODA="sorgenti/foto/coda-piste.json", IN_USCITA="sorgenti/foto/r58/", IN_PARAMETRI="MINUTI=300 MODO=piste"),
+              "actions_commonstesto.py", {"MINUTI": "300", "MODO": "piste", "CODA": "sorgenti/foto/coda-piste.json", "OUT_FOTO": "sorgenti/foto/r58/"}),
+    "licenze": (dict(IN_FONTE="fonti-ufficiali", IN_GRUPPI=5, IN_RAMO="claude/places-foto-fonti", IN_CODA="sorgenti/foto/coda-licenze.json", IN_USCITA="sorgenti/foto/r60/", IN_PARAMETRI="MODO=licenze PAUSA=0.5"),
+                "actions_fonti.py", {"MODO": "licenze", "PAUSA": "0.5", "CODA": "sorgenti/foto/coda-licenze.json", "OUT_FOTO": "sorgenti/foto/r60/"}),
 }
 for nome, (imp, prog, attese) in CASI.items():
     cod, env, cmd, err = secco(**imp)
@@ -72,5 +77,5 @@ for g in gruppi:
     if f'"{g}":' not in mat:
         errori.append(f"gruppi={g} senza matrice")
 
-print("prova_foto_ricerca: " + ("tutto ok (8 ricerche di prima rifatte uguali)" if not errori else "ERRORI:\n  " + "\n  ".join(errori)))
+print("prova_foto_ricerca: " + ("tutto ok (8 ricerche di prima rifatte uguali, 2 nuove)" if not errori else "ERRORI:\n  " + "\n  ".join(errori)))
 sys.exit(1 if errori else 0)

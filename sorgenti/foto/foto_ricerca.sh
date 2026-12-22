@@ -26,6 +26,7 @@ case "${IN_FONTE:-}" in
   commons-cat) CMD=(python sorgenti/foto/actions_commonscat.py "$GRUPPO") ;;
   wikidata)    CMD=(python sorgenti/foto/actions_wikidata.py "$GRUPPO") ;;   # 13/12/2026: coda da gen_coda_wikidata.py, guardata a vista
   commons-testo) CMD=(python sorgenti/foto/actions_commonstesto.py "$GRUPPO") ;;   # 13/12/2026: coda da gen_coda_commonstesto.py
+  fonti-ufficiali) CMD=(python sorgenti/foto/actions_fonti.py "$GRUPPO") ;;   # 22/12/2026: licenza dichiarata dai siti ufficiali (MODO=licenze) e loro foto (MODO=foto)
   *) echo "fonte sconosciuta: ${IN_FONTE:-}" >&2; exit 2 ;;
 esac
 if [ "${SECCO:-}" = "1" ]; then

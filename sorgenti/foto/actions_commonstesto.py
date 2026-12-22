@@ -16,6 +16,14 @@ Nessun filtro automatico sul testo: si sceglie a vista sul foglio e solo la scel
 MODO=voce (21/12/2026, Stefano 19:48 «Dai, allora, inizia»): la coda dà le voci di Wikipedia trovate da Orchestra ("wiki":
 ["it:Titolo", ...]); si prende la foto principale di ciascuna voce, saltando la voce del comune; chiavi «id~1», «id~2»…;
 nessun filtro sul testo, si sceglie a vista.
+MODO=piste (22/12/2026, Stefano 11:16 «usa tutte le potenzialità di Orchestra»): tutte le piste di Orchestra non ancora usate,
+in un passaggio solo. La coda dà per ogni luogo: "files" (file di Commons indicati dai motori e mai scaricati), "voci" (la voce
+di Wikipedia del luogo, da sorgenti/data/wiki.json: tutte le sue immagini), "wiki" (voci trovate da Orchestra: la foto
+principale), "cat" (categorie di Commons: i primi file) e "no" (file già guardati a vista: non si riscaricano). Fino a 6
+foto per luogo, chiavi «id~1»…; in meta la fonte e l'attinenza (parole del nome nel testo del file) per sceglierle a vista.
+MODO=didascalie (22/12/2026, stessa richiesta: segnale mai usato): la voce di Wikipedia del COMUNE ("istat" nella coda →
+Wikidata → voce) ha foto con didascalie che nominano i suoi monumenti anche quando il file ha un nome che non dice niente;
+si tengono le foto la cui didascalia (col titolo del paragrafo) parla del luogo. Fino a 3 per luogo, da guardare a vista.
 MODO=wikipedia: la foto principale della voce di Wikipedia in italiano che è proprio quel luogo (titolo e comune o coordinate).
 Uso: python sorgenti/foto/actions_commonstesto.py GRUPPO (con GRUPPI, CODA, OUT_FOTO, MINUTI, PAUSA). Prova: prova_commonstesto.py"""
 import hashlib, html, json, os, re, sys, time, unicodedata
@@ -84,6 +92,58 @@ def corrisponde_wiki(nome, comune, titolo, km):
 def corrisponde_vicine(nome, comune, testo):
     """13/12/2026 MODO=vicine: la foto è già entro 300 m dal punto del luogo, basta il nome distintivo nel testo del file."""
     return parole_trovate(nome, comune, testo)
+
+
+TIPI = set('chiesa museo castello palazzo villa torre santuario pieve oratorio cappella convento monastero abbazia basilica duomo '
+           'cattedrale rocca fortezza teatro fontana ponte porta grotta lago cascata parco giardino mulino necropoli anfiteatro '
+           'tempio biblioteca pinacoteca eremo campanile battistero loggia mura'.split())
+OPZ_IMG = re.compile(r'^(thumb|thumbnail|miniatura|min|frame|frameless|riquadrato|left|right|center|centre|sinistra|destra|centro|none|'
+                     r'upright(=.*)?|verticale(=.*)?|\d+\s*px|x\d+px|\d+x\d+px|alt=.*|link=.*|border|bordo)$', re.I)
+
+
+def _senza_wiki(t):
+    t = re.sub(r'\{\{[^{}]*\}\}', ' ', t or '')
+    t = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', t)
+    t = re.sub(r"'{2,}", '', t); t = re.sub(r'<[^>]+>', ' ', t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def didascalie_wikitext(wt):
+    """MODO=didascalie: [(file, testo)] dal wikitesto di una voce: le immagini nel testo con la loro didascalia e le righe
+    delle gallerie; al testo si aggiunge il titolo del paragrafo in cui stanno (spesso è il nome del monumento)."""
+    out, titolo, galleria = [], '', False
+    for riga in (wt or '').split('\n'):
+        m = re.match(r'^(={2,5})\s*(.*?)\s*\1\s*$', riga)
+        if m:
+            titolo = _senza_wiki(m.group(2)); continue
+        if re.search(r'<gallery', riga, re.I): galleria = True
+        if galleria:
+            g = re.match(r'^\s*(?:(?:File|Immagine|Image)\s*:)?\s*([^|\[\]<>{}=]+\.(?:jpe?g|png))\s*(?:\|(.*))?$', riga, re.I)
+            if g: out.append((g.group(1).strip().replace('_', ' '), (_senza_wiki(g.group(2)) + ' ' + titolo).strip()))
+            if re.search(r'</gallery', riga, re.I): galleria = False
+            continue
+        for m in re.finditer(r'\[\[\s*(?:File|Immagine|Image)\s*:\s*([^|\]]+\.(?:jpe?g|png))\s*((?:\|(?:[^\[\]]|\[\[[^\]]*\]\])*)?)\]\]', riga, re.I):
+            parti = [q.strip() for q in re.split(r'\|(?![^\[]*\]\])', m.group(2).lstrip('|'))] if m.group(2) else []
+            did = ' '.join(q for q in parti if q and not OPZ_IMG.match(q))
+            out.append((m.group(1).strip().replace('_', ' '), (_senza_wiki(did) + ' ' + titolo).strip()))
+    return out
+
+
+def corrisponde_didascalia(nome, comune, testo):
+    """MODO=didascalie: la didascalia (col titolo del paragrafo) della voce del comune parla del luogo: stesso tipo di luogo,
+    se il nome ne ha uno (chiesa, museo, castello…), e almeno metà delle parole distintive (almeno una)."""
+    d = distintive(nome, comune); t = set(norm(testo).split())
+    if not d: return False
+    tipo = [w for w in norm(nome).split() if w in TIPI]
+    if tipo and not any(w in t for w in tipo): return False
+    return sum(1 for w in d if w in t) >= max(1, -(-len(d) // 2))
+
+
+def attinenza(nome, comune, testo):
+    """MODO=piste: quanto il testo di un file parla del luogo: «trovate/distintive», più «c» se c'è il comune."""
+    d = distintive(nome, comune); t = set(norm(testo).split())
+    com = [w for w in norm(comune).split() if w not in STOP]
+    return '%d/%d%s' % (sum(1 for w in d if w in t), len(d), 'c' if com and all(w in t for w in com) else '')
 
 
 def km(a, b, c, d):
@@ -161,11 +221,12 @@ def main():
             time.sleep(int(r.headers.get('retry-after', 0) or 0) + 3 * (k + 1))
         print('rinuncio dopo 6 tentativi:', u[:100]); return None
     n = 0
+    VOCI_COM = {}   # MODO=didascalie: istat del comune -> [(file, didascalia)] della sua voce
     for x in coda:
         if time.time() > lim: print('tempo finito'); break
         provati.add(x['p']); n += 1
         generico = not distintive(x['n'], x['com'])
-        if generico and modo not in ('testo', 'file', 'tutte', 'voce'): continue
+        if generico and modo not in ('testo', 'file', 'tutte', 'voce', 'piste'): continue
         II = {'prop': 'imageinfo|categories', 'cllimit': 'max', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': grande, 'maxlag': 5,
               'iiextmetadatafilter': 'Artist|LicenseShortName|ImageDescription', 'action': 'query', 'format': 'json', 'formatversion': 2}
         xy = x.get('xy')
@@ -198,6 +259,78 @@ def main():
                     meta[chiave] = [fn, pulisci(em.get('Artist', {}).get('value'))[:120] or 'vedi pagina del file', lic, ii.get('descriptionurl', ''),
                                     '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], 'commons-tutte', '', '']
                     time.sleep(pausa)
+            continue
+        if modo in ('piste', 'didascalie'):
+            no = set(v.lower() for v in x.get('no', []))
+            cand = []   # (titolo «File:…», fonte), nell'ordine in cui provarli
+            QV = {'action': 'query', 'format': 'json', 'formatversion': 2, 'redirects': 1, 'maxlag': 5}
+            if modo == 'piste':
+                cand += [((f if f.startswith('File:') else 'File:' + f), 'piste-file') for f in x.get('files', [])]
+                for v in x.get('voci', []):          # la voce del luogo: la foto principale e le altre immagini della voce
+                    if ':' not in v: continue
+                    l, t = v.split(':', 1)
+                    w = get('https://%s.wikipedia.org/w/api.php' % l, params=dict(QV, titles=t, prop='images|pageimages', piprop='name', imlimit=30))
+                    time.sleep(pausa)
+                    for pg in (w.json().get('query', {}).get('pages', []) if w else []):
+                        if pg.get('pageimage'): cand.append(('File:' + pg['pageimage'], 'piste-voce'))
+                        cand += [('File:' + im['title'].split(':', 1)[1], 'piste-voce') for im in pg.get('images', []) if ':' in im.get('title', '')]
+                for l, t in voci_wiki(x)[:4]:        # le voci trovate da Orchestra: solo la foto principale
+                    w = get('https://%s.wikipedia.org/w/api.php' % l, params=dict(QV, titles=t, prop='pageimages', piprop='name'))
+                    time.sleep(pausa)
+                    cand += [('File:' + pg['pageimage'], 'piste-wiki') for pg in (w.json().get('query', {}).get('pages', []) if w else []) if pg.get('pageimage')]
+                for c in x.get('cat', [])[:3]:       # le categorie di Commons trovate da Orchestra: i primi file
+                    r = get(API, params={'action': 'query', 'format': 'json', 'formatversion': 2, 'list': 'categorymembers', 'cmtitle': c,
+                                         'cmtype': 'file', 'cmlimit': 12, 'maxlag': 5})
+                    time.sleep(pausa)
+                    cand += [(m['title'], 'piste-cat') for m in (r.json().get('query', {}).get('categorymembers', []) if r else [])]
+            else:
+                ist = str(x.get('istat') or '')
+                if ist and ist not in VOCI_COM:      # la voce del comune si legge una volta sola
+                    j = get('https://query.wikidata.org/sparql', params={'format': 'json', 'query':
+                            'SELECT ?t WHERE { ?i wdt:P635 "%s". ?a schema:about ?i; schema:isPartOf <https://it.wikipedia.org/>; schema:name ?t } LIMIT 1' % ist})
+                    time.sleep(pausa)
+                    b = j.json().get('results', {}).get('bindings', []) if j else []
+                    did = []
+                    if b:
+                        w = get(WAPI, params={'action': 'parse', 'page': b[0]['t']['value'], 'prop': 'wikitext', 'format': 'json', 'formatversion': 2, 'redirects': 1})
+                        time.sleep(pausa)
+                        did = didascalie_wikitext(w.json().get('parse', {}).get('wikitext', '') if w else '')
+                    VOCI_COM[ist] = did
+                cand = [('File:' + f, 'didascalia: ' + t[:70]) for f, t in VOCI_COM.get(ist, []) if corrisponde_didascalia(x['n'], x['com'], t)]
+            scelti, fonti = [], {}
+            for titolo, fonte in cand:
+                titolo = titolo.replace('_', ' ')
+                if titolo in fonti or titolo[5:].lower() in no or not re.search(r'\.(jpe?g|png)$', titolo, re.I) or BRUTTI.search(titolo): continue
+                fonti[titolo] = fonte; scelti.append(titolo)
+            k, tetto = 0, (6 if modo == 'piste' else 3)
+            for i in range(0, min(len(scelti), 40), 20):
+                if k >= tetto: break
+                r = get(API, params=dict(II, titles='|'.join(scelti[i:i + 20]))); time.sleep(pausa)
+                q = r.json().get('query', {}) if r else {}
+                torna = {m['to']: m['from'] for m in q.get('normalized', [])}
+                pagine = {torna.get(pg['title'], pg['title']): pg for pg in q.get('pages', [])}
+                for titolo in scelti[i:i + 20]:
+                    pg = pagine.get(titolo)
+                    if k >= tetto or not pg: continue
+                    ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata', {})
+                    lic = pulisci(em.get('LicenseShortName', {}).get('value'))
+                    if not buona(pg['title'], ii.get('width', 0), lic): continue
+                    tt = get(ii.get('thumburl') or ii['url'])
+                    if not tt: continue
+                    try:
+                        im = Image.open(BytesIO(tt.content)).convert('RGB')
+                    except Exception as e:
+                        print('immagine illeggibile', pg['title'], e); continue
+                    k += 1; chiave = '%s~%d' % (x['p'], k)
+                    testo = ' '.join([pg['title']] + [c['title'] for c in pg.get('categories', [])] + [pulisci(em.get('ImageDescription', {}).get('value'))[:400]])
+                    w2, h = im.size; s2 = min(w2, h); fn = nome_img(chiave)
+                    g = im.copy(); g.thumbnail((grande, grande), Image.LANCZOS); g.save(OUT + 'grande/' + fn, 'WEBP', quality=80, method=6)
+                    im = im.crop(((w2 - s2) // 2, (h - s2) // 2, (w2 - s2) // 2 + s2, (h - s2) // 2 + s2)).resize((168, 168), Image.LANCZOS)
+                    im.save(OUT + 'img/' + fn, 'WEBP', quality=72, method=6)
+                    meta[chiave] = [fn, pulisci(em.get('Artist', {}).get('value'))[:120] or 'vedi pagina del file', lic, ii.get('descriptionurl', ''),
+                                    '#%02x%02x%02x' % im.resize((1, 1)).getpixel((0, 0)), pg['title'][5:], fonti[titolo], attinenza(x['n'], x['com'], testo), '']
+            if n % 25 == 0:
+                json.dump(meta, open(mp, 'w'), ensure_ascii=False, separators=(',', ':')); json.dump(sorted(provati), open(pp, 'w'))
             continue
         if modo == 'voce':
             k = 0

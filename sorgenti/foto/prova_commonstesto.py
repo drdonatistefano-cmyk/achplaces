@@ -36,6 +36,19 @@ casi = [
     (A.ricerche_tutte({'n': 'Necropoli di Brodu', 'com': 'Oniferi'})[-1], 'Necropoli di Brodu'),
     (A.voci_wiki({'com': 'Oniferi', 'wiki': ['it:Necropoli di Brodu', 'it:Oniferi', 'it:Necropoli di Brodu']}), [('it', 'Necropoli di Brodu')]),
     (A.voci_wiki({'com': 'Pandino', 'wiki': ['it:Parco del Tormo', 'en:Tormo', 'senza']}), [('it', 'Parco del Tormo'), ('en', 'Tormo')]),
+    # 22/12/2026 MODO=didascalie: didascalie e gallerie della voce del comune
+    (A.didascalie_wikitext("== Monumenti ==\n=== Architetture religiose ===\n[[File:SBP 01.jpg|thumb|upright=1.2|La [[chiesa]] di San Benedetto, ''facciata'']]\n"
+                           "<gallery>\nFile:Rocca_x.JPG|La rocca {{sfn|a}}\nSenza prefisso.jpg\n</gallery>\n[[File:Stemma.svg|20px]]"),
+     [('SBP 01.jpg', 'La chiesa di San Benedetto, facciata Architetture religiose'), ('Rocca x.JPG', 'La rocca Architetture religiose'),
+      ('Senza prefisso.jpg', 'Architetture religiose')]),
+    (A.corrisponde_didascalia('Chiesa di San Rocco', 'Bovino', 'La chiesa di San Rocco, facciata'), True),
+    (A.corrisponde_didascalia('Chiesa di San Rocco', 'Bovino', 'Il municipio in piazza San Rocco'), False),   # altro tipo di luogo
+    (A.corrisponde_didascalia('Palazzo Ducale e Museo diocesano', 'Bovino', 'Il palazzo ducale'), True),      # metà delle parole distintive
+    (A.corrisponde_didascalia('Museo della Seta', 'Garlate', 'Panorama del lago'), False),
+    (A.corrisponde_didascalia('Centro storico', 'Bovino', 'Il centro storico'), False),              # nome generico: non da qui
+    # 22/12/2026 MODO=piste: l'attinenza scritta in meta per scegliere a vista
+    (A.attinenza('Torre di San Francesco', 'Agropoli', 'File:Agropoli - Torre San Francesco.jpg Category:Towers in Agropoli'), '1/1c'),
+    (A.attinenza('Museo della Seta', 'Garlate', 'File:IMG 2034.jpg'), '0/1'),
 ]
 ok = sum(1 for e, a in casi if e == a)
 for i, (e, a) in enumerate(casi):
