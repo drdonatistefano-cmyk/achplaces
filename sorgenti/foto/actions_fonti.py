@@ -36,7 +36,7 @@ SCARTA_IMG = re.compile(r'logo|loghi|stemma|icon|sprite|banner|placeholder|avata
                         r'whatsapp|w2b|telegram|youtube|linkedin|pagopa|spid|app-?io\b|\bcie\b|'
                         # 22/12/2026 (giro r65): foto di altri riusate dal sito (Wikimedia, archivi a pagamento): non sono del Comune
                         r'raboe|wikimedia|wikipedia|panoramio|flickr|shutterstock|istock|getty|pixabay|unsplash|pexels|freepik|'
-                        r'adobe-?stock|depositphotos|dreamstime|123rf', re.I)
+                        r'tribut|calcolatric|modulistic|adobe-?stock|depositphotos|dreamstime|123rf', re.I)
 
 
 def testo_di(pagina):
@@ -242,6 +242,7 @@ def main():
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
     provati = set(json.load(open(pp))) if os.path.exists(pp) else set()
     CASA = {}
+    minimo = 640 if modo == 'comuni' else 800      # nella scheda la foto si vede larga 500 (g/)
 
     def scarica(p, pag, url, di_casa, aut, lic):
         for u in senza_quelle_del_sito(immagini_pagina(pag, url), di_casa)[:4]:
@@ -252,7 +253,7 @@ def main():
             except Exception as e:
                 print('immagine illeggibile', u[:90], type(e).__name__); continue
             w, h = im.size
-            if w < 800 or h < 450: continue
+            if w < minimo or h < minimo * 0.55: continue
             s = unicodedata_slug(p)
             g = im.copy(); g.thumbnail((grande, grande), Image.LANCZOS); g.save(OUT + 'grande/' + s, 'WEBP', quality=80, method=6)
             q = min(w, h); im2 = im.crop(((w - q) // 2, (h - q) // 2, (w - q) // 2 + q, (h - q) // 2 + q)).resize((168, 168), Image.LANCZOS)
@@ -294,8 +295,11 @@ def main():
                 t = get(u)
                 if t: frasi += [f for f in frasi_licenza(testo_di(t)) if f not in frasi]
             if not licenza_stretta(frasi):
-                e['esito'] = 'licenza: ' + classifica(frasi); continue
-            e['esito'] = 'libera'; e['frase'] = next((f for f in frasi if licenza_stretta([f])), '')[:300]
+                e['esito'] = 'licenza: ' + classifica(frasi)
+                if not classifica(frasi).startswith('libera: CC BY'): continue
+                e['frasi'] = frasi[:5]       # scritta in altro modo: si cercano le pagine senza scaricare foto; la legge la chat
+            else:
+                e['esito'] = 'libera'; e['frase'] = next((f for f in frasi if licenza_stretta([f])), '')[:300]
             radice = '{0.scheme}://{0.netloc}/'.format(urllib.parse.urlsplit(base))
             tutti = collegamenti(home, base); letti = {base}
             coda_p = [u for u, t in tutti if SEZIONE.search(u + ' ' + t)]
@@ -323,7 +327,7 @@ def main():
                 provati.add(l['p'])
                 def buone(elenco):
                     return list(dict.fromkeys(u for u, t in elenco if (e_la_pagina(l['n'], c['com'], t) or e_la_pagina(l['n'], c['com'], scritta_da_indirizzo(u)))
-                                              and not re.search(r'notizi|news|event|avvis|albo|delibera|bando|document|servizi|amministrazione', u, re.I)))
+                                              and not re.search(r'notizi|novita|news|comunicat|event|manifestazion|avvis|albo|delibera|bando|document|servizi|amministrazione', u, re.I)))
                 b = buone(tutti)
                 if not b and wp: b = buone(collegamenti(get(radice + '?s=' + urllib.parse.quote_plus(l['n'][:60])) or '', radice))
                 b.sort(key=lambda u: 0 if re.search(r'luog', u, re.I) else 1)
@@ -331,6 +335,7 @@ def main():
                     pag = get(u)
                     if not pag: continue
                     e['trovati'][l['p']] = u
+                    if e['esito'] != 'libera': break
                     if scarica(l['p'], pag, u, sociali, 'Comune di ' + c['com'], 'CC BY 4.0'): break
             salva()
         salva()
