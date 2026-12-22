@@ -19,6 +19,8 @@ MODO=comuni   (22/12/2026, Stefano 15:27 «continua a cercare») per i luoghi ch
               (Wikidata, dal codice ISTAT; altrimenti comune.<nome>.<prov>.it), tiene solo quelli con la nota nazionale
               «rilasciati con licenza CC-BY 4.0» e nessun divieto, cerca la pagina del luogo (sezione Luoghi, mappa del
               sito, ricerca interna di WordPress) e ne scarica la foto come MODO=foto. Uscita in più: siti-<gruppo>.json.
+MODO=copie    (22/12/2026, Stefano 20:12) copia grande (500 di larghezza, per g/) delle foto di Flickr e Mapillary GIÀ in guida:
+              coda {"p", "url"}; indirizzo dell'immagine dal servizio pubblico oEmbed di Flickr o dall'API di Mapillary.
 Rispetta robots.txt; una pagina alla volta per sito, con PAUSA secondi tra le richieste.
 Uso: python sorgenti/foto/actions_fonti.py GRUPPO (con GRUPPI, CODA, OUT_FOTO, MINUTI, PAUSA, MODO). Prova: prova_fonti.py
 """
@@ -215,6 +217,26 @@ def main():
         return r if binario else r.text
 
     coda = [x for i, x in enumerate(json.load(open(os.environ['CODA']))) if i % gruppi == gruppo]
+    if modo == 'copie':
+        from PIL import Image
+        os.makedirs(OUT + 'g', exist_ok=True); esiti = {}
+        for x in coda:
+            try:
+                if 'flickr.com' in x['url']:
+                    j = S.get('https://www.flickr.com/services/oembed/', params={'format': 'json', 'url': x['url'] + '/', 'maxwidth': 1024}, timeout=30)
+                    j.raise_for_status(); d = j.json(); u, lic = d.get('url') or d.get('thumbnail_url'), d.get('license', '')
+                else:
+                    n = re.search(r'pKey=(\d+)', x['url']).group(1)
+                    j = S.get('https://graph.mapillary.com/' + n, params={'access_token': os.environ.get('MAPILLARY_TOKEN', ''), 'fields': 'thumb_1024_url'}, timeout=30)
+                    j.raise_for_status(); u, lic = j.json()['thumb_1024_url'], 'CC BY-SA 4.0'
+                r = S.get(u, timeout=40); r.raise_for_status()
+                im = Image.open(BytesIO(r.content)).convert('RGB'); esiti[x['p']] = [im.size, lic]
+                im.thumbnail((500, 1200), Image.LANCZOS); im.save(OUT + 'g/' + x['p'] + '.webp', 'WEBP', quality=78, method=6)
+            except Exception as e:      # l'indirizzo non si stampa: per Mapillary porta il token
+                esiti[x['p']] = type(e).__name__ + ' ' + str(getattr(getattr(e, 'response', None), 'status_code', ''))
+            print(x['p'], esiti[x['p']]); time.sleep(pausa)
+        json.dump(esiti, open(OUT + 'copie-%d.json' % gruppo, 'w'), ensure_ascii=False, indent=0)
+        return
     if modo == 'licenze':
         fp = OUT + 'licenze-%d.json' % gruppo
         esiti = json.load(open(fp)) if os.path.exists(fp) else {}
