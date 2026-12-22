@@ -146,6 +146,15 @@ def attinenza(nome, comune, testo):
     return '%d/%d%s' % (sum(1 for w in d if w in t), len(d), 'c' if com and all(w in t for w in com) else '')
 
 
+def passa_piste(fonte, att):
+    """MODO=piste: la foto si scarica solo se il testo del file nomina il comune e almeno una parola distintiva del luogo
+    (prova del 22/12 su 80 luoghi: con questa regola 3 foto giuste su 8 luoghi, senza 4 su 80: il resto sono omonimi di
+    altri posti). Le immagini della voce di Wikipedia del luogo stesso passano sempre."""
+    if fonte == 'piste-voce': return True
+    m = re.match(r'^(\d+)/(\d+)(c?)$', att or '')
+    return bool(m) and m.group(3) == 'c' and int(m.group(1)) >= 1
+
+
 def km(a, b, c, d):
     import math
     p = math.radians
@@ -315,6 +324,8 @@ def main():
                     ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata', {})
                     lic = pulisci(em.get('LicenseShortName', {}).get('value'))
                     if not buona(pg['title'], ii.get('width', 0), lic): continue
+                    testo = ' '.join([pg['title']] + [c['title'] for c in pg.get('categories', [])] + [pulisci(em.get('ImageDescription', {}).get('value'))[:400]])
+                    if modo == 'piste' and not passa_piste(fonti[titolo], attinenza(x['n'], x['com'], testo)): continue
                     tt = get(ii.get('thumburl') or ii['url'])
                     if not tt: continue
                     try:
@@ -322,7 +333,6 @@ def main():
                     except Exception as e:
                         print('immagine illeggibile', pg['title'], e); continue
                     k += 1; chiave = '%s~%d' % (x['p'], k)
-                    testo = ' '.join([pg['title']] + [c['title'] for c in pg.get('categories', [])] + [pulisci(em.get('ImageDescription', {}).get('value'))[:400]])
                     w2, h = im.size; s2 = min(w2, h); fn = nome_img(chiave)
                     g = im.copy(); g.thumbnail((grande, grande), Image.LANCZOS); g.save(OUT + 'grande/' + fn, 'WEBP', quality=80, method=6)
                     im = im.crop(((w2 - s2) // 2, (h - s2) // 2, (w2 - s2) // 2 + s2, (h - s2) // 2 + s2)).resize((168, 168), Image.LANCZOS)

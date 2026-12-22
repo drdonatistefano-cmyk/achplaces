@@ -49,6 +49,8 @@ casi = [
     # 22/12/2026 MODO=piste: l'attinenza scritta in meta per scegliere a vista
     (A.attinenza('Torre di San Francesco', 'Agropoli', 'File:Agropoli - Torre San Francesco.jpg Category:Towers in Agropoli'), '1/1c'),
     (A.attinenza('Museo della Seta', 'Garlate', 'File:IMG 2034.jpg'), '0/1'),
+    (A.passa_piste('piste-file', '2/3c'), True), (A.passa_piste('piste-file', '3/3'), False),     # senza il comune: omonimi
+    (A.passa_piste('piste-cat', '0/2c'), False), (A.passa_piste('piste-voce', '0/2'), True), (A.passa_piste('piste-wiki', ''), False),
 ]
 ok = sum(1 for e, a in casi if e == a)
 for i, (e, a) in enumerate(casi):
