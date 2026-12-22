@@ -236,6 +236,13 @@ def main():
         # 10/12/2026 (Stefano 15:46): i punti che cadono fuori dal loro comune (sorgenti/punti_fuori_comune.py) sono luoghi
         # omonimi trovati altrove: non vanno sulla mappa, il luogo resta sul centro del suo comune
         fc = RADICE / "sorgenti" / "data" / "coord-fuori-comune.json"
+        # 22/12/2026: prima l'elenco si rifà sui punti di adesso, se serve (il 21/12 la mappa era stata rifatta con
+        # l'elenco vecchio e 2 punti scartati erano finiti in mappa: prova notturna prova_punti_fuori_comune caduta)
+        sys.path.insert(0, str(RADICE / "sorgenti"))
+        import punti_fuori_comune
+        if not punti_fuori_comune.aggiorna_se_serve():
+            print("!!! ATTENZIONE: elenco dei punti fuori comune VECCHIO e non rifatto: la mappa può avere punti sbagliati."
+                  " Lanciare python3 sorgenti/punti_fuori_comune.py (serve shapely) e ricostruire.")
         scarta = set(json.loads(fc.read_text())["punti"]) if fc.exists() else set()
         for k, v in json.loads(sorg.read_text()).items():
             if k in scarta:
