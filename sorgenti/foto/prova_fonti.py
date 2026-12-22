@@ -13,6 +13,8 @@ PAG = ('<html><head><meta property="og:image" content="/img/logo-comune.png"><me
        'srcset="/media/rocca-400.jpg 400w, /media/rocca-1600.jpg 1600w"><p>La rocca</p></main><footer>'
        '<a href="/it/note-legali">Note legali</a> <a href="/privacy">Privacy</a> <a href="https://altro.it/legal">Legal</a> '
        '<a href="/crediti.pdf">Crediti</a><a href="mailto:a@b.it">Scrivi</a><a href="/it/copyright">©</a></footer><script>var cc="CC BY";</script></body></html>')
+CASA = ('<html><head><meta property="og:image" content="/upload/Seo2.jpg"><meta name="twitter:image" content="/upload/Seo2.jpg"></head>'
+        '<body><img src="/media/rocca.jpg"></body></html>')
 CASI = [
     (F.classifica([NOTE]), 'libera: CC BY 4.0'),
     (F.classifica(['I contenuti sono distribuiti con licenza Creative Commons Attribuzione - Non commerciale 4.0']), 'nc'),
@@ -30,6 +32,15 @@ CASI = [
     (F.immagini_pagina(PAG, 'https://www.comune.x.it/it/luoghi/rocca'),
      ['https://x.it/foto/rocca-grande.jpg', 'https://www.comune.x.it/media/rocca-1600.jpg', 'https://www.comune.x.it/media/rocca.jpg']),
     (F.unicodedata_slug('bovino-fg--castello-ducale').endswith('.webp'), True),
+    # 22/12/2026 (prova r64): le immagini social della pagina di casa sono di tutto il sito (stemma, immagine di ripiego)
+    (F.sociali_pagina(CASA, 'https://www.comune.x.it/'), ['https://www.comune.x.it/upload/Seo2.jpg', 'https://www.comune.x.it/upload/Seo2.jpg']),
+    (F.senza_quelle_del_sito(['http://comune.x.it/upload/seo2.jpg?v=3', 'https://www.comune.x.it/media/rocca-1600.jpg'],
+                             F.sociali_pagina(CASA, 'https://www.comune.x.it/')), ['https://www.comune.x.it/media/rocca-1600.jpg']),
+    (F.senza_quelle_del_sito(['https://www.comune.x.it/media/rocca.jpg'], []), ['https://www.comune.x.it/media/rocca.jpg']),
+    # distintivi dei servizi pubblici e dei canali: mai la foto del luogo
+    (F.immagini_pagina('<img src="/img/okW2B2.png"><img src="/img/pollicaNoName.webp"><img src="/img/SPID-accesso.png">'
+                       '<img src="/img/pagoPA.png"><img src="/foto/pieve.jpg">', 'https://www.comune.x.it/it/luoghi/pieve'),
+     ['https://www.comune.x.it/foto/pieve.jpg']),
 ]
 ok = sum(1 for a, b in CASI if a == b)
 for i, (a, b) in enumerate(CASI):

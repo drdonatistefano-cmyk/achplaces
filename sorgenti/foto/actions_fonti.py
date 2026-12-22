@@ -27,7 +27,8 @@ FRASE = re.compile(r'creative\s*commons|\bCC[\s-]?BY\b|\bCC0\b|\bIODL\b|italian 
                    r'open by default|diritti\s+(?:sono\s+)?riservati|rights reserved|riproduzione\s+(?:è\s+)?(?:vietata|riservata)|'
                    r'licenza d.uso|©', re.I)
 SCARTA_IMG = re.compile(r'logo|loghi|stemma|icon|sprite|banner|placeholder|avatar|footer|header|social|facebook|instagram|twitter|'
-                        r'pnrr|finanziato|unione-europea|eu-|bandiera|flag|default|no-?image|spinner|loader|\.svg|\.gif|\.ico', re.I)
+                        r'pnrr|finanziato|unione-europea|eu-|bandiera|flag|default|no-?image|noname|spinner|loader|\.svg|\.gif|\.ico|'
+                        r'whatsapp|w2b|telegram|youtube|linkedin|pagopa|spid|app-?io\b|\bcie\b', re.I)
 
 
 def testo_di(pagina):
@@ -107,6 +108,30 @@ def immagini_pagina(pagina, base):
     return puliti
 
 
+def sociali_pagina(pagina, base):
+    """Le sole immagini «social» (og:image, twitter:image) di una pagina: sulla pagina di casa di un sito sono l'immagine
+    di ripiego di tutto il sito (stemma, logo), non la foto di un luogo."""
+    out = []
+    for rx in (r'(?is)<meta\b[^>]*?(?:property|name)=["\'](?:og:image(?::secure_url)?|twitter:image)["\'][^>]*?content=["\']([^"\']+)["\']',
+               r'(?is)<meta\b[^>]*?content=["\']([^"\']+)["\'][^>]*?(?:property|name)=["\'](?:og:image(?::secure_url)?|twitter:image)["\']'):
+        for m in re.finditer(rx, pagina or ''):
+            out.append(urllib.parse.urljoin(base, html.unescape(m.group(1)).strip()))
+    return out
+
+
+def chiave_img(u):
+    """Lo stesso file anche con http/https, www, maiuscole o parametri diversi."""
+    x = urllib.parse.urlsplit(u)
+    return (x.netloc.lower().removeprefix('www.'), x.path.lower())
+
+
+def senza_quelle_del_sito(candidate, di_casa):
+    """22/12/2026 (prova r64: 10 foto su 18 erano stemmi o l'immagine uguale in tutto il sito): toglie dalle candidate di un
+    luogo le immagini social della pagina di casa del sito; l'ordine delle altre non cambia."""
+    via = {chiave_img(u) for u in di_casa}
+    return [u for u in candidate if chiave_img(u) not in via]
+
+
 def main():
     import requests
     from io import BytesIO
@@ -166,13 +191,17 @@ def main():
     mp, pp = OUT + 'meta-fu%d.json' % gruppo, OUT + 'provati-fu%d.json' % gruppo
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
     provati = set(json.load(open(pp))) if os.path.exists(pp) else set()
+    CASA = {}
     for x in [x for x in coda if x['p'] not in provati]:
         if time.time() > lim: print('tempo finito'); break
         provati.add(x['p'])
         if not str(x.get('lic', '')).strip(): continue      # senza licenza confermata non si scarica niente
         pag = get(x['url'])
         if not pag: continue
-        for u in immagini_pagina(pag, x['url'])[:4]:
+        radice = '{0.scheme}://{0.netloc}/'.format(urllib.parse.urlsplit(x['url']))
+        if radice not in CASA:                              # una volta per sito
+            CASA[radice] = sociali_pagina(get(radice) or '', radice)
+        for u in senza_quelle_del_sito(immagini_pagina(pag, x['url']), CASA[radice])[:4]:
             r = get(u, binario=True)
             if not r: continue
             try:
