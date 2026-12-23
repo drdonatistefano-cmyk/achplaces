@@ -143,16 +143,6 @@
 "giorno": "2026-12-23"
 },
 {
-"u": "https://www.santabibiana.com/",
-"tipo": "testo",
-"giorno": "2026-12-23"
-},
-{
-"u": "https://www.santamariadellavittoria.it",
-"tipo": "testo",
-"giorno": "2026-12-23"
-},
-{
 "u": "https://www.sardegnacultura.it/articolo/domusnovas-museo-della-civilta-contadina-della-piana-del-cixerri",
 "tipo": "testo",
 "giorno": "2026-12-23"
@@ -448,27 +438,7 @@
 "giorno": "2026-12-23"
 },
 {
-"u": "https://www.sardegnaturismo.it/en/explore/nuraghe-loelle",
-"tipo": "testo",
-"giorno": "2026-12-23"
-},
-{
-"u": "https://www.sardegnaturismo.it/it/esplora/arzachena",
-"tipo": "testo",
-"giorno": "2026-12-23"
-},
-{
 "u": "https://www.sardegnaturismo.it/it/esplora/galtelli",
-"tipo": "testo",
-"giorno": "2026-12-23"
-},
-{
-"u": "https://www.sardegnaturismo.it/it/esplora/sanluri",
-"tipo": "testo",
-"giorno": "2026-12-23"
-},
-{
-"u": "https://www.sardegnaturismo.it/it/esplora/santuario-di-gremanu",
 "tipo": "testo",
 "giorno": "2026-12-23"
 },
@@ -1083,22 +1053,12 @@
 "giorno": "2026-12-23"
 },
 {
-"u": "https://www.visitchioggia.com/it/da-scoprire/citta-darte/centro-storico/",
+"u": "https://www.visitmodena.it/it/scopri-modena/scopri-il-territorio/spilamberto",
 "tipo": "testo",
 "giorno": "2026-12-23"
 },
 {
-"u": "https://www.visitchioggia.com/it/da-scoprire/citta-darte/musei-chioggia/",
-"tipo": "testo",
-"giorno": "2026-12-23"
-},
-{
-"u": "https://www.visitmodena.it/",
-"tipo": "importante",
-"giorno": "2026-12-23"
-},
-{
-"u": "https://www.visitmodena.it/it/modena-meglio-dal-vivo",
+"u": "https://www2.regione.sicilia.it/beniculturali/casamuseouccello/",
 "tipo": "testo",
 "giorno": "2026-12-23"
 }
@@ -1301,8 +1261,35 @@
 "https://www.turismoroma.it/en/node/25",
 "https://www.turismoroma.it/en/places/istitutoo-centrale-la-grafica-calcografia",
 "https://www.turismoroma.it/en/places/pontifical-sanctuary-holy-stairs",
-"https://www.visitmodena.it/it/ponte-del-2-giugno/museiaperti"
+"https://www.visitmodena.it/it/ponte-del-2-giugno/museiaperti",
+"https://www2.comune.milano.it/web/mostrapalazzomarino",
+"https://www2.regione.sicilia.it/bbccaa/salinas/CULTURAL%20HERITAGE%20E%20MERCHANDISING%20MUSEALE/Il%20Museo%20Archeologico%20Antonino%20Salinas%20e%20le%20sue%20collezioni.pdf",
+"https://yesmilano-test.ecaas.comune.milano.it/en/see-and-do/itineraries/house-museums",
+"https://yesmilano-test.ecaas.comune.milano.it/en/see-and-do/venues/fabbrica-del-vapore",
+"https://yesmilano-test.ecaas.comune.milano.it/en/see-and-do/venues/fondazione-luigi-rovati-art-museum",
+"https://yesmilano-test.ecaas.comune.milano.it/en/see-and-do/venues/galleria-arte-moderna"
 ],
-"senza_testo": [],
-"instabili": []
+"senza_testo": [
+"https://lombardiabeniculturali.it/architetture/schede-complete/7q030-00013",
+"https://lombardiabeniculturali.it/architetture/schede-complete/BS200-00001",
+"https://www.comune.bellino.cn.it/novita/news/88/Le-Meridiane-di-Bellino",
+"https://www.comune.genzano.pz.it/schedaLuogo/30",
+"https://www.comune.genzano.pz.it/schedaLuogo/39",
+"https://www.comune.santacristinaebissone.pv.it/web/vivere-il-comune/la-via-francigena/",
+"https://www.comune.trino.vc.it/Luoghi",
+"https://www.comune.valmozzola.pr.it/myportal/C_L641/api/content/download?id=6474ffdcbaa56600988a118d"
+],
+"instabili": [
+"https://www.santabibiana.com/",
+"https://www.santamariadellavittoria.it",
+"https://www.sardegnaturismo.it/en/explore/nuraghe-loelle",
+"https://www.sardegnaturismo.it/it/esplora/arzachena",
+"https://www.sardegnaturismo.it/it/esplora/sanluri",
+"https://www.sardegnaturismo.it/it/esplora/santuario-di-gremanu",
+"https://www.visitchioggia.com/it/da-scoprire/citta-darte/centro-storico/",
+"https://www.visitchioggia.com/it/da-scoprire/citta-darte/musei-chioggia/",
+"https://www.visitmodena.it/",
+"https://www.visitmodena.it/it/modena-meglio-dal-vivo",
+"https://www.visitmodena.it/it?set_language=it"
+]
 }
