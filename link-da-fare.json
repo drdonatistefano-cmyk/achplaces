@@ -54,6 +54,16 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Genova|Oratorio Sant'Ambrogio di Voltri",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/genova/?luogo=Oratorio%20Sant%27Ambrogio%20di%20Voltri&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "L'Aquila|Palazzo Ex Onmi",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-22",
@@ -74,10 +84,40 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Matera|Palazzo Viceconte",
+   "chiave": "Monza|Associazione Arti<>sta",
    "dettaglio": "1 mostra/e",
-   "dal": "2026-12-22",
-   "vedi": "https://achevents.com/matera/?luogo=Palazzo%20Viceconte&modo=m",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Associazione%20Arti%3C%3Esta&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Monza|Binario 7",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Binario%207&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Monza|Monza",
+   "dettaglio": "2 mostra/e, 3 spettacolo/i",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Monza&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Monza|Spazio Manzoni16",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Spazio%20Manzoni16&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -174,10 +214,170 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Sondrio|Sondrio",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/sondrio/?luogo=Sondrio&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Torino|Idem Studio",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-22",
    "vedi": "https://achevents.com/torino/?luogo=Idem%20Studio&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Altopiano della Vigolana|Biblioteca comunale",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Biblioteca%20comunale&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Predazzo|La Stazione/Destinazione cultura",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=La%20Stazione/Destinazione%20cultura&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Primiero San Martino di Castrozza|Palazzo Scopoli",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Palazzo%20Scopoli&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Rovereto|MITAG Museo Storico Italiano della Guerra",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=MITAG%20Museo%20Storico%20Italiano%20della%20Guerra&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Rovereto|Palazzo Rosmini al Frassem",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Palazzo%20Rosmini%20al%20Frassem&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "San Michele all'Adige|METS",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=METS&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Trento|Biblioteca comunale",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Biblioteca%20comunale&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Trento|Cellar Contemporary",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Cellar%20Contemporary&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Trento|Fondazione Museo storico del Trentino. Le Gallerie di Piedicastello",
+   "dettaglio": "2 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Fondazione%20Museo%20storico%20del%20Trentino.%20Le%20Gallerie%20di%20Piedicastello&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Trento|Museo Diocesano Tridentino",
+   "dettaglio": "1 mostra/e, 6 spettacolo/i",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Museo%20Diocesano%20Tridentino&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Trento|Museo dell'aeronautica Gianni Caproni",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Museo%20dell%27aeronautica%20Gianni%20Caproni&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Trento|Palazzo Trentini",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Palazzo%20Trentini&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Trento|Palazzo della Provincia",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Palazzo%20della%20Provincia&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Trento|Spazio Piera",
+   "dettaglio": "2 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Spazio%20Piera&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Trento|Spazio Ramé",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/trento/?luogo=Spazio%20Ram%C3%A9&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -218,6 +418,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-22",
    "vedi": "https://achevents.com/treviso/?luogo=Municipio&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Venezia|Le Stanze della Fotografia",
+   "dettaglio": "2 mostra/e",
+   "dal": "2026-12-23",
+   "vedi": "https://achevents.com/venezia/?luogo=Le%20Stanze%20della%20Fotografia&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   }
  ]
