@@ -1,0 +1,29 @@
+// Prova del calcolo di «Organizza il viaggio» (25/12/2026) sui dati veri. uso: node sorgenti/viaggio/prova_viaggio.js
+const fs = require("fs"), path = require("path"), V = path.join(__dirname, "..", "..", "viaggio"), M = require(path.join(V, "motore.js"));
+let male = 0; const prova = (n, ok, d) => { if (!ok) male++; console.log((ok ? "ok   " : "MALE ") + n + (d !== undefined ? "  [" + d + "]" : "")) };
+const C = JSON.parse(fs.readFileSync(path.join(V, "comuni.json"))).comuni, F = {};
+fs.readdirSync(path.join(V, "d")).forEach(x => F[x.slice(0, 2)] = JSON.parse(fs.readFileSync(path.join(V, "d", x))));
+function dati(c, modo) { const o = {}, b = [c[3], c[4]]; o[c[1]] = F[c[1]]; if (modo === "a") C.forEach(x => { if (M.km(b, [x[3], x[4]]) < M.RAGGIO.a + 5) o[x[1]] = F[x[1]] }); return M.leggi(o) }
+const viaggio = (slug, x) => { const c = C.find(k => k[2] === slug), o = Object.assign({ base: [c[3], c[4]], nome: c[0], pv: c[1], giorno: "2026-12-29", giorni: 2, modo: "p", ritmo: "giusto", cat: [] }, x), D = dati(c, o.modo); return { D, o, G: M.componi(D, o) } };
+const luoghi = g => g.righe.filter(r => r.x.t === "luogo").map(r => r.x);
+
+prova("tramonto a Bologna il 21/12 verso le 16:40", Math.abs(M.tramonto("2026-12-21", [44.49, 11.34]) - 998) < 6, M.hhmm(M.tramonto("2026-12-21", [44.49, 11.34])));
+prova("tramonto a Roma il 21/6 verso le 20:49 (ora legale)", Math.abs(M.tramonto("2027-06-21", [41.9, 12.5]) - 1249) < 6, M.hhmm(M.tramonto("2027-06-21", [41.9, 12.5])));
+prova("Pasqua 2027 è il 28 marzo", M.pasqua(2027) === "2027-03-28" && M.festa("2027-03-29") === "Pasquetta");
+let doppi = 0, orari = 0, lontani = 0, chiusi = 0, lunghi = 0, tot = 0;
+for (const c of C.filter((_, i) => i % 9 === 0)) for (const modo of ["p", "a"]) {
+  const { D, o, G } = viaggio(c[2], { modo, ritmo: ["calmo", "giusto", "pieno"][tot % 3], giorni: 3 }); tot++;
+  const l = G.flatMap(luoghi).map(p => p.id); if (new Set(l).size !== l.length) doppi++;
+  G.forEach(g => { let t = 0; g.righe.forEach(r => { if (r.a < t || r.b <= r.a) orari++; t = r.b }); if (g.fine > M.RITMO[o.ritmo].fine + 75) lunghi++; luoghi(g).forEach(p => { if (M.km(o.base, p.q) > M.RAGGIO[modo] + .01) lontani++ }) });
+}
+prova("nessun luogo due volte nello stesso viaggio", !doppi, tot + " viaggi");
+prova("gli orari vanno sempre avanti", !orari, orari); prova("nessuna tappa fuori dal raggio scelto", !lontani, lontani); prova("le giornate non sforano", !lunghi, lunghi);
+const fe = viaggio("ferrara-fe"); prova("Ferrara, due giorni a piedi: Castello, Diamanti e un pranzo al giorno", fe.G.flatMap(luoghi).some(p => /Castello Estense/.test(p.n)) && fe.G.flatMap(luoghi).some(p => /Diamanti/.test(p.n)) && fe.G.every(g => g.pranzo && g.cena && g.pranzo !== g.cena));
+const mus = viaggio("firenze-fi", { cat: [1] }); prova("chi sceglie solo musei ha solo musei", mus.G.flatMap(luoghi).every(p => p.cat === 1));
+const id = luoghi(fe.G[0])[1].id, n = M.cambia(fe.D, fe.o, fe.G, 0, id); prova("«Cambia» propone un luogo che non c'è già", n && !fe.G.flatMap(luoghi).includes(n), n && n.n);
+const fissi = [["ferrara-fe--castello-estense"], []]; const f = M.componi(fe.D, Object.assign({}, fe.o, { fissi })); prova("un viaggio ritoccato tiene solo le tappe scelte", luoghi(f[0]).length === 1 && luoghi(f[1]).length === 0);
+const e = { dal: "2026-12-01", al: "2027-02-01", tipo: "s", date: ["2026-12-30"] }; prova("uno spettacolo con le date esce solo in quelle date", M.giorniEvento(e, "2026-12-30") === 2 && M.giorniEvento(e, "2026-12-29") === 0);
+prova("un cartellone lungo senza date è «da controllare»", M.giorniEvento({ dal: "2026-12-01", al: "2027-02-01", tipo: "s" }, "2026-12-29") === 1);
+prova("Google Maps riceve tutte le tappe", /origin=.*waypoints=.*travelmode=walking/.test(M.mappe([[1, 2], [3, 4], [5, 6]], "p")));
+prova("nessuna traccia di Google nei dati", !fs.readdirSync(path.join(V, "d")).some(x => /place_id|ChIJ|maps\.google|googleusercontent/.test(fs.readFileSync(path.join(V, "d", x), "utf8"))));
+console.log(male ? male + " MALE" : "tutto a posto"); process.exit(male ? 1 : 0);

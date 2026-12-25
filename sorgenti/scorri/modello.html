@@ -954,6 +954,7 @@ function tutti(){document.querySelectorAll("a[href]").forEach(fx)}tutti();docume
   <button data-v="elenco" class="on"><span class="nbi"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="10" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="6" rx="2.2"/><rect x="3.5" y="15.5" width="7.5" height="5" rx="2.2"/><rect x="13" y="11.5" width="7.5" height="9" rx="2.2"/></svg></span>Elenco</button>
   <button data-v="comuni"><span class="nbi"><svg viewBox="0 0 24 24"><path d="M12 21.5s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11.3-6.5 11.3z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Luoghi</button>
   <button data-v="mappa"><span class="nbi"><svg viewBox="0 0 24 24"><path d="M9 4.5 3.5 6.6v13l5.5-2.1 6 2.1 5.5-2.1v-13L15 6.6l-6-2.1z"/><path d="M9 4.5v13M15 6.6v13"/></svg></span>Mappa</button>
+  <button data-v="viaggio"><span class="nbi"><svg viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H16a3.3 3.3 0 0 0 0-6.6H8a3.3 3.3 0 0 1 0-6.4h7.5"/></svg></span>Viaggio</button>
   <button data-v="cerca"><span class="nbi"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.4-4.4"/></svg></span>Cerca</button>
   <button data-v="salvati"><span class="nbi"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.5-9.4-9C1.2 8 3.2 4.6 6.6 4.6c2.1 0 3.6 1.2 5.4 3 1.8-1.8 3.3-3 5.4-3 3.4 0 5.4 3.4 4 6.7-2 4.5-9.4 9-9.4 9z"/></svg></span><span>Salvati<small id="nSalvati" hidden></small></span></button>
   <div class="lato-piede"><a href="https://achplaces.com/chi-siamo/">Chi siamo</a> · <a href="https://achplaces.com/privacy/">Privacy</a><br><a href="https://achplaces.com/sostenitori/">Sostenitori</a></div>
@@ -2095,7 +2096,7 @@ function tutto(){
   vistaElenco(lista());
   if(window.__pronto)window.__pronto();
 }
-document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=function(){chiudiScorri();stato.vista=b.dataset.v;stato.tanti=24;tutto()}});
+document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=function(){if(b.dataset.v==="viaggio"){/* 25/12/2026: «Organizza il viaggio», pagina a parte: parte dal comune scelto */location.href="../viaggio/"+(/-[a-z]{2}$/.test(stato.zona||"")?"#dove="+stato.zona:"");return}chiudiScorri();stato.vista=b.dataset.v;stato.tanti=24;tutto()}});
 document.getElementById("zonab").onclick=apriZona;
 /* chi sta per toccare Invia: la mappa del sito parte subito, così il link vero è pronto */
 document.addEventListener("pointerdown",function(e){if(!SCHEDE&&e.target.closest&&e.target.closest(".invia,#linvia"))schede()},true);
