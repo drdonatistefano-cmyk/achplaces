@@ -276,5 +276,8 @@ var INGLESE={
 "Nei dintorni": "Nearby",
 "Nel resto della provincia": "In the rest of the province",
 "Sono i piatti del posto, non il menu di un ristorante: chiedi al locale se li fa.": "These are local dishes, not a restaurant's menu: ask if they make them.",
-"Prodotto tradizionale": "Traditional product"
+"Prodotto tradizionale": "Traditional product",
+"Precedente": "Previous",
+"Successiva": "Next",
+"Altre schede": "More cards"
 };

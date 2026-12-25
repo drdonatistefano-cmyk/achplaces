@@ -37,7 +37,20 @@ var dv=V.az.dintorni;V.az.dintorni=function(v){QUANTI=12;CERCA="";dv(v)};
 /* ---- la scheda: luogo, ristorante o evento, letta senza lasciare il viaggio ---- */
 var sch=$("#scheda");
 V.az.chiudi=function(){fg.close();sch.close();V.aperta=""};sch.addEventListener("click",function(x){if(x.target===sch)V.az.chiudi()});sch.addEventListener("close",function(){V.aperta=""});
-V.az.scheda=function(id){V.aperta=id;sch.firstElementChild.innerHTML=scheda(id);if(!sch.open)sch.showModal();sch.firstElementChild.scrollTop=0};
+/* precedente e successiva: si scorre l'elenco da cui la scheda è stata aperta */
+var FILA=[];V.tappeIds=function(){return tappeOra(V.G[V.q]).map(function(k){return k.id})};
+function fila(id,b){var g=tappeOra(V.G[V.q]).map(function(k){return k.id}),n=b&&b.closest&&b.closest("#elenco .nastro"),l;if(g.indexOf(id)>=0)return g;
+  if(n)l=[].map.call(n.querySelectorAll("[data-su]"),function(x){return x.dataset.su});else if(b&&b.closest&&b.closest("#voci")&&V.pia(CERCA).length>1)l=[].map.call(document.querySelectorAll("#voci [data-su]"),function(x){return x.dataset.su});
+  else l=[V.din.luoghi,V.din.locali,V.din.eventi].map(function(z){return z.map(function(v){return v.x.id})}).filter(function(z){return z.indexOf(id)>=0})[0]||[id];
+  return l.indexOf(id)<0?[id]:l}
+function sfoglia(id){var i=FILA.indexOf(id),n=FILA.length;if(i<0||n<2)return "";function b(j,cl,et){var x=V.D.id[FILA[j]];return x?'<button data-az="sfoglia" data-v="'+e(x.id)+'" class="'+cl+'" aria-label="'+e(t(et)+": "+x.n)+'"><svg viewBox="0 0 24 24"><path d="'+(cl==="pre"?"M15 5l-7 7 7 7":"M9 5l7 7-7 7")+'"/></svg><span><b>'+t(et)+"</b><small>"+e(x.n)+"</small></span></button>":'<span class="vuoto-s"></span>'}
+  return '<nav class="sfoglia" aria-label="'+t("Altre schede")+'">'+b(i-1,"pre","Precedente")+"<i>"+(i+1)+"/"+n+"</i>"+b(i+1,"suc","Successiva")+"</nav>"}
+V.az.sfoglia=function(id,b){var cl=b&&b.className;V.aperta=id;var d=sch.firstElementChild;d.innerHTML=scheda(id);d.scrollTop=0;var k=d.querySelector(".sfoglia ."+(cl||"suc"))||d.querySelector(".sfoglia button");if(k)k.focus({preventScroll:true})};
+document.addEventListener("keydown",function(x){if(!sch.open||x.target.closest("input")||x.key!=="ArrowLeft"&&x.key!=="ArrowRight")return;var k=sch.querySelector(".sfoglia ."+(x.key==="ArrowLeft"?"pre":"suc"));if(k){x.preventDefault();k.click()}});
+/* col dito: di lato si cambia scheda */
+var tx=null;sch.addEventListener("touchstart",function(x){tx=x.touches.length===1?[x.touches[0].clientX,x.touches[0].clientY]:null},{passive:true});
+sch.addEventListener("touchend",function(x){if(!tx)return;var f=x.changedTouches[0],dx=f.clientX-tx[0],dy=f.clientY-tx[1];tx=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;var k=sch.querySelector(".sfoglia ."+(dx>0?"pre":"suc"));if(k)k.click()},{passive:true});
+V.az.scheda=function(id,b){FILA=fila(id,b);V.aperta=id;sch.firstElementChild.innerHTML=scheda(id);if(!sch.open)sch.showModal();sch.firstElementChild.scrollTop=0};
 function fuori(u,et){return V.web(u)?'<a href="'+V.web(u)+'" target="_blank" rel="noopener">'+t(et)+"</a>":""}
 function scheda(id){var x=V.D.id[id],g=V.G[V.dove(id)]||V.G[V.q],ap=M.aperto(x,g.giorno),im=x.t==="luogo"?V.img(x,"",false):"",q=x.q||x.qc,h="",dov=V.dove(id);
   var strada_=q?V.strada(M.strada(V.O.base,q,"a")):"";
@@ -51,7 +64,7 @@ function scheda(id){var x=V.D.id[id],g=V.G[V.dove(id)]||V.G[V.q],ap=M.aperto(x,g
     if(x.t==="locale"){var a=M.aperto(x,y.giorno),no=a&&!a.length;return '<div class="riga" style="--c:'+COL[i]+'"><span>'+et+(no?" "+t("(chiuso)"):"")+"</span>"+[["p","Pranzo",y.pranzo],["c","Cena",y.cena]].map(function(z){var qui=(z[2]||{}).id===id;return '<button data-az="tavola" data-v="'+z[0]+i+"|"+e(id)+'" aria-pressed="'+qui+'">'+t(z[1])+"</button>"}).join("")+"</div>"}
     return '<button class="gg" data-az="nel" data-v="'+i+"|"+e(id)+'" aria-pressed="'+(dov===i)+'" style="--c:'+COL[i]+'"><span>'+et+"</span><small>"+(dov===i?t("è qui"):x.t==="evento"?V.quando(x):(function(a){return a?a.length?t("Aperto")+" "+V.ore(a):t("Chiuso"):tappe(y)})(M.aperto(x,y.giorno)))+"</small></button>"}).join("");
   if(dov>=0)h+='<button class="liscio" data-az="leva" data-v="'+e(id)+'">'+t("Togli dal viaggio")+"</button>";
-  h+='</div><div class="lk">'+(x.t==="luogo"?'<a href="'+V.pagLuogo(x)+'">'+t("Scheda completa nella guida")+"</a>"+fuori(x.orari,"Orari ufficiali"):x.t==="locale"?fuori(V.pagDin(x),"Scheda su Dinners"):fuori(x.link,"Dettagli"))+(q?fuori(M.mappe([q],"p"),"Portami qui"):"")+"</div></div>";return h}
+  h+='</div><div class="lk">'+(x.t==="luogo"?'<a href="'+V.pagLuogo(x)+'">'+t("Scheda completa nella guida")+"</a>"+fuori(x.orari,"Orari ufficiali"):x.t==="locale"?fuori(V.pagDin(x),"Scheda su Dinners"):fuori(x.link,"Dettagli"))+(q?fuori(M.mappe([q],"p"),"Portami qui"):"")+"</div></div>"+sfoglia(id);return h}
 function tappe(g){var n=g.righe.filter(function(r){return r.x.t!=="locale"}).length+g.sera.length;return t(n===1?"{n} tappa":"{n} tappe",{n:n})}
 
 /* ---- la mappa: una sola, sempre in vista. Fa vedere un giorno alla volta: la strada con le frecce, e per ogni tappa numero e ora.
