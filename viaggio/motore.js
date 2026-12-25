@@ -127,8 +127,8 @@ function componi(D,o){var usati={},scarti={},G=[],piatti={},cene={};var cand=ada
     var fatta,c2,p2,prova=0;
     for(;;){c2=Object.assign({},cene);p2=Object.assign({},piatti);fatta=giornata(D,l,o,g,c2,p2,sera,i);
       /* scelte nostre: una tappa che si troverebbe chiusa, o che fa sforare la giornata, lascia il posto a un'altra */
-      var R=RITMO[o.ritmo]||RITMO.giusto,via=fatta.righe.filter(function(r){return r.chiuso&&r.x.t==="luogo"}).pop()||(fatta.fine>R.fine+60&&l.length>1?fatta.righe.filter(function(r){return r.x.t==="luogo"}).pop():null);
-      if((o.fissi&&o.fissi[i])||!via||++prova>8)break;var ko=via.x;scarti[g+ko.id]=1;var chiusa=via.chiuso;delete usati[ko.id];l=l.filter(function(p){return p!==ko});
+      var R=RITMO[o.ritmo]||RITMO.giusto,via=fatta.righe.filter(function(r){return (r.chiuso||r.poco)&&r.x.t==="luogo"}).pop()||(fatta.fine>R.fine+60&&l.length>1?fatta.righe.filter(function(r){return r.x.t==="luogo"}).pop():null);
+      if((o.fissi&&o.fissi[i])||!via||++prova>8)break;var ko=via.x;scarti[g+ko.id]=1;var chiusa=via.chiuso||via.poco;delete usati[ko.id];l=l.filter(function(p){return p!==ko});
       if(chiusa)l=scegli(cand.filter(function(p){return (!usati[p.id]||l.indexOf(p)>=0)&&!scarti[g+p.id]}),o,g,l);l.forEach(function(p){usati[p.id]=1});l=ordina(l,o,g)}
     cene=c2;piatti=p2;G.push(fatta)}
   return G}
@@ -141,7 +141,7 @@ function avvisa(righe,g,sole){righe.forEach(function(r){var p=r.x;r.avvisi=[];if
     if(!p.ore&&p.cat===2&&r.a>=720&&r.a<915)A.push(dici("Molte chiese chiudono tra le 12 e le 15:30."));
     var ap=aperto(p,g);
     if(ap){r.ap=ap;var f=ap.filter(function(f){return r.a>=f[0]&&r.a<f[1]})[0];
-      if(!ap.length)r.chiuso=dici("Quel giorno è chiuso: cambia tappa o giorno.");else if(!f)r.chiuso=dici("A quest'ora è chiuso.");else if(r.b>f[1]+10)A.push(dici("Chiude alle {o}: hai {m} minuti.",{o:hhmm(f[1]),m:f[1]-r.a}));
+      if(!ap.length)r.chiuso=dici("Quel giorno è chiuso: cambia tappa o giorno.");else if(!f)r.chiuso=dici("A quest'ora è chiuso.");else if(r.b>f[1]+10){r.poco=f[1]-r.a<Math.min(p.min,45)-5;A.push(dici("Chiude alle {o}: hai {m} minuti.",{o:hhmm(f[1]),m:f[1]-r.a}))}
       if(r.chiuso)A.push(r.chiuso)}
     else if(p.coperto&&r.a>=985&&!A.length)A.push(dici("Spesso l'ultimo ingresso è un'ora prima della chiusura: controlla l'orario."));
     if(!p.vero)A.push(dici("Il punto preciso manca: sulla carta è il centro di {c}.",{c:p.c}))})}

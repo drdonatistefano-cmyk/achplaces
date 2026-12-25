@@ -24,9 +24,9 @@ async def main():
             g.on("pageerror", lambda e: err.append(str(e))); strade = []; tavole = []
             async def osrm(r):
                 u = r.request.url
-                if "/table/" in u:
-                    tavole.append(u); k = u.split("driving/")[1].split("?")[0].count(";") + 1
-                    return await r.fulfill(json={"code": "Ok", "distances": [[0] + [450 if i % 3 else 1900 for i in range(1, k)]], "durations": [[0] + [330 if i % 3 else 1400 for i in range(1, k)]]})
+                if "overview=false" in u:
+                    tavole.append(u); k = u.split("driving/")[1].split("?")[0].count(";")
+                    return await r.fulfill(json={"code": "Ok", "routes": [{"legs": [{"distance": 450 if i // 2 % 3 != 1 else 1900, "duration": 330 if i // 2 % 3 != 1 else 1400} for i in range(k)]}]})
                 strade.append(u); n = r.request.url.split("driving/")[1].split("?")[0].split(";")
                 await r.fulfill(json={"code": "Ok", "routes": [{"legs": [{"duration": 720, "distance": 900}] * (len(n) - 1), "geometry": {"coordinates": [list(map(float, x.split(","))) for x in n]}}]})
             await c.route("**/routing.openstreetmap.de/**", osrm); await c.route("**/tile.openstreetmap.org/**", lambda r: r.abort())

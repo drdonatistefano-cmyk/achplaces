@@ -151,12 +151,13 @@ var memoria={},ultima=0;
 function pezzi(g){var q=punti(g),P=[];for(var i=0;i+1<q.length;i++){var pie=O.modo==="p"||M.strada(q[i],q[i+1],"a").piedi,u=P[P.length-1];if(u&&u.pie===pie)u.q.push(q[i+1]);else P.push({pie:pie,q:[q[i],q[i+1]]})}return P}
 function chiedi(p){var k=(p.pie?"foot":"car")+"/route/v1/driving/"+p.q.map(function(x){return x[1]+","+x[0]}).join(";");
   if(memoria[k])return Promise.resolve(memoria[k]);return osrm(k+"?overview=full&geometries=geojson").then(function(j){return memoria[k]=j.routes[0]})}
-/* le distanze vere dei locali: una sola domanda per pasto (dalla tappa ai 24 locali più vicini). Chi sta oltre la distanza scelta esce */
+/* le distanze vere dei locali: una sola domanda per pasto (dalla tappa ai 16 locali migliori lì intorno, andata e ritorno in un percorso solo: la tabella delle distanze del servizio non risponde alle pagine). Chi sta oltre la distanza scelta esce */
 var VERE={},CHIESTI={};
 function tavoleVere(g){var da=[g.qPranzo,g.qCena].filter(Boolean).filter(function(q){return !CHIESTI[q+O.modo]});if(!da.length)return Promise.resolve(true);
-  return Promise.all(da.map(function(q){var l=D.r.filter(function(r){return !VERE[q+">"+r.id]&&M.km(q,r.q)<=Math.max(O.mangia,1)&&M.piace(r,O)}).sort(function(a,b){return M.km(q,a.q)-M.km(q,b.q)}).slice(0,60).sort(function(a,b){return b.s-a.s}).slice(0,24);CHIESTI[q+O.modo]=1;if(!l.length)return 0;
+  return Promise.all(da.map(function(q){var l=D.r.filter(function(r){return !VERE[q+">"+r.id]&&M.km(q,r.q)<=Math.max(O.mangia,1)&&M.piace(r,O)}).sort(function(a,b){return M.km(q,a.q)-M.km(q,b.q)}).slice(0,60).sort(function(a,b){return b.s-a.s}).slice(0,16);CHIESTI[q+O.modo]=1;if(!l.length)return 0;
     return Promise.all([true,false].map(function(pie){var L=l.filter(function(r){return (O.modo==="p"||M.strada(q,r.q,O.modo).piedi)===pie});if(!L.length)return 0;
-      return osrm((pie?"foot":"car")+"/table/v1/driving/"+[q].concat(L.map(function(r){return r.q})).map(function(x){return x[1]+","+x[0]}).join(";")+"?sources=0&annotations=duration,distance").then(function(j){L.forEach(function(r,i){var d=j.distances[0][i+1],s=j.durations[0][i+1];if(d!=null)VERE[q+">"+r.id]={k:d/1000,m:Math.round(s/60)+(pie?0:5),piedi:pie,vero:1}});return 1})}))}))
+      var giro=[];L.forEach(function(r){giro.push(q,r.q)});function via(){return osrm((pie?"foot":"car")+"/route/v1/driving/"+giro.map(function(x){return x[1]+","+x[0]}).join(";")+"?overview=false")}
+      return via().catch(via).then(function(j){L.forEach(function(r,i){var l=j.routes[0].legs[i*2];VERE[q+">"+r.id]={k:l.distance/1000,m:Math.round(l.duration/60)+(pie?0:5),piedi:pie,vero:1}});return 1}).catch(function(){return 0})}))}))
   .then(function(x){if(G[QUALE]===g&&JSON.stringify(x).indexOf("1")>=0){var q=QUALE;ridisegna();return false}return true}).catch(function(){return true})}
 function osrm(k){var att=Math.max(0,ultima+1100-Date.now());ultima=Date.now()+att;return new Promise(function(ok){setTimeout(ok,att)}).then(function(){var c=new AbortController(),z=setTimeout(function(){c.abort()},7000);
   return fetch("https://routing.openstreetmap.de/routed-"+k,{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(z);if(j.code!=="Ok")throw 0;return j})})}
