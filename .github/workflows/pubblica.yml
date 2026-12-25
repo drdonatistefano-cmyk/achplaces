@@ -34,7 +34,7 @@ jobs:
       # la fa la notte).
       - name: Prove dei dati prima di pubblicare
         run: |
-          pip install -q shapely >/dev/null 2>&1 || true
+          pip install -q shapely reportlab pypdf >/dev/null 2>&1 || true   # reportlab e pypdf: li vuole prova_fonti.py
           male=""
           for f in sorgenti/prova_*.py; do
             case "$f" in *prova_overture_luoghi.py) continue;; esac
