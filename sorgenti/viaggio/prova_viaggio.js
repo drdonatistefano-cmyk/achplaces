@@ -22,6 +22,9 @@ const fe = viaggio("ferrara-fe"); prova("Ferrara, due giorni a piedi: Castello, 
 const mus = viaggio("firenze-fi", { cat: [1] }); prova("chi sceglie solo musei ha solo musei", mus.G.flatMap(luoghi).every(p => p.cat === 1));
 const id = luoghi(fe.G[0])[1].id, n = M.cambia(fe.D, fe.o, fe.G, 0, id); prova("«Cambia» propone un luogo che non c'è già", n && !fe.G.flatMap(luoghi).includes(n), n && n.n);
 const fissi = [["ferrara-fe--castello-estense"], []]; const f = M.componi(fe.D, Object.assign({}, fe.o, { fissi })); prova("un viaggio ritoccato tiene solo le tappe scelte", luoghi(f[0]).length === 1 && luoghi(f[1]).length === 0);
+let ko = 0, gg = 0; for (let k = 0; k < 28; k++) { const x = viaggio("ferrara-fe", { giorno: M.piu("2026-12-26", k), giorni: 1 }); gg++; x.G[0].righe.forEach(r => { if (r.x.t === "luogo" && M.chiuso(r.x, x.G[0].giorno)) ko++; if ((r.avvisi || []).some(t => /è chiuso/.test(t))) ko++ }) }
+prova("Ferrara: in 28 giorni di fila nessuna tappa chiusa", !ko, gg + " giorni, " + ko + " errori");
+const ma = viaggio("ferrara-fe", { giorni: 1 }); prova("di martedì niente Castello né Trattoria da Noemi", !ma.G[0].righe.some(r => /Castello Estense|Noemi/.test(r.x.n)) && !/Noemi/.test(ma.G[0].cena.n));
 const e = { dal: "2026-12-01", al: "2027-02-01", tipo: "s", date: ["2026-12-30"] }; prova("uno spettacolo con le date esce solo in quelle date", M.giorniEvento(e, "2026-12-30") === 2 && M.giorniEvento(e, "2026-12-29") === 0);
 prova("un cartellone lungo senza date è «da controllare»", M.giorniEvento({ dal: "2026-12-01", al: "2027-02-01", tipo: "s" }, "2026-12-29") === 1);
 prova("Google Maps riceve tutte le tappe", /origin=.*waypoints=.*travelmode=walking/.test(M.mappe([[1, 2], [3, 4], [5, 6]], "p")));

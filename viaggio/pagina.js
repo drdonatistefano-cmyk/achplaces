@@ -58,7 +58,7 @@ function disegna(){var v=$("#viaggio"),n=G.reduce(function(a,g){return a+dormi(g
   v.innerHTML='<div class="testa" style="margin-top:30px"><div><h1 tabindex="-1" style="outline:0">'+(O.giorni===1?"Un giorno":O.giorni===2?"Due giorni":"Tre giorni")+" a "+esc(O.nome)+"</h1><p>"+n+(n===1?" luogo":" luoghi")+", "+(O.modo==="p"?"a piedi":"in auto")+", da "+data(O.giorno)+'</p></div><button class="btn" id="manda">Condividi</button><button class="btn" id="stampa">Stampa</button></div>'+
    (O.giorni>1?'<div class="giorni" role="tablist" aria-label="Giorni">'+G.map(function(g,i){return '<button role="tab" aria-selected="'+(i===QUALE)+'" data-g="'+i+'">Giorno '+(i+1)+"<small>"+data(g.giorno)+"</small></button>"}).join("")+"</div>":"")+
    '<div class="due"><div class="destra"><div class="carta" id="carta" role="img" aria-label="Mappa con le tappe numerate"></div><div class="sottocarta"><p id="tempi"></p><a class="btn pieno" id="gmaps" target="_blank" rel="noopener">Apri in Google Maps</a></div></div><div id="giornata"></div></div>'+
-   '<p class="piede">Le tappe vengono da Places, i locali da Dinners, i piatti da Dishes, gli eventi da Events (dati del '+esc(IDX.agg.split("-").reverse().join("/"))+'). I tempi di visita sono stime. Gli orari di apertura non sono calcolati: controllali col tasto «Orari» prima di partire. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Segnala un errore della mappa</a></p>';
+   '<p class="piede">Le tappe vengono da Places, i locali da Dinners, i piatti da Dishes, gli eventi da Events (dati del '+esc(IDX.agg.split("-").reverse().join("/"))+'). I tempi di visita sono stime. Gli orari di apertura sono calcolati solo dove vedi «Aperto»: per gli altri luoghi e per i ristoranti controlla prima di partire. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Segnala un errore della mappa</a></p>';
   T("[data-g]",v).forEach(function(b){b.onclick=function(){QUALE=+b.dataset.g;disegna()}});
   $("#manda").onclick=function(){var u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){dici("Link copiato: chi lo apre vede questo viaggio")},function(){dici("Copia il link dalla barra in alto")});else dici("Copia il link dalla barra in alto")};
   $("#stampa").onclick=function(){print()};
@@ -67,7 +67,7 @@ function disegna(){var v=$("#viaggio"),n=G.reduce(function(a,g){return a+dormi(g
 function strada(s){return s.m<1?"Lì accanto":(s.piedi?"A piedi ":"In auto ")+minuti(s.m)+", "+(s.k<1?Math.max(50,Math.round(s.k*20)*50)+" m":s.k.toFixed(1).replace(".",",")+" km")+(s.vero?"":" (stima)")}
 function fascia(e){return e.dal===e.al?"":(e.al.slice(8)|0)+" "+MM[+e.al.slice(5,7)-1]}
 function skLuogo(r){var p=r.x,im=p.foto?'<img src="../'+(p.foto===2?"g/":"f/")+encodeURIComponent(p.id)+'.webp" alt="" loading="lazy">':"",u=web(p.orari);
-  return '<div class="sk'+(im?"":" senza")+'">'+im+'<div class="dentro"><h3>'+r.num+". "+esc(p.n)+'</h3><div class="riga">'+[p.c!==O.nome?esc(p.c):"",minuti(p.min),p.gratis?"Gratis":"",p.unesco?"UNESCO":""].filter(Boolean).join(" · ")+"</div>"+(p.perche?"<p>"+esc(p.perche)+"</p>":"")+
+  return '<div class="sk'+(im?"":" senza")+'">'+im+'<div class="dentro"><h3>'+r.num+". "+esc(p.n)+'</h3><div class="riga">'+[p.c!==O.nome?esc(p.c):"",minuti(p.min),p.gratis?"Gratis":"",p.unesco?"UNESCO":"",r.ap&&r.ap.length?"Aperto "+r.ap.map(function(f){return M.hhmm(f[0])+"-"+M.hhmm(f[1])}).join(" e "):""].filter(Boolean).join(" · ")+"</div>"+(p.perche?"<p>"+esc(p.perche)+"</p>":"")+
    (r.avvisi||[]).map(function(a){return '<div class="att">'+esc(a)+"</div>"}).join("")+
    '</div><div class="fila"><a href="../scorri/#luogo-'+encodeURIComponent(p.id)+'">Scheda</a>'+(u?'<a href="'+u+'" target="_blank" rel="noopener">Orari</a>':"")+'<button data-cambia="'+esc(p.id)+'">Cambia</button><button class="via" data-togli="'+esc(p.id)+'">Togli</button></div></div>'}
 function pagDin(r){return "https://achdinners.com/"+(r.pag?"locale/"+r.pag+"/":"provincia/"+r.pv.toLowerCase()+"/")}
@@ -112,12 +112,8 @@ function percorso(g){var q=punti(g);if(q.length<2)return;var k=(O.modo==="p"?"fo
   if(memoria[k])return usa(g,memoria[k]);var att=Math.max(0,ultima+1100-Date.now());ultima=Date.now()+att;
   setTimeout(function(){if(G[QUALE]!==g)return;var p=O.modo==="p"?"foot":"car",c=new AbortController(),t=setTimeout(function(){c.abort()},7000);
     fetch("https://routing.openstreetmap.de/routed-"+p+"/route/v1/driving/"+q.map(function(x){return x[1]+","+x[0]}).join(";")+"?overview=full&geometries=geojson",{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);if(j.code!=="Ok")return;memoria[k]=j.routes[0];if(G[qui]===g&&QUALE===qui)usa(g,j.routes[0])}).catch(function(){})},att)}
-function usa(g,r){if(!r.legs||!g.righe.length)return;var i=0,cambiato=false;
-  g.righe.forEach(function(x){if(!x.s)return;var l=r.legs[i++];if(!l||x.s.vero)return;var piedi=O.modo==="p",m=Math.round(l.duration/60)+(piedi?0:l.distance>400?5:0);
-    if(!piedi&&l.distance<1500){piedi=true;m=Math.round(l.distance/75)}x.s={m:m,k:l.distance/1000,piedi:piedi,vero:1};cambiato=true});
-  if(cambiato){/* si rifanno gli orari con la strada vera, stesse tappe nello stesso ordine */
-    var R=M.RITMO[O.ritmo],ora=R.avvio;g.righe.forEach(function(x,k){if(x.s)ora=M.cinque(ora+x.s.m);if(x.x.t==="locale"&&ora<735)ora=735;var d=x.b-x.a;x.a=ora;x.b=ora+d;ora=M.cinque(x.b+(x.x.t==="locale"?0:R.sosta));if(g.pausa===k)ora+=M.PRANZO});g.fine=ora;
-    giorno();return}
+function usa(g,r){if(!r.legs||!g.righe.length)return;var piedi=O.modo==="p";
+  if(!g.vero){g.vero=true;M.rifai(g,O,r.legs.map(function(l){var m=Math.round(l.duration/60)+(piedi?0:l.distance>400?5:0),p=piedi;if(!p&&l.distance<1500){p=true;m=Math.round(l.distance/75)}return {m:m,k:l.distance/1000,piedi:p,vero:1}}));giorno();return}
   if(strato&&r.geometry){strato.setLatLngs(r.geometry.coordinates.map(function(c){return [c[1],c[0]]}));strato.setStyle({dashArray:null})}tempi(g)}
 
 fetch("comuni.json").then(function(r){return r.json()}).then(function(j){IDX=j;segna();var dv=new URLSearchParams(location.hash.slice(1)).get("dove");if(leggiLink())crea();else if(dv)prendi(dv)}).catch(function(){dici("Non riesco a scaricare l'elenco dei comuni")});
