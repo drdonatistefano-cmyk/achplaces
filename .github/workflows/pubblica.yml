@@ -28,6 +28,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
+      # 25/12/2026 (Cobra; Stefano «fai in modo di prevenire accadimenti simili»): le prove dei dati di Places girano
+      # PRIMA di pubblicare. Il 21-24/12 punti scartati sono arrivati nella mappa e la prova lo diceva solo la notte dopo.
+      # Se una prova non passa, la pubblicazione si ferma e il sito resta com'era (prova_overture_luoghi vuole duckdb:
+      # la fa la notte).
+      - name: Prove dei dati prima di pubblicare
+        run: |
+          pip install -q shapely >/dev/null 2>&1 || true
+          male=""
+          for f in sorgenti/prova_*.py; do
+            case "$f" in *prova_overture_luoghi.py) continue;; esac
+            python3 "$f" > /tmp/prova.txt 2>&1 || { male="$male $(basename "$f")"; tail -n 5 /tmp/prova.txt; }
+          done
+          if [ -n "$male" ]; then echo "::error::prove dei dati non riuscite:$male — il sito resta com'era"; exit 1; fi
       # 7/12/2026 (Stefano «Velocizza il sito»): Scorri si ricostruisce coi dati del momento, così i suoi file leggeri
       # (dati senza tf e foto compatte, ~270 KB compressi in meno al primo avvio) corrispondono sempre al manifest.
       # Se la guida è cambiata in un pezzo che Scorri copia, costruisci.py si ferma e il sito resta com'era.

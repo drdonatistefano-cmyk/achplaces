@@ -31,6 +31,11 @@ wf = (W / "punti-fuori-comune.yml").read_text(encoding="utf-8") if (W / "punti-f
 if "prova_punti_fuori_comune.py ||" not in wf:
     D.append("punti-fuori-comune.yml non salva l'elenco giusto quando la mappa va ancora ricostruita")
 
+# 25/12/2026: le prove dei dati girano prima di pubblicare (pubblica.yml), non solo la notte dopo
+pb = (W / "pubblica.yml").read_text(encoding="utf-8") if (W / "pubblica.yml").exists() else ""
+if "sorgenti/prova_*.py" not in pb or pb.index("sorgenti/prova_*.py") > pb.index("costruisci.py"):
+    D.append("pubblica.yml non fa girare le prove dei dati prima di costruire e pubblicare")
+
 # --se-serve: elenco aggiornato riconosciuto senza shapely; elenco vecchio da rifare
 spec = importlib.util.spec_from_file_location("pfc", R / "sorgenti" / "punti_fuori_comune.py")
 m = importlib.util.module_from_spec(spec)
