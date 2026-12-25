@@ -1,0 +1,27 @@
+# 25/12/2026 (Stefano «Sì»: completare «Organizza il viaggio»): orari di apertura da fonti aperte (Ministero della Cultura e
+# OpenStreetMap, mai Google). Gratis. I risultati vanno sul ramo claude/viaggio-orari-dati, da dove li legge orari_abbina.py.
+name: "Viaggio: orari da fonti aperte"
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/places-organizza-viaggio]
+    paths: [sorgenti/viaggio/orari_cerca.py]
+permissions:
+  contents: write
+concurrency:
+  group: viaggio-orari
+  cancel-in-progress: true
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: sorgenti/viaggio
+      - run: python3 sorgenti/viaggio/orari_cerca.py /tmp/orari
+      - name: Salva sul ramo dei dati
+        run: |
+          cd /tmp/orari && git init -q -b dati && git config user.name "places-bot" && git config user.email "places-bot@users.noreply.github.com"
+          git add . && git commit -qm "Orari da fonti aperte, $(date +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dati:claude/viaggio-orari-dati
