@@ -99,3 +99,4 @@ h3 button,.mini b button,.voce b button{font:inherit;letter-spacing:inherit;text
 @media (min-width:960px){header{padding-right:560px}.pillola{margin:0 0 0 6px}.tela{flex:1;min-height:200px}.tela .mappa{height:100%}.grande .fisso{inset:81px 0 0;height:auto}}
 @media print{body>*{display:none!important}#carta-stampa{display:block!important}#carta-stampa .tondo,#carta-stampa .az,#carta-stampa .fondo{display:none}#carta-stampa .rg{break-inside:avoid}#carta-stampa li button{min-height:0;padding:3px 4px}#carta-stampa *{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{padding:0}}
 .ngiorni button,.mini .ngiorni button{width:auto;min-width:54px;padding:0 9px;border-radius:11px;font-size:15px;white-space:nowrap}.voce .ngiorni button,.mini .ngiorni button{flex:1 1 0;min-width:48px;padding:0 3px;max-width:84px}
+.mappa .leaflet-tile-pane{filter:saturate(.45) brightness(1.06) contrast(.88)}
