@@ -34,7 +34,8 @@ jobs:
       # la fa la notte).
       - name: Prove dei dati prima di pubblicare
         run: |
-          pip install -q shapely reportlab pypdf >/dev/null 2>&1 || true   # reportlab e pypdf: li vuole prova_fonti.py
+          pip install -q shapely reportlab pypdf playwright >/dev/null 2>&1 || true   # prova_fonti vuole reportlab, pypdf e il browser
+          python3 -m playwright install --with-deps chromium >/dev/null 2>&1 || true
           male=""
           for f in sorgenti/prova_*.py; do
             case "$f" in *prova_overture_luoghi.py) continue;; esac
@@ -55,7 +56,6 @@ jobs:
       - name: Organizza il viaggio, dati di oggi
         if: hashFiles('sorgenti/viaggio/rifai.sh') != ''
         run: |
-          pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null 2>&1 || true
           bash sorgenti/viaggio/rifai.sh || { echo "::warning::Viaggio: dati non rifatti"; git checkout -q -- viaggio; }
       - name: Solo i file del sito
         run: |
