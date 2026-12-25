@@ -244,5 +244,15 @@ var INGLESE={
 "Riepilogo": "Summary",
 "Mostra sulla mappa": "Show on the map",
 "Di questo non sappiamo il punto sulla mappa": "We don't know where this is on the map",
-"Il posto preciso non lo sappiamo: sulla mappa vedi il centro di {c}": "We don't know the exact spot: the map shows the centre of {c}"
+"Il posto preciso non lo sappiamo: sulla mappa vedi il centro di {c}": "We don't know the exact spot: the map shows the centre of {c}",
+"I luoghi da vedere": "Places to see",
+"I ristoranti delle guide": "Restaurants from the guides",
+"Le ricette del posto": "Local recipes",
+"Gli eventi, giorno per giorno": "Events, day by day",
+"Dalla guida dei ristoranti": "From the restaurant guide",
+"Dalla guida delle ricette": "From the recipe guide",
+"Dalla guida degli eventi": "From the events guide",
+"Piatto della zona": "Local dish",
+"Quattro guide, un viaggio solo": "Four guides, one trip",
+"Tutto quello che vedi qui arriva dalle guide di Ach.": "Everything you see here comes from Ach's guides."
 };

@@ -15,7 +15,16 @@ var V={EN:EN,pia:function(x){return pia(x)},t:t,M:M,$:$,T:T,S:{c:"",d:M.piu(oggi
 var S=V.S,LISTE={i:1,tp:1,gd:1},FILE={},FOTO={},TESTI={},VERE={},CHIESTI={},ultima=0,memoria={},E={via:{},tavole:{}},MEZZO=false;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function pia(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
-V.esc=esc;V.web=function(u){return /^https?:\/\//.test(u||"")?esc(u):""};
+V.esc=esc;
+/* i tondini delle guide, gli stessi dei siti (Stefano 25/12: eventi, ristoranti e ricette con la connotazione dei siti), senza anello perché qui sono piccoli */
+var TG={places:["#2f7a5c","20 17","M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86ZM50 36v8"],events:["#3d5f7d","20 20","M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16ZM60 32v6M60 47v6M60 62v6"],dinners:["#8a6d1f","20 20","M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56M66 78V22c-7 6-10 16-10 28h10"],dishes:["#a4462b","20 22","M30 62C14 60 10 40 24 34 24 20 40 14 50 22 60 14 76 20 76 34 90 40 86 60 70 62M30 62V80H70V62M30 71H70"]};
+V.tg=function(g){var x=TG[g];return '<svg class="tg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="'+x[0]+'"/><path transform="translate('+x[1]+') scale(.6)" d="'+x[2]+'" fill="none" stroke="#f6efe4" stroke-width="8.500" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+/* il sigillo intero (anello e centro chiaro, come nelle testate dei siti) e la firma: sigillo, nome della guida e che cosa porta qui */
+V.sig=function(g){var x=TG[g];return '<svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="'+x[0]+'"/><circle cx="50" cy="50" r="42.500" fill="none" stroke="#f6efe4" stroke-width="1.800"/><circle cx="50" cy="50" r="34" fill="#f6efe4"/><path transform="translate('+(g==="places"?"27.500 25":"28 "+(g==="dishes"?"29":"28"))+') scale(.44)" d="'+x[2]+'" fill="none" stroke="'+x[0]+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+V.NOMI={places:["Ach's Places","I luoghi da vedere","https://achplaces.com/"],dinners:["Ach's Dinners","I ristoranti delle guide","https://achdinners.com/"],dishes:["Ach's Dishes","Le ricette del posto","https://achdishes.com/"],events:["Ach's Events","Gli eventi, giorno per giorno","https://achevents.com/"]};
+V.firma=function(g,link,sotto){var n=V.NOMI[g];return '<a class="firma" style="--g:'+TG[g][0]+'" href="'+esc(link||n[2])+'" target="_blank" rel="noopener">'+V.sig(g)+"<span><b>"+n[0]+"</b><small>"+(sotto||t(n[1]))+"</small></span></a>"};
+V.guide=function(cl){return '<div class="guide '+(cl||"")+'">'+["places","dinners","dishes","events"].map(function(g){return V.firma(g)}).join("")+"</div>"};
+V.guida=function(x){return x.t==="evento"?"events":x.t==="locale"?"dinners":"places"};V.web=function(u){return /^https?:\/\//.test(u||"")?esc(u):""};
 V.data=function(g,breve){var s=GG[M.settimana(g)],m=MM[+g.slice(5,7)-1];return (breve?s.slice(0,3):s)+" "+(+g.slice(8))+(breve===2?"":" "+(breve?m.slice(0,3):m))};
 V.minuti=function(m){return m<60?m+" min":(m/60|0)+" h"+(m%60?" "+m%60:"")};
 V.dist=function(k){return k<.95?Math.max(50,Math.round(k*20)*50)+" m":(k<10&&k%1?V.num(k):Math.round(k))+" km"};

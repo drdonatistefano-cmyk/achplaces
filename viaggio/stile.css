@@ -115,3 +115,21 @@ h3 button,.mini b button,.voce b button{font:inherit;letter-spacing:inherit;text
 [data-su]{cursor:pointer}.tappa,.voce{border-radius:16px}.acceso{outline:3px solid #f2b705;outline-offset:5px}.mini.acceso,.pasto.acceso{outline-offset:-3px}
 .mini .lk button{border:0;margin:0;padding:0;background:none!important;min-height:44px}
 @media (max-width:959px){.tappa .ngiorni span{flex-basis:100%}.tappa .ngiorni button{width:auto;flex:1 1 0;max-width:96px}}
+/* tondini delle guide: Events, Dinners, Dishes, Places */
+.tg{flex:none;width:24px;height:24px;display:inline-block;vertical-align:-5px}.conlogo{display:flex!important;align-items:center;gap:8px}.mini b.conlogo{align-items:flex-start}.mini .conlogo .tg{margin-top:-1px}.blocco h2 .tg{width:32px;height:32px}.testo h2 .tg{width:30px;height:30px;margin-right:9px}.piatto b .tg{width:28px;height:28px}
+.n.logo{background:none}.n.logo svg,.ora.logo svg{width:100%;height:100%;stroke:none}.n.logo svg.tg,.ora svg.tg{display:block}.schede button{display:inline-flex;align-items:center;gap:8px}.schede button .tg{margin-left:-7px}
+.ora.logo i{background:none}.ora>svg.tg,.ora.logo>svg.tg{width:20px;height:20px;margin:0 -6px 0 -1px}.ora.logo.qui i{background:none;box-shadow:0 0 0 1.500px #fff;border-radius:50%}
+.velo,.velo.brilla{background:none;border:2px solid #fff;padding:0}.velo.locale{--k:#8a6d1f}.velo.evento{--k:#3d5f7d}.velo.luogo{--k:#2f7a5c}.velo{width:28px;height:28px;opacity:.7}.velo svg.tg,.velo.brilla svg.tg{width:100%;height:100%;display:block}.velo.brilla{width:40px;height:40px;opacity:1}
+.ric{margin:-2px 0 4px 87px;min-height:40px;font-weight:600;font-size:15px;text-underline-offset:4px}.ric .tg{width:22px;height:22px}
+.ric small{display:block;font-weight:400;font-size:13px;color:var(--mute);line-height:1.2}
+/* firme delle guide coi sigilli */
+.sig{flex:none;width:46px;height:46px;display:block;filter:drop-shadow(0 2px 5px rgba(20,30,24,.22))}.firma{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0;line-height:1.25;min-height:46px}.firma b{display:block;font:700 17px/1.2 Titoli,Testo,sans-serif;letter-spacing:-.01em;color:var(--g)}.firma small{display:block;font-size:13.500px;color:var(--mute)}.firma:hover b{text-decoration:underline;text-underline-offset:3px}
+.pasto{padding:0 0 20px}.testata{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;margin-bottom:18px;background:#f7f2e4}.quando{text-align:right;line-height:1.25}.quando b{display:block;font-weight:600}.quando time{font:700 18px/1.2 Titoli,Testo,sans-serif;font-variant-numeric:tabular-nums}
+.piatto{border:0;background:#faeee9;border-radius:16px;padding:16px;margin-top:18px}.piatto .firma{margin-bottom:12px}.piatto>b{display:block;font:700 19px/1.25 Titoli,Testo,sans-serif;margin-bottom:4px}.piatto .firma b{font-size:17px;font-weight:700}
+.capo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-bottom:18px}.capo p{color:var(--mute)}.capo .firma{background:#e9eff4;border-radius:999px;padding:7px 22px 7px 8px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}.guide .firma{border:1px solid var(--line);border-radius:18px;padding:15px}.guide .sig{width:54px;height:54px}
+.guide.strette{display:flex;justify-content:space-between;gap:6px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}.strette .firma{flex:1 1 0;flex-direction:column;text-align:center;border:0;padding:0;gap:7px}.strette .sig{width:44px;height:44px}.strette b{font-size:12.500px}.strette small{display:none}
+.cop.sigillo{background:color-mix(in srgb,var(--g) 12%,#fff);padding:18px 66px 18px 22px;min-height:84px}.cop.sigillo .sig{width:52px;height:52px}.cop.sigillo .firma b{font-size:19px}
+@media (max-width:560px){.schede{gap:7px;flex-wrap:nowrap}.schede button{padding:0 11px 0 12px;gap:6px;font-size:15px}.schede .tg{width:22px;height:22px}}
+.firma b{color:color-mix(in srgb,var(--g) 84%,#000)}.ric{text-decoration:none}.ric span{text-decoration:underline;text-underline-offset:4px}.ric small{display:inline-block;width:100%}.cop .tondo{z-index:1}
+@media (max-width:560px){.guide:not(.strette){grid-template-columns:1fr 1fr}.guide:not(.strette) .firma{flex-direction:column;align-items:flex-start;gap:10px;justify-content:flex-start}}
