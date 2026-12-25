@@ -44,6 +44,8 @@ async def main():
             await g.click('[data-g="1"]'); await g.wait_for_timeout(300); prova(nome + ": il secondo giorno", "Giorno 2" in await g.inner_text("[data-g][aria-selected=true]") and len(await tappe()) >= 5)
             href = await g.evaluate("()=>[...document.querySelectorAll('#viaggio a')].map(a=>a.href)"); prova(nome + ": tutti i collegamenti sono buoni", all(x.startswith("http") for x in href) and any("google.com/maps/dir" in x for x in href), len(href))
             piccoli = await g.evaluate("()=>[...document.querySelectorAll('main button,nav a')].filter(b=>b.offsetParent&&b.getBoundingClientRect().height<36).length"); prova(nome + ": tasti comodi e niente scorrimento di lato", not piccoli and await g.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+            strade.clear(); await g.goto("about:blank"); await g.goto(U + "#c=siena-si&d=2027-01-02&g=1&m=a"); await g.wait_for_selector(".tappa"); await g.wait_for_timeout(4500)
+            prova(nome + ": in auto, dentro il centro si va a piedi", any("routed-foot" in x for x in strade) and "A piedi" in await g.inner_text(".tappe"), len(strade))
             await c.unroute("**/routing.openstreetmap.de/**"); await c.route("**/routing.openstreetmap.de/**", lambda r: r.abort())
             await g.goto("about:blank"); await g.goto(U + "#c=chitignano-ar&d=2026-12-29&g=1&m=a"); await g.wait_for_selector(".tappa"); await g.wait_for_timeout(1500)
             prova(nome + ": paese piccolo in auto, senza il servizio delle strade resta la stima", "stima" in (await g.inner_text(".tappe")), len(await tappe()))

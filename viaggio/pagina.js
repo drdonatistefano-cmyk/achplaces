@@ -75,7 +75,7 @@ function skLocale(r,che,k,g){var alt=k==="p"?g.altPranzo:g.altCena,p=k==="p"?g.p
   return '<div class="sk senza cibo"><div class="dentro"><div class="che">'+che+"</div>"+(r?'<h3>'+(k==="p"&&r.num?r.num+". ":"")+esc(r.n)+'</h3><div class="riga">'+[r.c!==O.nome?esc(r.c):"",esc(r.cu),r.fam.length?"Segnalato da "+esc(r.fam.join(", ")):""].filter(Boolean).join(" · ")+'</div><div class="fila"><a href="'+pagDin(r)+'" target="_blank" rel="noopener">Scheda su Dinners</a>'+(alt.length>1?'<button data-tavola="'+k+'">Un altro locale</button>':"")+"</div>":'<p>Qui vicino Dinners non ha locali segnalati dalle guide. <a href="https://achdinners.com/provincia/'+O.pv.toLowerCase()+'/" target="_blank" rel="noopener">Guarda quelli della provincia</a></p>')+
    (p?'<div class="piatto">Il piatto da cercare: <a href="https://achdishes.com/r/'+encodeURIComponent(p.pag)+'.html" target="_blank" rel="noopener">'+esc(p.n)+"</a>"+(p.ric.length?" ("+esc(p.ric.join(", "))+")":"")+". Non sappiamo se è nel menu di questo locale.</div>":"")+"</div></div>"}
 function skEvento(e,dentro,certo){var nm={s:"Spettacolo",m:"Mostra",v:"Visita guidata"}[e.tipo],u=web(e.link);
-  return '<div class="sk senza ev"><div class="dentro"><div class="che">'+nm+(e.ora&&e.tipo!=="m"?", ore "+esc(e.ora):"")+"</div><h3>"+(e.num?e.num+". ":"")+esc(e.n)+'</h3><div class="riga">'+esc([e.luogo!==e.c?e.luogo:"",e.c].filter(Boolean).join(", "))+(fascia(e)?" · fino al "+fascia(e):"")+"</div>"+(certo===false?'<div class="att">In cartellone in questo periodo: controlla che ci sia proprio quel giorno.</div>':"")+
+  return '<div class="sk senza ev"><div class="dentro"><div class="che">'+nm+(/\d/.test(e.ora)&&e.tipo!=="m"?", ore "+esc(e.ora):"")+"</div><h3>"+(e.num?e.num+". ":"")+esc(e.n)+'</h3><div class="riga">'+esc([e.luogo!==e.c?e.luogo:"",e.c].filter(Boolean).join(", "))+(fascia(e)?" · fino al "+fascia(e):"")+"</div>"+(certo===false?'<div class="att">In cartellone in questo periodo: controlla che ci sia proprio quel giorno.</div>':"")+
    '<div class="fila">'+(u?'<a href="'+u+'" target="_blank" rel="noopener">Dettagli</a>':"")+(dentro?'<button class="via" data-togli="'+esc(e.id)+'">Togli</button>':'<button data-metti="'+esc(e.id)+'">Aggiungi al giorno</button>')+"</div></div></div>"}
 
 function giorno(){var g=G[QUALE],n=0,h=g.avvisi.map(function(a){return '<div class="avviso">'+esc(a)+"</div>"}).join("")+'<ol class="tappe">',ev={};g.eventi.forEach(function(x){ev[x.e.id]=x.certo});
@@ -86,7 +86,7 @@ function giorno(){var g=G[QUALE],n=0,h=g.avvisi.map(function(a){return '<div cla
   var ora=g.cenaAlle,prima=g.sera.map(function(e){return M.minutiOra(e.ora)}).filter(function(m){return m&&m>=1200})[0];if(prima&&prima<ora+95)ora=Math.max(1110,prima-100);
   var sera=g.sera.map(function(e){return [M.minutiOra(e.ora)||1260,riga(M.minutiOra(e.ora)||1260,0,null,skEvento(e,true,ev[e.id]))]});sera.push([ora,riga(ora,0,null,skLocale(g.cena,"Cena","c",g))]);
   h+=sera.sort(function(a,b){return a[0]-b[0]}).map(function(x){return x[1]}).join("")+"</ol>";
-  var messi=O_.fissi[QUALE],l=g.eventi.filter(function(x){return messi.indexOf(x.e.id)<0}),sp=l.filter(function(x){return x.e.tipo==="s"}).slice(0,4),mo=l.filter(function(x){return x.e.tipo!=="s"}).slice(0,4),cit=D.ev[O.pv];
+  var messi=O_.fissi[QUALE],l=g.eventi.filter(function(x){return messi.indexOf(x.e.id)<0}),inc=0,sp=l.filter(function(x){return x.e.tipo==="s"&&(x.certo||++inc<3)}).slice(0,4),mo=l.filter(function(x){return x.e.tipo!=="s"}).slice(0,4),cit=D.ev[O.pv];
   h+='<section class="zona"><h2>Quel giorno in zona</h2>'+(sp.length+mo.length?"<p>Mostre, visite e spettacoli di "+data(g.giorno)+', presi da Events.</p><div class="lista">'+mo.concat(sp).map(function(x){return skEvento(x.e,false,x.certo)}).join("")+"</div>":"<p>Per "+data(g.giorno)+" Events non ha ancora appuntamenti qui vicino.</p>")+(cit?'<p style="margin-top:12px"><a href="https://achevents.com/'+cit+'/" target="_blank" rel="noopener">Tutti gli eventi della provincia</a></p>':"")+"</section>";
   $("#giornata").innerHTML=h;
   T("[data-togli]").forEach(function(b){b.onclick=function(){tocca(function(){var id=b.dataset.togli;O_.fissi[QUALE]=O_.fissi[QUALE].filter(function(x){return x!==id});O_.via[id]=1})}});
@@ -103,18 +103,22 @@ function mappa(g,linea){if(carta){carta.remove();carta=null}
   var q=punti(g);strato=L.polyline(q,{color:"#2e5a3b",weight:4,opacity:.75,dashArray:"4 8"}).addTo(carta);
   g.righe.forEach(function(r){L.marker(r.x.q,{title:r.x.n,icon:L.divIcon({className:"",iconSize:[28,28],html:'<div class="num'+(r.x.t==="locale"?" oro":r.x.t==="evento"?" blu":"")+'">'+r.num+"</div>"})}).addTo(carta).bindPopup("<b>"+esc(r.x.n)+"</b><br>"+M.hhmm(r.a))});
   if(q.length>1)carta.fitBounds(q,{padding:[32,32],maxZoom:16});else carta.setView(q[0]||O.base,15);
-  $("#gmaps").href=M.mappe(q,O.modo);$("#gmaps").hidden=!q.length;tempi(g)}
+  $("#gmaps").href=M.mappe(q,pezzi(g).some(function(p){return !p.pie})?"a":"p");$("#gmaps").hidden=!q.length;tempi(g)}
 function tempi(g){var m=0,k=0,vero=true,n=0;g.righe.forEach(function(r){if(r.s){n++;m+=r.s.m;k+=r.s.k;if(!r.s.vero)vero=false}});
   $("#tempi").textContent=n?minuti(m)+" di strada in tutto, "+k.toFixed(1).replace(".",",")+" km."+(vero?" Percorso sulle strade di OpenStreetMap.":" Stima: su Google Maps vedi i tempi veri."):""}
 /* i tempi veri: le strade di OpenStreetMap (servizio FOSSGIS, al massimo una richiesta al secondo). Se non risponde resta la stima */
 var memoria={},ultima=0;
-function percorso(g){var q=punti(g);if(q.length<2)return;var k=(O.modo==="p"?"foot":"car")+q.map(function(p){return p[1]+","+p[0]}).join(";"),qui=QUALE;
-  if(memoria[k])return usa(g,memoria[k]);var att=Math.max(0,ultima+1100-Date.now());ultima=Date.now()+att;
-  setTimeout(function(){if(G[QUALE]!==g)return;var p=O.modo==="p"?"foot":"car",c=new AbortController(),t=setTimeout(function(){c.abort()},7000);
-    fetch("https://routing.openstreetmap.de/routed-"+p+"/route/v1/driving/"+q.map(function(x){return x[1]+","+x[0]}).join(";")+"?overview=full&geometries=geojson",{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);if(j.code!=="Ok")return;memoria[k]=j.routes[0];if(G[qui]===g&&QUALE===qui)usa(g,j.routes[0])}).catch(function(){})},att)}
-function usa(g,r){if(!r.legs||!g.righe.length)return;var piedi=O.modo==="p";
-  if(!g.vero){g.vero=true;M.rifai(g,O,r.legs.map(function(l){var m=Math.round(l.duration/60)+(piedi?0:l.distance>400?5:0),p=piedi;if(!p&&l.distance<1500){p=true;m=Math.round(l.distance/75)}return {m:m,k:l.distance/1000,piedi:p,vero:1}}));giorno();return}
-  if(strato&&r.geometry){strato.setLatLngs(r.geometry.coordinates.map(function(c){return [c[1],c[0]]}));strato.setStyle({dashArray:null})}tempi(g)}
+/* in auto i tratti brevi si fanno a piedi (nei centri storici l'auto gira intorno alle mura): ogni pezzo chiede la strada giusta */
+function pezzi(g){var q=punti(g),P=[];for(var i=0;i+1<q.length;i++){var pie=O.modo==="p"||M.strada(q[i],q[i+1],"a").piedi,u=P[P.length-1];if(u&&u.pie===pie)u.q.push(q[i+1]);else P.push({pie:pie,q:[q[i],q[i+1]]})}return P}
+function chiedi(p){var k=(p.pie?"foot":"car")+"/route/v1/driving/"+p.q.map(function(x){return x[1]+","+x[0]}).join(";");
+  if(memoria[k])return Promise.resolve(memoria[k]);var att=Math.max(0,ultima+1100-Date.now());ultima=Date.now()+att;
+  return new Promise(function(ok){setTimeout(ok,att)}).then(function(){var c=new AbortController(),t=setTimeout(function(){c.abort()},7000);
+    return fetch("https://routing.openstreetmap.de/routed-"+k+"?overview=full&geometries=geojson",{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);if(j.code!=="Ok")throw 0;return memoria[k]=j.routes[0]})})}
+function percorso(g){var P=pezzi(g);if(!P.length)return;if(g.linea)return traccia(g);
+  Promise.all(P.map(chiedi)).then(function(R){if(G[QUALE]!==g)return;var tr=[],linea=[];
+    R.forEach(function(r,i){r.legs.forEach(function(l){tr.push({m:Math.round(l.duration/60)+(P[i].pie?0:5),k:l.distance/1000,piedi:P[i].pie,vero:1})});linea=linea.concat(r.geometry.coordinates.map(function(c){return [c[1],c[0]]}))});
+    g.linea=linea;var y=scrollY;M.rifai(g,O,tr);giorno();scrollTo(0,y)}).catch(function(){})}
+function traccia(g){strato.setLatLngs(g.linea);strato.setStyle({dashArray:null})}
 
 fetch("comuni.json").then(function(r){return r.json()}).then(function(j){IDX=j;segna();var dv=new URLSearchParams(location.hash.slice(1)).get("dove");if(leggiLink())crea();else if(dv)prendi(dv)}).catch(function(){dici("Non riesco a scaricare l'elenco dei comuni")});
 addEventListener("hashchange",function(){if(leggiLink())crea()});
