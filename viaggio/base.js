@@ -11,7 +11,7 @@ VIAGGIO.t=t;if(EN)document.documentElement.lang="en";
 var M=VIAGGIO,$=function(s,r){return (r||document).querySelector(s)},T=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var GG=EN?["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]:["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],MM=EN?["January","February","March","April","May","June","July","August","September","October","November","December"]:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 var d0=new Date(),oggi=d0.getFullYear()+"-"+("0"+(d0.getMonth()+1)).slice(-2)+"-"+("0"+d0.getDate()).slice(-2);
-var V={EN:EN,t:t,M:M,$:$,T:T,S:{c:"",d:M.piu(oggi,1),g:"2",m:"",r:"giusto",i:[],k:"",tp:[],gd:[]},G:null,D:null,O:null,q:0,din:null,scheda:"luoghi",IDX:null,vista:null,az:{}};
+var V={EN:EN,pia:function(x){return pia(x)},t:t,M:M,$:$,T:T,S:{c:"",d:M.piu(oggi,1),g:"2",m:"",r:"giusto",i:[],k:"",tp:[],gd:[]},G:null,D:null,O:null,q:0,din:null,scheda:"luoghi",IDX:null,vista:null,az:{}};
 var S=V.S,LISTE={i:1,tp:1,gd:1},FILE={},FOTO={},TESTI={},VERE={},CHIESTI={},ultima=0,memoria={},E={via:{},tavole:{}},MEZZO=false;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function pia(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
@@ -44,7 +44,6 @@ V.genere=function(e){return t({s:"Spettacolo",m:"Mostra",v:"Visita guidata"}[e.t
 V.quando=function(e){return (/\d/.test(e.ora)&&e.tipo!=="m"?t("ore {o}",{o:e.ora}):"")+(e.dal!==e.al?(/\d/.test(e.ora)&&e.tipo!=="m"?", ":"")+t("fino al {d}",{d:(+e.al.slice(8))+" "+MM[+e.al.slice(5,7)-1]}):"")||t("quel giorno")};
 /* gli eventi del giorno, in città e certi per primi, spettacoli e mostre alternati */
 V.eventi=function(g,n){var inc=0,l=g.eventi.filter(function(x){return x.certo||++inc<3}),s=l.filter(function(x){return x.e.tipo==="s"}),m=l.filter(function(x){return x.e.tipo!=="s"}),r=[];while(r.length<n&&(s.length||m.length)){if(s.length)r.push(s.shift());if(m.length)r.push(m.shift())}return r.slice(0,n).sort(function(a,b){return b.certo-a.certo})};
-V.nelGiorno=function(id){return E.fissi&&E.fissi[V.q].indexOf(id)>=0};
 
 /* ---- il modulo: lo stesso per tutti, ogni vista lo veste ---- */
 function scelta(k,l,et){return '<fieldset><legend>'+t(et)+'</legend><div class="scelte">'+l.map(function(x){return '<button type="button" data-k="'+k+'" data-v="'+x[0]+'" aria-pressed="'+(LISTE[k]?S[k].indexOf(k==="i"?+x[0]:x[0])>=0:S[k]===x[0])+'">'+t(x[1])+"</button>"}).join("")+"</div></fieldset>"}
@@ -76,7 +75,15 @@ V.az.stampa=function(){print()};
 V.az.parti=function(v){E={via:{},tavole:{}};V.q=0;if(prendi(v))V.crea(true)};
 V.az.giorno=function(v){V.q=+v;V.din=null;ridisegna(true)};
 V.az.togli=function(id){tocca(function(){E.fissi[V.q]=E.fissi[V.q].filter(function(x){return x!==id});E.via[id]=1});V.detto(t("Tolto dal giorno"))};
-V.az.metti=function(id){var x=V.D.id[id];tocca(function(){E.fissi[V.q].push(id);delete E.via[id]});V.detto(t("{n}: aggiunto al giorno {g}",{n:x.n,g:V.q+1}))};
+/* in che giorno è (0, 1, 2; -1 = in nessuno) e lo spostamento: ogni luogo o evento sta in un giorno solo */
+V.dove=function(id){for(var i=0;i<V.G.length;i++)if(E.fissi[i]&&E.fissi[i].indexOf(id)>=0)return i;return -1};
+V.az.nel=function(v){var p=v.indexOf("|"),d=+v.slice(0,p),id=v.slice(p+1),x=V.D.id[id],era=V.dove(id);if(era===d)return V.detto(t("È già nel giorno {g}",{g:d+1}));
+  tocca(function(){E.fissi=E.fissi.map(function(l){return l.filter(function(y){return y!==id})});E.fissi[d].push(id);delete E.via[id]});V.detto(t(era<0?"{n}: messo nel giorno {g}":"{n}: spostato nel giorno {g}",{n:x.n,g:d+1}))};
+V.az.leva=function(id){V.q=Math.max(0,V.dove(id)<0?V.q:V.dove(id));V.az.togli(id)};
+/* un locale a pranzo o a cena di un giorno: v = "p0|id" */
+V.az.tavola=function(v){var k=v.slice(0,2),id=v.slice(3);tocca(function(){for(var x in E.tavole)if(E.tavole[x]===id)delete E.tavole[x];E.tavole[k]=id});V.detto(t(k[0]==="p"?"{n}: a pranzo nel giorno {g}":"{n}: a cena nel giorno {g}",{n:V.D.id[id].n,g:+k[1]+1}))};
+V.az.piugiorno=function(){if(+S.g>2)return;S.g=String(+S.g+1);V.O.giorni=+S.g;E.fissi.push(null);V.q=+S.g-1;V.din=null;E.toccato=true;ridisegna(true);V.detto(t("Aggiunto il giorno {g}: cambialo come vuoi",{g:S.g}))};
+V.az.menogiorno=function(){if(+S.g<2)return;var q=V.q;S.g=String(+S.g-1);V.O.giorni=+S.g;E.fissi.splice(q,1);var tv={};for(var k in E.tavole){var n=+k[1];if(n!==q)tv[k[0]+(n>q?n-1:n)]=E.tavole[k]}E.tavole=tv;V.q=Math.min(q,+S.g-1);V.din=null;E.toccato=true;ridisegna(true)};
 V.az.cambia=function(id){var p=M.cambia(V.D,V.O,V.G,V.q,id);if(!p)return V.detto(t("Non ci sono altri luoghi adatti qui vicino"));tocca(function(){E.via[id]=1;E.fissi[V.q]=E.fissi[V.q].map(function(x){return x===id?p.id:x})});V.detto(t("Al suo posto: {n}",{n:p.n}))};
 V.az.pranzo=function(id){tocca(function(){if(V.G[V.q].cena&&V.G[V.q].cena.id===id)delete E.tavole["c"+V.q];E.tavole["p"+V.q]=id});V.detto(t("Pranzo")+": "+V.D.id[id].n)};
 V.az.cena=function(id){tocca(function(){if(V.G[V.q].pranzo&&V.G[V.q].pranzo.id===id)delete E.tavole["p"+V.q];E.tavole["c"+V.q]=id});V.detto(t("Cena")+": "+V.D.id[id].n)};
@@ -93,8 +100,8 @@ V.crea=function(nuovo){var c=V.comune(S.c);if(!c)return;V.raggi();var base=[c[3]
   return Promise.all([Promise.all(k.map(function(p){return scarica("d",p,SC)})),Promise.all(k.map(function(p){return scarica("foto",p,SC)})),EN?Promise.all(k.map(function(p){return scarica("en",p,SC)})):[]]).then(function(a){var f={};a[2].forEach(function(x){Object.assign(TESTI,x)});k.forEach(function(p,i){f[p]=a[0][i];Object.assign(FOTO,a[1][i])});
     V.D=M.leggi(f);V.O={base:base,nome:c[0],pv:c[1],giorno:S.d,giorni:+S.g,modo:S.m||"p",ritmo:S.r,cat:S.i,mangia:+S.k,tipi:S.tp,guide:S.gd,vere:VERE};document.body.classList.remove("aspetta");V.din=null;ridisegna(true,nuovo)})
   .catch(function(e){console.error(e);document.body.classList.remove("aspetta");V.detto(t("Non riesco a scaricare i dati: controlla la rete e riprova"))})};
-function ridisegna(daCapo,nuovo){V.O.via=E.via;V.O.tavole=E.tavole;V.O.fissi=E.fissi;V.G=M.componi(V.D,V.O);if(!E.fissi)E.fissi=V.G.map(function(g){return g.righe.filter(function(r){return r.x.t!=="locale"}).map(function(r){return r.x.id}).concat(g.sera.map(function(e){return e.id}))});
-  V.din=M.dintorni(V.D,V.O,V.G,V.q,12);numera();link();V.vista(nuovo?"nuovo":daCapo?"giorno":"ritocco");var g=V.G[V.q];tavoleVere(g).then(function(ok){if(ok&&V.G[V.q]===g)percorso(g)})}
+function ridisegna(daCapo,nuovo){V.O.via=E.via;V.O.tavole=E.tavole;V.O.fissi=E.fissi;V.G=M.componi(V.D,V.O);if(!E.fissi)E.fissi=[];V.G.forEach(function(g,i){if(!E.fissi[i])E.fissi[i]=g.righe.filter(function(r){return r.x.t!=="locale"}).map(function(r){return r.x.id}).concat(g.sera.map(function(e){return e.id}))});
+  V.din=M.dintorni(V.D,V.O,V.G,V.q,48);numera();link();V.vista(nuovo?"nuovo":daCapo?"giorno":"ritocco");var g=V.G[V.q];tavoleVere(g).then(function(ok){if(ok&&V.G[V.q]===g)percorso(g)})}
 function numera(){V.G.forEach(function(g){var n=0;g.righe.forEach(function(r){r.num=++n})})}
 function link(){var h=new URLSearchParams();["c","d","g","m","r","k"].forEach(function(k){h.set(k,S[k])});if(S.i.length)h.set("i",S.i.join(""));if(S.tp.length)h.set("tp",S.tp.join("."));if(S.gd.length)h.set("gd",S.gd.join("."));
   if(E.toccato){h.set("t",E.fissi.map(function(l){return l.join("~")}).join("|"));var tv=Object.keys(E.tavole);if(tv.length)h.set("v",tv.map(function(k){return k+E.tavole[k]}).join("|"))}history.replaceState(null,"","#"+h)}
@@ -118,12 +125,6 @@ function percorso(g){var q=V.punti(g),P=[];for(var i=0;i+1<q.length;i++){var pie
     R.forEach(function(r,i){r.legs.forEach(function(x){tr.push({m:Math.round(x.duration/60)+(P[i].pie?0:5),k:x.distance/1000,piedi:P[i].pie,vero:1})});l=l.concat(r.geometry.coordinates.map(function(c){return [c[1],c[0]]}))});g.linea=l;M.rifai(g,V.O,tr);numera();V.vista("strade")}).catch(function(){})}
 V.gmaps=function(g){var q=V.punti(g),a=false;for(var i=0;i+1<q.length;i++)if(!M.strada(q[i],q[i+1],g.modo).piedi)a=true;return M.mappe(q,a?"a":"p")};
 V.tempi=function(g){var m=0,k=0,v=true;g.righe.forEach(function(r){if(r.s){m+=r.s.m;k+=r.s.k;if(!r.s.vero)v=false}});return t("{m} di strada, {k}",{m:V.minuti(m),k:V.dist(k)})+(v?"":" ("+t("stima")+")")};
-/* la mappa: icona(r) è l'html del segnaposto */
-V.mappa=function(id,g,icona,opz){var c=L.map(id,Object.assign({scrollWheelZoom:false,zoomControl:false},opz||{}));L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(c);
-  var q=V.punti(g),l=L.polyline(g.linea||q,{color:(opz&&opz.colore)||"#1f6b4f",weight:4,opacity:.85,dashArray:g.linea?null:"3 9"}).addTo(c);
-  g.righe.forEach(function(r){L.marker(r.x.q,{title:r.x.n,icon:L.divIcon({className:"segno",iconSize:null,html:icona(r)})}).addTo(c).on("click",function(){if(V.sulSegno)V.sulSegno(r)})});
-  if(q.length>1)c.fitBounds(l.getBounds(),{padding:[44,44],maxZoom:17});else c.setView(q[0]||V.O.base,15);return c};
-
 V.avvia=function(vuota){fetch("comuni.json").then(function(r){return r.json()}).then(function(j){V.IDX=j;var dv=new URLSearchParams(location.hash.slice(1)).get("dove");if(leggiLink())V.crea(true);else if(dv&&prendi(dv))V.crea(true);else vuota()}).catch(function(e){console.error(e);V.detto(t("Non riesco a scaricare l'elenco dei comuni"))})};
 window.addEventListener("hashchange",function(){if(leggiLink()){V.q=0;V.crea(true)}});
 return V})();

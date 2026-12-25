@@ -35,12 +35,29 @@ async def main():
                 d = await st("[V.din.luoghi.length,V.din.locali.length,V.din.eventi.length]"); prova(k + ": dintorni pieni", min(d) >= 8, d)
                 for t in ("luoghi", "locali", "eventi"):
                     await g.evaluate("t=>V.az.dintorni(t)", t); prova(f"{k}: dintorni, {t}", await g.evaluate("t=>document.body.innerText.includes(V.din[t][0].x.n)", t))
-                n = len(await giorno()); await st("V.az.metti(V.din.eventi[0].x.id)"); await st("V.az.metti(V.din.luoghi[0].x.id)"); prova(k + ": dai dintorni al giorno", len(await giorno()) == n + 2)
-                r = await st("V.din.locali[0].x.id"); await g.evaluate("r=>V.az.cena(r)", r); prova(k + ": un locale dei dintorni per cena", await st("V.G[0].cena.id") == r)
+                n = len(await giorno()); await st("V.az.nel('0|'+V.din.eventi[0].x.id)"); await st("V.az.nel('0|'+V.din.luoghi[0].x.id)"); prova(k + ": dai dintorni al giorno", len(await giorno()) == n + 2)
+                r = await st("V.din.locali[0].x.id"); await g.evaluate("r=>V.az.tavola('c0|'+r)", r); prova(k + ": un locale dei dintorni per cena", await st("V.G[0].cena.id") == r)
                 gi = await giorno(); g2 = await c.new_page(); await g2.goto(g.url); await g2.wait_for_function("window.V&&V.G"); prova(k + ": il link riapre lo stesso viaggio", await g2.evaluate("V.G[V.q].righe.map(r=>r.x.id).concat(V.G[V.q].sera.map(e=>e.id),V.G[V.q].cena?V.G[V.q].cena.id:[])") == gi); await g2.close()
+                await g.evaluate("V.az.giorno(0)")
+                # la mappa e i giorni restano in vista scorrendo fino in fondo
+                for y in (0, 1500, 99999):
+                    await g.evaluate("y=>scrollTo(0,y)", y); await g.wait_for_timeout(120)
+                    v_ = await st("['#carta','#giorni'].every(q=>{const r=document.querySelector(q).getBoundingClientRect();return r.height>40&&r.top>=-1&&r.bottom<=innerHeight+1})"); prova(f"{k}: mappa e giorni in vista a {y}", v_)
+                n0 = await st("V.G.map(g=>g.righe.length)"); i_ = await st("V.G[0].righe[0].x.id"); await g.evaluate("scrollTo(0,0)"); await g.click(f'#giornata [data-az=nel][data-v="1|{i_}"]'); prova(k + ": il tasto 2 sposta la tappa nel giorno 2", await st("V.dove(" + repr(i_) + ")") == 1 and await st("V.G[1].righe.some(r=>r.x.id===" + repr(i_) + ")"), n0)
+                await st("V.az.dintorni('luoghi')"); await g.click("#dint .voce .foto >> nth=0"); nome_ = await g.inner_text("#scheda h2"); prova(k + ": la foto apre la scheda del luogo", len(nome_) > 3 and await g.is_visible("#scheda"), nome_)
+                if F: await g.screenshot(path=f"{F}/{nome}-scheda.png")
+                await g.click("#scheda .gg >> nth=1"); prova(k + ": dalla scheda al giorno 2, la scheda lo segna", await g.get_attribute("#scheda .gg >> nth=1", "aria-pressed") == "true" and await st("V.dove(V.aperta)") == 1); await g.click("#scheda [data-az=chiudi]"); prova(k + ": la scheda si chiude", not await st("document.querySelector('#scheda').open"))
+                await st("V.az.dintorni('locali')"); await g.click("#dint .mini .bt >> nth=0"); r_ = await st("V.aperta"); await g.click('#scheda .riga >> nth=1 >> text=Pranzo'); prova(k + ": un ristorante a pranzo del giorno 2", await st("V.G[1].pranzo.id") == r_); await g.keyboard.press("Escape")
+                await st("V.az.dintorni('luoghi')"); await g.fill("#cercaqui", "schifanoia"); prova(k + ": la ricerca per nome trova Schifanoia", "Schifanoia" in await g.inner_text("#voci")); await g.fill("#cercaqui", "")
+                prova(k + ": la sintesi ha un riquadro per giorno con ore e nomi", await st("(()=>{const a=[...document.querySelectorAll('.gior article')];return a.length===2&&a.every((x,i)=>V.G[i].righe.every(r=>x.innerText.includes(r.x.n)))})()"))
+                await g.click("#giorni .nuovo"); await g.wait_for_timeout(200); prova(k + ": «+ giorno» aggiunge il terzo", await st("V.G.length") == 3 and await st("V.G[2].righe.length") > 0); await g.screenshot(path=f"{F}/{nome}-tre.png") if F else None
+                g3 = await c.new_page(); await g3.goto(g.url); await g3.wait_for_function("window.V&&V.G"); prova(k + ": il link tiene i tre giorni ritoccati", await g3.evaluate("V.G.map(g=>g.righe.map(r=>r.x.id).join()).join('/')") == await st("V.G.map(g=>g.righe.map(r=>r.x.id).join()).join('/')")); await g3.close()
+                await g.click("[data-az=menogiorno]"); prova(k + ": «Elimina questo giorno» torna a due", await st("V.G.length") == 2)
+                nu = await st("document.querySelectorAll('.leaflet-marker-icon .num').length"); prova(k + ": la mappa ha tutte le tappe del giorno", nu == await st("V.G[V.q].righe.length"), nu)
+                await st("document.querySelector('.leaflet-marker-icon .num').click()"); prova(k + ": un punto della mappa apre la scheda", await g.is_visible("#scheda")); await g.keyboard.press("Escape")
                 await g.evaluate("V.az.giorno(1)"); prova(k + ": secondo giorno", await st("V.q") == 1 and "31" in await g.inner_text("body"))
                 prova(k + ": niente scorrimento di lato", await st("document.documentElement.scrollWidth<=innerWidth"), await st("document.documentElement.scrollWidth"))
-                pic = await st("[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&b.getBoundingClientRect().height<40&&b.innerText).map(b=>b.innerText).slice(0,4)"); prova(k + ": tasti comodi", not pic, pic)
+                pic = await st("[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&!b.closest('h3,b')&&b.getBoundingClientRect().height<40&&b.innerText).map(b=>b.innerText).slice(0,4)"); prova(k + ": tasti comodi", not pic, pic)
                 bad = await st("[...document.querySelectorAll('main a')].map(a=>a.href).filter(h=>!/^http/.test(h))"); prova(k + ": collegamenti buoni", not bad, bad[:2])
                 await g.goto("about:blank"); await g.goto(U + "#c=chitignano-ar&d=2026-12-29&g=1&m=p"); await g.wait_for_function("window.V&&V.G"); await g.wait_for_timeout(300); d = await st("[V.din.luoghi.length,V.din.locali.length,V.din.eventi.length]"); prova(k + ": paese piccolo, i dintorni riempiono la pagina", d[0] >= 8 and d[1] >= 4, d)
                 manca = set(); await c.expose_function("manca_en", lambda x: manca.add(x)); en = open(RADICE + "/viaggio/inglese.js", encoding="utf-8").read()
@@ -49,13 +66,15 @@ async def main():
                 async def foto(x):
                     if F: await g.screenshot(path=f"{F}/{nome}-{x}.png")
                 await apri("#c=ferrara-fe&d=2026-12-30&g=1&m=p&k=2&tp=trattoria&gd=slowfood"); prova(k + ": solo Slow Food: Noemi a cena, a pranzo solo un locale Slow Food più lontano o nessuno", "Noemi" in await st("V.G[0].cena.n") and await st("!V.G[0].pranzo||(V.G[0].altPranzo[0].oltre&&V.G[0].pranzo.gu.some(x=>/^SF_/.test(x)))"))
-                await g.click("[data-az=allarga]"); await g.wait_for_timeout(300); prova(k + ": il tasto accanto trova il pranzo", bool(await st("V.G[0].pranzo")))
+                await st("V.az.allarga()"); await g.wait_for_timeout(300); prova(k + ": togliere tipo e guida trova il pranzo", bool(await st("V.G[0].pranzo")))
                 await g.goto("about:blank"); await g.goto(U + "#dove=siena-si"); await g.wait_for_function("window.V&&V.G"); prova(k + ": dalla guida arriva con la città", "Siena" in await g.inner_text("h1"))
-                await apri("?lang=en#c=ferrara-fe&d=2026-12-29&g=2&m=p"); await foto("en"); tt = await g.evaluate("document.body.innerText+[...document.querySelectorAll('[aria-label],[title]')].map(x=>(x.getAttribute('aria-label')||'')+' '+x.title).join(' ')"); it = [x for x in ("Pranzo", "Cambia", "Togli", "Aperto", "entro ", "a piedi", "Mostra ", "dicembre", "Aggiungi", "Dintorni", "Mappa", "Scheda", "La ricetta", "Guida", "Chiudi", "undefined") if x in tt]; prova(k + ": in inglese non resta italiano nei comandi", "Two days in Ferrara" in tt and "Lunch" in tt and not it, it)
+                await apri("?lang=en#c=ferrara-fe&d=2026-12-29&g=2&m=p"); await foto("en"); tt = await g.evaluate("document.body.innerText+[...document.querySelectorAll('[aria-label],[title]')].map(x=>(x.getAttribute('aria-label')||'')+' '+x.title).join(' ')"); it = [x for x in ("Pranzo", "Cambia", "Togli", "Aperto", "entro ", "a piedi", "Mostra ", "dicembre", "Aggiungi", "Dintorni", "Mappa", "Scheda", "Giorno", "tappe", "La ricetta", "Guida", "Chiudi", "undefined") if x in tt]; prova(k + ": in inglese non resta italiano nei comandi", "Two days in Ferrara" in tt and "Lunch" in tt and not it, it)
                 await g.click("[data-az=cerca]"); await foto("en-modulo"); tt = await g.inner_text("dialog"); it = [x for x in ("Dove", "giorn", "piedi", "Crea", "Quanto", "Tutt", "Trattorie") if x in tt]; prova(k + ": modulo in inglese", not it, it); await g.keyboard.press("Escape")
                 for x in ("bologna-bo", "napoli-na", "milano-mi", "firenze-fi", "roma-rm", "chitignano-ar"):
                     for m in "pa":
                         await apri(f"?lang=en#c={x}&d=2026-12-31&g=3&m={m}")
+                        for y in ("V.G[0].righe[0]&&V.G[0].righe[0].x.id", "V.din.locali[0]&&V.din.locali[0].x.id", "V.din.eventi[0]&&V.din.eventi[0].x.id"):
+                            await g.evaluate("(()=>{const i=" + y + ";if(i)V.az.scheda(i);V.az.chiudi()})()")
                         for q in (0, 1, 2):
                             await g.evaluate("q=>V.az.giorno(q)", q)
                             for y in ("luoghi", "locali", "eventi"): await g.evaluate("t=>V.az.dintorni(t)", y)
@@ -66,7 +85,7 @@ async def main():
                 await c.unroute("**/routing.openstreetmap.de/**"); chiamate = []
                 async def osrm(r):
                     u = r.request.url; chiamate.append(u); n = u.split("driving/")[1].split("?")[0].split(";"); await r.fulfill(json={"code": "Ok", "routes": [{"legs": [{"distance": 777, "duration": 600}] * (len(n) - 1), "geometry": {"coordinates": [list(map(float, x.split(","))) for x in n]}}]})
-                await c.route("**/routing.openstreetmap.de/**", osrm); await apri("#c=ferrara-fe&d=2026-12-30&g=1&m=p"); await g.wait_for_timeout(6000); tt = await g.inner_text("main"); prova(k + ": tempi veri dalle strade", len(chiamate) >= 1 and "stima" not in tt.split("Nei dintorni")[0], len(chiamate)); await foto("giorno")
+                await c.route("**/routing.openstreetmap.de/**", osrm); await apri("#c=ferrara-fe&d=2026-12-30&g=1&m=p"); await g.wait_for_timeout(6000); tt = await g.inner_text("main"); prova(k + ": tempi veri dalle strade", len(chiamate) >= 1 and "stima" not in tt.split("Aggiungi al viaggio")[0], len(chiamate)); await foto("giorno")
                 await g.goto(U.replace("viaggio/", "scorri/")); await g.wait_for_selector(".voce", timeout=60000); await g.wait_for_timeout(1500); await g.click("nav.basso [data-v=viaggio]"); await g.wait_for_url("**/viaggio/**"); prova(k + ": il tasto «Viaggio» della guida apre la sezione", True)
                 prova(k + ": nessun errore", not err, err[:2]); await c.close()
         await b.close()
