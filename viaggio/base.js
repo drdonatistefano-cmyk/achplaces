@@ -82,7 +82,7 @@ V.az.nel=function(v){var p=v.indexOf("|"),d=+v.slice(0,p),id=v.slice(p+1),x=V.D.
 V.az.leva=function(id){V.q=Math.max(0,V.dove(id)<0?V.q:V.dove(id));V.az.togli(id)};
 /* un locale a pranzo o a cena di un giorno: v = "p0|id" */
 V.az.tavola=function(v){var k=v.slice(0,2),id=v.slice(3);tocca(function(){for(var x in E.tavole)if(E.tavole[x]===id)delete E.tavole[x];E.tavole[k]=id});V.detto(t(k[0]==="p"?"{n}: a pranzo nel giorno {g}":"{n}: a cena nel giorno {g}",{n:V.D.id[id].n,g:+k[1]+1}))};
-V.az.piugiorno=function(){if(+S.g>2)return;S.g=String(+S.g+1);V.O.giorni=+S.g;E.fissi.push(null);V.q=+S.g-1;V.din=null;E.toccato=true;ridisegna(true);V.detto(t("Aggiunto il giorno {g}: cambialo come vuoi",{g:S.g}))};
+V.az.piugiorno=function(){if(+S.g>2)return;S.g=String(+S.g+1);V.O.giorni=+S.g;E.fissi.push(null);V.q=+S.g-1;V.din=null;E.toccato=true;ridisegna(true);V.az.giorno(V.q);V.detto(t("Aggiunto il giorno {g}: cambialo come vuoi",{g:S.g}))};
 V.az.menogiorno=function(){if(+S.g<2)return;var q=V.q;S.g=String(+S.g-1);V.O.giorni=+S.g;E.fissi.splice(q,1);var tv={};for(var k in E.tavole){var n=+k[1];if(n!==q)tv[k[0]+(n>q?n-1:n)]=E.tavole[k]}E.tavole=tv;V.q=Math.min(q,+S.g-1);V.din=null;E.toccato=true;ridisegna(true)};
 V.az.cambia=function(id){var p=M.cambia(V.D,V.O,V.G,V.q,id);if(!p)return V.detto(t("Non ci sono altri luoghi adatti qui vicino"));tocca(function(){E.via[id]=1;E.fissi[V.q]=E.fissi[V.q].map(function(x){return x===id?p.id:x})});V.detto(t("Al suo posto: {n}",{n:p.n}))};
 V.az.pranzo=function(id){tocca(function(){if(V.G[V.q].cena&&V.G[V.q].cena.id===id)delete E.tavole["c"+V.q];E.tavole["p"+V.q]=id});V.detto(t("Pranzo")+": "+V.D.id[id].n)};

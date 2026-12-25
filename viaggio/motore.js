@@ -190,7 +190,7 @@ function dintorni(D,o,G,i,quanti){quanti=quanti||12;var nel={},g=G[i],R=15;
       var v={x:x,k:s.k,m:s.m,piedi:s.piedi,oltre:d>R};(d>R?b:a).push([d>R?-d:voto(x,d),v])});
     function f(l){return l.sort(function(p,q){return q[0]-p[0]}).map(function(p){return p[1]})}
     a=f(a);return a.slice(0,quanti).concat(a.length<quanti?f(b).slice(0,quanti-a.length):[])}
-  return {luoghi:giro(D.l.filter(function(p){return p.foto&&!chiuso(p,g.giorno)&&(!o.cat||!o.cat.length||o.cat.indexOf(p.cat)>=0)}),function(p){return valore(p,o,g.giorno)}),
+  return {luoghi:giro(D.l.filter(function(p){return p.foto&&!chiuso(p,g.giorno)&&(!o.cat||!o.cat.length||o.cat.indexOf(p.cat)>=0)}),function(p,d){return valore(p,o,g.giorno)-(o.modo==="p"?d*7:0)}),
     locali:giro(D.r.filter(function(r){return piace(r,o)&&!chiuso(r,g.giorno)}),function(r,d){return r.s-d}),
     eventi:giro(D.e.filter(function(e){return giorniEvento(e,g.giorno)}),function(e,d){return (giorniEvento(e,g.giorno)===2?20:0)+(e.tipo==="s"?6:e.tipo==="m"?4:0)-d*.6})}}
 

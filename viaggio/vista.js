@@ -77,7 +77,7 @@ var vg=V.az.giorno;V.az.giorno=function(v){vg(v);var y=$("#giornata");if(y)y.scr
 V.vista=function(perche){pill();if(perche==="dintorni"){$("#dint").innerHTML=dintorni();return}
   if(fg.open)fg.close();var y=scrollY,g=V.G[V.q],O=V.O,n=V.G.reduce(function(a,h){return a+h.righe.filter(function(r){return r.x.t==="luogo"}).length},0);
   if(!$("#carta")||perche==="nuovo"){guscio();CERCA="";QUANTI=12}
-  $("#giorni").innerHTML=V.G.map(function(x,i){return '<button role="tab" data-az="giorno" data-v="'+i+'" aria-selected="'+(i===V.q)+'" style="--c:'+COL[i]+'"><b>'+t("Giorno {n}",{n:i+1})+"</b><small>"+V.data(x.giorno,1)+", "+tappe(x)+"</small></button>"}).join("")+(V.G.length<3?'<button class="nuovo" data-az="piugiorno" aria-label="'+t("Aggiungi un giorno")+'"><b>+</b><small>'+t("giorno")+"</small></button>":"");
+  $("#giorni").innerHTML=V.G.map(function(x,i){return '<button role="tab" data-az="giorno" data-v="'+i+'" aria-selected="'+(i===V.q)+'" style="--c:'+COL[i]+'"><b>'+t("Giorno {n}",{n:i+1})+"</b><small>"+V.data(x.giorno,1)+"</small><small>"+tappe(x)+"</small></button>"}).join("")+(V.G.length<3?'<button class="nuovo" data-az="piugiorno" aria-label="'+t("Aggiungi un giorno")+'"><b>+</b><small>'+t("giorno")+"</small></button>":"");
   $("#barra").innerHTML="<span>"+V.tempi(g)+"</span>"+(g.righe.length?'<a href="'+V.gmaps(g)+'" target="_blank" rel="noopener">'+t("Apri in Google Maps")+"</a>":"");
   var h="",ev=V.eventi(g,10);g.righe.forEach(function(r,i){h+=r.x.t==="locale"?pasto("pranzo",g,r.a,r.s):tappa(r,g);if(g.pausa===i)h+=pasto("pranzo",g,r.b,null)});
   g.sera.forEach(function(x){h+=tappa({x:x,a:M.minutiOra(x.ora)||1260,num:"s"},g)});h+=pasto("cena",g,g.cenaAlle,null);
