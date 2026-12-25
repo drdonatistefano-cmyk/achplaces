@@ -30,8 +30,8 @@ function festa(g){var s=g.slice(5),F={"01-01":"Capodanno","01-06":"Epifania","04
 function leggi(file){var D={l:[],r:[],p:[],e:[],ev:{}};
   Object.keys(file).forEach(function(pv){var f=file[pv];D.ev[pv]=f.ev||"";
     f.l.forEach(function(x){D.l.push({t:"luogo",id:x[0],n:x[1],c:x[2],pv:pv,q:[x[3],x[4]],vero:x[5],cat:x[6],sub:x[7],min:x[8],rk:x[9],unesco:!!(x[10]&1),gratis:!!(x[10]&2),avviso:!!(x[10]&4),coperto:!!(x[10]&8),foto:x[11],perche:x[12],nota:x[13],orari:x[14],prezzo:x[15]})});
-    f.r.forEach(function(x){D.r.push({t:"locale",id:"r:"+x[0]+"@"+x[1],n:x[0],c:x[1],pv:pv,q:[x[2],x[3]],s:x[4],cu:x[5],pz:x[6],fam:x[7],pag:x[8]})});
-    f.p.forEach(function(x){D.p.push({n:x[0],c:x[1],pv:pv,pag:x[2],portata:x[3],ric:x[4],curato:x[5]})});
+    f.r.forEach(function(x){D.r.push({t:"locale",id:"r:"+x[0]+"@"+x[1],n:x[0],c:x[1],pv:pv,q:[x[2],x[3]],s:x[4],cu:x[5],pz:x[6],gu:x[7],pag:x[8],st:x[9]||"",art:x[10]||0})});
+    f.p.forEach(function(x){D.p.push({n:x[0],c:x[1],pv:pv,pag:x[2],portata:x[3],ric:x[4],curato:x[5],desc:x[6]||"",vino:x[7]||""})});
     f.e.forEach(function(x,i){D.e.push({t:"evento",id:"e:"+pv+":"+x[4]+":"+x[1],tipo:x[0],n:x[1],luogo:x[2],c:x[3],pv:pv,dal:x[4],al:x[5],ora:x[6],link:x[7],q:x[8]?[x[8],x[9]]:null,date:x[10]||null})})});
   D.id={};D.l.concat(D.r,D.e).forEach(function(x){D.id[x.id]=x});
   Object.keys(file).forEach(function(pv){var o=file[pv].o||{};for(var k in o)if(D.id[k])D.id[k].ore=o[k]});return D}
@@ -92,10 +92,19 @@ function scegli(cand,o,giorno,gia){var R=RITMO[o.ritmo]||RITMO.giusto,l=(gia||[]
   return l}
 function ordinaVeloce(l,o){var r=[],resta=l.slice(),q=o.modo==="a"?o.base:(l[0]||{}).q;while(resta.length){var k=0,m=1e9;resta.forEach(function(p,i){var d=km(q,p.q);if(d<m){m=d;k=i}});r.push(resta[k]);q=resta[k].q;resta.splice(k,1)}return r}
 
-/* ---- dove mangiare: i locali segnalati dalle guide, vicini a dove ci si trova ---- */
-function tavole(D,q,o,usati,sera,poi,giorno){var max=o.modo==="p"?1.6:15;
-  return D.r.map(function(r){var d=km(q,r.q);var g=poi?(d+km(r.q,poi)-km(q,poi)):d;return [r.s-(o.modo==="p"?g*18:Math.min(g,2)*12+Math.max(0,g-2)*3)-(r.pz?(sera?6:14):0)+(/territorio|Pesce|Emilian|Toscan|Roman|region/i.test(r.cu)?6:0),r,d]}).filter(function(x){var r=x[1],ap=aperto(r,giorno);if(ap&&!ap.some(function(f){return sera?f[1]>1200:f[0]<840}))return false;return x[2]<=max&&!(usati&&usati[x[1].id])&&!(o.via&&o.via[x[1].id])}).sort(function(a,b){return b[0]-a[0]}).map(function(x){return x[1]})}
-function piatto(D,com,pv,o,usati){var l=D.p.filter(function(p){return p.pv===pv&&/Primo|Secondo|Piatto unico/.test(p.portata)&&!usati[p.pag]}).map(function(p){return [(p.c===com?6:p.c===o.nome?4:0)+(p.curato?3:0)+(p.ric.length?2:0),p]}).sort(function(a,b){return b[0]-a[0]});
+/* ---- dove mangiare: i locali segnalati dalle guide entro la distanza scelta, misurata sulla strada (qui la stima, la pagina la
+   corregge con le strade vere), del tipo e delle guide che chi legge ha scelto. Ogni voce: {r locale, k km, m minuti, piedi} ---- */
+var GUIDE={michelin:/^MICH_/,slowfood:/^SF_/,gambero:/^GR_/,espresso:/^ESP/,top50:/^(TOP50|W50)/,golosario:/^GOL_/,altre:/^(IDG|FAL|ERT|TCI)/};
+var TIPI={trattoria:function(r){return !r.pz&&/trattoria|Locanda|Rifugio/.test(r.st)},ristorante:function(r){return !r.pz&&(r.st==="Ristorante"||r.st==="Sul mare"||(!r.st&&!/Giapp|Cin|Etn/.test(r.cu)))},alta:function(r){return r.st==="Alta cucina"||r.gu.some(function(g){return /^MICH_[123]$/.test(g)})},pizzeria:function(r){return !!r.pz},pesce:function(r){return r.cu==="Pesce"||r.st==="Sul mare"},mondo:function(r){return /Giapp|Cin|Etn/.test(r.cu)}};
+var DOVE={p:[.5,1,2],a:[2,10,25]};
+function piace(r,o){var T=o.tipi||[],U=o.guide||[];
+  return (!T.length||T.some(function(k){return TIPI[k](r)}))&&(!U.length||U.some(function(k){return r.gu.some(function(g){return GUIDE[k].test(g)})}))}
+function voto(x,o,sera){var r=x.r;return r.s-(x.piedi?x.m*1.6:12+x.m*.9)-(x.giro||0)*(o.modo==="p"?6:1)-(r.pz&&(o.tipi||[]).indexOf("pizzeria")<0?(sera?6:14):0)+(/territorio|Pesce/.test(r.cu)?6:0)}
+function tavole(D,q,o,usati,sera,poi,giorno){var max=o.mangia||DOVE[o.modo][1];
+  return D.r.filter(function(r){return !(usati&&usati[r.id])&&!(o.via&&o.via[r.id])&&piace(r,o)&&km(q,r.q)<=max}).map(function(r){var s=o.vere&&o.vere[q+">"+r.id]||strada(q,r.q,o.modo);
+      return {r:r,k:s.k,m:s.m,piedi:s.piedi,vero:s.vero,giro:poi?Math.max(0,km(r.q,poi)-km(q,poi)):0}}).filter(function(x){if(x.k>max)return false;
+      var ap=aperto(x.r,giorno);return !ap||ap.some(function(f){return sera?f[1]>1200:f[0]<840&&f[1]>750})}).sort(function(a,b){return voto(b,o,sera)-voto(a,o,sera)})}
+function piatto(D,com,pv,o,usati,sera){var l=D.p.filter(function(p){return p.pv===pv&&/Primo|Secondo|Piatto unico/.test(p.portata)&&!usati[p.pag]}).map(function(p){return [(p.c===com?6:p.c===o.nome?4:0)+(p.curato?3:0)+(p.ric.length?2:0)+(p.desc?2:0)+(/Secondo/.test(p.portata)===!!sera?1.5:0),p]}).sort(function(a,b){return b[0]-a[0]});
   return l.length?l[0][1]:null}
 
 /* ---- gli eventi di quel giorno ---- */
@@ -117,29 +126,35 @@ function componi(D,o){var usati={},G=[],piatti={},cene={};var cand=adatti(D,o);
     var sera=ev.filter(function(e){return e.tipo==="s"||!e.q});
     G.push(giornata(D,l,o,g,cene,piatti,sera,i))}
   return G}
-function avvisa(righe,g,sole){righe.forEach(function(r){var p=r.x;r.avvisi=[];if(p.t!=="luogo")return;
-    if(p.nota)r.avvisi.push(p.nota);else if(p.avviso)r.avvisi.push("Visita con limiti: guarda la scheda.");
-    if(p.cat===3&&r.b>sole)r.avvisi.push("A quest'ora fa buio: il sole tramonta alle "+hhmm(sole)+".");
-    if(!p.ore&&p.cat===2&&r.a>=720&&r.a<915)r.avvisi.push("Molte chiese chiudono tra le 12 e le 15:30.");
-    var ap=aperto(p,g);if(ap){r.ap=ap;var f=ap.filter(function(f){return r.a>=f[0]&&r.a<f[1]})[0];if(!ap.length)r.avvisi.push("Quel giorno è chiuso: cambia tappa o giorno.");else if(!f)r.avvisi.push("A quest'ora è chiuso.");else if(r.b>f[1]+10)r.avvisi.push("Chiude alle "+hhmm(f[1])+": hai "+(f[1]-r.a)+" minuti.")}
-    else if(p.coperto&&r.a>=985&&!r.avvisi.length)r.avvisi.push("Spesso l'ultimo ingresso è un'ora prima della chiusura: controlla l'orario.");
-    if(!p.vero)r.avvisi.push("Il punto preciso manca: sulla carta è il centro di "+p.c+".")});}
+/* le frasi per chi legge: la pagina inglese cambia M.t */
+function frase(s,p){return s.replace(/\{(\w+)\}/g,function(_,k){return p[k]})}
+function dici(s,p){return M.t(s,p||{})}
+function avvisa(righe,g,sole){righe.forEach(function(r){var p=r.x;r.avvisi=[];if(p.t!=="luogo")return;var A=r.avvisi;
+    if(p.nota)A.push(p.nota);else if(p.avviso)A.push(dici("Visita con limiti: guarda la scheda."));
+    if(p.cat===3&&r.b>sole)A.push(dici("A quest'ora fa buio: il sole tramonta alle {o}.",{o:hhmm(sole)}));
+    if(!p.ore&&p.cat===2&&r.a>=720&&r.a<915)A.push(dici("Molte chiese chiudono tra le 12 e le 15:30."));
+    var ap=aperto(p,g);
+    if(ap){r.ap=ap;var f=ap.filter(function(f){return r.a>=f[0]&&r.a<f[1]})[0];
+      if(!ap.length)r.chiuso=dici("Quel giorno è chiuso: cambia tappa o giorno.");else if(!f)r.chiuso=dici("A quest'ora è chiuso.");else if(r.b>f[1]+10)A.push(dici("Chiude alle {o}: hai {m} minuti.",{o:hhmm(f[1]),m:f[1]-r.a}));
+      if(r.chiuso)A.push(r.chiuso)}
+    else if(p.coperto&&r.a>=985&&!A.length)A.push(dici("Spesso l'ultimo ingresso è un'ora prima della chiusura: controlla l'orario."));
+    if(!p.vero)A.push(dici("Il punto preciso manca: sulla carta è il centro di {c}.",{c:p.c}))})}
 function giornata(D,l,o,g,cene,piatti,sera,i){
   /* il pranzo entra dopo la tappa che finisce più vicino alle 13 */
   var prova=orologio(l,o,g),dove=-1,scarto=1e9;prova.righe.forEach(function(r,k){var d=Math.abs(r.b-775)+(k===l.length-1&&l.length>2?35:0);if(d<scarto){scarto=d;dove=k}});
   var seq=l.slice(),alt=[],pr=null;
   if(l.length){if(prova.righe[0]&&prova.righe[0].b>870&&l.length>1)dove=0;var q=l[dove].q;alt=tavole(D,q,o,cene,false,l[dove+1]&&l[dove+1].q,g);
-    var scelta=(o.tavole||{})["p"+i];pr=(scelta&&D.id[scelta])||alt[0]||null;if(pr){cene[pr.id]=1;seq.splice(dove+1,0,pr)}}
+    var scelta=(o.tavole||{})["p"+i];pr=(scelta&&D.id[scelta])||(alt[0]&&alt[0].r)||null;if(pr){cene[pr.id]=1;seq.splice(dove+1,0,pr)}}
   var T=orologio(seq,o,g),fineQ=l.length?l[l.length-1].q:o.base;
   if(!pr&&l.length){T=orologio(seq.slice(0,dove+1),o,g);var resto=seq.slice(dove+1);        // nessun locale segnalato: la pausa resta
     var tutto=orologio(seq,o,g);T=tutto;T.righe.forEach(function(r,k){if(k>dove){r.a+=PRANZO;r.b+=PRANZO}});if(resto.length)T.fine+=PRANZO;T.pausa=dove}
-  var qc=o.modo==="a"?o.base:fineQ,altC=tavole(D,qc,o,cene,true,null,g),sc=(o.tavole||{})["c"+i],ce=(sc&&D.id[sc])||altC[0]||null;if(ce)cene[ce.id]=1;
-  var pc=pr?pr.c:(l[dove]||{}).c||o.nome,ppv=pr?pr.pv:(l[dove]||{}).pv||o.pv,pi=piatto(D,pc,ppv,o,piatti)||null;if(pi)piatti[pi.pag]=1;
+  var qc=o.modo==="a"?o.base:fineQ,altC=tavole(D,qc,o,cene,true,null,g),sc=(o.tavole||{})["c"+i],ce=(sc&&D.id[sc])||(altC[0]&&altC[0].r)||null;if(ce)cene[ce.id]=1;
+  var pc=pr?pr.c:(l[dove]||{}).c||o.nome,ppv=pr?pr.pv:(l[dove]||{}).pv||o.pv,pi=piatto(D,pc,ppv,o,piatti)||null;if(pi)piatti[pi.pag]=1;var pi2=piatto(D,ce?ce.c:o.nome,ce?ce.pv:o.pv,o,piatti,true);if(pi2)piatti[pi2.pag]=1;
   var sole=tramonto(g,o.base),av=[],f=festa(g);
-  if(f)av.push(f+": molti luoghi e ristoranti hanno orari diversi o sono chiusi. Controlla prima di partire.");
-  if(settimana(g)===1&&l.some(function(p){return p.cat===1&&p.t==="luogo"&&!p.ore}))av.push("È lunedì: tanti musei sono chiusi. Controlla gli orari delle tappe segnate.");
+  if(f)av.push(dici("{f}: molti luoghi e ristoranti hanno orari diversi o sono chiusi. Controlla prima di partire.",{f:dici(f)}));
+  if(settimana(g)===1&&l.some(function(p){return p.cat===1&&p.t==="luogo"&&!p.ore}))av.push(dici("È lunedì: tanti musei sono chiusi. Controlla gli orari delle tappe senza «Aperto»."));
   avvisa(T.righe,g,sole);
-  return {giorno:g,righe:T.righe,fine:T.fine,viaggio:T.viaggio,pausa:pr?null:(l.length?dove:null),pranzo:pr,altPranzo:alt,cena:ce,altCena:altC,cenaAlle:Math.max(1170,Math.min(1200,Math.ceil((T.fine+30)/15)*15)),piatto:pi,sera:sera||[],avvisi:av,eventi:eventiDi(D,o,g),sole:sole}}
+  return {giorno:g,righe:T.righe,fine:T.fine,viaggio:T.viaggio,pausa:pr?null:(l.length?dove:null),pranzo:pr,altPranzo:alt,cena:ce,altCena:altC,cenaAlle:Math.max(1170,Math.min(1200,Math.ceil((T.fine+30)/15)*15)),piatto:pi,piattoCena:pi2,daPranzo:l.length?l[dove]:null,daCena:o.modo==="a"||!l.length?null:l[l.length-1],qPranzo:l.length?l[dove].q:null,qCena:qc,sera:sera||[],avvisi:av,eventi:eventiDi(D,o,g),sole:sole}}
 function hhmm(m){m=Math.round(m);return ("0"+(m/60|0)%24).slice(-2)+":"+("0"+m%60).slice(-2)}
 
 /* ---- la tappa che prende il posto di un'altra ---- */
@@ -155,6 +170,6 @@ function mappe(punti,modo){if(!punti.length)return "";var f=function(q){return q
 /* gli orari rifatti con la strada vera (tratti), stesse tappe nello stesso ordine */
 function rifai(G,o,tratti){var T=orologio(G.righe.map(function(r){return r.x}),o,G.giorno,tratti);T.righe.forEach(function(r,k){if(G.pausa!==null&&k>G.pausa){r.a+=PRANZO;r.b+=PRANZO}});avvisa(T.righe,G.giorno,G.sole);G.righe=T.righe;G.fine=T.fine}
 
-var M={rifai:rifai,aperto:aperto,chiuso:chiuso,km:km,cinque:cinque,strada:strada,tramonto:tramonto,piu:piu,settimana:settimana,festa:festa,pasqua:pasqua,leggi:leggi,componi:componi,orologio:orologio,ordina:ordina,cambia:cambia,mappe:mappe,hhmm:hhmm,RAGGIO:RAGGIO,RITMO:RITMO,PRANZO:PRANZO,giorniEvento:giorniEvento,minutiOra:minutiOra};
+var M={GUIDE:GUIDE,TIPI:TIPI,DOVE:DOVE,piace:piace,t:frase,frase:frase,rifai:rifai,aperto:aperto,chiuso:chiuso,km:km,cinque:cinque,strada:strada,tramonto:tramonto,piu:piu,settimana:settimana,festa:festa,pasqua:pasqua,leggi:leggi,componi:componi,orologio:orologio,ordina:ordina,cambia:cambia,mappe:mappe,hhmm:hhmm,RAGGIO:RAGGIO,RITMO:RITMO,PRANZO:PRANZO,giorniEvento:giorniEvento,minutiOra:minutiOra};
 if(typeof module!=="undefined")module.exports=M;else fuori.VIAGGIO=M;
 })(typeof window!=="undefined"?window:this);

@@ -8,7 +8,9 @@ Nessun dato di Google: i punti dei luoghi sono scorri/coord.json, quelli dei loc
 uso: python3 sorgenti/viaggio/dati.py --dinners LOCALI.json --cartella-dinners achdinners.com --events eventi-bologna \
      --dishes RICETTE.json --cartella-dishes achdishes [--solo FE,BO] [--oggi 2026-12-25]
 LOCALI.json: l'elenco L della pagina scorri di Dinners (come scripts/esporta_punti_dinners.py); RICETTE.json: i dati di d/dati.js."""
-import datetime, json, os, re, sys, unicodedata, collections
+import datetime, json, os, re, subprocess, sys, unicodedata, collections
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "traduci"))
+from estrai import en_k      # l'impronta dei testi già tradotti della guida
 QUI = os.path.dirname(os.path.abspath(__file__)); RADICE = os.path.dirname(os.path.dirname(QUI))
 A = dict(zip(sys.argv[1::2], sys.argv[2::2]))
 OGGI = A.get("--oggi") or datetime.date.today().isoformat()
@@ -31,6 +33,13 @@ def minuti(t):
     if ore: return int(float((ore.group(2) or ore.group(1)).replace(",", ".")) * 60)
     m = re.search(r"(\d+)(?:\s*-\s*(\d+))?\s*min", t or "")
     return int(m.group(2) or m.group(1)) if m else 60
+
+
+def elenco(cartella, sotto):
+    """I nomi dentro una cartella di un'altra guida, anche se la copia è leggera (git ls-tree)."""
+    f = os.path.join(cartella, sotto)
+    r = subprocess.run(["git", "-C", cartella, "ls-tree", "--name-only", "HEAD", sotto + "/"], capture_output=True, text=True)
+    return {x.rsplit("/", 1)[-1] for x in r.stdout.split("\n") if x} or set(os.listdir(f))
 
 
 def corto(s, n=170):
@@ -76,7 +85,7 @@ def main():
     # rk: posto di ogni luogo nell'ordine della guida (1 = il più noto); prima i luoghi di Bologna, poi gli altri in fila
     BO = len(D["rk"]) - sum(D["k"]["n"])
     comuni, prov, nomi = [], collections.defaultdict(lambda: {"l": [], "r": [], "p": [], "e": []}), {}
-    pos = 0
+    pos = 0; en, inglesi = {}, {}
     for c in G["comuni"]:
         bologna = c["slug"] == "bologna-bo"; pv = c.get("prov") or c["slug"][-2:].upper(); dove = COORD.get(c["slug"], {}); n = 0
         nomi[pv] = c.get("provName") or ("Bologna" if pv == "BO" else pv)
@@ -91,24 +100,29 @@ def main():
             if os.path.exists(os.path.join(RADICE, "g", p["id"] + ".webp")): foto = 2
             elif os.path.exists(os.path.join(RADICE, "f", p["id"] + ".webp")): foto = 1
             n += 1
+            tr = en.get(pv)
+            if tr is None:
+                nome_en = G["M"].get("en", {}).get("det", {}).get(pv); tr = en[pv] = json.load(open(os.path.join(RADICE, nome_en), encoding="utf-8")) if nome_en else {}
+            ita, nota = p.get("why") or p.get("desc") or "", p.get("statusNote") or ""
+            inglesi.setdefault(pv, {})[p["id"]] = [corto(tr.get(en_k(ita), "")), corto(tr.get(en_k(nota), "") if nota else "", 200)]
             prov[pv]["l"].append([p["id"], p["name"], c["name"], round(q[0], 5), round(q[1], 5), vero, G["CAT"].index(p["cat"]), p["sub"],
                                   minuti(p.get("duration") or p["tempo"]), rk, (1 if p["unesco"] else 0) | (2 if p["gratis"] else 0) | (4 if p["stato"] == "warn" else 0) | (8 if p["coperto"] else 0),
                                   foto, corto(p.get("why") or p.get("desc")), corto(p.get("statusNote") or "", 200), p.get("hoursUrl") or p.get("official") or "", (p.get("price") or "")[:80]])
         if n: comuni.append([c["name"], pv, c["slug"], round(c["lat"], 4), round(c["lng"], 4), n])
     # Dinners: solo i locali segnalati dalle guide gastronomiche
-    cd = os.path.join(A["--cartella-dinners"], "locale")
+    cd = elenco(A["--cartella-dinners"], "locale"); ric = elenco(A["--cartella-dishes"], "r")
     for x in json.load(open(A["--dinners"], encoding="utf-8")):
         if not x.get("s") or not x.get("la"): continue
-        s = slug(x["n"]) + "-" + slug(x["c"]); s = s if os.path.isdir(os.path.join(cd, s)) else slug(x["n"])
+        s = slug(x["n"]) + "-" + slug(x["c"]); s = s if s in cd else slug(x["n"])
         prov[x["p"]]["r"].append([x["n"], x["c"], round(x["la"], 5), round(x["lo"], 5), x["s"], x.get("cu") or "", 1 if x.get("pz") else 0,
-                                  (x.get("fam") or [])[:3], s if os.path.isdir(os.path.join(cd, s)) else ""])
+                                  x.get("g2") or [], s if s in cd else "", x.get("st") or "", (x.get("ns") or 0) + (x.get("nb") or 0)])
     # Dishes: i piatti legati a un comune o alla provincia, con la pagina della ricetta
     for x in json.load(open(A["--dishes"], encoding="utf-8")):
         if not x.get("prov") or x.get("amb") not in ("comune", "zona", "provincia") or x.get("portata") not in PORTATE: continue
         s = x["id"] or slug(x["nome"])
-        if not os.path.exists(os.path.join(A["--cartella-dishes"], "r", s + ".html")): continue
+        if s + ".html" not in ric: continue
         for pv in (x["prov"] if isinstance(x["prov"], list) else [x["prov"]]):
-            prov[pv]["p"].append([x["nome"], x.get("com") or "", s, x["portata"], [r for r in (x.get("ric") or []) if isinstance(r, str)][:2], 1 if x["id"] else 0])
+            prov[pv]["p"].append([x["nome"], x.get("com") or "", s, x["portata"], [r for r in (x.get("ric") or []) if isinstance(r, str)][:2], 1 if x["id"] else 0, corto(x.get("desc"), 190), corto(x.get("vino"), 60)])
     # Events: una cartella per provincia
     cart = A["--events"]; citta = {}
     for nome in os.listdir(cart):
@@ -123,12 +137,14 @@ def main():
     for v in prov.values():
         v["o"] = {k: ORARI[k] for k in [x[0] for x in v["l"]] + [f"r:{x[0]}@{x[1]}" for x in v["r"]] if k in ORARI}; trovati += len(v["o"])
     if trovati != len(ORARI): raise SystemExit(f"orari.json: {len(ORARI) - trovati} nomi non trovati")
-    out = os.path.join(RADICE, "viaggio"); os.makedirs(os.path.join(out, "d"), exist_ok=True); peso = 0
+    out = os.path.join(RADICE, "viaggio"); os.makedirs(os.path.join(out, "d"), exist_ok=True); os.makedirs(os.path.join(out, "en"), exist_ok=True); peso = 0
     comuni = [c for c in comuni if not SOLO or c[1] in SOLO]
     json.dump({"agg": OGGI, "fino": FINO, "province": nomi, "comuni": comuni}, open(os.path.join(out, "comuni.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for pv, v in sorted(prov.items()):
         if SOLO and pv not in SOLO: continue
         f = os.path.join(out, "d", pv + ".json"); json.dump(v, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); peso += os.path.getsize(f)
+        json.dump(inglesi.get(pv, {}), open(os.path.join(out, "en", pv + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    con = sum(1 for v in inglesi.values() for x in v.values() if x[0]); print(f"testi inglesi: {con} su {sum(len(v) for v in inglesi.values())}")
     tot = {k: sum(len(v[k]) for v in prov.values()) for k in "lrpe"}
     print(f"comuni {len(comuni)}, province {len(prov)}, luoghi {tot['l']}, locali {tot['r']}, piatti {tot['p']}, eventi {tot['e']}; {peso/1e6:.1f} MB")
 

@@ -20,7 +20,7 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:p
 [hidden]{display:none!important}
 header{position:sticky;top:0;z-index:900;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:9px}
 header a{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 19px var(--serif);color:var(--terra-ink)}header svg{width:34px;height:34px;flex:none}
-header .azioni{margin-left:auto;display:flex;gap:6px}
+header .azioni{margin-left:auto}header .azioni a{font:700 14px var(--sans);min-height:38px}
 main{max-width:1180px;margin:0 auto;padding:18px 14px}
 h1{font:700 28px/1.15 var(--serif);text-wrap:balance}
 .sotto{color:var(--mute);margin:6px 0 18px;max-width:62ch}
@@ -58,9 +58,24 @@ ol.tappe{list-style:none}
 .sk .att{font-size:13.5px;background:#fdf3d7;border-radius:9px;padding:6px 9px;margin-top:8px}
 .fila{display:flex;flex-wrap:wrap;gap:2px 15px;margin-top:5px}.fila a,.fila button{font-size:14px;font-weight:650;min-height:38px;display:inline-flex;align-items:center;color:var(--terra-ink);text-decoration:underline;text-underline-offset:3px}.fila button.via{color:var(--mute)}
 .sk>.fila{grid-column:1/-1;margin:0;padding:2px 13px;border-top:1px solid var(--line);justify-content:space-between}
-.cibo{background:var(--oro-soft);border-color:#e9d8ab}.cibo .fila a,.cibo .fila button{color:var(--oro)}
-.cibo .che{color:var(--oro);font-weight:750;font-size:13.5px}
-.piatto{border-top:1px solid #e9d8ab;margin-top:7px;padding-top:8px;font-size:14.5px}.piatto a{color:var(--rosso);font-weight:700}
+.lieve{font-weight:500;color:var(--mute)}
+.mangiare{border:1px solid #e6d3a0;background:#fdf7e8;border-radius:14px;padding:6px 14px 14px;display:grid;gap:14px;min-width:0}.mangiare legend{font:700 19px var(--serif);color:var(--oro);padding:0 6px}
+.mangiare .scelte button[aria-pressed=true]{background:var(--oro);border-color:var(--oro)}
+.tavola,.piatto{border-radius:16px;overflow:hidden;border:1px solid #e3cf98;background:#fffaf0}.piatto{border-color:#e9c3b7;background:#fff8f5;margin-top:8px}
+.fascia{display:flex;align-items:center;gap:8px;padding:8px 13px;background:var(--oro);color:#fff;font-size:14.5px}.piatto .fascia{background:var(--rosso)}.fascia svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.fascia span{margin-left:auto;font-size:13px;text-align:right}
+.corpo{padding:12px 13px 8px}.corpo h3{font:700 20px/1.2 var(--serif);overflow-wrap:anywhere}.corpo .riga{font-size:14px;color:var(--mute);margin-top:4px}.corpo p{font-size:15px;margin-top:6px}.corpo .nota{font-size:13px;color:var(--mute);margin-bottom:6px}
+.tavola .fila a,.tavola .fila button{color:var(--oro)}.piatto .fila a{color:var(--rosso)}
+.premi{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pr{font-size:13px;font-weight:750;line-height:1.25;padding:5px 10px;border-radius:8px;color:#fff;background:#4d5a52}
+.pr.mi{background:#a61e30}.pr.sf{background:#8a4b12}.pr.gr{background:#b0302a}.pr.es{background:#2b2b2b}.pr.ro{background:#fbe3db;color:#8c321f}
+.altri{border-top:1px solid #ecdcb2}.altri summary{padding:12px 13px;font-weight:700;color:var(--oro);cursor:pointer;min-height:44px}
+.altri button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 13px;border-top:1px solid #f0e4c4}.altri button:hover{background:#fbf1d8}.altri button>span{flex:1;min-width:0}.altri b{font:700 16.5px var(--serif)}.altri small{display:block;font-size:13.5px;color:var(--mute)}.altri .pr{font-size:12px;padding:3px 8px}.altri .premi{margin-top:5px}
+.altri em{font-style:normal;font-weight:700;font-size:14px;color:#fff;background:var(--oro);border-radius:999px;padding:8px 14px}
+.citta{background:var(--blu);color:#fff;border-radius:16px;padding:14px 0 14px 14px;margin-bottom:16px}.citta h2{font:700 21px var(--serif)}.citta>p{font-size:14.5px;color:#dfe9f1;margin-bottom:10px;padding-right:14px}.citta>p::first-letter{text-transform:uppercase}
+.pasto{min-width:0}.nastro{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:0 14px 4px 0;scroll-snap-type:x proximity}.nastro .sk{flex:0 0 min(270px,78%);scroll-snap-align:start;border:0;background:#fff;color:var(--ink)}
+.nastro h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media (min-width:900px){.pasto{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;align-items:start}.piatto{margin-top:0}}
+.ev h3{text-decoration:underline;text-decoration-color:#8fb0cb;text-decoration-thickness:2px;text-underline-offset:4px}
+.citta.vuota{background:var(--blu-soft);color:var(--ink);padding-right:14px}.citta.vuota>p{color:var(--mute);margin:3px 0 0}
 .ev{background:var(--blu-soft);border-color:#cbdae6}.ev .che{color:var(--blu);font-weight:750;font-size:13.5px}.ev .fila a,.ev .fila button{color:var(--blu)}
 .zona{margin-top:22px}.zona h2{font:700 21px var(--serif);margin-bottom:3px}.zona>p{color:var(--mute);font-size:14.5px;margin-bottom:10px}
 .lista{display:grid;gap:9px}
@@ -72,7 +87,7 @@ nav.basso a.on{color:var(--terra)}nav.basso a.on span{background:var(--terra-sof
 .detto{position:fixed;left:50%;bottom:calc(var(--basso) + 18px);transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14.5px;z-index:1100;max-width:92vw}
 @media (min-width:900px){
  h1{font-size:36px}main{padding:28px 24px}
- .modulo{grid-template-columns:repeat(6,1fr);padding:22px}.modulo .c3{grid-column:span 3}.modulo .c2{grid-column:span 2}.modulo .c6{grid-column:span 6}
+ .modulo{grid-template-columns:repeat(6,1fr);padding:22px}.modulo .c3{grid-column:span 3}.modulo .c2{grid-column:span 2}.modulo .c6{grid-column:span 6}.mangiare{padding:8px 20px 18px}
  .due{grid-template-columns:minmax(0,1fr) 440px;gap:26px;align-items:start}.due .destra{order:2;position:sticky;top:70px}.carta{height:min(560px,62vh)}
  .sk{grid-template-columns:140px minmax(0,1fr)}.sk>img{width:140px}.sk>.fila{justify-content:flex-start}.lista{grid-template-columns:1fr 1fr}
 }
@@ -80,29 +95,35 @@ nav.basso a.on{color:var(--terra)}nav.basso a.on span{background:var(--terra-sof
 </style>
 </head>
 <body>
-<header><a href="../scorri/"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86z"/><circle cx="50" cy="40" r="9"/></g></svg>Ach's Places</a></header>
+<header><a href="../scorri/"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86z"/><circle cx="50" cy="40" r="9"/></g></svg>Ach's Places</a><div class="azioni"><a class="btn" id="lingua" href="?lang=en">EN</a></div></header>
 <main>
  <section id="scelta">
-  <h1>Organizza il viaggio</h1>
-  <p class="sotto">Scegli dove e quando: la guida mette in fila i luoghi da vedere, il pranzo, la cena, il piatto del posto e gli eventi di quei giorni.</p>
+  <h1 data-t>Organizza il viaggio</h1>
+  <p class="sotto" data-t>Scegli dove e quando: la guida mette in fila i luoghi da vedere, il pranzo, la cena, il piatto del posto e gli eventi di quei giorni.</p>
   <form class="modulo" id="modulo" autocomplete="off">
-   <div class="campo dove c3"><label for="citta">Dove</label><input id="citta" type="text" placeholder="Scrivi una città o un paese" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><div class="sugg" id="sugg" role="listbox" hidden></div>
-    <div class="rapidi">Prova con <button type="button" data-c="ferrara-fe">Ferrara</button><button type="button" data-c="siena-si">Siena</button><button type="button" data-c="lecce-le">Lecce</button> o <button type="button" id="vicino">vicino a me</button></div></div>
-   <div class="campo c3"><label for="data">Da che giorno</label><input id="data" type="date"></div>
-   <div class="campo c2"><span class="et" id="e1">Quanti giorni</span><div class="scelte" data-k="g" role="group" aria-labelledby="e1"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></div>
-   <div class="campo c2"><span class="et" id="e2">Come ti muovi</span><div class="scelte" data-k="m" role="group" aria-labelledby="e2"><button type="button" data-v="p">A piedi</button><button type="button" data-v="a">In auto</button></div></div>
-   <div class="campo c2"><span class="et" id="e3">Ritmo</span><div class="scelte" data-k="r" role="group" aria-labelledby="e3"><button type="button" data-v="calmo">Calmo</button><button type="button" data-v="giusto">Giusto</button><button type="button" data-v="pieno">Pieno</button></div></div>
-   <div class="campo c6"><span class="et" id="e4">Che cosa ti piace <span style="font-weight:500;color:var(--mute)">(se non tocchi nulla, un po' di tutto)</span></span><div class="scelte" data-k="i" role="group" aria-labelledby="e4"><button type="button" data-v="0">Monumenti</button><button type="button" data-v="1">Musei</button><button type="button" data-v="2">Chiese</button><button type="button" data-v="3">Natura</button><button type="button" data-v="4">Tradizioni</button></div></div>
-   <div class="campo c6"><button class="vai" id="crea" disabled>Crea il viaggio</button></div>
+   <div class="campo dove c3"><label for="citta" data-t>Dove</label><input id="citta" type="text" placeholder="Scrivi una città o un paese" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><div class="sugg" id="sugg" role="listbox" hidden></div>
+    <div class="rapidi"><span data-t>Prova con</span> <button type="button" data-c="ferrara-fe">Ferrara</button><button type="button" data-c="siena-si">Siena</button><button type="button" data-c="lecce-le">Lecce</button> <span data-t>o</span> <button type="button" id="vicino" data-t>vicino a me</button></div></div>
+   <div class="campo c3"><label for="data" data-t>Da che giorno</label><input id="data" type="date"></div>
+   <div class="campo c2"><span class="et" id="e1" data-t>Quanti giorni</span><div class="scelte" data-k="g" role="group" aria-labelledby="e1"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></div>
+   <div class="campo c2"><span class="et" id="e2" data-t>Come ti muovi</span><div class="scelte" data-k="m" role="group" aria-labelledby="e2"><button type="button" data-v="p" data-t>A piedi</button><button type="button" data-v="a" data-t>In auto</button></div></div>
+   <div class="campo c2"><span class="et" id="e3" data-t>Ritmo</span><div class="scelte" data-k="r" role="group" aria-labelledby="e3"><button type="button" data-v="calmo" data-t>Calmo</button><button type="button" data-v="giusto" data-t>Giusto</button><button type="button" data-v="pieno" data-t>Pieno</button></div></div>
+   <div class="campo c6"><span class="et" id="e4"><span data-t>Che cosa ti piace</span> <span data-t style="font-weight:500;color:var(--mute)">(se non tocchi nulla, un po' di tutto)</span></span><div class="scelte" data-k="i" role="group" aria-labelledby="e4"><button type="button" data-v="0" data-t>Monumenti</button><button type="button" data-v="1" data-t>Musei</button><button type="button" data-v="2" data-t>Chiese</button><button type="button" data-v="3" data-t>Natura</button><button type="button" data-v="4" data-t>Tradizioni</button></div></div>
+   <fieldset class="mangiare c6"><legend data-t>Dove mangiare</legend>
+    <div class="campo"><span class="et" id="e5" data-t>Quanto lontano, sulla strada</span><div class="scelte" data-k="k" id="raggio" role="group" aria-labelledby="e5"></div></div>
+    <div class="campo"><span class="et" id="e6"><span data-t>Che tipo di locale</span> <span class="lieve" data-t>(se non tocchi nulla, tutti)</span></span><div class="scelte" data-k="tp" role="group" aria-labelledby="e6"><button type="button" data-v="trattoria" data-t>Trattoria e osteria</button><button type="button" data-v="ristorante" data-t>Ristorante</button><button type="button" data-v="alta" data-t>Alta cucina</button><button type="button" data-v="pizzeria" data-t>Pizzeria</button><button type="button" data-v="pesce" data-t>Pesce</button><button type="button" data-v="mondo" data-t>Cucina dal mondo</button></div></div>
+    <div class="campo"><span class="et" id="e7"><span data-t>Quale guida lo deve segnalare</span> <span class="lieve" data-t>(se non tocchi nulla, tutte)</span></span><div class="scelte" data-k="gd" role="group" aria-labelledby="e7"><button type="button" data-v="michelin">Michelin</button><button type="button" data-v="slowfood">Slow Food</button><button type="button" data-v="gambero">Gambero Rosso</button><button type="button" data-v="espresso">L'Espresso</button><button type="button" data-v="top50">50 Top</button><button type="button" data-v="golosario">Golosario</button><button type="button" data-v="altre" data-t>Altre guide</button></div></div>
+   </fieldset>
+   <div class="campo c6"><button class="vai" id="crea" disabled data-t>Crea il viaggio</button></div>
   </form>
  </section>
  <section id="viaggio" hidden></section>
 </main>
 <nav class="basso" aria-label="Sezioni">
- <a href="../scorri/"><span><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="10" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="6" rx="2.2"/><rect x="3.5" y="15.5" width="7.5" height="5" rx="2.2"/><rect x="13" y="11.5" width="7.5" height="9" rx="2.2"/></svg></span>Guida</a>
- <a href="./" class="on" aria-current="page"><span><svg viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H16a3.3 3.3 0 0 0 0-6.6H8a3.3 3.3 0 0 1 0-6.4h7.5"/></svg></span>Viaggio</a>
+ <a href="../scorri/"><span><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="10" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="6" rx="2.2"/><rect x="3.5" y="15.5" width="7.5" height="5" rx="2.2"/><rect x="13" y="11.5" width="7.5" height="9" rx="2.2"/></svg></span><b data-t>Guida</b></a>
+ <a href="./" class="on" aria-current="page"><span><svg viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H16a3.3 3.3 0 0 0 0-6.6H8a3.3 3.3 0 0 1 0-6.4h7.5"/></svg></span><b data-t>Viaggio</b></a>
 </nav>
 <div class="detto" id="detto" role="status" hidden></div>
+<script src="inglese.js"></script>
 <script src="motore.js"></script>
 <script src="../lib/mappa/leaflet.js"></script>
 <script src="pagina.js"></script>
