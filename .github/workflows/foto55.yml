@@ -1,0 +1,18 @@
+name: "Foto da rifare: candidate (solo ramo)"
+on:
+  push:
+    branches: [claude/places-foto-55]
+    paths: ['sorgenti/foto/r68/*.py']
+permissions: { contents: write }
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/foto/r68\nsorgenti/viaggio", fetch-depth: 1 }
+      - run: pip install -q requests && python3 -u sorgenti/foto/r68/cerca.py
+      - if: always()
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git add sorgenti/foto/r68 && git commit -qm "Foto da rifare: candidate" && git push -q origin HEAD:claude/places-foto-55
