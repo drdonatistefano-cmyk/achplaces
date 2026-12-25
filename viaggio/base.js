@@ -1,0 +1,129 @@
+/* Organizza il viaggio: dati, modulo, tasti, strade (25/12/2026; aspetto «Casa» scelto da Stefano: «ok 1 e completa bene»).
+   Il calcolo è in motore.js, il disegno in vista.js, le frasi inglesi in inglese.js. I tasti hanno data-az="nome" data-v="valore".
+   Gli altri prototipi (tavola, sfoglia) sono nel ramo claude/places-viaggio-prototipi. */
+var V=(function(){
+"use strict";
+/* lingua: la stessa scelta della guida (?lang=, scelta salvata, lingua del telefono) */
+var EN=(function(){var q=/[?&]lang=(it|en)\b/.exec(location.search),l=q&&q[1];try{if(l)localStorage.setItem("lang",l);else l=localStorage.getItem("lang")}catch(e){}
+  if(l!=="it"&&l!=="en"){if(navigator.webdriver||/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))return false;return !(navigator.languages||[navigator.language||"it"]).some(function(x){return /^it\b/i.test(x)})}return l==="en"})();
+function t(x,p){return VIAGGIO.frase(EN&&INGLESE[x]||x,p||{})}
+VIAGGIO.t=t;if(EN)document.documentElement.lang="en";
+var M=VIAGGIO,$=function(s,r){return (r||document).querySelector(s)},T=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var GG=EN?["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]:["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],MM=EN?["January","February","March","April","May","June","July","August","September","October","November","December"]:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+var d0=new Date(),oggi=d0.getFullYear()+"-"+("0"+(d0.getMonth()+1)).slice(-2)+"-"+("0"+d0.getDate()).slice(-2);
+var V={EN:EN,t:t,M:M,$:$,T:T,S:{c:"",d:M.piu(oggi,1),g:"2",m:"",r:"giusto",i:[],k:"",tp:[],gd:[]},G:null,D:null,O:null,q:0,din:null,scheda:"luoghi",IDX:null,vista:null,az:{}};
+var S=V.S,LISTE={i:1,tp:1,gd:1},FILE={},FOTO={},TESTI={},VERE={},CHIESTI={},ultima=0,memoria={},E={via:{},tavole:{}},MEZZO=false;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pia(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+V.esc=esc;V.web=function(u){return /^https?:\/\//.test(u||"")?esc(u):""};
+V.data=function(g,breve){return (breve?GG[M.settimana(g)].slice(0,3):GG[M.settimana(g)])+" "+(+g.slice(8))+" "+(breve?MM[+g.slice(5,7)-1].slice(0,3):MM[+g.slice(5,7)-1])};
+V.minuti=function(m){return m<60?m+" min":(m/60|0)+" h"+(m%60?" "+m%60:"")};
+V.dist=function(k){return k<.95?Math.max(50,Math.round(k*20)*50)+" m":(k<10&&k%1?V.num(k):Math.round(k))+" km"};
+V.num=function(k){return EN?k.toFixed(1):k.toFixed(1).replace(".",",")};
+V.strada=function(s){return s.m<1?t("lì accanto"):t(s.piedi?"{m} a piedi":"{m} in auto",{m:V.minuti(s.m)})+", "+V.dist(s.k)};
+V.testo=function(p){return EN&&TESTI[p.id]&&TESTI[p.id][0]||p.perche};V.nota=function(p){return EN&&TESTI[p.id]&&TESTI[p.id][1]||p.nota};
+V.comune=function(s){return V.IDX&&V.IDX.comuni.find(function(c){return c[2]===s})};
+V.detto=function(t){var e=$("#detto")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"detto"}));e.setAttribute("role","status");e.textContent=t;e.hidden=false;clearTimeout(V.detto.t);V.detto.t=setTimeout(function(){e.hidden=true},3000)};
+
+/* ---- foto: la copia da 500 px di Commons (come Scorri), se non arriva la miniatura della guida ---- */
+V.foto=function(p){var f=FOTO[p.id],mini=p.foto?"../f/"+encodeURIComponent(p.foto===3?p.id.split("--")[1]:p.id)+".webp":"";
+  if(!p.foto)return null;return {mini:mini,grande:f?(f[0]?"https://upload.wikimedia.org/wikipedia/commons/thumb/"+f[0]:"../g/"+encodeURIComponent(p.id)+".webp"):mini,credito:f?f[1]:"",pagina:f?f[2]:""}};
+V.img=function(p,cl,pigra){var f=V.foto(p);return f?'<img class="'+(cl||"")+'" src="'+esc(f.grande)+'" data-mini="'+esc(f.mini)+'" alt=""'+(pigra===false?"":' loading="lazy"')+' referrerpolicy="no-referrer-when-downgrade">':""};
+V.credito=function(p){var f=V.foto(p);return f&&f.credito?'<a class="cred" href="'+V.web(f.pagina)+'" target="_blank" rel="noopener">'+t("Foto")+": "+esc(f.credito)+"</a>":""};
+document.addEventListener("error",function(e){var i=e.target;if(i.tagName==="IMG"&&i.dataset.mini&&i.src.indexOf(i.dataset.mini.slice(6))<0){i.src=i.dataset.mini}},true);
+
+/* ---- premi delle guide ---- */
+V.PREMI=[["MICH_3","★★★ Michelin","mi"],["MICH_2","★★ Michelin","mi"],["MICH_1","★ Michelin","mi"],["MICH_BIB","Bib Gourmand","mi"],["SF_CH","Chiocciola Slow Food","sf"],["GR_3F","Tre Forchette","gr"],["GR_3G","Tre Gamberi","gr"],["GR_3S","Tre Spicchi","gr"],["GR_3B","Tre Bottiglie","gr"],["ESP_5","5 cappelli L'Espresso","es"],["ESP_4","4 cappelli L'Espresso","es"],["ESP_3","3 cappelli L'Espresso","es"],["W50","World's 50 Best","al"],["TOP50PIZZA","50 Top Pizza","al"],["TOP50TR","50 Top Trattorie","al"],["TOP50GR","50 Top Italy","al"],["TCI_3","Tre Medaglie Touring","al"],["FAL","Falstaff","al"],["GOL_CR","Corona del Golosario","al"],["GR_2F","Due Forchette","gr"],["GR_2G","Due Gamberi","gr"],["GR_2S","Due Spicchi","gr"],["GR_1F","Una Forchetta","gr"],["GR_1G","Un Gambero","gr"],["GR_1S","Uno Spicchio","gr"],["GR_1B","Una Bottiglia","gr"],["GR_PIZZA_ANNO","Pizza dell'anno","gr"],["SF_SEG","Osterie d'Italia","sf"],["IDG","Identità Golose","al"],["ERT","Emilia-Romagna a Tavola","al"],["ESP","L'Espresso","es"],["GOL_R","Il Golosario","al"],["MICH_SEL","Guida Michelin","mi"],["GR_PREMIO","Premio Gambero Rosso","gr"],["GR_GUIDA","Guida Gambero Rosso","gr"]];
+V.premi=function(r,n){var l=V.PREMI.filter(function(p){return r.gu.indexOf(p[0])>=0});if(!l.length)return r.art?'<span class="pr al">'+t("Citato dalla stampa")+"</span>":"";return l.slice(0,n||9).map(function(p){return '<span class="pr '+p[2]+'">'+esc(t(p[1]+(p[2]==="gr"&&!/Gambero Rosso/.test(p[1])?" Gambero Rosso":"")))+"</span>"}).join("")};
+V.tipo=function(r){return [r.st&&r.st!=="Sul mare"?t(r.st):"",r.cu&&!(r.cu==="Pizzeria"&&r.st)?(EN?t(r.cu):r.cu.toLowerCase()):""].filter(Boolean).join(", ").replace(/^./,function(c){return c.toUpperCase()})||t("Ristorante")};
+V.pagDin=function(r){return "https://achdinners.com/"+(r.pag?"locale/"+r.pag+"/":"provincia/"+r.pv.toLowerCase()+"/")};
+V.pagDis=function(p){return "https://achdishes.com/r/"+encodeURIComponent(p.pag)+".html"};
+V.pagLuogo=function(p){return "../scorri/#luogo-"+encodeURIComponent(p.id)};
+V.ore=function(o){return o&&o.length?o.map(function(f){return M.hhmm(f[0])+"-"+M.hhmm(f[1])}).join(" "+t("e")+" "):""};
+V.genere=function(e){return t({s:"Spettacolo",m:"Mostra",v:"Visita guidata"}[e.tipo])};
+V.quando=function(e){return (/\d/.test(e.ora)&&e.tipo!=="m"?t("ore {o}",{o:e.ora}):"")+(e.dal!==e.al?(/\d/.test(e.ora)&&e.tipo!=="m"?", ":"")+t("fino al {d}",{d:(+e.al.slice(8))+" "+MM[+e.al.slice(5,7)-1]}):"")||t("quel giorno")};
+/* gli eventi del giorno, in città e certi per primi, spettacoli e mostre alternati */
+V.eventi=function(g,n){var inc=0,l=g.eventi.filter(function(x){return x.certo||++inc<3}),s=l.filter(function(x){return x.e.tipo==="s"}),m=l.filter(function(x){return x.e.tipo!=="s"}),r=[];while(r.length<n&&(s.length||m.length)){if(s.length)r.push(s.shift());if(m.length)r.push(m.shift())}return r.slice(0,n).sort(function(a,b){return b.certo-a.certo})};
+V.nelGiorno=function(id){return E.fissi&&E.fissi[V.q].indexOf(id)>=0};
+
+/* ---- il modulo: lo stesso per tutti, ogni vista lo veste ---- */
+function scelta(k,l,et){return '<fieldset><legend>'+t(et)+'</legend><div class="scelte">'+l.map(function(x){return '<button type="button" data-k="'+k+'" data-v="'+x[0]+'" aria-pressed="'+(LISTE[k]?S[k].indexOf(k==="i"?+x[0]:x[0])>=0:S[k]===x[0])+'">'+t(x[1])+"</button>"}).join("")+"</div></fieldset>"}
+V.TIPI=[["trattoria","Trattorie"],["ristorante","Ristoranti"],["alta","Alta cucina"],["pizzeria","Pizzerie"],["pesce","Pesce"],["mondo","Dal mondo"]];
+V.GUIDE=[["michelin","Michelin"],["slowfood","Slow Food"],["gambero","Gambero Rosso"],["espresso","L'Espresso"],["top50","50 Top"],["golosario","Golosario"],["altre","Altre"]];
+V.raggi=function(){var l=M.DOVE[S.m||"p"].map(String);if(l.indexOf(S.k)<0)S.k=l[1];return l.map(function(v){return [v,V.dist(+v)]})};
+V.modulo=function(){var c=V.comune(S.c);return '<form id="modulo" autocomplete="off"><div class="dove"><label for="citta">'+t("Dove")+'</label><input id="citta" type="text" role="combobox" aria-expanded="false" aria-controls="sugg" placeholder="'+t("Una città o un paese")+'" value="'+(c?esc(c[0]+" ("+c[1]+")"):"")+'"><div id="sugg" role="listbox" hidden></div><button type="button" class="vicino" data-az="vicino">'+t("Parti da vicino a me")+'</button></div>'+
+  '<div class="giorno"><label for="data">'+t("Da che giorno")+'</label><input id="data" type="date" min="'+oggi+'" value="'+S.d+'"></div>'+scelta("g",[["1","1 giorno"],["2","2 giorni"],["3","3 giorni"]],"Quanto")+scelta("m",[["p","A piedi"],["a","In auto"]],"Come ti muovi")+scelta("r",[["calmo","Calmo"],["giusto","Giusto"],["pieno","Pieno"]],"Ritmo")+scelta("i",[["0","Monumenti"],["1","Musei"],["2","Chiese"],["3","Natura"],["4","Tradizioni"]],"Che cosa ti piace")+scelta("k",V.raggi(),"Quanto lontano per mangiare")+scelta("tp",V.TIPI,"Che locale")+scelta("gd",V.GUIDE,"Segnalato da")+'<button class="vai" type="submit"'+(S.c?"":" disabled")+">"+t("Crea il viaggio")+"</button></form>"};
+V.riassunto=function(){var c=V.comune(S.c);return c?[c[0],V.data(S.d,1)+(S.g==="1"?"":", "+t("{n} giorni",{n:S.g})),t(S.m==="a"?"in auto":"a piedi")]:[t("Dove andiamo?"),t("Quando"),t("Come")]};
+function prendi(slug){var c=V.comune(slug);if(!c)return false;S.c=slug;if(!MEZZO)S.m=c[5]>=8?"p":"a";return true}
+document.addEventListener("input",function(ev){if(ev.target.id!=="citta")return;S.c="";var q=pia(ev.target.value),e=$("#sugg");$("#modulo .vai").disabled=true;if(q.length<2||!V.IDX){e.hidden=true;return}
+  var l=V.IDX.comuni.map(function(c){var n=pia(c[0]),p=n.indexOf(q);return p<0||(p>0&&n[p-1]!==" ")?null:[(p?1e4:0)+(n===q?-1e4:0)-c[5],c]}).filter(Boolean).sort(function(a,b){return a[0]-b[0]}).slice(0,5);
+  e.innerHTML=l.length?l.map(function(x){return '<button type="button" role="option" data-az="comune" data-v="'+x[1][2]+'"><span>'+esc(x[1][0])+" ("+x[1][1]+")</span><small>"+x[1][5]+" "+t(x[1][5]===1?"luogo":"luoghi")+"</small></button>"}).join(""):'<button type="button" disabled>'+t("Nessun comune con questo nome")+"</button>";e.hidden=false;ev.target.setAttribute("aria-expanded","true")});
+document.addEventListener("keydown",function(e){if(e.target.id==="citta"&&e.key==="Enter"){var b=$("#sugg [data-v]");if(b&&!$("#sugg").hidden){e.preventDefault();b.click()}}});
+document.addEventListener("change",function(e){if(e.target.id==="data"&&e.target.value)S.d=e.target.value});
+document.addEventListener("submit",function(e){if(e.target.id!=="modulo")return;e.preventDefault();if(!S.c)return;E={via:{},tavole:{}};V.q=0;V.crea(true)});
+function rifaiModulo(){var f=$("#modulo");if(f){var y=f.parentNode.scrollTop;f.outerHTML=V.modulo();$("#modulo").parentNode.scrollTop=y}}
+document.addEventListener("click",function(ev){var b=ev.target.closest("[data-k]");
+  if(b){var k=b.dataset.k,v=b.dataset.v;if(LISTE[k]){v=k==="i"?+v:v;var p=S[k].indexOf(v);if(p<0)S[k].push(v);else S[k].splice(p,1)}else{S[k]=v;if(k==="m")MEZZO=true}
+    if(b.closest("#modulo"))return rifaiModulo();O.aggiorna();return}
+  b=ev.target.closest("[data-az]");if(b&&V.az[b.dataset.az]){ev.preventDefault();V.az[b.dataset.az](b.dataset.v,b)}});
+var O={aggiorna:function(){if(!V.O)return;V.O.mangia=+S.k;V.O.tipi=S.tp;V.O.guide=S.gd;ridisegna()}};
+
+/* ---- i tasti comuni ---- */
+function tocca(f){f();E.toccato=true;ridisegna()}
+V.az.comune=function(v){prendi(v);rifaiModulo()};
+V.az.vicino=function(){if(!navigator.geolocation)return V.detto(t("Il telefono non dà la posizione"));navigator.geolocation.getCurrentPosition(function(p){var q=[p.coords.latitude,p.coords.longitude],m=null,b=1e9;V.IDX.comuni.forEach(function(c){var d=M.km(q,[c[3],c[4]])-Math.min(c[5],20)*.15;if(d<b){b=d;m=c}});if(m){prendi(m[2]);rifaiModulo()}},function(){V.detto(t("Non riesco a leggere la posizione: scrivi il nome del posto"))})};
+V.az.stampa=function(){print()};
+V.az.parti=function(v){E={via:{},tavole:{}};V.q=0;if(prendi(v))V.crea(true)};
+V.az.giorno=function(v){V.q=+v;V.din=null;ridisegna(true)};
+V.az.togli=function(id){tocca(function(){E.fissi[V.q]=E.fissi[V.q].filter(function(x){return x!==id});E.via[id]=1});V.detto(t("Tolto dal giorno"))};
+V.az.metti=function(id){var x=V.D.id[id];tocca(function(){E.fissi[V.q].push(id);delete E.via[id]});V.detto(t("{n}: aggiunto al giorno {g}",{n:x.n,g:V.q+1}))};
+V.az.cambia=function(id){var p=M.cambia(V.D,V.O,V.G,V.q,id);if(!p)return V.detto(t("Non ci sono altri luoghi adatti qui vicino"));tocca(function(){E.via[id]=1;E.fissi[V.q]=E.fissi[V.q].map(function(x){return x===id?p.id:x})});V.detto(t("Al suo posto: {n}",{n:p.n}))};
+V.az.pranzo=function(id){tocca(function(){if(V.G[V.q].cena&&V.G[V.q].cena.id===id)delete E.tavole["c"+V.q];E.tavole["p"+V.q]=id});V.detto(t("Pranzo")+": "+V.D.id[id].n)};
+V.az.cena=function(id){tocca(function(){if(V.G[V.q].pranzo&&V.G[V.q].pranzo.id===id)delete E.tavole["p"+V.q];E.tavole["c"+V.q]=id});V.detto(t("Cena")+": "+V.D.id[id].n)};
+V.az.allarga=function(){if(S.tp.length+S.gd.length){S.tp=[];S.gd=[];O.aggiorna()}else{V.az.dintorni("locali");$("#dint").scrollIntoView({behavior:"smooth"})}};
+V.az.dintorni=function(v){V.scheda=v;V.vista("dintorni")};
+V.az.condividi=function(){var u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){V.detto(t("Link copiato: chi lo apre vede questo viaggio"))});else V.detto(t("Copia il link dalla barra in alto"))};
+
+/* ---- calcolo ---- */
+function scarica(cart,pv,dove){var k=cart+pv;return dove[k]||(dove[k]=fetch(cart+"/"+pv+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){delete dove[k];if(cart!=="d")return {};throw e}))}
+var SC={};
+V.crea=function(nuovo){var c=V.comune(S.c);if(!c)return;V.raggi();var base=[c[3],c[4]],pv={};pv[c[1]]=1;document.body.classList.add("aspetta");
+  /* anche a piedi servono le province vicine: la scheda dei dintorni guarda a 15 km e oltre */
+  V.IDX.comuni.forEach(function(x){if(M.km(base,[x[3],x[4]])<(S.m==="a"?M.RAGGIO.a+5:25))pv[x[1]]=1});var k=Object.keys(pv);
+  return Promise.all([Promise.all(k.map(function(p){return scarica("d",p,SC)})),Promise.all(k.map(function(p){return scarica("foto",p,SC)})),EN?Promise.all(k.map(function(p){return scarica("en",p,SC)})):[]]).then(function(a){var f={};a[2].forEach(function(x){Object.assign(TESTI,x)});k.forEach(function(p,i){f[p]=a[0][i];Object.assign(FOTO,a[1][i])});
+    V.D=M.leggi(f);V.O={base:base,nome:c[0],pv:c[1],giorno:S.d,giorni:+S.g,modo:S.m||"p",ritmo:S.r,cat:S.i,mangia:+S.k,tipi:S.tp,guide:S.gd,vere:VERE};document.body.classList.remove("aspetta");V.din=null;ridisegna(true,nuovo)})
+  .catch(function(e){console.error(e);document.body.classList.remove("aspetta");V.detto(t("Non riesco a scaricare i dati: controlla la rete e riprova"))})};
+function ridisegna(daCapo,nuovo){V.O.via=E.via;V.O.tavole=E.tavole;V.O.fissi=E.fissi;V.G=M.componi(V.D,V.O);if(!E.fissi)E.fissi=V.G.map(function(g){return g.righe.filter(function(r){return r.x.t!=="locale"}).map(function(r){return r.x.id}).concat(g.sera.map(function(e){return e.id}))});
+  V.din=M.dintorni(V.D,V.O,V.G,V.q,12);numera();link();V.vista(nuovo?"nuovo":daCapo?"giorno":"ritocco");var g=V.G[V.q];tavoleVere(g).then(function(ok){if(ok&&V.G[V.q]===g)percorso(g)})}
+function numera(){V.G.forEach(function(g){var n=0;g.righe.forEach(function(r){r.num=++n})})}
+function link(){var h=new URLSearchParams();["c","d","g","m","r","k"].forEach(function(k){h.set(k,S[k])});if(S.i.length)h.set("i",S.i.join(""));if(S.tp.length)h.set("tp",S.tp.join("."));if(S.gd.length)h.set("gd",S.gd.join("."));
+  if(E.toccato){h.set("t",E.fissi.map(function(l){return l.join("~")}).join("|"));var tv=Object.keys(E.tavole);if(tv.length)h.set("v",tv.map(function(k){return k+E.tavole[k]}).join("|"))}history.replaceState(null,"","#"+h)}
+function leggiLink(){var h=new URLSearchParams(location.hash.slice(1));if(!V.comune(h.get("c")))return false;if(/^[pa]$/.test(h.get("m"))){S.m=h.get("m");MEZZO=true}prendi(h.get("c"));
+  if(/^[1-3]$/.test(h.get("g")))S.g=h.get("g");if(M.RITMO[h.get("r")])S.r=h.get("r");if(/^\d{4}-\d\d-\d\d$/.test(h.get("d")))S.d=h.get("d");S.k=h.get("k")||"";S.i=h.get("i")?h.get("i").split("").map(Number).filter(function(n){return n<=4}):[];
+  S.tp=(h.get("tp")||"").split(".").filter(function(x){return M.TIPI[x]});S.gd=(h.get("gd")||"").split(".").filter(function(x){return M.GUIDE[x]});
+  if(h.get("t")){E={via:{},tavole:{},toccato:true,fissi:h.get("t").split("|").map(function(x){return x?x.split("~"):[]})};while(E.fissi.length<+S.g)E.fissi.push([]);(h.get("v")||"").split("|").forEach(function(x){if(x)E.tavole[x.slice(0,2)]=x.slice(2)})}return true}
+
+/* ---- strade vere (FOSSGIS, una richiesta al secondo; se non risponde restano le stime) ---- */
+function osrm(k){var a=Math.max(0,ultima+1100-Date.now());ultima=Date.now()+a;return new Promise(function(ok){setTimeout(ok,a)}).then(function(){var c=new AbortController(),z=setTimeout(function(){c.abort()},7000);return fetch("https://routing.openstreetmap.de/routed-"+k,{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(z);if(j.code!=="Ok")throw 0;return j.routes[0]})})}
+function co(l){return l.map(function(x){return x[1]+","+x[0]}).join(";")}
+function tavoleVere(g){var da=[g.qPranzo,g.qCena].filter(Boolean).filter(function(q){return !CHIESTI[q+g.modo]});if(!da.length)return Promise.resolve(true);
+  return Promise.all(da.map(function(q){CHIESTI[q+g.modo]=1;var max=Math.max(V.O.mangia,g.modo==="a"?2:1);if((q===g.qPranzo&&g.altPranzo||g.altCena).some(function(x){return x.oltre}))max=g.modo==="a"?40:20;var l=V.D.r.filter(function(r){return !VERE[q+">"+r.id]&&M.km(q,r.q)<=max}).sort(function(a,b){return M.km(q,a.q)-M.km(q,b.q)}).slice(0,50).sort(function(a,b){return b.s-a.s}).slice(0,16);
+    return Promise.all([true,false].map(function(pie){var L=l.filter(function(r){return M.strada(q,r.q,g.modo).piedi===pie});if(!L.length)return 0;var giro=[];L.forEach(function(r){giro.push(q,r.q)});
+      return osrm((pie?"foot":"car")+"/route/v1/driving/"+co(giro)+"?overview=false").then(function(j){L.forEach(function(r,i){var x=j.legs[i*2];VERE[q+">"+r.id]={k:x.distance/1000,m:Math.max(1,Math.round(x.duration/60))+(pie?0:5),piedi:pie,vero:1}});return 1}).catch(function(){return 0})}))}))
+  .then(function(x){if(V.G[V.q]===g&&JSON.stringify(x).indexOf("1")>=0){ridisegna();return false}return true})}
+V.punti=function(g){var l=g.righe.map(function(r){return r.x.q});if(g.modo==="a"&&l.length)l=[V.O.base].concat(l);return l};
+function percorso(g){var q=V.punti(g),P=[];for(var i=0;i+1<q.length;i++){var pie=M.strada(q[i],q[i+1],g.modo).piedi,u=P[P.length-1];if(u&&u.pie===pie)u.q.push(q[i+1]);else P.push({pie:pie,q:[q[i],q[i+1]]})}
+  g.auto=P.some(function(p){return !p.pie});if(!P.length||g.linea)return;
+  Promise.all(P.map(function(p){var k=(p.pie?"foot":"car")+"/route/v1/driving/"+co(p.q)+"?overview=full&geometries=geojson";return memoria[k]||(memoria[k]=osrm(k).catch(function(e){delete memoria[k];throw e}))})).then(function(R){if(V.G[V.q]!==g)return;var tr=[],l=[];
+    R.forEach(function(r,i){r.legs.forEach(function(x){tr.push({m:Math.round(x.duration/60)+(P[i].pie?0:5),k:x.distance/1000,piedi:P[i].pie,vero:1})});l=l.concat(r.geometry.coordinates.map(function(c){return [c[1],c[0]]}))});g.linea=l;M.rifai(g,V.O,tr);numera();V.vista("strade")}).catch(function(){})}
+V.gmaps=function(g){var q=V.punti(g),a=false;for(var i=0;i+1<q.length;i++)if(!M.strada(q[i],q[i+1],g.modo).piedi)a=true;return M.mappe(q,a?"a":"p")};
+V.tempi=function(g){var m=0,k=0,v=true;g.righe.forEach(function(r){if(r.s){m+=r.s.m;k+=r.s.k;if(!r.s.vero)v=false}});return t("{m} di strada, {k}",{m:V.minuti(m),k:V.dist(k)})+(v?"":" ("+t("stima")+")")};
+/* la mappa: icona(r) è l'html del segnaposto */
+V.mappa=function(id,g,icona,opz){var c=L.map(id,Object.assign({scrollWheelZoom:false,zoomControl:false},opz||{}));L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(c);
+  var q=V.punti(g),l=L.polyline(g.linea||q,{color:(opz&&opz.colore)||"#1f6b4f",weight:4,opacity:.85,dashArray:g.linea?null:"3 9"}).addTo(c);
+  g.righe.forEach(function(r){L.marker(r.x.q,{title:r.x.n,icon:L.divIcon({className:"segno",iconSize:null,html:icona(r)})}).addTo(c).on("click",function(){if(V.sulSegno)V.sulSegno(r)})});
+  if(q.length>1)c.fitBounds(l.getBounds(),{padding:[44,44],maxZoom:17});else c.setView(q[0]||V.O.base,15);return c};
+
+V.avvia=function(vuota){fetch("comuni.json").then(function(r){return r.json()}).then(function(j){V.IDX=j;var dv=new URLSearchParams(location.hash.slice(1)).get("dove");if(leggiLink())V.crea(true);else if(dv&&prendi(dv))V.crea(true);else vuota()}).catch(function(e){console.error(e);V.detto(t("Non riesco a scaricare l'elenco dei comuni"))})};
+window.addEventListener("hashchange",function(){if(leggiLink()){V.q=0;V.crea(true)}});
+return V})();
