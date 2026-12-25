@@ -81,9 +81,12 @@ function ordina(l,o,giorno){if(l.length<2)return l.slice();var best=null,bv=1e9,
   return best.map(function(i){return l[i]})}
 
 /* ---- le tappe di un giorno: la più importante, poi quelle che valgono di più per la strada che costano ---- */
-function scegli(cand,o,giorno,gia){var R=RITMO[o.ritmo]||RITMO.giusto,l=(gia||[]).slice(),P=(R.fine-R.avvio)-PRANZO;
+function scegli(cand,o,giorno,gia,solo){var R=RITMO[o.ritmo]||RITMO.giusto,l=(gia||[]).slice(),P=(R.fine-R.avvio)-PRANZO;
   var voti=cand.map(function(p){return [valore(p,o,giorno),p]}).sort(function(a,b){return b[0]-a[0]});
   function durata(x){var t=0,q=ordinaVeloce(x,o),prec=o.modo==="a"?o.base:null;q.forEach(function(p){if(prec)t+=strada(prec,p.q,o.modo).m;t+=(p.min||60)+R.sosta;prec=p.q});if(o.modo==="a"&&prec)t+=strada(prec,o.base,o.modo).m;return t}
+  /* si prova a partire da ognuno dei primi dieci luoghi e si tiene la giornata più ricca: partire sempre dal più noto lasciava giorni quasi
+     vuoti quando il più noto rimasto era lontano dagli altri (Bologna, secondo giorno: 2 tappe) */
+  if(!l.length&&!solo){var mg=null,ms=-1e9;voti.filter(function(v){return !chiuso(v[1],giorno)&&(v[1].min||60)<=P}).slice(0,10).forEach(function(v){var x=scegli(cand,o,giorno,[v[1]],1),c=x.reduce(function(a,p){return a+Math.max(5,valore(p,o,giorno)+45)},0),v0=durata(x)-x.reduce(function(a,p){return a+(p.min||60)+R.sosta},0),pt=c-v0*1.2;if(pt>ms){ms=pt;mg=x}});if(mg)return mg}
   while(l.length<R.n){var meglio=null,mv=-1e9,ora=durata(l);
     for(var i=0;i<voti.length&&i<160;i++){var p=voti[i][1];if(l.indexOf(p)>=0||chiuso(p,giorno))continue;var t=durata(l.concat(p));if(t>P)continue;
       var costo=t-ora-(p.min||60)-R.sosta,simili=l.filter(function(q){return q.sub===p.sub}).length;
