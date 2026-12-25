@@ -99,6 +99,7 @@ def main():
             foto = 0
             if os.path.exists(os.path.join(RADICE, "g", p["id"] + ".webp")): foto = 2
             elif os.path.exists(os.path.join(RADICE, "f", p["id"] + ".webp")): foto = 1
+            elif bologna and os.path.exists(os.path.join(RADICE, "f", corta + ".webp")): foto = 3      # Bologna: file senza il comune davanti
             n += 1
             tr = en.get(pv)
             if tr is None:

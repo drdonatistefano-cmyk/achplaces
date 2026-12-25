@@ -30,7 +30,7 @@ var INGLESE={
 "Giorno {n}": "Day {n}",
 "Mappa con le tappe numerate": "Map with numbered stops",
 "Apri in Google Maps": "Open in Google Maps",
-"Le tappe vengono da Places, i locali da Dinners, i piatti da Dishes, gli eventi da Events (dati del {d}). I tempi di visita sono stime. Gli orari vengono dai gestori, dal Ministero della Cultura e da OpenStreetMap e possono cambiare: dove non vedi «Aperto» non li conosciamo. Controlla sempre prima di partire.": "Stops come from Places, restaurants from Dinners, dishes from Dishes, events from Events (data of {d}). Visit times are estimates. Opening hours come from the venues, the Italian Ministry of Culture and OpenStreetMap and may change: where you don't see “Open” we don't know them. Always check before you go.",
+"Le tappe vengono da Places, i locali da Dinners, i piatti da Dishes, gli eventi da Events (dati del {d}). I tempi di visita sono stime. Gli orari vengono dai gestori, dal Ministero della Cultura e da OpenStreetMap e possono cambiare: dove non vedi «Aperto» non li conosciamo. Controlla sempre prima di partire. Autori e licenze delle foto sono nella scheda di ogni luogo.": "Stops come from Places, restaurants from Dinners, dishes from Dishes, events from Events (data of {d}). Visit times are estimates. Opening hours come from the venues, the Italian Ministry of Culture and OpenStreetMap and may change: where you don't see “Open” we don't know them. Always check before you go. Photo authors and licences are on each place's page.",
 "Segnala un errore della mappa": "Report a map error",
 "Lì accanto": "Right next door",
 "A piedi {m}": "{m} on foot",
