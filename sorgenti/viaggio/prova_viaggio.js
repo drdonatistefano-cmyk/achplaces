@@ -32,4 +32,5 @@ prova("un cartellone lungo senza date è «da controllare»", M.giorniEvento({ d
 prova("Google Maps riceve tutte le tappe", /origin=.*waypoints=.*travelmode=walking/.test(M.mappe([[1, 2], [3, 4], [5, 6]], "p")));
 prova("nessuna traccia di Google nei dati", !fs.readdirSync(path.join(V, "d")).some(x => /place_id|ChIJ|maps\.google|googleusercontent/.test(fs.readFileSync(path.join(V, "d", x), "utf8"))));
 const rif = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, "foto-da-rifare.json"), "utf8")).foto), tutti = M.leggi(F); prova("le foto di un altro posto non si vedono", rif.every(i => !tutti.id[i] || !tutti.id[i].foto), rif.length);
+const html = fs.readFileSync(path.join(V, "index.html"), "utf8"); prova("ogni file della pagina ha l'impronta giusta (altrimenti: python3 sorgenti/viaggio/versioni.py)", ["stile.css", "inglese.js", "motore.js", "base.js", "vista.js"].every(f => html.includes('"' + f + "?v=" + require("crypto").createHash("md5").update(fs.readFileSync(path.join(V, f))).digest("hex").slice(0, 8) + '"')));
 console.log(male ? male + " MALE" : "tutto a posto"); process.exit(male ? 1 : 0);

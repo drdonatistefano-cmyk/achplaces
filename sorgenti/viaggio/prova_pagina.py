@@ -61,7 +61,7 @@ async def main():
                 bad = await st("[...document.querySelectorAll('main a')].map(a=>a.href).filter(h=>!/^http/.test(h))"); prova(k + ": collegamenti buoni", not bad, bad[:2])
                 await g.goto("about:blank"); await g.goto(U + "#c=chitignano-ar&d=2026-12-29&g=1&m=p"); await g.wait_for_function("window.V&&V.G"); await g.wait_for_timeout(300); d = await st("[V.din.luoghi.length,V.din.locali.length,V.din.eventi.length]"); prova(k + ": paese piccolo, i dintorni riempiono la pagina", d[0] >= 8 and d[1] >= 4, d)
                 manca = set(); await c.expose_function("manca_en", lambda x: manca.add(x)); en = open(RADICE + "/viaggio/inglese.js", encoding="utf-8").read()
-                await c.route("**/inglese.js", lambda r: r.fulfill(content_type="text/javascript; charset=utf-8", body=en + "INGLESE=new Proxy(INGLESE,{get:function(o,k){if(!(k in o)&&/[a-zà-ù]/.test(k))manca_en(k);return o[k]}});"))  # ogni frase senza inglese si fa viva
+                await c.route("**/inglese.js*", lambda r: r.fulfill(content_type="text/javascript; charset=utf-8", body=en + "INGLESE=new Proxy(INGLESE,{get:function(o,k){if(!(k in o)&&/[a-zà-ù]/.test(k))manca_en(k);return o[k]}});"))  # ogni frase senza inglese si fa viva
                 async def apri(h): await g.goto("about:blank"); await g.goto(U + h); await g.wait_for_function("window.V&&V.G"); await g.wait_for_timeout(500); return await g.inner_text("body")
                 async def foto(x):
                     if F: await g.screenshot(path=f"{F}/{nome}-{x}.png")
