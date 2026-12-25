@@ -59,10 +59,10 @@ h1,h2,h3{overflow-wrap:anywhere}
 
 /* ---- mappa e giorni sempre in vista (Stefano 25/12): sul telefono in alto, sul computer nella colonna di destra ---- */
 .fisso{position:sticky;top:0;z-index:1150;background:#fff;margin:0 -20px;border-bottom:1px solid var(--line)}
-.mappa{height:clamp(180px,30dvh,280px);border-radius:0;isolation:isolate}.barra{display:none}
+.mappa{height:var(--hm);border-radius:0;isolation:isolate}.barra{display:none}
 .giorni{display:flex;gap:8px;padding:8px 12px}.giorni button{flex:1 1 0;min-width:0;min-height:50px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);text-align:left;line-height:1.25}.giorni b{display:block;font-weight:700;font-size:15.5px;color:var(--c,var(--ink))}.giorni small{display:block;font-size:12.500px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .giorni button[aria-selected=true]{background:var(--c);border-color:var(--c)}.giorni button[aria-selected=true] *{color:#fff}.giorni .nuovo{flex:0 0 58px;text-align:center;border-style:dashed;padding:4px}.giorni .nuovo b{font-size:20px;line-height:1.1}
-.elenco{min-width:0}#giornata,#dint{scroll-margin-top:calc(clamp(180px,30dvh,280px) + 76px)}
+.elenco{min-width:0}#giornata,#dint{scroll-margin-top:calc(var(--hm) + 76px)}
 .tit{margin:34px 0 14px;padding-top:4px}.tit b{color:var(--c)}#giornata>.att{margin-bottom:12px}.via{margin-top:18px;color:var(--mute)}
 .tappa{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}.tappa.senza{grid-template-columns:minmax(0,1fr)}.tappa .fig img{width:104px;height:104px;object-fit:cover;border-radius:14px;background:var(--soft)}
 h3 button,.mini b button,.voce b button{font:inherit;letter-spacing:inherit;text-align:left}.tappa h3 button:hover,.pasto h3 button:hover,.mini b button:hover,.voce b button:hover{text-decoration:underline;text-underline-offset:3px}
@@ -77,7 +77,7 @@ h3 button,.mini b button,.voce b button{font:inherit;letter-spacing:inherit;text
 .riga{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.riga span{flex:1 1 130px}.riga button{min-height:46px;padding:0 18px;border:2px solid var(--c);color:var(--c);border-radius:12px;font-weight:600}.riga button[aria-pressed=true]{background:var(--c);color:#fff}
 @media (max-width:959px){header{position:relative}}
 @media (min-width:960px){body{padding-bottom:0}.elenco{padding-bottom:40px}main{max-width:1560px}.piano{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,44%);gap:36px;align-items:start}.elenco{grid-column:1;grid-row:1}.fisso{grid-column:2;grid-row:1;top:81px;margin:0 -20px 0 0;border:0;height:calc(100dvh - 81px);display:flex;flex-direction:column}.mappa{flex:1;height:auto;min-height:200px}.giorni{padding:12px}.barra{display:flex;padding:10px 14px}.barra a{font-weight:600;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}#giornata,#dint{scroll-margin-top:96px}.tappa{grid-template-columns:190px minmax(0,1fr)}.tappa .fig img{width:190px;height:150px}.azioni{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}}
-@media (max-height:560px) and (max-width:959px){.mappa{height:120px}}
+@media (max-height:560px) and (max-width:959px){.mappa{--hm:120px}:root{--hm:120px}}
 
 /* ---- percorso leggibile e riepilogo (Stefano 25/12 sera) ---- */
 .n{font:700 14px/1 Testo,sans-serif;flex:none;width:26px;height:26px;border-radius:50%;background:var(--c,#16211b);color:#fff;display:inline-grid;place-items:center;font-style:normal}.n.cibo{background:#16211b}.n svg,.ora svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.rigo .n{align-self:flex-start}.rigo{align-items:flex-start}.rigo time{line-height:26px}.rigo h3{line-height:1.25;padding-top:1px}.sopra span{display:flex;align-items:center;gap:9px}
@@ -95,8 +95,23 @@ h3 button,.mini b button,.voce b button{font:inherit;letter-spacing:inherit;text
 .rg .str{margin-left:77px;padding:1px 0 1px 23px;border-left:3px dotted var(--c);color:var(--mute);font-size:14px}.az{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:6px}.az>*{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .fondo{position:sticky;bottom:0;background:#fff;display:flex;gap:10px;padding:14px 0 calc(16px + env(safe-area-inset-bottom));margin-top:20px;border-top:1px solid var(--line)}.fondo .pieno{flex:1;justify-content:center}.vuoto{min-height:46px;padding:0 20px;border:1px solid var(--ink);border-radius:12px;font-weight:600}
 #carta-stampa{display:none}
-@media (max-width:959px){.fisso:not(.x) .leaflet-control-zoom{display:none}.grande .leaflet-control-zoom{display:block}}
+@media (max-width:959px){}
 @media (min-width:960px){header{padding-right:560px}.pillola{margin:0 0 0 6px}.tela{flex:1;min-height:200px}.tela .mappa{height:100%}.grande .fisso{inset:81px 0 0;height:auto}}
 @media print{body>*{display:none!important}#carta-stampa{display:block!important}#carta-stampa .tondo,#carta-stampa .az,#carta-stampa .fondo{display:none}#carta-stampa .rg{break-inside:avoid}#carta-stampa li button{min-height:0;padding:3px 4px}#carta-stampa *{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{padding:0}}
 .ngiorni button,.mini .ngiorni button{width:auto;min-width:54px;padding:0 9px;border-radius:11px;font-size:15px;white-space:nowrap}.voce .ngiorni button,.mini .ngiorni button{flex:1 1 0;min-width:48px;padding:0 3px;max-width:84px}
 .mappa .leaflet-tile-pane{filter:saturate(.45) brightness(1.06) contrast(.88)}
+:root{--hm:clamp(200px,33vh,300px)}@supports (height:1svh){:root{--hm:clamp(200px,33svh,300px)}}
+@media (max-height:560px) and (max-width:959px){:root{--hm:120px}}
+/* giorni tutti uguali: stessa larghezza, stesso bordo, testo al centro */
+.giorni{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.giorni button,.giorni .nuovo{text-align:center;border:2px solid var(--c,#8b968f);padding:5px 6px}.giorni .nuovo{border-style:dashed}.giorni b,.giorni .nuovo b{font-size:15.5px;line-height:1.25}
+.ngiorni button,.mini .ngiorni button{width:80px;min-width:0}.voce .ngiorni button,.mini .ngiorni button{width:auto;flex:1 1 0;max-width:none}
+.leaflet-touch .leaflet-control-zoom a,.leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important;color:#16211b}
+.suimappa button{display:flex;align-items:center;gap:7px}.suimappa svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#ingr{background:var(--verde);color:#fff}#ingr[aria-pressed=true]{background:var(--ink)}
+/* sfumati = quello che si sta leggendo; brilla = quello toccato */
+.velo{--k:#1f6b4f;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--k);color:var(--k);opacity:.72;box-shadow:0 1px 4px rgba(0,0,0,.3);position:relative}.velo.locale{--k:#16211b}.velo.evento{--k:#7a3f98}.velo svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.velo.brilla{opacity:1;width:36px;height:36px;background:var(--k);color:#fff;border:3px solid #fff}.velo.brilla svg{width:20px;height:20px}.velo b{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);max-width:190px;width:max-content;background:var(--k);color:#fff;font:600 13px/1.25 Testo,sans-serif;padding:5px 9px;border-radius:8px;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.velo.giu b{bottom:auto;top:calc(100% + 7px)}
+.brilla::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:3px solid #f2b705;box-shadow:0 0 14px 4px rgba(242,183,5,.75);pointer-events:none;animation:onda 1.3s ease-out infinite}@keyframes onda{0%{transform:scale(1);opacity:1}100%{transform:scale(1.55);opacity:0}}
+@media (prefers-reduced-motion:reduce){.brilla::after{opacity:1}}
+[data-su]{cursor:pointer}.tappa,.voce{border-radius:16px}.acceso{outline:3px solid #f2b705;outline-offset:5px}.mini.acceso,.pasto.acceso{outline-offset:-3px}
+.mini .lk button{border:0;margin:0;padding:0;background:none!important;min-height:44px}
+@media (max-width:959px){.tappa .ngiorni span{flex-basis:100%}.tappa .ngiorni button{width:auto;flex:1 1 0;max-width:96px}}

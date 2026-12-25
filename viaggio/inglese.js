@@ -201,9 +201,9 @@ var INGLESE={
 "Nessun risultato qui intorno: prova un altro nome.": "Nothing found around here: try another name.",
 "Mostra altri": "Show more",
 "Aggiungi al viaggio": "Add to your trip",
-"Tocca un ristorante per vedere la scheda e scegliere giorno e pasto.": "Tap a restaurant to see its card and choose day and meal.",
-"Tocca il giorno e il luogo va lì. Tocca la foto o il nome per la scheda.": "Tap a day to put it there. Tap the photo or the name for its card.",
-"Tocca la data e il luogo entra nel giorno. Tocca la foto o il nome per la scheda.": "Tap the date to put it in the day. Tap the photo or the name for its card.",
+"Tocca un ristorante: si accende sulla mappa.": "Tap a restaurant: it lights up on the map.",
+"Tocca un riquadro: si accende sulla mappa. Tocca il giorno per metterlo lì.": "Tap a box: it lights up on the map. Tap a day to put it there.",
+"Tocca un riquadro: si accende sulla mappa. Tocca la data per metterlo nel giorno.": "Tap a box: it lights up on the map. Tap the date to put it in the day.",
 "Qui vedi quello che c'è entro 15 km da {c}.": "This is what you find within 15 km of {c}.",
 "Cerca per nome": "Search by name",
 "a {d} dal centro": "{d} from the centre",
@@ -241,5 +241,8 @@ var INGLESE={
 "Modifica": "Edit",
 "Condividi il viaggio": "Share the trip",
 "Riepilogo viaggio": "Trip summary",
-"Riepilogo": "Summary"
+"Riepilogo": "Summary",
+"Mostra sulla mappa": "Show on the map",
+"Di questo non sappiamo il punto sulla mappa": "We don't know where this is on the map",
+"Il posto preciso non lo sappiamo: sulla mappa vedi il centro di {c}": "We don't know the exact spot: the map shows the centre of {c}"
 };
