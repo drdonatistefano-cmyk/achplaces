@@ -2,7 +2,7 @@
 var INGLESE={
 "Questo giorno tocca luoghi dei dintorni: serve l'auto.": "This day covers places in the surrounding area: you need a car.",
 "Entro {d} non ci sono altri locali segnalati aperti: questo è tra i più vicini.": "There are no other listed restaurants open within {d}: this is one of the nearest.",
-"Nessun locale segnalato nei dintorni": "No listed restaurants in the area",
+"Nessun locale segnalato abbastanza vicino": "No listed restaurants close enough",
 "Guarda i ristoranti dei dintorni": "See the restaurants around here",
 "a piedi e in auto": "on foot and by car",
 "Per questo giorno non ho trovato luoghi adatti: aggiungili dai dintorni qui sotto.": "No suitable places found for this day: add some from the area below.",
@@ -168,7 +168,7 @@ var INGLESE={
 "Scegli per cena": "Choose for dinner",
 "Nei dintorni di {c}": "Around {c}",
 "Entro 15 km c'è poco: qui trovi anche i più vicini oltre.": "There is little within 15 km: the nearest ones beyond are here too.",
-"Tutto entro 15 km, per riempire il viaggio o cambiare idea.": "All within 15 km, to fill your trip or change your mind.",
+"Tutto entro 15 km in linea d'aria, per riempire il viaggio o cambiare idea.": "All within 15 km as the crow flies, to fill your trip or change your mind.",
 "Luoghi": "Places",
 "Ristoranti": "Restaurants",
 "Eventi": "Events",

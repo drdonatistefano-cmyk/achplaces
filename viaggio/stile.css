@@ -66,3 +66,4 @@ nav.basso{position:fixed;left:0;right:0;bottom:0;z-index:1250;height:calc(64px +
 
 h1,h2,h3{overflow-wrap:anywhere}
 .pillola{min-width:0}.pillola span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pillola span b{overflow:hidden;text-overflow:ellipsis}.pillola i{flex:none}
+.giorni{scrollbar-width:none}.giorni::-webkit-scrollbar{display:none}
