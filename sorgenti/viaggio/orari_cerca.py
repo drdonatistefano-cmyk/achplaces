@@ -25,7 +25,7 @@ def salva(nome, x):
 
 
 def ministero():
-    """{codice: {n nome, c comune, q [lat,lng], a orari, k giorni di chiusura}}"""
+    """{codice: {n nome, a orari, k giorni di chiusura}}"""
     P = """PREFIX l0:<https://w3id.org/italia/onto/l0/> PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#> PREFIX cis:<http://dati.beniculturali.it/cis/>
 PREFIX clv:<https://w3id.org/italia/onto/CLV/> PREFIX ac:<https://w3id.org/italia/onto/AccessCondition/> """
     def pagine(q):
@@ -40,12 +40,6 @@ PREFIX clv:<https://w3id.org/italia/onto/CLV/> PREFIX ac:<https://w3id.org/itali
     for x in pagine("SELECT ?s ?l ?d WHERE { ?s ac:hasAccessCondition ?a . ?a rdfs:label ?l ; l0:description ?d . FILTER(STRSTARTS(STR(?l),'Orari di apertura') || STRSTARTS(STR(?l),'Chiusura')) } ORDER BY ?s ?l"):
         m = M.setdefault(x["s"].rsplit("/", 1)[-1], {}); m["a" if x["l"].startswith("Orari") else "k"] = x["d"]
         m.setdefault("n", x["l"].split(": ", 1)[-1])
-    for x in pagine("SELECT ?s ?a ?o ?c WHERE { ?s ac:hasAccessCondition ?z ; cis:hasSite ?t . ?t clv:hasGeometry ?g . ?g clv:lat ?a ; clv:long ?o . OPTIONAL { ?t cis:siteAddress ?i . ?i clv:hasCity ?c } } GROUP BY ?s ?a ?o ?c ORDER BY ?s"):
-        m = M.get(x["s"].rsplit("/", 1)[-1])
-        if m:
-            m["c"] = urllib.parse.unquote(x.get("c", "").rsplit("/", 1)[-1]).replace("_", " ")
-            try: m["q"] = [round(float(x["a"]), 5), round(float(x["o"]), 5)]
-            except ValueError: pass
     salva("ministero.json.gz", M)
 
 

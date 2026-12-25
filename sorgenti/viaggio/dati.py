@@ -136,6 +136,12 @@ def main():
     ORARI = json.load(open(os.path.join(QUI, "orari.json"), encoding="utf-8"))["orari"]; trovati = 0
     for v in prov.values():
         v["o"] = {k: ORARI[k] for k in [x[0] for x in v["l"]] + [f"r:{x[0]}@{x[1]}" for x in v["r"]] if k in ORARI}; trovati += len(v["o"])
+    ap = os.path.join(QUI, "orari-aperti.json")      # Ministero della Cultura e OpenStreetMap (orari_abbina.py); l'ufficiale vince
+    AP = json.load(open(ap, encoding="utf-8"))["orari"] if os.path.exists(ap) else {}
+    for v in prov.values():
+        for k in [x[0] for x in v["l"]] + [f"r:{x[0]}@{x[1]}" for x in v["r"]]:
+            if k in AP and k not in v["o"]: v["o"][k] = AP[k]
+    print("orari:", sum(len(v["o"]) for v in prov.values()))
     if trovati != len(ORARI): raise SystemExit(f"orari.json: {len(ORARI) - trovati} nomi non trovati")
     out = os.path.join(RADICE, "viaggio"); os.makedirs(os.path.join(out, "d"), exist_ok=True); os.makedirs(os.path.join(out, "en"), exist_ok=True); peso = 0
     comuni = [c for c in comuni if not SOLO or c[1] in SOLO]

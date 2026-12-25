@@ -3,9 +3,6 @@
 name: "Viaggio: orari da fonti aperte"
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/places-organizza-viaggio]
-    paths: [sorgenti/viaggio/orari_cerca.py]
 permissions:
   contents: write
 concurrency:

@@ -37,7 +37,7 @@ function leggi(file){var D={l:[],r:[],p:[],e:[],ev:{}};
   Object.keys(file).forEach(function(pv){var o=file[pv].o||{};for(var k in o)if(D.id[k])D.id[k].ore=o[k]});return D}
 
 /* gli orari ufficiali, dove ci sono: null = non li sappiamo, [] = chiuso quel giorno, altrimenti le ore di apertura */
-function aperto(p,g){if(!p.ore)return null;if(p.ore.no&&p.ore.no.indexOf(g)>=0)return [];return p.ore.w[settimana(g)]}
+function aperto(p,g){if(!p.ore)return null;if(p.ore.no&&p.ore.no.indexOf(g)>=0)return [];var w=p.ore.w;if(!w){var d=+g.slice(5,7)*100+ +g.slice(8);p.ore.s.some(function(s){if(s[0]<=s[1]?d>=s[0]&&d<=s[1]:d>=s[0]||d<=s[1]){w=s[2];return true}});if(!w)return p.ore.s.length?[]:null}return w[settimana(g)]}
 function chiuso(p,g){var o=aperto(p,g);return !!o&&!o.length}
 /* la prima ora utile per una visita che comincia da a e dura d (null se quel giorno non ci sta più) */
 function entra(p,g,a,d){var o=aperto(p,g);if(!o)return a;for(var i=0;i<o.length;i++){var s=Math.max(a,o[i][0]);if(s+Math.min(d,45)<=o[i][1])return s}return null}
@@ -116,7 +116,7 @@ function eventiDi(D,o,g){var max=o.modo==="p"?3:20;return D.e.map(function(e){va
     return [s*10+(e.tipo==="s"&&s===2?4:0)-d*(o.modo==="p"?1:.4)-(e.c===o.nome?0:3),e,s]}).filter(Boolean).sort(function(a,b){return b[0]-a[0]}).map(function(x){return {e:x[1],certo:x[2]===2}})}
 
 /* ---- il viaggio intero. o={base,nome,pv,giorno,giorni,modo,ritmo,cat,via,fissi} ; fissi = tappe già scelte per ogni giorno (ids) ---- */
-function componi(D,o){var usati={},G=[],piatti={},cene={};var cand=adatti(D,o);
+function componi(D,o){var usati={},scarti={},G=[],piatti={},cene={};var cand=adatti(D,o);
   for(var i=0;i<o.giorni;i++){var g=piu(o.giorno,i),gia=((o.fissi||[])[i]||[]).map(function(id){return D.id[id]}).filter(Boolean),l;
     if(o.fissi&&o.fissi[i])l=gia.filter(function(p){return p.t==="luogo"});
     else l=scegli(cand.filter(function(p){return !usati[p.id]&&!((o.fissi||[]).some(function(f){return f&&f.indexOf(p.id)>=0}))}),o,g,[]);
@@ -124,7 +124,13 @@ function componi(D,o){var usati={},G=[],piatti={},cene={};var cand=adatti(D,o);
     l.forEach(function(p){usati[p.id]=1});
     l=ordina(l.concat(ev.filter(function(e){return e.q&&(e.tipo!=="s")}).map(function(e){e.min=e.tipo==="m"?60:75;e.cat=1;e.coperto=true;return e})),o,g);
     var sera=ev.filter(function(e){return e.tipo==="s"||!e.q});
-    G.push(giornata(D,l,o,g,cene,piatti,sera,i))}
+    var fatta,c2,p2,prova=0;
+    for(;;){c2=Object.assign({},cene);p2=Object.assign({},piatti);fatta=giornata(D,l,o,g,c2,p2,sera,i);
+      /* scelte nostre: una tappa che si troverebbe chiusa, o che fa sforare la giornata, lascia il posto a un'altra */
+      var R=RITMO[o.ritmo]||RITMO.giusto,via=fatta.righe.filter(function(r){return r.chiuso&&r.x.t==="luogo"}).pop()||(fatta.fine>R.fine+60&&l.length>1?fatta.righe.filter(function(r){return r.x.t==="luogo"}).pop():null);
+      if((o.fissi&&o.fissi[i])||!via||++prova>8)break;var ko=via.x;scarti[g+ko.id]=1;var chiusa=via.chiuso;delete usati[ko.id];l=l.filter(function(p){return p!==ko});
+      if(chiusa)l=scegli(cand.filter(function(p){return (!usati[p.id]||l.indexOf(p)>=0)&&!scarti[g+p.id]}),o,g,l);l.forEach(function(p){usati[p.id]=1});l=ordina(l,o,g)}
+    cene=c2;piatti=p2;G.push(fatta)}
   return G}
 /* le frasi per chi legge: la pagina inglese cambia M.t */
 function frase(s,p){return s.replace(/\{(\w+)\}/g,function(_,k){return p[k]})}
