@@ -38,6 +38,8 @@ def minuti(t):
 # foto sbagliate nella guida, già corrette qui (guardate una a una); si tolgono quando la guida ha la foto giusta
 CORRETTE = {"bologna-bo--santo-stefano": ["0/0c/BO-Santostefano.jpg/500px-BO-Santostefano.jpg", "Paolo Carboni, CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:BO-Santostefano.jpg"]}
 
+DA_RIFARE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "foto-da-rifare.json"), encoding="utf-8"))["foto"]
+
 
 def foto_grande(v, g):
     """[indirizzo della copia da 500 px, autore e licenza, pagina della foto]: Commons, come fa Scorri, o la nostra copia in g/"""
@@ -115,6 +117,7 @@ def main():
             if os.path.exists(os.path.join(RADICE, "g", p["id"] + ".webp")): foto = 2
             elif os.path.exists(os.path.join(RADICE, "f", p["id"] + ".webp")): foto = 1
             elif bologna and os.path.exists(os.path.join(RADICE, "f", corta + ".webp")): foto = 3      # Bologna: file senza il comune davanti
+            if p["id"] in DA_RIFARE: foto = 0
             n += 1
             tr = en.get(pv)
             if tr is None:

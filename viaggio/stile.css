@@ -63,3 +63,6 @@ nav.basso{position:fixed;left:0;right:0;bottom:0;z-index:1250;height:calc(64px +
 @media (max-width:959px){.destra{display:none}.conmappa .destra{display:block;position:fixed;inset:81px 0 0;z-index:1100;background:#fff}.conmappa .mappa{border-radius:0;height:calc(100% - 218px)}.conmappa .barra{padding:12px 20px 0}.conmappa .barra a{margin-bottom:0}.conmappa{overflow:hidden}.conmappa .vedimappa{bottom:84px}}
 @media (min-width:960px){dialog{margin:auto;border-radius:24px}.vedimappa{display:none}.mosaico{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:10px;margin:26px 0 0;border-radius:22px;overflow:hidden}.mosaico figure:first-child{grid-row:span 2}.mosaico img{height:100%}.mosaico figure{min-height:0}
  .corpo{grid-template-columns:minmax(0,1fr) 460px;gap:56px;align-items:start}.destra{position:sticky;top:104px}.mappa{height:min(620px,68vh)}.tappa .fig>img{aspect-ratio:16/9}}
+
+h1,h2,h3{overflow-wrap:anywhere}
+.pillola{min-width:0}.pillola span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pillola span b{overflow:hidden;text-overflow:ellipsis}.pillola i{flex:none}

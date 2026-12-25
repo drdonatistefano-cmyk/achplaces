@@ -14,10 +14,12 @@ let doppi = 0, orari = 0, lontani = 0, chiusi = 0, lunghi = 0, tot = 0;
 for (const c of C.filter((_, i) => i % 9 === 0)) for (const modo of ["p", "a"]) {
   const { D, o, G } = viaggio(c[2], { modo, ritmo: ["calmo", "giusto", "pieno"][tot % 3], giorni: 3 }); tot++;
   const l = G.flatMap(luoghi).map(p => p.id); if (new Set(l).size !== l.length) doppi++;
-  G.forEach(g => { let t = 0; g.righe.forEach(r => { if (r.a < t || r.b <= r.a) orari++; t = r.b }); if (g.fine > M.RITMO[o.ritmo].fine + 75) lunghi++; luoghi(g).forEach(p => { if (M.km(o.base, p.q) > M.RAGGIO[modo] + .01) lontani++ }) });
+  G.forEach(g => { let t = 0; g.righe.forEach(r => { if (r.a < t || r.b <= r.a) orari++; t = r.b }); if (g.fine > M.RITMO[o.ritmo].fine + 75) lunghi++; luoghi(g).forEach(p => { if (M.km(o.base, p.q) > (modo === "a" ? M.RAGGIO.a : g.modo === "a" ? 20 : M.RAGGIO.p) + .01) lontani++ }) });
 }
 prova("nessun luogo due volte nello stesso viaggio", !doppi, tot + " viaggi");
 prova("gli orari vanno sempre avanti", !orari, orari); prova("nessuna tappa fuori dal raggio scelto", !lontani, lontani); prova("le giornate non sforano", !lunghi, lunghi);
+const mor = viaggio("morcone-bn", { giorno: "2026-12-27", giorni: 3 }); prova("paese piccolo a piedi: finiti i luoghi vicini il giorno si fa in auto, e lo dice", mor.G.every(g => luoghi(g).length > 1) && mor.G.some(g => g.modo === "a" && g.avvisi.some(a => /serve l'auto/.test(a))), mor.G.map(g => g.modo + luoghi(g).length).join(" "));
+const ces = viaggio("cesena-fc", { giorno: "2026-12-27", giorni: 3, mangia: 1 }); prova("Cesena: finiti i locali vicini, la cena propone i più vicini oltre e lo segna", ces.G.every(g => g.cena && (!g.altCena[0].oltre || g.altCena[0].k > 1)) && ces.G.some(g => g.altCena[0].oltre));
 const fe = viaggio("ferrara-fe"); prova("Ferrara, due giorni a piedi: Castello, Diamanti e un pranzo al giorno", fe.G.flatMap(luoghi).some(p => /Castello Estense/.test(p.n)) && fe.G.flatMap(luoghi).some(p => /Diamanti/.test(p.n)) && fe.G.every(g => g.pranzo && g.cena && g.pranzo !== g.cena));
 const mus = viaggio("firenze-fi", { cat: [1] }); prova("chi sceglie solo musei ha solo musei", mus.G.flatMap(luoghi).every(p => p.cat === 1));
 const id = luoghi(fe.G[0])[1].id, n = M.cambia(fe.D, fe.o, fe.G, 0, id); prova("«Cambia» propone un luogo che non c'è già", n && !fe.G.flatMap(luoghi).includes(n), n && n.n);
@@ -29,4 +31,5 @@ const e = { dal: "2026-12-01", al: "2027-02-01", tipo: "s", date: ["2026-12-30"]
 prova("un cartellone lungo senza date è «da controllare»", M.giorniEvento({ dal: "2026-12-01", al: "2027-02-01", tipo: "s" }, "2026-12-29") === 1);
 prova("Google Maps riceve tutte le tappe", /origin=.*waypoints=.*travelmode=walking/.test(M.mappe([[1, 2], [3, 4], [5, 6]], "p")));
 prova("nessuna traccia di Google nei dati", !fs.readdirSync(path.join(V, "d")).some(x => /place_id|ChIJ|maps\.google|googleusercontent/.test(fs.readFileSync(path.join(V, "d", x), "utf8"))));
+const rif = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, "foto-da-rifare.json"), "utf8")).foto), tutti = M.leggi(F); prova("le foto di un altro posto non si vedono", rif.every(i => !tutti.id[i] || !tutti.id[i].foto), rif.length);
 console.log(male ? male + " MALE" : "tutto a posto"); process.exit(male ? 1 : 0);

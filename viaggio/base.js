@@ -80,7 +80,7 @@ V.az.metti=function(id){var x=V.D.id[id];tocca(function(){E.fissi[V.q].push(id);
 V.az.cambia=function(id){var p=M.cambia(V.D,V.O,V.G,V.q,id);if(!p)return V.detto(t("Non ci sono altri luoghi adatti qui vicino"));tocca(function(){E.via[id]=1;E.fissi[V.q]=E.fissi[V.q].map(function(x){return x===id?p.id:x})});V.detto(t("Al suo posto: {n}",{n:p.n}))};
 V.az.pranzo=function(id){tocca(function(){if(V.G[V.q].cena&&V.G[V.q].cena.id===id)delete E.tavole["c"+V.q];E.tavole["p"+V.q]=id});V.detto(t("Pranzo")+": "+V.D.id[id].n)};
 V.az.cena=function(id){tocca(function(){if(V.G[V.q].pranzo&&V.G[V.q].pranzo.id===id)delete E.tavole["p"+V.q];E.tavole["c"+V.q]=id});V.detto(t("Cena")+": "+V.D.id[id].n)};
-V.az.allarga=function(){var l=M.DOVE[V.O.modo].filter(function(x){return x>V.O.mangia});if(l.length)S.k=String(l[0]);else{S.tp=[];S.gd=[]}O.aggiorna()};
+V.az.allarga=function(){if(S.tp.length+S.gd.length){S.tp=[];S.gd=[];O.aggiorna()}else{V.az.dintorni("locali");$("#dint").scrollIntoView({behavior:"smooth"})}};
 V.az.dintorni=function(v){V.scheda=v;V.vista("dintorni")};
 V.az.condividi=function(){var u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){V.detto(t("Link copiato: chi lo apre vede questo viaggio"))});else V.detto(t("Copia il link dalla barra in alto"))};
 
@@ -106,17 +106,17 @@ function leggiLink(){var h=new URLSearchParams(location.hash.slice(1));if(!V.com
 /* ---- strade vere (FOSSGIS, una richiesta al secondo; se non risponde restano le stime) ---- */
 function osrm(k){var a=Math.max(0,ultima+1100-Date.now());ultima=Date.now()+a;return new Promise(function(ok){setTimeout(ok,a)}).then(function(){var c=new AbortController(),z=setTimeout(function(){c.abort()},7000);return fetch("https://routing.openstreetmap.de/routed-"+k,{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(z);if(j.code!=="Ok")throw 0;return j.routes[0]})})}
 function co(l){return l.map(function(x){return x[1]+","+x[0]}).join(";")}
-function tavoleVere(g){var da=[g.qPranzo,g.qCena].filter(Boolean).filter(function(q){return !CHIESTI[q+V.O.modo]});if(!da.length)return Promise.resolve(true);
-  return Promise.all(da.map(function(q){CHIESTI[q+V.O.modo]=1;var l=V.D.r.filter(function(r){return !VERE[q+">"+r.id]&&M.km(q,r.q)<=Math.max(V.O.mangia,1)}).sort(function(a,b){return M.km(q,a.q)-M.km(q,b.q)}).slice(0,50).sort(function(a,b){return b.s-a.s}).slice(0,16);
-    return Promise.all([true,false].map(function(pie){var L=l.filter(function(r){return M.strada(q,r.q,V.O.modo).piedi===pie});if(!L.length)return 0;var giro=[];L.forEach(function(r){giro.push(q,r.q)});
+function tavoleVere(g){var da=[g.qPranzo,g.qCena].filter(Boolean).filter(function(q){return !CHIESTI[q+g.modo]});if(!da.length)return Promise.resolve(true);
+  return Promise.all(da.map(function(q){CHIESTI[q+g.modo]=1;var max=Math.max(V.O.mangia,g.modo==="a"?2:1);if((q===g.qPranzo&&g.altPranzo||g.altCena).some(function(x){return x.oltre}))max=g.modo==="a"?40:20;var l=V.D.r.filter(function(r){return !VERE[q+">"+r.id]&&M.km(q,r.q)<=max}).sort(function(a,b){return M.km(q,a.q)-M.km(q,b.q)}).slice(0,50).sort(function(a,b){return b.s-a.s}).slice(0,16);
+    return Promise.all([true,false].map(function(pie){var L=l.filter(function(r){return M.strada(q,r.q,g.modo).piedi===pie});if(!L.length)return 0;var giro=[];L.forEach(function(r){giro.push(q,r.q)});
       return osrm((pie?"foot":"car")+"/route/v1/driving/"+co(giro)+"?overview=false").then(function(j){L.forEach(function(r,i){var x=j.legs[i*2];VERE[q+">"+r.id]={k:x.distance/1000,m:Math.max(1,Math.round(x.duration/60))+(pie?0:5),piedi:pie,vero:1}});return 1}).catch(function(){return 0})}))}))
   .then(function(x){if(V.G[V.q]===g&&JSON.stringify(x).indexOf("1")>=0){ridisegna();return false}return true})}
-V.punti=function(g){var l=g.righe.map(function(r){return r.x.q});if(V.O.modo==="a"&&l.length)l=[V.O.base].concat(l);return l};
-function percorso(g){var q=V.punti(g),P=[];for(var i=0;i+1<q.length;i++){var pie=M.strada(q[i],q[i+1],V.O.modo).piedi,u=P[P.length-1];if(u&&u.pie===pie)u.q.push(q[i+1]);else P.push({pie:pie,q:[q[i],q[i+1]]})}
+V.punti=function(g){var l=g.righe.map(function(r){return r.x.q});if(g.modo==="a"&&l.length)l=[V.O.base].concat(l);return l};
+function percorso(g){var q=V.punti(g),P=[];for(var i=0;i+1<q.length;i++){var pie=M.strada(q[i],q[i+1],g.modo).piedi,u=P[P.length-1];if(u&&u.pie===pie)u.q.push(q[i+1]);else P.push({pie:pie,q:[q[i],q[i+1]]})}
   g.auto=P.some(function(p){return !p.pie});if(!P.length||g.linea)return;
   Promise.all(P.map(function(p){var k=(p.pie?"foot":"car")+"/route/v1/driving/"+co(p.q)+"?overview=full&geometries=geojson";return memoria[k]||(memoria[k]=osrm(k).catch(function(e){delete memoria[k];throw e}))})).then(function(R){if(V.G[V.q]!==g)return;var tr=[],l=[];
     R.forEach(function(r,i){r.legs.forEach(function(x){tr.push({m:Math.round(x.duration/60)+(P[i].pie?0:5),k:x.distance/1000,piedi:P[i].pie,vero:1})});l=l.concat(r.geometry.coordinates.map(function(c){return [c[1],c[0]]}))});g.linea=l;M.rifai(g,V.O,tr);numera();V.vista("strade")}).catch(function(){})}
-V.gmaps=function(g){var q=V.punti(g),a=false;for(var i=0;i+1<q.length;i++)if(!M.strada(q[i],q[i+1],V.O.modo).piedi)a=true;return M.mappe(q,a?"a":"p")};
+V.gmaps=function(g){var q=V.punti(g),a=false;for(var i=0;i+1<q.length;i++)if(!M.strada(q[i],q[i+1],g.modo).piedi)a=true;return M.mappe(q,a?"a":"p")};
 V.tempi=function(g){var m=0,k=0,v=true;g.righe.forEach(function(r){if(r.s){m+=r.s.m;k+=r.s.k;if(!r.s.vero)v=false}});return t("{m} di strada, {k}",{m:V.minuti(m),k:V.dist(k)})+(v?"":" ("+t("stima")+")")};
 /* la mappa: icona(r) è l'html del segnaposto */
 V.mappa=function(id,g,icona,opz){var c=L.map(id,Object.assign({scrollWheelZoom:false,zoomControl:false},opz||{}));L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(c);
