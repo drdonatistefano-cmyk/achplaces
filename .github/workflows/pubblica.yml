@@ -10,6 +10,9 @@ on:
     branches: [main]
     paths-ignore: ['sorgenti/**', '.github/**', 'README.md']
   workflow_dispatch:
+  # 25/12/2026 (Stefano «Sì» all'aggiornamento ogni giorno di «Organizza il viaggio»): una volta al giorno, dopo «Eventi qui»
+  schedule:
+    - cron: "50 5 * * *"
 permissions:
   contents: read
   pages: write
@@ -34,6 +37,13 @@ jobs:
       # che erano viste della guida classica, sono pagine del sito (/metodo/, /fonti/) rifatte coi dati del momento.
       - name: Pagine Metodo e Archivio delle fonti
         run: python3 sorgenti/pagine_metodo.py
+      # 25/12/2026: «Organizza il viaggio» coi dati di oggi delle quattro guide (circa un minuto). Se non riesce restano i dati
+      # già nel repository: la pubblicazione non si ferma.
+      - name: Organizza il viaggio, dati di oggi
+        if: hashFiles('sorgenti/viaggio/rifai.sh') != ''
+        run: |
+          pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null 2>&1 || true
+          bash sorgenti/viaggio/rifai.sh || { echo "::warning::Viaggio: dati non rifatti"; git checkout -q -- viaggio; }
       - name: Solo i file del sito
         run: |
           mkdir _site
