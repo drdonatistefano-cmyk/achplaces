@@ -35,6 +35,10 @@ def minuti(t):
     return int(m.group(2) or m.group(1)) if m else 60
 
 
+# foto sbagliate nella guida, già corrette qui (guardate una a una); si tolgono quando la guida ha la foto giusta
+CORRETTE = {"bologna-bo--santo-stefano": ["0/0c/BO-Santostefano.jpg/500px-BO-Santostefano.jpg", "Paolo Carboni, CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:BO-Santostefano.jpg"]}
+
+
 def foto_grande(v, g):
     """[indirizzo della copia da 500 px, autore e licenza, pagina della foto]: Commons, come fa Scorri, o la nostra copia in g/"""
     cr = re.sub(r"\s+", " ", re.sub(r"No machine-readable author provided\.?|assumed|\(based on copyright claims\)\.?|~commonswiki", "", v[1] or "")).strip(" .")[:60]; cr = (cr + ", " if cr else "") + (v[2] or "")
@@ -117,6 +121,7 @@ def main():
                 nome_en = G["M"].get("en", {}).get("det", {}).get(pv); tr = en[pv] = json.load(open(os.path.join(RADICE, nome_en), encoding="utf-8")) if nome_en else {}
             if foto:
                 v = G["FOTO"].get(corta if foto == 3 else p["id"]); b = foto_grande(v, foto == 2) if v else None
+                b = CORRETTE.get(p["id"], b)
                 if b: grandi.setdefault(pv, {})[p["id"]] = b
             ita, nota = p.get("why") or p.get("desc") or "", p.get("statusNote") or ""
             inglesi.setdefault(pv, {})[p["id"]] = [corto(tr.get(en_k(ita), "")), corto(tr.get(en_k(nota), "") if nota else "", 200)]
