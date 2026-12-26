@@ -48,6 +48,7 @@ def forti(s, comune=''):
 
 GEN = {'chiesa': 'sacro', 'pieve': 'sacro', 'duomo': 'sacro', 'cattedrale': 'sacro', 'basilica': 'sacro', 'santuario': 'sacro', 'abbazia': 'sacro', 'convento': 'sacro', 'monastero': 'sacro', 'collegiata': 'sacro',
        'oratorio': 'sacro', 'cappella': 'sacro', 'castello': 'castello', 'rocca': 'castello', 'fortezza': 'castello', 'torre': 'torre', 'museo': 'museo', 'pinacoteca': 'museo', 'palazzo': 'palazzo', 'villa': 'villa', 'teatro': 'teatro', 'ponte': 'ponte', 'grotta': 'grotta', 'lago': 'lago', 'cascata': 'cascata', 'necropoli': 'necropoli', 'nuraghe': 'nuraghe'}
+PREP = set('di del della dello dei degli delle da dal e ed a al alla in il lo la i gli le l d dell nell sul sulla'.split())
 def genere(s): return set(GEN[w] for w in norma(s).split() if w in GEN)
 
 
@@ -58,6 +59,8 @@ def km(a, b):
 def uguali(a, b, comune='', dist=None):
     """stesso luogo? nome identico; o parole forti tutte comprese e stesso genere; o vicini (sotto 250 m) con una parola forte in comune"""
     if norma(a) == norma(b): return True
+    pa, pb = (set(w for w in norma(x).split() if w not in PREP) for x in (a, b)); corto = min(pa, pb, key=len)      # «Pompei» e «Area archeologica di Pompei»
+    if corto and (pa <= pb or pb <= pa) and any(w not in GEN and w not in ('centro', 'storico', 'area', 'archeologica', 'borgo', 'san', 'santa', 'santo') and len(w) > 3 for w in corto) and not (dist is not None and dist > 5): return not (genere(a) and genere(b) and not genere(a) & genere(b))
     ga, gb = genere(a), genere(b)
     if ga and gb and not ga & gb: return False
     fa, fb = forti(a, comune), forti(b, comune)
@@ -87,8 +90,8 @@ def leggi_guida(sorg=SORG, senza=None):
 def riconosci(G, CG, C):
     """le schede con il comune senza codice ISTAT nell'intestazione: il codice si ritrova dal nome e dalla provincia"""
     nomi = {slugify(c['n']) + '-' + c['pv'].lower(): i for i, c in C.items()}; soli = collections.Counter(slugify(c['n']) for c in C.values()); persi = []
-    for k in [k for k in CG if k.startswith('n:')]:
-        i = nomi.get(k[2:]) or next((i for i, c in C.items() if slugify(c['n']) == slugify(CG[k][0]) and soli[slugify(c['n'])] == 1), None)
+    for k in [k for k in CG if k not in C]:      # senza codice, o col codice cambiato (Sardegna 2025: Cagliari 092009 in Wikidata, 118006 nella guida)
+        i = nomi.get(CG[k][2]) or next((i for i, c in C.items() if slugify(c['n']) == slugify(CG[k][0]) and soli[slugify(c['n'])] == 1), None)
         if i: CG[i] = CG.pop(k); G[i] += G.pop(k, [])
         else: persi.append(k)
     return persi
@@ -129,10 +132,15 @@ def semplice(x):
 
 def abbandonati(istat):
     """i paesi abbandonati di tutta Italia: tipo «città fantasma» o la categoria di Wikipedia, anche quando stanno dentro una frazione"""
-    api = 'https://it.wikipedia.org/w/api.php?'; titoli = set(); coda = ["Categoria:Città fantasma d'Italia"]; viste = set()
+    api = 'https://it.wikipedia.org/w/api.php?'; titoli = set(); coda = []; viste = set()
+    for pre in ('Città fantasma', 'Centri abitati abbandonati', 'Paesi abbandonati', 'Località disabitate'):
+        try: j = json.load(urllib.request.urlopen(urllib.request.Request(api + urllib.parse.urlencode({'action': 'query', 'list': 'allcategories', 'acprefix': pre, 'aclimit': 200, 'format': 'json'}), headers=UA), timeout=60))
+        except Exception as e: print('  wikipedia:', e); continue
+        coda += ['Categoria:' + c['*'] for c in j['query']['allcategories'] if re.search(r"Italia|Abruzzo|Basilicata|Calabria|Campania|Emilia|Friuli|Lazio|Liguria|Lombardia|Marche|Molise|Piemonte|Puglia|Sardegna|Sicilia|Toscana|Trentino|Umbria|Aosta|Veneto|provincia|metropolitana", c['*'])]
+    print('categorie:', coda)
     while coda:
         c = coda.pop()
-        if c in viste or len(viste) > 60: continue
+        if c in viste or len(viste) > 160: continue
         viste.add(c); cont = {}
         while True:
             try: j = json.load(urllib.request.urlopen(urllib.request.Request(api + urllib.parse.urlencode(dict({'action': 'query', 'list': 'categorymembers', 'cmtitle': c, 'cmlimit': 500, 'format': 'json'}, **cont)), headers=UA), timeout=60))
@@ -156,11 +164,26 @@ def abbandonati(istat):
 def peso(x): return -30 * semplice(x) + x['s'] * 3 + (4 if x['voce'] else 0) + (3 if x['foto'] else 0) + (1 if x['cat'] else 0) + (2 if x['mic'] or x['tut'] else 0) + (6 if x['f'] == 'abbandonati' else 0)
 
 
-def confronta(voci, G, senza):
+def griglia(G):
+    """le schede di tutta la guida per posizione: un luogo può stare in guida sotto il comune accanto"""
+    Q = collections.defaultdict(list)
+    for l in G.values():
+        for g in l:
+            if g['id'] and g['q'] and g['q'][0]: Q[(round(g['q'][0], 2), round(g['q'][1], 2))].append(g)
+    return Q
+
+
+def accanto(x, Q):
+    a, b = round(x['q'][0], 2), round(x['q'][1], 2)
+    return [g for i in (-1, 0, 1) for j in (-1, 0, 1) for g in Q.get((round(a + i / 100, 2), round(b + j / 100, 2)), []) if km(x['q'], g['q']) < 1.5 and forti(x['n']) and uguali(x['n'], g['n'], '', km(x['q'], g['q']))]
+
+
+def confronta(voci, G, senza, Q=None):
     """voci di un comune contro le schede: (nuove, foto per le schede senza foto)"""
     nuovi, foto = [], []
     for x in voci:
         pari = [g for g in G if (x['mic'] and x['mic'] in g['mic']) or any(n and uguali(x['n'], n, x['c'], km(x['q'], g['q']) if g['q'] and g['q'][0] else None) for n in (g['n'], g['n2']))]
+        if not pari and Q: pari = accanto(x, Q)
         if not pari: nuovi.append(x)
         elif x['foto']:
             for g in pari:
@@ -170,13 +193,14 @@ def confronta(voci, G, senza):
 
 def main():
     quanti = int(sys.argv[1]) if len(sys.argv) > 1 else 0; G, CG = leggi_guida(); C = comuni_italia(); persi = riconosci(G, CG, C); print('comuni di Wikidata', len(C), 'della guida', len(CG), 'non riconosciuti', len(persi), persi[:20])
+    Q = griglia(G)
     if len(C) < 7000 and not quanti: sys.exit('elenco dei comuni incompleto')
     senza = set(json.load(open(os.path.join(QUI, 'senza-foto.json')))); istat = {c['w']: i for i, c in C.items()}; tutti = sorted(C)
     if quanti: tutti = tutti[::max(1, len(tutti) // quanti)][:quanti]
     nuovi, foto, conti, falliti, n = [], [], collections.Counter(), [], 0; coda = [tutti[i:i + 40] for i in range(0, len(tutti), 40)]; t0 = time.time()
     for i, x in abbandonati(istat).values():
         if quanti and i not in tutti: continue
-        x.update(c=C[i]['n'], i=i, pv=CG.get(i, ('', C[i]['pv']))[1], ing=int(i in CG)); a, b_ = confronta([x], G.get(i, []), senza); nuovi += a; foto += b_; conti['tot paesi abbandonati'] += 1; conti['nuovi paesi abbandonati'] += len(a)
+        x.update(c=C[i]['n'], i=i, pv=CG.get(i, ('', C[i]['pv']))[1], ing=int(i in CG)); a, b_ = confronta([x], G.get(i, []), senza, Q); nuovi += a; foto += b_; conti['tot paesi abbandonati'] += 1; conti['nuovi paesi abbandonati'] += len(a)
     while coda:
         pz = coda.pop(0); r = blocco([C[i]['w'] for i in pz])
         if r is None:
@@ -190,7 +214,7 @@ def main():
             per[i].append({'w': v(b, 'i').rsplit('/', 1)[1], 'n': v(b, 'n'), 'f': f, 't': v(b, 't').split('|')[:3], 'c': C[i]['n'], 'i': i, 'pv': CG.get(i, ('', C[i]['pv']))[1], 'q': [round(float(m.group(2)), 5), round(float(m.group(1)), 5)], 's': int(v(b, 'link') or 0),
                            'foto': urllib.parse.unquote(v(b, 'foto').rsplit('/', 1)[-1]), 'cat': v(b, 'cat'), 'voce': urllib.parse.unquote(v(b, 'voce').rsplit('/', 1)[-1]), 'mic': v(b, 'mic') and 'DBUnico.' + re.sub(r'\D', '', v(b, 'mic')), 'sito': v(b, 'sito'), 'tut': bool(v(b, 'tut')), 'ing': int(i in CG)})
         for i, l in per.items():
-            a, b_ = confronta(l, G.get(i, []), senza); nuovi += a; foto += b_
+            a, b_ = confronta(l, G.get(i, []), senza, Q); nuovi += a; foto += b_
             for x in l: conti['tot ' + x['f']] += 1
             for x in a: conti['nuovi ' + x['f']] += 1
         print(len(tutti) - sum(map(len, coda)), 'comuni,', n, 'elementi,', len(nuovi), 'nuovi,', len(foto), 'foto', int(time.time() - t0), 's', flush=True); time.sleep(1)
