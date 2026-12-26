@@ -240,13 +240,17 @@ footer{margin-top:28px;padding:20px 0 40px;font-size:13.5px;color:var(--soft)}
 /* 22/11 sera: come «🧭 Guida» di AchRecipes, sul telefono «Mappa e filtri» diventa un pulsante che galleggia in fondo */
 @media(max-width:560px){
 nav.guide a[href="/"]{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;flex:none;width:auto;
-display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 24px;border:0;border-radius:999px;color:#fff;font:700 16px var(--sans);
+display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 24px;border:0;border-radius:999px;color:#fff;font:700 16px var(--sans);white-space:nowrap;
 background:#2f7a5c;box-shadow:0 12px 28px -10px rgba(29,74,56,.85)}
 nav.guide a[href="/"]::before{content:"\\1F9ED";font-size:18px}
 nav.guide a[href="/"]:hover{background:linear-gradient(135deg,#225c45,#2f7a5c);color:#fff}
 body{padding-bottom:84px}
 }
 footer a{color:var(--soft)}
+/* 9/12/2026 ✕ per uscire, in alto a destra; 26/12: scritta qui (prima era solo in pagine.css e la ricostruzione l'aveva tolta) */
+.chiudi{position:fixed;top:calc(8px + env(safe-area-inset-top));right:12px;z-index:21;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font:600 18px/1 var(--sans);text-decoration:none}
+.chiudi:hover{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
+@media(min-width:561px) and (max-width:920px){.chiudi+header.top .w{padding-right:72px}}
 """
 
 NAV = ('<header class="top"><div class="w"><a class="marchio" href="/">Ach\'s Places Guide</a>'

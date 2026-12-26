@@ -52,6 +52,9 @@ try:
     if "data-q=" in f or 'rel="noopener"' in f: male.append("fonti: tornati data-q o rel ripetuti su ogni riga (pagina pesante)")
     if len(f.encode()) > 650_000: male.append(f"fonti: pagina di {len(f.encode()) // 1000} KB (era 541 KB dopo l'alleggerimento)")
     if "a.hostname" not in f or "x.parentNode.dataset.t" not in f: male.append("fonti: la ricerca non legge nome, dominio e tipo dalla riga")
+    # 26/12/2026: la ✕ per uscire aveva perso lo stile, scritto a mano in pagine.css e non nel programma
+    for dove in ("pagine.css", "sorgenti/pagine.py"):
+        if ".chiudi{position:fixed" not in (CASA / dove).read_text(encoding="utf-8"): male.append(f"{dove}: manca lo stile della ✕ per uscire")
 finally:
     shutil.rmtree(d, ignore_errors=True)
 print(f"prova pagine Metodo e Fonti: {len(male)} problemi")
