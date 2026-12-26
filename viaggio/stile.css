@@ -130,3 +130,5 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;strok
 @media (min-width:960px){.inviaggio{height:100dvh;overflow:hidden}.man{display:none}.piano{grid-template-columns:minmax(0,1fr) 62%;grid-template-rows:auto minmax(0,1fr);gap:0 20px;align-items:stretch;height:calc(100dvh - 81px)}#titolo{grid-column:1;padding:14px 0 8px}#titolo h1{font-size:28px}.elenco{grid-column:1;grid-row:2;padding:0;display:flex;flex-direction:column;min-height:0}.fisso{grid-row:1/3;top:0;position:relative}.lista{flex:1;min-height:0}}
 .guida{padding:11px 16px;font-size:14.5px;line-height:1.4;background:#e8f1ec;color:#1b4a37;border-bottom:1px solid var(--line)}
 @media (max-width:959px){body.inviaggio>#detto{bottom:auto;top:calc(8px + env(safe-area-inset-top))}}
+.tema{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}.tema b{display:inline!important;font-size:inherit!important;font-weight:600;color:var(--verde)}
+

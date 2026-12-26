@@ -16,6 +16,8 @@ node sorgenti/viaggio/leggi_dishes.js "$G/achdishes" "$T/dishes.json"
 cp -r viaggio "$T/prima"
 torna() { echo "::warning::Viaggio: dati nuovi non buoni, restano quelli di prima"; rm -rf viaggio; cp -r "$T/prima" viaggio; exit 0; }
 python3 sorgenti/viaggio/dati.py --dinners "$T/dinners.json" --cartella-dinners "$G/achdinners.com" --events "$G/eventi-bologna" --dishes "$T/dishes.json" --cartella-dishes "$G/achdishes" || torna
+# «Imposta il viaggio» (26/12/2026) si rifà sugli stessi luoghi: se i suoi dati non tornano, restano indietro tutti e due
+python3 sorgenti/viaggio/temi.py || torna
 node sorgenti/viaggio/prova_viaggio.js || torna
 # mai molto meno di prima: una guida letta a metà non deve svuotare la sezione
 python3 - "$T/prima" <<'P' || torna

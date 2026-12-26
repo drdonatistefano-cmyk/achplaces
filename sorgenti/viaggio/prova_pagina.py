@@ -27,7 +27,7 @@ async def main():
                 for x in ("routing.openstreetmap.de", "tile.openstreetmap.org", "upload.wikimedia.org"): await c.route(f"**/{x}/**", lambda r: r.abort())
                 az = lambda a, n=0: g.evaluate("([a,n])=>{const l=[...document.querySelectorAll('[data-az='+a+']')];l[n].click()}", [a, n]); st = lambda q: g.evaluate(q)
                 giorno = lambda: st("V.G[V.q].righe.map(r=>r.x.id).concat(V.G[V.q].sera.map(e=>e.id),V.G[V.q].cena?V.G[V.q].cena.id:[])")
-                await g.goto(U); await g.wait_for_selector("[data-az=parti]"); await g.click("[data-az=cerca]"); prova(k + ": senza un posto il tasto è spento", await g.is_disabled("#modulo .vai"))
+                await g.goto(U); await g.wait_for_url("**/imposta/**"); prova(k + ": senza un viaggio si comincia da «imposta»", True); await g.goto(U + "#dove=lecce-le"); await g.wait_for_function("window.V&&V.G"); await g.click("[data-az=cerca]"); await g.fill("#citta", ""); prova(k + ": senza un posto il tasto è spento", await g.is_disabled("#modulo .vai"))
                 await g.click("[data-az=vicino]"); await g.wait_for_timeout(500); prova(k + ": «vicino a me» trova Siena", "Siena" in await g.input_value("#citta")); await g.fill("#citta", "ferr"); await g.click("#sugg button"); await g.click('#modulo [data-k=g][data-v="2"]'); await g.fill("#data", "2026-12-30"); await g.click("#modulo .vai")
                 await g.wait_for_function("window.V&&V.G"); await g.wait_for_timeout(400); a = await giorno(); prova(k + ": il viaggio parte dal modulo", len(a) >= 6 and not await st("document.querySelector('dialog').open"), len(a))
                 await st("V.az.cambia(V.G[0].righe[1].x.id)"); a2 = await giorno(); prova(k + ": cambia", a2 != a and len(a2) == len(a))
@@ -126,7 +126,7 @@ async def main():
                 prova(k + ": ogni frase ha il suo inglese", not (manca := {x for x in manca if not re.search(r"^\d+ k?m$|^50 Top|Michelin$|^(Bib Gourmand|Emilia-Romagna a Tavola|Falstaff|Gambero Rosso|Il Golosario|Golosario|Identità Golose|Slow Food)$", x)}), sorted(manca)[:40]); await apri("?lang=en#c=ferrara-fe&d=2026-12-29&g=2&m=p")
                 await g.click("#lingua"); await g.wait_for_function("window.V&&V.G"); prova(k + ": il tasto IT torna in italiano sullo stesso viaggio", "Due giorni a Ferrara" in await g.inner_text("h1"))
                 await g.goto("about:blank"); await g.goto(U); await g.wait_for_timeout(900); await foto("inizio")
-                await g.goto("about:blank"); await g.goto(U + "#c=%3Cimg%3E&t=xx"); await g.wait_for_timeout(500); prova(k + ": un link rotto apre l'inizio", not await st("V.G&&V.G.length"))
+                await g.goto("about:blank"); await g.goto(U + "#c=%3Cimg%3E&t=xx"); await g.wait_for_url("**/imposta/**"); prova(k + ": un link rotto apre l'inizio", True); await g.goto(U + "#dove=ferrara-fe"); await g.wait_for_function("window.V&&V.G")
                 await c.unroute("**/routing.openstreetmap.de/**"); chiamate = []
                 async def osrm(r):
                     u = r.request.url; chiamate.append(u); n = u.split("driving/")[1].split("?")[0].split(";"); await r.fulfill(json={"code": "Ok", "routes": [{"legs": [{"distance": 777, "duration": 600}] * (len(n) - 1), "geometry": {"coordinates": [list(map(float, x.split(","))) for x in n]}}]})
