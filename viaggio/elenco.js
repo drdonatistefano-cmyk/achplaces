@@ -38,7 +38,7 @@ function comandi(x){var d=V.dove(x.id),p=pasto(x.id),h=tasto("scheda",x.id,t("Sc
   else h+=V.G.map(function(g,i){return x.t==="evento"&&!M.giorniEvento(x,g.giorno)?"":tasto("nel",i+"|"+x.id,V.data(g.giorno,2),"gn",d===i,"--c:"+COL[i])}).join("")+(d===V.q?(x.t==="luogo"?tasto("cambia",x.id,t("Cambia")):"")+tasto("togli",x.id,t("Togli")):"")+(x.t==="luogo"&&V.fotoTasto?V.fotoTasto(x):"");
   return '<div class="cmd">'+h+"</div>"+(x.t==="luogo"&&V.fotoRiga?V.fotoRiga(x):"")}
 /* ridisegna la riga aperta e la porta tutta in vista (tasto «Foto») */
-V.rigaRifatta=function(id){rifai(id);var b=trova(id);if(!b)return;var vista=tel()?H[POS]-man.offsetHeight:li.clientHeight,giu=b.offsetTop+b.offsetHeight-vista;if(giu>li.scrollTop)li.scrollTop=giu}
+V.rigaRifatta=function(id){rifai(id);var b=trova(id);if(!b)return;var vista=tel()?H[POS]-man.offsetHeight:li.clientHeight,giu=b.offsetTop+b.offsetHeight-vista;li.scrollTop=Math.max(giu,Math.min(li.scrollTop,b.offsetTop))}
 function piu(az,v,et,x){return '<button class="piu" data-az="'+az+'" data-v="'+e(v)+'" aria-label="'+e(t(et)+": "+x.n)+'"><i>'+ic(PIU)+"</i></button>"}
 function riga(v){var x=v.x,ap=APERTA===x.id,d=V.dove(x.id),p=pasto(x.id);VOCI[x.id]=v;
   return '<div class="r'+(ap?" ap":"")+'" data-su="'+e(x.id)+'"><div class="r1"><button class="rt" data-az="riga" data-v="'+e(x.id)+'" aria-expanded="'+ap+'">'+figura(x)+'<span class="tx"><b>'+e(x.n)+"</b><small>"+e(breve(v))+"</small>"+terza(x)+tema(x)+"</span></button>"+(d>=0?'<span class="gia" style="--c:'+COL[d]+'">'+V.data(V.G[d].giorno,2)+"</span>":p?'<span class="gia" style="--c:#8a6d1f">'+t(p)+"</span>":x.t==="locale"?piu("riga",x.id,"Scegli pranzo o cena",x):piu("nel",V.q+"|"+x.id,"Metti nel giorno",x))+"</div>"+(ap?comandi(x):"")+"</div>"}
