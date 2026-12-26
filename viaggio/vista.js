@@ -104,11 +104,11 @@ function inVista(id){return riquadri().some(function(b){return b.dataset.su===id
 function riquadri(){if(V.riquadri)return V.riquadri();var f=$(".fisso"),su=innerWidth<960?f.getBoundingClientRect().bottom:81,giu=innerHeight-(innerWidth<960?64:0);
   return [].slice.call(document.querySelectorAll("#elenco [data-su]")).filter(function(b){if(b.closest("details:not([open])"))return false;var r=b.getBoundingClientRect(),n=b.closest(".nastro"),z=n?n.getBoundingClientRect():{left:0,right:innerWidth};return r.height>0&&Math.min(r.bottom,giu)-Math.max(r.top,su)>50&&Math.min(r.right,z.right,innerWidth)-Math.max(r.left,z.left,0)>60})}
 /* il nome acceso resta dentro la cartina anche vicino ai bordi */
-function lato(x,n){var m=Math.min(190,n.length*7.6+18)/2+8,W=carta.getSize().x;return Math.round(x<m?m-x:x>W-m?W-m-x:0)}
+function lato(x,n,y){var m=Math.min(190,n.length*7.6+18)/2+8,W=carta.getSize().x-(y<210?58:0);return Math.round(x<m?m-x:x>W-m?W-m-x:0)}
 function veli(){if(!velo)return;velo.clearLayers();var ids=VISTI.concat(LUCE&&VISTI.indexOf(LUCE)<0?[LUCE]:[]);ids.forEach(function(i){var x=V.D.id[i],q=posto(i),si=i===LUCE;if(!q||SEGNI[i]||!x.q&&!si)return;
-    icona(q,'<span class="velo '+x.t+(si?" brilla":"")+(pt(q).y<60?" giu":"")+'">'+V.tg(V.guida(x))+(si?'<b style="margin-left:'+lato(pt(q).x,x.n)+'px">'+e(x.n)+"</b>":"")+"</span>",x.n,function(){V.az.scheda(i)},si?1500:-100,velo)});
+    icona(q,'<span class="velo '+x.t+(si?" brilla":"")+(pt(q).y<60?" giu":"")+'">'+V.tg(V.guida(x))+(si?'<b style="margin-left:'+lato(pt(q).x,x.n,pt(q).y)+'px">'+e(x.n)+"</b>":"")+"</span>",x.n,function(){V.az.scheda(i)},si?1500:-100,velo)});
   document.querySelectorAll("#elenco [data-su]").forEach(function(b){b.classList.toggle("acceso",b.dataset.su===LUCE)})}
-function fuoriVista(id){var q=posto(id);if(!q)return false;var z=pt(q),W=carta.getSize();return z.x<24||z.y<24||z.x>W.x-24||z.y>W.y-54-(V.sotto||0)}
+function fuoriVista(id){var q=posto(id);if(!q)return false;var z=pt(q),W=carta.getSize();return z.x<24||z.y<24||z.x>W.x-60&&z.y<150||z.x>W.x-24||z.y>W.y-54-(V.sotto||0)}
 function spegni(){if(!LUCE)return;var k=SEGNI[LUCE]&&SEGNI[LUCE].getElement();LUCE="";if(k)k.firstElementChild.classList.remove("qui","brilla");veli()}
 /* a pagina ferma: si aggiornano i punti sfumati e, se qualcuno resta fuori, la cartina si allarga per farlo vedere */
 var fp=0;function fraPoco(){clearTimeout(fp);fp=setTimeout(function(){if(!carta||!V.G||document.body.classList.contains("grande"))return;var l=riquadri(),T={};tappeOra(V.G[V.q]).forEach(function(k){T[k.id]=1});l=l.filter(function(b){return !T[b.dataset.su]&&V.D.id[b.dataset.su]&&V.D.id[b.dataset.su].q});
