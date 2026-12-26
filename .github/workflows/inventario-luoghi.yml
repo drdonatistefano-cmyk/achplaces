@@ -1,0 +1,23 @@
+name: Inventario dei luoghi, comune per comune
+# 26/12/2026 (Stefano 09:47): Wikidata di tutti i comuni a confronto con la guida (sorgenti/inventario/inventario.py). Gratis (repository
+# pubblico), circa mezz'ora. Parte quando si carica il ramo con il programma o «quanti.txt» cambiato; niente si pubblica: i risultati tornano sul ramo.
+on:
+  push:
+    branches: [claude/places-luoghi-inventario]
+    paths: [sorgenti/inventario/inventario.py, sorgenti/inventario/quanti.txt]
+permissions: { contents: write }
+concurrency: { group: inventario-luoghi, cancel-in-progress: true }
+jobs:
+  inventario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 1, sparse-checkout: sorgenti }
+      - run: python3 sorgenti/inventario/prova_inventario.py
+      - run: python3 -u sorgenti/inventario/inventario.py $(cat sorgenti/inventario/quanti.txt)
+      - name: Salva sul ramo
+        run: |
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git add --sparse sorgenti/inventario && git commit -qm "Inventario dei luoghi: risultati del $(date +%F)" || exit 0
+          git pull -q --rebase && git push -q
