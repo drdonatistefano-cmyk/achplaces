@@ -117,12 +117,43 @@ def comuni_italia():
 
 def blocco(ids):
     q = '''SELECT ?i ?com ?n (GROUP_CONCAT(DISTINCT ?tn;separator="|") AS ?t) (SAMPLE(?q) AS ?p) (SAMPLE(?f) AS ?foto) (SAMPLE(?k) AS ?cat) (SAMPLE(?s) AS ?link) (SAMPLE(?a) AS ?voce) (SAMPLE(?m) AS ?mic) (SAMPLE(?u) AS ?sito) (SAMPLE(?h) AS ?tut) WHERE {
- VALUES ?com {%s} ?i wdt:P131 ?com; wdt:P625 ?q; wdt:P31 ?ti; rdfs:label ?n. FILTER(LANG(?n)="it") ?ti rdfs:label ?tn. FILTER(LANG(?tn)="it")
+ VALUES ?com {%s} ?i (wdt:P131|(wdt:P131/wdt:P131)) ?com; wdt:P625 ?q; wdt:P31 ?ti; rdfs:label ?n. FILTER(LANG(?n)="it") ?ti rdfs:label ?tn. FILTER(LANG(?tn)="it")
  ?i wikibase:sitelinks ?s. OPTIONAL{?i wdt:P18 ?f} OPTIONAL{?i wdt:P373 ?k} OPTIONAL{?a schema:about ?i; schema:isPartOf <https://it.wikipedia.org/>} OPTIONAL{?i wdt:P5782 ?m} OPTIONAL{?i wdt:P856 ?u} OPTIONAL{?i wdt:P1435 ?h} FILTER NOT EXISTS{?i wdt:P576 ?dem. ?i wdt:P31 wd:Q16970} } GROUP BY ?i ?com ?n''' % ' '.join('wd:' + x for x in ids)
     return sparql(q, 3)
 
 
-def peso(x): return x['s'] * 3 + (4 if x['voce'] else 0) + (3 if x['foto'] else 0) + (1 if x['cat'] else 0) + (2 if x['mic'] or x['tut'] else 0) + (6 if x['f'] == 'abbandonati' else 0)
+def semplice(x):
+    """una frazione qualunque (solo «frazione», «località», «ex comune»): non è una meta da sola"""
+    return x['f'] == 'borghi' and not any(re.search(r'\bborgo\b|centro storico|villaggio|quartiere storico|rione', t, re.I) for t in x['t'])
+
+
+def abbandonati(istat):
+    """i paesi abbandonati di tutta Italia: tipo «città fantasma» o la categoria di Wikipedia, anche quando stanno dentro una frazione"""
+    api = 'https://it.wikipedia.org/w/api.php?'; titoli = set(); coda = ["Categoria:Città fantasma d'Italia"]; viste = set()
+    while coda:
+        c = coda.pop()
+        if c in viste or len(viste) > 60: continue
+        viste.add(c); cont = {}
+        while True:
+            try: j = json.load(urllib.request.urlopen(urllib.request.Request(api + urllib.parse.urlencode(dict({'action': 'query', 'list': 'categorymembers', 'cmtitle': c, 'cmlimit': 500, 'format': 'json'}, **cont)), headers=UA), timeout=60))
+            except Exception as e: print('  wikipedia:', e); break
+            for m in j.get('query', {}).get('categorymembers', []): (coda.append if m['ns'] == 14 else titoli.add)(m['title'])
+            cont = j.get('continue') or {}
+            if not cont: break
+    print('paesi abbandonati nelle categorie di Wikipedia:', len(titoli)); ids = set(); T = sorted(titoli)
+    for i in range(0, len(T), 50):
+        try: j = json.load(urllib.request.urlopen(urllib.request.Request(api + urllib.parse.urlencode({'action': 'query', 'prop': 'pageprops', 'ppprop': 'wikibase_item', 'titles': '|'.join(T[i:i + 50]), 'format': 'json'}), headers=UA), timeout=60))
+        except Exception as e: print('  wikipedia:', e); continue
+        ids |= set(p['pageprops']['wikibase_item'] for p in j['query']['pages'].values() if 'pageprops' in p)
+    b = sparql('SELECT DISTINCT ?i WHERE {?i wdt:P31/wdt:P279* wd:Q74047; wdt:P17 wd:Q38}') or []; ids |= set(v(x, 'i').rsplit('/', 1)[1] for x in b); ids = sorted(ids); fuori = {}
+    for i in range(0, len(ids), 80):
+        for x in sparql('''SELECT ?i ?n ?q ?f ?k ?s ?a ?com WHERE {VALUES ?i {%s} ?i rdfs:label ?n; wikibase:sitelinks ?s. FILTER(LANG(?n)="it") OPTIONAL{?i wdt:P625 ?q} OPTIONAL{?i wdt:P18 ?f} OPTIONAL{?i wdt:P373 ?k} OPTIONAL{?a schema:about ?i; schema:isPartOf <https://it.wikipedia.org/>} OPTIONAL{?i wdt:P131* ?com. ?com wdt:P31 wd:Q747074}}''' % ' '.join('wd:' + y for y in ids[i:i + 80])) or []:
+            w = v(x, 'i').rsplit('/', 1)[1]; m = re.match(r'Point\(([-\d.]+) ([-\d.]+)\)', v(x, 'q')); c = istat.get(v(x, 'com').rsplit('/', 1)[-1])
+            if c and m: fuori[w] = (c, {'w': w, 'n': v(x, 'n'), 'f': 'abbandonati', 't': ['città fantasma'], 'q': [round(float(m.group(2)), 5), round(float(m.group(1)), 5)], 's': int(v(x, 's') or 0), 'foto': urllib.parse.unquote(v(x, 'f').rsplit('/', 1)[-1]), 'cat': v(x, 'k'), 'voce': urllib.parse.unquote(v(x, 'a').rsplit('/', 1)[-1]), 'mic': '', 'sito': '', 'tut': False})
+    print('paesi abbandonati con punto e comune:', len(fuori), 'su', len(ids)); return fuori
+
+
+def peso(x): return -30 * semplice(x) + x['s'] * 3 + (4 if x['voce'] else 0) + (3 if x['foto'] else 0) + (1 if x['cat'] else 0) + (2 if x['mic'] or x['tut'] else 0) + (6 if x['f'] == 'abbandonati' else 0)
 
 
 def confronta(voci, G, senza):
@@ -143,6 +174,9 @@ def main():
     senza = set(json.load(open(os.path.join(QUI, 'senza-foto.json')))); istat = {c['w']: i for i, c in C.items()}; tutti = sorted(C)
     if quanti: tutti = tutti[::max(1, len(tutti) // quanti)][:quanti]
     nuovi, foto, conti, falliti, n = [], [], collections.Counter(), [], 0; coda = [tutti[i:i + 40] for i in range(0, len(tutti), 40)]; t0 = time.time()
+    for i, x in abbandonati(istat).values():
+        if quanti and i not in tutti: continue
+        x.update(c=C[i]['n'], i=i, pv=CG.get(i, ('', C[i]['pv']))[1], ing=int(i in CG)); a, b_ = confronta([x], G.get(i, []), senza); nuovi += a; foto += b_; conti['tot paesi abbandonati'] += 1; conti['nuovi paesi abbandonati'] += len(a)
     while coda:
         pz = coda.pop(0); r = blocco([C[i]['w'] for i in pz])
         if r is None:
@@ -162,7 +196,7 @@ def main():
         print(len(tutti) - sum(map(len, coda)), 'comuni,', n, 'elementi,', len(nuovi), 'nuovi,', len(foto), 'foto', int(time.time() - t0), 's', flush=True); time.sleep(1)
     visti = set(); nuovi = [x for x in sorted(nuovi, key=lambda x: -peso(x)) if not (x['w'] in visti or visti.add(x['w']))]
     # si tengono quelli che hanno almeno un segno di interesse: una voce, una foto, una tutela; gli altri si contano soltanto
-    buoni = [x for x in nuovi if x['voce'] or x['foto'] or x['mic'] or x['cat'] or x['f'] == 'abbandonati']
+    buoni = [x for x in nuovi if x['voce'] or x['foto'] or x['mic'] or x['cat'] or x['f'] == 'abbandonati']; buoni = [x for x in buoni if not semplice(x)]
     conti.update({'nuovi': len(nuovi), 'nuovi con un segno di interesse': len(buoni), 'comuni letti': len(tutti) - len(falliti), 'comuni falliti': len(falliti), 'comuni senza schede con luoghi': len(set(x['i'] for x in buoni if not x['ing'])), 'foto per schede senza foto': len(set(x['p'] for x in foto))})
     for nome, d in (('nuovi', buoni), ('foto', foto)):
         with open(os.path.join(QUI, nome + '.json'), 'w', encoding='utf-8') as f: f.write('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in d) + '\n]\n')
