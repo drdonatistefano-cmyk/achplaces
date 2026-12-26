@@ -91,6 +91,10 @@ document.addEventListener("pointerup",lascia);document.addEventListener("pointer
 /* dopo un trascinamento il dito che si alza non preme il filtro che ha sotto */
 document.addEventListener("click",function(x){if(MOSSO&&x.target.closest(".mani")){x.stopPropagation();x.preventDefault()}},true);
 var gira=0;addEventListener("resize",function(){if(!li)return;clearTimeout(gira);gira=setTimeout(function(){if(document.activeElement&&document.activeElement.id==="cercaqui")return;posa(POS,true)},120)});
+/* iPhone: chiusa la tastiera la pagina può restare spostata in su, con la testata («Dove andiamo?») sbiadita sotto la barra dell'orario:
+   si rimette al suo posto (Stefano 26/12/2026 23:43) */
+function rimetti0(){if(!document.body.classList.contains("inviaggio")||!tel())return;setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;if(scrollY||window.visualViewport&&visualViewport.offsetTop>0)scrollTo(0,0)},120)}
+document.addEventListener("focusout",rimetti0);addEventListener("pageshow",rimetti0);if(window.visualViewport)visualViewport.addEventListener("resize",rimetti0);
 /* ---- i tasti ---- */
 A.filtro=function(k){if(k==="giorno")AGG=false;TIPO=k;SUB="";APERTA="";if(k==="giorno"||!CERCA&&!AGG){LENTE=false;CERCA=""}QUANTI=PASSO;scrivi(true);if(tel()&&POS===0)posa(1);V.guarda()};
 /* «Aggiungi» (Stefano 26/12 10:49: «non funziona»: accendeva solo un filtro, e da «Tutto» non faceva niente): l'elenco sale tutto, con la

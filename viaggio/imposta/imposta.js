@@ -60,6 +60,10 @@ function carrello(){if(aperto!=="carr")return;N.metti("#carr>div",'<div class="f
 az.crea=function(){if(document.body.classList.contains("va"))return false;if(S.area==null){var l=N.aree(alComune())[0];if(!l)return false;S.area=l[0]}
   V.mio="";nascondi();var z=N.stato();history.replaceState(null,"","#"+z);document.body.classList.add("va");
   N.collega(z).then(function(u){document.body.classList.remove("va");if(u)location.href=u;else N.detto(t("Qui non ci sono abbastanza posti: allarga il viaggio o cambia tema"))}).catch(function(x){document.body.classList.remove("va");if(x==="vecchio"){location.reload();return}console.error(x);N.detto(t("Non riesco a scaricare i dati: controlla la rete e riprova"))});N.agg();return false};
+/* iPhone: chiusa la tastiera la pagina può restare spostata in su, con la testata («Dove andiamo?») sbiadita sotto la barra dell'orario:
+   si rimette al suo posto (Stefano 26/12/2026 23:43) */
+function rimetti0(){setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;if(scrollY||window.visualViewport&&visualViewport.offsetTop>0)scrollTo(0,0)},120)}
+document.addEventListener("focusout",rimetti0);addEventListener("pageshow",rimetti0);if(window.visualViewport)visualViewport.addEventListener("resize",rimetti0);
 window.addEventListener("pageshow",function(x){if(x.persisted){document.body.classList.remove("va");N.agg()}});
 
 /* ---- giri già pronti: in elenco, o uno per schermo da scorrere ---- */
