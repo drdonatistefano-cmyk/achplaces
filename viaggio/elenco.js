@@ -36,9 +36,12 @@ function pasto(id){var g=V.G[V.q];return g.pranzo&&g.pranzo.id===id?"Pranzo":g.c
 function comandi(x){var d=V.dove(x.id),p=pasto(x.id),h=tasto("scheda",x.id,t("Scheda"),"forte");
   if(x.t==="locale")h+=tasto("tavola","p"+V.q+"|"+x.id,t("A pranzo"),"",p==="Pranzo")+tasto("tavola","c"+V.q+"|"+x.id,t("A cena"),"",p==="Cena")+(p?tasto("filtro","locali",t("Cambia")):"");
   else h+=V.G.map(function(g,i){return x.t==="evento"&&!M.giorniEvento(x,g.giorno)?"":tasto("nel",i+"|"+x.id,V.data(g.giorno,2),"gn",d===i,"--c:"+COL[i])}).join("")+(d===V.q?(x.t==="luogo"?tasto("cambia",x.id,t("Cambia")):"")+tasto("togli",x.id,t("Togli")):"")+(x.t==="luogo"&&V.fotoTasto?V.fotoTasto(x):"");
-  return '<div class="cmd">'+h+"</div>"+(x.t==="luogo"&&V.fotoRiga?V.fotoRiga(x):"")}
+  return '<div class="cmd c'+h.split("<button").slice(1).length+'">'+h+"</div>"+(x.t==="luogo"&&V.fotoRiga?V.fotoRiga(x):"")}
 /* ridisegna la riga aperta e la porta tutta in vista (tasto «Foto») */
-V.rigaRifatta=function(id){rifai(id);var b=trova(id);if(!b)return;var vista=tel()?H[POS]-man.offsetHeight:li.clientHeight,giu=b.offsetTop+b.offsetHeight-vista;li.scrollTop=Math.max(giu,Math.min(li.scrollTop,b.offsetTop))}
+V.rigaRifatta=function(id){rifai(id);var b=trova(id);if(!b)return;var vista=tel()?H[POS]-man.offsetHeight:li.clientHeight,c=b.querySelector(".cmd"),su=b.offsetTop,k=c&&c.nextElementSibling&&c.lastElementChild,f=c&&c.nextElementSibling;
+  /* il pannello delle foto prende lo spazio che resta sotto l'ultima fila di tasti: nessun tasto tagliato a metà */
+  if(k){var fila=su+k.offsetTop-7;b.style.setProperty("--fph",Math.max(96,Math.min(tel()?230:280,vista-(k.offsetHeight+7+10+12)))+"px");if(su+b.offsetHeight-li.scrollTop>vista||li.scrollTop>su)su=b.offsetHeight>vista?fila:su;else return}
+  var giu=b.offsetTop+b.offsetHeight-vista;li.scrollTop=k?Math.max(0,b.offsetHeight>vista?su:giu):Math.max(giu,Math.min(li.scrollTop,b.offsetTop))}
 function piu(az,v,et,x){return '<button class="piu" data-az="'+az+'" data-v="'+e(v)+'" aria-label="'+e(t(et)+": "+x.n)+'"><i>'+ic(PIU)+"</i></button>"}
 function riga(v){var x=v.x,ap=APERTA===x.id,d=V.dove(x.id),p=pasto(x.id);VOCI[x.id]=v;
   return '<div class="r'+(ap?" ap":"")+'" data-su="'+e(x.id)+'"><div class="r1"><button class="rt" data-az="riga" data-v="'+e(x.id)+'" aria-expanded="'+ap+'">'+figura(x)+'<span class="tx"><b>'+e(x.n)+"</b><small>"+e(breve(v))+"</small>"+terza(x)+tema(x)+"</span></button>"+(d>=0?'<span class="gia" style="--c:'+COL[d]+'">'+V.data(V.G[d].giorno,2)+"</span>":p?'<span class="gia" style="--c:#8a6d1f">'+t(p)+"</span>":x.t==="locale"?piu("riga",x.id,"Scegli pranzo o cena",x):piu("nel",V.q+"|"+x.id,"Metti nel giorno",x))+"</div>"+(ap?comandi(x):"")+"</div>"}
