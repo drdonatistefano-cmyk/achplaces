@@ -38,7 +38,7 @@ function comandi(x){var d=V.dove(x.id),p=pasto(x.id),h=tasto("scheda",x.id,t("Sc
   else h+=V.G.map(function(g,i){return x.t==="evento"&&!M.giorniEvento(x,g.giorno)?"":tasto("nel",i+"|"+x.id,V.data(g.giorno,2),"gn",d===i,"--c:"+COL[i])}).join("")+(d===V.q?(x.t==="luogo"?tasto("cambia",x.id,t("Cambia")):"")+tasto("togli",x.id,t("Togli")):"")+(x.t==="luogo"&&V.fotoTasto?V.fotoTasto(x):"");
   return '<div class="cmd c'+h.split("<button").slice(1).length+'">'+h+"</div>"+(x.t==="luogo"&&V.fotoRiga?V.fotoRiga(x):"")}
 /* ridisegna la riga aperta e la porta tutta in vista (tasto «Foto») */
-V.rigaRifatta=function(id){rifai(id);var b=trova(id);if(!b)return;var vista=tel()?H[POS]-man.offsetHeight:li.clientHeight,c=b.querySelector(".cmd"),su=b.offsetTop,k=c&&c.nextElementSibling&&c.lastElementChild,f=c&&c.nextElementSibling;
+V.rigaRifatta=function(id){rifai(id);var b=trova(id);if(!b)return;if(tel()&&POS===1&&b.querySelector(".cmd+*")&&H[1]-man.offsetHeight<190)posa(2);var vista=tel()?H[POS]-man.offsetHeight:li.clientHeight,c=b.querySelector(".cmd"),su=b.offsetTop,k=c&&c.nextElementSibling&&c.lastElementChild,f=c&&c.nextElementSibling;
   /* il pannello delle foto prende lo spazio che resta sotto l'ultima fila di tasti: nessun tasto tagliato a metà */
   if(k){var fila=su+k.offsetTop-7;b.style.setProperty("--fph",Math.max(96,Math.min(tel()?230:280,vista-(k.offsetHeight+7+10+12)))+"px");if(su+b.offsetHeight-li.scrollTop>vista||li.scrollTop>su)su=b.offsetHeight>vista?fila:su;else return}
   var giu=b.offsetTop+b.offsetHeight-vista;li.scrollTop=k?Math.max(0,b.offsetHeight>vista?su:giu):Math.max(giu,Math.min(li.scrollTop,b.offsetTop))}

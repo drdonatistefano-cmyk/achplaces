@@ -300,5 +300,16 @@ var INGLESE={
 "Niente con questo filtro.": "Nothing with this filter.",
 "Questo giorno è vuoto: aggiungi i luoghi dai filtri qui sopra.": "This day is empty: add places from the filters above.",
 "Tocca + per mettere un luogo o un evento nel giorno {n}; per un ristorante scegli pranzo o cena.": "Tap + to put a place or an event in day {n}; for a restaurant choose lunch or dinner.",
-"I tuoi temi": "Your themes"
+"I tuoi temi": "Your themes",
+"Cerco le foto…": "Looking for photos…",
+"Le foto non arrivano: riprova fra poco.": "The photos are not loading: try again shortly.",
+"Di questo posto non abbiamo ancora una foto.": "We do not have a photo of this place yet.",
+"Cerca su Wikimedia Commons": "Search Wikimedia Commons",
+"Apri la foto {n} di {m}": "Open photo {n} of {m}",
+"Foto {n} di {m}": "Photo {n} of {m}",
+"{n} di {m}": "{n} of {m}",
+"Dalla seconda: Wikimedia Commons, non controllate": "From the second: Wikimedia Commons, not checked",
+"Da Wikimedia Commons, non controllate da noi": "From Wikimedia Commons, not checked by us",
+"autore sulla pagina": "author on the page",
+"Tutte le foto dell'itinerario": "All the photos of the trip"
 };
