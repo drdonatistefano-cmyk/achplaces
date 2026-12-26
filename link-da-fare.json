@@ -64,6 +64,16 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Nembro|Biblioteca Centro Cultura Tullio Carrara",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-26",
+   "vedi": "https://achevents.com/bergamo/?luogo=Biblioteca%20Centro%20Cultura%20Tullio%20Carrara&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Catania|2:lab",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-24",
@@ -144,16 +154,6 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Lodi|Museo della Stampa e della Stampa d’Arte a Lodi Lodi",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-12-24",
-   "vedi": "https://achevents.com/lodi/?luogo=Museo%20della%20Stampa%20e%20della%20Stampa%20d%E2%80%99Arte%20a%20Lodi%20Lodi&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Matera|Momart Gallery",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-22",
@@ -204,16 +204,6 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Fiorano Modenese|Chiesa parrocchiale di Fiorano Fiorano Modenese",
-   "dettaglio": "1 mostra/e, 1 spettacolo/i",
-   "dal": "2026-12-25",
-   "vedi": "https://achevents.com/modena/?luogo=Chiesa%20parrocchiale%20di%20Fiorano%20Fiorano%20Modenese&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Fiorano Modenese|Cinema Teatro Astoria Fiorano Modenese",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-25",
@@ -248,6 +238,26 @@
    "dettaglio": "1 mostra/e, 1 spettacolo/i",
    "dal": "2026-12-25",
    "vedi": "https://achevents.com/napoli/?luogo=Parco%20Archeologico%20di%20Ercolano%20Ercolano&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Nuoro|Spazio Ilisso",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-26",
+   "vedi": "https://achevents.com/nuoro/?luogo=Spazio%20Ilisso&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Ulassai|CaMuC – Casa Museo Cannas",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-26",
+   "vedi": "https://achevents.com/nuoro/?luogo=CaMuC%20%E2%80%93%20Casa%20Museo%20Cannas&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -308,6 +318,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-25",
    "vedi": "https://achevents.com/ragusa/?luogo=Laveronica%20Arte%20Contemporanea&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Ragusa|Palazzo Sortino Trono",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-26",
+   "vedi": "https://achevents.com/ragusa/?luogo=Palazzo%20Sortino%20Trono&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -408,6 +428,36 @@
    "dettaglio": "1 mostra/e, 1 spettacolo/i",
    "dal": "2026-12-24",
    "vedi": "https://achevents.com/taranto/?luogo=Centro%20storico&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Terni|Campo De Li Giochi",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-26",
+   "vedi": "https://achevents.com/terni/?luogo=Campo%20De%20Li%20Giochi&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Terni|Sala Carroponte",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-26",
+   "vedi": "https://achevents.com/terni/?luogo=Sala%20Carroponte&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Torino|GAM",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-26",
+   "vedi": "https://achevents.com/torino/?luogo=GAM&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -618,6 +668,16 @@
    "dettaglio": "2 mostra/e",
    "dal": "2026-12-23",
    "vedi": "https://achevents.com/venezia/?luogo=Le%20Stanze%20della%20Fotografia&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Venezia|MUVEC",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-26",
+   "vedi": "https://achevents.com/venezia/?luogo=MUVEC&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   }
  ]
