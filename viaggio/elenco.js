@@ -4,7 +4,7 @@
    scorrendo l'elenco la cartina non si riquadra. Si carica prima di vista.js, che chiama V.elenco. */
 (function(){"use strict";
 var $=V.$,e=V.esc,M=V.M,t=V.t,A=V.az,COL=V.COL=["#1f6b4f","#b0481a","#3c56a8"];
-var TIPO="giorno",SUB="",APERTA="",CERCA="",LENTE=false,PASSO=15,QUANTI=PASSO,VOCI={},ULTIMO="",NOTA="",VF="";
+var TIPO="giorno",SUB="",APERTA="",CERCA="",LENTE=false,PASSO=15,QUANTI=PASSO,VOCI={},ULTIMO="",NOTA="",VF="",AGG=false;
 function ic(d){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'}
 var PIU="M12 5v14M5 12h14",LEN="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M20 20l-4.700-4.700",RIGHE="M4 7h16M4 12h16M4 17h16";
 var GU={luoghi:"places",locali:"dinners",eventi:"events"},NOMI={giorno:"Il giorno",tutto:"Tutto",luoghi:"Luoghi",locali:"Ristoranti",eventi:"Eventi"};
@@ -46,7 +46,7 @@ function tappe(){var g=V.G[V.q],l=[],n=0,lontano=function(r,alt){var y=(alt||[])
   g.sera.forEach(function(x){l.push({x:x,a:M.minutiOra(x.ora)||1260,p:"",av:[]})});if(g.cena)l.push({x:g.cena,a:g.cenaAlle,p:"Cena",ap:M.aperto(g.cena,g.giorno),av:lontano(g.cena,g.altCena)});return l.sort(function(a,b){return a.a-b.a})}
 function vuoto(et){return '<button class="agg" data-az="allarga">'+ic(PIU)+t(et)+"</button>"}
 function giorno(){var g=V.G[V.q],l=tappe();return g.avvisi.map(function(a){return '<div class="avv">'+e(a)+"</div>"}).join("")+(g.righe.length+g.sera.length?"":'<p class="nul">'+t("Questo giorno è vuoto: aggiungi i luoghi dai filtri qui sopra.")+"</p>")+l.map(rigaGiorno).join("")+(g.pranzo?"":vuoto("Scegli il pranzo"))+(g.cena?"":vuoto("Scegli la cena"))+'<div class="fine">'+tasto("riepilogo","",t("Riepilogo viaggio"))+(V.piatti().length?tasto("piatti","",t("Piatti tipici")):"")+(V.G.length>1?tasto("menogiorno","",t("Elimina questo giorno")):"")+"</div>"}
-function corpo(){VOCI={};if(TIPO==="giorno"&&CERCA.length<2)return giorno()+NOTA;var l=voci();return (l.length?l.slice(0,QUANTI).map(riga).join("")+(l.length>QUANTI?tasto("altri","",t("Mostra altri"),"alt"):""):'<p class="nul">'+t(CERCA.length>1?"Nessun risultato qui intorno: prova un altro nome.":"Niente con questo filtro.")+"</p>")+NOTA}
+function corpo(){VOCI={};if(TIPO==="giorno"&&CERCA.length<2)return giorno()+NOTA;var l=voci();return (AGG?'<p class="guida">'+t("Tocca + per mettere un luogo o un evento nel giorno {n}; per un ristorante scegli pranzo o cena.",{n:V.q+1})+"</p>":"")+(l.length?l.slice(0,QUANTI).map(riga).join("")+(l.length>QUANTI?tasto("altri","",t("Mostra altri"),"alt"):""):'<p class="nul">'+t(CERCA.length>1?"Nessun risultato qui intorno: prova un altro nome.":"Niente con questo filtro.")+"</p>")+NOTA}
 /* ---- i filtri ---- */
 function filtri(){var l=FIL[TIPO]||[];return '<div class="cinque" role="group" aria-label="'+t("Che cosa vedi nell'elenco")+'">'+["giorno","tutto","luoghi","locali","eventi"].map(function(z){return '<button data-az="filtro" data-v="'+z+'" aria-pressed="'+(TIPO===z)+'">'+(GU[z]?V.tg(GU[z]):z==="giorno"?'<i class="n" style="--c:'+COL[V.q]+'">'+(V.q+1)+"</i>":ic(RIGHE))+"<span>"+t(NOMI[z])+"</span></button>"}).join("")+"</div>"+
   (l.length?'<div class="sec"><button class="len" data-az="lente" aria-label="'+t("Cerca per nome")+'" aria-pressed="'+LENTE+'">'+ic(LEN)+'</button><div class="ff">'+l.map(function(z){return TIPO==="tutto"||V.din[TIPO].some(function(v){return z[2](v.x,v)})?tasto("sub",z[0],t(z[1]),"",SUB===z[0]):""}).join("")+"</div></div>":"")+(LENTE?'<input id="cercaqui" type="search" enterkeyhint="search" aria-label="'+t("Cerca per nome")+'" placeholder="'+t("Cerca per nome")+'" value="'+e(CERCA)+'">':"")}
@@ -85,12 +85,15 @@ document.addEventListener("pointerup",lascia);document.addEventListener("pointer
 document.addEventListener("click",function(x){if(MOSSO&&x.target.closest(".mani")){x.stopPropagation();x.preventDefault()}},true);
 var gira=0;addEventListener("resize",function(){if(!li)return;clearTimeout(gira);gira=setTimeout(function(){if(document.activeElement&&document.activeElement.id==="cercaqui")return;posa(POS,true)},120)});
 /* ---- i tasti ---- */
-A.filtro=function(k){TIPO=k;SUB="";APERTA="";if(k==="giorno"||!CERCA){LENTE=false;CERCA=""}QUANTI=PASSO;scrivi(true);if(tel()&&POS===0)posa(1);V.guarda()};
+A.filtro=function(k){if(k==="giorno")AGG=false;TIPO=k;SUB="";APERTA="";if(k==="giorno"||!CERCA&&!AGG){LENTE=false;CERCA=""}QUANTI=PASSO;scrivi(true);if(tel()&&POS===0)posa(1);V.guarda()};
+/* «Aggiungi» (Stefano 26/12 10:49: «non funziona»: accendeva solo un filtro, e da «Tutto» non faceva niente): l'elenco sale tutto, con la
+   ricerca pronta e la riga che dice che cosa toccare; toccato di nuovo, porta a scrivere nella ricerca */
+V.aggiungi=function(){if(!li)return;if(AGG&&LENTE&&(!tel()||POS===2)){$("#cercaqui").focus();return}if(TIPO==="giorno")TIPO="tutto";SUB="";APERTA="";QUANTI=PASSO;AGG=LENTE=true;scrivi(true);if(tel())posa(2);V.guarda()};
 A.sub=function(k){SUB=SUB===k?"":k;APERTA="";QUANTI=PASSO;scrivi(true);V.guarda()};
 A.altri=function(){QUANTI+=PASSO;scrivi();V.guarda()};
-A.lente=function(){LENTE=!LENTE;CERCA="";scrivi(true);if(LENTE){if(tel())posa(2);$("#cercaqui").focus({preventScroll:true})}else if(tel())posa(1);V.guarda()};
-A.riga=function(id){var era=APERTA;APERTA=era===id?"":id;if(era&&era!==id)rifai(era);rifai(id);if(!APERTA)return;var b=trova(id);if(tel()&&POS===2)posa(1);if(tel()&&POS===0)posa(1);
-  var alto=b.offsetTop,vista=tel()?V.sotto-man.offsetHeight:li.clientHeight;if(alto<li.scrollTop)li.scrollTop=alto;else if(alto+b.offsetHeight>li.scrollTop+vista)li.scrollTop=alto+b.offsetHeight-vista;
+A.lente=function(){LENTE=!LENTE;if(!LENTE)AGG=false;CERCA="";scrivi(true);if(LENTE){if(tel())posa(2);$("#cercaqui").focus({preventScroll:true})}else if(tel())posa(1);V.guarda()};
+A.riga=function(id){var era=APERTA;APERTA=era===id?"":id;if(era&&era!==id)rifai(era);rifai(id);if(!APERTA)return;var b=trova(id);if(tel()&&POS===2&&!AGG)posa(1);if(tel()&&POS===0)posa(1);
+  var alto=b.offsetTop,vista=tel()?H[POS]-man.offsetHeight:li.clientHeight;if(alto<li.scrollTop)li.scrollTop=alto;else if(alto+b.offsetHeight>li.scrollTop+vista)li.scrollTop=alto+b.offsetHeight-vista;
   A.luce(id)};
 document.addEventListener("input",function(x){if(x.target.id!=="cercaqui")return;CERCA=x.target.value;QUANTI=PASSO;clearTimeout(cerca.t);cerca.t=setTimeout(function(){var h=corpo();ULTIMO=h;li.innerHTML=h;li.scrollTop=0;VF=filtri();V.guarda()},120)});
 })();

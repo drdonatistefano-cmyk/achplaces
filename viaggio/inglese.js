@@ -298,5 +298,6 @@ var INGLESE={
 "Scegli il pranzo": "Choose lunch",
 "Scegli la cena": "Choose dinner",
 "Niente con questo filtro.": "Nothing with this filter.",
-"Questo giorno è vuoto: aggiungi i luoghi dai filtri qui sopra.": "This day is empty: add places from the filters above."
+"Questo giorno è vuoto: aggiungi i luoghi dai filtri qui sopra.": "This day is empty: add places from the filters above.",
+"Tocca + per mettere un luogo o un evento nel giorno {n}; per un ristorante scegli pranzo o cena.": "Tap + to put a place or an event in day {n}; for a restaurant choose lunch or dinner."
 };
