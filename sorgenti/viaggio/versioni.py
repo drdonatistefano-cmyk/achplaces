@@ -4,7 +4,7 @@ quello nuovo e non mescola mai pezzi vecchi e nuovi (25/12/2026). Da lanciare do
 uso: python3 sorgenti/viaggio/versioni.py"""
 import hashlib, os, re
 V = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "viaggio"); p = os.path.join(V, "index.html"); s = open(p, encoding="utf-8").read()
-for f in ("stile.css", "inglese.js", "motore.js", "base.js", "vista.js"):
+for f in ("stile.css", "inglese.js", "motore.js", "base.js", "elenco.js", "vista.js"):
     v = hashlib.md5(open(os.path.join(V, f), "rb").read()).hexdigest()[:8]
     s, n = re.subn(r'((?:src|href)=")' + re.escape(f) + r'(?:\?v=\w+)?"', r'\g<1>' + f + "?v=" + v + '"', s); assert n == 1, f
 open(p, "w", encoding="utf-8").write(s)

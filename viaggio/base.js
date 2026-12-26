@@ -98,7 +98,7 @@ V.az.tavola=function(v){var k=v.slice(0,2),id=v.slice(3);tocca(function(){for(va
 V.az.piugiorno=function(){if(+S.g>2)return;serba();S.g=String(+S.g+1);V.O.giorni=+S.g;E.fissi.push(null);V.q=+S.g-1;V.din=null;E.toccato=true;ridisegna(true);V.az.giorno(V.q);V.detto(t("Aggiunto il giorno {g}: cambialo come vuoi",{g:S.g}),1)};
 V.az.menogiorno=function(){if(+S.g<2)return;serba();var q=V.q;S.g=String(+S.g-1);V.O.giorni=+S.g;E.fissi.splice(q,1);var tv={};for(var k in E.tavole){var n=+k[1];if(n!==q)tv[k[0]+(n>q?n-1:n)]=E.tavole[k]}E.tavole=tv;V.q=Math.min(q,+S.g-1);V.din=null;E.toccato=true;ridisegna(true);V.detto(t("Giorno {g} eliminato",{g:q+1}),1)};
 V.az.cambia=function(id){var p=M.cambia(V.D,V.O,V.G,V.q,id);if(!p)return V.detto(t("Non ci sono altri luoghi adatti qui vicino"));tocca(function(){E.via[id]=1;E.fissi[V.q]=E.fissi[V.q].map(function(x){return x===id?p.id:x})});V.detto(t("Al suo posto: {n}",{n:p.n}),1)};
-V.az.allarga=function(){if(S.tp.length+S.gd.length){S.tp=[];S.gd=[];O.aggiorna()}else{V.az.dintorni("locali");$("#dint").scrollIntoView({behavior:"smooth"})}};
+V.az.allarga=function(){if(S.tp.length+S.gd.length){S.tp=[];S.gd=[];O.aggiorna()}else{V.az.dintorni("locali")}};
 V.az.dintorni=function(v){V.scheda=v;V.vista("dintorni")};
 V.az.condividi=function(){var u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){V.detto(t("Link copiato: chi lo apre vede questo viaggio"))});else V.detto(t("Copia il link dalla barra in alto"))};
 
