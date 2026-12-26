@@ -130,7 +130,7 @@ function inAuto(o){return Object.assign({},o,{modo:"a",raggio:Math.min(RAGGIO.a,
 function modoGiorno(o,l){return o.modo==="p"&&l.some(function(p){return p.q&&km(o.base,p.q)>RAGGIO.p})?inAuto(o):o}
 function componi(D,o){return componiDa(D,o)}
 function componiDa(D,o0){var o=o0,usati={},scarti={},G=[],piatti={},cene={};var cand=adatti(D,o);for(var kt in (o.tavole||{}))cene[o.tavole[kt]]=1;      // scelti a mano: non si ripropongono altrove
-  var candP=cand;for(var i=0;i<o0.giorni;i++){o=o0;cand=candP;var g=piu(o.giorno,i),gia=((o.fissi||[])[i]||[]).map(function(id){return D.id[id]}).filter(Boolean),l;
+  var candP=cand;for(var i=0;i<o0.giorni;i++){o=o0.basi&&o0.basi[i]?Object.assign({},o0,o0.basi[i]):o0;cand=candP;var g=piu(o.giorno,i),gia=((o.fissi||[])[i]||[]).map(function(id){return D.id[id]}).filter(Boolean),l;
     if(o.fissi&&o.fissi[i])l=gia.filter(function(p){return p.t==="luogo"});
     else l=scegli(cand.filter(function(p){return !usati[p.id]&&!((o.fissi||[]).some(function(f){return f&&f.indexOf(p.id)>=0}))}),o,g,[]);
     if(o0.modo==="p"){if(o0.fissi&&o0.fissi[i])o=modoGiorno(o0,l);

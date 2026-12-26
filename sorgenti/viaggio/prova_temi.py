@@ -49,6 +49,27 @@ async def main():
                 await g.locator("[data-f=crea]:visible").nth(1 if i == 4 and False else 0).click() if i != 4 else await g.locator("section").nth(1).locator(".crea").click()
                 await g.wait_for_selector("#giro[open] ol li", timeout=8000); prova(n + "il giro si apre con le tappe", await g.locator("#giro ol li").count() >= 3); await g.click("[data-f=gg] >> nth=1"); await g.wait_for_timeout(200); await g.click("[data-f=chiudi]")
             prova(nome + ": nessun errore", not err, str(err[:3])); await c.close()
+        # la pagina scelta (Carrello, 26/12 12:25): quattro varianti, i giri dietro il pulsante, Scorri, posti con poco, e la schermata del viaggio di sempre
+        for nome, w, h in (("telefono", 390, 780), ("telefono piccolo", 360, 640), ("pc", 1280, 760)):
+            c = await b.new_context(viewport={"width": w, "height": h}, has_touch=w < 500, is_mobile=w < 500, locale="it-IT"); g = await c.new_page(); err = []; g.on("pageerror", lambda e: err.append(str(e)[:200]))
+            for x in ("tile.openstreetmap.org", "routing.openstreetmap.de", "upload.wikimedia.org"): await c.route(f"**/{x}/**", lambda r: r.abort())
+            U = f"http://127.0.0.1:{S.server_port}/viaggio/prototipi/carrello.html"
+            for v in range(1, 5):
+                n = f"{nome}, carrello {v}: "; await g.goto("about:blank"); await g.goto(U + "#" + str(v)); await g.wait_for_function("window.N&&N.pronto", timeout=30000); await g.wait_for_timeout(400)
+                prova(n + "niente fuori dallo schermo", await g.evaluate("()=>[...document.querySelectorAll('#main button,#main input')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&!e.closest('[data-sc],svg')&&(r.left<-1||r.right>innerWidth+1)}).map(e=>e.className+e.textContent.slice(0,20)).join()") == "")
+                prova(n + "senza temi non si crea", await g.is_disabled(".cr .crea"))
+                await g.click(".el .gett button >> nth=0" if v == 4 else ".el [data-f=piu] >> nth=0"); await g.click(".cons button >> nth=0"); k = await g.evaluate("[N.nome(),N.chiavi().join()].join()")
+                await g.click("[data-f=pronti]"); prova(n + "giri pronti in elenco", await g.locator("#pronti .gg button").count() >= 4); await g.click("#pronti [data-v=scorri]"); await g.wait_for_timeout(300); await g.click("#pronti [data-f=avanti] >> nth=0"); await g.wait_for_timeout(1000)
+                prova(n + "scorrendo si guarda un altro giro", await g.evaluate("[N.nome(),N.chiavi().join()].join()") != k); await g.click("#pronti [data-f=pronti]"); await g.wait_for_timeout(200)
+                prova(n + "chiudendo torna il mio carrello", await g.evaluate("[N.nome(),N.chiavi().join()].join()") == k)
+                await g.click(".cr .crea"); await g.wait_for_function("window.V&&V.G", timeout=15000); await g.wait_for_timeout(300)
+                r = await g.evaluate("[document.querySelector('h1').textContent,V.G.every(x=>x.righe.length>=2),V.G.some(x=>x.righe.some(r=>r.chiuso&&r.x.t==='luogo'&&!V.M.aperto(r.x,x.giorno).length)),!!document.querySelector('.r')]"); prova(n + "si apre la schermata del viaggio già piena", bool(r[0]) and r[1] and r[3], str(r)); prova(n + "nessun luogo chiuso quel giorno", not r[2])
+                await g.click("nav.basso [data-az=vai]"); await g.wait_for_timeout(500); pr = await g.evaluate("V.G[V.q].righe.length+V.G[V.q].sera.length"); await g.click(".lista .piu >> nth=0"); await g.wait_for_timeout(300); prova(n + "il viaggio si rielabora", await g.evaluate("V.G[V.q].righe.length+V.G[V.q].sera.length") >= pr)
+                await g.click(".pillola"); await g.wait_for_function("window.N&&N.pronto", timeout=30000); prova(n + "dalla barra si torna alle scelte", await g.evaluate("[N.nome(),N.chiavi().join()].join()") == k)
+            await g.evaluate("()=>{N.S.liv='comune';N.S.area=N.I.comuni.findIndex(c=>c[0]==='Gerace');N.S.voci={};N.S.voci[N.vk.etruschi]=2;N.agg()}"); prova(nome + ": posto con poco, si propone di allargare", await g.locator(".pochi button").count() >= 1); q = await g.evaluate("N.quanti()"); await g.click(".pochi button >> nth=0"); prova(nome + ": allargando i posti crescono", await g.evaluate("N.quanti()") > q)
+            if nome == "telefono":
+                m = await g.evaluate("""async()=>{const male=[];for(let i=0;i<N.I.giri.length;i++){N.az.giro(i);N.S.g=2;const u=await N.collega('x');if(!u){male.push('vuoto '+N.titolo());continue}const h=new URLSearchParams(u.split('#')[1]),b=(h.get('b')||h.get('c')).split('.');if(h.get('t').split('|').some(x=>!x)||/undefined|null/.test(u)||b.some(x=>!x))male.push(N.titolo()+' '+u.slice(0,200))}return male}"""); prova("ogni giro pronto diventa un viaggio", not m, str(m[:4]))
+            prova(nome + ": carrello senza errori", not err, str(err[:3])); await c.close()
         await b.close()
     print(f"prova temi: {ok} riuscite, {len(male)} fallite"); sys.exit(1 if male else 0)
 asyncio.run(main())

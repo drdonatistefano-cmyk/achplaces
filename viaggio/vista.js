@@ -4,7 +4,8 @@ var $=V.$,e=V.esc,M=V.M,t=V.t,carta=null,fg=$("#foglio");
 var IC={cambia:'<path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/>',togli:'<path d="M6 6l12 12M18 6 6 18"/>',piu:'<path d="M12 5v14M5 12h14"/>'};
 function tondo(az,v,ic,et){return '<button class="tondo" data-az="'+az+'" data-v="'+e(v)+'" aria-label="'+e(et)+'" title="'+e(et)+'"><svg viewBox="0 0 24 24">'+IC[ic]+"</svg></button>"}
 function pill(){var r=V.riassunto();$("#pill").innerHTML="<b>"+e(r[0])+"</b>"+e(r[1]+", "+r[2].toLowerCase())}
-V.az.cerca=function(){fg.firstElementChild.innerHTML='<div class="cima"><h2>'+t("Il tuo viaggio")+'</h2><button class="tondo" data-az="chiudi" aria-label="'+t("Chiudi")+'"><svg viewBox="0 0 24 24">'+IC.togli+"</svg></button></div>"+V.modulo();fg.showModal()};
+V.IMPOSTA="prototipi/carrello.html";
+V.az.cerca=function(){if(V.S.z){location.href=V.IMPOSTA+"#"+V.S.z;return}fg.firstElementChild.innerHTML='<div class="cima"><h2>'+t("Il tuo viaggio")+'</h2><button class="tondo" data-az="chiudi" aria-label="'+t("Chiudi")+'"><svg viewBox="0 0 24 24">'+IC.togli+"</svg></button></div>"+V.modulo();fg.showModal()};
 fg.addEventListener("click",function(x){if(x.target===fg)fg.close()});
 var COL=V.COL;
 /* ---- la scheda: luogo, ristorante o evento, letta senza lasciare il viaggio ---- */
@@ -129,7 +130,7 @@ V.az.chiudirie=function(){rie.close()};
 V.az.sullamappa=function(i){rie.close();if(+i!==V.q)vg(i);V.az.grande(true)};
 V.az.modifica=function(i){rie.close();document.body.classList.contains("grande")&&V.az.grande();V.az.giorno(i)};
 V.az.stampa=function(){var d=$("#carta-stampa")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"carta-stampa"}));d.innerHTML=riepilogo();if(rie.open)rie.close();setTimeout(function(){print()},60)};
-function riepilogo(){var O=V.O;return '<div class="cima"><h2 id="rie-t">'+t(["Un giorno a {c}","Due giorni a {c}","Tre giorni a {c}"][O.giorni-1],{c:e(O.nome)})+"</h2>"+tondo("chiudirie","","togli",t("Chiudi"))+"</div>"+
+function riepilogo(){var O=V.O;return '<div class="cima"><h2 id="rie-t">'+e(V.titolo(O.nome))+"</h2>"+tondo("chiudirie","","togli",t("Chiudi"))+"</div>"+
   V.G.map(function(g,i){var T=tappeOra(g),fine=g.righe.length?g.righe[g.righe.length-1].b:0;return '<section class="rg" style="--c:'+COL[i]+'"><h3><b>'+t("Giorno {n}",{n:i+1})+"</b> "+V.data(g.giorno)+'</h3><p class="tot">'+(T.length?tappe(g)+(fine?", "+t("dalle {a} alle {b}",{a:M.hhmm(g.righe[0].a),b:M.hhmm(fine)}):"")+(g.righe.length>1?", "+V.tempi(g):""):t("Ancora vuoto: aggiungi i luoghi."))+"</p><ol>"+
     T.map(function(k,z){return (k.s&&z?'<li class="str">'+V.strada(k.s)+"</li>":"")+'<li><button data-az="scheda" data-v="'+e(k.id)+'"><time>'+M.hhmm(k.a)+'</time><i class="n'+(k.n?"":" logo")+'">'+segno(k)+"</i><span>"+(k.cibo?"<small>"+t(k.cibo)+"</small>":"")+"<b>"+e(k.x.n)+"</b>"+(k.r&&k.r.chiuso?"<em>"+e(k.r.chiuso)+"</em>":k.x.t==="luogo"?"<small>"+t("{m} di visita",{m:V.minuti(k.x.min)})+"</small>":"")+"</span></button>"+"</li>"}).join("")+
     '</ol><div class="az"><button data-az="sullamappa" data-v="'+i+'">'+t("Vedi il percorso")+'</button><button data-az="modifica" data-v="'+i+'">'+t("Modifica")+"</button>"+(g.righe.length?'<a href="'+V.gmaps(g)+'" target="_blank" rel="noopener">Google Maps</a>':"")+"</div></section>"}).join("")+
@@ -141,7 +142,7 @@ var dopo=0;V.vista=function(perche){pill();if(perche==="dintorni")return V.filtr
   if(!$("#carta")||perche==="nuovo")guscio()
   $("#giorni").innerHTML=V.G.map(function(x,i){return '<button role="tab" data-az="giorno" data-v="'+i+'" aria-selected="'+(i===V.q)+'" style="--c:'+COL[i]+'"><b>'+t("Giorno {n}",{n:i+1})+"</b><small>"+V.data(x.giorno,1)+"</small></button>"}).join("")+(V.G.length<3?'<button class="nuovo" data-az="piugiorno" aria-label="'+t("Aggiungi un giorno")+'"><b>+</b><small>'+t("giorno")+"</small></button>":"");
   $("#barra").innerHTML="<span>"+V.tempi(g)+"</span>"+(g.righe.length?'<a href="'+V.gmaps(g)+'" target="_blank" rel="noopener">'+t("Apri in Google Maps")+"</a>":"");
-  tappeOra(g);document.body.classList.add("inviaggio");$("#titolo").innerHTML="<h1>"+t(["Un giorno a {c}","Due giorni a {c}","Tre giorni a {c}"][O.giorni-1],{c:e(O.nome)})+"</h1>";
+  tappeOra(g);document.body.classList.add("inviaggio");$("#titolo").innerHTML="<h1>"+e(V.titolo(O.nome))+"</h1>";
   V.elenco(perche,V.guide("strette")+'<p class="nota">'+t("I tempi di visita sono stime. Gli orari vengono dai gestori, dal Ministero della Cultura e da OpenStreetMap e possono cambiare: dove non vedi «Aperto» non li conosciamo. Controlla prima di partire.")+" "+t("Dati del {d}.",{d:V.EN?V.IDX.agg:V.IDX.agg.split("-").reverse().join("/")})+' <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">'+t("Segnala un errore della mappa")+"</a></p>");
   /* prima l'elenco, che è quello che si è toccato; la cartina nel fotogramma dopo */
   if(carta){cancelAnimationFrame(dopo);dopo=requestAnimationFrame(function(){dopo=requestAnimationFrame(mappa)})}else mappa();if(rie.open)rie.firstElementChild.innerHTML=riepilogo();if(sch.open){if(V.aperta&&V.D.id[V.aperta]){var sy=sch.firstElementChild.scrollTop;sch.firstElementChild.innerHTML=scheda(V.aperta);sch.firstElementChild.scrollTop=sy}else sch.close()}
