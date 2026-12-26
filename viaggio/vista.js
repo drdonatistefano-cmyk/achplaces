@@ -80,7 +80,7 @@ function tappeOra(g){var n=0,l=g.righe.map(function(r){var c=r.x.t==="locale",v=
 /* il segno di una tappa: numero per i luoghi, tondino della guida per eventi e ristoranti */
 function segno(k){return k.n?k.n:V.tg(V.guida(k.x))}
 function tinta(k){return k.cibo?"#8a6d1f":k.x.t==="evento"?"#3d5f7d":COL[V.q]}
-function posti(T,via){var W=carta.getSize().x,H=carta.getSize().y,messi=[{x:W-54,y:0,w:54,h:142},{x:0,y:H-54,w:($(".suimappa")||{offsetWidth:240}).offsetWidth+14,h:54},{x:W-190,y:H-20,w:190,h:20}],pp=T.map(function(k){return pt(k.q)}),out=[],st=[],W0=via.map(pt);
+function posti(T,via){var W=carta.getSize().x,H=carta.getSize().y,messi=[{x:W-54,y:0,w:54,h:142},{x:0,y:H-54,w:($(".suimappa")||{offsetWidth:240}).offsetWidth+14,h:54},{x:W-190,y:H-20,w:190,h:20}].concat(V.sotto?[{x:0,y:H-V.sotto-24,w:W,h:V.sotto+24}]:[]),pp=T.map(function(k){return pt(k.q)}),out=[],st=[],W0=via.map(pt);
   for(var i=0;i+1<W0.length;i++){var d=W0[i].distanceTo(W0[i+1]);for(var k=0;k<=d;k+=10)st.push({x:W0[i].x+(W0[i+1].x-W0[i].x)*k/(d||1),y:W0[i].y+(W0[i+1].y-W0[i].y)*k/(d||1)})}      // la strada, un punto ogni 10 pixel: i cartellini la lasciano libera
   function tocca(a,b){var x=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),y=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);return x>0&&y>0?x*y:0}
   T.forEach(function(k,i){var w=84,h=30,p=pp[i],best=null,bv=1e9;[24,34,46,60,76,94,114].forEach(function(r){for(var a=0;a<16;a++){var an=a*Math.PI/8,cx=p.x+Math.cos(an)*(r+Math.abs(Math.cos(an))*24),cy=p.y+Math.sin(an)*r,R={x:cx-w/2,y:cy-h/2,w:w,h:h},v=r*1.1+(Math.sin(an)>.3?3:0);
@@ -101,14 +101,14 @@ function cartellini(){if(!carta||!V.G)return;var g=V.G[V.q];sotto.clearLayers();
 function posto(id){var x=V.D.id[id];return x&&(x.q||x.qc)}
 function inVista(id){return riquadri().some(function(b){return b.dataset.su===id})}
 /* i riquadri visibili adesso, sotto la cartina sul telefono e di fianco sul computer */
-function riquadri(){var f=$(".fisso"),su=innerWidth<960?f.getBoundingClientRect().bottom:81,giu=innerHeight-(innerWidth<960?64:0);
+function riquadri(){if(V.riquadri)return V.riquadri();var f=$(".fisso"),su=innerWidth<960?f.getBoundingClientRect().bottom:81,giu=innerHeight-(innerWidth<960?64:0);
   return [].slice.call(document.querySelectorAll("#elenco [data-su]")).filter(function(b){if(b.closest("details:not([open])"))return false;var r=b.getBoundingClientRect(),n=b.closest(".nastro"),z=n?n.getBoundingClientRect():{left:0,right:innerWidth};return r.height>0&&Math.min(r.bottom,giu)-Math.max(r.top,su)>50&&Math.min(r.right,z.right,innerWidth)-Math.max(r.left,z.left,0)>60})}
 /* il nome acceso resta dentro la cartina anche vicino ai bordi */
 function lato(x,n){var m=Math.min(190,n.length*7.6+18)/2+8,W=carta.getSize().x;return Math.round(x<m?m-x:x>W-m?W-m-x:0)}
 function veli(){if(!velo)return;velo.clearLayers();var ids=VISTI.concat(LUCE&&VISTI.indexOf(LUCE)<0?[LUCE]:[]);ids.forEach(function(i){var x=V.D.id[i],q=posto(i),si=i===LUCE;if(!q||SEGNI[i]||!x.q&&!si)return;
     icona(q,'<span class="velo '+x.t+(si?" brilla":"")+(pt(q).y<60?" giu":"")+'">'+V.tg(V.guida(x))+(si?'<b style="margin-left:'+lato(pt(q).x,x.n)+'px">'+e(x.n)+"</b>":"")+"</span>",x.n,function(){V.az.scheda(i)},si?1500:-100,velo)});
   document.querySelectorAll("#elenco [data-su]").forEach(function(b){b.classList.toggle("acceso",b.dataset.su===LUCE)})}
-function fuoriVista(id){var q=posto(id);if(!q)return false;var z=pt(q),W=carta.getSize();return z.x<24||z.y<24||z.x>W.x-24||z.y>W.y-54}
+function fuoriVista(id){var q=posto(id);if(!q)return false;var z=pt(q),W=carta.getSize();return z.x<24||z.y<24||z.x>W.x-24||z.y>W.y-54-(V.sotto||0)}
 function spegni(){if(!LUCE)return;var k=SEGNI[LUCE]&&SEGNI[LUCE].getElement();LUCE="";if(k)k.firstElementChild.classList.remove("qui","brilla");veli()}
 /* a pagina ferma: si aggiornano i punti sfumati e, se qualcuno resta fuori, la cartina si allarga per farlo vedere */
 var fp=0;function fraPoco(){clearTimeout(fp);fp=setTimeout(function(){if(!carta||!V.G||document.body.classList.contains("grande"))return;var l=riquadri(),T={};tappeOra(V.G[V.q]).forEach(function(k){T[k.id]=1});l=l.filter(function(b){return !T[b.dataset.su]&&V.D.id[b.dataset.su]&&V.D.id[b.dataset.su].q});
@@ -122,12 +122,12 @@ function mappa(){var g=V.G[V.q];if(!carta){carta=L.map("carta",{zoomControl:fals
     sotto=L.layerGroup().addTo(carta);velo=L.layerGroup().addTo(carta);strati=L.layerGroup().addTo(carta);carta.setView(V.O.base,14,{animate:false});carta.on("zoomend moveend",cartellini);if(window.ResizeObserver){var ro;new ResizeObserver(function(){clearTimeout(ro);ro=setTimeout(function(){carta.invalidateSize({animate:false});if(MANO)cartellini();else cornice(VISTI)},60)}).observe($("#carta"))}
     /* chi ingrandisce o sposta a mano comanda: la cartina non si muove più da sola finché non si passa a un'altra parte della pagina */
     var cc=$("#carta"),mano=function(){MANO=true};carta.on("dragstart dblclick",mano);cc.addEventListener("touchstart",function(x){if(x.touches.length>1)mano()},{passive:true});cc.addEventListener("wheel",function(){if(carta.scrollWheelZoom.enabled())mano()},{passive:true});$(".leaflet-control-zoom").addEventListener("click",function(x){mano();var q=LUCE&&posto(LUCE),b=x.target.closest("a");if(!q||!b)return;x.preventDefault();x.stopPropagation();carta.setView(q,carta.getZoom()+(/zoom-in/.test(b.className)?1:-1))},true);
-    carta.on("click",function(){if(innerWidth<960&&!document.body.classList.contains("grande"))V.az.grande(true)})}
+    carta.on("click",function(){if(!V.sotto&&innerWidth<960&&!document.body.classList.contains("grande"))V.az.grande(true)})}
   var chi=V.q+"|"+tappeOra(g).map(function(k){return k.id}).join();if(V.q!==ultimoQ){ultimoQ=V.q;LUCE="";VISTI=[];DOVE=""}if(chi!==ultimoG){ultimoG=chi;ORA="";MANO=false;cornice(VISTI)}else cartellini();striscia();fraPoco()}
 /* tutto il giorno dentro la mappa, col margine per i cartellini */
 function cornice(altri,piano){var g=V.G[V.q],q=tappeOra(g).filter(function(k){return k.q&&(k.cibo!=="Cena"||$("#carta").clientHeight>330&&(g.modo==="a"||M.km(V.O.base,k.q)<4))}).map(function(k){return k.q}).concat(g.linea||[]),b=$("#carta").clientHeight>330;
   altri.forEach(function(i){var z=posto(i);if(z)q.push(z)});var an=!!piano&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
-  if(q.length>1)carta.fitBounds(L.latLngBounds(q),{paddingTopLeft:b?[70,60]:[46,30],paddingBottomRight:b?[70,80]:[60,50],maxZoom:18,animate:an});else carta.setView(q[0]||V.O.base,15,{animate:an});cartellini()}
+  if(q.length>1)carta.fitBounds(L.latLngBounds(q),{paddingTopLeft:b?[70,60]:[46,30],paddingBottomRight:b?[70,(V.sotto?44:80)+(V.sotto||0)]:[60,50],maxZoom:18,animate:an});else carta.setView(q[0]||V.O.base,15,{animate:an});cartellini()}
 function evidenzia(id,vai){if(id===ORA&&!vai)return;ORA=id;for(var k in SEGNI){var x=SEGNI[k].getElement();if(x){x.firstElementChild.classList.toggle("qui",k===id||k===LUCE);SEGNI[k].setZIndexOffset(k===id?1000:500)}}document.querySelectorAll("#striscia button").forEach(function(b){var si=b.dataset.v===id;b.classList.toggle("qui",si);if(si&&vai)b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})})}
 /* scorrendo l'elenco si accende sulla mappa la tappa che si sta leggendo */
 var fr=0;addEventListener("scroll",function(){if(fr||!carta)return;fr=requestAnimationFrame(function(){fr=0;fraPoco();if(LUCE){if(inVista(LUCE))return;spegni()}var f=$(".fisso"),su=f&&innerWidth<960?f.getBoundingClientRect().bottom:90,id="",g=V.G[V.q];document.querySelectorAll("#giornata [data-p]").forEach(function(x){var r=x.getBoundingClientRect();if(r.top<su+150&&r.bottom>su+20)id=x.dataset.p});if(id==="cena")id=(g.cena||{}).id||"";evidenzia(id)})},{passive:true});
