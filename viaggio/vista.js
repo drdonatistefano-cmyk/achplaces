@@ -4,7 +4,7 @@ var $=V.$,e=V.esc,M=V.M,t=V.t,carta=null,fg=$("#foglio");
 var IC={cambia:'<path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/>',togli:'<path d="M6 6l12 12M18 6 6 18"/>',piu:'<path d="M12 5v14M5 12h14"/>'};
 function tondo(az,v,ic,et){return '<button class="tondo" data-az="'+az+'" data-v="'+e(v)+'" aria-label="'+e(et)+'" title="'+e(et)+'"><svg viewBox="0 0 24 24">'+IC[ic]+"</svg></button>"}
 function pill(){var r=V.riassunto();$("#pill").innerHTML="<b>"+e(r[0])+"</b>"+e(r[1]+", "+r[2].toLowerCase())}
-V.IMPOSTA="prototipi/carrello.html";
+V.IMPOSTA="prototipi/integrato.html";
 V.az.cerca=function(){if(V.S.z){location.href=V.IMPOSTA+"#"+V.S.z;return}fg.firstElementChild.innerHTML='<div class="cima"><h2>'+t("Il tuo viaggio")+'</h2><button class="tondo" data-az="chiudi" aria-label="'+t("Chiudi")+'"><svg viewBox="0 0 24 24">'+IC.togli+"</svg></button></div>"+V.modulo();fg.showModal()};
 fg.addEventListener("click",function(x){if(x.target===fg)fg.close()});
 var COL=V.COL;
@@ -150,7 +150,7 @@ var dopo=0;V.vista=function(perche){pill();if(perche==="dintorni")return V.filtr
 V.az.vai=function(){if(document.body.classList.contains("grande"))V.az.grande();V.aggiungi()};
 document.title=t("Organizza il viaggio")+" · Ach's Places";document.querySelectorAll("[data-t]").forEach(function(x){x.textContent=t(x.textContent)});
 (function(){var b=$("#lingua"),n=V.EN?"it":"en";b.textContent=n.toUpperCase();b.lang=n;b.title=V.EN?"Versione italiana":"English version";b.onclick=function(x){x.preventDefault();try{localStorage.setItem("lang",n)}catch(y){}location.href=location.pathname+"?lang="+n+location.hash}})();
-V.avvia(function(){pill();$("#main").innerHTML='<section class="inizio"><h1>'+t("Un viaggio già in fila")+"</h1><p>"+t("Scegli una città: trovi i luoghi in ordine, dove mangiare, il piatto da cercare e gli eventi di quei giorni.")+'</p></section><section class="mete" id="mete"></section>';
+V.avvia(function(){if(location.pathname.indexOf("/anteprima/")>=0){location.replace(V.IMPOSTA);return}pill();$("#main").innerHTML='<section class="inizio"><h1>'+t("Un viaggio già in fila")+"</h1><p>"+t("Scegli una città: trovi i luoghi in ordine, dove mangiare, il piatto da cercare e gli eventi di quei giorni.")+'</p></section><section class="mete" id="mete"></section>';
   [["ferrara-fe","FE","castello-estense"],["siena-si","SI","piazza-del-campo"],["lecce-le","LE","basilica-di-santa-croce"],["matera-mt","MT","sasso"],["ravenna-ra","RA","san-vitale"],["verona-vr","VR","arena"],["mantova-mn","MN","palazzo-te"],["bologna-bo","BO","santo-stefano"]].forEach(function(m){var b=document.createElement("button"),c=V.comune(m[0]);b.dataset.az="parti";b.dataset.v=m[0];b.innerHTML='<div class="vuota"></div><b>'+e(c[0])+"</b><small>"+t("{n} luoghi da vedere",{n:c[5]})+"</small>";$("#mete").appendChild(b);
     fetch("foto/"+m[1]+".json").then(function(r){return r.json()}).then(function(f){var k=Object.keys(f).filter(function(x){return x.indexOf(m[0]+"--"+m[2])===0&&f[x][0]})[0]||Object.keys(f).filter(function(x){return x.indexOf(m[0])===0&&f[x][0]})[0];if(k){b.firstChild.outerHTML='<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/'+e(f[k][0])+'" data-mini="../f/'+encodeURIComponent(k)+'.webp" alt="" loading="lazy">';b.insertAdjacentHTML("beforeend",'<small class="autore">'+t("Foto")+": "+e(f[k][1])+"</small>")}})})});
 })();

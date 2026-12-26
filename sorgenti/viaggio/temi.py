@@ -104,7 +104,7 @@ for pv in sorted(os.listdir(os.path.join(RAD, "viaggio", "d"))):
                 voci.append(i if forte else -i - 1)
                 if f: fatti[i] = f if len(f) < 230 else f[:226].rsplit(" ", 1)[0] + "…"
         val = round(100 - 13 * math.log2(1 + (x[9] or 18000) / 150) + (10 if x[10] & 1 else 0) + (3 if x[11] else 0) - (8 if x[10] & 4 else 0) - (0 if x[5] else 12))
-        L.append([x[1], ci, x[3], x[4], x[8], val, voci]); FA.append((x[12], fatti)); F.append([x[0], x[11], x[12], fatti])
+        L.append([x[1], ci, x[3], x[4], x[8], val, voci]); FA.append((x[12], fatti)); F.append([x[0], x[11], x[12], fatti, voci])
         for i in voci:
             if i >= 0: conta[V[i][1]] += 1
     json.dump([f for f in F if f], open(os.path.join(FUORI, "fatti", pv + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -133,7 +133,7 @@ for i, (m, k, n, sub, r) in enumerate(V):
         G += [[i, liv, ar, q, round(s), [[L[li][0], FA[li][1].get(i) or FA[li][0]] for _, li in sorted(top[(liv, ar)], reverse=True)[:3]]] for s, q, ar in l]
 out = {"agg": com["agg"], "px": [rx, pr[1], pr[0] == "mercatore"], "macro": MACRO, "voci": [[v[0], v[1], v[2], conta[v[1]]] for v in V],
        "regioni": [[n, r["d"]] for n, r in zip(regs, geo["reg"])], "zone": [z["nome"] for z in zone], "comuni": C, "luoghi": L, "giri": sorted(G, key=lambda g: -g[4])}
-for n, o in (("indice", out), ("tavola", T), ("eventi", E)):
+for n, o in (("voci", [v[2] for v in V]), ("indice", out), ("tavola", T), ("eventi", E)):
     f = os.path.join(FUORI, n + ".json"); json.dump(o, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(n, os.path.getsize(f) // 1000, "KB")
 print(len(L), "luoghi,", len(T), "locali,", len(E), "eventi,", len(G), "giri"); print(dict(conta))
 for g in out["giri"][:40]: print(V[g[0]][2], "·", g[1], out["zone"][g[2]] if g[1] == "zona" else regs[g[2]] if g[1] == "regione" else C[g[2]][0], g[3])

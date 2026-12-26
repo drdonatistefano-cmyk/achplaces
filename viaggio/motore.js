@@ -46,7 +46,7 @@ function entra(p,g,a,d){var o=aperto(p,g);if(!o)return a;for(var i=0;i<o.length;
 function valore(p,o,giorno){var v=100-13*Math.log(1+(p.rk||18000)/150)/Math.LN2;
   if(p.unesco)v+=10;if(p.foto)v+=3;if(p.avviso)v-=8;if(!p.vero)v-=12;
   v-=km(o.base,p.q)*(o.modo==="p"?5:.7);
-  if(settimana(giorno)===1&&p.cat===1&&!p.ore)v-=22;
+  if(settimana(giorno)===1&&p.cat===1&&!p.ore)v-=22;if(o.bonus)v+=o.bonus(p);
   return v}
 function adatti(D,o){return D.l.filter(function(p){
   if(o.cat&&o.cat.length&&o.cat.indexOf(p.cat)<0)return false;
