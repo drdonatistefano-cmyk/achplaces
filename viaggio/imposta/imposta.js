@@ -95,7 +95,7 @@ az.mix=function(v){V.mix=v};az.piug=function(){S.g=S.g%7+1};az.avanti=function()
 az.ampio=function(){var o=["comune","citta","zona","regione"],i=o.indexOf(S.liv),n;for(var k=1;k<4;k++){n=o[(i+k)%4];if(n==="zona"&&S.liv!=="regione"&&!(N.I.comuni[S.area]&&N.I.comuni[S.area][5].length))continue;break}az.liv(n)};
 
 /* ---- avvio ---- */
-T("[data-t]").forEach(function(x){x.textContent=t(x.textContent)});var li=$("#lingua");li.textContent=N.EN?"IT":"EN";li.setAttribute("aria-label",N.EN?"Versione italiana":"English version");li.addEventListener("click",function(x){x.preventDefault();location.href="?lang="+(N.EN?"it":"en")+location.hash});
+T("[data-t]").forEach(function(x){x.textContent=t(x.textContent)});var li=$("#lingua");li.textContent=N.EN?"IT":"EN";li.setAttribute("aria-label",N.EN?"IT, versione italiana":"EN, English version");li.addEventListener("click",function(x){x.preventDefault();location.href="?lang="+(N.EN?"it":"en")+location.hash});
 document.title=t("Imposta il viaggio")+" · Ach's Places";N.metti("#pill","<b>"+t("Dove andiamo?")+"</b>"+t("Quando, come"));$("h1")&&($("h1").textContent=t("Che viaggio ti va?"));
 ["#carr","#pronti"].forEach(function(q){var d=$(q);d.addEventListener("click",function(x){if(x.target===d)chiudi()});d.addEventListener("cancel",function(x){x.preventDefault();if(V.mix){V.mix="";N.agg()}else chiudi()})});
 document.addEventListener("keydown",function(x){if(x.key==="Escape"&&aperto==="dove")chiudi()});

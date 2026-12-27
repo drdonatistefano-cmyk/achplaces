@@ -13,7 +13,7 @@
      le regole della guida (categorie, filtri, zone, dati) sono copiate tali e quali dall'index.html di Places. -->
 <style>
 :root{
- --bg:#f4f1ea;--paper:#fffdf9;--ink:#1f2420;--mute:#6c7068;--faint:#9fa39a;--line:#e2ddd2;
+ --bg:#f4f1ea;--paper:#fffdf9;--ink:#1f2420;--mute:#5f635c;--faint:#9fa39a;--line:#e2ddd2;
  --terra:#3a6a48;--terra-soft:#e8efe6;--terra-ink:#2e5a3b;
  --c-arch:#a0603a;--c-storia:#8a7356;--c-sacro:#4f5fb0;--c-musei:#7d4f9a;--c-natura:#3f7a4c;--c-locale:#2a7f7a;
  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
@@ -40,7 +40,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);borde
 /* 9/12/2026 (Stefano: «Non vedo il tasto traduci in inglese nel sito»): EN porta alla guida tradotta (radice.py la smista) */
 .lingua{margin-left:2px}
 /* lo stile del pulsante IT/EN della guida (en-boot-css) non deve toccare il tondo */
-a.tondo#langbtn{display:flex;min-width:0;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--mute);opacity:1;font:inherit;font-size:inherit;letter-spacing:normal;cursor:pointer}@media (max-width:420px){.lingua span{display:none}.lingua{align-self:flex-start;margin-left:0}.guide{gap:3px}.riga1{gap:5px;padding-left:10px;padding-right:8px}}
+a.tondo#langbtn{display:flex;min-width:0;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--mute);opacity:1;font:inherit;font-size:inherit;letter-spacing:normal;cursor:pointer}a.tondo#langbtn span{font-size:10px;font-weight:700}@media (max-width:420px){.lingua span{display:none}.lingua{align-self:flex-start;margin-left:0}.guide{gap:3px}.riga1{gap:5px;padding-left:10px;padding-right:8px}}
 .tondo svg{width:30px;height:30px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.15));transition:transform .15s}.tondo:hover svg{transform:scale(1.08)}
 @media (max-width:379px){.tondo span{display:none}.tondo svg{width:28px;height:28px}.marchio span{font-size:17px}}
 @media (max-width:420px){.marchio span{display:none}}
@@ -957,7 +957,7 @@ b.onclick=function(e){e.preventDefault();try{localStorage.setItem("lang",n)}catc
 function fx(a){var h=a.getAttribute("href");if(h&&R.test(h))a.setAttribute("href",h.replace(R,"https://achplaces.com/en/$1/"))}
 function tutti(){document.querySelectorAll("a[href]").forEach(fx)}tutti();document.addEventListener("DOMContentLoaded",tutti);addEventListener("load",tutti);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)fx(a)},true)})();</script>
   </div>
-  <nav class="sezioni" id="sezioni" role="tablist" aria-label="Categoria"></nav>
+  <nav class="sezioni" id="sezioni" aria-label="Categoria"></nav>
   <div class="filtri tipi" id="filtri" role="group" aria-label="Tipi e filtri"></div>
 </header>
 <div id="vista"><div class="pagina"></div></div>
@@ -1116,7 +1116,7 @@ function disegnaSezioni(){
   var N=contaC(),el=document.getElementById("sezioni"),tot=0;el.innerHTML="";
   FVM.forEach(function(m){tot+=N.cat[m.k]||0});
   /* doppia selezione (Stefano 3/12 09:08): una categoria si aggiunge alle altre; «Tutto» le toglie tutte */
-  function tab(k,em,nome,n){var on=k?S.cat.has(k):!S.cat.size,b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-pressed",on);b.className=on?"on":"";
+  function tab(k,em,nome,n){var on=k?S.cat.has(k):!S.cat.size,b=document.createElement("button");b.setAttribute("aria-pressed",on);b.className=on?"on":"";
     b.style.setProperty("--cc",k?colCat(k):"#2f7a5c");
     b.innerHTML='<span class="bub">'+ico(em)+""+(k&&on?'<i class="tx" aria-hidden="true">✓</i>':"")+'</span><span class="bl">'+esc(nome)+"</span><small>"+(n?n.toLocaleString("it-IT"):"0")+"</small>";
     b.onclick=function(){if(!k){S.cat.clear();S.sub.clear()}else if(S.cat.has(k)){S.cat.delete(k);Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}else S.cat.add(k);
@@ -1129,7 +1129,7 @@ function disegnaSezioni(){
   var sep=document.createElement("span");sep.className="ricsep";sep.setAttribute("aria-hidden","true");el.appendChild(sep);
   RICONOSCIMENTI.forEach(function(r){var n=N.ideal[r[0]]||0,on=S.ideal.has(r[0]);
     if(!n&&!on&&(r[0]==="borghi"||r[0]==="arancione"))return;
-    var b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-pressed",on);b.className="ric"+(on?" on":"");b.dataset.ric=r[0];
+    var b=document.createElement("button");b.setAttribute("aria-pressed",on);b.className="ric"+(on?" on":"");b.dataset.ric=r[0];
     b.style.setProperty("--cc",r[3]);
     b.innerHTML='<span class="bub">'+ico(r[1])+(on?'<i class="tx" aria-hidden="true">✓</i>':"")+'</span><span class="bl">'+esc(r[2])+"</span><small>"+n.toLocaleString("it-IT")+"</small>";
     b.onclick=function(){tog(S.ideal,r[0]);if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=24;subito(b)};el.appendChild(b)});
@@ -1166,7 +1166,7 @@ function disegnaDock(){
   var D=document.getElementById("dock"),vis=stato.vista==="elenco"||stato.vista==="comuni";D.hidden=!vis;if(!vis)return;
   var L=LVv(),g=stato.vista==="comuni"?"c":stato.grp,i=L.indexOf(g);if(i<0)i=L.length-1;
   D.innerHTML='<div class="aggpm solo" role="group" aria-label="Raggruppa i luoghi"><button class="pm" data-d="1" aria-label="Disaggrega: più dettaglio"'+(i>=L.length-1?" disabled":"")+'>−</button>'+
-    '<button class="liv" aria-label="Scegli come raggruppare">'+NOMI_LV[g][0]+" "+NOMI_LV[g][1]+" ▾<i>"+L.map(function(x,k){return '<b class="'+(k===i?"on":"")+'"></b>'}).join("")+"</i></button>"+
+    '<button class="liv" title="Scegli come raggruppare">'+NOMI_LV[g][0]+" "+NOMI_LV[g][1]+" ▾<i>"+L.map(function(x,k){return '<b class="'+(k===i?"on":"")+'"></b>'}).join("")+"</i></button>"+
     '<button class="pm" data-d="-1" aria-label="Aggrega: più in grande"'+(i<=0?" disabled":"")+">+</button></div>";
   D.querySelector(".liv").onclick=apriLivelli;
   D.querySelectorAll(".pm").forEach(function(b){b.onclick=function(){var j=i+(+b.dataset.d);if(j<0||j>=L.length)return;stato.vista="elenco";stato.grp=L[j];stato.drill=[];stato.tanti=24;tutto()}});
@@ -1934,7 +1934,7 @@ function vistaComune(){
       (c.lede?'<p class="plede">'+esc(c.lede)+"</p>":"")+(c.notice?'<p class="pavv">⚠️ '+esc(c.notice)+"</p>":"")+
       (aw.length?'<div class="paw">'+aw.map(function(a){return "<span>"+esc(a)+"</span>"}).join("")+"</div>":"")+
       '<div class="pguide"><span>Qui anche</span><a href="'+dinnersUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg>Ristoranti</a><a href="'+dishesUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/></g></svg>Ricette</a><a href="'+eventsUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg>Eventi</a></div></div>'+
-    '<div class="ptabs" role="tablist"><button data-ctab="" class="'+(stato.comCat?"":"on")+'"><span><svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Tutti <small>'+tutti.length+"</small></button>"+cats.map(function(m){return '<button data-ctab="'+m.k+'" style="--cc:'+colCat(m.k)+'" class="'+(stato.comCat===m.k?"on":"")+'"><span class="tic" style="background:'+colCat(m.k)+'">'+ico(m.e)+"</span>"+esc(m.l)+" <small>"+per[m.k]+"</small></button>"}).join("")+"</div>"+
+    '<div class="ptabs"><button data-ctab="" class="'+(stato.comCat?"":"on")+'"><span><svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Tutti <small>'+tutti.length+"</small></button>"+cats.map(function(m){return '<button data-ctab="'+m.k+'" style="--cc:'+colCat(m.k)+'" class="'+(stato.comCat===m.k?"on":"")+'"><span class="tic" style="background:'+colCat(m.k)+'">'+ico(m.e)+"</span>"+esc(m.l)+" <small>"+per[m.k]+"</small></button>"}).join("")+"</div>"+
     '<div class="pgrid" id="pgrid"></div>'+PIEDE+"</div>";
   V.innerHTML=h;
   function vis(){return stato.comCat?ordine.filter(function(p){return FVG(p)[0]===stato.comCat}):ordine}
