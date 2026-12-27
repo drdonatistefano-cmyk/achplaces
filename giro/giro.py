@@ -26,11 +26,11 @@ elif G == 'cataloghi':
     def get(u):
         for k in range(4):
             try:
-                r = S.get(u, headers=H, timeout=60)
+                r = requests.get(u, headers={'User-Agent': "AchsPlacesGuide/0.3 (https://achplaces.com; guida turistica) python-requests"}, timeout=60)
                 if r.status_code == 200:
                     b = r.content; b = gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b
                     return b.decode('utf-8', 'replace')
-                if r.status_code in (403, 404): return ''
+                if r.status_code in (403, 404): print(r.status_code, u); return ''
             except Exception as e: print(u, e)
             time.sleep(3 * k + 1)
         return ''
