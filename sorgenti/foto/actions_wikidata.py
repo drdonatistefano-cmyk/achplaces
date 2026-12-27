@@ -64,7 +64,7 @@ def main():
         for x in pz:
             ii = info.get(x['file'].replace('_', ' '))
             if not ii: saltati[x['p']] = 'file non trovato'; continue
-            em = ii.get('extmetadata', {}); lic = pulisci(em.get('LicenseShortName', {}).get('value'))
+            em = ii.get('extmetadata') or {}; lic = pulisci(em.get('LicenseShortName', {}).get('value'))
             if not licenza_libera(lic): saltati[x['p']] = 'licenza: ' + lic; continue
             t = get(ii.get('thumburl') or ii['url'])
             if not t: saltati[x['p']] = 'scarico fallito'; continue

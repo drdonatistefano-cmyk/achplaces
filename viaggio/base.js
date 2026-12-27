@@ -122,7 +122,7 @@ V.az.proposta=function(){var q=V.q,p=proposta(q);if(!p)return;tocca(function(){E
    scelta; dopo si dice subito se qualcosa, a quell'ora, è chiuso o non ci sta */
 function guai(g){var l=[];g.righe.concat(g.rigaCena?[g.rigaCena]:[]).forEach(function(r){if(r.chiuso||r.poco||r.tardi>0||r.buio)l.push(r)});return l}
 V.az.orario=function(v){var z=v.split("|"),q=+z[0],k=z[1],m=z[2]===""?null:+z[2],g=V.G[q],x=k==="p"?g.pranzo:k==="c"?g.cena:V.D.id[k],prima={};if(!x||x.t==="evento")return;guai(g).forEach(function(r){prima[r.x.id]=1});
-  tocca(function(){if(!E.ore)E.ore=[];if(!E.ore[q])E.ore[q]={};if(m===null)delete E.ore[q][k];else E.ore[q][k]=m;
+  tocca(function(){if(!E.ore)E.ore=[];if(!E.ore[q])E.ore[q]={};if(k!==x.id)E.tavole[k+q]=x.id;/* il ristorante resta quello: cambia solo l'ora */if(m===null)delete E.ore[q][k];else E.ore[q][k]=m;
     if(V.amano(q)&&m!==null&&k!=="c"){var l=di(E.fissi[q]).map(function(y){return V.D.id[y]});if(g.pranzo)l.splice(Math.min(E.man[q],l.length),0,g.pranzo);l=M.colloca(l,x,V.O,g,E.ore[q]);var i=g.pranzo?l.indexOf(g.pranzo):-1,s=l.filter(function(y){return y.t!=="locale"}).map(function(y){return y.id});if(i>=0)E.man[q]=i;E.fissi[q]=s.concat(E.fissi[q].filter(function(y){return s.indexOf(y)<0}))}});
   var n=guai(V.G[q]).filter(function(r){return r.x.id===x.id||!prima[r.x.id]})[0];V.detto((m===null?t("{n}: ora decisa dal viaggio",{n:x.n}):t("{n}: alle {o}",{n:x.n,o:M.hhmm(m)}))+(n?". "+t("Attenzione, {n}: {a}",{n:n.x.n,a:n.chiuso||n.avvisi[0]||""}):""),1)};
 document.addEventListener("change",function(e){if(e.target.classList.contains("ora-s"))V.az.orario(e.target.dataset.v+"|"+e.target.value)});

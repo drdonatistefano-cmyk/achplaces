@@ -44,7 +44,7 @@ for i in range(0, len(cs), 50):
     for c, f in pz:
         ii = info.get(f)
         if not ii: continue
-        em = ii.get('extmetadata', {}); lic = pulisci(em.get('LicenseShortName', {}).get('value'))
+        em = ii.get('extmetadata') or {}; lic = pulisci(em.get('LicenseShortName', {}).get('value'))
         if not lic or re.search(r'non.?free|fair.?use', lic, re.I): continue
         t = get(ii.get('thumburl') or ii['url'])
         if not t: continue

@@ -264,7 +264,7 @@ for i in range(0, len(coda), 50):
     for x in lotto:
         ii = info.get(x['file'].replace('_', ' '))
         if not ii: continue
-        em = ii.get('extmetadata', {})
+        em = ii.get('extmetadata') or {}
         lic = pulisci(em.get('LicenseShortName', {}).get('value'))
         if not lic: continue
         aut = pulisci(em.get('Artist', {}).get('value')) or 'vedi pagina del file'

@@ -24,6 +24,7 @@ async def main():
                 foto = lambda x: g.screenshot(path=f"{F}/ore-{k}-{lang}-{x}.png") if F else asyncio.sleep(0)
                 await apri(pr); await g.wait_for_timeout(400); await foto("pranzo"); await g.select_option(".r.ap .ora-s", "795"); await g.wait_for_timeout(300)
                 prova(n + ": il pranzo va alle 13:15, dalla riga aperta", dict(await righe())[pr] == "13:15" and await st("document.querySelectorAll('.r.ap .orar .auto').length") == 1, (await righe()))
+                await st("[...Array(17).keys()].map(i=>V.az.orario('0|p|'+(690+i*15)))"); prova(n + ": cambiando l'ora il ristorante resta lo stesso", await st("V.G[0].pranzo.id") == pr); await st("V.az.orario('0|p|795')")
                 await g.wait_for_timeout(2500); prova(n + ": con le strade vere resta alle 13:15", dict(await righe())[pr] == "13:15" and [y for _, y in await righe()] == sorted(y for _, y in await righe())); await foto("dopo")
                 await g.click(".r.ap .ofila button >> nth=1"); await g.wait_for_timeout(200); prova(n + ": il tasto + porta alle 13:30", dict(await righe())[pr] == "13:30" and await st("!!document.activeElement.closest('.ofila')"))
                 await g.click("#detto [data-az=annulla]"); await g.wait_for_timeout(200); prova(n + ": Annulla rimette le 13:15", dict(await righe())[pr] == "13:15")
