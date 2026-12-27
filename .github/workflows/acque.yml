@@ -1,0 +1,18 @@
+name: Inventario di coste, laghi e fiumi
+on: { push: { branches: [claude/places-acque-inventario] } }
+permissions: { contents: write }
+jobs:
+  i:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir out; pip -q install osmium requests openpyxl; sudo apt-get -qq install -y osmium-tool >/dev/null
+      - run: python acque/eea.py || true
+      - run: python acque/wd.py || true
+      - run: |
+          curl -fsSL -A "AchsPlacesGuide/1.0 (https://achplaces.com)" -o i.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf; ls -la i.pbf
+          osmium tags-filter i.pbf nwr/natural=beach,bay,cape,hot_spring,wetland,cave_entrance,spring,arch,rock,stone,dune,cliff,gorge,shoal,water nwr/leisure=nature_reserve,bathing_place,swimming_area,bird_hide nwr/boundary=protected_area,national_park nwr/waterway=waterfall nwr/place=islet,island nwr/tourism=viewpoint,picnic_site nwr/water nwr/sport=swimming,diving,snorkeling -o f.pbf; ls -la f.pbf; rm i.pbf; python acque/osm.py
+      - run: |
+          cd out; ls -la; for f in *.json; do gzip -9 $f; done; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Inventario acque"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-acque-dati
