@@ -1,6 +1,6 @@
 """Eseguito da GitHub Actions: legge robots.txt e le sitemap pubbliche di Tiqets e salva le pagine prodotto in italiano
 (https://www.tiqets.com/it/...-p<id>/) in sorgenti/tiqets/prodotti.json: [[url, slug_città, slug_prodotto, id], ...]."""
-import gzip, io, json, re, sys, time
+import gzip, io, json, re, sys, time, os
 import requests
 UA = {'User-Agent': "AchsPlacesGuide/0.3 (https://achplaces.com; guida turistica) python-requests"}
 S = requests.Session(); S.headers.update(UA)
@@ -35,4 +35,8 @@ while coda:
         if m: prod[m.group(3)] = [l, m.group(1), m.group(2), m.group(3)]
     time.sleep(0.3)
 print('sitemap lette', len(viste), 'prodotti it', len(prod))
+# 27/12/2026: GetYourGuide ha cominciato a rispondere 403 a GitHub: un elenco vuoto o dimezzato non deve mai prendere il posto di quello buono
+_prima = json.load(open('sorgenti/tiqets/prodotti.json', encoding='utf-8')) if os.path.exists('sorgenti/tiqets/prodotti.json') else []
+if len(prod) < .7 * len(_prima):
+    print('::warning::catalogo letto solo in parte:', len(prod), 'invece di', len(_prima), '- resta quello di prima'); raise SystemExit(0)
 json.dump(sorted(prod.values(), key=lambda x: x[1]), open('sorgenti/tiqets/prodotti.json', 'w'), ensure_ascii=False, indent=0)

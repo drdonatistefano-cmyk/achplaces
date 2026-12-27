@@ -133,7 +133,7 @@ async def giro(b, nome, w, h, errori):
     if c3 != [0, 0, False]:
         errori.append(f"{nome}: Azzera tutto non azzera ({c3})")
     # la scheda completa, dall'elenco e dallo scorrimento
-    await pg.click(".voce .apri >> nth=0")
+    await pg.evaluate("document.querySelector('.voce .apri').click()")      # 27/12/2026: nelle schede strette il tasto è nascosto (la card intera apre già)
     await pg.wait_for_timeout(900)
     await spia("scheda completa")
     await pg.screenshot(path=f"/tmp/scorri-{nome}-7-scheda.png")

@@ -100,7 +100,9 @@ def pezzi(guida):
         ("etichette", righe(guida, "function priceTag(", "function ctags(")),
         ("etichette della scheda", righe(guida, "function tags(p)", "function tags(p)")),
         ("link della scheda", tra(guida, "function dom(u)", "/*naviga*/")),
-        ("biglietti", tra(guida, "var AFF=", "\n/* 20/11/2026: clic") + "\n" + righe(guida, "function gcPar(", "function gcPar(")),
+        ("biglietti", tra(guida, "var AFF=", "\n/* 20/11/2026: clic") + "\n" + righe(guida, "function gcPar(", "function gcPar(") + "\n" +
+         # 27/12/2026: senza queste due righe i tasti Tiqets, GetYourGuide e TicketOne aprivano il sito senza il codice partner
+         righe(guida, "function affUrl(", "function affUrl(") + "\n" + righe(guida, 'document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href^=', 'const v=affUrl(a.href)')),
         ("eventi qui", righe(guida, "const evqUrl=", "function evqRow(")),
         ("zone", tra(guida, "window.ZONE_ACH=", "</script>")),
         ("aree", righe(guida, "const AREE_G=", "const areaDi")),

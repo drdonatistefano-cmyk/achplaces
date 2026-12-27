@@ -317,6 +317,7 @@ var INGLESE={
 "Questo giorno è vuoto: aggiungi i luoghi dai filtri qui sopra.": "This day is empty: add places from the filters above.",
 "Tocca + per mettere un luogo o un evento nel giorno {n}; per un ristorante scegli pranzo o cena.": "Tap + to put a place or an event in day {n}; for a restaurant choose lunch or dinner.",
 "I tuoi temi": "Your themes",
+"Biglietti su {n} (partner)": "Tickets on {n} (partner)",
 "Foto {n} di {m}": "Photo {n} of {m}",
 "{n} di {m}": "{n} of {m}",
 "Tutte le foto dell'itinerario": "All the photos of the trip",

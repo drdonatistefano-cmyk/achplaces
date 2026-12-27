@@ -48,6 +48,22 @@ for nome, s in (("index.html", idx), ("template.html", tpl)):
     if "visite/getyourguide-places" in s or 'biglietti/${t[1]==="Tiqets"' in s:
         errori.append(f"1. {nome}: resta un pulsante partner con il vecchio nome del clic")
 
+# 1 ter. (27/12/2026) il codice partner nel link vero: dal 3/12 al 27/12 la pagina principale (Scorri) apriva Tiqets e GetYourGuide senza,
+# perché costruisci.py copiava l'elenco dei partner ma non affUrl; e nel viaggio non c'era mai stato
+scr = open(os.path.join(SITO, "scorri", "index.html"), encoding="utf-8").read()
+aff = re.search(r"var AFF=.*?\n", scr); fun = re.search(r"function affUrl\(.*?\n", scr); vb = open(os.path.join(SITO, "viaggio", "base.js"), encoding="utf-8").read()
+vp = re.search(r"V\.partner=function\(u\)\{.*?return null\};", vb, re.S)
+if not (aff and fun and vp) or 'href="\'+esc(affUrl(h))+\'"' not in scr or "a.dataset.aff" not in scr or "vendita(x)" not in open(os.path.join(SITO, "viaggio", "vista.js"), encoding="utf-8").read():
+    errori.append("1 ter. nella pagina principale o nel viaggio i link dei partner non portano il codice")
+else:
+    js = aff[0] + fun[0] + "const V={};" + vp[0] + """
+for(const f of [affUrl,u=>(V.partner(u)||{u}).u])for(const [u,a] of [["https://www.tiqets.com/it/x-p1/","awinmid=12427&awinaffid=3146807&ued=https%3A%2F%2Fwww.tiqets.com"],["https://www.getyourguide.com/x-t1/","?partner_id=Y9VWGXI"],
+["https://www.getyourguide.com/x-t1/?a=1","&partner_id=Y9VWGXI"],["https://www.ticketone.it/artist/x/","awinmid=9567&awinaffid=3146807"],["https://www.uffizi.it/","https://www.uffizi.it/"]]){const r=f(u);if(!r.includes(a)||(r.match(/partner_id/g)||[]).length>1)console.log("NO",u,r)}
+if(V.partner("https://www.uffizi.it/"))console.log("NO: partner finto")"""
+    r = subprocess.run(["node", "-e", js], capture_output=True, text=True)
+    if r.returncode or r.stdout.strip(): errori.append("1 ter. " + (r.stdout + r.stderr).strip()[:500])
+    else: print("1 ter. codice partner nella pagina principale e nel viaggio — ok")
+
 # 1 bis. pagina «Luoghi» con la mappa (filtri.html, da mappa_tpl.html): stessa forma, id del luogo in d.id
 fil = open(os.path.join(SITO, "filtri.html"), encoding="utf-8").read()
 mtp = open(os.path.join(SITO, "sorgenti", "mappa_tpl.html"), encoding="utf-8").read()

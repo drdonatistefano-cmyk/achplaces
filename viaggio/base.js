@@ -50,6 +50,12 @@ V.pagDin=function(r){return "https://achdinners.com/"+(r.pag?"locale/"+r.pag+"/"
 V.pagDis=function(p){return "https://achdishes.com/r/"+encodeURIComponent(p.pag)+".html"};
 V.pagLuogo=function(p){return "../scorri/#luogo-"+encodeURIComponent(p.id)};
 V.ore=function(o){return o&&o.length?o.map(function(f){return M.hhmm(f[0])+"-"+M.hhmm(f[1])}).join(" "+t("e")+" "):""};
+/* 27/12/2026: chi vende biglietti e visite in collaborazione con la guida (GetYourGuide, Tiqets, TicketOne): il link porta il nostro codice, come nella
+   guida, e si vede che è un partner. Gli stessi numeri di sorgenti/build.py (AFF) */
+V.partner=function(u){var h=(/^https:\/\/(?:www\.)?([^\/?#]+)/.exec(u||"")||[])[1]||"",m={"tiqets.com":[12427,"Tiqets"],"ticketone.it":[9567,"TicketOne"]}[h];
+  if(/^getyourguide\./.test(h))return {u:/[?&]partner_id=/.test(u)?u:u+(u.indexOf("?")<0?"?":"&")+"partner_id=Y9VWGXI&utm_medium=online_publisher",n:"GetYourGuide",h:h};
+  if(m)return {u:"https://www.awin1.com/cread.php?awinmid="+m[0]+"&awinaffid=3146807&ued="+encodeURIComponent(u),n:m[1],h:h};
+  if(h==="awin1.com"){var d=/[?&]ued=([^&]+)/.exec(u),x=d&&V.partner(decodeURIComponent(d[1]));return x?{u:u,n:x.n,h:x.h}:null}return null};
 V.genere=function(e){return t({s:"Spettacolo",m:"Mostra",v:"Visita guidata"}[e.tipo])};
 V.quando=function(e){return (/\d/.test(e.ora)&&e.tipo!=="m"?t("ore {o}",{o:e.ora}):"")+(e.dal!==e.al?(/\d/.test(e.ora)&&e.tipo!=="m"?", ":"")+t("fino al {d}",{d:(+e.al.slice(8))+" "+MM[+e.al.slice(5,7)-1]}):"")||t("quel giorno")};
 /* gli eventi del giorno, in città e certi per primi, spettacoli e mostre alternati */

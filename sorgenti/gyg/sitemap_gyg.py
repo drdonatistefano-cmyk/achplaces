@@ -1,7 +1,7 @@
 """Eseguito da GitHub Actions: legge robots.txt e le sitemap pubbliche di GetYourGuide (sito italiano) e salva le pagine
 attività https://www.getyourguide.it/<città>-l<id>/<titolo>-t<id>/ in sorgenti/gyg/prodotti.json:
 [[url, slug_città, id_città, slug_titolo, id_attività], ...]."""
-import gzip, json, re, time
+import gzip, json, re, time, os
 import requests
 UA = {'User-Agent': "AchsPlacesGuide/0.3 (https://achplaces.com; guida turistica) python-requests"}
 S = requests.Session(); S.headers.update(UA)
@@ -45,4 +45,8 @@ while coda:
     if len(viste) % 50 == 0: print('sitemap', len(viste), 'attività Italia', len(prod), flush=True)
     time.sleep(0.2)
 print('sitemap lette', len(viste), 'attività Italia', len(prod))
+# 27/12/2026: GetYourGuide ha cominciato a rispondere 403 a GitHub: un elenco vuoto o dimezzato non deve mai prendere il posto di quello buono
+_prima = json.load(open('sorgenti/gyg/prodotti.json', encoding='utf-8')) if os.path.exists('sorgenti/gyg/prodotti.json') else []
+if len(prod) < .7 * len(_prima):
+    print('::warning::catalogo letto solo in parte:', len(prod), 'invece di', len(_prima), '- resta quello di prima'); raise SystemExit(0)
 json.dump(sorted(prod.values(), key=lambda x: (x[1], x[4])), open('sorgenti/gyg/prodotti.json', 'w'), ensure_ascii=False, separators=(',', ':'))
