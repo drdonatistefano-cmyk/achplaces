@@ -4,7 +4,8 @@ Commons è finto: qui si prova la pagina, non la rete. uso: python3 sorgenti/via
 import asyncio, functools, http.server, os, sys, threading, urllib.parse
 from playwright.async_api import async_playwright
 RADICE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); male = 0
-GIRO = "#c=tuscania-vt&d=2026-12-27&g=2&m=a&r=pieno&k=5&n=Antica+Roma+%2B+Scavi+e+musei+archeologici&tm=romani.scavi"
+GIRO = "#c=tuscania-vt&d=2026-12-27&g=2&m=a&r=pieno&k=5&n=Antica+Roma+%2B+Scavi+e+musei+archeologici&tm=romani.scavi" \
+    "&t=tarquinia-vt--necropoli-dei-monterozzi~tarquinia-vt--museo-archeologico-nazionale-palazzo-vit~tarquinia-vt--ara-della-regina~tuscania-vt--necropoli-madonna-dell-olivo-grotta-dell~tuscania-vt--museo-archeologico-nazionale-di-tuscania|viterbo-vt--basilica-di-san-francesco-alla-rocca~viterbo-vt--necropoli-rupestre-di-castel-d-asso~vetralla-vt--necropoli-rupestre-di-norchia~vetralla-vt--santuario-di-demetra-a-macchia-delle-val~vetralla-vt--necropoli-di-grotta-porcina~tuscania-vt--centro-storico-piazza-basile-e-piazza-ba"          # tappe fisse: la prova non dipende dal calcolo del giorno
 FILE = """(()=>{const f={};[...document.querySelectorAll('.r.ap .cmd button')].forEach(x=>{const r=x.getBoundingClientRect();(f[Math.round(r.top)]=f[Math.round(r.top)]||[]).push(r)});const L=document.querySelector('.r.ap .cmd').getBoundingClientRect();
   return Object.values(f).every(z=>Math.abs(z[0].left-L.left-14)<2&&Math.abs(z[z.length-1].right-L.right+14)<2&&Math.max(...z.map(b=>b.width))-Math.min(...z.map(b=>b.width))<2)&&[...document.querySelectorAll('.r.ap .cmd button')].every(x=>x.scrollWidth<=x.clientWidth+1)})()"""
 
