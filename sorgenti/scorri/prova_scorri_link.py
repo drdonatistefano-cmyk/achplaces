@@ -74,6 +74,10 @@ async def main():
             errori.append("sconosciuto: un link sbagliato apre un comune")
         await pg.close()
         await b.close()
+    # 27/12/2026: le schede di Bologna scritte nella pagina sono quelle del sorgente
+    import pathlib
+    q = pathlib.Path(__file__).resolve().parents[2]; bl = lambda s: s[s.index("const PLACES = ["):s.index("\n];", s.index("const PLACES = ["))]
+    if bl((q / "index.html").read_text(encoding="utf-8")) != bl((q / "sorgenti/data/places-bologna.js").read_text(encoding="utf-8")): errori.append("Bologna: index.html ha schede vecchie (python3 sorgenti/porta.py)")
     for e in errori:
         print("ERRORE", e)
     print(f"prova_scorri_link: {4 - len({e.split(':')[0] for e in errori})} su 4 riuscite")
