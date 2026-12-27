@@ -35,8 +35,13 @@ function pasto(id){var g=V.G[V.q];return g.pranzo&&g.pranzo.id===id?"Pranzo":g.c
 /* la riga aperta: i comandi compaiono solo quando servono */
 function comandi(x){var d=V.dove(x.id),p=pasto(x.id),h=tasto("scheda",x.id,t("Scheda"),"forte");
   if(x.t==="locale")h+=tasto("tavola","p"+V.q+"|"+x.id,t("A pranzo"),"",p==="Pranzo")+tasto("tavola","c"+V.q+"|"+x.id,t("A cena"),"",p==="Cena")+(p?tasto("filtro","locali",t("Cambia")):"");
-  else h+=V.G.map(function(g,i){return x.t==="evento"&&!M.giorniEvento(x,g.giorno)?"":tasto("nel",i+"|"+x.id,V.data(g.giorno,2),"gn",d===i,"--c:"+COL[i])}).join("")+(d===V.q?(x.t==="luogo"?tasto("cambia",x.id,t("Cambia")):"")+tasto("togli",x.id,t("Togli")):"");
-  return '<div class="cmd">'+h+"</div>"}
+  else h+=V.G.map(function(g,i){return x.t==="evento"&&!M.giorniEvento(x,g.giorno)?"":tasto("nel",i+"|"+x.id,V.data(g.giorno,2),"gn",d===i,"--c:"+COL[i])}).join("")+(d===V.q?(x.t==="luogo"?tasto("cambia",x.id,t("Cambia")):"")+tasto("togli",x.id,t("Togli")):"")+(x.t==="luogo"&&V.fotoTasto?V.fotoTasto(x):"");
+  return '<div class="cmd c'+h.split("<button").slice(1).length+'">'+h+"</div>"+(x.t==="luogo"&&V.fotoRiga?V.fotoRiga(x):"")}
+/* ridisegna la riga aperta e la porta tutta in vista (tasto «Foto») */
+V.rigaRifatta=function(id){rifai(id);var b=trova(id);if(!b)return;if(tel()&&POS===1&&b.querySelector(".cmd+*")&&H[1]-man.offsetHeight<190)posa(2);var vista=tel()?H[POS]-man.offsetHeight:li.clientHeight,c=b.querySelector(".cmd"),su=b.offsetTop,k=c&&c.nextElementSibling&&c.lastElementChild,f=c&&c.nextElementSibling;
+  /* il pannello delle foto prende lo spazio che resta sotto l'ultima fila di tasti: nessun tasto tagliato a metà */
+  if(k){var fila=su+k.offsetTop-7;b.style.setProperty("--fph",Math.max(96,Math.min(tel()?230:280,vista-(k.offsetHeight+7+10+12)))+"px");if(su+b.offsetHeight-li.scrollTop>vista||li.scrollTop>su)su=b.offsetHeight>vista?fila:su;else return}
+  var giu=b.offsetTop+b.offsetHeight-vista;li.scrollTop=k?Math.max(0,b.offsetHeight>vista?su:giu):Math.max(giu,Math.min(li.scrollTop,b.offsetTop))}
 function piu(az,v,et,x){return '<button class="piu" data-az="'+az+'" data-v="'+e(v)+'" aria-label="'+e(t(et)+": "+x.n)+'"><i>'+ic(PIU)+"</i></button>"}
 function riga(v){var x=v.x,ap=APERTA===x.id,d=V.dove(x.id),p=pasto(x.id);VOCI[x.id]=v;
   return '<div class="r'+(ap?" ap":"")+'" data-su="'+e(x.id)+'"><div class="r1"><button class="rt" data-az="riga" data-v="'+e(x.id)+'" aria-expanded="'+ap+'">'+figura(x)+'<span class="tx"><b>'+e(x.n)+"</b><small>"+e(breve(v))+"</small>"+terza(x)+tema(x)+"</span></button>"+(d>=0?'<span class="gia" style="--c:'+COL[d]+'">'+V.data(V.G[d].giorno,2)+"</span>":p?'<span class="gia" style="--c:#8a6d1f">'+t(p)+"</span>":x.t==="locale"?piu("riga",x.id,"Scegli pranzo o cena",x):piu("nel",V.q+"|"+x.id,"Metti nel giorno",x))+"</div>"+(ap?comandi(x):"")+"</div>"}
@@ -86,6 +91,10 @@ document.addEventListener("pointerup",lascia);document.addEventListener("pointer
 /* dopo un trascinamento il dito che si alza non preme il filtro che ha sotto */
 document.addEventListener("click",function(x){if(MOSSO&&x.target.closest(".mani")){x.stopPropagation();x.preventDefault()}},true);
 var gira=0;addEventListener("resize",function(){if(!li)return;clearTimeout(gira);gira=setTimeout(function(){if(document.activeElement&&document.activeElement.id==="cercaqui")return;posa(POS,true)},120)});
+/* iPhone: chiusa la tastiera la pagina può restare spostata in su, con la testata («Dove andiamo?») sbiadita sotto la barra dell'orario:
+   si rimette al suo posto (Stefano 26/12/2026 23:43) */
+function rimetti0(){if(!document.body.classList.contains("inviaggio")||!tel())return;setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;if(scrollY||window.visualViewport&&visualViewport.offsetTop>0)scrollTo(0,0)},120)}
+document.addEventListener("focusout",rimetti0);addEventListener("pageshow",rimetti0);if(window.visualViewport)visualViewport.addEventListener("resize",rimetti0);
 /* ---- i tasti ---- */
 A.filtro=function(k){if(k==="giorno")AGG=false;TIPO=k;SUB="";APERTA="";if(k==="giorno"||!CERCA&&!AGG){LENTE=false;CERCA=""}QUANTI=PASSO;scrivi(true);if(tel()&&POS===0)posa(1);V.guarda()};
 /* «Aggiungi» (Stefano 26/12 10:49: «non funziona»: accendeva solo un filtro, e da «Tutto» non faceva niente): l'elenco sale tutto, con la
