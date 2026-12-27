@@ -414,6 +414,26 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Siena|Palazzo Piccolomini",
+   "dettaglio": "1 mostra/e, 2 spettacolo/i",
+   "dal": "2026-12-27",
+   "vedi": "https://achevents.com/siena/?luogo=Palazzo%20Piccolomini&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Siracusa|Pirrera Sant'Antonio",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-27",
+   "vedi": "https://achevents.com/siracusa/?luogo=Pirrera%20Sant%27Antonio&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Sondrio|Sondrio",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-23",
@@ -448,6 +468,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-26",
    "vedi": "https://achevents.com/terni/?luogo=Sala%20Carroponte&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Torino|Fondazione Giubileo per la cultura",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-27",
+   "vedi": "https://achevents.com/torino/?luogo=Fondazione%20Giubileo%20per%20la%20cultura&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -505,7 +535,7 @@
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Rovereto|MITAG Museo Storico Italiano della Guerra",
-   "dettaglio": "1 mostra/e, 2 spettacolo/i",
+   "dettaglio": "1 mostra/e",
    "dal": "2026-12-23",
    "vedi": "https://achevents.com/trento/?luogo=MITAG%20Museo%20Storico%20Italiano%20della%20Guerra&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
