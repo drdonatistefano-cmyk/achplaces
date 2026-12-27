@@ -8,7 +8,7 @@ Nessun dato di Google: i punti dei luoghi sono scorri/coord.json, quelli dei loc
 uso: python3 sorgenti/viaggio/dati.py --dinners LOCALI.json --cartella-dinners achdinners.com --events eventi-bologna \
      --dishes RICETTE.json --cartella-dishes achdishes [--solo FE,BO] [--oggi 2026-12-25]
 LOCALI.json: l'elenco L della pagina scorri di Dinners (come scripts/esporta_punti_dinners.py); RICETTE.json: i dati di d/dati.js."""
-import datetime, json, os, re, subprocess, sys, unicodedata, collections, hashlib, urllib.parse
+import datetime, glob, json, os, re, subprocess, sys, unicodedata, collections, hashlib, urllib.parse
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "traduci"))
 from estrai import en_k      # l'impronta dei testi già tradotti della guida
 QUI = os.path.dirname(os.path.abspath(__file__)); RADICE = os.path.dirname(os.path.dirname(QUI))
@@ -157,6 +157,10 @@ def main():
         prov[pv]["e"] = eventi(cart, "" if s == "bologna" else s, centri); prov[pv]["ev"] = s      # Bologna sta nella radice
     # orari ufficiali già letti (per ora Ferrara): il calcolo salta i giorni di chiusura
     ORARI = json.load(open(os.path.join(QUI, "orari.json"), encoding="utf-8"))["orari"]; trovati = 0
+    from orari_abbina import fidato
+    IMP = {}      # impronte della Sentinella delle fonti (ramo «fonti», le mette rifai.sh): senza, vale solo l'età
+    for f in glob.glob(os.path.join(os.environ.get("IMPRONTE") or "/nessuna", "impronte-*.json")): IMP.update(json.load(open(f, encoding="utf-8")))
+    scaduti = [k for k, e in ORARI.items() if not fidato(e, IMP, OGGI)]; print("orari letti da noi:", len(ORARI), "da rileggere:", len(scaduti), scaduti[:20])
     for v in prov.values():
         v["o"] = {k: ORARI[k] for k in [x[0] for x in v["l"]] + [f"r:{x[0]}@{x[1]}" for x in v["r"]] if k in ORARI}; trovati += len(v["o"])
     ap = os.path.join(QUI, "orari-aperti.json")      # Ministero della Cultura e OpenStreetMap (orari_abbina.py); l'ufficiale vince
@@ -164,9 +168,16 @@ def main():
     for v in prov.values():
         for k in [x[0] for x in v["l"]] + [f"r:{x[0]}@{x[1]}" for x in v["r"]]:
             if k in AP and k not in v["o"]: v["o"][k] = AP[k]
+    for v in prov.values():
+        for k in scaduti: v["o"].pop(k, None) if v["o"].get(k) is ORARI[k] else None
+        for k in scaduti:
+            if k in AP and any(x[0] == k for x in v["l"]): v["o"][k] = AP[k]
     print("orari:", sum(len(v["o"]) for v in prov.values()))
     if trovati != len(ORARI): raise SystemExit(f"orari.json: {len(ORARI) - trovati} nomi non trovati")
     out = os.path.join(RADICE, "viaggio"); os.makedirs(os.path.join(out, "d"), exist_ok=True); os.makedirs(os.path.join(out, "en"), exist_ok=True); os.makedirs(os.path.join(out, "foto"), exist_ok=True); peso = 0
+    os.makedirs(os.path.join(out, "orari"), exist_ok=True)
+    for pv, v in prov.items():      # solo i luoghi: li legge la scheda della guida quando si apre
+        if not SOLO or pv in SOLO: json.dump({k: e for k, e in v["o"].items() if k[:2] != "r:"}, open(os.path.join(out, "orari", pv + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     comuni = [c for c in comuni if not SOLO or c[1] in SOLO]
     json.dump({"agg": OGGI, "fino": FINO, "province": nomi, "comuni": comuni}, open(os.path.join(out, "comuni.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for pv, v in sorted(prov.items()):

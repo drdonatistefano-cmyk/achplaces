@@ -110,6 +110,8 @@ def aggiorna(prima, letto, oggi):
     tipo = "letta" if (prima and not prima.get("p") and (prima.get("n") or 0) <= 1 and (letto.get("n") or 0) >= 5) else FO.confronta(prima, letto)
     voce = {"t": letto["t"], "k": letto["k"], "n": letto["n"], "c": letto.get("c", 200), "v": oggi,
             "d": oggi if tipo else (prima or {}).get("d", oggi)}
+    if tipo == "importante" or (prima or {}).get("o"):
+        voce["o"] = oggi if tipo == "importante" else prima["o"]   # 27/12/2026: ultimo cambiamento su orari, prezzi, chiusure
     for x in ("b", "p"):
         if letto.get(x):
             voce[x] = 1

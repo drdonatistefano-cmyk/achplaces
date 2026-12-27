@@ -181,6 +181,12 @@ dopo = {f: os.path.getmtime(f) for f in prima}
 if dopo != prima: male.append("la sentinella ha toccato le schede")
 srv.shutdown()
 
+# 27/12/2026: «o» = giorno dell'ultimo cambiamento sugli orari (lo legge viaggio/orari_abbina.fidato), e le pagine degli orari sono in elenco
+_b = {"t": "x", "k": ["1"], "n": 9, "v": "2026-12-23", "d": "2026-12-23"}
+_o, _ = S.aggiorna(_b, {"t": "y", "k": ["2"], "n": 9}, "2026-12-30"); _p, _ = S.aggiorna(_o, {"t": "z", "k": ["2"], "n": 9}, "2027-01-06"); _q, _ = S.aggiorna(_b, {"t": "y", "k": ["1"], "n": 9}, "2026-12-30")
+if _o.get("o") != "2026-12-30" or _p.get("o") != "2026-12-30" or "o" in _q: male.append("giorno del cambiamento sugli orari sbagliato")
+if sum(v["campo"] == "orari" and v["scheda"].startswith("cremona-cr--") for v in FO.inventario()[0]) < 5: male.append("le pagine degli orari non sono fra le fonti da controllare")
+
 print(f"prova fonti: {len(male)} problemi")
 for m in male: print("  -", m)
 sys.exit(1 if male else 0)

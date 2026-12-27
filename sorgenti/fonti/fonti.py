@@ -101,6 +101,14 @@ def inventario():
                         continue
                     if u.startswith("http"):
                         voci.append(dict(url=u, scheda=pid, nome=c[0], comune=com, prov=prov, campo=k))
+    # 27/12/2026: le pagine da cui abbiamo letto gli orari (viaggio/orari.json): se cambiano, l'orario non si mostra più
+    try:
+        for k, e in json.load(open(os.path.join(SORG, "viaggio", "orari.json"), encoding="utf-8"))["orari"].items():
+            if e.get("f"):
+                cs = k.split("--")[0]
+                voci.append(dict(url=e["f"], scheda=k, nome=k.split("--")[1].replace("-", " "), comune=cs[:-3], prov=cs[-2:].upper(), campo="orari"))
+    except FileNotFoundError:
+        pass
     # Bologna: places-bologna.js (oggetti {id:"...",name:"...", ... sources:[[nome,url,liv],...], official:"..."})
     try:
         t = open(os.path.join(D, "places-bologna.js"), encoding="utf-8").read()
