@@ -145,7 +145,7 @@ def main():
                         if m["w"][g] == []: w[g] = []
             if not any(g for _, _, w in s for g in w): c["discordi, scartati"] += 1; continue
             c["luoghi: " + ("due fonti" if m and o else "OpenStreetMap" if o else "Ministero")] += 1; r = {"s": s} if len(s) > 1 or s[0][:2] != [101, 1231] else {"w": s[0][2]}
-            if k in A: prova.append((k, A[k]["w"], (m or {}).get("w"), (o or {}).get("s"), x[1], (m or o)["n"]))
+            if k in A: prova.append((k, A[k].get("w") or A[k]["s"][0][2], (m or {}).get("w"), (o or {}).get("s"), x[1], (m or o)["n"]))
             else: R[k] = r
         for x in d["r"]:
             q = x[2:4]; k = f"r:{x[0]}@{x[1]}"; b = max(((simile(x[0], o["n"], x[1]) - metri(q, o["q"]) / 1500, o) for o in vo["tavola"](q) if metri(q, o["q"]) < 200), key=lambda z: z[0], default=(0, 0))
@@ -155,7 +155,7 @@ def main():
     ok = tot = 0      # confronto con gli orari ufficiali letti a mano: i giorni di chiusura coincidono?
     for k, w, m, s, n1, n2 in prova:
         for nome, v in (("Min", m), ("OSM", s and s[-1][2])):
-            if v: diff = [GG[g] for g in range(7) if v[g] is not None and bool(v[g]) != bool(w[g])]; tot += 7; ok += 7 - len(diff); print("  ", nome, n1, "=", n2, "giorni diversi:", diff or "nessuno")
+            if v: diff = [GG[g] for g in range(7) if v[g] is not None and w[g] is not None and bool(v[g]) != bool(w[g])]; tot += 7; ok += 7 - len(diff); print("  ", nome, n1, "=", n2, "giorni diversi:", diff or "nessuno")
     if tot: print(f"giorni giusti rispetto all'ufficiale: {ok} su {tot}")
     json.dump({"_nota": "Generato da orari_abbina.py: dati aperti del Ministero della Cultura (dati.beniculturali.it) e © OpenStreetMap (ODbL). Mai a mano, mai Google.", "orari": R}, open(os.path.join(QUI, "orari-aperti.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
