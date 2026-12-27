@@ -1,0 +1,17 @@
+name: Controllo dei link del 27/12
+on: { push: { branches: [claude/places-controllo-2712] } }
+permissions: { contents: write }
+jobs:
+  giro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { g: ['0','1','2','3','4','5',commons,cataloghi] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install requests
+      - run: timeout 6600 python giro/giro.py ${{ matrix.g }}
+      - run: |
+          git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com
+          git fetch -q origin claude/places-controllo-2712-esiti && git checkout -q -B e FETCH_HEAD || { git checkout -q --orphan e; git rm -rqf . ; }
+          git add -f esito-${{ matrix.g }}.json; git commit -qm "esito ${{ matrix.g }}"
+          for i in 1 2 3 4 5 6 7 8; do git push -q origin HEAD:refs/heads/claude/places-controllo-2712-esiti && exit 0; sleep $((RANDOM % 9 + 2)); git fetch -q origin claude/places-controllo-2712-esiti; git rebase -q FETCH_HEAD || { git rebase --abort; git checkout -q -B e FETCH_HEAD; git add -f esito-${{ matrix.g }}.json; git commit -qm "esito ${{ matrix.g }}"; }; done; exit 1
