@@ -1,0 +1,18 @@
+name: Scegli i punti dalle risposte della mappa
+# 27/12/2026: legge gli allegati del lavoro «Domande alla mappa», sceglie coi confini dei comuni e salva solo coordinate e
+# tipo di punto nel ramo punti-esiti. Un minuto, gratuito.
+on: { push: { branches: [punti-scelta] } }
+permissions: { contents: write, actions: read }
+jobs:
+  scegli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          pip install -q shapely numpy
+          gh run download 52135531775 -D risposte
+          git fetch -q --depth 1 origin nomi-osm; for f in $(git ls-tree --name-only FETCH_HEAD | grep nomi.tsv.xz); do git show FETCH_HEAD:$f; done > nomi.tsv.xz
+          python3 sorgenti/osm/abbina_punti.py sorgenti/osm/senza-punto.json nomi.tsv.xz esiti.json --risposte risposte/*/r*.json
+          git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com
+          git checkout -q --orphan e; git rm -rqf . ; git add -f esiti.json dubbi.json; git commit -qm "Punti scelti per i luoghi senza punto preciso"; git push -qf origin HEAD:refs/heads/punti-esiti
