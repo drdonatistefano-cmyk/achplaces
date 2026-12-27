@@ -4,7 +4,7 @@ name: Nomi di OpenStreetMap (punti dei luoghi)
 on:
   workflow_dispatch:
   push:
-    branches: [claude/places-punti]
+    branches: [nomi-osm-giro]
     paths: [sorgenti/osm/nomi_osm.py, .github/workflows/nomi-osm.yml]
 permissions: { contents: write }
 concurrency: { group: nomi-osm, cancel-in-progress: true }
