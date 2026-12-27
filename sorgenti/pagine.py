@@ -146,7 +146,7 @@ def bologna_dal_modello():
     pl = []
     for x in c.pop("places"):
         y = dict(x)
-        y.update({"id": "bologna-bo--" + x["id"], "gratis": bool(x.get("free")), "pagamento": not x.get("free"),
+        y.update({"id": "bologna-bo--" + x["id"], "gratis": bool(x.get("free")), "pagamento": x.get("free") is False and not str(x.get("price") or "").lower().startswith("da verificare"),
                   "unesco": bool(x.get("unesco")), "vista": bool(x.get("view")), "coperto": bool(x.get("indoor")),
                   "stato": x.get("status") or "ok", "tempo": x.get("duration", ""),
                   "ps": "", "tq": "", "gy": "", "ticketUrl": x.get("ticketUrl", "")})
@@ -568,3 +568,18 @@ else:
 
 print(f"Scritte {len(urls)} pagine: {len([u for u, _ in urls if '/comune/' in u])} comuni, "
       f"{nluo} luoghi, {len(REGIONI)} regioni; {len(parti)} file di mappa del sito")
+
+# 27/12/2026: l'elenco dei link che il controllo del lunedì guarda (link.yml) era fermo: 3.391 link nuovi mai controllati e 2.100
+# spariti ancora in lista. Si rifà qui, dalle stesse schede; le pagine di Wikipedia restano quelle dell'elenco (hanno il loro flusso).
+_TUTTI = os.path.join(RADICE, "sorgenti", "link", "tutti.json")
+if os.path.exists(_TUTTI) and OUT == RADICE:
+    def _link(o, S):
+        if isinstance(o, str): (S.add(o) if o.startswith("http") and " " not in o else None)
+        elif isinstance(o, dict): [_link(v, S) for v in o.values()]
+        elif isinstance(o, (list, tuple)): [_link(v, S) for v in o]
+        return S
+    _prima = json.load(open(_TUTTI, encoding="utf-8")); _ora = _link(comuni, set()) | {u for u in _prima if "wikipedia.org" in u}
+    if len(_ora) > .7 * len(_prima):
+        json.dump(sorted(_ora), open(_TUTTI, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+        print(f"link da controllare: {len(_ora)} (prima {len(_prima)})")
+    else: print(f"ATTENZIONE: solo {len(_ora)} link trovati, elenco del controllo non toccato")

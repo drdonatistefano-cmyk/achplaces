@@ -97,6 +97,9 @@ def eventi(cart, citta, centri):
     return fuori
 
 
+NOTA_CHIUSO = re.compile(r"chius|sospes|inagib|interdett|riallest|restaur|lavori|non (è )?(al momento |attualmente )?(visitabil|agib|access)", re.I)
+
+
 def main():
     G = guida(); COORD = json.load(open(os.path.join(RADICE, "scorri", "coord.json"), encoding="utf-8")); D = G["D"]
     # rk: posto di ogni luogo nell'ordine della guida (1 = il più noto); prima i luoghi di Bologna, poi gli altri in fila
@@ -172,6 +175,19 @@ def main():
         for k in scaduti: v["o"].pop(k, None) if v["o"].get(k) is ORARI[k] else None
         for k in scaduti:
             if k in AP and any(x[0] == k for x in v["l"]): v["o"][k] = AP[k]
+    # chiusure (27/12/2026: 65 schede con la nota «chiuso per lavori» mostravano l'orario come se fossero aperte): i periodi scritti in
+    # orari.json valgono sempre; un orario contraddetto dalla nota, o con una nota di chiusura che nessuno ha ancora letto, non si mostra
+    OJ = json.load(open(os.path.join(QUI, "orari.json"), encoding="utf-8")); CH, LETTI = OJ.get("chiusure", {}), set(OJ.get("letti", [])); INC = set(OJ.get("incerti", [])); da_leggere = []
+    for c in G["comuni"]:
+        for p in c["places"]:
+            if p["stato"] == "warn" and p["id"] not in CH and p["id"] not in LETTI and NOTA_CHIUSO.search(p.get("statusNote") or ""):
+                if p["id"] not in INC and any(p["id"] in v["o"] for v in prov.values()): da_leggere.append(p["id"])
+                INC.add(p["id"])
+    for v in prov.values():
+        for k in INC: v["o"].pop(k, None)
+        for x in v["l"]:
+            if x[0] in CH: v["o"][x[0]] = dict(v["o"].get(x[0]) or {"s": []}, x=CH[x[0]])
+    print("chiusure:", len(CH), "- orari nascosti perché la nota dice chiuso:", len(INC), "- note nuove da leggere:", da_leggere)
     print("orari:", sum(len(v["o"]) for v in prov.values()))
     if trovati != len(ORARI): raise SystemExit(f"orari.json: {len(ORARI) - trovati} nomi non trovati")
     out = os.path.join(RADICE, "viaggio"); os.makedirs(os.path.join(out, "d"), exist_ok=True); os.makedirs(os.path.join(out, "en"), exist_ok=True); os.makedirs(os.path.join(out, "foto"), exist_ok=True); peso = 0

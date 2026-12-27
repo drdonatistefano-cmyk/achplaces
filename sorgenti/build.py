@@ -157,6 +157,10 @@ def parse(path):
                         a = v.split("^"); srcs.append([a[0], a[1], a[2] if len(a) > 2 else "uff"])
                     else: extra[k] = v
             cat, sub = cs.split("/")
+            # 27/12/2026: 28 borghi mostravano «freeb» come prezzo (sigla e prezzo attaccati) e 4 schede «free (su prenotazione)»
+            if re.match(r"free \(", price) and "€" not in price: extra.setdefault("price", "Gratuito" + price[4:]); price = "free"
+            elif re.match(r"free\b", price) and price != "free": price = "Gratuito" + price[4:]
+            if re.fullmatch(r"[a-z]{1,6}", price) and price != "free": raise SystemExit(f"ERRORE prezzo sconosciuto «{price}»: {c['name']}, {name}")
             free = True if price == "free" else (None if price.lower().startswith("da verificare") else False)
             ptxt = extra.get("price") or ("Gratuito" if price == "free" else price)
             if price == "free" and "price" in extra: free = True
@@ -385,7 +389,9 @@ for _c in comuni:
         cs = _campioni.get((_p["sub"], _c.get("regione")), [])
         if len(cs) < 8: cs = _campioni.get((_p["sub"], None), [])
         if len(cs) < 5: continue
-        if sum(1 for v in cs if v == 0) / len(cs) >= 0.75: _p["ps"] = 0; _nst[0] += 1
+        # un museo o una salita dentro un luogo all'aperto non è «probabilmente gratis» (27/12/2026: il Torrazzo di Cremona, che si paga)
+        if sum(1 for v in cs if v == 0) / len(cs) >= 0.75:
+            if not re.search(r"\bmuse[oi]\b", _p["name"], re.I): _p["ps"] = 0; _nst[0] += 1
         else:
             pag = [v for v in cs if v > 0]
             if pag: _p["ps"] = int(round(_st.median(pag))); _nst[1] += 1
