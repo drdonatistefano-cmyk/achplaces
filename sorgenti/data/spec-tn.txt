@@ -37,6 +37,7 @@ scarto: MiBAC.7158 | voce di un ente (la Regione), non è un luogo da visita
 scarto: DBUnico.122062 | Castel Thun non si trova nel comune di Trento ma a Ton (Val di Non): va valutato nel file del comune giusto
 scarto: DBUnico.100618 | il Museo delle palafitte del Lago di Ledro non si trova nel comune di Trento ma a Ledro: va valutato nel file del comune giusto
 - Riparo Gaban | storia/Archeologia | short |  | Da verificare | Sito archeologico in una piccola valle pianeggiante vicino a Martignano, ai piedi del Monte Calisio: un ampio riparo scavato in uno sperone di roccia naturale alto circa dieci metri, indagato in più campagne dall'Università di Trento. | La preistoria sotto la roccia. | Piazzina di Martignano, Trento | src=Visit Trento (Azienda per il turismo), Riparo Gaban^https://www.visittrento.it/en/points-of-interest/the-gaban-shelter^uff ; ver=2026-12-18
+- Villa romana di Orfeo | storia/Archeologia | short | i | €5, ridotto €4 | Aperta al pubblico nel giugno 2023 nel sottosuolo di via Rosmini, è la residenza di una famiglia ricca della Trento romana, costruita nel I secolo d.C. fuori dalle mura. La sala di rappresentanza conserva un mosaico colorato di 56 metri quadrati: al centro Orfeo, seduto su una roccia, incanta gli animali con la lira. Il sito era stato scoperto nel 1954. | Un tappeto di mosaico sotto la città. | Via Rosmini, Trento | src=Visit Trentino, Villa romana di Orfeo^https://www.visittrentino.info/it/guida/da-vedere/musei/villa-romana-di-orfeo_md_69348113^uff ; src=Cultura Trentino, Villa romana di Orfeo^https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Aree-archeologiche/Villa-romana-di-Orfeo^uff ; ver=2026-12-27
 
 @ Rovereto | 022161 | TN | https://www.italia.it/it/trentino/trento/rovereto |
 lede: La «Città della Pace» in Vallagarina: il Mart con la cupola di Mario Botta, la Casa d'Arte Futurista di Depero, il Castello con il Museo della Guerra e la Campana dei Caduti che suona ogni sera.
@@ -488,3 +489,33 @@ lede: Il comune all'estremità nord del Lago di Garda: Torbole sulla riva, Nago 
 src: Cultura Trentino (Provincia autonoma di Trento), Castel Penede^https://www.cultura.trentino.it/eng/Cultural-venues/All-cultural-venues/Castel/Penede-Castle
 src: Garda Trentino, Castel Penede^https://www.gardatrentino.it/en/info/castel-penede_4281
 - Castel Penede | storia/Castelli e fortezze | mid | v | free | Le rovine del castello avvolgono il grande sperone di roccia sopra Torbole, che in antico controllava il passaggio tra il Lago di Garda e la Val Lagarina. Le prime notizie sono del 1210, quando era un feudo vescovile affidato ai conti d'Arco; il Comune, che ne è proprietario, ha avviato un progetto di studio e restauro con la Soprintendenza. | Le rovine a guardia del Garda. | Castel Penede, Nago, Nago-Torbole | src=Cultura Trentino (Provincia autonoma di Trento), Castel Penede^https://www.cultura.trentino.it/eng/Cultural-venues/All-cultural-venues/Castel/Penede-Castle^uff ; src=Garda Trentino, Castel Penede^https://www.gardatrentino.it/en/info/castel-penede_4281^uff ; ver=2026-12-18
+
+@ Segonzano | 022172 | TN | https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Castelli/Castello-di-Segonzano | 
+lede: Paese della Valle di Cembra, sotto i ruderi del castello dipinto da Dürer.
+src: Cultura Trentino, Castello di Segonzano^https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Castelli/Castello-di-Segonzano
+- Castello di Segonzano | storia/Castelli e fortezze | short | v | Da verificare | Nacque all'inizio del Duecento su uno sperone che controllava la strada della valle dell'Avisio. Alla fine del Quattrocento era già quasi in rovina, e così lo dipinse Albrecht Dürer nei suoi acquerelli. La famiglia a Prato lo risistemò dal Cinquecento, ma dopo gli assalti delle truppe napoleoniche fu abbandonato e usato come cava di pietre. Restano lo sperone d'ingresso e parte della torre di vedetta, lungo un sentiero ripido. | Le rovine che Dürer si fermò a dipingere. | Castello di Segonzano, Segonzano | src=Cultura Trentino, Castello di Segonzano^https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Castelli/Castello-di-Segonzano^uff ; ver=2026-12-27
+copertura: parziale
+
+@ Tenna | 022190 | TN | https://italyformovies.it/location/detail/2398/forte-tenna | 
+lede: Paese sulla collina fra i laghi di Levico e Caldonazzo.
+src: Italy for Movies, Forte Tenna^https://italyformovies.it/location/detail/2398/forte-tenna
+- Forte Tenna | storia/Castelli e fortezze | short | v | Da verificare | Forte austro-ungarico costruito tra il 1880 e il 1882 a 608 metri, sulla collina che separa i laghi di Caldonazzo e di Levico. Con il gemello di San Biagio, sull'altura di fronte, chiudeva la Valsugana come una tenaglia e faceva da avamposto alla fortezza di Trento. | Tra due laghi, un tassello della difesa di Trento. | Via San Valentino, Tenna | src=Italy for Movies, Forte Tenna^https://italyformovies.it/location/detail/2398/forte-tenna^uff ; src=Cultura Trentino, Forte Tenna^https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Fortificazioni/Forte-Tenna-Werk-Tenna^uff ; ver=2026-12-27
+copertura: parziale
+
+@ Sanzeno | 022169 | TN | https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Aree-archeologiche/Museo-Retico | 
+lede: Paese della Val di Non, tra i luoghi più importanti per l'archeologia dei Reti.
+src: Cultura Trentino, Museo Retico^https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Aree-archeologiche/Museo-Retico
+- Museo Retico | musei/Archeologici | mid | i | Da verificare | A Casalini, uno dei luoghi più importanti per l'archeologia della Val di Non. L'edificio dal profilo spezzato è di Sergio Giovanazzi; dentro si scende nel «pozzo del tempo», dai cacciatori del Paleolitico ai primi agricoltori, dai metallurghi dell'età del Rame ai Reti, fino all'alto Medioevo. | Un pozzo per scendere nella storia della Val di Non. | Via Rezia 87, Sanzeno | src=Cultura Trentino, Museo Retico^https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Aree-archeologiche/Museo-Retico^uff ; src=Visit Trentino, Museo Retico^https://www.visittrentino.info/it/guida/da-vedere/musei/museo-retico_md_2681^uff ; ver=2026-12-27
+copertura: parziale
+
+@ Trambileno | 022203 | TN | https://italyformovies.it/location/detail/17532/forte-pozzacchio | 
+lede: Comune sparso sopra Rovereto, all'ingresso della Vallarsa.
+src: Italy for Movies, Forte Pozzacchio^https://italyformovies.it/location/detail/17532/forte-pozzacchio
+- Forte Pozzacchio | storia/Castelli e fortezze | mid | iv | Da verificare | Un forte scavato dentro un promontorio di roccia, a 882 metri, sul fianco della Vallarsa. Gli austriaci, che lo chiamavano Valmorbia Werk, lo pensarono come caposaldo per fermare un'avanzata italiana verso Rovereto dal Pian delle Fugazze. | Una fortezza dentro la montagna. | Frazione Pozzacchio, Trambileno | src=Italy for Movies, Forte Pozzacchio^https://italyformovies.it/location/detail/17532/forte-pozzacchio^uff ; src=Cultura Trentino, Forte Pozzacchio^https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Fortificazioni/Forte-Pozzacchio-Werk-Valmorbia^uff ; ver=2026-12-27
+copertura: parziale
+
+@ Sella Giudicarie | 022246 | TN | https://italyformovies.it/location/detail/2281/forte-larino-lardaro | 
+lede: Comune delle Giudicarie nel punto in cui la valle del Chiese si stringe, sbarrata dai forti austriaci.
+src: Italy for Movies, Forte Larino^https://italyformovies.it/location/detail/2281/forte-larino-lardaro
+- Forte Larino | storia/Castelli e fortezze | short | v | Da verificare | Il principale di tre forti costruiti dagli austriaci tra il 1860 e il 1862, quando la Lombardia era appena diventata italiana, per chiudere la valle del Chiese a chi veniva da Brescia. Con Reveglér e Danzolino formava lo sbarramento di Lardaro. È fatto di blocchi di granito lavorati a scalpello. | Granito austriaco a guardia del nuovo confine. | Lardaro, Sella Giudicarie | src=Italy for Movies, Forte Larino^https://italyformovies.it/location/detail/2281/forte-larino-lardaro^uff ; src=Cultura Trentino, Forte Larino^https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Fortificazioni/Forte-Larino-Werk-Larino^uff ; ver=2026-12-27
+copertura: parziale

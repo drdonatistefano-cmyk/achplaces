@@ -21,6 +21,7 @@ src: in-Lombardia, mappa turistica di Pavia^https://WWW.in-lombardia.it/sites/de
 - Palazzo Mezzabarba | storia/Palazzi e ville | short | u | free | Facciata elegante, affreschi, stucchi e dorature: un tesoro del barocchetto lombardo affacciato su Piazza del Municipio. | Il barocchetto lombardo. | Piazza del Municipio 2, Pavia | src=in-Lombardia, mappa turistica di Pavia^https://WWW.in-lombardia.it/sites/default/files/public_download/city_map/City_Map_A3_Pavia.pdf^uff
 - Ponte della Libertà | storia/Monumenti e memoriali | short | uv | free | Da guardare di notte, quando le arcate si illuminano dei neon blu, gialli e fucsia dell'artista Marco Lodola. | Arte contemporanea sul Ticino. | Viale della Libertà, Pavia | src=in-Lombardia, mappa turistica di Pavia^https://WWW.in-lombardia.it/sites/default/files/public_download/city_map/City_Map_A3_Pavia.pdf^uff
 - Cupola Arnaboldi | storia/Monumenti e memoriali | short | u | free | La galleria commerciale coperta voluta nel 1878 dal sindaco Bernardo Arnaboldi Gazzaniga e progettata da Ercole Balossi, tra Strada Nuova e Piazza del Lino. | Il salotto ottocentesco. | Strada Nuova 47/D, Pavia | src=in-Lombardia, Cupola Arnaboldi^https://www.in-lombardia.it/en/cupola-arnaboldi^uff
+- Museo Diocesano | musei/Arte antica | mid | i | Da verificare | È sotto il Duomo, negli spazi dove resistono le parti altomedievali dell'antica cattedrale di Santa Maria del Popolo accanto a strutture in cemento armato degli anni Trenta. Si vedono capitelli, il fregio del portale della cripta e frammenti di affreschi, insieme a opere della collezione diocesana. La luce scende da due aperture rotonde nel pavimento della cattedrale, proprio sotto la cupola. | Il sottosuolo del Duomo, illuminato dalla cupola. | Piazza Duomo, Pavia | src=in-Lombardia, Museo Diocesano^https://www.in-lombardia.it/museo-diocesano-di-pavia^uff ; src=Visit Pavia, Museo Diocesano^https://www.visitpavia.com/it/turismo-culturale-pavia/museo-diocesano-di-pavia^uff ; src=Touring Club Italiano, Museo Diocesano^https://www.touringclub.it/destinazioni/pavia/fare/332968-museo-diocesano^uff ; ver=2026-12-27
 scarto: DBUnico.103771 Museo di geologia e paleontologia | da rivalutare
 scarto: DBUnico.106830 Collezioni di istologia e embriologia | da rivalutare
 scarto: DBUnico.106847 Collezioni di anatomia patologica | da rivalutare
@@ -178,3 +179,27 @@ scarto: Chiesa di San Giuseppe | da rivalutare: citata solo come «barocca» nel
 scarto: Quartier Grande e Istituto Agrario Gallini | da rivalutare: edifici citati nel percorso del Comune, sede di uffici e scuola, non schede di visita
 copertura: completa
 minimo: 2 | MiC (2 luoghi, tutti inseriti), comune.voghera.pv.it e in-lombardia.it eseguite; pagina italia.it non trovata
+
+@ Montecalvo Versiggia | 018096 | PV | https://www.in-lombardia.it/turismo-in-lombardia/pavia-turismo/musei-pavia/museo-dei-cavatappi | 
+lede: Minuscolo comune dell'Oltrepò Pavese, tra le vigne della Valle Versa.
+src: in-Lombardia, Museo del Cavatappi^https://www.in-lombardia.it/turismo-in-lombardia/pavia-turismo/musei-pavia/museo-dei-cavatappi
+- Museo del Cavatappi | musei/Tematici | short | i | Da verificare | Una collezione tutta dedicata al cavatappi, aperta dal Comune nel luglio 2006 nella vecchia canonica di Sant'Alessandro, che era stata anche la scuola elementare del paese. Da maggio a settembre apre la domenica pomeriggio, negli altri mesi su prenotazione. | Un museo intero per il più piccolo attrezzo del vino. | Sagrato della chiesa di Sant'Alessandro, Montecalvo Versiggia | src=in-Lombardia, Museo del Cavatappi^https://www.in-lombardia.it/turismo-in-lombardia/pavia-turismo/musei-pavia/museo-dei-cavatappi^uff ; src=Visit Pavia, Museo del Cavatappi^https://www.visitpavia.com/it/turismo-enogastronomico/oltrepo-pavese/museo-dei-cavatappi^uff ; ver=2026-12-27
+copertura: parziale
+
+@ Castello d'Agogna | 018039 | PV | https://www.in-lombardia.it/castello-isimbardi | 
+lede: Paese della Lomellina, tra risaie e rogge, che porta nel nome il suo castello.
+src: in-Lombardia, Castello Isimbardi^https://www.in-lombardia.it/castello-isimbardi
+- Castello Isimbardi | storia/Castelli e fortezze | mid | i | Da verificare | Complesso medievale del XII secolo nella Lomellina del riso, riaperto dopo lunghi restauri. Un muro racchiude il parco di circa un ettaro, con alberi alti e le vecchie scuderie. Ospita mostre ed eventi: si entra in quelle occasioni o su prenotazione. | Un castello di pianura che ha riaperto le porte. | Piazza Vittorio Emanuele II 37, Castello d'Agogna | src=in-Lombardia, Castello Isimbardi^https://www.in-lombardia.it/castello-isimbardi^uff ; src=Visit Pavia, Castello Isimbardi^https://www.visitpavia.com/it/turismo-culturale-pavia/castello-isimbardi^uff ; ver=2026-12-27
+copertura: parziale
+
+@ Lardirago | 018080 | PV | https://www.in-lombardia.it/turismo-in-lombardia/pavia-turismo/castello-di-lardirago | 
+lede: Alle porte di Pavia, un castello visconteo nato attorno a una cappella romanica.
+src: in-Lombardia, Castello di Lardirago^https://www.in-lombardia.it/turismo-in-lombardia/pavia-turismo/castello-di-lardirago
+- Castello di Lardirago | storia/Castelli e fortezze | short |  | Da verificare | Un complesso in tre parti: il ricetto con la torre, il castello trecentesco e la cascina Cortegrande, del Cinque-Seicento. Il castello è un grande quadrato con portico ad archi in cotto, di gusto visconteo. Il cuore più antico è la cappella di San Gervasio, di circa mille anni fa: a fine Trecento la rialzarono fino a farne una torre. | Una cappella dell'anno Mille diventata torre. | Castello di Lardirago, Lardirago | src=in-Lombardia, Castello di Lardirago^https://www.in-lombardia.it/turismo-in-lombardia/pavia-turismo/castello-di-lardirago^uff ; src=Visit Pavia, Castello di Lardirago^https://www.visitpavia.com/it/turismo-culturale-pavia/castello-di-lardirago^uff ; ver=2026-12-27
+copertura: parziale
+
+@ Val di Nizza | 018166 | PV | https://www.in-lombardia.it/turismo-in-lombardia/pavia-turismo/castello-di-oramala | 
+lede: Valli dell'alto Oltrepò Pavese, terra dei Malaspina.
+src: in-Lombardia, Castello di Oramala^https://www.in-lombardia.it/turismo-in-lombardia/pavia-turismo/castello-di-oramala
+- Castello di Oramala | storia/Castelli e fortezze | mid | v | Da verificare | Su uno sperone roccioso dell'alto Oltrepò, controllava i passaggi tra la pianura e la Liguria. Costruito nel X secolo, con i Malaspina diventò una corte vivace, dove trovò accoglienza la poesia in lingua occitana. | La corte dei trovatori sull'Appennino pavese. | Località Oramala, Val di Nizza | src=in-Lombardia, Castello di Oramala^https://www.in-lombardia.it/turismo-in-lombardia/pavia-turismo/castello-di-oramala^uff ; src=Visit Pavia, Castello di Oramala^https://www.visitpavia.com/it/turismo-culturale-pavia/castello-di-oramala^uff ; ver=2026-12-27
+copertura: parziale
