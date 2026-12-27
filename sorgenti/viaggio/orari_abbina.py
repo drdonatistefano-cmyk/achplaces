@@ -118,6 +118,23 @@ def griglia(L, q, passo=.01):
     return lambda p: (x for i in (-1, 0, 1) for j in (-1, 0, 1) for x in G.get((round(p[0] / passo) + i, round(p[1] / passo) + j), []))
 
 
+def pulisci(R):
+    """Fasce impossibili per un errore di battitura nella fonte (27/12/2026: «fino alle 37:00» a Velletri, dalle 1 di notte a Roviano):
+    quel giorno diventa «non indicato»; se non resta nessun giorno aperto l'orario non si mostra."""
+    male = lambda g: bool(g) and any(b > 1680 or b <= a or 0 < a < 300 for a, b in g)
+    fuori = {}
+    for k, r in list(R.items()):
+        S = [r["w"]] if "w" in r else [s[2] for s in r["s"]]
+        n = 0
+        for w in S:
+            for i in range(7):
+                if male(w[i]): w[i] = None; n += 1
+        if n:
+            fuori[k] = n
+            if not any(g for w in S for g in w): del R[k]
+    return fuori
+
+
 def main():
     cart = sys.argv[1]; leggi = lambda f: json.load(gzip.open(os.path.join(cart, f), "rt", encoding="utf-8"))
     # il punto dei luoghi del Ministero sta nel suo elenco già in archivio (la stessa domanda al sito dà errore)
@@ -160,6 +177,7 @@ def main():
         for nome, v in (("Min", m), ("OSM", s and s[-1][2])):
             if v: diff = [GG[g] for g in range(7) if v[g] is not None and w[g] is not None and bool(v[g]) != bool(w[g])]; tot += 7; ok += 7 - len(diff); print("  ", nome, n1, "=", n2, "giorni diversi:", diff or "nessuno")
     if tot: print(f"giorni giusti rispetto all'ufficiale: {ok} su {tot}")
+    print("giorni con orari impossibili tolti:", pulisci(R))
     json.dump({"_nota": "Generato da orari_abbina.py: dati aperti del Ministero della Cultura (dati.beniculturali.it) e © OpenStreetMap (ODbL). Mai a mano, mai Google.", "orari": R}, open(os.path.join(QUI, "orari-aperti.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
@@ -184,6 +202,8 @@ def prova():
     e = {"f": "u", "l": "2026-12-27"}; f = lambda v, g: fidato(e, {"u": v} if v else {}, g)
     casi += [("fresco si mostra", f(None, "2027-02-01")), ("pagina cambiata sugli orari: via", not f({"v": "2027-01-06", "o": "2027-01-06", "c": 200}, "2027-01-07")), ("cambiata prima della lettura: resta", f({"v": "2027-01-06", "o": "2026-12-23"}, "2027-01-07")),
              ("cambiato altro testo: resta", f({"v": "2027-01-06", "d": "2027-01-06"}, "2027-01-07")), ("pagina sparita: via", not f({"v": "2026-12-30", "c": 404}, "2027-01-07")), ("sei mesi senza controllo: via", not f(None, "2027-07-15")), ("controllata: resta fino a un anno", f({"v": "2027-07-10"}, "2027-07-15") and not f({"v": "2028-01-05"}, "2028-01-10"))]
+    R = {"a": {"w": [[[1080, 2220]]] + [[[540, 780]]] * 6}, "b": {"s": [[101, 1231, [[[60, 1110]]] + [[]] * 6]]}, "c": {"w": [[[1140, 1620]]] * 7}, "d": {"w": [[[0, 1440]]] * 7}}; pulisci(R)
+    casi += [("fino alle 37:00: quel giorno non si sa", R["a"]["w"][0] is None and R["a"]["w"][1] == [[540, 780]]), ("solo orari impossibili: via", "b" not in R), ("fino alle 3 di notte e sempre aperto restano", R["c"]["w"][0] == [[1140, 1620]] and R["d"]["w"][3] == [[0, 1440]])]
     for n, k in casi: print(("ok   " if k else "MALE ") + n)
     sys.exit(not all(k for _, k in casi))
 

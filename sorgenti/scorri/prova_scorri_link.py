@@ -57,10 +57,15 @@ async def main():
             await pg.screenshot(path="/tmp/scorri-link-luogo.png")
             await pg.close()
         # 3. luogo che il nuovo sito non ha: si apre il comune
-        pg = await apri(b, "#luogo-bologna-bo--archiginnasio", errori, "vecchio")
+        pg = await apri(b, "#luogo-bologna-bo--luogo-che-non-c-e", errori, "vecchio")
         st = await pg.evaluate("()=>({v:SCORRI.stato.vista,c:SCORRI.stato.comAperto})")
         if st["c"] != "bologna-bo":
             errori.append(f"vecchio: un luogo della guida di prima non apre il suo comune ({st})")
+        # 27/12/2026: tutti i luoghi di Bologna si aprono anche col nome intero, come li scrivono il viaggio e le altre guide
+        male = await pg.evaluate("""async()=>{const c=SCORRI.G().COMUNI.find(x=>x.slug==='bologna-bo'),m=[];for(const p of c.places){location.hash='#luogo-bologna-bo--'+p.id;await new Promise(r=>setTimeout(r,60));
+          const h=document.querySelector('#scheda .shero h2');if(document.getElementById('scheda').hidden||!h||h.textContent.trim()!==p.name)m.push(p.id)}return [c.places.length,m]}""")
+        if male[0] < 70 or male[1]:
+            errori.append(f"Bologna: {len(male[1])} schede su {male[0]} non si aprono dal link: {male[1][:4]}")
         await pg.close()
         # 4. link sconosciuto: pagina normale, nessun errore
         pg = await apri(b, "#comune-che-non-esiste-xx", errori, "sconosciuto")
@@ -69,6 +74,10 @@ async def main():
             errori.append("sconosciuto: un link sbagliato apre un comune")
         await pg.close()
         await b.close()
+    # 27/12/2026: le schede di Bologna scritte nella pagina sono quelle del sorgente
+    import pathlib
+    q = pathlib.Path(__file__).resolve().parents[2]; bl = lambda s: s[s.index("const PLACES = ["):s.index("\n];", s.index("const PLACES = ["))]
+    if bl((q / "index.html").read_text(encoding="utf-8")) != bl((q / "sorgenti/data/places-bologna.js").read_text(encoding="utf-8")): errori.append("Bologna: index.html ha schede vecchie (python3 sorgenti/porta.py)")
     for e in errori:
         print("ERRORE", e)
     print(f"prova_scorri_link: {4 - len({e.split(':')[0] for e in errori})} su 4 riuscite")

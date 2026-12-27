@@ -27,5 +27,9 @@ for f in ('index.html', 'filtri.html'):
     s = v = open(f, encoding='utf-8').read()
     for a, b in cambi.items(): s = s.replace(a, b)
     if conto: s = re.sub(r'[\d.]+ luoghi da visitare in [\d.]+ comuni', conto.group(0), s)
+    # 27/12/2026: le schede di Bologna città stanno scritte dentro index.html e non si aggiornavano mai (Pepoli Campogrande restava «chiuso»)
+    if 'const PLACES = [' in s:
+        bo = open(os.path.join('sorgenti', 'data', 'places-bologna.js'), encoding='utf-8').read(); i = s.index('const PLACES = ['); j = s.index('\n];', i) + 3
+        s = s[:i] + bo[bo.index('const PLACES = ['):bo.rindex('\n];') + 3] + s[j:]
     if s != v: open(f, 'w', encoding='utf-8').write(s)
 print('file portati:', len(cambi), '·', conto.group(0) if conto else '')
