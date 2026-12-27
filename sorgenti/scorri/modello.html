@@ -2019,7 +2019,7 @@ function costruisciCarta(){
   strato=L.layerGroup().addTo(carta_);VIS={liv:-1,k:{}};
   carta_.on("moveend",function(){clearTimeout(MPT);MPT=setTimeout(disegnaVisibili,60)});
   carta_.on("popupopen",function(e){var b=e.popup.getElement().querySelector("button[data-c]");if(b)b.onclick=function(){apriComune(b.dataset.c)};
-    var a=e.popup.getElement().querySelector("button[data-p]");if(a)a.onclick=function(){var p=PID[a.dataset.p];if(p)apriScheda(p,[p])}});
+    e.popup.getElement().querySelectorAll("button[data-p]").forEach(function(a){a.onclick=function(){var p=PID[a.dataset.p];if(p)apriScheda(p,[p])}})});
   document.getElementById("vicino").onclick=function(){
     if(!navigator.geolocation)return avviso("Questo dispositivo non dà la posizione.");
     navigator.geolocation.getCurrentPosition(function(p){var q=[p.coords.latitude,p.coords.longitude];
@@ -2075,6 +2075,7 @@ function disegnaPunti(centra){
   if(!punti.length)avviso("Nessun luogo sulla mappa con questi filtri.");
 }
 function popLuogo(p){return "<b>"+esc(p.name)+"</b><br>"+esc(p.com)+'<br><button data-p="'+esc(p.id)+'">Apri la scheda ›</button> <button data-c="'+esc(p.comSlug)+'">Entra nel comune ›</button>'}
+function popStessoPunto(g){return "<b>"+esc(g[0][2].com)+"</b><br>"+g.map(function(u){return '<button data-p="'+esc(u[2].id)+'">'+esc(u[2].name)+"&nbsp;›</button>"}).join("<br>")}
 function mappaGrande(on){document.body.classList.toggle("mappagrande",!!on);var b=document.getElementById("mgrande");
   if(b){b.setAttribute("aria-label",on?"Riduci la mappa":"Allarga la mappa");b.innerHTML='<svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true">'+(on?'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>':'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>')+"</svg>"}
   if(carta_)setTimeout(function(){carta_.invalidateSize();disegnaVisibili()},60)}
@@ -2104,8 +2105,11 @@ function disegnaVisibili(){
        .bindPopup("<b>"+esc(c.p.com)+"</b><br>"+c.n+(c.n===1?" luogo":" luoghi")+"<br>"+c.l.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+'<br><button data-c="'+esc(k)+'">Entra nel comune ›</button>')})});
   if(livello===3){
     /* da vicino: ogni luogo col suo punto, e quelli senza punto proprio raccolti sul comune */
-    MP.uno.forEach(function(u){metti("p:"+u[2].id,u[0],u[1],function(){
-      return L.circleMarker([u[0],u[1]],{radius:8,weight:2,color:"#fff",fillColor:colCat(FVG(u[2])[0]),fillOpacity:.95}).bindPopup(popLuogo(u[2]))})});
+    /* 27/12/2026: più luoghi sullo stesso punto (una piazza, il centro di un borgo) stavano uno sopra l'altro e si apriva
+       solo l'ultimo: ora un cerchio solo, che li elenca tutti */
+    if(!MP.gr){MP.gr={};MP.uno.forEach(function(u){var k=u[0]+","+u[1];(MP.gr[k]=MP.gr[k]||[]).push(u)})}
+    Object.keys(MP.gr).forEach(function(k){var g=MP.gr[k],u=g[0];metti("p:"+u[2].id,u[0],u[1],function(){
+      return L.circleMarker([u[0],u[1]],{radius:g.length>1?11:8,weight:2,color:"#fff",fillColor:colCat(FVG(u[2])[0]),fillOpacity:.95}).bindPopup(g.length>1?popStessoPunto(g):popLuogo(u[2]))})});
     Object.keys(MP.cm).forEach(function(k){var c=MP.cm[k];if(!c.senza)return;var q=ptOf(c.senza[0]);if(!q)return;
       metti("c:"+k,q[0],q[1],function(){return L.circleMarker([q[0],q[1]],{radius:Math.min(16,6+Math.sqrt(c.senza.length)*2),weight:2,color:"#fff",fillColor:"#3a6a48",fillOpacity:.9,dashArray:"3 3"})
        .bindPopup("<b>"+esc(c.p.com)+"</b><br>"+c.senza.length+(c.senza.length===1?" luogo":" luoghi")+" senza punto preciso<br>"+c.senza.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+'<br><button data-c="'+esc(k)+'">Entra nel comune ›</button>')})});

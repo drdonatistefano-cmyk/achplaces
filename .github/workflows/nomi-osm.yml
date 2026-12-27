@@ -1,0 +1,34 @@
+name: Nomi di OpenStreetMap (punti dei luoghi)
+# 27/12/2026: un file con tutti i nomi d'Italia e il loro punto, per i luoghi della guida senza punto. Gratuito, circa 15 minuti, solo a mano
+# o quando cambia il programma. Il risultato sta sul ramo «nomi-osm», mai su main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/places-punti]
+    paths: [sorgenti/osm/nomi_osm.py, .github/workflows/nomi-osm.yml]
+permissions: { contents: write }
+concurrency: { group: nomi-osm, cancel-in-progress: true }
+jobs:
+  nomi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: sorgenti/osm }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y osmium-tool
+      - name: Scarica e filtra
+        run: |
+          sudo mkdir -p /mnt/o && sudo chown $USER /mnt/o && cd /mnt/o
+          curl -fsSL --retry 5 -o it.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf; ls -la it.pbf
+          osmium tags-filter it.pbf nwr/historic nwr/tourism nwr/place nwr/natural nwr/waterway nwr/man_made nwr/leisure nwr/amenity nwr/boundary=protected_area,national_park nwr/route=hiking,foot,bicycle,mtb nwr/mountain_pass nwr/building nwr/landuse=cemetery,forest,vineyard,recreation_ground nwr/railway=station,halt nwr/geological nwr/water nwr/craft nwr/shop=wine,cheese,farm,winery nwr/bridge nwr/ruins w/highway -o f.pbf --overwrite
+          rm it.pbf
+          osmium tags-filter f.pbf nwr/name -o n.pbf --overwrite && rm f.pbf; ls -la n.pbf
+          set -o pipefail
+          osmium export n.pbf -f geojsonseq --geometry-types=point,linestring,polygon | python3 $GITHUB_WORKSPACE/sorgenti/osm/nomi_osm.py | xz -T0 -6 > nomi.tsv.xz
+          ls -la nomi.tsv.xz; split -b 45M nomi.tsv.xz nomi.tsv.xz.
+      - name: Salva sul ramo nomi-osm
+        run: |
+          mkdir /tmp/r && cd /tmp/r && git init -q && cp /mnt/o/nomi.tsv.xz.* . && echo "© OpenStreetMap contributors, ODbL" > LICENZA
+          git config user.name "achplaces-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Nomi di OpenStreetMap $(date +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:nomi-osm
