@@ -1,0 +1,15 @@
+name: Letture ufficiali di coste, laghi e fiumi
+on: { push: { branches: [claude/places-acque-leggi] } }
+permissions: { contents: write }
+jobs:
+  l:
+    runs-on: ubuntu-latest
+    timeout-minutes: 160
+    strategy: { fail-fast: false, matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, eea] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir out; pip -q install requests lxml
+      - run: if [ "${{ matrix.k }}" = eea ]; then python acque/eea2.py; else python acque/leggi.py ${{ matrix.k }}/10; fi
+      - run: |
+          cd out; ls -la; [ -n "$(ls)" ] || exit 0; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Letture ${{ matrix.k }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-acque-l${{ matrix.k }}
