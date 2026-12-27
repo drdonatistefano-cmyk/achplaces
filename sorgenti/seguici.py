@@ -66,7 +66,7 @@ def metti(testo, nome, ancora_html, ancora_stile, avvolgi=False):
 FILE = [  # (file, ancora del riquadro, ancora dello stile)
     ("sorgenti/template.html", '<p>Testi originali · "Come arrivare"', "footer.mini{"),
     ("index.html", '<p>Testi originali · "Come arrivare"', "footer.mini{"),
-    ("sorgenti/scorri/modello.html", "Testi originali. Orari e prezzi non sono copiati", ".piede{"),
+    ("sorgenti/scorri/modello.html", "Testi originali. Orari e prezzi vengono dalle fonti", ".piede{"),
     ("chi-siamo/index.html", "<p>Ach's Places Guide fa parte delle guide di Ach:", "</head>"),
 ]
 

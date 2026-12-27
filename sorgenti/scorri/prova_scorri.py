@@ -40,6 +40,7 @@ def prova(nome, cond, dettaglio=""):
 
 
 async def dal_disco(route):
+    if "/viaggio/orari/" in route.request.url: return await route.fulfill(status=404, body="")   # 27/12/2026: gli orari nella scheda non ci sono nella guida, li prova prova_scorri_orari.py
     u = route.request.url
     if not u.startswith(BASE):
         return await route.fulfill(status=204, body=b"")   # niente rete: tessere, statistiche, biglietti esterni

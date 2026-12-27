@@ -4,7 +4,7 @@ Regole: 1) l'orario letto a mano sulla fonte ufficiale (orari.json) vince sempre
 nome uguale nelle parole che contano; 3) un orario che non si capisce per intero si scarta; 4) se Ministero e
 OpenStreetMap non sono d'accordo su un giorno, quel giorno conta come chiuso (meglio saltare che trovare chiuso).
 uso: python3 sorgenti/viaggio/orari_abbina.py CARTELLA (ministero.json.gz, osm.json.gz)   prova: ... --prova"""
-import collections, csv, glob, gzip, json, math, os, re, sys, unicodedata
+import collections, csv, datetime, glob, gzip, json, math, os, re, sys, unicodedata
 QUI = os.path.dirname(os.path.abspath(__file__)); RADICE = os.path.dirname(os.path.dirname(QUI))
 GG = ["su", "mo", "tu", "we", "th", "fr", "sa"]; MESI = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 ITA = {"domenica": 0, "lunedi": 1, "martedi": 2, "mercoledi": 3, "giovedi": 4, "venerdi": 5, "sabato": 6}
@@ -91,7 +91,9 @@ def leggi_osm(t):
         # i giorni che la regola non nomina sono chiusi; una stagione senza un giorno prende la regola di tutto l'anno
         w = [x if x is not None else (tutto[i] if tutto and tutto is not S[(a, b)] and tutto[i] is not None else []) for i, x in enumerate(w)]
         out.append([a, b, w])
-    out.sort(key=lambda x: x[:2] == [101, 1231])
+    # vale la prima che contiene il giorno: prima le più corte (27/12/2026: «1 gennaio chiuso» del Colosseo perdeva contro l'inverno)
+    lunga = lambda x: ((x[1] // 100 * 31 + x[1] % 100) - (x[0] // 100 * 31 + x[0] % 100)) % 372
+    out.sort(key=lunga)
     return out if any(x for _, _, w in out for x in w) else None
 
 
@@ -145,12 +147,13 @@ def main():
                         if m["w"][g] == []: w[g] = []
             if not any(g for _, _, w in s for g in w): c["discordi, scartati"] += 1; continue
             c["luoghi: " + ("due fonti" if m and o else "OpenStreetMap" if o else "Ministero")] += 1; r = {"s": s} if len(s) > 1 or s[0][:2] != [101, 1231] else {"w": s[0][2]}
+            r["t"] = "mo" if m and o else "o" if o else "m"      # fonte: m Ministero, o OpenStreetMap
             if k in A: prova.append((k, A[k].get("w") or A[k]["s"][0][2], (m or {}).get("w"), (o or {}).get("s"), x[1], (m or o)["n"]))
             else: R[k] = r
         for x in d["r"]:
             q = x[2:4]; k = f"r:{x[0]}@{x[1]}"; b = max(((simile(x[0], o["n"], x[1]) - metri(q, o["q"]) / 1500, o) for o in vo["tavola"](q) if metri(q, o["q"]) < 200), key=lambda z: z[0], default=(0, 0))
             if b[0] < .6 or k in A: continue
-            s = b[1]["s"]; c["locali: OpenStreetMap"] += 1; R[k] = {"s": s} if len(s) > 1 or s[0][:2] != [101, 1231] else {"w": s[0][2]}
+            s = b[1]["s"]; c["locali: OpenStreetMap"] += 1; R[k] = dict({"s": s} if len(s) > 1 or s[0][:2] != [101, 1231] else {"w": s[0][2]}, t="o")
     print(dict(c))
     ok = tot = 0      # confronto con gli orari ufficiali letti a mano: i giorni di chiusura coincidono?
     for k, w, m, s, n1, n2 in prova:
@@ -160,13 +163,27 @@ def main():
     json.dump({"_nota": "Generato da orari_abbina.py: dati aperti del Ministero della Cultura (dati.beniculturali.it) e © OpenStreetMap (ODbL). Mai a mano, mai Google.", "orari": R}, open(os.path.join(QUI, "orari-aperti.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
+def fidato(e, impronte, oggi):
+    """Un orario letto da noi (orari.json) si mostra ancora? (27/12/2026, Stefano: «Se non costa tenere aggiornato procedi»)
+    No se la Sentinella ha visto cambiare i paragrafi su orari, prezzi e chiusure dopo la lettura, se la pagina non c'è più,
+    se è passato un anno, o sei mesi quando la pagina nessuno la può controllare. Allora vale l'orario di Ministero o
+    OpenStreetMap, se c'è; se no la scheda torna al solo collegamento. impronte = {url: voce della Sentinella}."""
+    giorni = (datetime.date.fromisoformat(oggi) - datetime.date.fromisoformat(e["l"])).days
+    v = impronte.get(e.get("f") or "")
+    if giorni > 365 or v and (v.get("o", "") > e["l"] or v.get("c") in (404, 410)): return False
+    return giorni <= 182 or bool(v and v.get("v", "") >= (datetime.date.fromisoformat(oggi) - datetime.timedelta(45)).isoformat())
+
+
 def prova():
     P = lambda t: leggi_osm(t); z = [[540, 720]]
     casi = [("lun-ven con pausa", P("Mo-Fr 09:00-12:00,15:00-18:00; Sa 10:00-13:00")[0][2][0:3] == [[], [[540, 720], [900, 1080]], [[540, 720], [900, 1080]]]), ("chiusura esplicita", P("09:00-12:00; Mo off")[0][2][1] == [] and P("09:00-12:00; Mo off")[0][2][2] == z),
-            ("stagioni", [x[:2] for x in P("Apr-Oct 09:00-12:00; Nov-Mar Sa,Su 10:00-12:00")] == [[401, 1031], [1101, 331]]), ("festivi ignorati", P("Mo-Su 09:00-12:00; PH off")[0][2] == [z] * 7), ("alba e tramonto scartati", P("sunrise-sunset") is None),
+            ("stagioni", sorted(x[:2] for x in P("Apr-Oct 09:00-12:00; Nov-Mar Sa,Su 10:00-12:00")) == [[401, 1031], [1101, 331]]), ("un giorno solo vince sulla stagione", [x[:2] for x in P("Oct 25-Feb 28 08:30-16:30; Jan 1 off; Mar 1-Oct 24 08:30-19:00")][0] == [101, 101]), ("festivi ignorati", P("Mo-Su 09:00-12:00; PH off")[0][2] == [z] * 7), ("alba e tramonto scartati", P("sunrise-sunset") is None),
             ("prima domenica scartata", P("Su[1] 09:00-12:00") is None), ("oltre mezzanotte", P("Fr 19:00-01:00")[0][2][5] == [[1140, 1500]]), ("giorni a cavallo", P("Sa-Mo 09:00-12:00")[0][2][0] == z and P("Sa-Mo 09:00-12:00")[0][2][3] == []),
             ("ministero", leggi_ministero({"a": "Martedì (09:00,12:00)|Giovedì (09:00-12:00,14:30-17:00)|Venerdì (su prenotazione)", "k": "Lunedì"}) == [None, [], z, None, [[540, 720], [870, 1020]], None, None]), ("sempre chiuso = non si sa", leggi_ministero({"k": "Lunedì|Martedì"}) is None),
             ("nomi", simile("Castello Estense", "Castello Estense di Ferrara") > .7 > .3 > simile("Museo Civico Medievale", "Museo Civico Archeologico")), ("nomi di santi", simile("Chiesa di San Francesco", "Chiesa di San Domenico") == 0)]
+    e = {"f": "u", "l": "2026-12-27"}; f = lambda v, g: fidato(e, {"u": v} if v else {}, g)
+    casi += [("fresco si mostra", f(None, "2027-02-01")), ("pagina cambiata sugli orari: via", not f({"v": "2027-01-06", "o": "2027-01-06", "c": 200}, "2027-01-07")), ("cambiata prima della lettura: resta", f({"v": "2027-01-06", "o": "2026-12-23"}, "2027-01-07")),
+             ("cambiato altro testo: resta", f({"v": "2027-01-06", "d": "2027-01-06"}, "2027-01-07")), ("pagina sparita: via", not f({"v": "2026-12-30", "c": 404}, "2027-01-07")), ("sei mesi senza controllo: via", not f(None, "2027-07-15")), ("controllata: resta fino a un anno", f({"v": "2027-07-10"}, "2027-07-15") and not f({"v": "2028-01-05"}, "2028-01-10"))]
     for n, k in casi: print(("ok   " if k else "MALE ") + n)
     sys.exit(not all(k for _, k in casi))
 

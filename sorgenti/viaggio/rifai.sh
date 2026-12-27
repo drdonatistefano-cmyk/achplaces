@@ -14,6 +14,15 @@ fi
 python3 sorgenti/viaggio/leggi_dinners.py "$G/achdinners.com" "$T/dinners.json"
 node sorgenti/viaggio/leggi_dishes.js "$G/achdishes" "$T/dishes.json"
 cp -r viaggio "$T/prima"
+# orari (27/12/2026): Ministero e OpenStreetMap dell'ultima settimana (viaggio-orari.yml) e impronte della Sentinella, che dice
+# quali pagine sono cambiate. Se non arrivano, o se gli orari sono molti meno di prima, restano quelli nel repository.
+OA=sorgenti/viaggio/orari-aperti.json; cp $OA "$T/oa.json"; export IMPRONTE="$T/fonti"
+git clone -q --depth 1 -b fonti $P/achplaces "$T/fonti" || echo "::warning::impronte delle fonti non lette"
+if git clone -q --depth 1 -b claude/viaggio-orari-dati $P/achplaces "$T/orari" && python3 sorgenti/viaggio/orari_abbina.py "$T/orari" >"$T/abbina.txt" && python3 - "$T/oa.json" $OA <<'P'
+import json, sys
+a, b = [len(json.load(open(f))["orari"]) for f in sys.argv[1:]]; print("orari aperti: prima", a, "adesso", b); sys.exit(b < a * .85)
+P
+then :; else echo "::warning::orari aperti nuovi non buoni, restano quelli di prima"; cp "$T/oa.json" $OA; fi
 torna() { echo "::warning::Viaggio: dati nuovi non buoni, restano quelli di prima"; rm -rf viaggio; cp -r "$T/prima" viaggio; exit 0; }
 python3 sorgenti/viaggio/dati.py --dinners "$T/dinners.json" --cartella-dinners "$G/achdinners.com" --events "$G/eventi-bologna" --dishes "$T/dishes.json" --cartella-dishes "$G/achdishes" || torna
 # «Imposta il viaggio» (26/12/2026) si rifà sugli stessi luoghi: se i suoi dati non tornano, restano indietro tutti e due

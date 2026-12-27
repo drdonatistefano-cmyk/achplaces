@@ -1,7 +1,11 @@
 # 25/12/2026 (Stefano «Sì»: completare «Organizza il viaggio»): orari di apertura da fonti aperte (Ministero della Cultura e
 # OpenStreetMap, mai Google). Gratis. I risultati vanno sul ramo claude/viaggio-orari-dati, da dove li legge orari_abbina.py.
 name: "Viaggio: orari da fonti aperte"
+# 27/12/2026 (Stefano: «Se non costa tenere aggiornato procedi»): ogni lunedì notte; il sito li prende alla pubblicazione di
+# ogni mattina (rifai.sh). Il ramo dei dati si riscrive solo se tutti e due i file sono arrivati.
 on:
+  schedule:
+    - cron: '27 1 * * 1'
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,6 +23,7 @@ jobs:
       - run: python3 sorgenti/viaggio/orari_cerca.py /tmp/orari
       - name: Salva sul ramo dei dati
         run: |
+          python3 -c "import gzip,json;a,b=[len(json.load(gzip.open('/tmp/orari/'+f+'.json.gz'))) for f in ('ministero','osm')];print(a,b);assert a>1000 and b>10000"
           cd /tmp/orari && git init -q -b dati && git config user.name "places-bot" && git config user.email "places-bot@users.noreply.github.com"
           git add . && git commit -qm "Orari da fonti aperte, $(date +%F)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dati:claude/viaggio-orari-dati
