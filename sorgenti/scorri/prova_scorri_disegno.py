@@ -140,7 +140,11 @@ async def misura(b, nome, w, h, esiti):
         await pg.wait_for_timeout(1500)
 
     # scheda completa
-    await pg.click(".voce .apri >> nth=0")
+    # 27/12/2026: nelle card strette (due per riga sul telefono) il tasto «Apri» è nascosto apposta: lì la scheda si apre per nome
+    if await pg.locator(".voce .apri").first.is_visible():
+        await pg.locator(".voce .apri").first.click()
+    else:
+        await pg.evaluate("SCORRI.apriScheda(document.querySelector('.voce').dataset.pid)")
     await pg.wait_for_timeout(1200)
     r = await pg.evaluate("""()=>{const h=document.querySelector('#scheda .shero');if(!h)return null;
       return {dis:!!h.querySelector('svg.dis'),foto:/url\\(/.test(h.getAttribute('style')||''),
