@@ -74,7 +74,7 @@ document.addEventListener("submit",function(e){if(e.target.id!=="modulo")return;
 /* un viaggio arrivato dalla pagina «imposta»: n titolo, b un paese base per giorno, s riserve per i luoghi chiusi quel giorno, z le scelte per tornarci */
 function libero(){S.tm=null;V.TM=null;S.n="";S.b=null;S.s=null;S.z=""}libero();
 function basi(){return S.b&&S.b.map(function(x){var c=V.comune(x);return c?{base:[c[3],c[4]],nome:c[0],pv:c[1]}:null})}
-function chiusi(){if(!S.s)return;E.fissi.forEach(function(l,i){var g=M.piu(S.d,i),r=(S.s[i]||[]).filter(function(id){var p=V.D.id[id];return p&&!M.chiuso(p,g)});E.fissi[i]=l.map(function(id){var p=V.D.id[id];if(p&&p.t==="luogo"&&M.chiuso(p,g))return r.shift();return p?id:null}).filter(Boolean)});S.s=null}
+function chiusi(){if(!S.s)return;E.fissi.forEach(function(l,i){var g=M.piu(S.d,i),r=(S.s[i]||[]).filter(function(id){var p=V.D.id[id];return p&&!M.chiuso(p,g)});E.fissi[i]=l.map(function(id){var p=V.D.id[id];if(p&&p.t==="luogo"&&M.chiuso(p,g))return r.shift();return p?id:null}).filter(Boolean)});E.fissi=M.allaLuce(V.D,V.O,E.fissi,S.s);S.s=null}
 function rifaiModulo(){var f=$("#modulo");if(f){var y=f.parentNode.scrollTop;f.outerHTML=V.modulo();$("#modulo").parentNode.scrollTop=y}}
 document.addEventListener("click",function(ev){var b=ev.target.closest("[data-k]");
   if(b){var k=b.dataset.k,v=b.dataset.v;if(LISTE[k]){v=k==="i"?+v:v;var p=S[k].indexOf(v);if(p<0)S[k].push(v);else S[k].splice(p,1)}else{S[k]=v;if(k==="m")MEZZO=true}
