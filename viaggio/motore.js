@@ -37,7 +37,9 @@ function leggi(file){var D={l:[],r:[],p:[],e:[],ev:{}};
   Object.keys(file).forEach(function(pv){var o=file[pv].o||{};for(var k in o)if(D.id[k])D.id[k].ore=o[k]});return D}
 
 /* gli orari ufficiali, dove ci sono: null = non li sappiamo, [] = chiuso quel giorno, altrimenti le ore di apertura */
-function aperto(p,g){if(!p.ore)return null;if(p.ore.no&&p.ore.no.indexOf(g)>=0)return [];var w=p.ore.w;if(!w){var d=+g.slice(5,7)*100+ +g.slice(8);p.ore.s.some(function(s){if(s[0]<=s[1]?d>=s[0]&&d<=s[1]:d>=s[0]||d<=s[1]){w=s[2];return true}});if(!w)return p.ore.s.length?[]:null}return w[settimana(g)]}
+/* periodi di chiusura (lavori, inverno): date intere, o [MMGG, MMGG] ogni anno */
+function inPausa(x,g){var d=+g.slice(5,7)*100+ +g.slice(8);return (x||[]).some(function(c){return typeof c[0]==="string"?g>=c[0]&&g<=c[1]:c[0]<=c[1]?d>=c[0]&&d<=c[1]:d>=c[0]||d<=c[1]})}
+function aperto(p,g){if(!p.ore)return null;if(p.ore.no&&p.ore.no.indexOf(g)>=0||inPausa(p.ore.x,g))return [];var w=p.ore.w;if(!w){var d=+g.slice(5,7)*100+ +g.slice(8);p.ore.s.some(function(s){if(s[0]<=s[1]?d>=s[0]&&d<=s[1]:d>=s[0]||d<=s[1]){w=s[2];return true}});if(!w)return p.ore.s.length?[]:null}return w[settimana(g)]}
 function chiuso(p,g){var o=aperto(p,g);return !!o&&!o.length}
 /* i luoghi all'aperto che col buio non si vedono: natura, scavi, ruderi, castelli all'aperto (27/12/2026: Castel d'Asso finiva alle 18:05 di dicembre).
    Comanda il sole anche dove abbiamo gli orari: spesso sono quelli estivi, scritti senza stagione (Ferento «fino alle 19» a dicembre).

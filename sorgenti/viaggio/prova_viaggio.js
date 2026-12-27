@@ -34,6 +34,13 @@ const id = luoghi(fe.G[0])[1].id, n = M.cambia(fe.D, fe.o, fe.G, 0, id); prova("
 const fissi = [["ferrara-fe--castello-estense"], []]; const f = M.componi(fe.D, Object.assign({}, fe.o, { fissi })); prova("un viaggio ritoccato tiene solo le tappe scelte", luoghi(f[0]).length === 1 && luoghi(f[1]).length === 0);
 let ko = 0, gg = 0; for (let k = 0; k < 28; k++) { const x = viaggio("ferrara-fe", { giorno: M.piu("2026-12-26", k), giorni: 1 }); gg++; x.G[0].righe.forEach(r => { if (r.x.t === "luogo" && M.chiuso(r.x, x.G[0].giorno)) ko++; if (r.chiuso) ko++ }) }
 prova("Ferrara: in 28 giorni di fila nessuna tappa chiusa", !ko, gg + " giorni, " + ko + " errori");
+/* 27/12/2026: nel browser il motore deve arrivare alla pagina (una funzione con lo stesso nome della finestra lo aveva spento, e qui non si vedeva) */
+(function(){var w={};new Function("window","module",fs.readFileSync(path.join(V,"motore.js"),"utf8"))(w,undefined);prova("il motore si carica anche nel browser",!!w.VIAGGIO&&!!w.VIAGGIO.componi)})();
+/* 27/12/2026: periodi di chiusura (lavori, inverno) */
+(function(){var o={w:[0,1,2,3,4,5,6].map(function(){return [[600,1080]]})},p=function(x){return {ore:Object.assign({},o,{x:x})}};
+prova("chiuso per lavori: nessun giorno", M.chiuso(p([["2026-01-01","2027-12-31"]]),"2027-05-04"));
+prova("pausa invernale a cavallo dell'anno", M.chiuso(p([[1101,331]]),"2027-01-04")&&M.chiuso(p([[1101,331]]),"2026-12-04")&&!M.chiuso(p([[1101,331]]),"2027-04-01"));
+prova("chiusura senza orari: chiuso in quei giorni, poi non si sa", M.chiuso({ore:{s:[],x:[["2026-12-14","2027-02-28"]]}},"2027-01-10")&&M.aperto({ore:{s:[],x:[["2026-12-14","2027-02-28"]]}},"2027-05-10")===null)})();
 const ma = viaggio("ferrara-fe", { giorni: 1 }); prova("di martedì niente Castello né Trattoria da Noemi", !ma.G[0].righe.some(r => /Castello Estense|Noemi/.test(r.x.n)) && !/Noemi/.test(ma.G[0].cena.n));
 const e = { dal: "2026-12-01", al: "2027-02-01", tipo: "s", date: ["2026-12-30"] }; prova("uno spettacolo con le date esce solo in quelle date", M.giorniEvento(e, "2026-12-30") === 2 && M.giorniEvento(e, "2026-12-29") === 0);
 prova("un cartellone lungo senza date è «da controllare»", M.giorniEvento({ dal: "2026-12-01", al: "2027-02-01", tipo: "s" }, "2026-12-29") === 1);

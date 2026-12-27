@@ -918,6 +918,16 @@ body.mappagrande .mfil{display:inline-flex!important}
 .carta img.schizzo.pronto{opacity:.96}
 .voce .va.vfoto{width:auto!important;padding:0 10px 0 8px;gap:4px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink,#222)}
 .voce .va.vfoto svg{width:16px!important;height:16px!important}
+/* 27/12/2026: sui telefoni il tasto «Foto» arrivava oltre il bordo della card e il tondo «Eventi» della scheda usciva dal suo cerchio */
+.voce .vazioni{container-type:inline-size}
+@container (max-width:250px){.voce .va{margin-right:-2px}.voce .va.vfoto{padding:0 7px 0 5px;gap:3px;font-size:11.5px;flex:none;white-space:nowrap}}
+@container (max-width:226px){.voce .va.apri{display:none!important}}   /* la card intera apre già la scheda */
+@container (max-width:158px){.voce .va.vfoto{width:30px!important;padding:0;font-size:0!important;gap:0;justify-content:center}}
+@container (max-width:172px){html[lang=en] .voce .va.vfoto{width:30px!important;padding:0;font-size:0!important;gap:0;justify-content:center}}
+.sch .sgb .evqlogo{padding:0!important;background:none!important;display:block!important;overflow:hidden}.sch .sgb .evqlogo svg,.sch .sgb .evqlogo img{width:100%!important;height:100%!important;display:block;margin:0!important;padding:0!important}
+#scheda .sch.due .sgb .evqlogo{padding:0!important}
+/* tasti scritti: almeno 24 punti da toccare */
+button.dove,button.flink{padding-block:4px!important;margin-block:-4px!important;min-height:24px}
 .ctile .cfoto{position:absolute;z-index:3;top:5px;right:36px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center}
 .ctile .cfoto svg{width:15px;height:15px}
 /* v34 (Stefano 4/12 18:05 «la palla in alto è troppo grande, copre la scritta, farla un po' più piccola»): la bolla scelta
@@ -1784,12 +1794,17 @@ function orariTesto(o,g,en){
   /* giorni uguali in fila su una riga sola: lun–ven 09:00–13:00 */
   function sett(w){var r=[],i,k;for(i=0;i<7;i++){k=(i+1)%7;var v=di(w[k]),u=r[r.length-1];if(u&&u.v===v)u.b=k;else r.push({a:k,b:k,v:v})}
     return r.length===1?"<li><b>"+(en?"Every day":"Tutti i giorni")+"</b> <span>"+r[0].v+"</span></li>":r.map(function(x){return "<li><b>"+GI[x.a]+(x.a===x.b?"":((x.b-x.a+7)%7===1?", ":"–")+GI[x.b])+"</b> <span>"+x.v+"</span></li>"}).join("")}
-  var S=o.w?[[101,1231,o.w]]:o.s||[],n=+g.slice(5,7)*100+ +g.slice(8),ad=S.filter(function(s){return s[0]<=s[1]?n>=s[0]&&n<=s[1]:n>=s[0]||n<=s[1]})[0],wd=new Date(g+"T12:00:00Z").getUTCDay();if(!S.length)return "";
-  var f=o.no&&o.no.indexOf(g)>=0?[]:ad?ad[2][wd]:o.f?[]:null,st=!ad?(o.f?(en?"Closed in this period":"Chiuso in questo periodo"):(en?"Hours for this period not stated":"Orario di questo periodo non indicato")):f===null?(en?"Today: not stated":"Oggi: non indicato"):f.length?(fasce(f)==="24 hours"||fasce(f)==="sempre aperto"?(en?"Open 24 hours":"Sempre aperto"):(en?"Today ":"Oggi ")+fasce(f)):(en?"Closed today":"Oggi chiuso");
+  var S=o.w?[[101,1231,o.w]]:o.s||[],n=+g.slice(5,7)*100+ +g.slice(8),ad=S.filter(function(s){return s[0]<=s[1]?n>=s[0]&&n<=s[1]:n>=s[0]||n<=s[1]})[0],wd=new Date(g+"T12:00:00Z").getUTCDay();
+  var X=(o.x||[]).filter(function(c){return typeof c[0]==="string"?g>=c[0]&&g<=c[1]:c[0]<=c[1]?n>=c[0]&&n<=c[1]:n>=c[0]||n<=c[1]})[0];
+  if(!S.length&&!(o.x||[]).length)return "";
+  var f=X||o.no&&o.no.indexOf(g)>=0?[]:ad?ad[2][wd]:o.f?[]:null,st=X?chiusoFino(X):!S.length?"":!ad?(o.f?(en?"Closed in this period":"Chiuso in questo periodo"):(en?"Hours for this period not stated":"Orario di questo periodo non indicato")):f===null?(en?"Today: not stated":"Oggi: non indicato"):f.length?(fasce(f)==="24 hours"||fasce(f)==="sempre aperto"?(en?"Open 24 hours":"Sempre aperto"):(en?"Today ":"Oggi ")+fasce(f)):(en?"Closed today":"Oggi chiuso");
+  function chiusoFino(c){if(typeof c[0]!=="string")return (en?"Closed until ":"Chiuso fino al ")+giorno(c[1]);return c[1]>"2027-12-30"?(en?"Closed for now":"Per ora è chiuso"):(en?"Closed until ":"Chiuso fino al ")+giorno(+c[1].slice(5,7)*100+ +c[1].slice(8))+" "+c[1].slice(0,4)}
+  var PC=(o.x||[]).filter(function(c){return typeof c[0]!=="string"||c[1]<"2027-12-30"&&c[1]>=g}).map(function(c){return typeof c[0]==="string"?(en?"from ":"dal ")+giorno(+c[0].slice(5,7)*100+ +c[0].slice(8))+(en?" to ":" al ")+giorno(+c[1].slice(5,7)*100+ +c[1].slice(8))+" "+c[1].slice(0,4):c[0]===c[1]?giorno(c[0]):(en?"from ":"dal ")+giorno(c[0])+(en?" to ":" al ")+giorno(c[1])});
   /* un giorno solo chiuso (1 gennaio, 25 dicembre) non è una stagione: tutti insieme in fondo */
   function solo(s){return s[0]===s[1]&&s[2].every(function(x){return x&&!x.length})}
-  var CH=S.filter(solo).map(function(s){return s[0]}).concat((o.no||[]).map(function(d){return +d.slice(5,7)*100+ +d.slice(8)})).filter(function(x,i,l){return l.indexOf(x)===i}).sort(function(a,b){return a-b}).map(giorno);
+  var CH=S.filter(solo).map(function(s){return s[0]}).concat((o.no||[]).map(function(d){return +d.slice(5,7)*100+ +d.slice(8)})).filter(function(x,i,l){return l.indexOf(x)===i}).sort(function(a,b){return a-b}).map(giorno).concat(PC);
   var fo=o.f?'<a href="'+esc(o.f)+'" target="_blank" rel="noopener">'+esc(o.f.split("/")[2].replace(/^www\./,""))+"</a>, "+(en?"read on ":"letto il ")+o.l.split("-").reverse().join("/"):[/m/.test(o.t||"")?(en?"Italian Ministry of Culture":"Ministero della Cultura"):"",/o/.test(o.t||"")?'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>':""].filter(Boolean).join(", ");
+  if(!S.length)return (st?'<b class="orst no">'+st+'</b>':"")+(PC.length&&!(X&&PC.length===1&&(o.x||[]).length===1)?'<small>'+(en?"Closed ":"Chiuso ")+PC.join(", ")+'</small>':"");
   return '<b class="orst '+(f&&f.length?"si":f&&!f.length?"no":"")+'">'+st+"</b>"+(festivo(g)?"<small>"+(en?"Public holiday: hours may differ":"Giorno festivo: l'orario può cambiare")+"</small>":"")+
     '<details class="ortutti"><summary>'+(en?"All hours":"Tutti gli orari")+"</summary>"+S.filter(function(s){return !solo(s)}).sort(function(a,b){return (b===ad)-(a===ad)}).map(function(s){return (S.length>1||s[0]!==101||s[1]!==1231?"<p>"+(en?"From ":"Dal ")+giorno(s[0])+(en?" to ":" al ")+giorno(s[1])+"</p>":"")+"<ul>"+sett(s[2])+"</ul>"}).join("")+(CH.length?"<p>"+(en?"Closed: ":"Chiuso: ")+CH.join(", ")+"</p>":"")+
     "<small>"+(en?"Check before you go. Source: ":"Verifica prima di andare. Fonte: ")+fo+"</small></details>"}
