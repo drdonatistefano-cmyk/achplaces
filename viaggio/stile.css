@@ -15,7 +15,7 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:p
 .segno>*{transform:translate(-50%,-50%)}
 .aspetta main{opacity:.45}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-:root{--su:env(safe-area-inset-top,0px);--ink:#16211b;--mute:#5c665f;--line:#e1e6e2;--soft:#f2f5f2;--verde:#1f6b4f}
+:root{--fascia:env(safe-area-inset-top,0px);--su:calc(var(--fascia) + min(24px,var(--fascia)*4));--ink:#16211b;--mute:#5c665f;--line:#e1e6e2;--soft:#f2f5f2;--verde:#1f6b4f}
 body{font:400 16px/1.5 Testo,system-ui,sans-serif;color:var(--ink);background:#fff;padding-bottom:150px}
 h1,h2,h3{font-family:Titoli,Testo,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
 header{position:sticky;top:0;z-index:1200;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:14px}
@@ -129,7 +129,7 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;strok
 .inviaggio .elenco{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:1200;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -2px 14px rgba(10,20,14,.22);display:flex;flex-direction:column;overflow:hidden;will-change:transform;transition:transform .28s cubic-bezier(.22,.85,.3,1)}.inviaggio .elenco.fermo{transition:none}.mani{flex:none;touch-action:none}.mani .ff{touch-action:pan-x}.man{display:grid;place-items:center;width:100%;height:26px}.man i{width:44px;height:5px;border-radius:9px;background:#aab4ad}.lista{flex:1;min-height:0}#detto{bottom:80px}}
 @media (min-width:960px){.inviaggio{height:100dvh;overflow:hidden}.man{display:none}.piano{grid-template-columns:minmax(0,1fr) 62%;grid-template-rows:auto minmax(0,1fr);gap:0 20px;align-items:stretch;height:calc(100dvh - 81px)}#titolo{grid-column:1;padding:14px 0 8px}#titolo h1{font-size:28px}.elenco{grid-column:1;grid-row:2;padding:0;display:flex;flex-direction:column;min-height:0}.fisso{grid-row:1/3;top:0;position:relative}.lista{flex:1;min-height:0}}
 .guida{padding:11px 16px;font-size:14.5px;line-height:1.4;background:#e8f1ec;color:#1b4a37;border-bottom:1px solid var(--line)}
-@media (max-width:959px){body.inviaggio>#detto{bottom:auto;top:calc(8px + env(safe-area-inset-top))}}
+@media (max-width:959px){body.inviaggio>#detto{bottom:auto;top:calc(8px + var(--su))}}
 .tema{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}.tema b{display:inline!important;font-size:inherit!important;font-weight:600;color:var(--verde)}
 /* ---- tasti della riga giustificati, foto del posto e foto dell'itinerario (Stefano 26/12/2026) ---- */
 .cmd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;padding:1px 14px 10px}.cmd button{grid-column:span 4;padding:0 3px;text-align:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cmd.c1 button{grid-column:span 12}.cmd.c2 button{grid-column:span 6}.cmd.c4 button{grid-column:span 3}.cmd.c5 button:nth-child(n+4){grid-column:span 6}.cmd.c7 button:nth-child(-n+4){grid-column:span 3}
@@ -141,8 +141,16 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;strok
 .fgiorno{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;margin-top:12px}.fgiorno button{position:relative;height:104px;border-radius:10px;overflow:hidden;background:#e3efe9}.fgiorno img{width:100%;height:100%;object-fit:cover}.fgiorno .n{position:absolute;left:6px;top:6px;border:2px solid #fff;width:27px;height:27px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 @media (max-width:380px){.cmd.c4 button{grid-column:span 6}}
 @media (min-width:640px){.fgiorno button{height:148px}}#carta-stampa .ftutte,#carta-stampa .fgiorno{display:none}
-#fotone{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:#101713;color:#fff}#fotone[open]{display:flex;flex-direction:column}#fotone>div{padding:0;max-height:none}#fotone .fcima{flex:none;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px 18px;font-weight:600;font-variant-numeric:tabular-nums}
+#fotone{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:#101713;color:#fff}#fotone[open]{display:flex;flex-direction:column}#fotone>div{padding:0;max-height:none}#fotone .fcima{flex:none;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + var(--su)) 14px 10px 18px;font-weight:600;font-variant-numeric:tabular-nums}
 #fotone .fgiro{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.fgiro::-webkit-scrollbar,.fmini::-webkit-scrollbar{display:none}.fgiro figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;min-height:0}.fgiro img{width:100%;flex:1 1 0;min-height:0;object-fit:contain}
 .fgiro figcaption{flex:none;min-height:126px;padding:14px 18px 6px;line-height:1.35}.fquando{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-variant-numeric:tabular-nums}.fquando .n{border:1.5px solid #fff}.fgiro strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 20px/1.25 Titoli,Testo,sans-serif}.fcred{display:inline-flex;align-items:center;min-height:40px;max-width:100%;color:#cfd8d2;font-size:13px;text-underline-offset:3px}
 #fotone .fmini{flex:none;position:relative;display:flex;gap:7px;overflow-x:auto;padding:8px 16px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none}.fmini button{flex:none;width:54px;height:54px;border-radius:9px;overflow:hidden;opacity:.55;background:#24302a}.fmini button[aria-current=true]{opacity:1;outline:2px solid #fff;outline-offset:1px}.fmini img{width:100%;height:100%;object-fit:cover}.fmini button:first-child{margin-left:auto}.fmini button:last-child{margin-right:auto}
 @media (min-width:960px){.fgiro figcaption{width:100%;max-width:1000px;margin:0 auto;text-align:center}.fquando{justify-content:center}}
+
+/* la fascia dell'orario (Stefano 27/12: «Dove andiamo» sfocato sull'iPad): iPadOS e iOS 26 sfumano la pagina anche 25-30 punti sotto la fascia dichiarata.
+   --su aggiunge quello spazio (0 dove la fascia non c'è) e la striscia bianca fissa copre il bordo alto. Prova: prova_testata.py */
+body:before{content:"";position:fixed;left:0;right:0;top:0;height:var(--su);background:#fff;z-index:1310;pointer-events:none}
+@media (min-width:960px){header{padding-top:calc(12px + var(--su))}nav.basso{top:var(--su)}.piano{height:calc(100dvh - 81px - var(--su))}.grande .fisso{inset:calc(81px + var(--su)) 0 0}}
+@media print{body:before{display:none}}
+/* fino a 7 giorni (Stefano 27/12): dal quarto i tasti dei giorni si scorrono di lato */
+.giorni{grid-auto-columns:minmax(80px,1fr);overflow-x:auto;scrollbar-width:none}.giorni::-webkit-scrollbar{display:none}

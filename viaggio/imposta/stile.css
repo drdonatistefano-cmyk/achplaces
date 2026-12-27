@@ -3,7 +3,7 @@
 @font-face{font-family:Testo;src:url(../../font/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Testo;src:url(../../font/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--ink:#16211b;--mute:#58635c;--line:#e1e6e2;--bordo:#8b968f;--soft:#f2f5f2;--verde:#1f6b4f;--c:#1f6b4f;--mare:#e6eeef;--sotto:env(safe-area-inset-bottom,0px);--su:env(safe-area-inset-top,0px)}html{background:#fff}
+:root{--ink:#16211b;--mute:#58635c;--line:#e1e6e2;--bordo:#8b968f;--soft:#f2f5f2;--verde:#1f6b4f;--c:#1f6b4f;--mare:#e6eeef;--sotto:env(safe-area-inset-bottom,0px);--fascia:env(safe-area-inset-top,0px);--su:calc(var(--fascia) + min(24px,var(--fascia)*4))}html{background:#fff}
 body{font:400 16px/1.45 Testo,system-ui,sans-serif;color:var(--ink);background:#fff;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
 button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;text-align:inherit;touch-action:manipulation}button:disabled{cursor:default}ul{list-style:none}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
 h1,h2,h3,h4{font-family:Titoli,Testo,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
@@ -80,3 +80,14 @@ dialog::backdrop{background:rgba(15,22,19,.5)}.ft{display:flex;justify-content:s
 @media(min-width:960px) and (max-width:1279px){.ca,.concarta .ca{top:154px}.ds .cerca{flex:1 0 60%}}
 @media(max-height:700px) and (max-width:959px){.cons:not(.poco) p{display:none}.testa{padding-top:12px}h1{font-size:25px;margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){*,:after{transition:none!important;animation-duration:.01s!important;scroll-behavior:auto!important}}
+
+/* la fascia dell'orario (Stefano 27/12: «Dove andiamo» sfocato sull'iPad): iPadOS e iOS 26 sfumano la pagina anche 25-30 punti sotto la fascia dichiarata.
+   --su aggiunge quello spazio (0 dove la fascia non c'è) e la striscia bianca fissa copre il bordo alto. Prova: prova_testata.py */
+body:before{content:"";position:fixed;left:0;right:0;top:0;height:var(--su);background:#fff;z-index:11;pointer-events:none}
+@media(min-width:960px){header{height:calc(81px + var(--su));padding-top:calc(12px + var(--su))}nav.basso{top:var(--su)}}
+/* fino a 7 giorni (Stefano 27/12) */
+.tempo{flex-wrap:wrap}.giorni{flex:0 0 auto}
+@media(max-width:560px){.tempo>span{display:none}.giorni{flex:1 1 100%;justify-content:space-between;gap:2px}.quando{flex:1 1 100%;margin:0}.quando>span{display:inline!important}.quando input{flex:1}}
+@media(min-width:561px) and (max-width:1099px){.quando{margin-left:0}.tempo>span,.quando>span{min-width:46px}}
+@media(max-width:380px){.tempo{padding-left:2px;padding-right:2px}}
+@media(min-width:1100px){.tempo{flex-wrap:nowrap}}

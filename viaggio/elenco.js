@@ -3,7 +3,7 @@
    Regole di velocità: il foglio si muove solo con transform (nessun ricalcolo della pagina), un tocco ridisegna solo le righe toccate,
    scorrendo l'elenco la cartina non si riquadra. Si carica prima di vista.js, che chiama V.elenco. */
 (function(){"use strict";
-var $=V.$,e=V.esc,M=V.M,t=V.t,A=V.az,COL=V.COL=["#1f6b4f","#b0481a","#3c56a8"];
+var $=V.$,e=V.esc,M=V.M,t=V.t,A=V.az,COL=V.COL=["#1f6b4f","#b0481a","#3c56a8","#a3305f","#6f5500","#5b3f96","#14707f"];
 var TIPO="giorno",SUB="",APERTA="",CERCA="",LENTE=false,PASSO=15,QUANTI=PASSO,VOCI={},ULTIMO="",NOTA="",VF="",AGG=false;
 function ic(d){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'}
 var PIU="M12 5v14M5 12h14",LEN="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M20 20l-4.700-4.700",RIGHE="M4 7h16M4 12h16M4 17h16";
