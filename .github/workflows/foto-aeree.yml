@@ -1,0 +1,30 @@
+name: Foto dall'alto
+# 27/12/2026: vedi sorgenti/foto/actions_aeree.py. Parte solo dal ramo foto-aeree (che porta sorgenti/foto/coda-aeree.json) o a
+# mano. Gratuito. Le foto vanno sul ramo foto-aeree-esiti; niente si pubblica.
+on: { push: { branches: [foto-aeree] }, workflow_dispatch: {} }
+permissions: { contents: write, actions: read }
+jobs:
+  ritaglia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - run: timeout 280m python3 -u sorgenti/foto/actions_aeree.py sorgenti/foto/coda-aeree.json f --parte ${{ matrix.p }}/5
+      - uses: actions/upload-artifact@v4
+        with: { name: 'f${{ matrix.p }}', path: f, retention-days: 2 }
+  unisci:
+    needs: ritaglia
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: a }
+      - run: |
+          mkdir -p f; cp a/*/*.webp f/ || true
+          python3 -c "import json,glob;r={};[r.update(json.load(open(x))) for x in glob.glob('a/*/info-*.json')];json.dump(r,open('info.json','w'));print(len(r))"
+          git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com
+          mv f /tmp/f; mv info.json /tmp/; git checkout -q --orphan e; git rm -rqf . ; mv /tmp/f f; mv /tmp/info.json .
+          git add -f f info.json; git commit -qm "Foto dall'alto (AGEA, CC BY 4.0)"; git push -qf origin HEAD:refs/heads/foto-aeree-esiti
