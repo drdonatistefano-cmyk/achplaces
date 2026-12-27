@@ -59,6 +59,9 @@ async def main():
                 if k == "tel": await st("V.az.maniglia()"); await g.wait_for_timeout(450)
                 pr = await st("V.G[V.q].pranzo.id"); i = z.index(pr); await trascina(i, i - 1); y = await ids(); prova(n + ": il ristorante del pranzo sale di un posto", y.index(pr) == i - 1 and [q for q in y if q != pr] == [q for q in z if q != pr])
                 await g.click("#detto [data-az=annulla]"); await g.wait_for_timeout(300); prova(n + ": Annulla rimette com'era", await ids() == z)
+                if k == "pc":      # uno strappo in un solo movimento (27/12/2026: sul sito vero la riga restava ferma)
+                    q = await st("[...document.querySelectorAll('.lista .r.g')].map(x=>{const r=x.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})"); u = len(q) - 1
+                    await g.mouse.move(*q[u]); await g.mouse.down(); await g.mouse.move(q[2][0], q[2][1] - 6); await g.mouse.up(); await g.wait_for_timeout(300); prova(n + ": anche uno strappo veloce sposta la riga", (await ids()).index(z[u]) == 2); await st("V.az.annulla()")
                 ce = await st("V.G[V.q].cena.id"); y = [q for q in z if q != ce]; y.insert(0, ce); await st("l=>V.az.ordina(l)", y); prova(n + ": la cena portata sopra il pranzo diventa il pranzo", await st("[V.G[V.q].pranzo.id,V.G[V.q].cena.id]") == [ce, pr]); await st("V.az.annulla()")
                 y = z[1:] + [z[0]]; await st("l=>V.az.ordina(l)", y); await g.wait_for_timeout(200); prova(n + ": una tappa messa sotto la cena resta l'ultima prima della cena", (await ids())[-2:] == [z[0], ce]); await st("V.az.annulla()")
                 await g.focus(".presa >> nth=1"); await g.keyboard.press("ArrowUp"); await g.wait_for_timeout(200); prova(n + ": da tastiera, freccia su", await ids() == [z[1], z[0]] + z[2:] and await st("document.activeElement.closest('.r').dataset.su") == z[1])
