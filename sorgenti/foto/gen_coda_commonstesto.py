@@ -18,7 +18,7 @@ out = []
 for c in r['c']:
     for a in c['places']:
         p = c['slug'] + '--' + (a[0] if a[0] else sl(a[1])); v = fotom.get(p)
-        if v and len(v.split(' ')) < 2: continue          # ha già una foto propria
+        if v and len(v.split(' ')) < 2 and len(v) != 4: continue          # ha già una foto propria
         x = {'p': p, 'n': a[1], 'com': c['name']}
         if p in coord: x['xy'] = coord[p][:2]
         out.append(x)

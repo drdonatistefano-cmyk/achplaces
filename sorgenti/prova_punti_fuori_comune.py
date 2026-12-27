@@ -8,7 +8,12 @@ import hashlib, json, pathlib, sys
 R = pathlib.Path(__file__).resolve().parents[1]
 D = []
 fc = json.loads((R / "sorgenti/data/coord-fuori-comune.json").read_text())
-firma = hashlib.sha1((R / "sorgenti/data/coord-luoghi.json").read_bytes()).hexdigest()[:12]
+ver = R / "sorgenti/data/coord-fuori-verificati.json"   # 27/12/2026: punti giusti oltre il confine, controllati per nome
+firma = hashlib.sha1((R / "sorgenti/data/coord-luoghi.json").read_bytes() + (ver.read_bytes() if ver.exists() else b"")).hexdigest()[:12]
+coord = json.loads((R / "sorgenti/data/coord-luoghi.json").read_text())
+for k, v in (json.loads(ver.read_text()) if ver.exists() else {}).items():
+    if coord.get(k, [])[:2] == v[:2] and k in fc["punti"]:
+        raise SystemExit(f"FALLITA {k}: punto verificato ma ancora nascosto")
 if fc.get("firma_coord_luoghi") != firma:
     D.append("coord-fuori-comune.json è vecchio rispetto a coord-luoghi.json: python3 sorgenti/punti_fuori_comune.py CARTELLA_geojson")
 P = fc["punti"]

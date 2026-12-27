@@ -1076,6 +1076,9 @@ function urlComune(slug){return SCHEDE&&SCHEDE.c[slug]?baseP()+"comune/"+slug+"/
    ritratto a carboncino del luogo. La foto del comune resta per i riquadri dei comuni e delle aree (fotoQualsiasi). */
 function fotoQualsiasi(id){var m=FOTOM[id];if(!m)return "";return "../f/"+(m.split(" ")[1]||id)+".webp"}
 function fotoSrc(id){var m=FOTOM[id];if(!m||m.split(" ")[1])return "";return "../f/"+id+".webp"}
+/* 27/12/2026 (Stefano 18:19 «tutte le foto»): dove non esiste una foto libera del luogo, il ritaglio delle foto aeree AGEA (integra_aeree.py):
+   si riconosce dal colore corto (#abc). Nello scorrimento non diventa un disegno: resta quello del tipo di luogo */
+function aerea(id){var m=FOTOM[id];return !!m&&m.split(" ")[0].length===4}
 function fotoCol(id){var m=FOTOM[id];return m?m.split(" ")[0]:""}
 function fotoComune(c){return c&&c.istat&&Object.keys(FOTOM).length?"../f/@"+c.istat+".webp":""}
 /* ---------- stato ---------- */
@@ -1465,7 +1468,7 @@ function carta(p){
   var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),pr=prezzoDi(p),b=bigliettoDi(p),s=sitoDi(p),sc=urlScheda(p),t=tempoDi(p);
   if(!DETOK[provDi(p)])caricaDet(provDi(p));
   var tbreve=(TIME.find(function(x){return x[0]===p.t})||["","","",""])[3];
-  el.innerHTML='<div class="sfondo graf" style="background:'+(f?"#eeece8":fondoGraf(0,col,p.id))+'">'+alone(f)+(f&&CARB[p.id]?'<img class="schizzo carb" alt="" decoding="async" src="../c/'+esc(p.id)+'.webp" onload="this.classList.add(\'pronto\')" onerror="this.remove()">':usaSchizzo(c,f)?'<canvas class="schizzo" width="168" height="168" data-src="'+esc(f)+'" aria-hidden="true"></canvas>':disegno(c,0,p.id))+'</div>'+tondo(f)+TIMBRO+
+  el.innerHTML='<div class="sfondo graf" style="background:'+(f?"#eeece8":fondoGraf(0,col,p.id))+'">'+alone(f)+(f&&CARB[p.id]?'<img class="schizzo carb" alt="" decoding="async" src="../c/'+esc(p.id)+'.webp" onload="this.classList.add(\'pronto\')" onerror="this.remove()">':!aerea(p.id)&&usaSchizzo(c,f)?'<canvas class="schizzo" width="168" height="168" data-src="'+esc(f)+'" aria-hidden="true"></canvas>':disegno(c,0,p.id))+'</div>'+tondo(f)+TIMBRO+
    '<div class="testo">'+
      '<span class="genere">'+ico(c.em)+" "+esc(c.tipo||(c.m&&c.m.l))+"</span>"+
      "<h2>"+esc(p.name)+"</h2>"+
@@ -1618,8 +1621,8 @@ var occhioFoto=("IntersectionObserver" in window)?new IntersectionObserver(funct
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;
   (n.matches(".shero")?[n]:n.querySelectorAll(".shero")).forEach(ingrandisciSfondo);
   (n.tagName==="IMG"?[n]:n.querySelectorAll?n.querySelectorAll("img[src*='/f/']"):[]).forEach(function(i){if(/\/f\//.test(i.getAttribute("src")||"")){if(occhioFoto)occhioFoto.observe(i);else ingrandisci(i)}})})})}).observe(document.documentElement,{childList:true,subtree:true});
-function credHtml(id){var c=CRED[id];if(!fotoSrc(id)||!c)return "";var com=c[3]?"Foto del comune di "+esc(c[3])+", non del luogo · ":"";
-  return '<a class="fcred" href="'+esc(c[2])+'" target="_blank" rel="noopener">📷 '+com+"Foto: "+esc(window.ACH_LANG==="en"&&(!c[0]||c[0]==="vedi pagina del file")?"see the file page":(c[0]||"vedi pagina del file"))+" · "+esc(c[1])+" · "+esc(fonteFoto(c[2]))+" ↗</a>"}
+function credHtml(id){var c=CRED[id];if(!fotoSrc(id)||!c)return "";var com=c[3]?"Foto del comune di "+esc(c[3])+", non del luogo · ":aerea(id)?(window.ACH_LANG==="en"?"Seen from above · ":"Vista dall'alto · "):"";
+  return '<a class="fcred" href="'+esc(c[2])+'" target="_blank" rel="noopener">📷 '+com+"Foto: "+esc(window.ACH_LANG==="en"&&(!c[0]||c[0]==="vedi pagina del file")?"see the file page":window.ACH_LANG==="en"&&aerea(id)?c[0].replace("volo","flight").replace("(ritaglio, la zona)","(crop, the area)").replace("(ritaglio)","(crop)"):(c[0]||"vedi pagina del file"))+" · "+esc(c[1])+" · "+esc(fonteFoto(c[2]))+" ↗</a>"}
 /* 22/12/2026: il nome della fonte nel credito: Wikimedia Commons, oppure il sito da cui viene la foto (es. comune.x.it) */
 function fonteFoto(u){var m=/^https?:\/\/([^\/]+)/i.exec(u||"");if(!m||/(^|\.)wikimedia\.org$/i.test(m[1]))return "Wikimedia Commons";if(/(^|\.)flickr\.com$/i.test(m[1]))return "Flickr";if(/(^|\.)mapillary\.com$/i.test(m[1]))return "Mapillary";return m[1].replace(/^www\./i,"")}
 function fotoProv(id){return id.indexOf("--")>=0?id.split("--")[0].split("-").pop():"bo"}

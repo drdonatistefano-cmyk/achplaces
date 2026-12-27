@@ -26,10 +26,11 @@ URL_CONFINI = "https://raw.githubusercontent.com/openpolis/geojson-italy/master/
 SOGLIA_KM = 1.0
 PUNTI = R / "sorgenti" / "data" / "coord-luoghi.json"
 OUT = R / "sorgenti" / "data" / "coord-fuori-comune.json"
+VERIFICATI = R / "sorgenti" / "data" / "coord-fuori-verificati.json"
 
 
 def firma_punti():
-    return hashlib.sha1(PUNTI.read_bytes()).hexdigest()[:12]
+    return hashlib.sha1(PUNTI.read_bytes() + (VERIFICATI.read_bytes() if VERIFICATI.exists() else b"")).hexdigest()[:12]
 
 
 def aggiornato():
@@ -106,6 +107,9 @@ def main():
         tutti.append(g); nomi.append(f'{p["name"]} ({p["prov_acr"]})')
     albero = STRtree(tutti)
     punti = json.loads(PUNTI.read_text())
+    # 27/12/2026: laghi, parchi, monti e siti che stanno davvero oltre il confine (il lago di Bolsena, Tuscolo): riconosciuti uno
+    # a uno per nome; vale solo finché il punto resta quello controllato
+    verificati = json.loads(VERIFICATI.read_text()) if VERIFICATI.exists() else {}
     fuori, ignoti = {}, 0
     for k, v in punti.items():
         slug = k.split("--", 1)[0]; pv = slug[-2:]
@@ -115,7 +119,7 @@ def main():
             ignoti += 1; continue
         pt = Point(v[1], v[0])
         d = min(g.distance(pt) for g in gs) * 111
-        if d <= SOGLIA_KM:
+        if d <= SOGLIA_KM or verificati.get(k, [None])[:2] == v[:2]:
             continue
         dove = next((nomi[i] for i in albero.query(pt) if tutti[i].contains(pt)), "mare o fuori Italia")
         fuori[k] = [round(d, 1), dove]

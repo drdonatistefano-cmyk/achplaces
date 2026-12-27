@@ -289,7 +289,7 @@ def scarica(lotto):
         for x in pz:
             ii = info.get(x['file'].replace('_', ' '))
             if not ii: continue
-            em = ii.get('extmetadata', {}); lic = pulisci(em.get('LicenseShortName', {}).get('value'))
+            em = ii.get('extmetadata') or {}; lic = pulisci(em.get('LicenseShortName', {}).get('value'))
             if not lic or re.search(r'non.?free|fair.?use', lic, re.I): continue
             aut = pulisci(em.get('Artist', {}).get('value')) or 'vedi pagina del file'
             t = get(ii.get('thumburl') or ii['url'])
