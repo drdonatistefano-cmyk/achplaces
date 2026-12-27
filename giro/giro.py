@@ -43,14 +43,15 @@ elif G == 'cataloghi':
             if '<sitemapindex' in t: coda += [x for x in loc if x not in viste]
             else: vivi |= set(re.findall(rx, t.replace(' ', '')))
         out[nome] = {'sitemap': len(viste), 'vivi': len(vivi), 'mancano': [x for x in L[nome] if x not in vivi]}; salva(); print(nome, len(viste), len(vivi), len(out[nome]['mancano']), flush=True)
-    t = get('https://achdishes.com/sitemap.xml'); lo = set(re.findall(r'<loc>\s*([^<\s]+)', t))
-    for x in list(lo):
-        if x.endswith('.xml'): lo |= set(re.findall(r'<loc>\s*([^<\s]+)', get(x)))
-    man = [x for x in L['dis'] if f'https://achdishes.com/r/{U.quote(x)}.html' not in lo]; out['dis_sitemap'] = len(lo); out['dis_non_in_sitemap'] = len(man)
-    def d(x):
-        try: return x, S.get(f'https://achdishes.com/r/{U.quote(x)}.html', headers=H, timeout=30).status_code
-        except Exception as e: return x, str(e)[:60]
-    with ThreadPoolExecutor(8) as ex: out['dis'] = {x: c for x, c in ex.map(d, L['dis']) if c != 200}
+    salva()
+elif G == 'dis':
+    for x in L['dis']:
+        for k in range(5):
+            try: c = S.get(f'https://achdishes.com/r/{U.quote(x)}.html', headers=H, timeout=30, stream=True); c.close(); c = c.status_code
+            except Exception as e: c = str(e)[:60]
+            if c != 429: break
+            time.sleep(20 * (k + 1))
+        out[x] = c; time.sleep(.6)
     salva()
 else:
     g = int(G); h = lambda u: U.urlsplit(u).netloc; per = collections.Counter(map(h, L['http'])); car = [0] * 6; gr = {}

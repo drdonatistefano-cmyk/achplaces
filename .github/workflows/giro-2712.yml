@@ -5,7 +5,7 @@ jobs:
   giro:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { g: [cataloghi] } }
+    strategy: { fail-fast: false, matrix: { g: [dis] } }
     steps:
       - uses: actions/checkout@v4
       - run: pip -q install requests
