@@ -41,6 +41,15 @@ prova("Ferrara: in 28 giorni di fila nessuna tappa chiusa", !ko, gg + " giorni, 
 prova("chiuso per lavori: nessun giorno", M.chiuso(p([["2026-01-01","2027-12-31"]]),"2027-05-04"));
 prova("pausa invernale a cavallo dell'anno", M.chiuso(p([[1101,331]]),"2027-01-04")&&M.chiuso(p([[1101,331]]),"2026-12-04")&&!M.chiuso(p([[1101,331]]),"2027-04-01"));
 prova("chiusura senza orari: chiuso in quei giorni, poi non si sa", M.chiuso({ore:{s:[],x:[["2026-12-14","2027-02-28"]]}},"2027-01-10")&&M.aperto({ore:{s:[],x:[["2026-12-14","2027-02-28"]]}},"2027-05-10")===null)})();
+/* 27/12/2026 (Stefano): giro ad anello, ordine a mano, mai pizzerie a pranzo */
+{ let piz = 0, pr = 0, tot = 0, best = 0; const giro = l => l.reduce((t, p, i) => t + M.strada(p.q, l[(i + 1) % l.length].q, "p").k, 0), perm = l => l.length < 2 ? [l] : l.flatMap((x, i) => perm([...l.slice(0, i), ...l.slice(i + 1)]).map(r => [x, ...r]));
+  for (const c of C.filter((_, i) => i % 60 === 0)) viaggio(c[2], {}).G.forEach(g => { if (g.pranzo) { pr++; if (g.pranzo.pz || g.altPranzo.some(x => x.r.pz)) piz++ } const l = luoghi(g); if (g.modo === "p" && l.length > 3 && l.length < 7) { tot += giro(l); best += Math.min(...perm(l.slice(1)).map(r => giro([l[0], ...r]))) } });
+  prova("mai una pizzeria proposta a pranzo", !piz && pr > 40, pr + " pranzi"); prova("a piedi il giro è ad anello: al massimo un quarto più lungo dell'anello più corto (gli orari di apertura comandano)", tot / best < 1.25, (tot / best).toFixed(2));
+  const v = viaggio("ravenna-ra", { giorni: 1, giorno: "2026-12-28" }), ids = luoghi(v.G[0]).map(p => p.id), giu = ids.slice().reverse(), m = k => M.componi(v.D, Object.assign({}, v.o, { fissi: [giu], man: [k] }))[0];
+  prova("ordine a mano: le tappe restano come le hai messe", [0, 1, 3, giu.length].every(k => luoghi(m(k)).map(p => p.id).join() === giu.join()));
+  prova("ordine a mano: il pranzo sta dove l'hai messo", [0, 1, 3, giu.length].every(k => m(k).righe.findIndex(r => r.x.t === "locale") === k));
+  prova("ordine a mano: gli orari vanno avanti e la cena viene dopo le tappe", [0, 2, giu.length].every(k => { const g = m(k); return g.righe.every((r, i) => !i || r.a >= g.righe[i - 1].b) && g.cenaAlle >= g.righe[g.righe.length - 1].b }));
+  prova("un pranzo tardi lo dice", m(giu.length).righe.some(r => r.x.t === "locale" && r.avvisi.length)); prova("una tappa nuova entra dove allunga meno l'anello", M.posto([{ q: [0, 0] }, { q: [0, 1] }, { q: [1, 1] }, { q: [1, 0] }], { q: [1.05, .5] }) === 3); }
 const ma = viaggio("ferrara-fe", { giorni: 1 }); prova("di martedì niente Castello né Trattoria da Noemi", !ma.G[0].righe.some(r => /Castello Estense|Noemi/.test(r.x.n)) && !/Noemi/.test(ma.G[0].cena.n));
 const e = { dal: "2026-12-01", al: "2027-02-01", tipo: "s", date: ["2026-12-30"] }; prova("uno spettacolo con le date esce solo in quelle date", M.giorniEvento(e, "2026-12-30") === 2 && M.giorniEvento(e, "2026-12-29") === 0);
 prova("un cartellone lungo senza date è «da controllare»", M.giorniEvento({ dal: "2026-12-01", al: "2027-02-01", tipo: "s" }, "2026-12-29") === 1);
