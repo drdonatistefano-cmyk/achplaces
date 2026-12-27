@@ -11,6 +11,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: b, run-id: 52148145603, github-token: "${{ github.token }}" }
       - run: |
-          ls a | head; ls -la a/f0 | head; find a b -type d | head -20; ls a/f0 | wc -l; ls -t a/f0 | head -3; for d in f0 f1 f2 f3 f4; do ls a/$d | sort > /tmp/$d; done; comm -3 /tmp/f0 /tmp/f1 | wc -l; ls a/f0/*.json; python3 -c "import json,os,glob;d=json.load(open(glob.glob('a/f0/info-*')[0]));k=list(d)[:3];print(k,[os.path.exists('a/f0/'+x+'.webp') for x in k])"; exit 1
+          mkdir -p /tmp/o/f
+          python3 - <<'P'
+          import json, glob, os, shutil
+          t = {}
+          for g in ('a', 'b'):
+              for j in glob.glob(g + '/*/info-*.json'):
+                  d = json.load(open(j)); c = os.path.dirname(j)
+                  for k, v in d.items():
+                      if os.path.exists(f'{c}/{k}.webp'): shutil.copy(f'{c}/{k}.webp', f'/tmp/o/f/{k}.webp'); t[k] = v
+          json.dump(t, open('/tmp/o/info.json', 'w')); print('TOTALE', len(t))
+          P
           cd /tmp/o; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Foto dall'alto (AGEA, CC BY 4.0), recuperate"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/foto-aeree-tutte
