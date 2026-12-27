@@ -89,6 +89,12 @@ async def main():
             await g.click("nav.basso a.on"); await g.wait_for_url("**/imposta/**"); await pronto(); await g.click("[data-f=scorda]"); prova(n + "e si può scordare", await g.locator(".ultimo").count() == 0)
             # senza temi: il meglio di un posto
             await g.evaluate("()=>{N.leggi('citta.lecce-le.1.'+N.piu(N.oggi,1)+'..giusto.');N.agg()}"); await g.click(".cr .crea"); await g.wait_for_function("window.V&&V.G", timeout=15000); await g.wait_for_timeout(300); prova(n + "un viaggio senza temi", await g.evaluate("V.G[0].righe.length>=3&&!V.S.tm&&/Lecce/.test(document.querySelector('h1').textContent)"))
+            # sette giorni (Stefano 27/12): si scelgono, si creano, si aggiungono fino a sette e il link li riapre
+            await g.goto(g.url.split("viaggio/")[0] + "viaggio/imposta/"); await pronto(); await g.evaluate("()=>{N.leggi('zona.tuscia.2.'+N.piu(N.oggi,1)+'..giusto.');N.agg()}"); prova(n + "tasti da 1 a 7 giorni", await g.locator(".tempo .giorni button").count() == 7)
+            await g.evaluate("()=>{N.S.g=7;N.agg()}"); await g.click(".cr .crea"); await g.wait_for_function("window.V&&V.G", timeout=15000); prova(n + "un viaggio di 7 giorni, tutti pieni", await g.evaluate("V.G.length===7&&V.G.every(x=>x.righe.length>=2)"), await g.evaluate("V.G.map(x=>x.righe.length)"))
+            prova(n + "nessun luogo ripetuto in 7 giorni", await g.evaluate("(()=>{const a=V.G.flatMap(x=>x.righe.filter(r=>r.x.t==='luogo').map(r=>r.x.id));return new Set(a).size===a.length})()")); prova(n + "all'ottavo non si arriva", await g.locator("#giorni .nuovo").count() == 0)
+            await g.evaluate("V.az.menogiorno()"); await g.wait_for_timeout(200); await g.evaluate("V.az.piugiorno()"); await g.wait_for_timeout(300); prova(n + "tolto e rimesso un giorno, il settimo si vede", await g.evaluate("(()=>{const b=document.querySelector('#giorni [aria-selected=true]').getBoundingClientRect();return V.G.length===7&&V.q===6&&b.left>=0&&b.right<=innerWidth+1})()"))
+            await g.reload(); await g.wait_for_function("window.V&&V.G", timeout=15000); prova(n + "il link riapre i 7 giorni", await g.evaluate("V.G.length") == 7)
             prova(n + "nessun errore", not err, str(err[:3])); await c.close()
         await b.close()
     print(f"prova temi: {ok} riuscite, {len(male)} fallite"); sys.exit(1 if male else 0)

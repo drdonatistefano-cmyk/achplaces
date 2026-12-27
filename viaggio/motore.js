@@ -156,15 +156,15 @@ function componiDa(D,o0){var o=o0,usati={},scarti={},G=[],piatti={},cene={};var 
     cene=c2;piatti=p2;G.push(fatta)}
   return G}
 /* un viaggio appena arrivato da «Imposta»: una tappa all'aperto che cadrebbe col buio lascia il posto a una riserva che ci sta, o esce dal giorno */
-function allaLuce(D,o,fissi,riserve){var presi={};return fissi.map(function(l,i){var o1=Object.assign({},o,{giorno:piu(o.giorno,i),giorni:1,tavole:{},basi:o.basi&&[o.basi[i]]}),r=((riserve||[])[i]||[]).slice(),x=l.slice();
+function allaLuce(D,o,fissi,riserve,quante){var presi={};return fissi.map(function(l,i){var vuole=Math.max(l.length,quante&&quante[i]||0);/* quante tappe aveva il giorno prima di togliere i luoghi chiusi */var o1=Object.assign({},o,{giorno:piu(o.giorno,i),giorni:1,tavole:{},basi:o.basi&&[o.basi[i]]}),r=((riserve||[])[i]||[]).slice(),x=l.slice();
     function buie(y){return componi(D,Object.assign({},o1,{fissi:[y]}))[0].righe.filter(function(k){return k.buio}).map(function(k){return k.x.id})}
     for(var n=0;n<8&&x.length>1;n++){var b=buie(x);if(!b.length)break;var id=b[b.length-1],senza=x.filter(function(y){return y!==id}),nuovo=null;
       while(r.length&&!nuovo){var c=r.shift(),p=D.id[c];if(p&&x.indexOf(c)<0&&!presi[c]&&!fissi.some(function(f){return f.indexOf(c)>=0})&&!chiuso(p,o1.giorno)&&!scuro(p,o1.giorno))nuovo=c}
       x=nuovo?senza.concat(nuovo):senza}
     /* finite le riserve: altri luoghi dei temi scelti, finché la giornata torna lunga com'era */
-    if(x.length<l.length&&o.bonus){var o2=o1.basi&&o1.basi[0]?Object.assign({},o1,o1.basi[0]):o1,gia=x.map(function(y){return D.id[y]}).filter(function(p){return p&&p.t==="luogo"}),
-        cand=adatti(D,o2).filter(function(p){return o.bonus(p)>0&&!fissi.some(function(f){return f.indexOf(p.id)>=0})&&x.indexOf(p.id)<0&&!presi[p.id]});
-      scegli(cand,o2,o1.giorno,gia,1).slice(gia.length).forEach(function(p){if(x.length<l.length&&!buie(x.concat(p.id)).length)x.push(p.id)})}
+    if(x.length<vuole){var o2=o1.basi&&o1.basi[0]?Object.assign({},o1,o1.basi[0]):o1,gia=x.map(function(y){return D.id[y]}).filter(function(p){return p&&p.t==="luogo"}),
+        cand=adatti(D,o2).filter(function(p){return (!o.bonus||o.bonus(p)>0)&&!fissi.some(function(f){return f.indexOf(p.id)>=0})&&x.indexOf(p.id)<0&&!presi[p.id]});
+      scegli(cand,o2,o1.giorno,gia,1).slice(gia.length).forEach(function(p){if(x.length<vuole&&!buie(x.concat(p.id)).length)x.push(p.id)})}
     x.forEach(function(y){presi[y]=1});return x})}
 /* le frasi per chi legge: la pagina inglese cambia M.t */
 function frase(s,p){return s.replace(/\{(\w+)\}/g,function(_,k){return p[k]})}

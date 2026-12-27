@@ -88,7 +88,7 @@ N.cerca=function(){return '<div class="cerca">'+ico("cerca")+'<input data-cerca 
 /* Invio prende il primo suggerimento */
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.matches&&e.target.matches("[data-cerca]")){var b=e.target.parentNode.querySelector(".sugg button");if(b){e.preventDefault();e.target.blur();b.click()}}});
 N.livelli=function(){return '<div class="livelli" role="group" aria-label="'+t("Quanto è grande il viaggio")+'">'+LIV.map(function(l){return '<button data-f="liv" data-v="'+l[0]+'" aria-pressed="'+(S.liv===l[0])+'">'+t(l[1])+"</button>"}).join("")+"</div>"};
-N.giorni=function(){return '<div class="giorni" role="group" aria-label="'+t("Quanti giorni")+'">'+[1,2,3].map(function(n){return '<button data-f="g" data-v="'+n+'" aria-pressed="'+(S.g===n)+'">'+n+"</button>"}).join("")+"</div>"};
+N.giorni=function(){return '<div class="giorni" role="group" aria-label="'+t("Quanti giorni")+'">'+[1,2,3,4,5,6,7].map(function(n){return '<button data-f="g" data-v="'+n+'" aria-pressed="'+(S.g===n)+'">'+n+"</button>"}).join("")+"</div>"};
 N.quando=function(){return '<label class="quando"><span>'+t("Dal")+'</span><input type="date" data-data value="'+S.d+'" min="'+N.oggi+'"></label>'};
 N.passo=function(i,n){var p=S.voci[i]||0,v=esc(N.voce(i));return '<span class="passo">'+(p?'<button data-f="meno" data-v="'+i+'" aria-label="'+t("Meno")+" "+v+'">'+ico("meno")+"</button><b>"+t(["","poco","medio","molto"][p])+"</b>":"")+'<button data-f="piu" data-v="'+i+'" aria-label="'+t(p?"Più":"Aggiungi")+" "+v+'"'+(p>2||!n?" disabled":"")+">"+ico("piu")+"</button></span>"};
 /* scrive solo se è cambiato, così l'elenco non salta */
@@ -135,7 +135,7 @@ var sl=function(s){return pia(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")
 N.slug=function(liv,a){return a==null?"":liv==="regione"?sl(I.regioni[a][0]):liv==="zona"?sl(I.zone[a]):I.comuni[a][7]||sl(I.comuni[a][0])+"-"+I.comuni[a][1].toLowerCase()};
 N.trova=function(liv,s){if(!s)return null;var l=liv==="regione"?I.regioni:liv==="zona"?I.zone:I.comuni;for(var i=0;i<l.length;i++)if(N.slug(liv,i)===s)return i;return null};
 N.stato=function(){return [S.liv,N.slug(S.liv,S.area),S.g,S.d,N.chiavi().map(function(i){return I.voci[i][1]+"-"+S.voci[i]}).join("_"),S.ri,S.gd.join("_")].join(".")};
-N.leggi=function(h){var x=decodeURIComponent(h||"").split(".");if(!LIV.some(function(l){return l[0]===x[0]}))return;S.liv=x[0];S.area=N.trova(x[0],x[1]);if(/^[1-3]$/.test(x[2]))S.g=+x[2];if(/^\d{4}-\d\d-\d\d$/.test(x[3])&&x[3]>=N.oggi)S.d=x[3];
+N.leggi=function(h){var x=decodeURIComponent(h||"").split(".");if(!LIV.some(function(l){return l[0]===x[0]}))return;S.liv=x[0];S.area=N.trova(x[0],x[1]);if(/^[1-7]$/.test(x[2]))S.g=+x[2];if(/^\d{4}-\d\d-\d\d$/.test(x[3])&&x[3]>=N.oggi)S.d=x[3];
   S.voci={};(x[4]||"").split("_").forEach(function(q){q=q.split("-");if(vk[q[0]]!=null&&/^[1-3]$/.test(q[1]))S.voci[vk[q[0]]]=+q[1]});if(/^(calmo|giusto|pieno)$/.test(x[5]))S.ri=x[5];S.gd=(x[6]||"").split("_").filter(function(g){return /^[a-z0-9]+$/.test(g)})};
 /* ---- avvio ---- */
 N.avvia=function(ok){var J=function(f){return fetch(f).then(function(r){if(!r.ok)throw f;return r.json()})};
