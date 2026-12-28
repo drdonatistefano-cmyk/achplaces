@@ -30,7 +30,7 @@ async def main():
             prova(x.count("Fonti: ") >= len([t for t in tappe]) // 3, n + ": le fonti ufficiali ci sono"); prova(len(x) < 90000, f"{n}: lunghezza {len(x)} caratteri")
             prova(await g.evaluate("(()=>{var d=document.querySelector('#ia'),r=d.getBoundingClientRect();return r.right<=innerWidth+1&&d.firstElementChild.scrollWidth<=d.firstElementChild.clientWidth+1&&[...d.querySelectorAll('button')].every(b=>b.offsetHeight>=43&&b.scrollWidth<=b.clientWidth+1)})()"), n + ": niente fuori dai bordi, tasti da almeno 44")
             u = await g.evaluate("V.cortoIA()"); gio = await g.evaluate("V.G.length"); prova(u[2] == "" and (gio > 3 or (u[0] and len(u[0]) <= 7000 and u[1])), f"{n}: ChatGPT e Claude col testo già scritto ({len(u[0])})")
-            prova(await g.evaluate("document.querySelectorAll('.ia-scaf .cop').length") == 6 and await g.evaluate("document.querySelectorAll('.ia-d li').length") == 3, n + ": sei copertine e che cosa c'è dentro")
+            prova(await g.evaluate("document.querySelectorAll('.ia-scaf .ia-cop').length") == 6 and await g.evaluate("document.querySelectorAll('.ia-d li').length") == 3, n + ": sei copertine e che cosa c'è dentro")
             await g.click('[data-v="cosa|bimbi"]'); prova("CACCIA AL TESORO" in await g.evaluate("V.promptIA()"), n + ": cambia il tipo di documento"); await g.click("[data-az=chiudiia]"); prova(not err, n + ": nessun errore " + " ".join(err)); await c.close()
         await b.close()
 asyncio.run(main()); print(f"{sum(esiti)}/{len(esiti)}"); sys.exit(0 if all(esiti) else 1)

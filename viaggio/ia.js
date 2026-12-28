@@ -75,12 +75,12 @@ function gia(a){if(!a[2])return "";for(var q=[260,180,110,0],i=0;i<q.length;i++)
 /* ---- la finestra: uno scaffale di copertine fatte con le foto del viaggio ---- */
 function luoghi(){var l=[];V.G.forEach(function(g){g.righe.forEach(function(r){if(r.x.t==="luogo")l.push(r.x)})});return l}
 function copertina(c,i){var F=luoghi().filter(function(x){return V.foto(x)}),x=F.length?F[i%F.length]:null,ti=e(V.titolo(V.O.nome)),im=x?V.img(x,"",false):"",o="";
-  if(c==="audio")o='<i class="onda">'+[5,9,14,8,18,12,22,15,9,17,24,13,7,16,10,19,11,6].map(function(h){return '<u style="height:'+h*2+'px"></u>'}).join("")+"</i>";
-  if(c==="bimbi")o='<svg class="pista" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 70C30 40 44 78 62 52S88 20 104 26"/><path class="x" d="m98 12 14 14m0-14L98 26"/><circle cx="8" cy="70" r="4"/></svg>';
-  if(c==="diario")o='<i class="righe"></i>';
-  if(c==="menu")o='<i class="piatti">'+V.piatti().slice(0,4).map(function(z){return "<u>"+e(z.p.n)+"</u>"}).join("")+"</i>";
-  if(c==="regalo")o='<i class="nastro"></i>';
-  return '<span class="cop c-'+c+'">'+(c==="menu"||c==="regalo"?"":im)+o+'<em>'+ti+"</em></span>"}
+  if(c==="audio")o='<i class="ia-onda">'+[5,9,14,8,18,12,22,15,9,17,24,13,7,16,10,19,11,6].map(function(h){return '<u style="height:'+h*2+'px"></u>'}).join("")+"</i>";
+  if(c==="bimbi")o='<svg class="ia-pista" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 70C30 40 44 78 62 52S88 20 104 26"/><path class="x" d="m98 12 14 14m0-14L98 26"/><circle cx="8" cy="70" r="4"/></svg>';
+  if(c==="diario")o='<i class="ia-righe"></i>';
+  if(c==="menu")o='<i class="ia-piatti">'+V.piatti().slice(0,4).map(function(z){return "<u>"+e(z.p.n)+"</u>"}).join("")+"</i>";
+  if(c==="regalo")o='<i class="ia-nastro"></i>';
+  return '<span class="ia-cop ia-c-'+c+'">'+(c==="menu"||c==="regalo"?"":im)+o+'<em>'+ti+"</em></span>"}
 function dentro(){var l=luoghi(),n=l.length,p=V.piatti(),a=l[0]?l[0].n:"",z=l[n-1]?l[n-1].n:"",m=Math.max(1,Math.round(n*2.2));
   return {guida:["{n} luoghi: perché contano e che cosa guardare","Una storia per ogni tappa, a partire da «{a}»","Che cosa fare se piove, se avanza tempo, se sei stanco"],
    audio:["{n} brani, circa {m} minuti da ascoltare","Dove metterti e che cosa guardare, luogo per luogo","Le indicazioni per arrivare alla tappa dopo"],
