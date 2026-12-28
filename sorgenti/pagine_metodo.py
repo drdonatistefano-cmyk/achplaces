@@ -48,7 +48,7 @@ details.fsec{background:var(--paper);border:1px solid var(--line);border-radius:
 details.fsec>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}details.fsec>summary small{color:var(--soft);font-weight:500;margin-left:6px}
 .fgrp{padding:0 16px 12px}.fgrp h4{margin:10px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink)}
 .frow{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}.frow .fsx{flex:1;min-width:0;overflow-wrap:anywhere}
-.frow .fc{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}.frow .fn{color:var(--soft);font-size:12.5px;white-space:nowrap}
+.frow .fc{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}.frow>b{color:var(--soft);font-size:12.5px;font-weight:400;white-space:nowrap}
 .frow[hidden],.fgrp[hidden],details.fsec[hidden]{display:none}
 .btn{display:inline-block;padding:12px 20px;border-radius:14px;border:1.5px solid var(--acc);background:var(--acc-soft);color:var(--acc-ink);font-weight:700;text-decoration:none}
 </style>"""
@@ -121,9 +121,10 @@ def frow(v, reg, tipo_nel_gruppo=False):
     # 16/12/2026 (Cobra: pagina oltre 400 KB): niente data-q (la ricerca lo ricava dal nome, dal dominio del link e dai
     # comuni scritti nella riga), niente rel="noopener" (i browser lo mettono da soli con target=_blank), data-t solo dove
     # la riga non sta già in un gruppo del suo tipo (nazionali).
+    # 28/12/2026 (431 Comuni nuovi, 683 KB): target=_blank lo mette CERCA al clic, il conto sta in <b>: circa 90 KB in meno.
     dt = "" if tipo_nel_gruppo else f' data-t="{e(v["t"])}"'
-    return (f'<div class="frow"{dt}><div class="fsx"><a href="https://{e(v["d"])}" target="_blank">'
-            f'{e(v["n"])}</a>{sec}{cs}</div><span class="fn">{n}</span></div>')
+    return (f'<div class="frow"{dt}><div class="fsx"><a href="https://{e(v["d"])}">'
+            f'{e(v["n"])}</a>{sec}{cs}</div><b>{n}</b></div>')
 
 
 def gruppi(L, reg):
@@ -143,6 +144,7 @@ function va(){var Q=fold(q.value.trim()),R=r.value,T=t.value,n=0;
   d.querySelectorAll(".fgrp").forEach(function(g){g.hidden=!g.querySelector(".frow:not([hidden])")});
   d.hidden=!m;if(Q||R)d.open=m>0;n+=m});
  c.textContent=(Q||R||T)?n.toLocaleString("it")+" enti trovati":c.dataset.tutti}
+document.addEventListener("click",function(x){var a=x.target.closest&&x.target.closest(".frow a");if(a){a.target="_blank"}},true);
 c.dataset.tutti=c.textContent;q.oninput=r.onchange=t.onchange=va;})();</script>"""
 
 
