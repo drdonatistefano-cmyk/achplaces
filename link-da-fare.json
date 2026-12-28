@@ -34,10 +34,40 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Casale Monferrato|Castello di Casale Monferrato",
+   "dettaglio": "2 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/alessandria/?luogo=Castello%20di%20Casale%20Monferrato&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Tortona|Pinacoteca Divisionismo Tortona",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-22",
    "vedi": "https://achevents.com/alessandria/?luogo=Pinacoteca%20Divisionismo%20Tortona&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Agliano Terme|BAart",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/asti/?luogo=BAart&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Castagnole delle Lanze|Chiesa di San Giovanni (o della Confraternita dei Battuti Bianchi)",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/asti/?luogo=Chiesa%20di%20San%20Giovanni%20%28o%20della%20Confraternita%20dei%20Battuti%20Bianchi%29&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -54,6 +84,26 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Borgo Valbelluna|Palazzo delle contesse",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/belluno/?luogo=Palazzo%20delle%20contesse&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Lorenzago di Cadore|Municipio",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/belluno/?luogo=Municipio&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Bergamo|Thomas Brambilla - Contemporary Art",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-22",
@@ -64,10 +114,50 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Nembro|Biblioteca Centro Cultura Tullio Carrara",
+   "chiave": "Cene|Municipio",
    "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/bergamo/?luogo=Municipio&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Nembro|Biblioteca Centro Cultura Tullio Carrara",
+   "dettaglio": "2 mostra/e",
    "dal": "2026-12-26",
    "vedi": "https://achevents.com/bergamo/?luogo=Biblioteca%20Centro%20Cultura%20Tullio%20Carrara&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "San Pellegrino Terme|Museo Multimediale Santa Croce",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/bergamo/?luogo=Museo%20Multimediale%20Santa%20Croce&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Brescia|Palazzo Martinengo delle Palle",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/brescia/?luogo=Palazzo%20Martinengo%20delle%20Palle&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Brescia|Quartiere San Polo Parco",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/brescia/?luogo=Quartiere%20San%20Polo%20Parco&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -104,6 +194,46 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Bra|Bra",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/cuneo/?luogo=Bra&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Cuneo|Complesso monumentale di San Francesco e Museo Civico",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/cuneo/?luogo=Complesso%20monumentale%20di%20San%20Francesco%20e%20Museo%20Civico&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Cuneo|Cuneo",
+   "dettaglio": "3 mostra/e, 2 spettacolo/i",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/cuneo/?luogo=Cuneo&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Cento|Biblioteca Ileana Ardizzoni di Casumaro",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/ferrara/?luogo=Biblioteca%20Ileana%20Ardizzoni%20di%20Casumaro&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Firenze|Polo artigiano di via Guelfa",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-22",
@@ -118,6 +248,36 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-24",
    "vedi": "https://achevents.com/firenze/?luogo=Centro%20Espositivo%20Antonio%20Berti%20Sesto%20Fiorentino&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Gatteo|Istituto don Luigi Ghinelli",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/forli-cesena/?luogo=Istituto%20don%20Luigi%20Ghinelli&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Santa Sofia|Galleria civica d’Arte Contemporanea Vero Stoppioni",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/forli-cesena/?luogo=Galleria%20civica%20d%E2%80%99Arte%20Contemporanea%20Vero%20Stoppioni&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Chiavari|Auditorium S. Francesco",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/genova/?luogo=Auditorium%20S.%20Francesco&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -144,10 +304,110 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "La Spezia|Museo \"Amedeo Lia\"",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/la-spezia/?luogo=Museo%20%22Amedeo%20Lia%22&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Cursi|Palazzo De Donno",
-   "dettaglio": "1 mostra/e, 1 spettacolo/i",
+   "dettaglio": "1 mostra/e",
    "dal": "2026-12-25",
    "vedi": "https://achevents.com/lecce/?luogo=Palazzo%20De%20Donno&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Camaiore|Camaiore",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/lucca/?luogo=Camaiore&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Macerata|Macerata",
+   "dettaglio": "1 mostra/e, 1 spettacolo/i",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/macerata/?luogo=Macerata&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Macerata|Museo di Storia Naturale",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/macerata/?luogo=Museo%20di%20Storia%20Naturale&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Macerata|Palazzo Ricci",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/macerata/?luogo=Palazzo%20Ricci&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Montecosaro|Palazzo Comunale (ex Convento Agostiniano)",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/macerata/?luogo=Palazzo%20Comunale%20%28ex%20Convento%20Agostiniano%29&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Porto Recanati|Porto Recanati",
+   "dettaglio": "1 mostra/e, 1 spettacolo/i",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/macerata/?luogo=Porto%20Recanati&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Rodigo|Luogo non specificato :",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/mantova/?luogo=Luogo%20non%20specificato%20%3A&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "San Benedetto Po|Ex Refettorio Monastico",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/mantova/?luogo=Ex%20Refettorio%20Monastico&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Carrara|mudaC",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/massa-carrara/?luogo=mudaC&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -194,20 +454,60 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Fiorano Modenese|Casa delle Arti Vittorio Guastalla Fiorano Modenese",
+   "chiave": "Concordia sulla Secchia|Palazzo Corbelli",
    "dettaglio": "1 mostra/e",
-   "dal": "2026-12-25",
-   "vedi": "https://achevents.com/modena/?luogo=Casa%20delle%20Arti%20Vittorio%20Guastalla%20Fiorano%20Modenese&modo=m",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/modena/?luogo=Palazzo%20Corbelli&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Fiorano Modenese|Cinema Teatro Astoria Fiorano Modenese",
+   "chiave": "Mirandola|Polo Culturale Il Pico",
    "dettaglio": "1 mostra/e",
-   "dal": "2026-12-25",
-   "vedi": "https://achevents.com/modena/?luogo=Cinema%20Teatro%20Astoria%20Fiorano%20Modenese&modo=m",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/modena/?luogo=Polo%20Culturale%20Il%20Pico&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "San Possidonio|Villa Varini",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/modena/?luogo=Villa%20Varini&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Sassuolo|Galleria d'Arte J. Cavedoni",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/modena/?luogo=Galleria%20d%27Arte%20J.%20Cavedoni&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Bernareggio|Galleria di Palazzo Solera Mantegazza",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Galleria%20di%20Palazzo%20Solera%20Mantegazza&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Lentate sul Seveso|Lentate sul Seveso",
+   "dettaglio": "2 mostra/e, 1 spettacolo/i",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Lentate%20sul%20Seveso&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -228,6 +528,56 @@
    "dettaglio": "2 mostra/e, 3 spettacolo/i",
    "dal": "2026-12-23",
    "vedi": "https://achevents.com/monza-brianza/?luogo=Monza&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Seregno|Biblioteca Civica Ettore Pozzoli",
+   "dettaglio": "2 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Biblioteca%20Civica%20Ettore%20Pozzoli&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Seregno|Galleria Civica Ezio Mariani",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Galleria%20Civica%20Ezio%20Mariani&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Seregno|Sala Crippa",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Sala%20Crippa&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Vedano al Lambro|Sala Consiliare",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Sala%20Consiliare&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Vimercate|Biblioteca Civica",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/monza-brianza/?luogo=Biblioteca%20Civica&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -284,6 +634,36 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Parma|Il Punto",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/parma/?luogo=Il%20Punto&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Parma|Spina OFFSpace",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/parma/?luogo=Spina%20OFFSpace&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Voghera|Spazio espositivo \"Luisa Pagano\"",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/pavia/?luogo=Spazio%20espositivo%20%22Luisa%20Pagano%22&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Pergola|Casa Sponge",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-22",
@@ -314,10 +694,160 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Fiorenzuola d'Arda|Fiorenzuola d'Arda",
+   "dettaglio": "2 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/piacenza/?luogo=Fiorenzuola%20d%27Arda&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Gossolengo|Biblioteca \"Paolo Boiardi\"",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/piacenza/?luogo=Biblioteca%20%22Paolo%20Boiardi%22&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Piacenza|Palazzo Farnese",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/piacenza/?luogo=Palazzo%20Farnese&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Piacenza|Parrocchia di Roncaglia",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/piacenza/?luogo=Parrocchia%20di%20Roncaglia&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Biblioteca Forteguerriana",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/pistoia/?luogo=Biblioteca%20Forteguerriana&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Biblioteca San Giorgio",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/pistoia/?luogo=Biblioteca%20San%20Giorgio&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Casermetta dei Vigili del Fuoco e Giardino Paolo Novelli",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/pistoia/?luogo=Casermetta%20dei%20Vigili%20del%20Fuoco%20e%20Giardino%20Paolo%20Novelli&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Chiesa di San Giovanni Fuorcivitas",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/pistoia/?luogo=Chiesa%20di%20San%20Giovanni%20Fuorcivitas&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Hotel Milano",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/pistoia/?luogo=Hotel%20Milano&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Palazzo Achilli a Gavinana",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/pistoia/?luogo=Palazzo%20Achilli%20a%20Gavinana&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Sala Maggiore",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/pistoia/?luogo=Sala%20Maggiore&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Sale Affrescate del Palazzo comunale",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/pistoia/?luogo=Sale%20Affrescate%20del%20Palazzo%20comunale&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Pistoia|Villa Stonorov",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/pistoia/?luogo=Villa%20Stonorov&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Modica|Laveronica Arte Contemporanea",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-25",
    "vedi": "https://achevents.com/ragusa/?luogo=Laveronica%20Arte%20Contemporanea&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Ragusa|Centro Commerciale Culturale \"Mimì Arezzo\"",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/ragusa/?luogo=Centro%20Commerciale%20Culturale%20%22Mim%C3%AC%20Arezzo%22&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Ragusa|Palazzo Garofalo",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/ragusa/?luogo=Palazzo%20Garofalo&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -334,6 +864,16 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Russi|Ex Chiesa in Albis",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/ravenna/?luogo=Ex%20Chiesa%20in%20Albis&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Locri|Accademia di Musica Lettere e Arti Senocrito",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-24",
@@ -344,10 +884,90 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Scilla|Marina Grande",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/reggio-calabria/?luogo=Marina%20Grande&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Castellarano|La Rocchetta e Piazzale Cairoli",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/reggio-emilia/?luogo=La%20Rocchetta%20e%20Piazzale%20Cairoli&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Montecchio Emilia|Il Castello",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/reggio-emilia/?luogo=Il%20Castello&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "San Polo d'Enza|Torre Civica",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/reggio-emilia/?luogo=Torre%20Civica&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Nespolo|Municipio",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/rieti/?luogo=Municipio&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Bellaria-Igea Marina|La Borgata Vecchia",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/rimini/?luogo=La%20Borgata%20Vecchia&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Bellaria-Igea Marina|Spiaggia di Bellaria Igea Marina",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/rimini/?luogo=Spiaggia%20di%20Bellaria%20Igea%20Marina&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Rimini|Palazzi dell’Arte di Rimini Rimini",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-24",
    "vedi": "https://achevents.com/rimini/?luogo=Palazzi%20dell%E2%80%99Arte%20di%20Rimini%20Rimini&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Santarcangelo di Romagna|Centro storico",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/rimini/?luogo=Centro%20storico&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -404,6 +1024,46 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Borghetto Santo Spirito|Borghetto Santo Spirito",
+   "dettaglio": "1 mostra/e, 2 spettacolo/i",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/savona/?luogo=Borghetto%20Santo%20Spirito&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Cairo Montenotte|Abbazia di Ferrania",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/savona/?luogo=Abbazia%20di%20Ferrania&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Cairo Montenotte|Biblioteca Civica “F.C.Rossi”",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/savona/?luogo=Biblioteca%20Civica%20%E2%80%9CF.C.Rossi%E2%80%9D&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Cairo Montenotte|Spazio Artistico Culturale Angelo Siri",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/savona/?luogo=Spazio%20Artistico%20Culturale%20Angelo%20Siri&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Siena|Museo D’inverno",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-22",
@@ -415,7 +1075,7 @@
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Siena|Palazzo Piccolomini",
-   "dettaglio": "1 mostra/e, 2 spettacolo/i",
+   "dettaglio": "1 mostra/e, 1 spettacolo/i",
    "dal": "2026-12-27",
    "vedi": "https://achevents.com/siena/?luogo=Palazzo%20Piccolomini&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
@@ -428,6 +1088,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-27",
    "vedi": "https://achevents.com/siracusa/?luogo=Pirrera%20Sant%27Antonio&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Grosotto|Grosotto",
+   "dettaglio": "1 mostra/e, 3 spettacolo/i",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/sondrio/?luogo=Grosotto&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -468,6 +1138,16 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-26",
    "vedi": "https://achevents.com/terni/?luogo=Sala%20Carroponte&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Chivasso|Chiesa S.S. Giovanni Battista e Marta",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/torino/?luogo=Chiesa%20S.S.%20Giovanni%20Battista%20e%20Marta&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -515,7 +1195,7 @@
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Primiero San Martino di Castrozza|Palazzo Scopoli",
-   "dettaglio": "1 mostra/e, 3 spettacolo/i",
+   "dettaglio": "1 mostra/e, 2 spettacolo/i",
    "dal": "2026-12-23",
    "vedi": "https://achevents.com/trento/?luogo=Palazzo%20Scopoli&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
@@ -605,7 +1285,7 @@
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Trento|Museo dell'aeronautica Gianni Caproni",
-   "dettaglio": "2 mostra/e",
+   "dettaglio": "1 mostra/e",
    "dal": "2026-12-23",
    "vedi": "https://achevents.com/trento/?luogo=Museo%20dell%27aeronautica%20Gianni%20Caproni&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
@@ -654,20 +1334,30 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Mareno di Piave|Centro Culturale Conti Agosti",
+   "chiave": "Mogliano Veneto|Spazio Culturale \"Il Brolo\"",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-22",
-   "vedi": "https://achevents.com/treviso/?luogo=Centro%20Culturale%20Conti%20Agosti&modo=m",
+   "vedi": "https://achevents.com/treviso/?luogo=Spazio%20Culturale%20%22Il%20Brolo%22&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Mogliano Veneto|Spazio Culturale \"Il Brolo\"",
+   "chiave": "Roncade|Biblioteca comunale",
    "dettaglio": "1 mostra/e",
-   "dal": "2026-12-22",
-   "vedi": "https://achevents.com/treviso/?luogo=Spazio%20Culturale%20%22Il%20Brolo%22&modo=m",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/treviso/?luogo=Biblioteca%20comunale&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Roncade|Chiesa Antica di San Cipriano",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/treviso/?luogo=Chiesa%20Antica%20di%20San%20Cipriano&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
@@ -694,6 +1384,36 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Fiumicello Villa Vicentina|Biblioteca di Villa Vicentina",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/udine/?luogo=Biblioteca%20di%20Villa%20Vicentina&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Tarcento|Ufficio informazione e accoglienza turistica (i.a.t.) Tarcento turismo",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/udine/?luogo=Ufficio%20informazione%20e%20accoglienza%20turistica%20%28i.a.t.%29%20Tarcento%20turismo&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Caronno Pertusella|Palazzo comunale",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/varese/?luogo=Palazzo%20comunale&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Venezia|Le Stanze della Fotografia",
    "dettaglio": "2 mostra/e",
    "dal": "2026-12-23",
@@ -708,6 +1428,46 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-26",
    "vedi": "https://achevents.com/venezia/?luogo=MUVEC&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Garda|Palazzo Pincini Carlotti",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/verona/?luogo=Palazzo%20Pincini%20Carlotti&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Villafranca di Verona|Casa del Trattato",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/verona/?luogo=Casa%20del%20Trattato&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Montecchio Maggiore|Impianto Valdimolino",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/vicenza/?luogo=Impianto%20Valdimolino&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Mussolente|Polo culturale \"Gian Paolo Negri\"",
+   "dettaglio": "1 mostra/e",
+   "dal": "2026-12-28",
+   "vedi": "https://achevents.com/vicenza/?luogo=Polo%20culturale%20%22Gian%20Paolo%20Negri%22&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   }
  ]
