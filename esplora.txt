@@ -1,0 +1,129 @@
+1600 ['02', '22-rdf-syntax-ns#type'] https://w3id.org/arco/ontology/arco/ArchitecturalOrLandscapeHeritage
+1576 ['construction-description', 'hasConstructionElement'] https://w3id.org/arco/resource/Facade/1400018672-1
+1508 ['core', 'hasPart'] https://w3id.org/arco/resource/CulturalPropertyPart/1400018672-part-centro-urbano
+1374 ['immovable-property', 'hasConstructionElement'] https://w3id.org/arco/resource/Roof/1400018672-28b2e7897e71faf8971b7b6c8ec5ae21
+1093 ['context-description', 'hasDocumentation'] https://w3id.org/arco/resource/GraphicOrCartographicDocumentation/1400018672-graphic-cartographic-documentation-1
+1058 ['construction-description', 'hasConstructionSpace'] https://w3id.org/arco/resource/CulturalPropertyPart/1400018672-part-p-t
+800 ['01', 'rdf-schema#label'] Palazzo Graziani (palazzo, gentilizio, plurifamiliare) - Termoli (CB) 
+800 ['CLV', 'hasGeometry'] https://w3id.org/arco/resource/Geometry/1400018672-geometry-point
+800 ['1.1', 'source'] https://w3id.org/arco/resource/CatalogueRecordA/1400018672
+800 ['core', 'hasAgentRole'] https://w3id.org/arco/resource/AgentRole/1400018672-cataloguing-agency
+800 ['1.1', 'subject'] http://culturaitalia.it/pico/thesaurus/4.1#beni_architettonici
+733 ['context-description', 'hasUse'] https://w3id.org/arco/resource/Use/1400018672-historical-use-1
+591 ['0.1', 'depiction'] https://sigecweb.beniculturali.it/images/fullsize/ICCD1004494/ICCD13631747_TermoliFA18672B.jpg
+591 ['pico', 'preview'] https://sigecweb.beniculturali.it/images/fullsize/ICCD1004494/ICCD13631747_TermoliFA18672B.jpg
+499 ['context-description', 'hasBibliography'] https://w3id.org/arco/resource/Bibliography/1400018672-bibliography-1
+499 ['terms', 'bibliographicCitation'] bibliografia di confronto: Masciotta Giambattista - 1988
+405 ['context-description', 'hasDating'] https://w3id.org/arco/resource/Dating/1400018672-2
+401 ['context-description', 'hasAuthorshipAttribution'] https://w3id.org/arco/resource/CulturalScopeAttribution/1400018672-cultural-scope-attribution-1
+400 ['location', 'hasTypeOfContext'] https://w3id.org/arco/ontology/location/UrbanContext
+400 ['location', 'hasTimeIndexedTypedLocation'] https://w3id.org/arco/resource/TimeIndexedTypedLocation/1400018672-current
+400 ['1.1', 'identifier'] 1400018672
+400 ['context-description', 'hasLegalSituation'] https://w3id.org/arco/resource/LegalSituation/1400018672-legal-situation-proprieta-privata
+400 ['arco', 'catalogueNumber'] 00018672
+400 ['terms', 'isReferencedBy'] https://w3id.org/arco/resource/CatalogueRecordA/1400018672
+400 ['1.1', 'type'] palazzo-gentilizio, plurifamiliare
+400 ['arco', 'hasHeritageProtectionAgency'] https://w3id.org/arco/resource/Agent/ceb9ab642ec8de6cb227de632e67fcff
+400 ['context-description', 'hasUrbanPlanningInstrument'] https://w3id.org/arco/resource/UrbanPlanningInstrument/1400018672-urban-planning-instrument-1
+400 ['location', 'hasCadastralIdentity'] https://w3id.org/arco/resource/CadastralIdentity/1400018672-1
+400 ['denotative-description', 'hasCulturalPropertyType'] https://w3id.org/arco/resource/CulturalPropertyType/fbe58de6fd5e672cd7eae5dcead30c48
+400 ['arco', 'regionIdentifier'] 14
+400 ['1.1', 'rights'] proprietà privata
+400 ['terms', 'spatial'] https://w3id.org/arco/resource/Address/c6a7770e159502de5e6f9a8c31534a20
+400 ['01', 'rdf-schema#comment'] palazzo, gentilizio, plurifamiliare, Palazzo Graziani
+400 ['catalogue', 'isDescribedByCatalogueRecord'] https://w3id.org/arco/resource/CatalogueRecordA/1400018672
+400 ['1.1', 'title'] Palazzo Graziani (palazzo gentilizio, plurifamiliare)palazzo ( gentilizio, plurifamiliare)
+400 ['location', 'hasCulturalPropertyAddress'] https://w3id.org/arco/resource/Address/c6a7770e159502de5e6f9a8c31534a20
+400 ['arco', 'uniqueIdentifier'] 1400018672
+400 ['arco', 'hasCataloguingAgency'] https://w3id.org/arco/resource/Agent/170453cf404736159106f2deb37a2b66
+400 ['1.1', 'coverage'] Termoli (CB)
+399 ['immovable-property', 'hasLayout'] https://w3id.org/arco/resource/Layout/1400018672-articolato-irregolare
+399 ['immovable-property', 'hasDesign'] https://w3id.org/arco/resource/ConstructionDesign/1400018672-9345c22e2a91ad9a4a0ff8a00cc8033a
+399 ['construction-description', 'hasLayout'] https://w3id.org/arco/resource/PlanLayout/1400018672-articolato-irregolare
+399 ['construction-description', 'hasDesign'] https://w3id.org/arco/resource/ConstructionDesign/1400018672-9345c22e2a91ad9a4a0ff8a00cc8033a
+390 ['immovable-property', 'hasInteriorSubdivision'] https://w3id.org/arco/resource/VerticalSubdivision/1400018672-a-elementi-seriali
+390 ['construction-description', 'hasInteriorSubdivision'] https://w3id.org/arco/resource/VerticalSubdivision/1400018672-a-elementi-seriali
+388 ['construction-description', 'numberOfFloors'] 2
+388 ['immovable-property', 'numberOfFloors'] 2
+365 ['immovable-property', 'hasCovering'] https://w3id.org/arco/resource/Roofing/1400018672-e7dfaa75369e6642b0762b8b384e37f5
+365 ['construction-description', 'hasCovering'] https://w3id.org/arco/resource/Roofing/1400018672-e7dfaa75369e6642b0762b8b384e37f5
+302 ['denotative-description', 'hasConservationStatus'] https://w3id.org/arco/resource/ConservationStatus/1400018672-conservation-status-1
+288 ['1.1', 'date'] 1113/00/00 post-1943/10/00 ante
+273 ['context-description', 'hasProtectiveMeasure'] https://w3id.org/arco/resource/ProtectiveMeasure/1400018672-protective-measure-1
+247 ['denotative-description', 'hasDesignationInTime'] https://w3id.org/arco/resource/DesignationInTime/1400018672-palazzo-graziani
+203 ['1.1', 'description'] Edificio a pianta articolata poligonale con giardino di pertinenza interna. Coperture a padiglione con un'altana sul fronte Est: a due piani, presenta, in corri
+203 ['core', 'description'] Edificio a pianta articolata poligonale con giardino di pertinenza interna. Coperture a padiglione con un'altana sul fronte Est: a due piani, presenta, in corri
+33 ['denotative-description', 'hasAffixedElement'] https://w3id.org/arco/resource/HistoricalPlaque/1400018676-affixed-element-1
+15 ['context-description', 'isInvolvedIn'] https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/1400018817
+9 ['context-description', 'isReusedBy'] https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/1400018811
+5 ['07', 'owl#sameAs'] http://dati.beniculturali.it/iccd/cf/resource/CulturalInstituteOrSite/1489145704027
+5 ['context-description', 'isLocatedIn'] https://w3id.org/arco/resource/HistoricOrArtisticProperty/1400002841
+3 ['context-description', 'hasUrbanPlanningEnvironmentalRelationWith'] https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/1400018678
+1 ['context-description', 'hasIntervention'] https://w3id.org/arco/resource/ConservationIntervention/1400018867-conservation-intervention-1
+1 ['context-description', 'hasPreferredAuthor'] https://w3id.org/arco/resource/Agent/7210d19b2aebf61e01bcf944501f1a4c
+1 ['1.1', 'creator'] https://w3id.org/arco/resource/Agent/7210d19b2aebf61e01bcf944501f1a4c
+1 ['denotative-description', 'hasIconographicOrDecorativeApparatus'] https://w3id.org/arco/resource/IconographicOrDecorativeApparatus/1400018947-decorative-1
+1 ['construction-description', 'laysOnSoil'] https://w3id.org/arco/resource/Soil/1400018838
+1 ['pico', 'author'] https://w3id.org/arco/resource/Agent/7210d19b2aebf61e01bcf944501f1a4c
+1 ['context-description', 'hasAuthor'] https://w3id.org/arco/resource/Agent/7210d19b2aebf61e01bcf944501f1a4c
+(500, 'Virtuoso S1T00 Error SR171: Transaction timed out\n\nSPARQL query:\nPREFIX arco: <https://w3id.org/arco/ontology/arco/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX dc: <http://purl.org/dc/elements/1.1/> PREFIX core: <https://w3id.org/arco/ontology/core/> PREFIX clv: <https://w3id.org/italia/onto/CLV/> PREFIX loc: <https://w3id.org/arco/ontology/location/> SELECT (COUNT(DISTINCT ?s) as')
+(502, '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">\r\n<html xmlns="http://www.w3.org/1999/xhtml">\r\n<head>\r\n<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>\r\n<title>502 - Risposta non valida ricevuta dal server Web in funzione come server proxy o gateway.</title>\r\n<style type="text/css">\r\n<!--\r\nbody{margin:0;font-size')
+Beni culturali Bella Lombardia ['idbene', 'categoria', 'denominazione', 'definizione', 'autore', 'epoca', 'provincia', 'siglaprovincia', 'comune', 'codicecomune', 'localita', 'indirizzo', 'cap', 'materia', 'misure', 'orarioapertura', 'website', 'tipomuseo', 'abstract', 'descrizione', 'notiziestoriche', 'compilatore', 'datacompilazione', 'uso', 'tipologia', 'searchfield', 'idk_sirbec', 'cardmusei', 'tiposcheda_sirbec', 'idbene_collezione', 'idbene_museo', 'idbene_architettura', 'idbene_borgo', 'idbene_complesso', 'idbene_edificio', 'wgs84_x', 'wgs84_y', 'location', ':@computed_region_6hky_swhk', ':@computed_region_ttgh_9sm5']
+[{"count":"1786"}]
+
+[]
+
+[{"categoria":"Capolavori","count":"670"}
+,{"categoria":"Apparati Decorativi","count":"195"}
+,{"categoria":"Chiese e Abbazie","tipologia":"chiesa","count":"164"}
+,{"categoria":"Piazze e Borghi","count":"144"}
+,{"categoria":"Musei","tipologia":"Museo, galleria non a scopo di lucro e/o raccolta","count":"108"}
+,{"categoria":"Ville, palazzi e altri edifici civili","tipologia":"palazzo","count":"62"}
+,{"categoria":"Collezioni","tipologia":"artistico","count":"58"}
+,{"categoria":"Collezioni","tipologia":"istituzionale","count":"33"}
+,{"categoria":"Castelli e Fortificazioni","tipologia":"castello","count":"29"}
+,{"categoria":"Ville, palazzi e altri edifici civili","tipologia":"villa","count":"27"}
+,{"categoria":"Chiese e Abbazie","tipologia":"monastero","count":"16"}
+,{"categoria":"Collezioni","tipologia":"documentazione del patrimonio culturale","count":"14"}
+,{"categoria":"Ville, palazzi e altri edifici civili","tipologia":"ponte","count":"9"}
+,{"categoria":"Chiese e Abbazie","tipologia":"convento","count":"9"}
+,{"categoria":"Capolavori","tipologia":"stampa di riproduzione","count":"8"}
+,{"categoria":"Ville, palazzi e altri edifici civili","tipologia":"museo","count":"7"}
+,{"categoria":"Collezioni","tipologia":"documentazione scientifica","count":"6"}
+,{"categoria":"Chiese e Abbazie","tipologia":"oratorio","count":"5"}
+,{"categoria":"Collezioni","tipologia":"amatoriale","count":"5"}
+,{"categoria":"Chiese e Abbazie","tipologia":"battistero","count":"5"}
+,{"categoria":"Collezioni","tipologia":"educazionale/didattico","count":"4"}
+,{"categoria":"Apparati Decorativi","tipologia":"pavimentale","count":"4"}
+,{"categoria":"Castelli e Fortificazioni","tipologia":"torre","count":"4"}
+,{"categoria":"Chiese e Abbazie","tipologia":"campanile","count":"4"}
+,{"categoria":"Chiese e Abbazie","tipologia":"cappella","count":"4"}
+,{"categoria":"Ville, palazzi e altri edifici civili","tipologia":"teatro","count":"4"}
+,{"categoria":"Chiese e Abbazie","tipologia":"chiostro","count":"3"}
+,{"categoria":"Apparati Decorativi","tipologia":"a edicola","count":"3"}
+,{"categoria":"Ville, palazzi e altri edifici civili","tipologia":"casa","count":"3"}
+,{"categoria":"Cascine e Opere Rurali","tipologia":"cascina","count":"3"}
+,{"categoria":"Castelli e Fortificazioni","tipologia":"mura difensive","count":"2"}
+,{"categoria":"Ville, palazzi e altri edifici civili","tipologia":"collegio","count":"2"}
+,{"categoria":"Collezioni","tipologia":"archeologica","count":"2"}
+,{"categoria":"Collezioni","tipologia":"familiare","count":"2"}
+,{"categoria":"Chiese e Abbazie","tipologia":"cimitero","count":"2"}
+,{"categoria":"Capolavori","tipologia":"creazione di matrici","count":"2"}
+,{"categoria":"Chiese e Abbazie","tipologia":"sacro monte","count":"2"}
+,{"categoria":"Musei","tipologia":"Villa o palazzo di interesse storico o artistico","count":"2"}
+,{"categoria":"Ville, palazzi e altri edifici civili","tipologia":"portici","count":"2"}
+,{"categoria":"Capolavori","tipologia":"di Clemente Susini","count":"2"}
+,{"categoria":"Apparati Decorativi","tipologia":"a tempietto","count":"2"}
+,{"categoria":"Apparati Decorativi","tipologia":"murale","count":"2"}
+,{"categoria":"Castelli e Fortificazioni","tipologia":"palazzo fortificato","count":"2"}
+,{"categoria":"Capolavori","tipologia":"stampa","count":"2"}
+,{"categoria":"Ville, palazzi e altri edifici civili","tipologia":"ospedale","count":"2"}
+,{"categoria":"Castelli e Fortificazioni","tipologia":"forte","count":"2"}
+,{"categoria":"Capolavori","tipologia":"a carica posteriore","count":"2"}
+,{"categoria":"Siti Archeologici","tipologia":"villa","count":"2"}
+,{"categoria":"Castelli e Fortificazioni","tipologia":"porta","count":"1"}
+,{"categoria":"Apparati Decorativi","tipologia":"decorazione plastica","count":"1"}
+,{"categoria":"Capolavori","tipologia":"devozionale","count":"1"}
+,{"categoria":"Capolavori","tipologia":"aerofono ad ancia libera","count":"1"}
+,{"categoria":"Capolavori","tipologia":"a pagliuzze di Volta","count":"1"}
+,{"categor
