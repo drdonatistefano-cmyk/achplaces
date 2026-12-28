@@ -47,10 +47,10 @@ var FOGLI={carr:"#carr",pronti:"#pronti"},aperto="";
 /* a tutto schermo la cartina copre la pagina: quello che sta sotto non si deve poter toccare né leggere */
 function sotto(x){["#sx",".giu","nav.basso","header"].forEach(function(q){var y=$(q);if(y)y.inert=x})}
 function mostra(n){aperto=n;if(n==="dove"){document.body.classList.add("concarta");var largo=innerWidth>=960;sotto(!largo);if(largo)$(".ds input").focus()}else $(FOGLI[n]).showModal()}
-function nascondi(){var n=aperto;aperto="";document.body.classList.remove("concarta");sotto(false);if(FOGLI[n]&&$(FOGLI[n]).open)$(FOGLI[n]).close();if(n==="pronti"){rimetti();V.mio=""}}
+function nascondi(){var n=aperto;aperto="";document.body.classList.remove("concarta");sotto(false);if(FOGLI[n]&&$(FOGLI[n]).open)$(FOGLI[n]).close();if(n==="pronti"){rimetti();V.mio="";N.vuole=0}}
 function chiudi(){if(!aperto)return;if(history.state&&history.state.foglio)history.back();else{nascondi();N.agg()}}
 window.addEventListener("popstate",function(){if(aperto){nascondi();N.agg()}});
-az.apri=function(n){if(aperto)nascondi();if(n==="pronti"){V.base=[S.liv,S.area];V.mio=JSON.stringify([S.liv,S.area,S.voci,S.g,S.base]);V.tab="";V.mix="";V.ch="";V.pg=0;$(".pc").dataset.v=""}if(!(history.state&&history.state.foglio))history.pushState({foglio:1},"");mostra(n)};
+az.apri=function(n){if(aperto)nascondi();if(n==="pronti"){V.base=[S.liv,S.area];V.mio=JSON.stringify([S.liv,S.area,S.voci,S.g,S.base]);V.tab="";V.mix="";V.ch="";V.pg=0;V.mostra=18;V.gg=N.vuole=N.scelti?S.g:0;$(".pc").dataset.v=""}if(!(history.state&&history.state.foglio))history.pushState({foglio:1},"");mostra(n)};
 az.indietro=function(){chiudi();return false};az.fam=function(v){V.fam=v;var s=$("#sx"),m=$(".mm");if(!aperto&&s.scrollTop>m.offsetTop)s.scrollTop=m.offsetTop};
 az.alt=function(){V.alt=!V.alt};az.ri=function(v){S.ri=v};az.gd=function(v){var i=S.gd.indexOf(v);if(i<0)S.gd.push(v);else S.gd.splice(i,1)};az.scorda=function(){try{localStorage.removeItem("viaggio-ultimo")}catch(x){}};
 function rimetti(){if(!V.mio)return;var x=JSON.parse(V.mio);S.liv=x[0];S.area=x[1];S.voci=x[2];S.g=x[3];S.base=x[4]}
@@ -67,28 +67,49 @@ document.addEventListener("focusout",rimetti0);addEventListener("pageshow",rimet
 window.addEventListener("pageshow",function(x){if(x.persisted){document.body.classList.remove("va");N.agg()}});
 
 /* ---- giri già pronti: in elenco, o uno per schermo da scorrere ---- */
-function giri(m,n,base){var u={};
-  if(!base||base[1]==null){var O=["storia","gusto","sacro","eventi","borghi","natura","arte"],l=N.I.giri.map(function(g,i){return [g,i]});if(m)l.sort(function(a,b){return a[0][0]-b[0][0]||a[1]-b[1]});else{var c={},v={};l.forEach(function(x){var q=N.macro(x[0][0]);x[2]=v[x[0][0]]?99:(v[x[0][0]]=1,c[q]=(c[q]||0)+1)*10+O.indexOf(q)});l.sort(function(a,b){return a[2]-b[2]})}
-    return l.filter(function(x){if(m&&N.macro(x[0][0])!==m)return false;var k=x[0][0]+(m?x[0][1]:"");return u[k]?0:(u[k]=1)}).slice(0,n)}
-  var f=function(l){return m?l.filter(function(x){return N.macro(x[0][0])===m}):l},r=f(N.giriQui(base[0],base[1]));if(r.length<4)N.sopra(base[0],base[1]).forEach(function(x){if(r.length<6)r=r.concat(f(N.giriQui(x[0],x[1])).filter(function(y){return !r.some(function(z){return z[0][0]===y[0][0]})}).slice(0,6))});return r.slice(0,n)}
+/* 28/12/2026 (Stefano: «molti più viaggi, in molte più zone, per molti più argomenti»): i giri sono migliaia, quindi l'ordine alterna temi e regioni e cambia ogni
+   giorno; m = famiglia di temi, V.gg = quanti giorni (0 = tutti), n = quanti mostrarne */
+function adatto(g){return !V.gg||!g[6]||g[6]>=V.gg}
+function caso(i){var x=Math.sin((i+1)*12.9898+(+N.oggi.replace(/-/g,""))%9973)*43758.5453;return x-Math.floor(x)}
+var ORD={};
+function mischia(m){var k=[m,V.gg,N.I.giri.length,N.oggi].join("|");if(ORD[k])return ORD[k];var P={},pi=function(k){return P[k]||0},su=function(k){P[k]=pi(k)+1},out=[];
+  var l=N.I.giri.map(function(g,i){return [g,i]}).filter(function(x){return (!m||N.macro(x[0][0])===m)&&adatto(x[0])});
+  l.forEach(function(x,r){var g=x[0];x[2]=["t"+g[0],"a"+(g[1]==="regione"?g[2]:g[1]==="zona"?"z"+g[2]:N.I.comuni[g[2]][4]),"l"+g[1],"d"+g[6],"f"+N.macro(g[0]),"m"+(g[7]>=0)];x[3]=Math.min(3,r*.0025)+caso(x[1])*3+(V.gg&&g[6]?Math.min(3,g[6]-V.gg):0)});
+  /* i primi 72 si scelgono uno per volta: ognuno diverso da quelli già presi per tema, posto, ampiezza e giorni; gli altri per ricchezza e sorte */
+  for(var n=0;n<72&&l.length;n++){var b=0,bv=1e9;l.forEach(function(x,i){var c=x[2],v=x[3]+pi(c[0])*5+pi(c[1])*3+pi(c[2])*.8+(V.gg?0:pi(c[3])*.9)+(m?0:pi(c[4])*.9)+pi(c[5])*.4;if(v<bv){bv=v;b=i}});var y=l.splice(b,1)[0];y[2].forEach(su);out.push(y)}
+  return ORD[k]=out.concat(l.sort(function(a,b){return a[3]-b[3]}))}
+function dist(g,c){if(g[8]==null)return 1e9;var a=(g[8]-c[0])*111,b=(g[9]-c[1])*111*Math.cos(c[0]*Math.PI/180);return Math.sqrt(a*a+b*b)}
+function centroide(b){var f=N.dentro(b[0],b[1]),x=0,y=0,n=0;N.I.comuni.forEach(function(c,i){if(c[6]&&f(i)){x+=c[2]*c[6];y+=c[3]*c[6];n+=c[6]}});return n?[x/n,y/n]:null}
+var VIC={};
+/* i giri nel posto scelto, poi quelli lì vicino o dentro la regione, dal più ricco e più vicino */
+function giri(m,n,base){
+  if(!base||base[1]==null)return mischia(m).slice(0,n);
+  var f=function(l){return l.filter(function(x){return (!m||N.macro(x[0][0])===m)&&adatto(x[0])})},r=f(N.giriQui(base[0],base[1])),c=centroide(base),k=base.join()+N.I.giri.length;
+  if(!VIC[k])VIC[k]=c?N.I.giri.map(function(g,i){return [g,i,g[1]===base[0]&&g[2]===base[1]?-1:base[0]==="regione"?(g[1]==="zona"||g[1]==="regione"?0:N.I.comuni[g[2]][4]===base[1])?dist(g,c):1e9:dist(g,c)]}).filter(function(x){return x[2]<(base[0]==="regione"?400:70)&&!(x[2]<0&&x[0][7]<0)}):[];
+  var cs={},ca={},v=f(VIC[k]).map(function(x){return [x[0],x[1],x[2]<0?-1e3:x[2]-x[0][4]/60+caso(x[1])*8]}).sort(function(a,b){return a[2]-b[2]});
+  v.forEach(function(x){var t0=x[0][0],z=x[0][1]+x[0][2];cs[t0]=(cs[t0]||0)+1;ca[z]=(ca[z]||0)+1;x[2]+=x[2]<=-1e3?0:cs[t0]*9+ca[z]*7});v.sort(function(a,b){return a[2]-b[2]});
+  var q=v.filter(function(x){return x[2]<=-900}),o=v.filter(function(x){return x[2]>-900});
+  return r.slice(0,6).concat(q.slice(0,3),o.slice(0,9),r.slice(6),q.slice(3),o.slice(9)).slice(0,n)}
 var quanti=function(g){var m=N.macro(g[0]);return t(m==="eventi"?"{n} appuntamenti":m==="gusto"&&!/sapori|mercati/.test(N.I.voci[g[0]][1])?"{n} locali":"{n} luoghi",{n:N.num(g[3])})};
-function carta1(x){var g=x[0];return '<button data-f="parti" data-v="'+x[1]+'">'+N.mini(g[1],g[2],[g[0]])+"<span><b>"+e(N.voce(g[0]))+"</b><em>"+e(N.nome(g[1],g[2]))+", "+quanti(g)+"</em><small>"+e(g[5].slice(0,2).map(function(y){return y[0]}).join(", "))+"</small></span></button>"}
+var durata=function(n){return t(n===1?"1 giorno":"{n} giorni",{n:n})};
+function carta1(x){var g=x[0];return '<button data-f="parti" data-v="'+x[1]+'">'+N.mini(g[1],g[2],N.temi(g))+"<span><b>"+e(N.temi(g).map(N.voce).join(" + "))+"</b><em>"+e(N.nome(g[1],g[2]))+", "+quanti(g)+(g[6]?", "+durata(N.durata(g)):"")+"</em><small>"+e(g[5].slice(0,2).map(function(y){return y[0]}).join(", "))+"</small></span></button>"}
 az.parti=function(v){az.giro(v);V.mio="";N.agg();return az.crea()};
-az.vista=function(v){V.vista=v;if(v==="elenco")rimetti()};az.tab=function(v){V.tab=v;$(".pc").scrollTop=0};
+az.vista=function(v){V.vista=v;if(v==="elenco")rimetti()};az.tab=function(v){V.tab=v;V.mostra=18;$(".pc").scrollTop=0};
+az.gg=function(v){V.gg=N.vuole=+v;V.mostra=18;V.ch="";$(".pc").scrollTop=0};az.altri=function(){V.mostra+=18};
 function pronti(){if(aperto!=="pronti")return;var p=$("#pronti"),c=$(".pc"),b=V.base,sc=V.vista==="scorri";
   N.metti(".pth",'<button data-f="indietro" aria-label="'+t("Chiudi")+'">'+ico("indietro")+'</button><h3 id="pronti-t">'+t("Giri già pronti")+(b[1]==null?"":"<small>"+e(N.nome(b[0],b[1]))+"</small>")+'</h3><div class="livelli" role="group" aria-label="'+t("Come vederli")+'"><button data-f="vista" data-v="elenco" aria-pressed="'+!sc+'">'+t("Elenco")+'</button><button data-f="vista" data-v="scorri" aria-pressed="'+sc+'">'+t("Scorri")+"</button></div>");
   p.classList.toggle("scuro",sc);if(c.dataset.v!==V.vista){c.dataset.v=V.vista;c._h=null;c.innerHTML="";if(sc)montaScorri(c)}
   var ms=N.I.macro.filter(function(x){return giri(x[0],1,b).length});if(V.tab&&!ms.some(function(x){return x[0]===V.tab}))V.tab="";
-  var tab='<div class="tb" data-sc="g"><button data-f="tab" data-v="" aria-pressed="'+!V.tab+'">'+t("Tutti")+"</button>"+ms.map(function(x){return '<button data-f="tab" data-v="'+x[0]+'" aria-pressed="'+(V.tab===x[0])+'">'+t(x[1])+"</button>"}).join("")+"</div>";
+  var tab='<div class="tb" data-sc="g"><button data-f="tab" data-v="" aria-pressed="'+!V.tab+'">'+t("Tutti")+"</button>"+ms.map(function(x){return '<button data-f="tab" data-v="'+x[0]+'" aria-pressed="'+(V.tab===x[0])+'">'+t(x[1])+"</button>"}).join("")+"</div>"+'<div class="tb gio" data-sc="d" role="group" aria-label="'+t("Quanti giorni")+'">'+[0,1,2,3,4,5,6,7].map(function(n){return '<button data-f="gg" data-v="'+n+'" aria-pressed="'+(V.gg===n)+'">'+(n?durata(n):t("Ogni durata"))+"</button>"}).join("")+"</div>";
   if(sc)return scorri(c,tab);
-  var l=giri(V.tab,V.tab?14:18,b),qui=l.filter(function(x){return b[1]==null||x[0][1]===b[0]&&x[0][2]===b[1]}),oltre=l.filter(function(x){return qui.indexOf(x)<0});
-  N.metti(c,tab+(qui.length?'<div class="gg">'+qui.map(carta1).join("")+"</div>":'<p class="no">'+t("{p} ha pochi posti per un giro a tema tutto suo.",{p:e(N.nome(b[0],b[1]))})+"</p>")+(oltre.length?"<h4>"+t("Allargando un po'")+'</h4><div class="gg">'+oltre.map(carta1).join("")+"</div>":""))}
+  var tutti=giri(V.tab,1e4,b),l=tutti.slice(0,V.mostra),qui=l.filter(function(x){return b[1]==null||x[0][1]===b[0]&&x[0][2]===b[1]}),oltre=l.filter(function(x){return qui.indexOf(x)<0});
+  N.metti(c,tab+(qui.length?'<div class="gg">'+qui.map(carta1).join("")+"</div>":'<p class="no">'+t("{p} ha pochi posti per un giro a tema tutto suo.",{p:e(N.nome(b[0],b[1]))})+"</p>")+(oltre.length?"<h4>"+(b[0]==="regione"?t("Dentro {p}",{p:e(N.nome(b[0],b[1]))}):t("Allargando un po'"))+'</h4><div class="gg">'+oltre.map(carta1).join("")+"</div>":"")+(tutti.length>l.length?'<button class="altri" data-f="altri">'+t("Altri giri")+" <small>"+N.num(tutti.length-l.length)+"</small></button>":""))}
 /* scorri: il giro sullo schermo si può allargare, mescolare con altri temi, allungare; il carrello di prima torna se non se ne prende uno */
 function montaScorri(c){c.innerHTML='<div class="sco"><div class="tbs"></div><div class="sc" tabindex="0"></div><div class="mix" hidden></div></div>';V.ch="";$(".sc",c).addEventListener("scroll",function(){var x=this;clearTimeout(x.z);x.z=setTimeout(function(){var p=Math.round(x.scrollTop/x.clientHeight);if(p!==V.pg&&V.L&&V.L[p]){V.pg=p;prendi()}},90)},{passive:true})}
 function prendi(){var x=V.L[V.pg];if(!x)return;S.base=null;az.giro(x[1]);V.fam=N.macro(x[0][0]);N.agg()}
-function scorri(c,tab){N.metti(".tbs",tab,c);var ch="t"+V.tab+!!N.pronto,sc=$(".sc",c);
-  if(V.ch!==ch){V.ch=ch;V.L=giri(V.tab,24,V.base);sc.innerHTML=V.L.map(function(x,i){return '<section data-i="'+i+'"></section>'}).join("");sc.scrollTop=0;V.pg=0;return prendi()}
-  T("section",sc).forEach(function(s,i){if(Math.abs(i-V.pg)>1){if(s._h){s._h="";s.innerHTML=""}return}var io=i===V.pg,g=V.L[i][0],liv=io?S.liv:g[1],ar=io?S.area:g[2],vo=io?N.chiavi():[g[0]];
+function scorri(c,tab){N.metti(".tbs",tab,c);var ch="t"+V.tab+V.gg+!!N.pronto,sc=$(".sc",c);
+  if(V.ch!==ch){V.ch=ch;V.L=giri(V.tab,60,V.base);sc.innerHTML=V.L.map(function(x,i){return '<section data-i="'+i+'"></section>'}).join("");sc.scrollTop=0;V.pg=0;return prendi()}
+  T("section",sc).forEach(function(s,i){if(Math.abs(i-V.pg)>1){if(s._h){s._h="";s.innerHTML=""}return}var io=i===V.pg,g=V.L[i][0],liv=io?S.liv:g[1],ar=io?S.area:g[2],vo=io?N.chiavi():N.temi(g);
     N.metti(s,N.mini(liv,ar,vo,1)+'<div class="tx"><p class="tg" style="background:'+N.COL[N.macro(g[0])]+'">'+ico(N.macro(g[0]))+e(vo.slice(0,4).map(N.voce).join(" + "))+"</p><h2>"+e(ar==null?t("Scegli dove"):N.nome(liv,ar))+"</h2><p>"+posti(N.punti(liv,ar,vo).n)+", "+giorni()+", "+t(liv==="comune"?"a piedi":"in auto")+"</p>"+(ar===g[2]&&liv===g[1]?"<ul>"+g[5].slice(0,2).map(function(f){return "<li><b>"+e(f[0])+"</b> "+(N.EN&&!/gusto|eventi/.test(N.macro(g[0]))?"":e(f[1]))+"</li>"}).join("")+"</ul>":"")+'<button class="crea" data-f="crea">'+t("Parti con questo giro")+'</button></div><div class="tl"><button data-f="ampio">'+ico("mappa")+"<span>"+t(N.LIV.filter(function(l){return l[0]===liv})[0][1])+'</span></button><button data-f="mix" data-v="1">'+ico("mix")+"<span>"+t("Mescola")+'</span></button><button data-f="piug">'+ico("giorni")+"<span>"+giorni()+"</span></button>"+(i<V.L.length-1?'<button data-f="avanti">'+ico("giu")+"<span>"+t("Altro")+"</span></button>":"")+"</div>")});
   var f=$(".mix",c);f.hidden=!V.mix;if(V.mix)N.metti(f,'<div class="ft"><h3>'+t("Mescola i temi")+'</h3><button data-f="mix" data-v="" aria-label="'+t("Chiudi")+'">'+ico("via")+"</button></div>"+famiglie()+'<div class="gett" style="--c:'+N.COL[V.fam]+'">'+voci(V.fam).filter(function(x){return x[1]||S.voci[x[0]]}).map(function(x){return '<button data-f="voce" data-v="'+x[0]+'" aria-pressed="'+!!S.voci[x[0]]+'">'+e(N.voce(x[0]))+" <small>"+N.num(x[1])+"</small></button>"}).join("")+"</div>"+misto()+'<button class="crea" data-f="mix" data-v="">'+t("Vedi il giro")+"</button>")}
 az.mix=function(v){V.mix=v};az.piug=function(){S.g=S.g%7+1};az.avanti=function(){var x=$(".sc");x.scrollTo({top:(V.pg+1)*x.clientHeight,behavior:"smooth"});return false};

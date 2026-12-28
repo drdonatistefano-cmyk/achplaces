@@ -2,7 +2,8 @@
 """I dati della pagina «imposta il viaggio» (viaggio/imposta/; Stefano 26/12/2026: ampiezza, temi per categoria e sottocategoria, giri misti).
 
 Legge solo ciò che la guida ha già (viaggio/d, viaggio/comuni.json, le schede det.*, le zone, i contorni) e scrive in viaggio/imposta/:
-  indice.json   regioni con contorno, zone, comuni, voci dei temi, luoghi (con le voci), giri pronti
+  indice.json   regioni con contorno, zone (quelle della guida e le zone di viaggio di zone-viaggio.json), comuni, voci dei temi, luoghi (con le voci), i primi giri pronti
+  giri.json     tutti gli altri giri pronti (28/12/2026: molte più zone, argomenti e durate), che la pagina scarica dopo
   tavola.json   ristoranti segnalati dalle guide    eventi.json   mostre, spettacoli e visite con il punto
   voci.json     [id, nome, nome inglese] dei temi, per la schermata del viaggio
   fatti/PV.json {v: impronta, l: per ogni luogo della provincia, nell'ordine dell'indice, [id, foto, perché andarci, {voce: la frase che ne parla}, voci]}
@@ -29,6 +30,16 @@ V = [
  ("storia","ebrei","Storia ebraica",[],r"sinagog|\bghetto\b|ebraic"),
  ("storia","industria","Miniere e fabbriche",[],r"archeologia industriale|\bminier[ae]|\bfiland|villaggio operaio|ex fabbrica"),
  ("storia","scavi","Scavi e musei archeologici",["Archeologia","Archeologici"],None),
+ ("storia","preistoria","Preistoria",[],r"neolitic|paleolitic|preistor|protostor|\bdolmen|\bmenhir|domus de janas|incisioni rupestri|palafitt|terramar"),
+ ("storia","medioevo","Medioevo",[],r"\bmedieval|\bmedioev"),
+ ("storia","risorgimento","Risorgimento",[],r"garibald|risorgiment|mazzini\b|\bcavour\b"),
+ ("storia","resistenza","Resistenza e memoria",[],r"\bpartigian|\bresistenza\b|\beccidio|\bdeporta[tz]|liberazione del 194|campo di (concentramento|internamento)"),
+ ("arte","affreschi","Affreschi",[],r"\baffresc"),
+ ("arte","romanico","Romanico",[],r"\bromanic"),
+ ("arte","gotico","Gotico",[],r"\bgotic[aoh]"),
+ ("arte","liberty","Liberty",[],r"\b(stile|villa|ville|palazzin\w+|in|decorazioni) liberty\b|\bliberty\b(?! city)|art nouveau"),
+ ("arte","musica","Musica e liuteria",[],r"giuseppe verdi|\brossini\b|\bpuccini\b|donizetti|\bliuta|\bliutai|compositor[ei]|strumenti musicali|stradivari|opera lirica"),
+ ("arte","scrittori","Scrittori e poeti",[],r"\bscrittor[ei]|\bscrittrice|\bpoet[aei]\b|\bleopardi\b|d'annunzio|\bpascoli\b|pirandello|petrarca|boccaccio|carducci|\bmanzoni\b|\bpavese\b|deledda|\bletterari[oa]"),
  ("arte","rinascimento","Rinascimento",[],r"rinasciment"),
  ("arte","barocco","Barocco",[],r"\bbarocc"),
  ("arte","antica","Arte antica",["Arte antica"],None),
@@ -42,6 +53,7 @@ V = [
  ("sacro","eremi","Eremi",[],r"\beremo\b|\berem[io]t"),
  ("sacro","santuari","Santuari",["Santuari"],None),
  ("sacro","cattedrali","Cattedrali e basiliche",["Cattedrali e duomi","Basiliche"],None),
+ ("sacro","rupestre","Chiese e villaggi rupestri",[],r"\brupestr[ei]|scavat[aeio] (nella|nel) (roccia|tufo)"),
  ("sacro","francigena","Via Francigena",[],r"francigena"),
  ("borghi","borghi","Borghi",["Borghi"],None),
  ("borghi","castelli","Castelli e fortezze",["Castelli e fortezze"],None),
@@ -49,9 +61,15 @@ V = [
  ("borghi","palazzi","Palazzi e ville",["Palazzi e ville"],None),
  ("borghi","abbandonati","Borghi abbandonati",["Borghi abbandonati"],None),
  ("borghi","angoli","Angoli nascosti",["Angoli nascosti"],None),
+ ("borghi","mulini","Mulini e ponti antichi",[],r"\bmulin[oi]\b|\bponte (medievale|romano|antico|vecchio|del diavolo|a schiena)"),
+ ("borghi","leggende","Leggende e misteri",[],r"\bleggend|\bmister[oi]\b"),
  ("borghi","unesco","UNESCO",[],None),
  ("natura","mare","Mare",["Mare e spiagge"],None),
  ("natura","laghi","Laghi e fiumi",["Laghi e fiumi"],None),
+ ("natura","cascate","Cascate",[],r"\bcascat[ae]\b"),
+ ("natura","isole","Isole",[],r"\bisol[ae]\b(?! pedonal)|\bisolott"),
+ ("natura","fari","Fari",[],r"\bfaro\b(?! (di luce|all'))"),
+ ("natura","panorami","Panorami",[],r"\bpanoram|\bbelvedere\b"),
  ("natura","montagna","Montagna",["Montagna"],None),
  ("natura","parchi","Parchi e sentieri",["Parchi e riserve naturali","Colline e sentieri"],None),
  ("natura","grotte","Grotte",["Grotte e geositi"],None),
@@ -66,7 +84,9 @@ INGLESE = dict(etruschi="Etruscans", romani="Ancient Rome", greci="Magna Graecia
   medici="Medici", guerra="First World War", ebrei="Jewish heritage", industria="Mines and factories", scavi="Digs and archaeology museums", rinascimento="Renaissance", barocco="Baroque", antica="Old masters",
   moderna="Modern art", case="House museums", teatri="Historic theatres", scienza="Science", abbazie="Abbeys and monasteries", pievi="Country parish churches", cappelle="Chapels", eremi="Hermitages", santuari="Shrines",
   cattedrali="Cathedrals and basilicas", francigena="Via Francigena", borghi="Villages", castelli="Castles and fortresses", torri="Towers", palazzi="Palaces and villas", abbandonati="Abandoned villages",
-  angoli="Hidden corners", unesco="UNESCO", mare="Seaside", laghi="Lakes and rivers", montagna="Mountains", parchi="Parks and trails", grotte="Caves", terme="Hot springs", giardini="Gardens",
+  angoli="Hidden corners", preistoria="Prehistory", medioevo="Middle Ages", risorgimento="Risorgimento", resistenza="Resistance and memory", affreschi="Frescoes", romanico="Romanesque", gotico="Gothic", liberty="Art Nouveau",
+  musica="Music and violin making", scrittori="Writers and poets", rupestre="Rock churches and villages", mulini="Mills and old bridges", leggende="Legends and mysteries", cascate="Waterfalls", isole="Islands", fari="Lighthouses", panorami="Views",
+  unesco="UNESCO", mare="Seaside", laghi="Lakes and rivers", montagna="Mountains", parchi="Parks and trails", grotte="Caves", terme="Hot springs", giardini="Gardens",
   sapori="Wine, oil and flavours", mercati="Markets and workshops", stelle="Fine dining", trattorie="Trattorias", pizzerie="Pizzerias", mostre="Exhibitions", spettacoli="Shows", visite="Guided tours")
 assert set(INGLESE) == {v[1] for v in V}
 MACRO = [["storia","Storia"],["arte","Arte"],["sacro","Sacro"],["borghi","Borghi"],["natura","Natura"],["gusto","A tavola"],["eventi","Eventi"]]
@@ -90,12 +110,19 @@ regpv = {}
 for c in mp["C"]: regpv.setdefault(c[7], collections.Counter())[next((i for i, s in enumerate(rs) if s[:6] == c[2][:6]), -1)] += 1
 regpv = {k: v.most_common(1)[0][0] for k, v in regpv.items()}
 assert -1 not in regpv.values(), regpv
+# le zone di viaggio (28/12/2026): cerchi intorno a uno o due centri, dentro le loro province; stanno solo qui, la guida tiene le sue zone tradizionali
+def km(a, b, c, d): return 6371 * math.hypot(math.radians(d - b) * math.cos(math.radians((a + c) / 2)), math.radians(c - a))
+VZ = json.load(open(os.path.join(QUI, "zone-viaggio.json"), encoding="utf-8")); noti = {slug(z["nome"]) for z in zone}; VZ = [z for z in VZ if slug(z["nome"]) not in noti]
 INTERE = {"romagna": ["FC", "RA", "RN"], "salento": ["LE"], "tuscia": ["VT"]}
 zc = collections.defaultdict(list)
 for i, z in enumerate(zone):
     s = {slug(n) + "-" + p.lower() for n, p in z.get("comuni", [])}
     for c in com["comuni"]:
         if c[1] in INTERE.get(z["id"], []) or c[2] in s: zc[c[2]].append(i)
+for i, z in enumerate(VZ, len(zone)):
+    for c in com["comuni"]:
+        if c[1] in z["prov"] and any(km(a, b, c[3], c[4]) <= z["km"] for a, b in z["centri"]): zc[c[2]].append(i)
+zone = zone + VZ
 CI = {(c[0], c[1]): i for i, c in enumerate(com["comuni"])}
 L, T, E, FA, FF, conta = [], [], [], [], {}, collections.Counter(); perarea = collections.defaultdict(list)
 for pv in sorted(os.listdir(os.path.join(RAD, "viaggio", "d"))):
@@ -127,26 +154,59 @@ for pv in sorted(os.listdir(os.path.join(RAD, "viaggio", "d"))):
         k = {"s": "spettacoli", "m": "mostre", "v": "visite"}[x[0]]; E.append([x[1], CI.get((x[3], pv), x[3]), round(q[0], 4), round(q[1], 4), x[4], x[5], NV[k], (x[2] or "")[:70], 1 if x[8] else 0, pv] + ([x[10]] if x[10] else [])); conta[k] += 1
 nl = collections.Counter(x[1] for x in L)
 C = [[c[0], c[1], round(c[3], 4), round(c[4], 4), regpv[c[1]], zc.get(c[2], []), nl[i]] + ([] if c[2] == slug(c[0]) + "-" + c[1].lower() else [c[2]]) for i, c in enumerate(com["comuni"])]
-# giri pronti: per ogni voce le aree dove le schede ne parlano di più
+# giri pronti (28/12/2026, Stefano: «molti più viaggi, in molte più zone, per molti più argomenti»). Per ogni voce tutte le aree dove i posti bastano: regioni,
+# zone, città con i dintorni (20 km, centri a 16 km l'uno dall'altro), comuni; e i giri misti di due temi dove ci sono tutti e due. I giorni sono quelli che i posti
+# riempiono davvero: quattro posti forti per giorno, con un tetto per ampiezza.
+MISTI = [("etruschi","sapori"),("romani","mare"),("greci","mare"),("nuraghi","mare"),("preistoria","parchi"),("scavi","mare"),("scavi","borghi"),("castelli","sapori"),("castelli","laghi"),("castelli","borghi"),("abbazie","parchi"),("abbazie","sapori"),
+  ("borghi","sapori"),("borghi","laghi"),("borghi","mare"),("borghi","terme"),("borghi","grotte"),("grotte","parchi"),("barocco","mare"),("medioevo","sapori"),("eremi","parchi"),("santuari","montagna"),("affreschi","borghi"),("romanico","borghi"),
+  ("palazzi","giardini"),("torri","mare"),("unesco","sapori"),("guerra","montagna"),("industria","parchi"),("rinascimento","palazzi"),("antica","moderna"),("rupestre","borghi"),("cascate","parchi"),("mare","parchi"),("terme","parchi"),("teatri","palazzi"),("scrittori","borghi"),("angoli","parchi")]
+TETTO = {"comune": 3, "citta": 4, "zona": 5, "regione": 7}; MINIMO = {"comune": 7, "citta": 8, "zona": 4, "regione": 10}
+FAM = {i: v[0] for i, v in enumerate(V)}; BUONE = [i for i, v in enumerate(V) if v[0] not in ("gusto", "eventi") or v[1] == "sapori"]
+nel = collections.defaultdict(list)
+for li, x in enumerate(L): nel[x[1]].append(li)
+centri = []
+for ci in sorted((c for c in nel if len(nel[c]) >= 5), key=lambda c: -len(nel[c])):
+    if all(km(C[ci][2], C[ci][3], C[o][2], C[o][3]) >= 16 for o in centri): centri.append(ci)
+gr = collections.defaultdict(list)
+for c in nel: gr[int(C[c][2] * 4), int(C[c][3] * 4)].append(c)
+AREE = {("citta", c): [li for a in range(-1, 2) for b in range(-2, 3) for o in gr[int(C[c][2] * 4) + a, int(C[c][3] * 4) + b] if km(C[c][2], C[c][3], C[o][2], C[o][3]) <= 20 for li in nel[o]] for c in centri}
+for c, ll in nel.items():
+    AREE.setdefault(("regione", C[c][4]), []).extend(ll)
+    if len(ll) >= 7: AREE["comune", c] = ll
+    for z in C[c][5]: AREE.setdefault(("zona", z), []).extend(ll)
 G = []
-for i, (m, k, n, sub, r) in enumerate(V):
-    if m in ("gusto", "eventi") and k != "sapori": continue
-    a = collections.defaultdict(list); top = collections.defaultdict(list)
-    for li, x in enumerate(L):
-        s = 1 if i in x[6] else .35 if -i - 1 in x[6] else 0
-        if not s: continue
-        c = C[x[1]]
-        for ar in [("regione", c[4]), ("comune", x[1])] + [("zona", z) for z in c[5]]:
-            a[ar].append(s * max(10, x[5])); top[ar].append((s * max(10, x[5]) + (8 if i in FA[li][1] else 0), li))
-    for liv, minimo, quanti in (("zona", 6, 2), ("regione", 10, 1), ("comune", 7, 1)):
-        l = sorted(((sum(sorted(p, reverse=True)[:12]), len(p), ar) for (lv, ar), p in a.items() if lv == liv and len(p) >= minimo), reverse=True)[:quanti]
-        G += [[i, liv, ar, q, round(s), [[L[li][0], FA[li][1].get(i) or FA[li][0]] for _, li in sorted(top[(liv, ar)], reverse=True)[:3]]] for s, q, ar in l]
+for (liv, ar), ll in AREE.items():
+    per = {i: ([], []) for i in BUONE}
+    for li in ll:
+        for v in L[li][6]:
+            i = v if v >= 0 else -v - 1
+            if i in per: per[i][v < 0].append(li)
+    pu = lambda li, i: max(10, L[li][5]) + (8 if i in FA[li][1] else 0)
+    la, lo = sum(L[li][2] for li in ll) / len(ll), sum(L[li][3] for li in ll) / len(ll)
+    def metti(voci, forti, deboli, minimo):
+        n = len(forti) + len(deboli)
+        if n < minimo or len(forti) < max(3, minimo // 2): return
+        s = sum(sorted([max(10, L[li][5]) for li in forti] + [.35 * max(10, L[li][5]) for li in deboli], reverse=True)[:12])
+        t = list({L[li][0]: li for li in sorted(forti, key=lambda li: max(pu(li, i) for i in voci))}.values())[:-4:-1]
+        G.append([voci[0], liv, ar, n, round(s), t, max(1, min(TETTO[liv], round((len(forti) + .35 * len(deboli)) / 4))), voci[1] if len(voci) > 1 else -1, round(la, 2), round(lo, 2)])
+    for i, (f, d) in per.items(): metti((i,), f, d, MINIMO[liv])
+    if liv != "comune":
+        for a, b in MISTI:
+            a, b = NV[a], NV[b]; fa, fb = per[a][0], per[b][0]
+            if len(fa) >= 4 and len(fb) >= 4: metti((a, b), sorted(set(fa) | set(fb)), [], 8)
+G.sort(key=lambda g: (-g[4], g[1], g[2], g[0], g[7]))
+# i primi (due zone, una regione e un comune per voce) stanno nell'indice con la frase che li racconta; gli altri in giri.json
+PRIMI, u = [], collections.Counter(); resto = []
+for g in G:
+    k = (g[0], g[1]); q = {"zona": 2, "regione": 1, "comune": 1}.get(g[1], 0)
+    if g[7] < 0 and u[k] < q: u[k] += 1; PRIMI.append(g[:5] + [[[L[li][0], FA[li][1].get(g[0]) or FA[li][0]] for li in g[5]]] + g[6:])
+    else: resto.append(g)
 IMPRONTA = hashlib.md5(json.dumps([[f[0] for f in FF[p]] for p in sorted(FF)]).encode()).hexdigest()[:10]
 out = {"v": IMPRONTA, "agg": com["agg"], "px": [rx, pr[1], pr[0] == "mercatore"], "macro": MACRO, "voci": [[v[0], v[1], v[2], conta[v[1]], INGLESE[v[1]]] for v in V],
-       "regioni": [[n, r["d"]] for n, r in zip(regs, geo["reg"])], "zone": [z["nome"] for z in zone], "comuni": C, "luoghi": L, "giri": sorted(G, key=lambda g: -g[4])}
+       "regioni": [[n, r["d"]] for n, r in zip(regs, geo["reg"])], "zone": [z["nome"] for z in zone], "comuni": C, "luoghi": L, "giri": PRIMI}
 for p, l in FF.items(): json.dump({"v": IMPRONTA, "l": l}, open(os.path.join(FUORI, "fatti", p + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-for n, o in (("voci", [[v[1], v[2], INGLESE[v[1]]] for v in V]), ("indice", out), ("tavola", T), ("eventi", E)):
+for n, o in (("giri", {"v": IMPRONTA, "g": resto}), ("voci", [[v[1], v[2], INGLESE[v[1]]] for v in V]), ("indice", out), ("tavola", T), ("eventi", E)):
     f = os.path.join(FUORI, n + ".json"); json.dump(o, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(n, os.path.getsize(f) // 1000, "KB")
 print(len(L), "luoghi,", len(T), "locali,", len(E), "eventi,", len(G), "giri"); print(dict(conta))
 # mai una pagina mezza vuota: se i dati non tornano si ferma e restano quelli di prima
-assert len(L) > 15000 and len(T) > 2000 and len(G) > 80 and all(conta[v[1]] for v in V if v[0] != "eventi"), "dati troppo pochi"
+assert len(L) > 15000 and len(T) > 2000 and len(G) > 1500 and len(PRIMI) > 80 and all(conta[v[1]] for v in V if v[0] != "eventi"), "dati troppo pochi"
