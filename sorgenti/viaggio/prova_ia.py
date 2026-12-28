@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Prova di «La tua guida su misura» (prototipo, 28/12/2026): dal viaggio al testo per l'intelligenza artificiale.
+Controlla che nel testo ci siano tutte le tappe con le loro ore, le scelte fatte, nessun riferimento a Google come fonte, e che copia e finestra funzionino.
+Uso: python3 sorgenti/viaggio/prova_ia.py"""
+import asyncio, functools, http.server, re, sys, threading
+from pathlib import Path
+from playwright.async_api import async_playwright
+RADICE = Path(__file__).resolve().parents[2]
+class Zitto(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+S = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Zitto, directory=str(RADICE)))
+threading.Thread(target=S.serve_forever, daemon=True).start()
+esiti = []
+def prova(ok, che): esiti.append(bool(ok)); print("OK " if ok else "NO ", che)
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for n, w, h, lin, dove in (("telefono", 390, 844, "it", "c=matera-mt&d=2027-04-10&g=2&m=p"), ("telefono piccolo", 320, 640, "it", "c=siena-si&d=2027-05-03&g=7&m=a"), ("PC inglese", 1280, 860, "en", "c=ferrara-fe&d=2027-04-10&g=1&m=p")):
+            c = await b.new_context(viewport={"width": w, "height": h}, permissions=["clipboard-read", "clipboard-write"]); g = await c.new_page(); err = []
+            g.on("pageerror", lambda e: err.append(str(e)))
+            await g.goto(f"http://127.0.0.1:{S.server_port}/viaggio/?lang={lin}#{dove}"); await g.wait_for_function("window.V&&V.G&&V.G.length", timeout=60000); await g.wait_for_timeout(1200)
+            await g.evaluate("V.az.riepilogo()"); await g.click("#riepilogo [data-az=ia]"); prova(await g.evaluate("document.querySelector('#ia').open&&!document.querySelector('#riepilogo').open"), n + ": la finestra si apre dal riepilogo")
+            await g.evaluate("V.promptIA()"); await g.wait_for_timeout(400); prova("# DATI DEL VIAGGIO" in await g.evaluate("navigator.clipboard.readText()"), n + ": copiato da solo all'apertura")
+            await g.click('[data-v="chi|famiglia"]'); await g.wait_for_timeout(250); prova("viaggia con bambini" in await g.evaluate("navigator.clipboard.readText()"), n + ": ricopiato da solo dopo una scelta"); await g.click('[data-v="tagli|natura"]'); await g.fill("#ia-x", "Non mangiamo carne"); await g.click("[data-az=iacopia]"); await g.wait_for_timeout(250)
+            x = await g.evaluate("navigator.clipboard.readText()"); tappe = await g.evaluate("[].concat.apply([],V.G.map(g=>V.tappeOra(g).map(k=>[V.M.hhmm(k.a),k.x.n])))")
+            prova(tappe and all(f"### {o} · {nome} (" in x for o, nome in tappe), f"{n}: tutte le {len(tappe)} tappe con la loro ora")
+            prova("viaggia con bambini" in x and "natura e paesaggio" in x and "«Non mangiamo carne»" in x, n + ": le scelte entrano nel testo")
+            prova(("British English" in x) == (lin == "en"), n + ": lingua del documento")
+            prova("google" not in x.lower(), n + ": nessun Google nel testo"); prova(not re.search(r"undefined|NaN|\[object|<span|&amp;", x), n + ": testo pulito")
+            prova(x.count("Fonti: ") >= len([t for t in tappe]) // 3, n + ": le fonti ufficiali ci sono"); prova(len(x) < 90000, f"{n}: lunghezza {len(x)} caratteri")
+            prova(await g.evaluate("(()=>{var d=document.querySelector('#ia'),r=d.getBoundingClientRect();return r.right<=innerWidth+1&&d.firstElementChild.scrollWidth<=d.firstElementChild.clientWidth+1&&[...d.querySelectorAll('button')].every(b=>b.offsetHeight>=43&&b.scrollWidth<=b.clientWidth+1)})()"), n + ": niente fuori dai bordi, tasti da almeno 44")
+            u = await g.evaluate("V.cortoIA()"); gio = await g.evaluate("V.G.length"); prova(u[2] == "" and (gio > 3 or (u[0] and len(u[0]) <= 7000 and u[1])), f"{n}: ChatGPT e Claude col testo già scritto ({len(u[0])})")
+            prova(await g.evaluate("document.querySelectorAll('.ia-scaf .ia-cop').length") == 6 and await g.evaluate("document.querySelectorAll('.ia-d li').length") == 3, n + ": sei copertine e che cosa c'è dentro")
+            await g.click('[data-v="cosa|bimbi"]'); prova("CACCIA AL TESORO" in await g.evaluate("V.promptIA()"), n + ": cambia il tipo di documento"); await g.click("[data-az=chiudiia]"); prova(not err, n + ": nessun errore " + " ".join(err)); await c.close()
+        await b.close()
+asyncio.run(main()); print(f"{sum(esiti)}/{len(esiti)}"); sys.exit(0 if all(esiti) else 1)
