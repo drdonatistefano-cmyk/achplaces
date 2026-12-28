@@ -58,6 +58,7 @@ src: Regione Veneto, Museo della Battaglia^https://venetoaroundme.regione.veneto
 - Oratorio dei Santi Lorenzo e Marco dei Battuti | sacro/Chiese e pievi | short | i | Da verificare | Oratorio quattrocentesco interamente affrescato, sezione monumentale del Museo del Cenedese. | Un oratorio tutto dipinto. | Serravalle, Vittorio Veneto | src=MiC, Museo del Cenedese^https://cultura.gov.it/luogo/museo-del-cenedese^uff ; mic=DBUnico.104458
 - Museo della Battaglia | musei/Storia della città | mid | i | a pagamento | Aperto nel 1938 nella loggia comunale di Ceneda sulla collezione di Luigi Marson: la trincea, l'anno dell'occupazione austriaca dopo Caporetto e la battaglia finale dell'autunno 1918. | La fine della Grande Guerra. | Piazza Giovanni Paolo I, Vittorio Veneto | src=Regione Veneto, Museo della Battaglia^https://venetoaroundme.regione.veneto.it/en/node/94725^uff ; src=Italia.it, Vittorio Veneto^https://www.italia.it/it/veneto/treviso/vittorio-veneto^uff ; mic=DBUnico.101002
 - Ceneda e Cattedrale di Santa Maria Assunta | sacro/Cattedrali e duomi | short | i | free | Nel quartiere di Ceneda, più ampio e arioso, la cattedrale affacciata sulla piazza del Museo della Battaglia. | La città vescovile. | Ceneda, Vittorio Veneto | src=Italia.it, Vittorio Veneto^https://www.italia.it/it/veneto/treviso/vittorio-veneto^uff ; src=Regione Veneto, Museo della Battaglia^https://venetoaroundme.regione.veneto.it/en/node/94725^uff
+- Lago Morto | natura/Laghi e fiumi | long |  | free | Bacino nel cuore della Val Lapisina, alimentato soprattutto da infiltrazioni sotterranee delle sorgenti carsiche del Col Visentin, senza immissari ed emissari visibili. Un percorso segnato parte dalla spiaggia e fa il giro completo con lievi saliscendi, passando per zone picnic e per il borgo di Fadalto Basso. | Il giro a piedi di un lago senza fiumi visibili | Val Lapisina, Vittorio Veneto | src=Veneto Around Me, Lago Morto^https://venetoaroundme.regione.veneto.it/it/luoghi/lago-morto^uff ; ver=2026-12-28
 scarto: DBUnico.100998 Galleria civica d'arte medievale moderna e contemporanea | da rivalutare: fonte ufficiale la nomina soltanto
 scarto: DBUnico.101001 Museo di Scienze Naturali «A. De Nardi» | da rivalutare: fonte ufficiale lo nomina soltanto
 scarto: mercati | nessun mercato storico verificato su fonti ufficiali
@@ -204,4 +205,40 @@ copertura: parziale
 lede: Colline del Prosecco lungo il Piave, terra dei Collalto.
 src: Veneto Around Me, Castello di Collalto^https://venetoaroundme.regione.veneto.it/it/luoghi/castello-di-collalto
 - Castello di Collalto | storia/Castelli e fortezze | short | v | Da verificare | Su un colle che guarda il Piave, con un possente torrione di guardia: la fortezza nacque all'inizio del XII secolo e si fece fama di inespugnabile. Dal Cinquecento cambiò mestiere e diventò luogo religioso. È legato ai Collalto, la famiglia che coltiva queste colline del Prosecco dal 1110. | Il torrione tra le vigne del Prosecco. | Strada di Collalto, Susegana | src=Veneto Around Me, Castello di Collalto^https://venetoaroundme.regione.veneto.it/it/luoghi/castello-di-collalto^uff ; ver=2026-12-27
+copertura: parziale
+
+@ Tarzo | 026084 | TV | https://www.veneto.eu/it/destinazioni/laghi-di-revine-lago | 
+lede: Tarzo è un comune trevigiano ai piedi delle Prealpi che condivide con Revine Lago due laghi di origine glaciale, circondati da canneti, sulle cui sponde si viveva già nel tardo Neolitico.
+src: Veneto.eu, Laghi di Revine^https://www.veneto.eu/it/destinazioni/laghi-di-revine-lago
+- Laghi di Revine | natura/Laghi e fiumi | long |  | free | Due piccoli laghi di origine glaciale ai piedi delle Prealpi, il lago di Lago e quello di Santa Maria, divisi da una fascia paludosa e uniti da un canale. Intorno ci sono canneti, ninfee nella bella stagione, aree per il picnic e il Parco archeologico del Livelet, nato dai ritrovamenti del tardo Neolitico. | Due specchi glaciali gemelli con un villaggio preistorico | Laghi di Revine, tra Revine Lago e Tarzo | src=Veneto.eu, Laghi di Revine^https://www.veneto.eu/it/destinazioni/laghi-di-revine-lago^uff ; src=Italy for Movies, Laghi di Revine^https://italyformovies.it/location/detail/17346/laghi-di-revine^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Quinto di Treviso | 026064 | TV | https://www.veneto.eu/it/itinerari/oasi-di-cervara | 
+lede: Quinto di Treviso è un comune alle porte del capoluogo, nel Parco regionale del fiume Sile, dove le acque di risorgiva alimentano paludi, canneti e un antico mulino.
+src: Veneto.eu, Oasi di Cervara^https://www.veneto.eu/it/itinerari/oasi-di-cervara
+- Oasi di Cervara | natura/Parchi e riserve naturali | mid |  | Da verificare | Riserva di circa 25 ettari nel Parco del Sile, a forma di isola tra il fiume e il Piovega, con polle di risorgiva, palude e canneti. Si gira su un facile sentiero o con le pantane, le barche a fondo piatto. Ci sono un mulino del Trecento restaurato, un capanno per il birdwatching e una voliera con cicogne bianche. | Risorgive del Sile da esplorare anche su barca piatta | Via Cornarotta 50, Quinto di Treviso | src=Veneto.eu, Oasi di Cervara^https://www.veneto.eu/it/itinerari/oasi-di-cervara^uff ; src=Veneto Around Me, Oasi Cervara^https://venetoaroundme.regione.veneto.it/it/luoghi/oasi-cervara^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Vedelago | 026089 | TV | https://venetoaroundme.regione.veneto.it/it/luoghi/sorgenti-del-sile | 
+lede: Vedelago è un comune della pianura trevigiana: nella frazione di Casacorba, tra campi e pioppeti, affiorano le polle da cui nasce il Sile, fiume simbolo della Marca.
+src: Veneto Around Me, Sorgenti del Sile^https://venetoaroundme.regione.veneto.it/it/luoghi/sorgenti-del-sile
+- Sorgenti del Sile | natura/Laghi e fiumi | mid |  | free | Il Sile non scende dai monti: affiora in pianura da tante polle, dette fontanassi, fra campi e pioppeti di Casacorba. Essendo un fiume di risorgiva mantiene il livello quasi costante in estate e in inverno. All'ingresso ci sono un parcheggio e una mappa. Il parco si percorre a piedi o in bicicletta. | Dove un fiume nasce dal terreno in mezzo alla pianura | Via Santa Brigida 64, Casacorba, Vedelago | src=Veneto Around Me, Sorgenti del Sile^https://venetoaroundme.regione.veneto.it/it/luoghi/sorgenti-del-sile^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Sernaglia della Battaglia | 026080 | TV | https://venetoaroundme.regione.veneto.it/it/luoghi/oasi-fontane-bianche | 
+lede: Sernaglia della Battaglia è un comune trevigiano lungo il Piave, dove fra il terrazzo fluviale e l'alveo le risorgive alimentano rivoli, specchi d'acqua e boschi golenali.
+src: Veneto Around Me, Oasi Fontane Bianche^https://venetoaroundme.regione.veneto.it/it/luoghi/oasi-fontane-bianche
+- Oasi delle Fontane Bianche | natura/Parchi e riserve naturali | mid |  | free | Tra il terrazzo fluviale e il letto del Piave, numerose risorgive limpide alimentano rivoli e stagni nel bosco golenale. Un percorso di circa 4 chilometri supera i rami d'acqua su passerelle. In primavera fioriscono le orchidee e si possono vedere aironi, picchi e il martin pescatore. | Acque di risorgiva e passerelle nel bosco del Piave | Via Fontigo 37, Sernaglia della Battaglia | src=Veneto Around Me, Oasi Fontane Bianche^https://venetoaroundme.regione.veneto.it/it/luoghi/oasi-fontane-bianche^uff ; ver=2026-12-28
+copertura: parziale
+
+@ San Zenone degli Ezzelini | 026077 | TV | https://venetoaroundme.regione.veneto.it/it/luoghi/oasi-san-daniele | 
+lede: San Zenone degli Ezzelini è un comune della Pedemontana trevigiana che, con l'impegno degli abitanti, ha salvato una vecchia cava dalla discarica e ne ha fatto un'oasi.
+src: Veneto Around Me, Oasi San Daniele^https://venetoaroundme.regione.veneto.it/it/luoghi/oasi-san-daniele
+- Oasi San Daniele | natura/Parchi e riserve naturali | mid |  | Da verificare | Circa 70 mila metri quadrati recuperati da una vecchia cava di argilla che rischiava di diventare discarica: bosco di pianura, zona umida con passerella, un grande prato e un percorso geologico da fare a piedi nudi su materiali del Grappa, del Piave e del Brenta. La gestisce un'associazione locale. | Il sentiero geologico da percorrere a piedi nudi | Via San Daniele, San Zenone degli Ezzelini | src=Veneto Around Me, Oasi San Daniele^https://venetoaroundme.regione.veneto.it/it/luoghi/oasi-san-daniele^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Refrontolo | 026065 | TV | https://www.italia.it/it/veneto/treviso/molinetto-della-croda | 
+lede: Refrontolo è un comune trevigiano sulla Strada del Prosecco, nella valle del Lierza, noto per un mulino rurale del Seicento costruito direttamente sulla roccia.
+src: Italia.it, Molinetto della Croda^https://www.italia.it/it/veneto/treviso/molinetto-della-croda
+- Molinetto della Croda | locale/Angoli nascosti | short |  | Da verificare | Mulino del Seicento nella valle del Lierza, lungo la Strada del Prosecco, con le fondamenta appoggiate direttamente sulla roccia, la croda in veneto. Lavorò fino al 1953 e subì diverse alluvioni. Dopo il restauro la macina ricostruita al piano terra è tornata a funzionare. | Un mulino fondato sulla roccia nella valle del Lierza | Via Molinetto 40, Refrontolo | src=Italia.it, Molinetto della Croda^https://www.italia.it/it/veneto/treviso/molinetto-della-croda^uff ; ver=2026-12-28
 copertura: parziale

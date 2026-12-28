@@ -36,6 +36,7 @@ src: in-Lombardia, mappa turistica di Mantova^https://WWW.in-lombardia.it/sites/
 - Porta Giulia | storia/Monumenti e memoriali | short | uv | free | Porta cinquecentesca a Cittadella progettata da Giulio Romano. | Una porta firmata Giulio Romano. | Cittadella, Mantova | src=Comune di Mantova (Turismo), guida della città^https://turismo.mantova.it/uploads/file/fbe8739a896d32a4c40fa85ff888aa2f.pdf^uff
 - Rocca di Sparafucile | storia/Castelli e fortezze | short | v | free | Raggiungibile dalla pista ciclabile, offre la vista del profilo della città. | La vista migliore su Mantova. | Mantova | src=Comune di Mantova (Turismo), guida della città^https://turismo.mantova.it/uploads/file/fbe8739a896d32a4c40fa85ff888aa2f.pdf^uff
 - Antica edicola dei giornali | storia/Monumenti e memoriali | short | u | Da verificare | Chiosco ottocentesco in ferro, legno e vetro su base ottagonale, con bifore neogotiche e pinnacolo, voluto nel 1882 da Ulisse Sicola e spostato qui nel 1925 per liberare la vista sulla Basilica di Sant'Andrea; il FAI lo acquistò nel 1992 con una sottoscrizione pubblica. | Un piccolo gioiello di arredo urbano nel centro di Mantova. | Piazza Canossa, Mantova | src=FAI, Antica edicola dei giornali^https://fondoambiente.it/luoghi/antica-edicola-dei-giornali^uff ; off=https://fondoambiente.it/luoghi/antica-edicola-dei-giornali ; fai=https://fondoambiente.it/luoghi/antica-edicola-dei-giornali ; orari=https://fondoambiente.it/luoghi/antica-edicola-dei-giornali/visita
+- Riserva della Vallazza | natura/Laghi e fiumi | mid |  | Da verificare | Vasta zona umida di 521 ettari che continua il Lago Inferiore di Mantova lungo il Mincio, con distese di piante galleggianti, paludi, boschi di salici e siepi. Vi si contano oltre 270 specie vegetali, 62 delle quali rare, e vivono aironi, garzette, martin pescatori e cormorani. La tradizione colloca qui le terre di Virgilio. | Il Mincio di Virgilio fra piante galleggianti e aironi | Fiume Mincio a valle del Lago Inferiore, Mantova | src=Turismo Mantova, Riserva Naturale della Vallazza^https://turismo.mantova.it/risorse-turistiche/1000^uff ; ver=2026-12-28
 scarto: DBUnico.126365 Archivio di Stato di Mantova | archivio, non è un luogo di visita turistica
 copertura: completa
 
@@ -239,3 +240,27 @@ scarto: Palazzo Bonazzi e giardini storici | da rivalutare: la fonte riporta sol
 scarto: Ex stabilimento Mondadori | da rivalutare: citato come sede della prima tipografia di Arnoldo Mondadori, senza indicazioni di visita
 copertura: completa
 minimo: 8 | MiC (2 luoghi: 1 inserito, 1 scartato con motivo), italia.it, turismo.mantova.it, in-lombardia.it eseguite; sito del Comune non leggibile (robots)
+
+@ Acquanegra sul Chiese | 020001 | MN | https://www.comune.calvatone.cr.it/vivere-il-comune/luoghi/oasi-le-bine-riserva-naturale-wwf/ | 
+lede: Acquanegra sul Chiese è un comune mantovano del Parco Oglio Sud, che divide con Calvatone la zona umida delle Bine e conserva nelle Valli di Mosio antiche torbiere.
+src: Comune di Calvatone, Oasi Le Bine^https://www.comune.calvatone.cr.it/vivere-il-comune/luoghi/oasi-le-bine-riserva-naturale-wwf/
+- Riserva Le Bine | natura/Parchi e riserve naturali | mid |  | free | Zona umida del Parco Oglio Sud nata da un'ansa del fiume tagliata alla fine del Settecento, detta anche Oglio morto, che si è trasformata in palude. Circa 20 ettari di ambienti d'acqua sono protetti da altri 80 con boschi di latifoglie e nuovi stagni. L'ingresso è libero, con parcheggio nel piazzale presso il ponte. La palude si vede anche dall'argine. | Un vecchio braccio dell'Oglio diventato palude viva | Ingresso presso il ponte sull'Oglio fra Calvatone e Acquanegra sul Chiese | src=Comune di Calvatone, Oasi Le Bine^https://www.comune.calvatone.cr.it/vivere-il-comune/luoghi/oasi-le-bine-riserva-naturale-wwf/^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Marmirolo | 020033 | MN | https://www.turismo.mantova.it/risorse-turistiche/719 | 
+lede: Marmirolo è un comune mantovano che custodisce il Bosco della Fontana, resto dell'antica foresta di pianura scelto dai Gonzaga per la caccia.
+src: Turismo Mantova, Riserva Naturale Statale Bosco della Fontana^https://www.turismo.mantova.it/risorse-turistiche/719
+- Bosco della Fontana | natura/Parchi e riserve naturali | mid |  | Da verificare | Riserva statale di circa 236 ettari a sei chilometri da Mantova, uno degli ultimi resti della grande foresta di querce e carpini della pianura padana. La tagliano viali diritti del Settecento che si incontrano in radure chiamate piazze. Al centro c'è la palazzina di caccia dei Gonzaga del 1592, con la fontana a quattro lobi da cui viene il nome. | Antica foresta di pianura con il casino di caccia dei Gonzaga | Riserva Bosco della Fontana, Marmirolo | src=Turismo Mantova, Riserva Naturale Statale Bosco della Fontana^https://www.turismo.mantova.it/risorse-turistiche/719^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Borgocarbonara | 020073 | MN | https://turismo.mantova.it/risorse-turistiche/188/riserva-naturale-isola-boscone | 
+lede: Borgocarbonara è un comune mantovano sulle rive del Po: alle spalle dell'abitato di Carbonara si trova l'Isola Boscone, con uno dei boschi spontanei più estesi della provincia.
+src: Turismo Mantova, Riserva Naturale Isola Boscone^https://turismo.mantova.it/risorse-turistiche/188/riserva-naturale-isola-boscone
+- Isola Boscone | natura/Parchi e riserve naturali | mid |  | free | Riserva di 130 ettari sul Po, con il secondo bosco spontaneo più esteso della provincia di Mantova, lanche, pareti di sabbia dove nidificano i gruccioni e sabbioni frequentati dal fraticello. Da tempo si è saldata alla terraferma: un percorso inerbito di circa un'ora la attraversa, con accesso libero a piedi o in bici quando il livello del fiume lo permette. | Bosco spontaneo e pareti di sabbia dei gruccioni sul Po | Riva del Po alle spalle di Carbonara di Po, Borgocarbonara | src=Turismo Mantova, Riserva Naturale Isola Boscone^https://turismo.mantova.it/risorse-turistiche/188/riserva-naturale-isola-boscone^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Marcaria | 020031 | MN | https://www.turismo.mantova.it/risorse-turistiche/186 | 
+lede: Marcaria è un comune mantovano attraversato dal paesaggio dell'Oglio, dove un meandro abbandonato dal fiume conserva canneti e specchi d'acqua nati dalle cave di torba.
+src: Turismo Mantova, Riserva Naturale Torbiere di Marcaria^https://www.turismo.mantova.it/risorse-turistiche/186
+- Torbiere di Marcaria | natura/Parchi e riserve naturali | short |  | Da verificare | Piccola riserva in un vecchio meandro abbandonato dall'Oglio, una conca chiusa da una scarpata alta fino a 4-5 metri. La falda vicinissima alla superficie alimenta canneti e altra vegetazione di palude, mentre i piccoli specchi d'acqua dai contorni regolari sono ciò che resta delle cave da cui un tempo si estraeva la torba come combustibile. | Canneti e laghetti nati dalle antiche cave di torba | Paleomeandro dell'Oglio, Marcaria | src=Turismo Mantova, Riserva Naturale Torbiere di Marcaria^https://www.turismo.mantova.it/risorse-turistiche/186^uff ; ver=2026-12-28
+copertura: parziale

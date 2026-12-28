@@ -335,3 +335,45 @@ scarto: Atelier sul Mare (Castel di Tusa) | da rivalutare: nessuna descrizione n
 scarto: Piramide 38° Parallelo | fuori comune: opera nel territorio di Motta d'Affermo, citata solo come visibile da Castel di Tusa
 copertura: completa
 minimo: 5 | MiC (2 luoghi, tutti inseriti), Visit Sicily (portale regionale), Parco archeologico di Tindari eseguite; italia.it e sito del Comune non raggiungibili (non in allowlist)
+
+@ Motta Camastra | 083058 | ME | https://www.visitsicily.info/le-gole-dellalcantara/ | 
+lede: Motta Camastra divide con Castiglione di Sicilia il tratto più spettacolare delle gole dell'Alcantara, tra colonne di basalto nate da antiche colate.
+src: VisitSicily, Le gole dell'Alcantara^https://www.visitsicily.info/le-gole-dellalcantara/
+- Gole dell'Alcantara | natura/Laghi e fiumi | long |  | Da verificare | Il fiume scorre in un canyon di basalto a colonne formato da antiche colate laviche, e il tratto più spettacolare è in contrada Larderia. In fondo c'è una piccola spiaggia di ciottoli e si può risalire in parte la corrente, in un'acqua molto fredda. Si scende con gli ascensori di una struttura a pagamento. Lì vicino un ingresso comunale permette la vista dall'alto. | Pareti di lava a colonne e un fiume gelido da risalire | Contrada Larderia, Motta Camastra | src=VisitSicily, Le gole dell'Alcantara^https://www.visitsicily.info/le-gole-dellalcantara/^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Letojanni | 083038 | ME | https://www.visitsicily.info/luogo/letojanni/ | 
+lede: Letojanni è una località balneare della costa ionica messinese, a pochi chilometri da Taormina, con il lungomare e le sue spiagge.
+src: VisitSicily, Letojanni^https://www.visitsicily.info/luogo/letojanni/
+- Spiaggia di Letojanni | natura/Mare e spiagge | long |  | free | Spiaggia della località balneare sulla costa ionica a pochi chilometri da Taormina, con un lungomare di ristoranti e locali. Nel 2026 ha la Bandiera Blu e il portale regionale la segnala anche per i bambini. Nell'elenco delle spiagge accessibili figurano passerella, vigilanza e bagno attrezzato, tra lido e spiaggia pubblica. | Bandiera Blu a due passi da Taormina, con passerella | Lungomare, Letojanni | src=VisitSicily, Letojanni^https://www.visitsicily.info/luogo/letojanni/^uff ; src=VisitSicily, Sicilia 2026, le spiagge Bandiera Blu^https://www.visitsicily.info/sicilia-2026-le-spiagge-bandiera-blu/^uff ; src=VisitSicily, Spiagge accessibili 2026^https://www.visitsicily.info/wp-content/uploads/2026/07/Tabella-Spiagge-Accessibili-2026.pdf^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Gioiosa Marea | 083033 | ME | https://www.visitsicily.info/wp-content/uploads/2016/11/SPIAGGE.pdf | 
+lede: Gioiosa Marea, sulla costa tirrenica del Messinese, ha un litorale di falesie segnato dal promontorio di Capo Calavà.
+src: VisitSicily, Le spiagge della Sicilia^https://www.visitsicily.info/wp-content/uploads/2016/11/SPIAGGE.pdf
+- Capo Calavà | natura/Paesaggi e zone d'interesse | mid | v | free | Promontorio che rompe la costa tirrenica con falesie aspre a strapiombo sul mare, nel territorio di Gioiosa Marea. La pubblicazione regionale sulle spiagge segnala qui anche una grotta visitabile con stalattiti. La stessa fonte descrive questo tratto come una costa aspra, fatta di roccia più che di arenili. | Falesie tirreniche e una grotta con stalattiti | Capo Calavà, Gioiosa Marea | src=VisitSicily, Le spiagge della Sicilia^https://www.visitsicily.info/wp-content/uploads/2016/11/SPIAGGE.pdf^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Galati Mamertino | 083030 | ME | https://comune.galatimamertino.me.it/it/page/itinerari-turistici | 
+lede: Galati Mamertino, sui Nebrodi messinesi, conserva un centro storico con la Chiesa Madre e i ruderi di un castello arabo-normanno.
+src: Comune di Galati Mamertino, Itinerari turistici^https://comune.galatimamertino.me.it/it/page/itinerari-turistici
+- Cascata del Catafurco | natura/Laghi e fiumi | long |  | free | Salto d'acqua di circa trenta metri tra rocce calcaree scoscese nel Parco dei Nebrodi: il torrente San Basilio precipita con moto vorticoso, soprattutto in primavera. Alla base l'acqua raccoglie la cosiddetta Marmitta dei Giganti, dove il portale turistico regionale dice che si può fare il bagno. | Trenta metri di salto e una conca naturale alla base | Itinerario da San Giacomo, Galati Mamertino | src=Comune di Galati Mamertino, Itinerari turistici^https://comune.galatimamertino.me.it/it/page/itinerari-turistici^uff ; src=VisitSicily, Il Parco dei Nebrodi^https://www.visitsicily.info/parco-nebrodi/^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Cesarò | 083017 | ME | https://www.visitsicily.info/attrazione/lago-biviere-di-cesaro/ | 
+lede: Cesarò, in provincia di Messina, ha nel suo territorio il Lago Biviere, la principale zona umida d'alta quota della Sicilia, nel Parco dei Nebrodi.
+src: VisitSicily, Lago Biviere di Cesarò^https://www.visitsicily.info/attrazione/lago-biviere-di-cesaro/
+- Lago Biviere di Cesarò | natura/Laghi e fiumi | long | v | free | Lago a circa 1.278 metri, di origine artificiale ma ormai naturalizzato, tra faggete e praterie del Parco dei Nebrodi. D'estate la fioritura di una microalga può tingere l'acqua di rosso. Vi trovano rifugio aironi, germani e folaghe. Nei dintorni crescono un tasso di circa cinquecento anni e sentieri portano al Monte Soro. | Acqua che d'estate può diventare rossa, tra le faggete | Parco dei Nebrodi, Cesarò | src=VisitSicily, Lago Biviere di Cesarò^https://www.visitsicily.info/attrazione/lago-biviere-di-cesaro/^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Casalvecchio Siculo | 083012 | ME | https://comune.casalvecchiosiculo.me.it/vivere-il-comune/luoghi/gole-di-ranciara/ | 
+lede: Casalvecchio Siculo, nel Messinese, condivide con Limina le gole scavate dalla fiumara d'Agrò, dove un tempo lavoravano i mulini e si curava il lino.
+src: Comune di Casalvecchio Siculo, Gole di Ranciara^https://comune.casalvecchiosiculo.me.it/vivere-il-comune/luoghi/gole-di-ranciara/
+- Gole di Ranciara | natura/Laghi e fiumi | mid |  | free | Gole scavate nei secoli dall'acqua della fiumara d'Agrò, al confine tra i territori di Casalvecchio Siculo e Limina, con piccole cascate e rocce modellate che ricordano in scala minore quelle dell'Alcantara. Un tempo qui lavoravano mulini e si trattavano lino e canapa e restano i ruderi di una delle prime centrali elettriche dell'isola. | Piccole cascate tra rocce modellate dall'acqua | Fiumara d'Agrò, al confine tra Casalvecchio Siculo e Limina | src=Comune di Casalvecchio Siculo, Gole di Ranciara^https://comune.casalvecchiosiculo.me.it/vivere-il-comune/luoghi/gole-di-ranciara/^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Santa Marina Salina | 083087 | ME | https://www.visitsicily.info/salina/ | 
+lede: Santa Marina Salina è uno dei tre comuni dell'isola di Salina, nelle Eolie, e comprende il borgo di pescatori di Lingua.
+src: VisitSicily, Salina^https://www.visitsicily.info/salina/
+- Laghetto di Lingua | locale/Angoli nascosti | short |  | free | A sud di Santa Marina, il piccolo paese di pescatori di Lingua ha una piazza che si affaccia su un laghetto. È un angolo tranquillo dove fermarsi dopo il giro dell'isola e assaggiare il pane cunzato con capperi e cucunci o una granita di gelsi, mandorle o fichi. | Il borgo dei pescatori raccolto intorno a un laghetto | Lingua, Santa Marina Salina | src=VisitSicily, Salina^https://www.visitsicily.info/salina/^uff ; ver=2026-12-28
+copertura: parziale
