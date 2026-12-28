@@ -1,11 +1,11 @@
 name: Castelli, palazzi e attrazioni (quarto giro)
-on: { push: { branches: [claude/places-quinto] } }
+on: { push: { branches: [claude/places-sonda] } }
 permissions: { contents: write }
 jobs:
   g:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    strategy: { fail-fast: false, matrix: { c: [siti, esplora] } }
+    strategy: { fail-fast: false, matrix: { c: [esplora] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -14,4 +14,4 @@ jobs:
       - if: always()
         run: |
           cd out; ls -la; for f in *.json; do [ $(stat -c%s $f) -gt 90000000 ] && xz $f; done; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "quarto ${{ matrix.c }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-quinto-${{ matrix.c }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-sonda-${{ matrix.c }}
