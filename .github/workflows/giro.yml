@@ -1,11 +1,13 @@
-name: Foto grandi per il PDF d'esempio
+name: Viste rifatte
 on: { push: { branches: [claude/places-pdf] } }
 permissions: { contents: write }
 jobs:
   g:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - run: mkdir -p out; pip -q install requests pillow; python acque/actions_aeree.py acque/coda-aeree.json out --parte 0/1
       - run: |
-          for i in $(seq 8); do curl -s -o /tmp/a -w "ESITO %{http_code} %{size_download}\n" https://servizi.achplaces.com/anteprima/places/claude/places-viaggio-prompt/viaggio/ia.js; curl -s https://servizi.achplaces.com/anteprima/places/claude/places-viaggio-prompt/viaggio/index.html | grep -o 'ia.js?v=[a-z0-9]*' && break; sleep 40; done
+          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "viste rifatte"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-pdf-alto
