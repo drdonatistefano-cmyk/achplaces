@@ -4,16 +4,13 @@ permissions: { contents: write }
 jobs:
   g:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { c: [osm, wd] } }
+    timeout-minutes: 350
+    strategy: { fail-fast: false, matrix: { c: [foto0, foto1, foto2, foto3, foto4, foto5, foto6, foto7, siti] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p out; pip -q install requests osmium
-          case ${{ matrix.c }} in
-            wd) python acque/wd4.py;;
-            osm) sudo apt-get -qq update; sudo apt-get -qq install -y osmium-tool; curl -sSL -o italy.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf; osmium tags-filter italy.pbf nwr/historic nwr/tourism=attraction,museum,viewpoint,gallery,zoo,aquarium nwr/man_made=tower,lighthouse,watermill,windmill nwr/amenity=theatre,monastery,fountain nwr/building=castle,palace,cathedral,tower,church,chapel,monastery nwr/waterway=waterfall nwr/natural=cave_entrance,arch nwr/place=square nwr/leisure=garden -o f.pbf; python acque/osm4.py;;
-          esac
+          mkdir -p out; pip -q install requests pillow trafilatura; c=${{ matrix.c }}
+          case $c in siti) python acque/siti4.py;; *) python acque/foto4.py ${c#foto}/8;; esac
       - if: always()
         run: |
           cd out; ls -la; for f in *.json; do [ $(stat -c%s $f) -gt 90000000 ] && xz $f; done; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "quarto ${{ matrix.c }}"
