@@ -1,0 +1,21 @@
+name: Foto, viste dall'alto e fonti delle schede nuove
+on: { push: { branches: [claude/places-acque-giro2] } }
+permissions: { contents: write }
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        c:
+          - { n: foto0, r: "python acque/foto.py 0/2" }
+          - { n: foto1, r: "python acque/foto.py 1/2" }
+          - { n: alto, r: "python acque/actions_aeree.py acque/coda-aeree.json out" }
+          - { n: link, r: "python acque/link.py" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p out; pip -q install requests pillow; ${{ matrix.c.r }}
+      - run: |
+          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Giro 2 ${{ matrix.c.n }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-acque-g-${{ matrix.c.n }}
