@@ -201,7 +201,8 @@ for g in G:
     k = (g[0], g[1]); q = {"zona": 2, "regione": 1, "comune": 1}.get(g[1], 0)
     if g[7] < 0 and u[k] < q: u[k] += 1; PRIMI.append(g[:5] + [[[L[li][0], FA[li][1].get(g[0]) or FA[li][0]] for li in g[5]]] + g[6:])
     else: resto.append(g)
-IMPRONTA = hashlib.md5(json.dumps([[f[0] for f in FF[p]] for p in sorted(FF)]).encode()).hexdigest()[:10]
+# l'impronta comprende anche voci e zone (28/12/2026): giri e fatti le citano per numero, e con un indice vecchio in memoria indicavano un tema sbagliato
+IMPRONTA = hashlib.md5(json.dumps([[[f[0] for f in FF[p]] for p in sorted(FF)], [v[1] for v in V], [z["nome"] for z in zone], [c[2] for c in com["comuni"]]]).encode()).hexdigest()[:10]
 out = {"v": IMPRONTA, "agg": com["agg"], "px": [rx, pr[1], pr[0] == "mercatore"], "macro": MACRO, "voci": [[v[0], v[1], v[2], conta[v[1]], INGLESE[v[1]]] for v in V],
        "regioni": [[n, r["d"]] for n, r in zip(regs, geo["reg"])], "zone": [z["nome"] for z in zone], "comuni": C, "luoghi": L, "giri": PRIMI}
 for p, l in FF.items(): json.dump({"v": IMPRONTA, "l": l}, open(os.path.join(FUORI, "fatti", p + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

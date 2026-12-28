@@ -23,6 +23,8 @@ def dati():
     for f in glob.glob(os.path.join(D, "fatti", "*.json")):
         x = json.load(open(f)); n += len(x["l"]); b += x["v"] != I["v"]
     prova("i fatti hanno l'impronta dell'indice", not b, str(b)); prova("un fatto per ogni luogo", n == len(I["luoghi"]), f"{n} {len(I['luoghi'])}")
+    g = json.load(open(os.path.join(D, "giri.json"))); prova("i giri hanno l'impronta dell'indice e citano voci e zone che esistono", g["v"] == I["v"] and all(x[0] < len(I["voci"]) and x[7] < len(I["voci"]) and x[2] < len({"zona": I["zone"], "regione": I["regioni"]}.get(x[1], I["comuni"])) for x in g["g"]))
+    t = open(os.path.join(RAD, "sorgenti", "viaggio", "temi.py"), encoding="utf-8").read(); prova("l'impronta cambia se cambiano voci o zone", bool(re.search(r"IMPRONTA = .*for v in V\].*for z in zone\]", t)))
     js = "".join(open(os.path.join(D, f), encoding="utf-8").read() for f in ("cuore.js", "imposta.js")); fr = open(os.path.join(D, "frasi.js"), encoding="utf-8").read()
     ch = set(re.findall(r'"((?:[^"\\]|\\.)*)":"', fr)); us = set()
     for m in re.finditer(r"\bt\(", js):          # tutte le frasi fra virgolette dentro t(…), anche quelle scelte con ? e :
