@@ -1,13 +1,20 @@
-name: Guarda l'anteprima
-on: { push: { branches: [claude/places-pdf] } }
+name: Castelli, palazzi e attrazioni (quarto giro)
+on: { push: { branches: [claude/places-quarto] } }
 permissions: { contents: write }
 jobs:
   g:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { c: [osm, wd] } }
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p out; pip -q install playwright; python -m playwright install --with-deps webkit >/dev/null 2>&1; python acque/vedi.py 2>&1 | tee out/esito.txt
       - run: |
-          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "vista"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-pdf-vista
+          mkdir -p out; pip -q install requests osmium
+          case ${{ matrix.c }} in
+            wd) python acque/wd4.py;;
+            osm) sudo apt-get -qq update; sudo apt-get -qq install -y osmium-tool; curl -sSL -o italy.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf; osmium tags-filter italy.pbf nwr/historic nwr/tourism=attraction,museum,viewpoint,gallery,zoo,aquarium nwr/man_made=tower,lighthouse,watermill,windmill nwr/amenity=theatre,monastery,fountain nwr/building=castle,palace,cathedral,tower,church,chapel,monastery nwr/waterway=waterfall nwr/natural=cave_entrance,arch nwr/place=square nwr/leisure=garden -o f.pbf; python acque/osm4.py;;
+          esac
+      - if: always()
+        run: |
+          cd out; ls -la; for f in *.json; do [ $(stat -c%s $f) -gt 90000000 ] && xz $f; done; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "quarto ${{ matrix.c }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-quarto-${{ matrix.c }}
