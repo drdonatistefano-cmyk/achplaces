@@ -1,5 +1,13 @@
 /* Organizza il viaggio: le frasi in inglese (25/12/2026), scritte a mano. La chiave è la frase italiana della pagina */
 var INGLESE={
+"Richiesta copiata.": "Request copied.",
+"In Gemini, prima di inviare": "In Gemini, before sending",
+"Tocca il +": "Tap +",
+"Scegli Canvas": "Choose Canvas",
+"Incolla e invia": "Paste and send",
+"Senza Canvas, Gemini scrive codice invece della guida.": "Without Canvas, Gemini writes code instead of the guide.",
+"Apri Gemini": "Open Gemini",
+"Scegline un'altra": "Choose another one",
 "Il viaggio a tavola": "The trip at the table",
 "Un regalo": "A gift",
 "Dentro trovi": "What's inside",
