@@ -7,7 +7,5 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p out; pip -q install requests; python acque/pdf_foto.py
       - run: |
-          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "foto pdf"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-pdf-foto
+          for i in $(seq 8); do curl -s -o /tmp/a -w "ESITO %{http_code} %{size_download}\n" https://servizi.achplaces.com/anteprima/places/claude/places-viaggio-prompt/viaggio/ia.js; curl -s https://servizi.achplaces.com/anteprima/places/claude/places-viaggio-prompt/viaggio/index.html | grep -o 'ia.js?v=[a-z0-9]*' && break; sleep 40; done
