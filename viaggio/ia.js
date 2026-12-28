@@ -112,5 +112,7 @@ V.cortoIA=function(){return AI.map(gia)};
 V.az.iacopia=function(){copia().then(function(){detto(t("Testo copiato: incollalo nell'intelligenza artificiale che preferisci."))},function(){detto(t("Non riesco a copiare da solo: apri il testo qui sopra, selezionalo e copialo."))})};
 V.az.iadai=function(){subito();if(navigator.share)navigator.share({text:TXT}).catch(function(){});else V.az.iacopia()};
 V.az.iafile=function(){testo();var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([TXT],{type:"text/plain;charset=utf-8"}));a.download="Ach-Guide-"+V.O.nome.replace(/[^A-Za-zÀ-ú0-9]+/g,"-")+".txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);detto(t("File scaricato: allegalo alla chat e scrivi «segui le istruzioni del file»."))};
+/* ?scheda=ia: il link che apre il viaggio con questa scheda già davanti */
+if(/[?&]scheda=ia\b/.test(location.search))(function aspetta(n){if(V.G&&V.G.length&&V.O&&V.D)V.az.ia();else if(n<100)setTimeout(aspetta,200,n+1)})(0);
 V.promptIA=function(){return schede().then(prompt)};
 })();
