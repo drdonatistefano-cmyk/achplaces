@@ -960,6 +960,11 @@ button.dove,button.flink{padding-block:4px!important;margin-block:-4px!important
 #sezioni button .bub .isv{width:20px!important;height:20px!important}
 #sezioni button.on .bub{transform:none!important;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--cc)!important}
 @media (min-width:1000px){#sezioni button .bub{width:52px!important;height:52px!important}#sezioni button .bub .isv{width:23px!important;height:23px!important}}
+/* le categorie stanno tutte nella larghezza che c'è, dal tablet al PC (Stefano 28/12/2026 21:27: «tutto tagliato sulla destra»): si misura la fila, non lo schermo */
+#sezioni{container:categorie/inline-size}
+html[lang="en"] #sezioni .bl{-webkit-line-clamp:3!important}
+@container categorie (min-width:700px){#sezioni button{flex:1 1 0!important;width:auto!important;max-width:96px}#sezioni button+button{margin-left:0}#sezioni .bl{font-size:clamp(10px,1.32cqw,13.5px)!important}#sezioni .ricsep{margin-left:2px!important;margin-right:2px!important}}
+@media (min-width:700px){#sezioni{gap:clamp(0px,.5vw,10px)!important}}
 </style>
 <script>/* finestra più larga dello schermo (Stefano 28/12/2026: sul Mac ingrandisce lo schermo, la finestra dell'app resta com'era e il lato destro, coi suoi bottoni, finisce fuori): la pagina si stringe alla parte che si vede */
 (function(){var R=document.documentElement,p=0,app=function(){return navigator.standalone===true||matchMedia("(display-mode:standalone),(display-mode:minimal-ui)").matches};
