@@ -1,0 +1,52 @@
+name: Letture col browser dei siti turistici ufficiali
+on: { push: { branches: [claude/places-acque-vivo] } }
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        s:
+          - { n: puglia, u: "https://www.viaggiareinpuglia.it/it/mare https://www.viaggiareinpuglia.it/" }
+          - { n: calabria, u: "https://calabriastraordinaria.it/mare https://calabriastraordinaria.it/" }
+          - { n: monopoli, u: "https://turismo.comune.monopoli.ba.it/" }
+          - { n: basilicata, u: "https://www.basilicataturistica.it/" }
+          - { n: abruzzo, u: "https://turismo.abruzzo.it/" }
+          - { n: abruzzo2, u: "https://www.abruzzoturismo.it/it" }
+          - { n: campania, u: "https://www.incampania.com/" }
+          - { n: maddalena, u: "https://www.lamaddalenapark.it/" }
+          - { n: vieste, u: "https://www.visitvieste.it/" }
+          - { n: fvg, u: "https://www.turismofvg.it/it/mare https://www.turismofvg.it/" }
+          - { n: marche, u: "https://www.letsmarche.it/" }
+          - { n: liguria, u: "https://www.lamialiguria.it/spiagge/ https://www.lamialiguria.it/" }
+          - { n: garda, u: "https://www.lagodigardaveneto.com/it/territorio/spiagge https://www.lagodigardaveneto.com/" }
+          - { n: verbania, u: "https://www.viviverbania.it/" }
+          - { n: umbria, u: "https://www.umbriatourism.it/it/trasimeno https://www.umbriatourism.it/" }
+          - { n: italia, u: "https://www.italia.it/it/mare https://www.italia.it/it" }
+          - { n: sicilia, u: "https://www.visitsicily.info/mare/ https://www.visitsicily.info/" }
+          - { n: westsicily, u: "https://www.westofsicily.com/it/mare-natura" }
+          - { n: laghi, u: "https://www.distrettolaghi.it/it/spiagge https://www.distrettolaghi.it/it" }
+          - { n: orta, u: "https://www.lagodorta.piemonte.it/" }
+          - { n: elba, u: "https://www.visitelba.info/spiagge/ https://www.visitelba.info/" }
+          - { n: lario, u: "https://www.northlakecomo.net/" }
+          - { n: cilento, u: "https://www.cilentoediano.it/" }
+          - { n: carloforte, u: "https://www.carloforteturismo.it/" }
+          - { n: ponza, u: "https://www.comune.ponza.lt.it/" }
+          - { n: lampedusa, u: "https://www.areamarinaprotettaisolepelagie.it/" }
+          - { n: sciacca, u: "https://www.comune.sciacca.ag.it/" }
+          - { n: ricadi, u: "https://comune.ricadi.vv.it/" }
+          - { n: sapri, u: "https://www.comune.sapri.sa.it/" }
+          - { n: avola, u: "https://www.comune.avola.sr.it/" }
+          - { n: ragusa, u: "https://www.comune.scicli.rg.it/" }
+          - { n: ostuni, u: "https://www.comune.ostuni.br.it/" }
+          - { n: pisciotta, u: "https://comune.pisciotta.sa.it/" }
+          - { n: piemonte, u: "https://www.visitpiemonte.com/it" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir out; pip -q install requests lxml playwright; python -m playwright install --with-deps chromium >/dev/null 2>&1; python acque/vivo.py ${{ matrix.s.u }}
+      - run: |
+          cd out; [ -n "$(ls)" ] || exit 0; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Letture ${{ matrix.s.n }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-acque-v-${{ matrix.s.n }}
