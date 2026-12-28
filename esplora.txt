@@ -1,0 +1,211 @@
+
+## 200 https://www.dati.lombardia.it/api/catalog/v1?q=architetture+beni+culturali&domains=www.dati.lombardia.it&limit=8 application/json;charset=utf-8 30969
+{
+  "results" :
+    [
+      {
+        "resource" :
+          {
+            "name" : "Beni culturali siti nel Comune di Milano",
+            "id" : "c23i-gtvh",
+            "resource_name" : null,
+            "parent_fxf" : [ "4mr7-hfsh" ],
+            "description" : "Bella Lombardia (http://www.bellalombardia.regione.lombardia.it/) è una applicazione che consente di visitare e conoscere le eccellenze del patrimonio culturale lombardo: musei, collezioni e singole opere d’arte, dimore storiche, castelli, chiese ed altri edifici di culto, borghi, piazze e settori urbani di particolare rilievo. Il dataset rappresenta la banca dati di riferimento dell’applicativo sopra indicato.Il dataset deriva da una selezione di campi estratti da schede catalografiche dedicate alle diverse tipologie di beni culturali, nel sistema SIRBeC- Sistema Informativo Regionale Beni Culturali. Il catalogo dei beni culturali regionali è pubblicato in http://www.lombardiabeniculturali.it",
+            "attribution" : "Regione Lombardia",
+            "attribution_link" : "http://www.bellalombardia.regione.lombardia.it/",
+            "contact_email" : null,
+            "type" : "filter",
+            "updatedAt" : "2025-01-27T23:14:58.000Z",
+            "createdAt" : "2018-04-04T08:24:25.000Z",
+            "metadata_updated_at" : "2025-01-27T23:14:58.000Z",
+            "data_updated_at" : "2022-12-23T14:29:32.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 22,
+                "page_views_last_month" : 61,
+                "page_views_total" : 3950,
+                "page_views_last_week_log" : 4.523561956057013,
+                "page_views_last_month_log" : 5.954196310386876,
+                "page_views_total_log" : 11.948002130977672
+              },
+            "columns_name" :
+              [
+                "CARDMUSEI",
+                "IDBENE_COLLEZIONE",
+                "WGS84_Y",
+                "EPOCA",
+                "MATERIA",
+                "COMPILATORE",
+                "SEARCHFIELD",
+                "IDBENE_EDIFICIO",
+                "LOCALITA",
+                "INDIRIZZO",
+                "CAP",
+                "WEBSITE",
+                "ORARIOAPERTURA",
+                "DEFINIZIONE",
+                "CODICECOMUNE",
+                "MISURE",
+                "TIPOLOGIA",
+                "USO",
+                "IDBENE",
+                "AUTORE",
+                "CATEGORIA",
+                "DENOMINAZIONE",
+                "PROVINCIA",
+
+## 200 https://dati.cultura.gov.it/sparql?query=PREFIX+arco%3A+%3Chttps%3A%2F%2Fw3id.org%2Farco%2Fontology%2Farco%2F%3E+PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E+SELECT+%3Fp+%2 application/sparql-results+json 22600
+
+{ "head": { "link": [], "vars": ["p", "x", "n"] },
+  "results": { "distinct": false, "ordered": true, "bindings": [
+    { "p": { "type": "uri", "value": "https://w3id.org/arco/ontology/context-description/hasDocumentation" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/resource/PhotographicDocumentation/0500140094-photographic-documentation-1" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "822" }},
+    { "p": { "type": "uri", "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/ontology/arco/ArchitecturalOrLandscapeHeritage" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "800" }},
+    { "p": { "type": "uri", "value": "https://w3id.org/arco/ontology/construction-description/hasConstructionElement" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/resource/Facade/0500353124-1" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "622" }},
+    { "p": { "type": "uri", "value": "https://w3id.org/arco/ontology/immovable-property/hasConstructionElement" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/resource/Roof/0500353124-a7898c03809b36e33146932df2757880" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "599" }},
+    { "p": { "type": "uri", "value": "https://w3id.org/arco/ontology/core/hasPart" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/resource/CulturalPropertyPart/0500140094-part-parco" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "477" }},
+    { "p": { "type": "uri", "value": "http://www.w3.org/2000/01/rdf-schema#label" }	, "x": { "type": "literal", "xml:lang": "en", "value": "Chiesa dei SS. Vito, Modesto e Crescenzia martiri (Parrocchiale antica) (CHIESA) - ANDALO (TN) " }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "400" }},
+    { "p": { "type": "uri", "value": "https://w3id.org/arco/ontology/core/hasAgentRole" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/resource/Trento/AgentRole/SBC002_1440_S222-cataloguing-agency" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "400" }},
+    { "p": { "type": "uri", "value": "http://purl.org/dc/elements/1.1/subject" }	, "x": { "type": "uri", "value": "http://culturaitalia.it/
+
+## 200 https://dati.cultura.gov.it/sparql?query=PREFIX+arco%3A+%3Chttps%3A%2F%2Fw3id.org%2Farco%2Fontology%2Farco%2F%3E+SELECT+%28COUNT%28%2A%29+as+%3Fn%29+WHERE+%7B%3Fs+a+arco%3AArchitecturalOrLandscapeHeri application/sparql-results+json 221
+
+{ "head": { "link": [], "vars": ["n"] },
+  "results": { "distinct": false, "ordered": true, "bindings": [
+    { "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "104759" }} ] } }
+
+## 200 https://dati.beniculturali.it/sparql?query=PREFIX+arco%3A+%3Chttps%3A%2F%2Fw3id.org%2Farco%2Fontology%2Farco%2F%3E+PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E+SELECT+%3Fp+ application/sparql-results+json 22600
+
+{ "head": { "link": [], "vars": ["p", "x", "n"] },
+  "results": { "distinct": false, "ordered": true, "bindings": [
+    { "p": { "type": "uri", "value": "https://w3id.org/arco/ontology/context-description/hasDocumentation" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/resource/PhotographicDocumentation/0500140094-photographic-documentation-1" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "822" }},
+    { "p": { "type": "uri", "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/ontology/arco/ArchitecturalOrLandscapeHeritage" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "800" }},
+    { "p": { "type": "uri", "value": "https://w3id.org/arco/ontology/construction-description/hasConstructionElement" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/resource/Facade/0500353124-1" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "622" }},
+    { "p": { "type": "uri", "value": "https://w3id.org/arco/ontology/immovable-property/hasConstructionElement" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/resource/Roof/0500353124-a7898c03809b36e33146932df2757880" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "599" }},
+    { "p": { "type": "uri", "value": "https://w3id.org/arco/ontology/core/hasPart" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/resource/CulturalPropertyPart/0500140094-part-parco" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "477" }},
+    { "p": { "type": "uri", "value": "http://www.w3.org/2000/01/rdf-schema#label" }	, "x": { "type": "literal", "xml:lang": "en", "value": "Chiesa dei SS. Vito, Modesto e Crescenzia martiri (Parrocchiale antica) (CHIESA) - ANDALO (TN) " }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "400" }},
+    { "p": { "type": "uri", "value": "https://w3id.org/arco/ontology/core/hasAgentRole" }	, "x": { "type": "uri", "value": "https://w3id.org/arco/resource/Trento/AgentRole/SBC002_1440_S222-cataloguing-agency" }	, "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "400" }},
+    { "p": { "type": "uri", "value": "http://purl.org/dc/elements/1.1/subject" }	, "x": { "type": "uri", "value": "http://culturaitalia.it/
+
+## 200 https://dati.beniculturali.it/sparql?query=PREFIX+arco%3A+%3Chttps%3A%2F%2Fw3id.org%2Farco%2Fontology%2Farco%2F%3E+SELECT+%28COUNT%28%2A%29+as+%3Fn%29+WHERE+%7B%3Fs+a+arco%3AArchitecturalOrLandscapeHe application/sparql-results+json 221
+
+{ "head": { "link": [], "vars": ["n"] },
+  "results": { "distinct": false, "ordered": true, "bindings": [
+    { "n": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "104759" }} ] } }
+
+## 200 https://www.lombardiabeniculturali.it/architetture/ text/html; charset=UTF-8 31094
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Architetture  &ndash; Lombardia Beni Culturali</title>
+    <meta name="description" content="Catalogo delle Architetture lombarde: complessi monumentali, edifici pubblici e di culto, edilizia rurale di interesse storico, dimore gentilizie, architetture fortificate, residenze private, fabbricati di archeologia industriale.">
+        <meta name="author" content="Codex, Pavia (IT) - https://www.codexcoop.it">
+    <meta name="copyright" content="Copyright (c) 2002-2026 Lombardia Beni Culturali">
+              <meta name="google-site-verification" content="BG6UcqgMG_cH8Uuovxv5OF8IXnf6vKdgKURqSxfv9HA">
+        <link rel="shortcut icon" type="image/ico" href="/favicon.ico">
+        <!-- css -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium+Web">
+    <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/master-v2019.css">
+    <link rel="stylesheet" type="text/css" href="/css/cookie.css">
+    <link rel='stylesheet' type='text/css' href='/css/magnific-popup.css'>
+    
+                    <!-- javascripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/common.js"></script>
+    <script src='/js/magnific-popup.js'></script>
+    <script src='/js/magnific-popup-start.js'></script>
+          </head>
+
+  
+  <body>
+  <div id="wrap">
+
+        <div id="top-bar">
+      <div class="container">
+        <a id="logo-rl-bianco" class="d-md-none" href="https://www.regione.lombardia.it" target="_blank">
+          <img src="/img/logo-rl-bianco.png" style="height: 40px; border: 0;" alt="Regione Lombardia">
+        </a>
+      </div>
+    </div>
+
+    <div id="logo-bar">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-8">
+            <a id="logo-rl" class="d-none d-md-inline-block" href="https://www.regione.lombardia.it" target="_blank">
+              <img src="/img/logo-regione-lombardia.png" style="width: 182px; height: 54px; border: 0;" alt="Regione Lombardia">
+            </a>
+            <a id="logo-lbc" href="/" title="Homepa
+
+## 404 https://www.lombardiabeniculturali.it/architetture/province/ text/html; charset=UTF-8 10161
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Errore 404: pagina non trovata &ndash; Lombardia Beni Culturali</title>
+    <meta name="description" content="Errore 404: pagina non trovata.">
+        <meta name="author" content="Codex, Pavia (IT) - https://www.codexcoop.it">
+    <meta name="copyright" content="Copyright (c) 2002-2026 Lombardia Beni Culturali">
+              <meta name="google-site-verification" content="BG6UcqgMG_cH8Uuovxv5OF8IXnf6vKdgKURqSxfv9HA">
+        <link rel="shortcut icon" type="image/ico" href="/favicon.ico">
+        <!-- css -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium+Web">
+    <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/master-v2019.css">
+    <link rel="stylesheet" type="text/css" href="/css/cookie.css">
+    <link rel='stylesheet' type='text/css' href='/css/magnific-popup.css'>
+    
+                    <!-- javascripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/common.js"></script>
+    <script src='/js/magnific-popup.js'></script>
+    <script src='/js/magnific-popup-start.js'></script>
+          </head>
+
+  
+  <body>
+  <div id="wrap">
+
+        <div id="top-bar">
+      <div class="container">
+        <a id="logo-rl-bianco" class="d-md-none" href="https://www.regione.lombardia.it" target="_blank">
+          <img src="/img/logo-rl-bianco.png" style="height: 40px; border: 0;" alt="Regione Lombardia">
+        </a>
+      </div>
+    </div>
+
+    <div id="logo-bar">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-8">
+            <a id="logo-rl" class="d-none d-md-inline-block" href="https://www.regione.lombardia.it" target="_blank">
+              <img src="/img/logo-regione-lombardia.png" style="width: 182px; height: 54px; border: 0;" alt="Regione Lombardia">
+            </a>
+            <a id="logo-lbc" href="/" title="Homepage">LombardiaBeniCulturali</a>
+          </div>
+          <div id="logo-bar-right" class="col-xs-4">
+            <button type="button" class="toggler toggler-search d-inline-block d-
+
+## KO https://ipac.regione.fvg.it/ HTTPSConnectionPool(host='ipac.regione.fvg.it', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='ipac.regione.fvg.it', port=443): Failed to resolve 'ipac.regione.fvg.it' ([Errno -5] No address associated with hostname)"))
+
+## KO https://irvv.regione.veneto.it/ HTTPSConnectionPool(host='irvv.regione.veneto.it', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='irvv.regione.veneto.it', port=443) at 0x7fe18ce4ae90>, 'Connection to irvv.regione.veneto.it timed out. (connect timeout=90)'))
+
+## 404 https://www.dati.lombardia.it/resource/kf9b-rj2t.json?%24limit=2 application/json; charset=utf-8 119
+{
+  "code" : "dataset.missing",
+  "error" : true,
+  "message" : "Not found",
+  "data" : {
+    "id" : "kf9b-rj2t"
+  }
+}
+
