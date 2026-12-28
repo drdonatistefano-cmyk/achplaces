@@ -1,0 +1,12 @@
+name: Prova di pochi indirizzi
+on: { push: { branches: [claude/places-acque-link] } }
+permissions: { contents: write }
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p out; pip -q install requests; python acque/link.py; curl -skL -A "Mozilla/5.0 AchPlaces" https://www.veneziaunica.it/it/node/250 -o out/v.html || true; curl -skL -A "Mozilla/5.0 AchPlaces" "https://www.basilicataturistica.it/scopri-la-basilicata/sport-e-outdoor-in-basilicata/avventura/gole-del-platano-balvano/" -o out/b.html || true
+      - run: |
+          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Esiti"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-acque-esiti
