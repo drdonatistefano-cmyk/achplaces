@@ -113,7 +113,8 @@ def tabella_qc(Q):
 
 def frow(v, reg, tipo_nel_gruppo=False):
     cs = ""
-    if v.get("c"):
+    # 28/12/2026 (3.037 enti): «Comune di Offanengo · Comune: Offanengo» diceva due volte la stessa cosa
+    if v.get("c") and not (v.get("nc", 0) <= 1 and v["n"].endswith(" " + v["c"][0]) and v["n"].startswith(("Comune di ", "Comune d", "Città di "))):
         altri = f" e altri {v['nc'] - len(v['c'])}" if v.get("nc", 0) > len(v["c"]) else ""
         cs = f'<span class="fc">{"Comuni: " if v.get("nc", 0) > 1 else "Comune: "}{e(", ".join(v["c"]))}{altri}</span>'
     n = (f"{v['l']} luoghi" if v.get("l") else "scheda del comune") if reg else f"{nf(v['nc'])} comuni · {v['nr']} regioni"

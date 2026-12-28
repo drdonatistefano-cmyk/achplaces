@@ -391,7 +391,8 @@ for _c in comuni:
         if len(cs) < 5: continue
         # un museo o una salita dentro un luogo all'aperto non è «probabilmente gratis» (27/12/2026: il Torrazzo di Cremona, che si paga)
         if sum(1 for v in cs if v == 0) / len(cs) >= 0.75:
-            if not re.search(r"\bmuse[oi]\b", _p["name"], re.I): _p["ps"] = 0; _nst[0] += 1
+            # 28/12/2026: castelli, palazzi, ville, torri e teatri sono spesso privati o a pagamento: «vedi sito», mai «probabilmente gratis»
+            if not re.search(r"\bmuse[oi]\b", _p["name"], re.I) and _p["sub"] not in ("Castelli e fortezze", "Palazzi e ville", "Torri", "Teatri storici"): _p["ps"] = 0; _nst[0] += 1
         else:
             pag = [v for v in cs if v > 0]
             if pag: _p["ps"] = int(round(_st.median(pag))); _nst[1] += 1

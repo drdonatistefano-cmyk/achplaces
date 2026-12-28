@@ -261,6 +261,81 @@ NUOVI = [
       "Nata su un rialzo dove nel Medioevo si scaricavano detriti, fu aperta al pubblico nel Seicento e ridisegnata ai primi dell'Ottocento alla francese, per volere di Napoleone. Tra i suoi 6 ettari si trovano platani monumentali, la vasca con sculture di Diego Sarti e la grande scalinata del 1896.",
       "Il giardino pubblico più antico della città, sopra un colle di macerie", "Piazza VIII Agosto, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-della-montagnola',
       [["Bologna Welcome, Parco della Montagnola", "https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-della-montagnola", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("chiesa-di-san-procolo-a-bologna", "Chiesa di San Procolo a Bologna", 'sacro', 'Chiese e pievi', (44.48942, 11.34126),
+      "Chiesa antica a tre navate, più volte rifatta, con interventi cinquecenteschi del Terribilia e di Domenico Tibaldi. Dietro l'altare, oltre al coro, c'è l'arca con il corpo di San Procolo, fra i primi martiri cristiani di Bologna. Vi sono opere di Lippo di Dalmasio e Bartolomeo Cesi, e l'altare maggiore di Alfonso Torreggiani.",
+      "L'arca di uno dei primi martiri bolognesi, nella chiesa che accolse gli studenti di diritto", "Chiesa di San Procolo, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/edifici-religiosi/chiesa-di-san-procolo',
+      [["bolognawelcome.com, Chiesa di San Procolo", "https://www.bolognawelcome.com/it/luoghi/edifici-religiosi/chiesa-di-san-procolo", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("palazzo-grassi-a-bologna", "Palazzo Grassi a Bologna", 'storia', 'Palazzi e ville', (44.49741, 11.34535),
+      "Una delle poche case rimaste della Bologna medievale: il portico poggia su travi di legno a stampella, il portale ha un arco acuto e le monofore sono ornate di cotto. Nel cortile del Quattrocento si vedono una Madonna in terracotta e intagli che si ritengono opera di Properzia de' Rossi, scultrice.",
+      "Un portico di legno sopravvissuto dalla città del Medioevo", "Via Marsala 12, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-grassi',
+      [["bolognawelcome.com, Palazzo Grassi", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-grassi", "uff"]], indoor=False, view=False, status='warn', statusNote="Oggi è sede del Circolo Ufficiali: l'interno si visita solo in occasione di eventi speciali.", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("palazzo-hercolani", "Palazzo Hercolani", 'storia', 'Palazzi e ville', (44.49128, 11.35396),
+      "In Strada Maggiore, il palazzo costruito verso la fine del Settecento da Angelo Venturoli per la famiglia Hercolani: fuori un classicismo che guarda al Cinquecento, dentro lo scalone d'onore di gusto barocco, l'ultimo monumentale realizzato a Bologna, e sale riccamente decorate come la Boschereccia.",
+      "L'ultimo grande scalone monumentale costruito a Bologna", "Strada Maggiore, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-hercolani',
+      [["bolognawelcome.com, Palazzo Hercolani", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-hercolani", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("palazzo-isolani-e-corte-isolani", "Palazzo Isolani e Corte Isolani", 'storia', 'Palazzi e ville', (44.49248, 11.34821),
+      "Il palazzo dà i suoi portici a piazza Santo Stefano, e la galleria di Corte Isolani lo collega attraverso cortili interni a Casa Isolani, in Strada Maggiore: una rara casa del Duecento con il portico su travi di quercia alte 9 metri. Le sale settecentesche del palazzo sono affrescate e arredate.",
+      "Si passa per i cortili fino al portico di travi alte 9 metri", "Piazza Santo Stefano, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-isolani',
+      [["bolognawelcome.com, Palazzo Isolani", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-isolani", "uff"], ["bolognawelcome.com, Palazzo Isolani", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/casa-isolani", "uff"]], indoor=False, view=False, status='warn', statusNote="La galleria Corte Isolani si percorre di giorno, e le sale del palazzo si visitano in gruppo su prenotazione.", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("palazzo-magnani-salem", "Palazzo Magnani Salem", 'storia', 'Palazzi e ville', (44.4956, 11.34867),
+      "Palazzo di fine Cinquecento su progetto di Domenico Tibaldi, in via Zamboni, con gli affreschi dei Carracci sulle Storie della fondazione di Roma. Al pian terreno c'è la raccolta d'arte di UniCredit, con opere di Dosso Dossi, Guercino, Giuseppe Maria Crespi, Morandi e De Pisis.",
+      "La fondazione di Roma raccontata in affresco dai Carracci", "Via Zamboni 20, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-magnani-salem',
+      [["bolognawelcome.com, Palazzo Magnani Salem", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-magnani-salem", "uff"]], indoor=False, view=False, status='warn', statusNote="La quadreria è gratuita nei giorni feriali dal lunedì al venerdì, chiusa nei festivi: si può prenotare per posta elettronica.", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("palazzo-malvezzi-de-medici", "Palazzo Malvezzi De' Medici", 'storia', 'Palazzi e ville', (44.49533, 11.34844),
+      "In via Zamboni lo chiamano il palazzo dal portico buio, per la penombra del suo porticato. Iniziato nel 1560 su disegno di Bartolomeo Triachini, ha un imponente scalone del Settecento e decorazioni dell'Ottocento al piano nobile. Oggi è la sede della Città Metropolitana di Bologna.",
+      "Il portico buio di via Zamboni e il suo grande scalone", "Via Zamboni 13, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-malvezzi-de-medici',
+      [["bolognawelcome.com, Palazzo Malvezzi De' Medici", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-malvezzi-de-medici", "uff"]], indoor=False, view=False, status='warn', statusNote="L'interno si visita solo in occasioni speciali di apertura, con visita guidata.", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("palazzo-orsi", "Palazzo Orsi", 'storia', 'Palazzi e ville', (44.49455, 11.34859),
+      "In via San Vitale, palazzo ridisegnato dal Terribilia a metà Cinquecento, che nella facciata porticata conserva una loggia di fine Quattrocento. Dentro ci sono una scala settecentesca di gusto bibienesco e sale affrescate con stucchi, e in fondo al cortile, l'Ercole di Domenico Piò. Fu poi della famiglia Marconi.",
+      "Il palazzo dei Marconi, con l'Ercole in fondo al cortile", "Via San Vitale 28, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-orsi',
+      [["bolognawelcome.com, Palazzo Orsi", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-orsi", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("porta-galliera", "Porta Galliera", 'storia', 'Monumenti e memoriali', (44.50407, 11.3448),
+      "La porta che guardava verso Ferrara e raccordava le vie di terra con quelle d'acqua: nata nel Duecento con un cassero, ebbe la forma attuale tra il 1660 e il 1663. Nel 1494 di qui passò il bucintoro di Giovanni II Bentivoglio per inaugurare il canale e il nuovo porto.",
+      "Qui Bologna aveva il suo porto, inaugurato dal bucintoro dei Bentivoglio", "Piazza XX Settembre, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-galliera',
+      [["bolognawelcome.com, Porta Galliera", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-galliera", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("porta-maggiore-a-bologna", "Porta Maggiore a Bologna", 'storia', 'Monumenti e memoriali', (44.49007, 11.3573),
+      "La porta della via Emilia verso la Romagna, sotto cui passarono sovrani, papi e condottieri. Nata nella seconda metà del Duecento, fu inglobata in una rocchetta da Giulio II e rifatta nel 1770 da Gian Giacomo Dotti. Nel 1903 si cominciò a demolirla: nel 1909 si decise di salvare e restaurare i resti più antichi.",
+      "La porta d'onore di Bologna, salvata quando la demolizione era già iniziata", "Piazza di Porta Maggiore, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-maggiore',
+      [["Bologna Welcome, Porta Maggiore", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-maggiore", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("porta-santo-stefano", "Porta Santo Stefano", 'storia', 'Monumenti e memoriali', (44.48469, 11.35629),
+      "Era la porta per la Toscana, da cui passava gran parte dei traffici con Firenze. Nata nel Duecento, perse la torre sotto le artiglierie durante l'assedio del 1512. Oggi si vedono i due edifici della barriera gregoriana, il nuovo passaggio monumentale realizzato nel 1843 al posto delle costruzioni precedenti.",
+      "La porta per Firenze, con la sua barriera gregoriana dell'Ottocento", "Piazza di Porta Santo Stefano, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-santo-stefano',
+      [["Bologna Welcome, Porta Santo Stefano", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-santo-stefano", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("porta-delle-lame", "Porta delle Lame", 'storia', 'Monumenti e memoriali', (44.50237, 11.33327),
+      "Edificio barocco alzato tra il 1674 e il 1677 al posto del cassero medievale, sulla strada che portava agli stagni della pianura, le lame da cui prende il nome. Nel Trecento fu dotata di due ponti levatoi, distinti per carri e pedoni. Nel novembre 1944 qui i partigiani prevalsero sulle truppe nazifasciste.",
+      "Il luogo della battaglia partigiana del novembre 1944", "Piazza VII Novembre 1944, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-lame',
+      [["Bologna Welcome, Porta delle Lame", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-lame", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("auditorium-teatro-manzoni", "Auditorium Teatro Manzoni", 'storia', 'Teatri storici', (44.49719, 11.34252),
+      "A due passi da piazza Maggiore, in un palazzo Liberty nato nel 1933 come cinema e teatro. Lo stile art nouveau, nelle facciate esterne e nei decori e affreschi interni, è stato rispettato dal restauro radicale del 2003. Oggi ospita soprattutto musica classica, etnica, jazz e moderna, ed è accessibile in carrozzina.",
+      "Ascoltare un concerto fra decori e affreschi Liberty", "Via de' Monari 1/2, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/cinema-e-teatri/auditorium-teatro-manzoni',
+      [["Bologna Welcome, Teatro Auditorium Manzoni", "https://www.bolognawelcome.com/it/luoghi/cinema-e-teatri/auditorium-teatro-manzoni", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("torre-azzoguidi-altabella", "Torre Azzoguidi (Altabella)", 'storia', 'Torri', (44.49522, 11.34435),
+      "Alta 61 metri su pianta perfettamente quadrata, dà il nome a via Altabella: è il modello della torre medievale bolognese. Alla base ci sono dieci file di blocchi di gesso e una porta ad arco acuto. Una risega a circa 28 metri fa pensare che fosse ancora più alta. Con la Prendiparte vegliava sulla cattedrale.",
+      "La torre Altabella, il modello perfetto della torre bolognese", "Via Altabella, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/torre-azzoguidi',
+      [["Bologna Welcome, Torre Azzoguidi", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/torre-azzoguidi", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("torre-galluzzi", "Torre Galluzzi", 'storia', 'Torri', (44.4919, 11.34218),
+      "Domina l'omonima corte, tra via D'Azeglio e piazza Galvani: alta 30 metri, ha muri così spessi da aver scoraggiato attacchi e incendi. Da fuori si vede la porta originaria ad arco acuto, a oltre sei metri da terra. Al piano terra una libreria lascia osservare le murature messe in luce dal restauro.",
+      "Una porta sospesa a sei metri e una libreria dentro la torre", "Corte de' Galluzzi, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/torre-galluzzi',
+      [["Bologna Welcome, Torre Galluzzi", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/torre-galluzzi", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano 18:21: castelli, palazzi, attrazioni)
+    L("chiesa-di-san-giovanni-in-monte", "Chiesa di San Giovanni in Monte", 'sacro', 'Chiese e pievi', (44.49069, 11.34812),
+      "Una delle chiese più antiche di Bologna, affacciata sulla piazza omonima, con la forma data in gran parte nel Quattrocento. Custodisce il San Francesco che contempla il crocifisso, dipinto dal Guercino nel 1645. In sacrestia il museo parrocchiale raccoglie reliquiari, avori e una coppa bizantina.",
+      "Il primo quadro del Guercino per una chiesa bolognese dopo il trasloco", "Piazza San Giovanni in Monte, Bologna", 'Gratuito', True, 'https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-guercino/chiesa-san-giovanni-in-monte',
+      [["visitemiliaromagna.com, chiesa di San Giovanni in Monte", "https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-guercino/chiesa-san-giovanni-in-monte", "uff"], ["Bologna Welcome, Museo di San Giovanni in Monte", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-di-san-giovanni-in-monte", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
 ]
 
 # MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)
