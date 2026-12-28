@@ -1,17 +1,17 @@
 name: Castelli, palazzi e attrazioni (quarto giro)
-on: { push: { branches: [claude/places-quarto] } }
+on: { push: { branches: [claude/places-quinto] } }
 permissions: { contents: write }
 jobs:
   g:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    strategy: { fail-fast: false, matrix: { c: [foto0, foto1, foto2, foto3, foto4, foto5, foto6, foto7, siti] } }
+    strategy: { fail-fast: false, matrix: { c: [siti, esplora] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p out; pip -q install requests pillow trafilatura; c=${{ matrix.c }}
-          case $c in siti) python acque/siti4.py;; *) python acque/foto4.py ${c#foto}/8;; esac
+          case $c in siti) python acque/siti4.py;; esplora) python acque/esplora.py | tee out/esplora.txt;; *) python acque/foto4.py ${c#foto}/8;; esac
       - if: always()
         run: |
           cd out; ls -la; for f in *.json; do [ $(stat -c%s $f) -gt 90000000 ] && xz $f; done; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "quarto ${{ matrix.c }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-quarto-${{ matrix.c }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-quinto-${{ matrix.c }}
