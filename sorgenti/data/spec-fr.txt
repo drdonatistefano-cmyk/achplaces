@@ -84,6 +84,7 @@ src: Italia.it, Rocca Janula^https://www.italia.it/it/lazio/cassino/rocca-janula
 - Rocca Janula | storia/Castelli e fortezze | mid | v | Da verificare | Castello voluto dall'abate Aligerno nel X secolo a difesa di Montecassino, con la torre pentagonale di 20 metri del XII secolo; punto chiave della Linea Gustav, devastato nella guerra, restaurato e aperto nel 2015. | La fortezza tra la città e l'abbazia. | Via Montecassino, Cassino | src=Italia.it, Rocca Janula^https://www.italia.it/it/lazio/cassino/rocca-janula^uff
 - Terme Varroniane | locale/Terme | short | k | Da verificare | Terme immerse nel verde sul sito della villa dello scrittore Marco Terenzio Varrone, con acque oligominerali. | Acque e verde in città. | Cassino | src=Italia.it, Cassino^https://www.italia.it/it/lazio/cassino/cassino-^uff
 - Ninfeo Ponari | storia/Archeologia | short |  | Da verificare | Domus romana con due fasi decorative, intorno alla metà del I secolo a.C. e verso il 100 d.C., vicino al teatro. | Una casa romana decorata. | Cassino | src=MiC, Museo archeologico nazionale «G. Carettoni» e area archeologica di Casinum^https://cultura.gov.it/luogo/museo-archeologico-nazionale-g-carettoni-e-area-archeologica-di-casinum^uff ; mic=DBUnico.145342
+- Monumento Naturale di Montecassino | natura/Parchi e riserve naturali | long |  | free | I sentieri ricalcano le mulattiere e le strade militari del 1944, come la Cavendish Road, lungo la Linea Gustav. Salendo si guarda la Rocca Janula, si raggiunge il cimitero di guerra polacco e il cippo di Quota 593, con l'abbazia ricostruita sempre sullo sfondo. | Le mulattiere della battaglia del 1944 sotto l'abbazia | Via Montecassino, Cassino | src=Italia.it, Monumento Naturale di Montecassino^https://www.italia.it/it/lazio/cassino/monumento-naturale-di-montecassino^uff ; ver=2026-12-28
 scarto: DBUnico.101407 Museo multimediale historiale di Cassino | da rivalutare: informazioni di visita non ancora verificate su fonti ufficiali
 scarto: DBUnico.118200 Biblioteca Statale del Monumento Nazionale di Montecassino | biblioteca, non è un luogo di visita turistica
 copertura: completa
@@ -301,4 +302,28 @@ copertura: parziale
 lede: Falvaterra, in provincia di Frosinone, è il paese delle grotte del Monte Lamia: conta anche un museo della speleologia subacquea aperto nel 2025 e mura poligonali sulle colline vicine.
 src: VisitLazio, Grotte di Falvaterra e il Lago Blu a cuore^https://www.visitlazio.com/grotte-di-falvaterra-e-il-lago-blu-a-cuore/
 - Grotte di Falvaterra e Rio Obaco | natura/Grotte e geositi | mid |  | Da verificare | Sistema carsico di circa cinque chilometri sotto il Monte Lamia, attraversato da un fiume sotterraneo con cascate, forre e laghi tra stalattiti e stalagmiti. Fra le curiosità il Lago Blu, a forma di cuore. Ci sono passerelle accessibili anche alle persone con disabilità e si praticano escursioni in acqua. | Un fiume sotterraneo, cascate e un lago blu a forma di cuore | Ingresso delle grotte, Falvaterra | src=VisitLazio, Grotte di Falvaterra e il Lago Blu a cuore^https://www.visitlazio.com/grotte-di-falvaterra-e-il-lago-blu-a-cuore/^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Casalattico | 060017 | FR | https://www.comune.casalattico.fr.it/luogo-dettaglio.php?id=28 | 
+lede: Casalattico sta a 420 metri, su una collina della Val di Comino, con case in pietra a vista. Il nome ricorda la villa che qui possedeva il romano Tito Pomponio Attico.
+src: Comune di Casalattico, Ponte romano^https://www.comune.casalattico.fr.it/luogo-dettaglio.php?id=28
+- Ponte romano sul Melfa | storia/Archeologia | short |  | free | Il ponte di epoca romana scavalca il fiume Melfa e faceva parte delle strade che collegavano la Valle di Comino al territorio di Atina. La parte sulla riva di Casalattico è ancora ben conservata. Quella verso Casalvieri è caduta per una piena di alcuni decenni fa. | Mezzo ponte romano resiste sul Melfa, l'altro l'ha preso una piena | Fiume Melfa, Casalattico | src=Comune di Casalattico, Ponte romano^https://www.comune.casalattico.fr.it/luogo-dettaglio.php?id=28^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Morolo | 060045 | FR | https://comune.morolo.fr.it/luoghi/2425639/monumento-naturale-valle-sant-angelo | 
+lede: Morolo è un borgo ciociaro sulle pendici dei Monti Lepini, ancora abitato dentro le antiche mura, che nel Duecento passò sotto la famiglia romana dei Colonna.
+src: Comune di Morolo, Monumento naturale Valle Sant'Angelo^https://comune.morolo.fr.it/luoghi/2425639/monumento-naturale-valle-sant-angelo
+- Monumento naturale Valle Sant'Angelo | natura/Parchi e riserve naturali | long |  | free | Sul versante orientale dei Lepini, sopra Morolo, circa 140 ettari di leccio, carpino nero e frassino salgono da 450 a 1250 metri. Qui è tornata a nidificare l'aquila reale e il sottobosco ospita ciclamini e orchidee. Si entra con due percorsi, uno dal centro storico. | La valle dove l'aquila reale è tornata a fare il nido | Centro storico, Morolo | src=Comune di Morolo, Monumento naturale Valle Sant'Angelo^https://comune.morolo.fr.it/luoghi/2425639/monumento-naturale-valle-sant-angelo^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Terelle | 060077 | FR | https://www.visitlazio.com/monumento-naturale-castagneto-di-terelle/ | 
+lede: Borgo medievale a 900 metri sulle pendici del monte Cairo, invisibile dalla valle del Liri che sta sotto. Dall'alto lo sguardo va fino a Montecassino e al Tirreno.
+src: VisitLazio, Monumento naturale Castagneto di Terelle^https://www.visitlazio.com/monumento-naturale-castagneto-di-terelle/
+- Castagneto monumentale di Terelle | natura/Parchi e riserve naturali | mid |  | free | Sotto il paese, che sta a 900 metri, i castagni da frutto scendono per chilometri tra balze e fossati, ancora disposti a filari perché piantati dall'uomo. Sono alberi di molti secoli: il più vecchio ne conta circa 800 e il più grande misura 12 metri di circonferenza. | Castagni piantati in filari, alcuni con secoli sulle spalle | Terelle | src=VisitLazio, Monumento naturale Castagneto di Terelle^https://www.visitlazio.com/monumento-naturale-castagneto-di-terelle/^uff ; ver=2026-12-28
+copertura: parziale
+
+@ Paliano | 060046 | FR | https://www.visitlazio.com/il-bosco-di-paliano-monumento-naturale/ | 
+lede: Paliano è un centro della provincia di Frosinone legato ai Colonna, chiuso da circa due chilometri e mezzo di mura medievali con tre porte e dominato dalla fortezza.
+src: VisitLazio, Il Bosco di Paliano, Monumento naturale^https://www.visitlazio.com/il-bosco-di-paliano-monumento-naturale/
+- Bosco di Paliano | natura/Parchi e riserve naturali | mid |  | Da verificare | Trenta ettari di querce secolari cresciute su terreno vulcanico, con cerri e roverelle, parte dell'area protetta della Selva di Paliano. Nel sottobosco ciclamini, orchidee e funghi. Una rete di cinque chilometri di sentieri facili è pensata anche per chi ha una disabilità. | Sentieri facili e accessibili sotto querce secolari | La Selva, Paliano | src=VisitLazio, Il Bosco di Paliano, Monumento naturale^https://www.visitlazio.com/il-bosco-di-paliano-monumento-naturale/^uff ; ver=2026-12-28
 copertura: parziale

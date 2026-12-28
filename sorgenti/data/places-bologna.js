@@ -637,5 +637,37 @@ const PLACES = [
  official:"https://palazzoboncompagni.it/",
  sources:[["Bologna Welcome, Palazzo Boncompagni", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-boncompagni", "uff"],
           ["Ministero della Cultura, visite guidate a Palazzo Boncompagni", "https://cultura.gov.it/evento/gep-2024-visite-guidate-e-spettacoli-nella-casa-di-papa-gregorio-xiii", "uff"],
-          ["Regione Emilia-Romagna, catalogo del patrimonio: Palazzo Boncompagni", "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/273288", "uff"]]}
+          ["Regione Emilia-Romagna, catalogo del patrimonio: Palazzo Boncompagni", "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/273288", "uff"]]},
+
+{id:"parco-dei-calanchi-di-sabbiuno",name:"Parco dei Calanchi di Sabbiuno",cat:"natura",sub:"Parchi e riserve naturali",lat:44.43016,lng:11.31697,
+ desc:"Sul crinale tra Reno e Savena, il lato verso il Reno è un grande anfiteatro di calanchi orlati di ginestre, da guardare dal ciglio. L'altro ha prati, rose selvatiche e aceri. Sul margine sta il monumento ai 100 partigiani assassinati qui dai nazifascisti nel dicembre 1944, con una piccola mostra a Ca' Croce.",
+ why:"Un anfiteatro di calanchi e il memoriale dei partigiani uccisi nel 1944",
+ address:"Via di Sabbiuno, Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:true,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-dei-calanchi-di-sabbiuno",
+ sources:[["Bologna Welcome, Parco dei Calanchi di Sabbiuno", "https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-dei-calanchi-di-sabbiuno", "uff"]]},
+
+{id:"parco-di-monte-paderno",name:"Parco di Monte Paderno",cat:"natura",sub:"Parchi urbani",lat:44.47321,lng:11.33809,
+ desc:"Sulla sommità di un rilievo di 359 metri, 27 ettari di boschi, arbusteti e grandi prati con vecchi filari di alberi da frutto. Via del Forte ricorda una fortificazione a difesa della città. Dall'alto si guardano i calanchi ai piedi del monte, dove nel 1786 Goethe andò a raccogliere un minerale luminescente.",
+ why:"In cima alla collina bolognese, con affaccio sui calanchi di Paderno",
+ address:"Via del Forte, Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:true,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-di-monte-paderno",
+ sources:[["Bologna Welcome, Parco di Monte Paderno", "https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-di-monte-paderno", "uff"]]},
+
+{id:"parco-cavaioni",name:"Parco Cavaioni",cat:"natura",sub:"Parchi urbani",lat:44.44278,lng:11.30468,
+ desc:"Il parco abbraccia il primo tratto della valle del Ravone, piccolo affluente del Reno. Vasti prati, alternati a campi coltivati e boschi di cerro, frassino e carpino, invitano a sostare sull'erba o a camminare senza fretta sui sentieri. Il nome viene dal dialetto e ricorda i covoni di quando qui si seminava.",
+ why:"Grandi prati da sdraiarsi al sole in testa alla valle del Ravone",
+ address:"Parco Cavaioni, Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-cavaioni",
+ sources:[["Bologna Welcome, Parco Cavaioni", "https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-cavaioni", "uff"]]},
+
+{id:"parco-della-montagnola",name:"Parco della Montagnola",cat:"natura",sub:"Parchi urbani",lat:44.50115,lng:11.34471,
+ desc:"Nata su un rialzo dove nel Medioevo si scaricavano detriti, fu aperta al pubblico nel Seicento e ridisegnata ai primi dell'Ottocento alla francese, per volere di Napoleone. Tra i suoi 6 ettari si trovano platani monumentali, la vasca con sculture di Diego Sarti e la grande scalinata del 1896.",
+ why:"Il giardino pubblico più antico della città, sopra un colle di macerie",
+ address:"Piazza VIII Agosto, Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-della-montagnola",
+ sources:[["Bologna Welcome, Parco della Montagnola", "https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-della-montagnola", "uff"]]}
 ];

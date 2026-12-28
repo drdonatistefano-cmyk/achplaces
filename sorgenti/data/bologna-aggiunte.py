@@ -241,6 +241,26 @@ NUOVI = [
        ["Ministero della Cultura, visite guidate a Palazzo Boncompagni", "https://cultura.gov.it/evento/gep-2024-visite-guidate-e-spettacoli-nella-casa-di-papa-gregorio-xiii", "uff"],
        ["Regione Emilia-Romagna, catalogo del patrimonio: Palazzo Boncompagni", "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/273288", "uff"]],
       booking="Solo per le visite guidate", duration="45 min"),
+    # 28/12/2026 (Stefano: oasi, parchi, borghi, scavi)
+    L("parco-dei-calanchi-di-sabbiuno", "Parco dei Calanchi di Sabbiuno", 'natura', 'Parchi e riserve naturali', (44.43016, 11.31697),
+      "Sul crinale tra Reno e Savena, il lato verso il Reno è un grande anfiteatro di calanchi orlati di ginestre, da guardare dal ciglio. L'altro ha prati, rose selvatiche e aceri. Sul margine sta il monumento ai 100 partigiani assassinati qui dai nazifascisti nel dicembre 1944, con una piccola mostra a Ca' Croce.",
+      "Un anfiteatro di calanchi e il memoriale dei partigiani uccisi nel 1944", "Via di Sabbiuno, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-dei-calanchi-di-sabbiuno',
+      [["Bologna Welcome, Parco dei Calanchi di Sabbiuno", "https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-dei-calanchi-di-sabbiuno", "uff"]], indoor=False, view=True, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano: oasi, parchi, borghi, scavi)
+    L("parco-di-monte-paderno", "Parco di Monte Paderno", 'natura', 'Parchi urbani', (44.47321, 11.33809),
+      "Sulla sommità di un rilievo di 359 metri, 27 ettari di boschi, arbusteti e grandi prati con vecchi filari di alberi da frutto. Via del Forte ricorda una fortificazione a difesa della città. Dall'alto si guardano i calanchi ai piedi del monte, dove nel 1786 Goethe andò a raccogliere un minerale luminescente.",
+      "In cima alla collina bolognese, con affaccio sui calanchi di Paderno", "Via del Forte, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-di-monte-paderno',
+      [["Bologna Welcome, Parco di Monte Paderno", "https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-di-monte-paderno", "uff"]], indoor=False, view=True, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano: oasi, parchi, borghi, scavi)
+    L("parco-cavaioni", "Parco Cavaioni", 'natura', 'Parchi urbani', (44.44278, 11.30468),
+      "Il parco abbraccia il primo tratto della valle del Ravone, piccolo affluente del Reno. Vasti prati, alternati a campi coltivati e boschi di cerro, frassino e carpino, invitano a sostare sull'erba o a camminare senza fretta sui sentieri. Il nome viene dal dialetto e ricorda i covoni di quando qui si seminava.",
+      "Grandi prati da sdraiarsi al sole in testa alla valle del Ravone", "Parco Cavaioni, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-cavaioni',
+      [["Bologna Welcome, Parco Cavaioni", "https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-cavaioni", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 28/12/2026 (Stefano: oasi, parchi, borghi, scavi)
+    L("parco-della-montagnola", "Parco della Montagnola", 'natura', 'Parchi urbani', (44.50115, 11.34471),
+      "Nata su un rialzo dove nel Medioevo si scaricavano detriti, fu aperta al pubblico nel Seicento e ridisegnata ai primi dell'Ottocento alla francese, per volere di Napoleone. Tra i suoi 6 ettari si trovano platani monumentali, la vasca con sculture di Diego Sarti e la grande scalinata del 1896.",
+      "Il giardino pubblico più antico della città, sopra un colle di macerie", "Piazza VIII Agosto, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-della-montagnola',
+      [["Bologna Welcome, Parco della Montagnola", "https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-della-montagnola", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
 ]
 
 # MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)
