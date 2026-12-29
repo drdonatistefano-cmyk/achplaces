@@ -17,7 +17,7 @@ VIAGGI = [("telefono", 390, 844, "it", "c=matera-mt&d=2027-04-10&g=2&m=p"), ("te
 if VERO: VIAGGI += [("lago", 390, 844, "it", "c=como-co&d=2027-05-08&g=3&m=a"), ("Roma", 390, 844, "it", "c=roma-rm&d=2027-05-08&g=2&m=p"), ("paese", 390, 844, "it", "c=thiene-vi&d=2027-05-08&g=2&m=a"), ("Firenze inglese", 390, 844, "en", "c=firenze-fi&d=2027-05-08&g=2&m=p")]
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await (p.webkit if "--webkit" in sys.argv else p.chromium).launch()
         # le regole dei nomi e dei tagli, da sole
         g = await b.new_page(); await g.goto(f"http://127.0.0.1:{S.server_port}/viaggio/libretto/LICENZA-inter.txt"); await g.add_script_tag(path=str(RADICE / "viaggio/libretto/guida.js"))
         for n, t, c, v in (("Duomo di Siena", "Duomo di Siena", "Siena", 1), ("Palazzo Spada", "Galleria Spada", "Roma", 0), ("Chiesa di San Rocco", "Chiesa di San Pietro", "Lenna", 0), ("Castello di Thiene", "Castello di Thiene", "Thiene", 1), ("Chiesa di San Giovanni Battista", "Battistero di San Giovanni", "Pisa", 0), ("Museo Civico", "Museo civico (Siena)", "Siena", 1), ("Villa Giulia", "Palazzo Giulia", "Bellagio", 1), ("Torre del Mangia", "Piazza del Campo", "Siena", 0), ("Basilica di San Francesco", "Chiesa di San Francesco (Ferrara)", "Ferrara", 1)):
@@ -26,7 +26,7 @@ async def main():
         r = await g.evaluate("GUIDA_PDF.sezioni('Intro qui.\\n\\n== Origini del nome ==\\nIl nome antico è una riga lunga abbastanza da poter finire per sbaglio nel testo.\\n== Storia ==\\nUna riga di storia abbastanza lunga da restare nel testo.\\n=== Medioevo ===\\nUn\\'altra riga di storia abbastanza lunga da restare nel testo.\\n=== Origine del nome ===\\nIl nome antico è una riga lunga abbastanza da poter finire per sbaglio nel testo.\\n== Note ==\\nNiente di utile, ma lungo abbastanza da poter finire per sbaglio nel testo.')"); prova("Medioevo" not in r["storia"] and "nome antico" not in r["storia"] and "altra riga" in r["storia"] and "Niente" not in str(r), "sezioni di una voce: storia sì, note no")
         await g.close()
         for n, w, h, lin, dove in VIAGGI:
-            c = await b.new_context(viewport={"width": w, "height": h}, accept_downloads=True); g = await c.new_page(); err, pesi, chiesti = [], [], []
+            c = await b.new_context(viewport={"width": w, "height": h}, accept_downloads=True, has_touch=w < 700, device_scale_factor=2 if w < 700 else 1); g = await c.new_page(); err, pesi, chiesti = [], [], []
             g.on("pageerror", lambda e: err.append(str(e))); g.on("request", lambda r: chiesti.append(r.url)); stati = []; g.on("response", lambda r: stati.append(r.status) if "wikipedia.org" in r.url else None); g.on("requestfailed", lambda r: stati.append("rotta") if "wikipedia.org" in r.url else None)
             if not VERO:
                 async def finta(rt):
@@ -40,12 +40,31 @@ async def main():
                 await g.route("**/*wikipedia.org/**", finta)
             await g.goto(f"http://127.0.0.1:{S.server_port}/viaggio/?lang={lin}#{dove}"); await g.wait_for_function("window.V&&V.G&&V.G.length", timeout=60000); await g.wait_for_timeout(1500)
             await g.evaluate("V.az.riepilogo()"); prova(not [u for u in chiesti if "libretto/" in u or "wikipedia.org" in u], n + ": prima del tocco non si scarica niente")
-            prova(await g.evaluate("(()=>{var a=document.querySelector('#riepilogo #lb'),r=a.getBoundingClientRect();return a.previousElementSibling.className==='cima'&&r.top<innerHeight*.5&&[...a.querySelectorAll('button,a')].every(b=>b.offsetHeight>=43&&b.getBoundingClientRect().right<=innerWidth)})()"), n + ": il bottone è in cima, tutto nello schermo")
-            await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-1.png")); await g.click("[data-az=libretto]"); await g.wait_for_timeout(300); prova(await g.is_visible("#lb progress"), n + ": si vede a che punto è")
-            try: await g.wait_for_selector("#lb a.pieno, #lb p[role=status]+button.pieno", timeout=400000)
+            prova(await g.evaluate("(()=>{var a=document.querySelector('#riepilogo #lb'),r=a.getBoundingClientRect();return a.previousElementSibling.className==='cima'&&r.top<innerHeight*.5&&r.height>=150&&r.right<=innerWidth})()"), n + ": il bottone è in cima, tutto nello schermo")
+            await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-1.png")); await g.click("#lb"); await g.wait_for_selector("#gv[open]", timeout=20000)
+            prova(await g.evaluate("!!document.querySelector('#gv .gv-a i')||!!document.querySelector('#gv .gv-via')"), n + ": la copertina si apre subito e dice a che punto è")
+            try: await g.wait_for_selector("#gv .gv-via", timeout=400000)
             except Exception: pass
-            ok = await g.query_selector("#lb a.pieno"); prova(ok, n + ": la guida è pronta"); await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-2.png"))
+            ok = await g.query_selector("#gv .gv-via"); prova(ok, n + ": la guida è pronta"); await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-2.png"))
             if not ok: print(err); continue
+            # la lettura: tutti i capitoli in ordine, col tasto Avanti; niente si muove di lato, niente resta tagliato
+            tocca = g.tap if w < 700 else g.click
+            await tocca(".gv-via"); K = await g.evaluate("LETTORE.capitoli()"); male = []; LETTI = []
+            for i, k in enumerate(K):
+                await g.wait_for_timeout(60)
+                r = await g.evaluate("""()=>{const d=document.querySelector('#gv'),m=d.querySelector('main'),b=d.getBoundingClientRect(),v=[...d.querySelectorAll('button,a')].filter(x=>x.offsetParent);return {n:d.querySelector('header b').textContent,lato:Math.max(d.scrollWidth-d.clientWidth,m.scrollWidth-m.clientWidth,document.documentElement.scrollWidth-innerWidth),pag:scrollY,cima:m.scrollTop,x:b.left,fuori:v.filter(x=>{const r=x.getBoundingClientRect();return r.right>b.right+1||r.left<b.left-1}).length,piccoli:v.filter(x=>x.tagName==='BUTTON'&&x.offsetHeight<44).length,t:m.innerText,piede:Math.round(b.bottom-d.querySelector('footer').getBoundingClientRect().bottom)}}""")
+                if i == 0: pag0, x0 = r["pag"], r["x"]
+                if r["n"] not in (f"{i + 1} di {len(K)}", f"{i + 1} of {len(K)}") or r["lato"] > 0 or r["cima"] or r["fuori"] or r["piccoli"] or r["pag"] != pag0 or r["x"] != x0 or r["piede"]: male.append((k, {a: b for a, b in r.items() if a != "t"}))
+                LETTI.append(r["t"]); 
+                if i in (0, 1, 2, 3, len(K) - 1): await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-cap{i:02d}.png"))
+                if i == 3: await g.evaluate("document.querySelector('#gv main').scrollTop=520;document.querySelector('#gv article').scrollTop=520"); await g.wait_for_timeout(120); await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-cap{i:02d}b.png"))
+                await tocca(".gv-av")
+            prova(not male, f"{n}: {len(K)} capitoli uno dopo l'altro, fermi nello schermo {male[:2]}")
+            prova(await g.evaluate("document.querySelectorAll('#gv .gv-n button').length") == len(K), n + ": dopo l'ultimo c'è l'indice, completo"); await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-indice.png"))
+            await tocca(f'#gv .gv-n [data-n="2"]'); await g.wait_for_timeout(60); prova((await g.inner_text("#gv header b")).startswith("3 "), n + ": dall'indice si va al capitolo giusto")
+            await tocca("#gv .gv-ie"); await g.wait_for_timeout(60); prova((await g.inner_text("#gv header b")).startswith("2 "), n + ": Indietro torna indietro di uno"); await tocca("#gv .gv-p button"); await g.wait_for_timeout(60); prova((await g.inner_text("#gv header b")).startswith("3 "), n + ": dal programma del giorno si apre la tappa")
+            letto = " ".join(LETTI); prova("NON DEVE USCIRE" not in letto and not re.search(r"undefined|NaN|\[object|&amp;|&#", letto), n + ": testi della lettura puliti"); prova("Wikipedia" in letto, n + ": Wikipedia citata nella lettura")
+            await g.evaluate(f"LETTORE.vai({len(K) - 1})"); prova(not [u for u in chiesti if "jspdf" in u], n + ": il programma del PDF si scarica solo per salvare"); await tocca("[data-az=librettopdf]"); await g.wait_for_selector(".gv-s a[download], .gv-s [data-az=librettodai]", timeout=90000); prova(True, n + ": il PDF si può salvare")
             f = DOVE / f"{n.replace(' ', '-')}.pdf"; f.write_bytes(base64.b64decode(await g.evaluate("V.ultimoLibretto.output('datauristring').split(',')[1]"))); k = await g.evaluate("V.ultimoLibretto.conta")
             import pymupdf as fitz
             D = fitz.open(f); T = [x.get_text() for x in D]; tutto = " ".join(" ".join(T).split()); nomi = await g.evaluate("[].concat.apply([],V.G.map(g=>V.tappeOra(g).map(k=>k.x.n)))")
@@ -58,10 +77,11 @@ async def main():
             prova((k["voci"] == 0) or "Wikipedia" in tutto and "CC BY-SA 4.0" in tutto, n + ": Wikipedia citata con la licenza")
             if lin == "en": prova("Il testo della guida" not in tutto and "Contents" in tutto and "Perché" not in tutto, n + ": in inglese")
             if VERO:
+                (DOVE / f"{n.replace(' ', '-')}-wk.json").write_text(json.dumps(await g.evaluate("V.guidaPronta()"), ensure_ascii=False))
                 print("    risposte di Wikipedia:", {x: stati.count(x) for x in set(stati)})
-                for a, t in await g.evaluate("V.datiLibretto().then(d=>[].concat.apply([['_zona',(V.ultimoLibretto.wk._zona||{}).t]],d.giorni.map(g=>g.tappe.filter(k=>k.t==='luogo').map(k=>[k.n+' ('+k.c+')',(V.ultimoLibretto.wk[k.id]||{}).t]))))"): print("   ", a, "→", t or "-")
-            await g.evaluate("V.az.piudata&&0;V.az.riepilogo()"); prova(await g.is_visible("#lb a.pieno"), n + ": riaprendo il riepilogo la guida è ancora lì"); prova(not err, n + ": nessun errore " + " ".join(err)[:200]); await c.close()
+                for a, t in await g.evaluate("V.datiLibretto().then(d=>[].concat.apply([['_zona',(V.guidaPronta()._zona||{}).t]],d.giorni.map(g=>g.tappe.filter(k=>k.t==='luogo').map(k=>[k.n+' ('+k.c+')',(V.guidaPronta()[k.id]||{}).t]))))"): print("   ", a, "→", t or "-")
+            await tocca("#gv header [data-x]"); await g.wait_for_timeout(200); prova(await g.is_visible("#riepilogo #lb") and (await g.inner_text("#lb i")) in ("Continua a leggere", "Continue reading"), n + ": chiudendo si torna al riepilogo"); await tocca("#lb"); await g.wait_for_timeout(200); prova(await g.is_visible("#gv footer"), n + ": riaprendo si riprende da dov'era"); prova(not err, n + ": nessun errore " + " ".join(err)[:200]); await c.close()
         if not VERO:   # senza rete: la guida si fa lo stesso, coi soli testi della guida
-            g = await b.new_page(viewport={"width": 390, "height": 844}); await g.route("**/*wikipedia.org/**", lambda r: r.abort()); await g.goto(f"http://127.0.0.1:{S.server_port}/viaggio/?lang=it#c=matera-mt&d=2027-04-10&g=1&m=p"); await g.wait_for_function("window.V&&V.G&&V.G.length", timeout=60000); await g.wait_for_timeout(1000); await g.evaluate("V.az.riepilogo()"); await g.click("[data-az=libretto]"); await g.wait_for_selector("#lb a.pieno", timeout=60000); prova((await g.evaluate("V.ultimoLibretto.conta.voci")) == 0, "Wikipedia ferma: la guida si crea lo stesso")
+            g = await b.new_page(viewport={"width": 390, "height": 844}); await g.route("**/*wikipedia.org/**", lambda r: r.abort()); await g.goto(f"http://127.0.0.1:{S.server_port}/viaggio/?lang=it#c=matera-mt&d=2027-04-10&g=1&m=p"); await g.wait_for_function("window.V&&V.G&&V.G.length", timeout=60000); await g.wait_for_timeout(1000); await g.evaluate("V.az.riepilogo()"); await g.click("#lb"); await g.wait_for_selector("#gv .gv-via", timeout=60000); prova(await g.evaluate("Object.keys(V.guidaPronta()).length") == 0, "Wikipedia ferma: la guida si crea lo stesso")
         await b.close()
 asyncio.run(main()); print(f"prova libretto: {sum(esiti)}/{len(esiti)}"); sys.exit(0 if all(esiti) else 1)
