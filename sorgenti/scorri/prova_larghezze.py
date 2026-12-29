@@ -27,13 +27,16 @@ async def main():
     male = []
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for u in PAGINE:
-            for w, h in MISURE:
+        # 29/12/2026: sei finestre insieme (una alla volta erano 432 secondi)
+        posti = asyncio.Semaphore(6)
+        async def una(u, w, h):
+            async with posti:
                 c = await b.new_context(viewport={"width": w, "height": h}); g = await c.new_page(); await g.route(lambda x: "127.0.0.1" not in x, lambda r: r.abort())
                 await g.goto(f"http://127.0.0.1:{S.server_port}/{u}"); await g.wait_for_timeout(3500)
-                male += [f"{u} a {w}: {x}" for x in await g.evaluate(JS)]
+                male.extend(f"{u} a {w}: {x}" for x in await g.evaluate(JS))
                 if "--foto" in sys.argv: await g.screenshot(path=f"/tmp/larghezza-{PAGINE.index(u)}-{w}.png")
                 await c.close()
+        await asyncio.gather(*(una(u, w, h) for u in PAGINE for w, h in MISURE))
         await b.close()
     print("prova larghezze: " + ("MALE\n" + "\n".join(male) if male else f"{len(PAGINE) * len(MISURE)} su {len(PAGINE) * len(MISURE)}, tutto a posto")); sys.exit(bool(male))
 asyncio.run(main())

@@ -18,6 +18,8 @@ async def main():
         for n, w, h, lin, dove in (("telefono", 390, 844, "it", "c=matera-mt&d=2027-04-10&g=2&m=p"), ("telefono piccolo", 320, 640, "it", "c=siena-si&d=2027-05-03&g=7&m=a"), ("PC inglese", 1280, 860, "en", "c=ferrara-fe&d=2027-04-10&g=1&m=p")):
             c = await b.new_context(viewport={"width": w, "height": h}, permissions=["clipboard-read", "clipboard-write"]); g = await c.new_page(); err = []
             g.on("pageerror", lambda e: err.append(str(e)))
+            # 29/12/2026: dove c'è rete le strade vere arrivavano fra la copia del testo e il confronto, e le ore cambiavano: cadeva solo nell'officina
+            await c.route(lambda x: x.startswith("http") and "127.0.0.1" not in x, lambda r: r.abort())
             await g.goto(f"http://127.0.0.1:{S.server_port}/viaggio/?lang={lin}#{dove}"); await g.wait_for_function("window.V&&V.G&&V.G.length", timeout=60000); await g.wait_for_timeout(1200)
             await g.evaluate("V.az.riepilogo()"); await g.click("#riepilogo [data-az=ia]"); prova(await g.evaluate("document.querySelector('#ia').open&&!document.querySelector('#riepilogo').open"), n + ": la finestra si apre dal riepilogo")
             await g.evaluate("V.promptIA()"); await g.wait_for_timeout(400); prova("# DATI DEL VIAGGIO" in await g.evaluate("navigator.clipboard.readText()"), n + ": copiato da solo all'apertura")
