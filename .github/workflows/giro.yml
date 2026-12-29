@@ -1,5 +1,5 @@
-name: Catalogo del Ministero, comune per comune
-on: { push: { branches: [claude/places-ministero] } }
+name: Sesto giro: foto
+on: { push: { branches: [claude/places-sesto] } }
 permissions: { contents: write }
 jobs:
   g:
@@ -7,8 +7,8 @@ jobs:
     timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p out; pip -q install requests; python acque/arco2.py
+      - run: mkdir -p out; pip -q install requests pillow; python acque/foto4.py 0/1 2>&1 | tee out/log.txt
       - if: always()
         run: |
-          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Ministero"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-ministero-dati
+          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Sesto giro: foto"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-sesto-dati
