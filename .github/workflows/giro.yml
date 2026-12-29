@@ -1,14 +1,10 @@
 name: Catalogo lombardo
-on: { push: { branches: [claude/places-lombardia] } }
+on: { push: { branches: [claude/places-spia] } }
 permissions: { contents: write }
 jobs:
   g:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p out; pip -q install requests trafilatura; python acque/lombardia2.py
-      - if: always()
-        run: |
-          cd out; ls -la; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Lombardia"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-lombardia-dati
+      - run: mkdir -p out; pip -q install requests; python acque/spia.py
