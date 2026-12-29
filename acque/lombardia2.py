@@ -24,8 +24,9 @@ with F.ThreadPoolExecutor(5) as E:
             if n < 3: print(u, [a for a, t in HR.findall(h) if 'schede' in a][:5], [a for a, t in HR.findall(h) if '?' in a][:5], flush=True)
             for a, t in HR.findall(h):
                 w = urljoin(u, a); t = re.sub(r'<[^>]+>|\s+', ' ', t).strip()
+                w = w.split('?')[0] if '/architetture/schede/' in w else w.replace('&amp;', '&')
                 if re.search(r'/architetture/schede/[^/?]+/?$', w): SCH.setdefault(w, [t, COM[u]]); SCH[w][0] = SCH[w][0] or t
-                elif w.startswith(u) and w not in visti and '?' in w: visti.add(w); COM[w] = COM[u]; coda.append(w)
+                elif w.startswith(u) and w not in visti and 'offset=' in w: visti.add(w); COM[w] = COM[u]; coda.append(w)
         print('pagine', n, 'schede', len(SCH), flush=True)
 json.dump(SCH, open('out/lbc-elenco.json', 'w'), ensure_ascii=False)
 V = re.compile(r'(?i)castell|palazz|\bvilla\b|torr[ei]|rocc[ah]|fort|santuar|basilic|abbazi|monaster|convent|certos|cattedral|duomo|teatr|\bponte\b|pieve|museo|orator|chiesa|battister|mulin|filand|villaggio|porta\b|mura\b|giardin|parco|monument|faro|borgo|ricett')
