@@ -43,3 +43,4 @@
 @media (min-width:900px) and (min-height:480px) and (max-width:1120px){#gv main{padding-inline:28px}#gv .gv-due{column-gap:32px;grid-template-columns:minmax(0,1fr) 240px}#gv article h2{font-size:36px}}
 @media print{#gv{display:none!important}}
 #gv.gv-cop{background-size:cover;background-position:center}
+#gv .gv-st>.gv-l:first-child{margin-top:20px}
