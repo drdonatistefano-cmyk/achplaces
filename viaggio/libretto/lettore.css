@@ -23,7 +23,7 @@
 #gv footer{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 10px);background:#fdfbf6;border-top:1px solid #e4dfd2}#gv footer button{height:52px;border-radius:26px}#gv .gv-ie{display:grid;place-items:center;border:1.500px solid #c9d3cc;color:#1f6b4f}#gv .gv-ie:disabled{opacity:.35}
 #gv .gv-av{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px 0 22px;background:#1f6b4f;color:#fff;font:600 16.500px/1.2 Testo,sans-serif;text-align:left}#gv .gv-av span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 /* la copertina */
-#gv.gv-cop[open]{display:block;background:#1f6b4f;color:#fff}#gv.gv-cop>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#gv.gv-cop:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,28,20,.28),rgba(12,28,20,0) 26%,rgba(12,28,20,.1) 42%,rgba(12,28,20,.86) 82%)}
+#gv.gv-cop[open]{display:block;background-color:#1f6b4f;color:#fff}#gv.gv-cop>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#gv.gv-cop:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,28,20,.28),rgba(12,28,20,0) 26%,rgba(12,28,20,.1) 42%,rgba(12,28,20,.86) 82%)}
 #gv .gv-x{position:absolute;z-index:2;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(12,28,20,.5);color:#fff}
 #gv.gv-cop section{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 26px calc(env(safe-area-inset-bottom,0px) + 30px);max-width:640px;margin:0 auto}#gv.gv-cop section>small{font:500 15px/1 Titoli,sans-serif}#gv.gv-cop h2{font:700 clamp(36px,11vw,52px)/1.03 Titoli,sans-serif;letter-spacing:-.03em;margin:12px 0;text-wrap:balance}#gv.gv-cop section>p{font-size:17px}
 #gv .gv-via{display:block;width:100%;height:56px;margin-top:26px;border-radius:28px;background:#fff;color:#164231;font:600 17.500px/1 Testo,sans-serif;text-align:center}
@@ -42,5 +42,5 @@
 #gv.gv-cop section{max-width:none;padding:0 72px 72px}#gv.gv-cop h2{font-size:clamp(48px,5.500vw,84px)}#gv.gv-cop section>p{font-size:20px}#gv .gv-via,#gv .gv-a{max-width:330px}#gv .gv-via:hover{background:#eef4f0}}
 @media (min-width:900px) and (min-height:480px) and (max-width:1120px){#gv main{padding-inline:28px}#gv .gv-due{column-gap:32px;grid-template-columns:minmax(0,1fr) 240px}#gv article h2{font-size:36px}}
 @media print{#gv{display:none!important}}
-#gv.gv-cop{background-size:cover;background-position:center}
+#gv.gv-cop{background-size:cover;background-position:center;background-repeat:no-repeat}
 #gv .gv-st>.gv-l:first-child{margin-top:20px}
