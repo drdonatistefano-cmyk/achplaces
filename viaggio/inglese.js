@@ -402,6 +402,8 @@ var INGLESE={
 "Mostra l'elenco": "Show the list",
 "Alza o abbassa l'elenco": "Raise or lower the list",
 "Che cosa vedi nell'elenco": "What the list shows",
+"Rimasti fuori": "Left out",
+"Rocche, castelli e palazzi qui intorno": "Castles, forts and historic palaces nearby",
 "Scegli il pranzo": "Choose lunch",
 "Scegli la cena": "Choose dinner",
 "Niente con questo filtro.": "Nothing with this filter.",

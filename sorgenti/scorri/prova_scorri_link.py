@@ -63,7 +63,7 @@ async def main():
             errori.append(f"vecchio: un luogo della guida di prima non apre il suo comune ({st})")
         # 27/12/2026: tutti i luoghi di Bologna si aprono anche col nome intero, come li scrivono il viaggio e le altre guide
         male = await pg.evaluate("""async()=>{const c=SCORRI.G().COMUNI.find(x=>x.slug==='bologna-bo'),m=[];for(const p of c.places){location.hash='#luogo-bologna-bo--'+p.id;await new Promise(r=>setTimeout(r,60));
-          const h=document.querySelector('#scheda .shero h2');if(document.getElementById('scheda').hidden||!h||h.textContent.trim()!==p.name)m.push(p.id)}return [c.places.length,m]}""")
+          const h=document.querySelector('#scheda h2');if(document.getElementById('scheda').hidden||!h||h.textContent.trim()!==p.name)m.push(p.id)}return [c.places.length,m]}""")
         if male[0] < 70 or male[1]:
             errori.append(f"Bologna: {len(male[1])} schede su {male[0]} non si aprono dal link: {male[1][:4]}")
         await pg.close()

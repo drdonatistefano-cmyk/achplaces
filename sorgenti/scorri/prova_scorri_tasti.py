@@ -28,7 +28,7 @@ async def main():
                 prova(n + "i tasti stanno dentro le card", not x, x[:5]); d = await g.evaluate("(()=>{const r=document.getElementById('zonab').getBoundingClientRect();return r.height})()"); prova(n + "«Tutta la guida» si tocca bene", d >= 24, d)
                 if F and not q: await g.screenshot(path=f"{F}/tasti-card-{w}.png")
                 await g.goto("about:blank"); await g.goto(U + "scorri/index.html" + q + "#luogo=roma-rm--villa-di-livia-a-prima-porta"); await g.wait_for_selector(".sch .evqlogo", timeout=20000); await g.wait_for_timeout(400)
-                x = await g.evaluate("(()=>{const a=document.querySelector('.sch .evqlogo'),r=a.getBoundingClientRect(),v=a.firstElementChild.getBoundingClientRect(),t=document.querySelector('.sch .sgb svg.ic').getBoundingClientRect();return [v.left-r.left,v.top-r.top,v.right-r.right,v.bottom-r.bottom,r.width-t.width,r.top-t.top].map(Math.abs)})()")
+                x = await g.evaluate("(()=>{const a=document.querySelector('.sch .evqlogo'),r=a.getBoundingClientRect(),v=a.firstElementChild.getBoundingClientRect(),t=document.querySelector('.sch .sgb:not(.pri) svg.ic').getBoundingClientRect();return [v.left-r.left,v.top-r.top,v.right-r.right,v.bottom-r.bottom,r.width-t.width,r.top-t.top].map(Math.abs)})()")
                 prova(n + "il tondo «Eventi» è al suo posto, grande come gli altri", max(x) <= 2, x)
                 if F and not q: await g.locator(".sch .sgrid").screenshot(path=f"{F}/tasti-scheda-{w}.png")
                 await g.goto(U + "fonti/index.html" + q); await g.wait_for_timeout(300); prova(n + "Archivio delle fonti non sborda", await g.evaluate("document.documentElement.scrollWidth<=innerWidth"))

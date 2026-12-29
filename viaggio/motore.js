@@ -53,9 +53,13 @@ function entra(p,g,a,d){var o=aperto(p,g);if(!o)return a;for(var i=0;i<o.length;
 /* ---- quanto vale una tappa: notorietà nella guida, UNESCO, vicinanza; di lunedì i musei scendono ---- */
 function valore(p,o,giorno){var v=100-13*Math.log(1+(p.rk||18000)/150)/Math.LN2;
   if(p.unesco)v+=10;if(p.foto)v+=3;if(p.avviso)v-=8;if(!p.vero)v-=12;
-  v-=km(o.base,p.q)*(o.modo==="p"?5:.7);
+  v-=km(o.base,p.q)*(o.modo==="p"?5:.7);if(ROCCA(p))v+=8;
   if(settimana(giorno)===1&&p.cat===1&&!p.ore)v-=22;if(o.bonus)v+=o.bonus(p);
   return v}
+/* rocche, castelli, torri e palazzi storici: quello che si cerca in un borgo (Stefano 29/12/2026: «la rocca di Lugo come fai a non averla?») */
+function ROCCA(p){return p.t==="luogo"&&(p.sub==="Castelli e fortezze"||/^(rocca|castel|castello|fortezza|forte|torre|palazzo)\b/i.test(p.n))}
+/* il luogo da cui comincia il viaggio: il migliore del comune scelto. Due giorni a Lugo in auto finivano tutti a Ravenna */
+function diCasa(D,o,giorno,usati){var b=null,bv=-1e9;D.l.forEach(function(p){if(p.c!==o.nome||p.pv!==o.pv||!p.vero||!p.foto||usati[p.id]||o.via&&o.via[p.id]||o.cat&&o.cat.length&&o.cat.indexOf(p.cat)<0||km(o.base,p.q)>6||chiuso(p,giorno))return;var v=valore(p,o,giorno)+(ROCCA(p)?25:0);if(v>bv){bv=v;b=p}});return b}
 function adatti(D,o){return D.l.filter(function(p){
   if(o.cat&&o.cat.length&&o.cat.indexOf(p.cat)<0)return false;
   if(o.modo==="p"&&!p.vero)return false;
@@ -169,9 +173,11 @@ function inAuto(o){return Object.assign({},o,{modo:"a",raggio:Math.min(RAGGIO.a,
 function modoGiorno(o,l){return o.modo==="p"&&l.some(function(p){return p.q&&km(o.base,p.q)>RAGGIO.p})?inAuto(o):o}
 function componi(D,o){return componiDa(D,o)}
 function componiDa(D,o0){var o=o0,usati={},scarti={},G=[],piatti={},cene={};var cand=adatti(D,o);for(var kt in (o.tavole||{}))cene[o.tavole[kt]]=1;      // scelti a mano: non si ripropongono altrove
-  var candP=cand;for(var i=0;i<o0.giorni;i++){o=o0.basi&&o0.basi[i]?Object.assign({},o0,o0.basi[i]):o0;cand=candP;var g=piu(o.giorno,i),gia=((o.fissi||[])[i]||[]).map(function(id){return D.id[id]}).filter(Boolean),l;
+  var candP=cand;for(var i=0;i<o0.giorni;i++){o=o0.basi&&o0.basi[i]?Object.assign({},o0,o0.basi[i]):o0;cand=candP;var casa=null,g=piu(o.giorno,i),gia=((o.fissi||[])[i]||[]).map(function(id){return D.id[id]}).filter(Boolean),l;
     if(o.fissi&&o.fissi[i])l=gia.filter(function(p){return p.t==="luogo"});
-    else l=scegli(cand.filter(function(p){return !usati[p.id]&&!((o.fissi||[]).some(function(f){return f&&f.indexOf(p.id)>=0}))}),o,g,[]);
+    else{var lib=cand.filter(function(p){return !usati[p.id]&&!((o.fissi||[]).some(function(f){return f&&f.indexOf(p.id)>=0}))});l=scegli(lib,o,g,[]);
+      /* in auto, se il comune scelto non è entrato nel primo giorno, il giorno si rifà partendo da lì */
+      if(!i&&o.modo==="a"&&!o.bonus&&!l.some(function(p){return p.c===o.nome})){casa=diCasa(D,o,g,usati);if(casa)l=scegli(lib,o,g,[casa])}}
     if(o0.modo==="p"){if(o0.fissi&&o0.fissi[i])o=modoGiorno(o0,l);
       else if(l.length<2){var ca=adatti(D,inAuto(o0)).filter(function(p){return !usati[p.id]}),la=scegli(ca,inAuto(o0),g,[]);if(la.length>l.length){l=la;o=inAuto(o0);cand=ca}}}
     var ev=gia.filter(function(p){return p.t==="evento"});
@@ -185,6 +191,7 @@ function componiDa(D,o0){var o=o0,usati={},scarti={},G=[],piatti={},cene={};var 
     for(;;){c2=Object.assign({},cene);p2=Object.assign({},piatti);fatta=giornata(D,l,o,g,c2,p2,sera,i,mano,pin);
       /* scelte nostre: una tappa che si troverebbe chiusa, o che fa sforare la giornata, lascia il posto a un'altra */
       var R=RITMO[o.ritmo]||RITMO.giusto,via=fatta.righe.filter(function(r){return (r.chiuso||r.poco||r.buio)&&r.x.t==="luogo"}).pop()||(fatta.fine>R.fine+60&&l.length>1?fatta.righe.filter(function(r){return r.x.t==="luogo"}).pop():null);
+      if(via&&casa&&via.x===casa&&l.length>1)via=fatta.righe.filter(function(r){return r.x.t==="luogo"&&r.x!==casa}).pop()||via;      // il luogo del comune scelto non si toglie: cede il posto un altro
       if((o.fissi&&o.fissi[i])||!via||++prova>8)break;var ko=via.x;scarti[g+ko.id]=1;var chiusa=via.chiuso||via.poco||via.buio;delete usati[ko.id];l=l.filter(function(p){return p!==ko});
       if(chiusa)l=scegli(cand.filter(function(p){return (!usati[p.id]||l.indexOf(p)>=0)&&!scarti[g+p.id]}),o,g,l);l.forEach(function(p){usati[p.id]=1});l=ordina(l,o,g)}
     cene=c2;piatti=p2;G.push(fatta)}
@@ -263,6 +270,15 @@ function dintorni(D,o,G,i,quanti){quanti=quanti||12;var nel={},g=G[i],R=15;
     locali:giro(D.r.filter(function(r){return piace(r,o)&&!chiuso(r,g.giorno)}),function(r,d){return r.s-d}),
     eventi:giro(D.e.filter(function(e){return giorniEvento(e,g.giorno)}),function(e,d){return (giorniEvento(e,g.giorno)===2?20:0)+(e.tipo==="s"?6:e.tipo==="m"?4:0)-d*.6})}}
 
+/* ---- «Rimasti fuori» (Stefano 29/12/2026 19:16: «se non è inclusa sia almeno proposta»): che cosa vale la pena e non è entrato nel viaggio.
+   casa: i luoghi del comune scelto e quelli accanto alle tappe del giorno; rocche: rocche, castelli e palazzi nei dintorni, dai più vicini al giro ---- */
+function restano(D,o,G,i,n){n=n||4;var nel={},g=G[i],T=g.righe.map(function(r){return r.x.q}).filter(Boolean);if(!T.length)T=[o.base];G.forEach(function(h){h.righe.forEach(function(r){nel[r.x.id]=1})});
+  var l=D.l.filter(function(p){return p.foto&&p.vero&&!nel[p.id]&&!(o.via&&o.via[p.id])&&!chiuso(p,g.giorno)}).map(function(p){var d=Math.min.apply(null,T.map(function(q){return km(q,p.q)})),s=strada(T.reduce(function(a,q){return km(q,p.q)<km(a,p.q)?q:a},T[0]),p.q,d<1.5?"p":"a");return {x:p,d:d,k:s.k,m:s.m,piedi:s.piedi,qui:p.c===o.nome&&p.pv===o.pv,v:valore(p,Object.assign({},o,{modo:"a",base:p.q}),g.giorno)}});
+  function ord(a,b){return b.w-a.w}
+  var casa=l.filter(function(z){z.w=z.v+(z.qui?30:0)+(ROCCA(z.x)&&z.qui?25:0)-z.d*4;return z.qui&&z.d<15||z.d<(o.modo==="p"?2.5:6)}).sort(ord).slice(0,n);
+  var rocche=l.filter(function(z){z.w=z.v+(z.x.sub==="Castelli e fortezze"?15:0)-z.d*1.6;return ROCCA(z.x)&&casa.indexOf(z)<0&&z.d<=25}).sort(ord).slice(0,n);
+  return {casa:casa,rocche:rocche}}
+
 /* ---- Google Maps con tutte le tappe (collegamento libero, senza chiave: nessun dato di Google entra nella guida) ---- */
 function mappe(punti,modo){if(!punti.length)return "";var f=function(q){return q[0]+","+q[1]};var a=punti.length>1?punti[0]:null,b=punti[punti.length-1],m=punti.slice(1,-1).slice(0,9);
   return "https://www.google.com/maps/dir/?api=1"+(a?"&origin="+f(a):"")+"&destination="+f(b)+(m.length?"&waypoints="+encodeURIComponent(m.map(f).join("|")):"")+"&travelmode="+(modo==="p"?"walking":"driving")}
@@ -270,6 +286,6 @@ function mappe(punti,modo){if(!punti.length)return "";var f=function(q){return q
 /* gli orari rifatti con la strada vera (tratti), stesse tappe nello stesso ordine */
 function rifai(G,o,tratti){if(G.modo==="a"&&o.modo==="p")o=inAuto(o);var T=orologio(G.righe.map(function(r){return r.x}),o,G.giorno,tratti,G.pin,G.pausa);avvisa(T.righe,G.giorno,G.sole,G.sera);G.righe=T.righe;G.fine=T.fine;avvisaCena(G)}
 
-var M={colloca:function(seq,x,o,G,pin){return colloca(seq,x,G.modo==="a"&&o.modo==="p"?inAuto(o):o,G.giorno,pin,G.sera)},oreBuone:oreBuone,ferma:ferma,diGiorno:diGiorno,posto:posto,allaLuce:allaLuce,scuro:scuro,LUCE:LUCE,dintorni:dintorni,GUIDE:GUIDE,TIPI:TIPI,DOVE:DOVE,piace:piace,t:frase,frase:frase,rifai:rifai,aperto:aperto,chiuso:chiuso,km:km,cinque:cinque,strada:strada,tramonto:tramonto,piu:piu,settimana:settimana,festa:festa,pasqua:pasqua,leggi:leggi,componi:componi,orologio:orologio,ordina:ordina,cambia:cambia,mappe:mappe,hhmm:hhmm,RAGGIO:RAGGIO,RITMO:RITMO,PRANZO:PRANZO,giorniEvento:giorniEvento,minutiOra:minutiOra};
+var M={restano:restano,colloca:function(seq,x,o,G,pin){return colloca(seq,x,G.modo==="a"&&o.modo==="p"?inAuto(o):o,G.giorno,pin,G.sera)},oreBuone:oreBuone,ferma:ferma,diGiorno:diGiorno,posto:posto,allaLuce:allaLuce,scuro:scuro,LUCE:LUCE,dintorni:dintorni,GUIDE:GUIDE,TIPI:TIPI,DOVE:DOVE,piace:piace,t:frase,frase:frase,rifai:rifai,aperto:aperto,chiuso:chiuso,km:km,cinque:cinque,strada:strada,tramonto:tramonto,piu:piu,settimana:settimana,festa:festa,pasqua:pasqua,leggi:leggi,componi:componi,orologio:orologio,ordina:ordina,cambia:cambia,mappe:mappe,hhmm:hhmm,RAGGIO:RAGGIO,RITMO:RITMO,PRANZO:PRANZO,giorniEvento:giorniEvento,minutiOra:minutiOra};
 if(typeof module!=="undefined")module.exports=M;else fuori.VIAGGIO=M;
 })(typeof window!=="undefined"?window:this);

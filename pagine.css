@@ -1,63 +1,47 @@
-/* 22/11/2026: grafica istituzionale dal logo di Places (coccarda verde). Solo questo file: le pagine non cambiano. */
-@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(/font/space-grotesk-600.woff2) format("woff2")}
-@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(/font/space-grotesk-700.woff2) format("woff2")}
-:root{--ink:#231d18;--soft:#6f655a;--line:#e6dccb;--paper:#fffdf9;--bg:#f6efe4;--acc:#2f7a5c;--acc-ink:#225c45;--acc-soft:#e7f1eb;
---head:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
-@media(prefers-color-scheme:dark){:root{--ink:#f2ebe1;--soft:#b0a597;--line:#302a25;--paper:#1d1a17;--bg:#141210;--acc:#7cc3a1;--acc-ink:#a6dbc0;--acc-soft:#1b2a23}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--sans);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
-main.w{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 32px 34px;box-shadow:0 1px 2px rgba(35,29,24,.04),0 10px 30px -18px rgba(35,29,24,.18)}
-@media(max-width:560px){main.w{border-radius:0;border-left:0;border-right:0;padding:22px 18px 28px}}
-.w{max-width:780px;margin:0 auto;padding:0 20px}
-header.top{background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:28px}
+/* 29/12/2026 (Stefano 19:03 «rifare tutto in modo elegante»): le pagine fisse nello stile della guida nuova. Solo questo file: le pagine non cambiano. */
+@font-face{font-family:Titoli;font-weight:700;font-display:swap;src:url(/font/space-grotesk-700.woff2) format("woff2")}
+@font-face{font-family:Testo;font-weight:400;font-display:swap;src:url(/font/inter-400.woff2) format("woff2")}
+@font-face{font-family:Testo;font-weight:600;font-display:swap;src:url(/font/inter-600.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#16211b;--soft:#58635c;--line:#e1e6e2;--paper:#fff;--bg:#fff;--acc:#1f6b4f;--acc-ink:#164f3a;--acc-soft:#eaf2ed;
+--head:Titoli,"Avenir Next",sans-serif;--sans:Testo,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--sans);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+.w{max-width:820px;margin:0 auto;padding:0 24px}main.w{padding-top:36px;padding-bottom:20px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}header.top .w{display:flex;align-items:center;gap:16px;max-width:1420px;min-height:64px}
 @media(min-width:561px){header.top{position:sticky;top:0;z-index:5}html{scroll-padding-top:80px}a,button,input{scroll-margin-top:80px}}
-header.top .w{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-.marchio{display:inline-flex;align-items:center;gap:10px;font:700 17px/1 var(--head);letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
-.marchio::before{content:"";width:34px;height:34px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%232f7a5c'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23f6efe4' stroke-width='2.4'/%3E%3Cg transform='translate(17 15) scale(.66)' stroke='%23f6efe4' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z'/%3E%3Ccircle cx='50' cy='40' r='5' fill='%23f6efe4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-nav.guide{margin-left:auto;display:flex;gap:6px;font-size:14px}
-nav.guide a{color:var(--ink);text-decoration:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-weight:600;background:var(--paper)}
-nav.guide a:hover{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
-@media(max-width:560px){nav.guide{margin-left:0;width:100%}nav.guide a{flex:1;text-align:center;padding:7px 6px}}
-.briciole{font-size:13.5px;color:var(--soft);margin:0 0 12px}
-.briciole a{color:var(--soft);text-decoration-color:var(--line)}
-h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;color:var(--ink)}
-h1{font-size:34px;line-height:1.12;margin:0 0 12px;font-weight:700}
-h2{font-size:23px;line-height:1.2;margin:34px 0 6px;scroll-margin-top:76px;font-weight:700}
-h3{font-size:18.5px;line-height:1.25;margin:26px 0 4px;font-weight:600;scroll-margin-top:76px}
-h3 a,h2 a{color:var(--ink);text-decoration:none}
-h3 a:hover,h2 a:hover{color:var(--acc-ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 40%,transparent);text-underline-offset:3px}
-:target{scroll-margin-top:76px}@media(max-width:560px){:target,h2,h3{scroll-margin-top:12px}}h3:target{color:var(--acc-ink)}
-article.luogo:has(h3:target){background:var(--acc-soft);border-radius:12px;padding:14px 16px 6px;margin-left:-16px;margin-right:-16px;border-top-color:transparent}
-.lede{font-size:18px;color:color-mix(in srgb,var(--ink) 82%,var(--paper));margin:0 0 18px}
-.avviso{background:#fbf3e2;border:1px solid #ecdcb8;border-radius:12px;padding:12px 14px;margin:18px 0;font-size:15px;color:#4a3a1c}
-@media(prefers-color-scheme:dark){.avviso{background:#2c2416;border-color:#4a3c22;color:#ecdcb8}}
-.apri{display:inline-flex;align-items:center;gap:8px;margin:6px 0 22px;padding:11px 18px;border:0;border-radius:999px;background:var(--acc);
-color:#fff;text-decoration:none;font:600 15px var(--sans);box-shadow:0 6px 16px -8px color-mix(in srgb,var(--acc) 70%,transparent)}
-.apri::after{content:"\2192"}
-.apri:hover{background:var(--acc-ink)}
-article.luogo{border-top:1px solid var(--line);padding-top:18px;margin-top:26px}
-.meta{font-size:13.5px;color:var(--acc-ink);font-weight:600;margin:2px 0 8px}
-.tag{display:inline-block;margin-right:8px}
-ul.fatti{list-style:none;padding:0;margin:12px 0;font-size:15px;border-left:3px solid var(--acc-soft);padding-left:14px}
-ul.fatti li{margin:4px 0}
-ul.fatti b{font-weight:600;color:var(--soft)}
-.fonti{font-size:13.5px;color:var(--soft)}
-.fonti a{color:var(--soft)}
-ul.elenco{columns:2;column-gap:28px;padding-left:18px}
-ul.elenco li::marker{color:var(--acc)}
-@media(max-width:560px){ul.elenco{columns:1}h1{font-size:27px}}
-a{color:var(--acc-ink);text-underline-offset:2px}
-footer{margin-top:28px;padding:20px 0 40px;font-size:13.5px;color:var(--soft)}
-/* 22/11 sera: come «🧭 Guida» di AchRecipes, sul telefono «Mappa e filtri» diventa un pulsante che galleggia in fondo */
-@media(max-width:560px){
-nav.guide a[href="/"]{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;flex:none;width:auto;
-display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 24px;border:0;border-radius:999px;color:#fff;font:700 16px var(--sans);white-space:nowrap;
-background:#2f7a5c;box-shadow:0 12px 28px -10px rgba(29,74,56,.85)}
-nav.guide a[href="/"]::before{content:"\1F9ED";font-size:18px}
-nav.guide a[href="/"]:hover{background:linear-gradient(135deg,#225c45,#2f7a5c);color:#fff}
-body{padding-bottom:84px}
-}
-footer a{color:var(--soft)}
+.marchio{display:inline-flex;align-items:center;gap:11px;min-height:44px;font:700 18px/1.1 var(--head);letter-spacing:-.015em;text-decoration:none;color:var(--ink)}
+.marchio::before{content:"";width:40px;height:40px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%232f7a5c'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23f6efe4' stroke-width='2.4'/%3E%3Cg transform='translate(17 15) scale(.66)' stroke='%23f6efe4' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z'/%3E%3Ccircle cx='50' cy='40' r='5' fill='%23f6efe4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+nav.guide{margin-left:auto;display:flex;gap:4px;font-size:15px}
+nav.guide a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:22px;color:var(--ink);font-weight:600;text-decoration:none}
+nav.guide a:hover{background:var(--acc-soft);color:var(--acc-ink)}
+.briciole{font-size:14.5px;color:var(--soft);margin:0 0 10px}.briciole a{display:inline-block;color:var(--soft);text-decoration:none}.briciole a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--ink);overflow-wrap:break-word}
+h1{font-size:clamp(32px,5.4vw,48px);line-height:1.07;letter-spacing:-.025em;margin:0 0 14px}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.02em;margin:44px 0 10px;scroll-margin-top:84px}
+h3{font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:30px 0 4px;scroll-margin-top:84px}
+h3 a,h2 a{color:var(--ink);text-decoration:none}h3 a:hover,h2 a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+:target{scroll-margin-top:84px}@media(max-width:560px){:target,h2,h3{scroll-margin-top:14px}}h3:target{color:var(--acc-ink)}
+.lede{font-size:19px;line-height:1.55;margin:0 0 18px}
+.avviso{margin:18px 0;padding:2px 0 2px 16px;border-left:3px solid #d9a441;font-size:16px}
+.apri{display:inline-flex;align-items:center;gap:9px;min-height:48px;margin:8px 0 22px;padding:9px 20px;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none}
+.apri::after{content:"\2192"}.apri:hover{background:var(--acc-ink)}
+article.luogo{border-top:1px solid var(--line);padding-top:4px;margin-top:30px}article.luogo h3{font-size:23px}
+.meta{font-size:14.5px;color:var(--acc);font-weight:600;margin:2px 0 10px}.tag{display:inline-block;margin-right:8px}
+ul.fatti{list-style:none;margin:18px 0;padding:0;border-top:1px solid var(--line);font-size:16px}
+ul.fatti li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+ul.fatti b{font-weight:400;color:var(--soft);overflow-wrap:normal}
+.fonti{font-size:14.5px;color:var(--soft);overflow-wrap:anywhere}.fonti a{color:var(--soft)}
+ul.elenco{columns:2;column-gap:36px;list-style:none;margin:8px 0;padding:0}ul.elenco li{break-inside:avoid;border-bottom:1px solid var(--line)}
+ul.elenco a{display:inline-block;padding:9px 0;color:var(--ink);font-weight:600;text-decoration:none}ul.elenco a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:3px}ul.elenco .meta{color:var(--soft);font-weight:400}
+a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--acc-ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+footer{margin-top:48px;padding:22px 0 40px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}footer .w{max-width:1420px}footer p{max-width:86ch}footer a{color:var(--ink);font-weight:600}
+/* sul telefono «Mappa e filtri» è un pulsante che galleggia in fondo */
+@media(max-width:560px){.w{padding:0 20px}main.w{padding-top:22px}header.top .w{min-height:58px;gap:8px}.marchio{font-size:16.5px;gap:9px}nav.guide{font-size:14.5px;gap:0}nav.guide a{padding:0 9px}
+ul.elenco{columns:1}ul.fatti li{grid-template-columns:118px minmax(0,1fr);font-size:15.5px}h2{font-size:24px}
+nav.guide a[href="/"]{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;height:50px;padding:0 26px;border-radius:25px;background:var(--acc);color:#fff;font-size:16px;white-space:nowrap;box-shadow:0 4px 20px rgba(16,30,22,.28)}
+nav.guide a[href="/"]:hover{background:var(--acc-ink);color:#fff}body{padding-bottom:84px}
+/* le pagine con la ✕: le guide sorelle vanno sotto il nome, per non finirle addosso */
+body:has(.chiudi) header.top .w{padding-right:66px}body:has(.chiudi) header.top nav.guide a:not([href="/"]){display:none}}
 /* 9/12/2026 ✕ per uscire, in alto a destra; 26/12: scritta qui (prima era solo in pagine.css e la ricostruzione l'aveva tolta) */
-.chiudi{position:fixed;top:calc(8px + env(safe-area-inset-top));right:12px;z-index:21;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font:600 18px/1 var(--sans);text-decoration:none}
-.chiudi:hover{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
-@media(min-width:561px) and (max-width:920px){.chiudi+header.top .w{padding-right:72px}}
+.chiudi{position:fixed;top:calc(8px + env(safe-area-inset-top));right:14px;z-index:21;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font:600 18px/1 var(--sans);text-decoration:none}
+.chiudi:hover{border-color:var(--ink);color:var(--ink)}@media(min-width:561px){body:has(.chiudi) header.top .w{padding-right:76px}}

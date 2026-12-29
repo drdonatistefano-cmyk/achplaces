@@ -157,11 +157,11 @@ async def giro(b, nome, w, h, errori):
     await pg.wait_for_timeout(500)
     await spia("aggregato comuni")
     await pg.screenshot(path=f"/tmp/scorri-{nome}-9-comuni.png")
-    await pg.click(".acard >> nth=0 >> .apill >> nth=0")
+    await pg.click(".acard .an >> nth=0")
     await pg.wait_for_timeout(500)
     r3 = await pg.evaluate("()=>[window.S.cat.size,SCORRI.stato.drill.length]")
-    if r3 != [1, 1]:
-        errori.append(f"{nome}: l'icona della categoria nel riquadro non porta alla categoria ({r3})")
+    if r3 != [0, 1]:
+        errori.append(f"{nome}: il riquadro non si apre ({r3})")
     await spia("dentro il riquadro")
     await pg.evaluate("window.S.cat.clear();SCORRI.stato.drill=[];SCORRI.tutto()")
     await pg.evaluate("SCORRI.cambiaZona('tutti');SCORRI.stato.grp='z';SCORRI.stato.drill=[];SCORRI.tutto()")

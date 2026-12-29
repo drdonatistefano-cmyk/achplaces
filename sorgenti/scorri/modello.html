@@ -111,7 +111,6 @@ a.tondo#langbtn{display:flex;min-width:0;height:auto;padding:0;border:0;border-r
 .piede a{color:var(--terra-ink);font-weight:650}.piede .legale{display:block;margin-top:6px}
 .vuoto{height:100%;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:30px;color:#e9e2d6;scroll-snap-align:start;font-size:15px}
 .vuoto button{background:var(--terra);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700}
-.vuoto.chiaro{color:var(--mute);height:auto;padding:60px 20px}
 .altri{display:block;margin:18px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:750;color:var(--terra-ink);grid-column:1/-1}
 /* ---------- scorrimento a tutto schermo ---------- */
 #schermo{position:fixed;inset:0;z-index:30;background:#111}
@@ -185,11 +184,6 @@ body.inluogo #sezioni,body.inluogo #filtri{display:none}
 .mtm small{color:var(--mute);font-weight:600}.mtm.on{background:var(--terra);color:#fff}.mtm.on small{color:rgba(255,255,255,.8)}
 .vicino{position:absolute;z-index:500;right:12px;bottom:84px;background:var(--terra);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .avviso{position:absolute;z-index:500;left:12px;right:70px;top:60px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px}
-.cerca{display:flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 14px;margin-bottom:12px}
-.cerca input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink)}
-.risultato{display:block;width:100%;text-align:left;padding:10px 2px;border-bottom:1px solid var(--line)}
-.risultato b{font-family:var(--serif);font-size:15.5px;display:block}
-.risultato span{font-size:12.5px;color:var(--mute)}
 .leaflet-popup-content{font-family:var(--sans);font-size:13px}
 .leaflet-popup-content b{font-family:var(--serif);font-size:15px}
 .leaflet-popup-content button{margin-top:6px;background:var(--terra);color:#fff;border-radius:999px;padding:5px 10px;font-weight:700;font-size:12px}
@@ -341,8 +335,6 @@ body.compatta #vista{top:calc(var(--alto) - var(--h1,0px))}
 .fx{font-size:13.5px!important;font-weight:800!important;color:var(--ink)!important;background:var(--bg);border:1px solid var(--line)!important;border-radius:999px;padding:7px 13px!important}
 .findietro{font-size:14px!important;font-weight:800;color:#fff!important;background:var(--terra);border-radius:999px;padding:7px 12px!important;margin-right:4px}
 .chiudi{width:auto!important;padding:0 16px;border-radius:999px!important;font-size:15px!important;font-weight:800}
-.sx{width:auto!important;padding:0 14px;border-radius:999px!important;font-size:14px!important}
-.fondo-chiudi{display:block;width:calc(100% - 32px);margin:18px 16px 4px!important;padding:13px;border-radius:999px;background:var(--terra);color:#fff;font-weight:800;font-size:15px;text-align:center}
 .sezioni button .tx{font-style:normal;font-size:11px;opacity:.85;margin-left:2px}
 .tsez{margin:12px 0 4px}
 .tcat{display:flex;align-items:baseline;justify-content:space-between;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--cc);font-size:16px;font-weight:800}
@@ -356,8 +348,6 @@ body.compatta #vista{top:calc(var(--alto) - var(--h1,0px))}
 .ttipo .tok{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--cc);color:#fff;font-style:normal;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .lnum button{font-size:12.5px;color:#fff;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;font-weight:650}
 .lnum button:hover{background:rgba(255,255,255,.32)}
-.tiles .acard .apill{cursor:pointer;font-family:inherit}
-.tiles .acard .apill:hover{background:rgba(255,255,255,.4)}
 /* ---------- 3/12 v5: estetica e stabilità ---------- */
 .pagina{overflow-x:hidden}
 @media (max-width:699px){#filtrifoglio>div,#zonafoglio>div,#scheda>div,#foglio>div{height:86dvh;max-height:86dvh}}
@@ -372,42 +362,10 @@ body.compatta #vista{top:calc(var(--alto) - var(--h1,0px))}
 .va.tk{background:var(--terra);border-color:var(--terra)}.va.tk svg{fill:#fff!important}
 .va.apri{margin-left:auto;height:32px!important;width:auto!important;padding:0 12px!important;background:var(--terra-soft);border-color:transparent}
 /* scheda completa: foto grande in testa */
-.sch{padding:0 0 18px!important}
-.sch>*:not(.shero){margin-left:16px;margin-right:16px}
-.shero{position:relative;min-height:230px;display:flex;align-items:flex-end;color:#fff;border-radius:20px 20px 0 0;overflow:hidden;margin-bottom:8px}
-.shero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 100%)}
-.shero .shtx{position:relative;padding:16px}
-.shero .skick{display:inline-block;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px;margin-bottom:8px;text-transform:none;letter-spacing:0}
-.shero h2{font-family:var(--serif);font-size:30px;line-height:1.05;margin:0 0 6px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-.shero .scom{font-size:14.5px;opacity:.92;color:#fff}
-.sx{position:absolute;z-index:2;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);color:#fff;font-size:17px;font-weight:800}
-.sgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px 6px!important}
-.sgb{background:none!important;border:0!important;min-height:0!important;padding:4px 0!important;font-size:11.5px!important;font-weight:700!important;color:var(--ink)!important;gap:6px!important}
-.sgb svg.ic{width:48px!important;height:48px!important;padding:13px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--terra-ink)}
-.sgb.pri svg.ic{background:var(--terra);border-color:var(--terra);color:#fff}
-.sgb .waic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#e3f6ea}.sgb .waic svg{width:22px;height:22px}
-.sgb .evqlogo svg{width:48px!important;height:48px!important}
-.sgb small{font-size:10px!important}
-@media (min-width:700px){.sgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.shero{min-height:280px}.shero h2{font-size:36px}}
 /* aggregati: riquadri verticali con foto, stile TikTok */
 .tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 @media (min-width:700px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @media (min-width:1100px){.tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
-.tiles .acard{position:relative;display:block;margin:0;padding:0;aspect-ratio:9/14;border:0;border-radius:16px;overflow:hidden;color:#fff;box-shadow:0 4px 14px rgba(30,40,25,.16)}
-.tiles .acard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.tiles .acard:hover img{transform:scale(1.04)}
-.tiles .acard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.82) 100%)}
-.tiles .acard>*:not(img){position:absolute;z-index:1}
-.tiles .acard .ac{top:8px;left:8px;flex-direction:row;justify-content:flex-start;text-align:left;display:flex;align-items:baseline;gap:4px;min-width:0;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);padding:3px 9px;border-radius:999px}
-.tiles .acard .ac b{font-family:var(--sans);font-size:15px;color:#fff;line-height:1.2}.tiles .acard .ac small{font-size:11px;color:rgba(255,255,255,.85)}
-.tiles .acard .ab{left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:3px}
-.tiles .acard .an{font-family:var(--serif);font-size:19px;line-height:1.1;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.tiles .acard .as{font-size:11.5px;color:rgba(255,255,255,.85)}
-.tiles .acard .ap{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
-.tiles .acard .apill{font-size:11px;font-weight:750;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.2);border:0;color:#fff}
-.tiles .acard .aplay{top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
-.tiles .acard .aplay svg{width:16px;height:16px;fill:#fff}
-.tiles .acard .aentra{top:48px;right:8px;font-size:11.5px;font-weight:800;background:#fff;color:var(--ink);border-radius:999px;padding:4px 9px}
 /* ---------- 3/12 v4: «Dove» chiaro, aggregatore discreto, foglio Filtri a menu ---------- */
 .zonab{flex-direction:column;align-items:flex-start;gap:0;line-height:1.1;padding:4px 12px 5px!important;border-radius:14px!important;max-width:52vw}
 .zonab small{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
@@ -452,82 +410,19 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .tipi .lab{flex:none;align-self:center;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-right:2px}
 .gcrumb{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 2px 2px;font-size:13.5px}
 .gcrumb button{font-weight:750;color:var(--terra);padding:4px 6px;border-radius:8px}.gcrumb button[aria-current]{color:var(--ink)}.gcrumb span{color:var(--faint)}
-.acard{display:flex;align-items:stretch;gap:10px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;box-shadow:0 1px 2px rgba(40,50,30,.06),0 4px 14px rgba(40,50,30,.06);cursor:pointer}
-.acard .ab{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.acard .an{font-family:var(--serif);font-size:19px;line-height:1.15}.acard .as{font-size:12.5px;color:var(--mute)}
-.acard .ap{display:flex;flex-wrap:wrap;gap:4px}.apill{font-size:12px;font-weight:750;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-.acard .at{font-size:12.5px;color:#4a4f47;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.acard .ac{flex:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;min-width:62px;text-align:right}
-.acard .ac b{font-family:var(--serif);font-size:26px;color:var(--terra-ink);line-height:1}.acard .ac small{font-size:11.5px;color:var(--mute);font-weight:650}
-.acard .aaz{display:flex;gap:6px;margin-top:6px}.acard .aaz span{font-size:12.5px;font-weight:800;color:#fff;background:var(--terra);border-radius:999px;padding:5px 10px}.acard .aaz span.sec{background:var(--terra-soft);color:var(--terra-ink)}
 .abanner{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--terra-soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px}.abanner a{font-weight:750;color:var(--terra-ink)}
 .va.apri{width:auto;padding:0 11px;border-radius:999px;font-weight:800;font-size:13px;color:var(--terra-ink);white-space:nowrap}
 #scheda>div{max-height:92dvh}
-.sch{padding:0 16px 18px}
-.shead{display:flex;gap:12px;align-items:flex-start;padding:14px 0 6px}
-.shead img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none}
-.skick{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
-.shead h2{font-family:var(--serif);font-size:24px;line-height:1.1;margin:3px 0}
-.scom{font-size:13.5px;color:var(--mute)}
-.gnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;font-size:13px;color:var(--mute)}
-.gnav button{font-weight:750;color:var(--terra);padding:6px 4px}.gnav button:disabled{opacity:.3}
-.smeta{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
-.mst{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--terra-soft);color:var(--terra-ink)}
-.mst .em{font-style:normal}.mst.free{background:#e3f1e6;color:#2f6b3f}.mst.paid{background:#fbe8d6;color:#a2531c}.mst.unk{background:#ece7df;color:var(--mute)}.mst.closed{background:#fbdcdc;color:#9b1c1c}.mst.warn{background:#fff0c9;color:#7a5600}
-.lead{font-size:15.5px;line-height:1.55;margin:4px 0 10px}
-.why{font-size:14.5px;line-height:1.5;background:var(--bg);border-radius:12px;padding:10px 12px;margin-bottom:10px}
-.cnote{display:flex;gap:8px;font-size:14px;line-height:1.45;background:#fff6e0;border-radius:12px;padding:10px 12px;margin-bottom:10px}
-.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
-.sgb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:68px;padding:8px 4px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:750;line-height:1.2}
-.sgb small{display:block;font-size:10.5px;font-weight:600;color:var(--mute)}
-.sgb.pri{background:var(--terra);border-color:var(--terra);color:#fff}.sgb.pri small{color:rgba(255,255,255,.85)}
-.sgb .ic{width:20px;height:20px}.sgb.wa{color:#1e8e4d}.sgb.evq .evqlogo svg{width:30px;height:30px}
-.tixn{font-size:12px;color:var(--mute);margin:-4px 0 10px}
-.srows{border-top:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
-.srow>span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding-top:2px}
 .flink{color:var(--terra-ink);font-weight:700}.evqn{font-size:12px;color:var(--mute)}
-.srcd{margin:12px 0;font-size:13.5px}.srcd summary{font-weight:800;cursor:pointer;color:var(--terra-ink)}.srcd summary span{font-weight:600;color:var(--mute)}
-.srcd ul{list-style:none;margin-top:8px}.srcd li{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;justify-content:space-between}.srcd li a{color:var(--terra-ink)}
-.rel{flex:none;font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;background:#e3f1e6;color:#2f6b3f}.rel.ric,.rel:not(.uff){background:#fff0c9;color:#7a5600}
-.scorr{font-size:13px;color:var(--mute);margin-top:6px}.scorr a{color:var(--terra-ink);font-weight:700}
-.fcred{display:block;font-size:11.5px;color:var(--mute);margin-top:10px}
-@media (min-width:700px){.sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#scheda>div{max-width:640px}}
+@media (min-width:700px){#scheda>div{max-width:640px}}
 @media (min-width:1600px){.elenco-pag,.luogo-pag{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ---------- v9 (3/12 11:15): scheda più ordinata, informazioni in alto; velocità ---------- */
 /* sui telefoni il vetro sfocato su ogni scheda dell'elenco rallenta lo scorrimento: colore pieno, stesso aspetto */
-.voce .vcuore,.tiles .acard .ac,.tiles .acard .aplay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.tiles .acard .ac{background:rgba(0,0,0,.5)!important}.voce .vcuore{background:rgba(0,0,0,.42)!important}.tiles .acard .aplay{background:rgba(255,255,255,.32)!important}
+.voce .vcuore{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.voce .vcuore{background:rgba(0,0,0,.42)!important}
 /* il browser disegna solo le schede vicine allo schermo */
 .voce{content-visibility:auto;contain-intrinsic-size:auto 520px}
-.tiles .acard{content-visibility:auto;contain-intrinsic-size:auto 240px}
-.cop img,.acard img{background:transparent}
+.cop img{background:transparent}
 /* testa della scheda più bassa: il nome sulla foto, e subito sotto le informazioni */
-.shero{min-height:168px!important;margin-bottom:0!important}
-.shero h2{font-size:26px!important;margin-bottom:4px!important}
-.shero .shtx{padding:14px 16px!important}
-@media (min-width:700px){.shero{min-height:210px!important}.shero h2{font-size:32px!important}}
-.sch .gnav{margin-top:10px}
-.sfatti{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px!important;margin-bottom:4px!important}
-.sfatti>div{display:flex!important;flex-direction:column;gap:3px;padding:10px 12px!important;border:1px solid var(--line)!important;border-radius:14px;background:#fff;min-width:0;font-size:13.5px;line-height:1.35}
-.sfatti>div>span{font-size:10.5px!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:0!important}
-.sfatti>div>div{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
-.sfatti>div>div:empty::after{content:"—";color:var(--mute);font-weight:600}
-.sfatti small{display:block;font-size:11.5px;font-weight:600;color:var(--mute);margin-top:2px}
-.sfatti .sfi.verde{background:#eef7f0;border-color:#cfe6d6!important}.sfatti .sfi.arancio{background:#fff5ea;border-color:#f1dcc2!important}
-.sfatti .flink{font-weight:800}
-.sfatti .orst{display:block;font-weight:800}.sfatti .orst.si{color:#1d6b45}.sfatti .orst.no{color:#a3391f}.sfatti .orlink{margin-top:4px;font-size:12.5px}
-.ortutti summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font-size:13px;font-weight:750;list-style:none;color:var(--ink)}.ortutti summary::-webkit-details-marker{display:none}.ortutti summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 8px}.ortutti[open] summary::after{transform:rotate(-135deg);margin-top:4px}
-.ortutti p{margin:6px 0 2px;font-size:12px;font-weight:800;color:var(--mute)}.ortutti ul{list-style:none;margin:0;padding:0;font-size:13.5px;font-weight:600}.ortutti li{display:flex;gap:10px;padding:4px 0;border-top:1px solid var(--line)}.ortutti li b{flex:none;width:92px;font-weight:750}
-.ortutti small a{color:inherit}.sfatti{grid-auto-flow:dense}.sfatti>div:has(.ortutti[open]){grid-column:1/-1}
-@media (min-width:700px){.sfatti{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.sch .sgrid{margin:14px 16px 6px!important;padding:12px 6px;border-radius:18px;background:var(--bg)}
-.sch .sgb svg.ic{background:#fff!important}
-.sch .sgb.pri svg.ic{background:var(--bc,#d9480f)!important}
-.sch .lead{font-size:16px;line-height:1.6;margin-top:14px!important}
-.sch .sgb.pri small{color:var(--mute)!important}
-.sch .smeta{margin:2px 16px 12px!important}
-.sch .srows{margin-top:6px}
 /* sul telefono la scheda sale quasi fino in cima */
 @media (max-width:699px){#scheda>div{height:94dvh!important;max-height:94dvh!important}}
 /* ---------- v10 (3/12 11:47 «va tutto a scatti»): la pagina non cambia mai posizione né altezza ----------
@@ -568,66 +463,23 @@ body.inscorri #vista,body.inscorri header,body.inscorri nav.basso{visibility:hid
 .isv.sc{stroke:currentColor!important;width:1.05em;height:1.05em;vertical-align:-.16em;flex:none}
 i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 /* ---------- v12: scheda in stile TikTok ---------- */
-.sch .sgrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px 4px!important;margin:16px 12px 6px!important;padding:16px 4px 14px!important;background:#fff!important;border:1px solid var(--line);border-radius:22px!important;box-shadow:0 6px 22px rgba(20,30,20,.06)}
-.sch .sgb{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0;min-height:0!important;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
-.sch .sgb svg.ic,.sch .sgb .waic,.sch .sgb .evqlogo{width:52px!important;height:52px!important;padding:14px!important;border-radius:50%!important;background:var(--bc,#3a6a48)!important;color:#fff!important;stroke:#fff!important;border:0!important;box-shadow:0 5px 14px color-mix(in srgb,var(--bc,#3a6a48) 38%,transparent)!important;flex:none;box-sizing:border-box;transition:transform .15s ease}
-.sch .sgb .waic svg,.sch .sgb .evqlogo svg,.sch .sgb .evqlogo img{width:24px;height:24px}
-.sch .sgb:active svg.ic,.sch .sgb:active .waic{transform:scale(.92)}
-.sch .sgb>span:not(.waic):not(.evqlogo){font-size:11.5px!important;font-weight:650!important;line-height:1.2!important;color:var(--ink)!important;text-align:center;max-width:100%;padding:0 2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:normal;overflow-wrap:anywhere}
-.sch .sgb small{display:none!important}
-.sch .tixn{margin:4px 18px 10px!important;font-size:11.5px!important;color:var(--mute);line-height:1.4}
 /* righe: ogni informazione col suo cerchietto */
-.sch .srows{margin:10px 12px!important;background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 14px}
-.sch .srows .srow{display:grid!important;grid-template-columns:36px 1fr!important;grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-items:center;padding:12px 0!important;border-bottom:1px solid var(--line)!important}
-.sch .srows .srow:last-child{border-bottom:0!important}
-.sch .srows .srow .sri{grid-row:1/3;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--terra-ink)}
-.sch .srows .srow .sri svg{width:18px;height:18px}
-.sch .srows .srow>span{font-size:10.5px!important;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--mute)!important;padding:0!important;width:auto!important}
-.sch .srows .srow>div{font-size:14.5px!important;font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere}
-.sch .srows .srow .flink{text-decoration:none!important;font-weight:750}
-.sch .sfatti .sri{display:none}
 /* fonti, pagina del luogo, correzione, crediti */
-.sch .srcd{margin:10px 12px!important;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px}
-.sch .srcd summary{list-style:none;display:flex;align-items:center;gap:8px}.sch .srcd summary::-webkit-details-marker{display:none}
-.sch .srcd summary::before{content:"";width:22px;height:22px;flex:none;background:var(--terra-ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/%3E%3C/svg%3E") center/contain no-repeat}
-.sch .srcd summary::after{content:"›";margin-left:auto;font-size:20px;color:var(--mute);transition:transform .2s}.sch .srcd[open] summary::after{transform:rotate(90deg)}
-.sch .scorr{margin:8px 18px!important;font-size:12.5px!important;color:var(--mute);text-align:center;line-height:1.45}
-.sch .scorr a{font-weight:750;text-decoration:none!important;color:var(--terra-ink)}
-.sch #fcredw{display:block;margin:14px 18px 0;font-size:11px;color:var(--mute);text-align:center;line-height:1.4;overflow-wrap:anywhere}
-.sch #fcredw a{color:var(--mute)!important;text-decoration:none!important}
-.sch .fondo-chiudi{background:var(--ink)!important;margin:16px 12px 8px!important;width:calc(100% - 24px)!important}
-@media (min-width:700px){.sch .sgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 /* v12 velocità (Stefano 16:10 «va tutto a tratti»): niente vetro sfocato in nessun punto. Sull'iPhone ogni sfocatura sopra
    una foto o sopra l'elenco che scorre va ricalcolata a ogni fotogramma; al suo posto un fondo pieno un po' più scuro. */
 *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.genere,.shero .skick{background:rgba(0,0,0,.34)!important}
+.genere{background:rgba(0,0,0,.34)!important}
 .luogoS{background:rgba(0,0,0,.36)!important}
 .tasto .icona{background:rgba(0,0,0,.34)!important}
 /* ---------- v13 ---------- */
 /* menu in basso: solo il centro, un pallino per livello */
 /* tasti della scheda eleganti (Stefano 16:37 «troppo colorati … tipo quella di TikTok su Events»): tutti uguali, scuri, icona bianca */
-.sch .sgb svg.ic,.sch .sgb .waic,.sch .sgb .evqlogo,.sch .sgb.pri svg.ic{background:#222b26!important;box-shadow:0 3px 10px rgba(20,28,24,.18)!important}
-.sch .sgb.pri svg.ic{background:var(--terra)!important}
-.sch .sgb>span:not(.waic):not(.evqlogo){color:#2b332e!important;font-weight:600!important}
 /* scheda sul PC: grande, intera, su due colonne, con lo sfondo scuro dietro */
 @media (min-width:1000px){
  #scheda{background:rgba(12,16,14,.62)!important;display:flex;align-items:center;justify-content:center}
  #scheda[hidden]{display:none!important}
  #scheda>div{position:relative!important;inset:auto!important;transform:none!important;margin:0!important;width:min(1120px,94vw)!important;max-width:none!important;height:min(90vh,940px)!important;max-height:none!important;border-radius:24px!important;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
  #scheda .fcorpo{height:100%;padding:0!important;overflow:hidden!important}
- #scheda .sch.due{display:grid!important;grid-template-columns:minmax(0,46%) minmax(0,54%);height:100%;padding:0!important}
- #scheda .sch.due>.sca,#scheda .sch.due>.scb{overflow-y:auto;height:100%;min-height:0;overscroll-behavior:contain}
- #scheda .sch.due>.sca{background:#f4f1ea;border-right:1px solid var(--line);padding-bottom:18px}
- #scheda .sch.due>.scb{padding:8px 6px 20px}
- #scheda .sch.due .shero{min-height:340px!important;border-radius:0!important;margin:0!important}
- #scheda .sch.due .shero h2{font-size:32px!important}
- #scheda .sch.due .sfatti{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:14px 14px 4px!important}
- #scheda .sch.due .sgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin:14px!important}
- #scheda .sch.due .lead{font-size:17px!important;margin:12px 16px!important}
- #scheda .sch.due .gnav{margin:8px 16px 0!important}
- #scheda .sch.due>.sca,#scheda .sch.due>.scb{margin:0!important}
- #scheda .sch.due .sgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px 2px!important}
- #scheda .sch.due .sgb svg.ic,#scheda .sch.due .sgb .waic,#scheda .sch.due .sgb .evqlogo{width:48px!important;height:48px!important;padding:13px!important}
 }
 /* ---------- v14 (Stefano 3/12 16:48) ---------- */
 /* «Dove»: una pillola chiara ed elegante, con il segnaposto nel cerchio e la freccia */
@@ -696,7 +548,7 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 .gruppo{box-shadow:0 -40px 0 0 var(--bg)}
 /* sul PC niente Scorri a tutto schermo: via i tasti play e «Sfoglia da qui» (9/12/2026: Stefano non vuole più il nome «Scorri», la guida si chiama «la guida»; i pulsanti «Sfoglia», come su Dinners) */
 @media (min-width:1100px) and (hover:hover){
-.tiles .acard .aplay,#lscorri,#scheda [data-scorri]{display:none!important}
+#lscorri,#scheda [data-scorri]{display:none!important}
  .voce{cursor:pointer}
 }
 .leaflet-tooltip.mnum{background:none;border:0;box-shadow:none;color:#fff;font-weight:800;font-size:10.5px;padding:0}.leaflet-tooltip.mnum::before{display:none}
@@ -708,32 +560,7 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 .alede .altx{flex:1;min-width:0;display:flex;flex-direction:column}.alede .altx b{font-size:15px;color:var(--ink)}
 .alede .altx small{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .alede i{font-style:normal;font-weight:800;color:var(--terra-ink);font-size:13.5px;flex:none}
-.tiles .acard .ainfo{position:absolute;z-index:3;bottom:10px;right:10px;padding:5px 11px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 /* 16/12/2026: descrizione e cenni storici non oltre ~72 caratteri per riga su iPad e PC (si leggono meglio); fonti in piccolo */
-.sch.area .lead{max-width:72ch}.sch.area .anota a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.sch.area .afatti{display:flex;gap:8px;margin:14px 16px 4px!important}
-.sch.area .afatti div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}
-.sch.area .afatti b{font-size:22px;color:var(--terra-ink);line-height:1.1}.sch.area .afatti span{font-size:12px;color:var(--mute);font-weight:650}
-.sch.area .aazioni{display:flex;gap:8px;flex-wrap:wrap;margin:12px 16px!important}
-.sch.area .aazioni>*{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none}
-.sch.area .aazioni .apri1{background:var(--terra);color:#fff;border-color:var(--terra)}
-.sch.area .atit{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 16px 8px!important;font-weight:800}
-.sch.area .acats{display:flex;gap:7px;overflow-x:auto;margin:0 16px!important;padding-bottom:4px;scrollbar-width:none}
-.sch.area .acats button{flex:none;width:86px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:14px;background:#fff;border:1px solid var(--line)}
-.sch.area .acats .tic{width:30px;height:30px;margin:0;box-shadow:none}.sch.area .acats b{font-size:11.5px}.sch.area .acats small{font-size:10.5px;color:var(--mute)}
-.sch.area .aric{display:flex;flex-wrap:wrap;gap:6px;margin:0 16px!important}
-.sch.area .aric span{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px}
-.sch.area .atop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 16px!important}
-.sch.area .atop button{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;color:#fff}
-.sch.area .atop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sch.area .atop button>b,.sch.area .atop button>small{position:relative;z-index:1;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.sch.area .atop button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.75))}
-.sch.area .atop b,.sch.area .atop small{position:relative;z-index:1}.sch.area .atop b{font-size:12.5px;line-height:1.2}.sch.area .atop small{font-size:11px;opacity:.85}
-.sch.area .acom{display:flex;flex-wrap:wrap;gap:6px;margin:0 16px!important}
-.sch.area .acom button{padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13px}
-.sch.area .acom small{color:var(--mute);font-weight:650}
-.sch.area .anota{margin:16px 18px 0!important;font-size:11px;color:var(--mute);text-align:center}
-@media (min-width:1000px){#scheda .sch.area{display:block!important;overflow-y:auto!important;height:100%}.sch.area .atop{grid-template-columns:repeat(6,minmax(0,1fr))}.sch.area .shero{min-height:300px!important}}
 /* ---------- v19: mappa a tutto schermo ---------- */
 .mgrande{position:absolute;z-index:500;right:12px;top:54px;width:42px;height:42px;border-radius:12px;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
 .mgrande .isv{width:20px;height:20px}
@@ -768,24 +595,18 @@ body.mappagrande .mfil{display:inline-flex!important}
    (sul telefono, a 3 pixel per punto, otto carte in memoria) e la sfocatura di 30 px andava ricalcolata a ogni
    fotogramma dello scorrimento. Ora si sfoca un'immagine otto volte più piccola e la si ingrandisce: stesso aspetto,
    circa 60 volte meno lavoro per la scheda grafica. */
-.shero .fblur,.cop .fblur{z-index:0}
+.cop .fblur{z-index:0}
 .sfondo.graf::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 13%,rgba(0,0,0,0) 33%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.85) 100%)}
 .sfondo.graf::before{content:"";position:absolute;inset:0;opacity:.22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E")}
 .carta .dis{top:calc(10px + env(safe-area-inset-top));height:100%;opacity:.9}
-.shero .dis{opacity:.85;-webkit-mask-image:linear-gradient(#000 30%,transparent 85%);mask-image:linear-gradient(#000 30%,transparent 85%)}
-.cop .dis,.shero .dis,.atop .dis{z-index:0}
+.cop .dis,.atop .dis{z-index:0}
 .cop .ftondo{left:auto;right:10px;top:48px;width:64px;height:64px;position:absolute!important}
-.shero .ftondo{left:14px;right:auto;top:12px;width:58px;height:58px;position:absolute!important}
-.shero .shtx{position:relative;z-index:1}
-.shero .sx{z-index:4}
 /* v29: schizzo a carboncino ricavato dalla foto, nello scorrimento */
 /* 5/12/2026 (Stefano 10:00 «esteticamente gradevole… affini al luogo», 10:54 «procedi»): dove c'è, il carboncino artistico
    calcolato una volta dalla foto intera del luogo (c/<luogo>.webp, sorgenti/foto/carboncino.py) al posto dello schizzo fatto
    nel telefono dalla miniatura 168×168. */
 /* 27/12/2026: sui telefoni il tasto «Foto» arrivava oltre il bordo della card e il tondo «Eventi» della scheda usciva dal suo cerchio */
    /* la card intera apre già la scheda */
-.sch .sgb .evqlogo{padding:0!important;background:none!important;display:block!important;overflow:hidden}.sch .sgb .evqlogo svg,.sch .sgb .evqlogo img{width:100%!important;height:100%!important;display:block;margin:0!important;padding:0!important}
-#scheda .sch.due .sgb .evqlogo{padding:0!important}
 /* tasti scritti: almeno 24 punti da toccare */
 button.dove,button.flink{padding-block:4px!important;margin-block:-4px!important;min-height:24px}
 /* v34 (Stefano 4/12 18:05 «la palla in alto è troppo grande, copre la scritta, farla un po' più piccola»): la bolla scelta
@@ -884,7 +705,7 @@ html.fitto .voce a.vfoto{right:0;top:50%;transform:translateY(-50%);color:var(--
 html.fitto .tiles{grid-template-columns:minmax(0,1fr)!important;gap:0!important}html.fitto .elenco-pag>.attivi,html.fitto .elenco-pag>.alede{margin-bottom:0!important}
 html.fitto .acard{aspect-ratio:auto!important;height:55px!important;min-height:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;border-bottom:1px solid var(--line);overflow:hidden}html.fitto .acard::after,html.fitto .acard::before{display:none!important}
 html.fitto .acard>img{position:absolute!important;inset:4px auto auto 0!important;width:46px!important;height:46px!important;border-radius:12px}
-html.fitto .acard .ab{position:absolute!important;inset:0 150px 0 58px!important;padding:5px 0 0!important;display:block!important;background:none!important;color:var(--ink)!important;text-shadow:none!important}
+html.fitto .acard .ab{position:absolute!important;inset:0 90px 0 58px!important;padding:5px 0 0!important;display:block!important;background:none!important;color:var(--ink)!important;text-shadow:none!important}
 html.fitto .acard .an{display:block;font-size:16px!important;line-height:1.3;color:var(--ink)!important;text-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.fitto .acard .as{display:block;font-size:13.5px!important;color:var(--mute)!important;opacity:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.fitto .acard .ap,html.fitto .acard .aplay{display:none!important}
 html.fitto .acard .ac{position:absolute!important;left:auto!important;right:66px!important;top:50%!important;transform:translateY(-50%);background:none!important;color:var(--mute)!important;padding:0!important;text-shadow:none!important;box-shadow:none!important}html.fitto .acard .ac b{color:var(--ink)}
@@ -915,6 +736,71 @@ html.fitto #filtri .chip.tip{width:auto!important;flex-direction:row!important;g
 .vuoto{color:var(--mute)}
 @media (min-width:1000px){#schermo{background:#eef1ee!important}.frecce button{background:#fff!important;color:var(--ink)!important;box-shadow:0 2px 10px rgba(16,30,22,.15)}.aiuto{color:var(--mute)!important}.aiuto kbd{border-color:#b9c1bb!important}}
 @media (max-height:520px){.carta{flex-direction:row}.carta .sfondo{flex:0 0 42%;min-height:0}#schermo .testo{flex:1;max-height:100%;margin:0 0 0 -18px;border-radius:22px 0 0 22px}}
+/* ---- 29/12/2026 (Stefano 19:03 «devi rifare tutto in modo elegante»): scheda, zone, riquadri, ricerca, fogli ---- */
+.foglio>div,#scheda>div{border-radius:22px 22px 0 0;background:#fff}#scheda>div{overflow:hidden}
+.fcorpo.sch{padding:0 0 calc(22px + env(safe-area-inset-bottom))!important}.sch>*,.sca>*,.scb>*{margin-left:20px;margin-right:20px}
+.shero{position:relative;height:min(38vh,320px);margin:0!important;overflow:hidden;background-size:cover}
+.shero .dis{opacity:.85}.shero.senzafoto{background:linear-gradient(#f1f4f1,#dfe6e1)!important}.atf .dis,.rif .dis{opacity:.85}
+.sx{position:absolute;z-index:4;right:14px;top:14px;height:42px;padding:0 16px;border-radius:21px;background:#fff;color:var(--ink);font-size:15px;font-weight:600;box-shadow:0 2px 10px rgba(16,30,22,.22)}
+.stx{position:relative;z-index:1;margin:-22px 0 0!important;padding:20px 20px 0;border-radius:22px 22px 0 0;background:#fff}
+.skick{display:block;color:color-mix(in srgb,var(--cc,var(--terra)) 85%,#000);font-size:14px;font-weight:600;line-height:1.4}
+.sch h2{margin:2px 0 0;font:700 clamp(26px,7.2vw,34px)/1.1 var(--serif);letter-spacing:-.022em;overflow-wrap:anywhere}
+.scom{min-height:32px;margin-top:2px;color:var(--mute);font-size:16px;text-align:left}.scom:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sinfo{margin:4px 0 0;font-size:15px;font-weight:600;line-height:1.5}.sinfo span+span::before{content:" · ";font-weight:400;color:var(--faint);white-space:pre}.sinfo .chiuso{color:#a3341a}
+.lead{margin-top:12px;font-size:16.5px;line-height:1.55;max-width:66ch}.why{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--mute);max-width:66ch}.why b{font-weight:600;color:var(--ink)}
+.cnote{margin-top:12px;padding:2px 0 2px 14px;border-left:3px solid #d9a441;font-size:15px;line-height:1.5}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 2px;margin-top:18px}
+.sgb{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:64px;padding:8px 2px;border-radius:12px;color:var(--ink);font-size:12.5px;line-height:1.25;text-align:center;text-decoration:none}.sgb:hover{background:var(--terra-soft)}
+.sgb svg.ic{width:25px;height:25px;flex:none;stroke-width:1.600}.sgb small{display:none}.sgb>span:not(.waic):not(.evqlogo){max-width:100%;overflow-wrap:anywhere}
+.sgb .waic,.sgb .waic svg,.sgb .evqlogo,.sgb .evqlogo svg,.sgb .evqlogo img{display:block;width:25px;height:25px;margin:0;padding:0}.sgb .waic svg{fill:currentColor}
+.sgb.pri{order:-1;grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;min-height:50px;margin-bottom:4px;padding:6px 16px;border-radius:14px;background:var(--terra);color:#fff;font-size:16px;font-weight:600}.sgb.pri:hover{background:var(--terra-ink)}.sgb.pri small{display:inline;margin-left:8px;font-size:13px;font-weight:400;color:#ffffffd9}.sgb.pri svg.ic{width:22px;height:22px}
+.sgb.pri[role=note]{background:var(--terra-soft);color:var(--terra-ink)}
+.tixn{margin-top:8px;font-size:13px;line-height:1.45;color:var(--mute)}
+.srows{margin-top:18px;border-top:1px solid var(--line)}.srow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}.srow>span{color:var(--mute);font-size:14.5px;line-height:1.55}.srow>div{overflow-wrap:anywhere}.srow small{display:block;font-size:13.5px;color:var(--mute)}
+.flink{color:var(--terra);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-align:left}
+.orst{display:block;font-weight:600}.orst.si{color:#1d6b45}.orst.no{color:#a3341a}.orlink{margin-top:4px}
+.ortutti summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font-size:14.5px;font-weight:600;list-style:none}.ortutti summary::-webkit-details-marker{display:none}.ortutti summary::after{content:"";width:7px;height:7px;margin:-3px 0 0 8px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}.ortutti[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.ortutti p{margin:6px 0 2px;font-size:13.5px;font-weight:600;color:var(--mute)}.ortutti ul{list-style:none;margin:0;padding:0}.ortutti li{display:flex;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:14.5px}.ortutti li b{flex:none;width:92px;font-weight:400;color:var(--mute)}.ortutti small a{color:inherit}
+.srcd{font-size:15px;border-bottom:1px solid var(--line)}.srcd summary{display:flex;align-items:center;gap:6px;min-height:48px;font-weight:600;cursor:pointer;list-style:none}.srcd summary::-webkit-details-marker{display:none}.srcd summary span{font-weight:400;color:var(--mute)}.srcd summary::after{content:"";width:8px;height:8px;margin-left:auto;margin-right:4px;border:solid var(--mute);border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}.srcd[open] summary::after{transform:rotate(225deg)}
+.srcd ul{list-style:none;margin:0;padding:0 0 10px}.srcd li{display:flex;gap:12px;justify-content:space-between;padding:7px 0;line-height:1.4}.srcd li a{color:var(--terra);text-underline-offset:3px;overflow-wrap:anywhere}.rel{flex:none;font-size:13.5px;color:var(--mute)}.rel:not(.uff){color:#8a4b12}
+.gnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;font-size:14px;color:var(--mute)}.gnav button{min-height:44px;font-weight:600;font-size:15px;color:var(--terra)}.gnav button:disabled{opacity:.35}
+.scorr{margin-top:14px;font-size:14px;line-height:1.5;color:var(--mute)}.scorr a{color:var(--terra);font-weight:600;text-underline-offset:3px}
+#fcredw{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--mute);overflow-wrap:anywhere}#fcredw a{color:inherit;text-underline-offset:2px}.fcred{display:block}
+.fondo-chiudi{display:block;width:calc(100% - 40px);min-height:48px;margin-top:18px;border:1px solid #c3cbc5;border-radius:14px;font-size:16px;font-weight:600}.fondo-chiudi:hover{border-color:var(--ink)}
+@media (min-width:700px) and (max-width:999px){.sgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.shero{height:340px}#scheda>div{border-radius:22px}}
+@media (min-width:1000px){#scheda .fcorpo{height:100%;padding:0!important;overflow:hidden!important}#scheda .sch.due{display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%)}
+ #scheda .sch.due>.sca,#scheda .sch.due>.scb{height:100%;min-height:0;margin:0!important;overflow-y:auto;overscroll-behavior:contain}#scheda .sch.due>.sca{display:flex;flex-direction:column;border-right:1px solid var(--line);padding-bottom:18px}#scheda .sch.due>.scb{padding:26px 14px 26px}
+ #scheda .sch.due .shero{flex:1 1 auto;min-height:300px;height:auto}#scheda .sch.due .sgrid{flex:none;grid-template-columns:repeat(5,minmax(0,1fr))}#scheda .sch.due .stx{margin:0!important;padding:0 20px;border-radius:0}.sch h2{font-size:38px}
+ #scheda .sch.due .sx{right:auto;left:16px;top:16px}#scheda .sch.due .fondo-chiudi{display:none}}
+/* zone, province, regioni */
+.afatti b{font-weight:600}.afatti i{font-style:normal;font-weight:400;color:var(--mute)}
+.aazioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.aazioni>*{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid #c3cbc5;border-radius:14px;color:var(--ink);font-size:15.5px;font-weight:600;text-decoration:none}.aazioni .apri1{border-color:var(--terra);background:var(--terra);color:#fff}
+.atit{margin-top:26px!important;margin-bottom:10px;font:700 20px/1.25 var(--serif);letter-spacing:-.015em}
+.acats,.aric,.acom{display:flex;flex-wrap:wrap;gap:8px}.acats button,.acom button,.aric span{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;font-size:14.5px;font-weight:600}.acats button:hover,.acom button:hover{border-color:var(--ink)}.acats small,.acom small{font-size:13.5px;font-weight:400;color:var(--mute)}
+.acats .tic{width:auto!important;height:auto!important;margin:0 0 0 -3px!important;background:none!important;box-shadow:none!important;color:var(--cc)}.acats .tic .isv{width:20px;height:20px;stroke:currentColor!important;stroke-width:1.700!important}.acats b{font-weight:600}
+.aric span{padding:0;border:0;min-height:28px;margin-right:12px;font-weight:400}.aric b{font-weight:600}.aric .isv{color:var(--terra)}
+.atop{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}.atop button{display:block;text-align:left;min-width:0}.atf{position:relative;display:block;aspect-ratio:4/5;margin-bottom:7px;border-radius:14px;overflow:hidden}.atf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.atop b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 15px/1.25 var(--serif);letter-spacing:-.01em}.atop small{display:block;font-size:13.5px;color:var(--mute)}
+.anota{margin-top:16px;font-size:13px;line-height:1.5;color:var(--mute)}.anota a{color:inherit;text-underline-offset:2px}
+@media (min-width:1000px){#scheda .sch.area{display:block;overflow-y:auto!important}.sch.area .fondo-chiudi{width:calc(100% - 68px)}#scheda .sch.area.due{display:block}#scheda .sch.area .shero{height:320px}#scheda .sch.area .stx{padding:24px 34px 0}.sch.area>*:not(.shero):not(.stx){margin-left:34px;margin-right:34px}.sch.area{padding-bottom:30px!important}#scheda .sch.area .sx{left:auto;right:16px}.atop{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* riquadri: foto e sotto nome e numeri */
+.tiles{margin-top:0!important;gap:24px 14px!important}.acard{position:relative;display:block;color:var(--ink);background:none!important;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 300px}
+.acard>img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:18px;object-fit:cover}.acard:not(:has(>img))::before{content:"";display:block;aspect-ratio:4/5;border-radius:18px;background:linear-gradient(#f1f4f1,#dfe6e1)}.acard .ac,.acard .ap,.acard .aplay{display:none}.acard .ab{display:block;padding-top:10px}
+.acard .an{display:block;font:700 18px/1.22 var(--serif);letter-spacing:-.015em}.acard .as{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--mute)}
+.acard .ainfo,.acard .aentra{position:absolute;z-index:2;top:8px;right:8px;min-height:36px;padding:0 13px;border-radius:18px;background:#fff;font-size:13.5px;font-weight:600;box-shadow:0 1px 6px rgba(16,30,22,.18)}.acard .aentra~.ainfo{display:none}
+@media (min-width:700px){.tiles{gap:30px 20px!important}}@media (min-width:1100px){.tiles{gap:32px 22px!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}.acard>img{transition:opacity .2s}.acard:hover .an{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}}
+/* ricerca */
+.cercapag{padding:10px 14px 120px!important}.cerca{display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;border:1px solid #c3cbc5;border-radius:25px;background:#fff}.cerca:focus-within{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra)}.cerca input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:16.5px var(--sans);color:var(--ink)}
+.cerca svg,.riscom svg{flex:none;width:21px;height:21px;fill:none;stroke:var(--mute);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cercapag .testa{margin:14px 0 4px!important;font-size:14.5px;font-weight:400;color:var(--mute)}#ovunque{color:var(--terra);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.riscom{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:4px;border-bottom:1px solid var(--line);text-align:left}.riscom svg{stroke:var(--terra);margin:0 12px}.riscom b{font:700 17px var(--serif)}.riscom span{color:var(--mute);font-size:14px}
+.risultato{display:flex;align-items:center;gap:12px;width:100%;padding:6px 0;border-bottom:1px solid var(--line);text-align:left}.rif{position:relative;flex:none;width:48px;height:48px;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#fff}.rif img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rif .isv{width:22px;height:22px;stroke:currentColor}
+.rit{min-width:0}.rit b{display:block;font:700 16px/1.3 var(--serif);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rit small{display:block;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:1000px){.cercapag{max-width:880px;margin:0 auto;padding:18px 24px 80px!important}.risultato:hover,.riscom:hover{background:var(--terra-soft)}}
+/* salvati e filtri senza risultati */
+.vuoto.chiaro{height:auto;padding:12vh 24px 40px;gap:8px;color:var(--mute);font-size:16px;line-height:1.5}.vuoto.chiaro svg{width:44px;height:44px;fill:none;stroke:var(--terra);stroke-width:1.4;stroke-linejoin:round}.vuoto.chiaro b{font:700 24px/1.2 var(--serif);color:var(--ink)}.vuoto.chiaro p{max-width:34ch}.vuoto.chiaro button{min-height:48px;margin-top:10px;padding:0 24px;border-radius:14px;font-weight:600;font-size:16px}
+/* fogli dei filtri */
+/* piede */
+.profilo>.piede{margin-left:20px;margin-right:20px}.piede{margin-top:30px!important;padding:22px 0 8px!important;border-top:1px solid var(--line)!important;font-size:13.5px!important;line-height:1.55!important;color:var(--mute)!important;text-align:left}.piede .seguici{justify-content:flex-start;gap:6px 14px}.piede .seg-t{font-weight:600}.piede .seg-f{font-style:normal;flex-basis:100%;text-align:left}.piede .seg-i a{width:40px!important;height:40px!important;border:0!important;background:none!important;color:var(--ink)}.piede .seg-i svg{width:22px;height:22px}.piede .legale{margin-top:10px;font-size:14.5px}.piede .legale a{display:inline-block;min-height:32px;line-height:32px}
 /* la pagina del comune */
 .profilo{padding:0 0 110px!important;display:block!important}
 .ptesta{position:relative}.pcov{position:relative;height:min(34vh,270px);overflow:hidden}.pcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1170,7 +1056,7 @@ function disegnaSezioni(){
 }
 var RICONOSCIMENTI=[["unesco","🌍","UNESCO",tono("#1f5fa8")],["fai","🛡️","FAI",tono("#b3261e")],["borghi","🏘️","Borghi più belli",tono("#8a5a2b")],["arancione","🟠","Bandiera arancione",tono("#e8710a")]];
 /* aggregatore della guida («− Luoghi +»): gli stessi livelli, nello stesso ordine (aggpm-js: a r z v c p) */
-var LV=["a","r","z","v","c","p"],NOMI_LV={a:["🇮🇹","Nord-Sud"],r:["🧭","Regioni"],z:["🍇","Zone"],v:["🗺️","Province"],c:["🏘️","Comuni"],p:["📍","Luoghi"]};
+var LV=["a","r","z","v","c","p"],NOMI_LV={a:["🌍","Nord-Sud"],r:["🧭","Regioni"],z:["🍇","Zone"],v:["🗺️","Province"],c:["🏘️","Comuni"],p:["📍","Luoghi"]};
 /* in una regione «Regioni» e «Nord-Sud» avrebbero un riquadro solo; in una provincia anche «Province»; in un comune solo «Luoghi» */
 function LVv(){if(!V0||V0.all)return LV;if(!V0.isProv)return ["p"];var r=V0.regione&&V0.regione!=="tutte",pv=(V0.provs||[]).length;
   return LV.filter(function(g){return !(r&&(g==="a"||g==="r"))&&!(pv===1&&!V0.coms.length&&g==="v")})}
@@ -1319,7 +1205,7 @@ function apriFiltri(dove){
       if(liv==="grp")h=LVv().slice().reverse().map(function(g){return opz("grp",g,NOMI_LV[g][0],NOMI_LV[g][1],null,stato.grp===g,true,{p:"una scheda per luogo",c:"un riquadro per comune",v:"un riquadro per provincia",z:"zone tradizionali (Langhe, Chianti…)",r:"un riquadro per regione",a:"Nord, Centro, Sud e Isole"}[g])}).join("")}
     var n=lista().length;
     F.firstElementChild.innerHTML='<div class="ftesta">'+(liv?'<button class="findietro" data-su>‹ Indietro</button>':"")+"<h4>"+tit+(liv?"":" · "+esc(V0.name))+'</h4><button class="fx" data-chiudi aria-label="Chiudi">✕ Chiudi</button></div><div class="fcorpo">'+h+
-      '</div><div class="fpiede">'+(liv?'<button data-su>‹ Tutti i filtri</button>':'<button data-azz style="background:#c2410c;color:#fff;border-color:#c2410c">✕ Azzera tutto</button>')+'<button class="fvedi" data-chiudi>Mostra '+n.toLocaleString("it-IT")+"</button></div>"}
+      '</div><div class="fpiede">'+(liv?'<button data-su>‹ Tutti i filtri</button>':'<button data-azz>Azzera tutto</button>')+'<button class="fvedi" data-chiudi>Mostra '+n.toLocaleString("it-IT")+"</button></div>"}
   F.onclick=function(e){
     if(e.target===F||e.target.closest("[data-chiudi]")){F.hidden=true;tutto();return}
     if(e.target.closest("[data-su]")){liv="";disegna();return}
@@ -1356,7 +1242,7 @@ function apriZona(){
       var zz={};G.COMUNI.filter(function(c){return c.regione===liv.r}).forEach(function(c){c.places.forEach(function(p){var z=KG.z(p);if(z)zz[z]=(zz[z]||0)+1})});
       var zk=Object.keys(zz).sort(function(a,b){return zz[b]-zz[a]});
       if(zk.length){h+='<div class="zsez">Zone tradizionali</div>';zk.forEach(function(z){h+='<button class="zvoce" data-zz="'+esc(z)+'">🍇 '+esc((ZONE_ACH.n||{})[z]||z)+"<small>"+zz[z]+" luoghi</small></button>"})}}
-    else{tz="tutti";tn=n(G.COMUNI);h+='<button class="zvoce ztutta" data-z="tutti">🇮🇹 Tutta la guida<small>'+n(G.COMUNI).toLocaleString("it-IT")+" luoghi</small></button>";
+    else{tz="tutti";tn=n(G.COMUNI);h+='<button class="zvoce ztutta" data-z="tutti">Tutta la guida<small>'+n(G.COMUNI).toLocaleString("it-IT")+" luoghi</small></button>";
       G.REGIONI.filter(function(r){return G.COMUNI.some(function(c){return c.regione===r[0]})}).forEach(function(r){
         h+='<button class="zvoce" data-r="'+r[0]+'">'+esc(r[1])+'<small>'+n(G.COMUNI.filter(function(c){return c.regione===r[0]})).toLocaleString("it-IT")+' <span class="zfr">›</span></small></button>'})}
     /* 7/12/2026 (Stefano 10:56, foto dall'iPhone: «non c'è modo di mostrare i risultati»): come nei Filtri, in fondo al foglio
@@ -1485,7 +1371,7 @@ function testoScorri(p){return esc(p.desc||"")+(p.why?"<i>"+esc(p.why)+"</i>":""
 /* 29/12/2026 (Stefano 18:04 «un po' troppo carica, più eleganza, più leggibilità, più sobrietà»): la foto vera in alto, nitida, e sotto un foglio
    bianco con nome, comune, una riga di fatti, la descrizione e i tasti in fila. Senza foto del luogo, il disegno del tipo di luogo. */
 function fattiDi(p,pieno){var a=[],pr=prezzoDi(p),t=tempoDi(p),w=p.aw||[],c=catDi(p);if(p.status==="closed")a.push("Chiuso");if(!pieno)a.push(c.tipo||(c.m&&c.m.l));
-  if(p.free!==null)a.push(pr.t);if(t)a.push(t);if(p.unesco)a.push("UNESCO");if(p.fai)a.push("FAI");if(w.indexOf("borghi")>=0)a.push("Borgo più bello");if(w.indexOf("arancione")>=0)a.push("Bandiera arancione");
+  if(p.free!==null)a.push(pr.t);if(t)a.push(t);if(pieno===2){if(p.indoor)a.push("Al coperto");if(p.view)a.push("Panorama");if(p.card)a.push("Card");if(S.near)a.push(fmtKm(distOf(p,S.near))+" km")}if(p.unesco)a.push("UNESCO");if(p.fai)a.push("FAI");if(w.indexOf("borghi")>=0)a.push("Borgo più bello");if(w.indexOf("arancione")>=0)a.push("Bandiera arancione");
   return a.filter(Boolean).map(function(x){return '<span'+(x==="Chiuso"?' class="chiuso"':"")+">"+esc(x)+"</span>"}).join("")}
 function carta(p){
   var el=document.createElement("section");el.className="carta";el._p=p;el.setAttribute("data-pid",p.id);/* 9/12/2026: la lingua inglese carica le traduzioni della provincia */
@@ -1655,19 +1541,14 @@ function apriScheda(p,l){
   var tg=tags(p).replace(/(<span class="mst[^"]*">)([^<A-Za-zÀ-ÿ0-9«(€]+)/gu,'$1<i class="em">$2</i>');
   var nav=l.length>1?'<nav class="gnav" aria-label="Luoghi della selezione"><button data-sn="-1"'+(SCH.i?"":" disabled")+'>‹ Precedente</button><span>'+(SCH.i+1).toLocaleString("it-IT")+" di "+l.length.toLocaleString("it-IT")+'</span><button data-sn="1"'+(SCH.i<l.length-1?"":" disabled")+">Successivo ›</button></nav>":"";
   var F=document.getElementById("scheda");
-  F.firstElementChild.innerHTML='<div class="fcorpo sch">'+
-    '<div class="shero'+(fotoSrc(p.id)?"":" senzafoto")+'" style="background:'+(fotoSrc(p.id)?"url('"+esc(fotoSrc(p.id))+"') center/cover,"+sfondoCol(fotoCol(p.id)||colCat(c.k)):fondoGraf(45,colCat(c.k),p.id))+'">'+(fotoSrc(p.id)?"":disegno(c,"xMidYMin slice",p.id))+'<button class="sx" data-chiudi aria-label="Chiudi">✕ Chiudi</button>'+
-      '<div class="shtx"><span class="skick">'+c.em+" "+esc((CATS[p.cat]||{}).long||"")+" · "+esc(nm(p.sub))+'</span><h2 id="s-title">'+esc(p.name)+'</h2><div class="scom">📍 '+esc(p.com)+" ("+esc(p.comSlug.split("-").pop().toUpperCase())+")</div></div></div>"+
-    nav+
-    (p.statusNote?'<div class="cnote"><span aria-hidden="true">⚠️</span><div>'+esc(p.statusNote)+"</div></div>":"")+
-    /* v9 (Stefano 3/12 11:15): le cose da sapere subito, in alto, in quattro riquadri: ingresso, orari, tempo, accessibilità */
-    '<div class="sfatti"><div class="sfi '+prezzoDi(p).cl+'"><span>Ingresso</span><div>'+esc(p.status==="closed"?"Chiuso":prezzoDi(p).t)+(p.price&&p.price.toLowerCase()!==prezzoDi(p).t.toLowerCase()?"<small>"+esc(p.price.length>70?p.price.slice(0,68)+"…":p.price)+"</small>":"")+"</div></div>"+
-      '<div class="srow"><span>Orari</span><div>'+(p.hoursUrl?'<a class="flink" href="'+esc(p.hoursUrl)+'" target="_blank" rel="noopener">Orari ufficiali ↗</a>':p.free===true&&!p.indoor?"Spazio aperto: verifica eventuali limitazioni":'<a class="flink" href="'+esc(p.official)+'" target="_blank" rel="noopener">'+(p.ownSite===false?"Info sul portale turistico ↗":"Cerca gli orari sul sito ↗")+"</a>")+"</div></div>"+
-      '<div class="srow"><span>Tempo</span><div>'+esc(p.duration||"")+"</div></div>"+
-      '<div class="srow"><span>Accessibilità</span><div>'+esc(p.access||"")+"</div></div></div>"+
+  /* 29/12/2026 (Stefano 19:03 «devi rifare tutto in modo elegante»): foto pulita, sotto il foglio bianco con nome e fatti in una riga, il
+     biglietto in evidenza, gli altri tasti a linea, poi le righe con le informazioni pratiche */
+  F.firstElementChild.innerHTML='<div class="fcorpo sch" style="--cc:'+colCat(c.k)+'">'+
+    '<div class="shero'+(fotoSrc(p.id)?"":" senzafoto")+'" style="background:'+(fotoSrc(p.id)?"url('"+esc(fotoSrc(p.id))+"') center/cover,"+sfondoCol(fotoCol(p.id)||colCat(c.k)):fondoGraf(45,colCat(c.k),p.id))+'">'+(fotoSrc(p.id)?"":disegno(c,"xMidYMin slice",p.id))+'<button class="sx" data-chiudi aria-label="Chiudi">✕ Chiudi</button></div>'+
+    '<div class="stx"><span class="skick">'+esc((CATS[p.cat]||{}).long||"")+" · "+esc(nm(p.sub))+'</span><h2 id="s-title">'+esc(p.name)+'</h2><button class="scom" data-comune>'+esc(p.com)+" ("+esc(p.comSlug.split("-").pop().toUpperCase())+")</button>"+'<p class="sinfo">'+fattiDi(p,2)+"</p></div>"+
+    (p.statusNote?'<div class="cnote">'+esc(p.statusNote)+"</div>":"")+
     '<p class="lead">'+esc(p.desc||"")+"</p>"+
-    (p.why?'<div class="why"><b>Perché andarci.</b> '+esc(p.why)+"</div>":"")+(p.tip?'<div class="cnote"><span aria-hidden="true">💡</span><div>'+esc(p.tip)+"</div></div>":"")+
-    '<div class="smeta">'+tg+"</div>"+
+    (p.why?'<p class="why"><b>Perché andarci.</b> '+esc(p.why)+"</p>":"")+(p.tip?'<div class="cnote">'+esc(p.tip)+"</div>":"")+
     '<div class="sgrid">'+evqBtn(p)+tk+vg+ho+'<a class="sgb" href="'+gm+'" target="_blank" rel="noopener">'+ic("nav")+"<span>Come arrivare</span></a>"+'<a class="sgb sfoto" href="'+fotoUrl(p)+'" target="_blank" rel="noopener">'+IC_FOTO.replace("<svg ",'<svg class="ic" ')+"<span>Foto</span></a>"+cel(p.official,"ext",p.ownSite===false?"Portale turistico":"Sito ufficiale")+un+
       '<a class="sgb" href="'+wikiUrl(p)+'" target="_blank" rel="noopener">'+ic("book")+"<span>Wikipedia</span></a>"+
       '<button class="sgb" data-copia>'+ic("copy")+"<span>Copia indirizzo</span></button>"+
@@ -1675,12 +1556,16 @@ function apriScheda(p,l){
       '<a class="sgb wa" href="'+waPl(p)+'" target="_blank" rel="noopener" aria-label="Condividi su WhatsApp"><span class="waic">'+WAI+"</span><span>WhatsApp</span></a>"+
       '<button class="sgb" data-scorri>'+ic("chev")+"<span>Sfoglia da qui</span></button></div>"+
     (pn?'<p class="tixn">Partner: la guida riceve una piccola commissione, il prezzo per te non cambia.'+(p.ticketUrl&&!(t&&t[0]===p.ticketUrl)?' <a class="flink" href="'+esc(p.ticketUrl)+'" target="_blank" rel="noopener">Biglietteria ufficiale ↗</a>':"")+"</p>":"")+
-    '<div class="srows">'+
+    '<div class="srows"><div class="sfatti"><div class="srow"><span>Ingresso</span><div>'+esc(p.status==="closed"?"Chiuso":prezzoDi(p).t)+(p.price&&!/^(gratis|gratuito|da verificare|a pagamento)\.?$/i.test(p.price.trim())?"<small>"+esc(p.price.length>70?p.price.slice(0,68)+"…":p.price)+"</small>":"")+"</div></div>"+
+      '<div class="srow"><span>Orari</span><div>'+(p.hoursUrl?'<a class="flink" href="'+esc(p.hoursUrl)+'" target="_blank" rel="noopener">Orari ufficiali ↗</a>':p.free===true&&!p.indoor?"Spazio aperto: verifica eventuali limitazioni":'<a class="flink" href="'+esc(p.official)+'" target="_blank" rel="noopener">'+(p.ownSite===false?"Info sul portale turistico ↗":"Cerca gli orari sul sito ↗")+"</a>")+"</div></div>"+
+      (p.duration?'<div class="srow"><span>Tempo</span><div>'+esc(p.duration)+"</div></div>":"")+
+      (p.access?'<div class="srow"><span>Accessibilità</span><div>'+esc(p.access)+"</div></div>":"")+"</div>"+
       '<div class="srow"><span>Indirizzo</span><div>'+esc(p.address||"")+"</div></div>"+
       evqRow(p)+(p.fai?'<div class="srow"><span>FAI</span><div><a class="flink" href="'+esc(p.fai)+'" target="_blank" rel="noopener">Bene del FAI, pagina ufficiale ↗</a></div></div>':"")+(p.wh?'<div class="srow"><span>UNESCO</span><div><a class="flink" href="https://whc.unesco.org/en/list/'+encodeURIComponent(p.wh)+'/" target="_blank" rel="noopener">'+esc(p.whn||"Patrimonio mondiale")+" ↗</a></div></div>":"")+
       '<div class="srow"><span>Comune</span><div><button class="flink" data-comune>'+esc(p.com)+" · entra nel comune ›</button></div></div>"+
     "</div>"+
     '<details class="srcd"><summary>Fonti <span>· '+src.length+(ver?" · verificate il "+esc(ver):"")+"</span></summary><ul>"+src.map(function(x){return '<li><a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a><span class="rel '+esc(x[2])+'">'+(x[2]==="uff"?"ufficiale":"da ricontrollare")+"</span></li>"}).join("")+"</ul></details>"+
+    nav+
     /* 18/12/2026 (Stefano 13:18): tolto «Pagina del luogo su achplaces.com ↗», ripeteva la scheda già aperta */
     '<p class="scorr">Gestite questo luogo o qualcosa è cambiato? <a href="https://servizi.achplaces.com/correggi/?luogo='+encodeURIComponent(p.id)+"&amp;nome="+encodeURIComponent(p.name)+'" target="_blank" rel="noopener">Segnala una correzione ↗</a></p>'+
     '<span id="fcredw" data-pid="'+esc(p.id)+'">'+credHtml(p.id)+'</span><button class="fondo-chiudi" data-chiudi>‹ Torna indietro</button></div>';
@@ -1747,17 +1632,16 @@ function apriArea(cod){var A=areaInfo(cod),F=document.getElementById("scheda");i
   var fatti=[[A.ps.length,"luoghi"],[comK.length,comK.length===1?"comune":"comuni"]].concat(A.t==="r"?[[prov.length,prov.length===1?"provincia":"province"]]:[]);
   var ric=[[un,"🌍","UNESCO"],[fai,"🛡️","Beni FAI"],[bor.size,"🏘️","Borghi più belli"],[ara.size,"🟠","Bandiere arancioni"]].filter(function(x){return x[0]});
   F.firstElementChild.innerHTML='<div class="fcorpo sch area">'+
-    '<div class="shero" style="background:'+(foto?"url('"+esc(foto)+"') center/cover,":"")+sfondoCol(fotoCol(fp.id)||"#3a6a48")+'"><button class="sx" data-chiudi aria-label="Chiudi">✕ Chiudi</button>'+
-      '<div class="shtx"><span class="skick">'+esc(A.tipo)+(A.su?" · "+esc(A.su):"")+'</span><h2 id="s-title">'+esc(A.nome)+"</h2></div></div>"+
-    '<div class="afatti">'+fatti.map(function(x){return "<div><b>"+x[0].toLocaleString("it-IT")+"</b><span>"+x[1]+"</span></div>"}).join("")+"</div>"+
+    '<div class="shero" style="background:'+(foto?"url('"+esc(foto)+"') center/cover,":"")+sfondoCol(fotoCol(fp.id)||"#3a6a48")+'"><button class="sx" data-chiudi aria-label="Chiudi">✕ Chiudi</button></div>'+
+    '<div class="stx"><span class="skick">'+esc(A.tipo)+(A.su?" · "+esc(A.su):"")+'</span><h2 id="s-title">'+esc(A.nome)+'</h2><p class="sinfo afatti">'+fatti.map(function(x){return "<span><b>"+x[0].toLocaleString("it-IT")+"</b> <i>"+x[1]+"</i></span>"}).join("")+"</p></div>"+
     (A.desc?'<p class="lead">'+esc(A.desc)+"</p>":"")+
     /* 16/12/2026 (Stefano: «schede con descrizioni e cenni storici anche per le zone come la Tuscia, la Romagna»):
        i cenni storici scritti da Ach dalle fonti ufficiali, in aree.json alla chiave «st:<area>», fonti in «fn:<area>» */
     (AREE["st:"+A.cod]?'<h3 class="atit">Cenni storici</h3><p class="lead">'+esc(AREE["st:"+A.cod])+"</p>":"")+
     '<div class="aazioni"><button class="apri1" data-av="elenco">'+icoT("☰")+" Vedi i "+A.ps.length.toLocaleString("it-IT")+' luoghi</button><button data-av="mappa">'+icoT("🗺️")+" Mappa</button>"+(A.t==="r"?'<a href="'+baseP()+'regione/'+esc(A.k)+'/" target="_blank" rel="noopener">'+icoT("🔗")+" Pagina ↗</a>":"")+(A.t==="v"?'<a href="https://achdinners.com/provincia/'+esc(A.k.toLowerCase())+'/" target="_blank" rel="noopener">'+icoT("🍽️")+" Ristoranti ↗</a>":"")+"</div>"+
-    '<h3 class="atit">Cosa c\'è</h3><div class="acats">'+FVM.filter(function(m){return cat[m.k]}).sort(function(a,b){return cat[b.k]-cat[a.k]}).map(function(m){return '<button data-acat="'+m.k+'" style="--cc:'+colCat(m.k)+'"><span class="tic" style="background:'+colCat(m.k)+'">'+ico(m.e)+"</span><b>"+esc(m.l)+"</b><small>"+cat[m.k]+"</small></button>"}).join("")+"</div>"+
+    '<h3 class="atit">Cosa c\'è</h3><div class="acats">'+FVM.filter(function(m){return cat[m.k]}).sort(function(a,b){return cat[b.k]-cat[a.k]}).map(function(m){return '<button data-acat="'+m.k+'" style="--cc:'+colCat(m.k)+'"><span class="tic">'+ico(m.e)+"</span><b>"+esc(m.l)+"</b><small>"+cat[m.k]+"</small></button>"}).join("")+"</div>"+
     (ric.length?'<h3 class="atit">Riconoscimenti</h3><div class="aric">'+ric.map(function(x){return "<span>"+icoT(x[1])+" <b>"+x[0]+"</b> "+x[2]+"</span>"}).join("")+"</div>":"")+
-    '<h3 class="atit">Da non perdere</h3><div class="atop">'+top.map(function(p){var f=fotoSrc(p.id);return '<button data-ap="'+esc(p.id)+'" style="background:'+(f?sfondoCol(fotoCol(p.id)||colCat(FVG(p)[0])):fondoGraf(50,colCat(FVG(p)[0]),p.id))+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'">':disegno(catDi(p),0,p.id))+"<b>"+esc(p.name)+"</b><small>"+esc(p.com)+"</small></button>"}).join("")+"</div>"+
+    '<h3 class="atit">Da non perdere</h3><div class="atop">'+top.map(function(p){var f=fotoSrc(p.id);return '<button data-ap="'+esc(p.id)+'"><span class="atf" style="background:'+(f?sfondoCol(fotoCol(p.id)||colCat(FVG(p)[0])):fondoGraf(50,colCat(FVG(p)[0]),p.id))+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'">':disegno(catDi(p),0,p.id))+"</span><b>"+esc(p.name)+"</b><small>"+esc(p.com)+"</small></button>"}).join("")+"</div>"+
     (prov.length>1?'<h3 class="atit">Province</h3><div class="acom">'+prov.map(function(x){return '<button data-area="v:'+esc(x[0])+'">'+esc(x[1].nome)+" <small>"+x[1].n+"</small></button>"}).join("")+"</div>":"")+
     '<h3 class="atit">Comuni con più luoghi</h3><div class="acom">'+comK.slice(0,14).map(function(s){var p=A.ps.find(function(x){return x.comSlug===s});return '<button data-acom="'+esc(s)+'">'+esc(p.com)+" <small>"+com[s]+"</small></button>"}).join("")+"</div>"+
     '<p class="anota">Descrizione: testo originale di Ach\'s Places. Numeri: i luoghi della guida.</p>'+
@@ -1772,12 +1656,6 @@ function apriArea(cod){var A=areaInfo(cod),F=document.getElementById("scheda");i
     if((b=e.target.closest("[data-area]"))){apriArea(b.dataset.area);return}}}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-area]");if(!a||a.closest("#scheda"))return;e.stopPropagation();e.preventDefault();apriArea(a.dataset.area)},true);
 var MQ_PC=matchMedia("(min-width:1100px) and (hover:hover)");
-/* v12 (Stefano 3/12 16:10, foto dall'iPhone): scheda in stile TikTok — tasti tondi colorati con l'icona bianca e un'etichetta sola,
-   righe con la loro icona, fonti e link come tasti. Solo aspetto: testi e collegamenti restano quelli della guida (le prove li confrontano). */
-var COL_TASTI={"Foto":"#be185d","Biglietti":"#d9480f","Visite guidate":"#7c3aed","Orari":"#475569","Come arrivare":"#2563eb","Sito ufficiale":"#0f766e",
-  "UNESCO":"#1f5fa8","Wikipedia":"#3f3f46","Copia indirizzo":"#64748b","Copiato":"#64748b","Salva":"#e11d48","Salvato":"#e11d48",
-  "WhatsApp":"#1fa855","Sfoglia da qui":"#111827","Eventi qui":"#b45309","Mostre ed eventi":"#b45309","FAI":"#b3261e"};
-var ICO_RIGHE={"Indirizzo":"📍","UNESCO":"🌍","Comune":"🏘️","FAI":"🛡️","Orari":"🕘","Tempo":"⏱","Accessibilità":"♿","Ingresso":"🎟️","Eventi":"📅","Eventi qui":"📅"};
 /* 27/12/2026 (Stefano: «Se non costa tenere aggiornato procedi»): nella scheda gli orari che conosciamo, oggi e tutta la settimana. I dati
    (viaggio/orari/PROV.json, li scrive viaggio/dati.py a ogni pubblicazione) si leggono solo quando si apre una scheda; dove non ci sono, o la
    pagina della fonte è cambiata, resta il collegamento di sempre. w = sette giorni da domenica, null = la fonte non lo dice, s = stagioni. */
@@ -1818,13 +1696,9 @@ function orariTesto(o,g,en){
 function dueColonne(F){
   var S0=F.querySelector(".sch");if(!S0||!matchMedia("(min-width:1000px)").matches||S0.classList.contains("due"))return;
   var a=document.createElement("div"),b=document.createElement("div");a.className="sca";b.className="scb";
-  Array.from(S0.children).forEach(function(x){(x.matches(".shero,.sfatti,.sgrid,.tixn")?a:b).appendChild(x)});
+  Array.from(S0.children).forEach(function(x){(x.matches(".shero,.sgrid,.tixn")?a:b).appendChild(x)});
   S0.appendChild(a);S0.appendChild(b);S0.classList.add("due")}
-function abbellisci(F){dueColonne(F);
-  F.querySelectorAll(".sgb").forEach(function(b){var sp=b.querySelector("span:not(.waic):not(.evqlogo)"),t=sp&&sp.firstChild?sp.firstChild.textContent.trim():"";
-    b.style.setProperty("--bc",COL_TASTI[t]||(b.classList.contains("pri")?"#d9480f":"#3a6a48"));var sm=b.querySelector("small");if(sm)b.title=t+" · "+sm.textContent});
-  F.querySelectorAll(".srow").forEach(function(r){var sp=r.querySelector("span"),t=sp?sp.textContent.trim():"",e=ICO_RIGHE[t];if(!e||r.querySelector(".sri"))return;
-    var d=icoSvg(e);if(!d)return;var i=document.createElement("b");i.className="sri";i.innerHTML='<svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true">'+d+"</svg>";r.insertBefore(i,r.firstChild)})}
+function abbellisci(F){dueColonne(F);F.querySelectorAll(".sgb small").forEach(function(sm){var b=sm.closest(".sgb"),t=sm.parentNode.firstChild.textContent.trim();b.title=t+" · "+sm.textContent})}
 document.addEventListener("keydown",function(e){var F=document.getElementById("scheda");if(F.hidden||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"))return;var b=F.querySelector('[data-sn="'+(e.key==="ArrowRight"?1:-1)+'"]');if(b&&!b.disabled)b.click()});
 /* ---------- elenco ---------- */
 var PIEDE='<footer class="piede"><!--SEGUICI--><div class="seguici"><span class="seg-t">Seguici</span><span class="seg-i"><a href="https://www.facebook.com/leguidediach" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15 8h-1.5a2 2 0 0 0-2 2v11M9 13h5"/></svg></a><a href="https://www.facebook.com/achsguide" target="_blank" rel="noopener" aria-label="Facebook · Ach&#39;s Guide (English)" title="Facebook · Ach&#39;s Guide (English)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15 8h-1.5a2 2 0 0 0-2 2v11M9 13h5"/></svg></a><a href="https://www.instagram.com/achguides/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a><a href="https://www.youtube.com/@leguidediach" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></a><a href="https://leguidediach.substack.com" target="_blank" rel="noopener" aria-label="Newsletter" title="Newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></a></span><span class="seg-f">L&#39;Italia che non ti aspetti: un posto, un piatto, un evento al giorno</span></div><!--/SEGUICI-->Testi originali. Orari e prezzi vengono dalle fonti citate e possono cambiare: verifica sempre sul sito del gestore prima della visita. Coordinate © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.<span class="legale"><a href="https://achplaces.com/chi-siamo/">Chi siamo</a> · <a href="https://achplaces.com/privacy/">Privacy</a> · <a href="https://achplaces.com/sostenitori/">Sostenitori</a></span></footer>';
@@ -1852,10 +1726,9 @@ function vistaGruppi(gg,h){
   var mostra=Math.min(GR.length,stato.tanti);h+='<div class="tiles">';
   for(var i=0;i<mostra;i++){var k=GR[i][0],ps=GR[i][1],nn=nome(k,ps),cnt={};ps.forEach(function(p){var x=FVG(p)[0];cnt[x]=(cnt[x]||0)+1});
     var ord=ps.slice().sort(function(x,y){return (x.rk||1e9)-(y.rk||1e9)}),fp=ord.find(function(p){return FOTOM[p.id]})||ord[0],f=fotoQualsiasi(fp.id);
-    var pills=FVM.filter(function(m){return cnt[m.k]}).sort(function(a,b){return cnt[b.k]-cnt[a.k]}).slice(0,4).map(function(m){return '<button class="apill" data-cat="'+m.k+'" title="'+esc(m.l)+'" aria-label="'+esc(m.l)+" a "+esc(nn[0])+'">'+ico(m.e)+" "+cnt[m.k]+"</button>"}).join("");
     h+='<div class="acard" data-g="'+i+'" role="button" tabindex="0" aria-label="'+esc(nn[0])+", "+ps.length+' luoghi" style="background:'+(fotoCol(fp.id)||"#3a6a48")+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.remove()">':"")+
       '<span class="ac"><b>'+ps.length.toLocaleString("it-IT")+"</b><small>"+(ps.length===1?"luogo":"luoghi")+"</small></span>"+
-      '<span class="ab"><b class="an">'+esc(nn[0])+"</b>"+'<span class="as">'+esc(sotto(ps)||nn[1])+'</span><span class="ap">'+pills+"</span></span>"+
+      '<span class="ab"><b class="an">'+esc(nn[0])+"</b>"+'<span class="as">'+[ps.length.toLocaleString("it-IT")+" "+(ps.length===1?"luogo":"luoghi"),esc(sotto(ps)||nn[1])].filter(Boolean).join(" · ")+"</span></span>"+
       '<button class="aplay" data-sc aria-label="Scorri '+esc(nn[0])+'"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>'+(liv==="c"?'<button class="aentra" data-in>Entra ›</button>':"")+
       (codiceDiGruppo(liv,k,ps)?'<button class="ainfo" data-area="'+esc(codiceDiGruppo(liv,k,ps))+'" aria-label="Scheda di '+esc(nn[0])+'">Scheda</button>':"")+"</div>"}
   h+="</div>";
@@ -1878,9 +1751,11 @@ function vistaGruppi(gg,h){
     stato.drill.push({g:liv,k:g[0],n:nome(g[0],g[1])[0]});stato.tanti=24;tutto();V.querySelector(".pagina").scrollTop=0});
 }
 var L0=[];
+var CUORE_V='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.300S4 15.300 4 9.600A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8 2.600c0 5.700-8 10.700-8 10.700z"/></svg>';
 function vistaElenco(l,salvPag){
   var V=document.getElementById("vista");L0=l;
-  if(!l.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvPag?"Niente di salvato.<br>Apri un luogo e tocca il cuore per ritrovarlo qui.":"Nessun luogo con questi filtri.")+(salvPag?"":'<button id="vuotoTutto">Togli i filtri</button>')+"</div></div>";
+  if(!l.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvPag?CUORE_V+"<b>Niente di salvato</b><p>Apri un luogo e tocca il cuore: lo ritrovi qui.</p>":"Nessun luogo con questi filtri.")+(salvPag?'<button id="vuotoGuida">Sfoglia la guida</button>':'<button id="vuotoTutto">Togli i filtri</button>')+"</div></div>";
+    var bg=document.getElementById("vuotoGuida");if(bg)bg.onclick=function(){document.querySelector('nav.basso [data-v="elenco"]').click()};
     var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();esciZona();tutto()};return}
   var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
@@ -1971,9 +1846,8 @@ function vistaComuni(){
   var h='<div class="pagina elenco-pag">'+barraAttivi()+'<div class="testa"><b>'+GR.length.toLocaleString("it-IT")+"</b> "+(GR.length===1?"luogo":"luoghi")+' con <b>'+l.length.toLocaleString("it-IT")+'</b> cose da vedere in <button class="dove" data-dove>'+esc(V0.name)+" ▾</button></div><div class=\"tiles\">";
   for(var i=0;i<mostra;i++){var ps=GR[i][1].slice().sort(function(x,y){return (x.rk||1e9)-(y.rk||1e9)}),c=comuneDi(ps[0]),cnt={},fp=ps.find(function(p){return FOTOM[p.id]})||ps[0],f=fotoQualsiasi(fp.id);
     ps.forEach(function(p){var x=FVG(p)[0];cnt[x]=(cnt[x]||0)+1});
-    var pills=FVM.filter(function(m){return cnt[m.k]}).sort(function(a,b){return cnt[b.k]-cnt[a.k]}).slice(0,4).map(function(m){return '<button class="apill" data-cat="'+m.k+'" title="'+esc(m.l)+'">'+ico(m.e)+" "+cnt[m.k]+"</button>"}).join("");
     h+='<div class="acard" data-c="'+esc(GR[i][0])+'" data-g="'+i+'" role="button" tabindex="0" aria-label="'+esc(c.name||ps[0].com)+'" style="background:'+(fotoCol(fp.id)||"#3a6a48")+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.remove()">':"")+
-      '<span class="ac"><b>'+ps.length+"</b><small>"+(ps.length===1?"cosa":"cose")+' da vedere</small></span><span class="ab"><b class="an">'+esc(c.name||ps[0].com)+'</b><span class="as">'+esc(c.provName?G.provLong(c):"")+'</span><span class="ap">'+pills+"</span></span>"+
+      '<span class="ac"><b>'+ps.length+"</b><small>"+(ps.length===1?"cosa":"cose")+' da vedere</small></span><span class="ab"><b class="an">'+esc(c.name||ps[0].com)+'</b><span class="as">'+[ps.length.toLocaleString("it-IT")+" "+(ps.length===1?"luogo":"luoghi"),esc(c.provName?G.provLong(c):"")].filter(Boolean).join(" · ")+"</span></span>"+
       '<button class="aplay" data-sc aria-label="Sfoglia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="aentra" data-in>Entra ›</button></div>'}
   h+="</div>"+(mostra<GR.length?'<button class="altri" id="altri">Mostra altri '+Math.min(60,GR.length-mostra)+" · ne restano "+(GR.length-mostra).toLocaleString("it-IT")+"</button>":"")+PIEDE+"</div>";
   V.innerHTML=h;
@@ -2127,17 +2001,41 @@ function disegnaVisibili(){
 }
 function avviso(t){var V=document.getElementById("vista"),a=document.createElement("div");a.className="avviso";a.textContent=t;V.appendChild(a);setTimeout(function(){a.remove()},3500)}
 /* ---------- Cerca: la stessa ricerca della guida (QOK), su tutta la guida ---------- */
+/* 29/12/2026 (Stefano 19:14 «la rocca di Lugo come fai a non averla?»: c'era, ma «la rocca di lugo», «castello lugo» e «rocca estense lugo»
+   davano zero risultati): le parole vuote non contano, rocca = castello = fortezza, prima chi ha le parole nel nome e nel comune, poi il resto;
+   se nessuno le ha tutte, si mostra chi ne ha di più. In cima i comuni che si chiamano così. */
+var C_VUOTE=new Set("il lo la i gli le l un uno una di del dello della dei degli delle d da a ad al allo alla ai in nel nella e ed con per su sul the of in at and to".split(" ")),
+  C_UGUALI=[["rocca","rocche","castello","castelli","castel","fortezza","forte","fortezze","maniero","castle","castles","fortress","fort"],["chiesa","chiese","church","churches","pieve","basilica","duomo","cattedrale","cathedral","abbazia","abbey","santuario"],["palazzo","palazzi","palace","palaces","villa","ville"],["museo","musei","museum","museums","pinacoteca","galleria"],["spiaggia","spiagge","beach","beaches","cala","mare"],["borgo","borghi","village","villages"],["torre","torri","tower","towers"],["lago","laghi","lake","lakes"],["grotta","grotte","cave","caves"]];
+function parole(t){return pianoT(t).split(/[^a-z0-9]+/).filter(Boolean)}
+function cercaLuoghi(q){var P=parole(q),W=P.filter(function(w){return !C_VUOTE.has(w)});if(!W.length)W=P;if(!W.length)return {l:[],c:[]};
+  var X=W.map(function(w){var u=null;C_UGUALI.forEach(function(g){if(g.indexOf(w)>=0)u=g});return {w:w,u:u}}),R=[],gen=X.every(function(x){return x.u});/* solo «castello», «chiesa»…: contano i più noti */
+  function tocca(a,w){for(var i=0,b=0;i<a.length;i++){if(a[i]===w)return 10;if(w.length>1&&a[i].indexOf(w)===0)b=Math.max(b,6)}return b}
+  CUR.forEach(function(p){if(!p._pn){p._pn=parole(p.name);p._pc=parole(p.com);p._pt=parole((p.sub||"")+" "+CATS[p.cat].long);p._pi=pianoT(p.name+" "+p.com)}
+    var v=0,ok=0,inc=0;X.forEach(function(x){var n=tocca(p._pn,x.w),c=tocca(p._pc,x.w),m=Math.max(n?n+2:0,c?c+1:0);
+      if(!m&&x.u)x.u.forEach(function(u){if(p._pn.indexOf(u)>=0)m=Math.max(m,8)});
+      if(!m&&tocca(p._pt,x.w))m=5;if(!m&&x.u&&x.u.some(function(u){return p._pt.indexOf(u)>=0}))m=5;
+      if(!m&&x.w.length>3&&p._pi.indexOf(x.w)>=0)m=2;if(!m&&p.desc&&x.w.length>3&&pianoT(p.desc).indexOf(x.w)>=0)m=1;
+      if(m){ok++;v+=m+(c===10?5:0)}if(m>=5)inc++});
+    if(!ok||(ok<W.length&&!inc))return;R.push([ok,v+(!gen&&p._pn.join(" ")===W.join(" ")?6:0)+(p.sub==="Castelli e fortezze"?3:0)+(gen?30:5)*(1-Math.log(1+(p.rk||22000))/Math.log(23000)),p])});
+  var top=R.reduce(function(a,r){return Math.max(a,r[0])},0);
+  R=R.filter(function(r){return r[0]===top}).sort(function(a,b){return b[1]-a[1]});
+  var com=[],voglio=W.join(" "),testo=P.join(" ");G.COMUNI.forEach(function(c){if(!c.places.length)return;var n=parole(c.name).join(" ");if(n===testo||n===voglio)com.push([0,c]);else if(voglio.length>2&&n.indexOf(voglio)===0)com.push([1,c])});
+  com.sort(function(a,b){return a[0]-b[0]||b[1].places.length-a[1].places.length});
+  return {l:R.map(function(r){return r[2]}),c:com.slice(0,3).map(function(x){return x[1]}),tutte:top===W.length}}
 function vistaCerca(){
-  var V=document.getElementById("vista");
-  V.innerHTML='<div class="pagina"><label class="cerca">🔎<input id="q" type="search" placeholder="Luogo, comune, castello, museo…" value="'+esc(S.q)+'" autocomplete="off"></label><div id="ris"></div></div>';
+  var V=document.getElementById("vista"),n=40;
+  V.innerHTML='<div class="pagina cercapag"><label class="cerca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></svg><input id="q" type="search" placeholder="Luogo, comune, castello, museo…" value="'+esc(S.q)+'" autocomplete="off"></label><div id="ris"></div></div>';
   var I=document.getElementById("q");I.focus();
-  function cerca(){var R=document.getElementById("ris");if(I.value.trim().length<2){R.innerHTML='<p style="color:var(--mute)">In '+esc(V0.name)+": scrivi almeno due lettere.</p>";return}
-    S.q=I.value.trim();var r=CUR.filter(function(p){return QOK(p)}).sort(function(a,b){return (a.rk||1e9)-(b.rk||1e9)});
-    R.innerHTML='<p class="testa">'+r.length+" risultati in "+esc(V0.name)+(V0.all?"":' · <button id="ovunque" style="color:var(--terra);font-weight:750">cerca in tutta la guida</button>')+"</p>"+
-      r.slice(0,80).map(function(p,i){var c=catDi(p);return '<button class="risultato" data-i="'+i+'"><b>'+c.em+" "+esc(p.name)+"</b><span>"+esc(p.com)+" · "+esc(c.tipo||"")+"</span></button>"}).join("");
+  function cerca(){var R=document.getElementById("ris");if(I.value.trim().length<2){S.q="";R.innerHTML='<p class="testa">In '+esc(V0.name)+": scrivi almeno due lettere.</p>";return}
+    S.q=I.value.trim();var x=cercaLuoghi(S.q),r=x.l;
+    R.innerHTML=x.c.map(function(c){return '<button class="riscom" data-c="'+esc(c.slug)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><b>'+esc(c.name)+"</b><span>"+c.places.length.toLocaleString("it-IT")+" "+(c.places.length===1?"luogo":"luoghi")+"</span></button>"}).join("")+
+      '<p class="testa">'+r.length.toLocaleString("it-IT")+" risultati in "+esc(V0.name)+(V0.all?"":' · <button id="ovunque">cerca in tutta la guida</button>')+"</p>"+
+      r.slice(0,n).map(function(p,i){var c=catDi(p),f=fotoSrc(p.id);return '<button class="risultato" data-i="'+i+'"><span class="rif" style="background:'+(fotoCol(p.id)||colCat(c.k))+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'">':ico(c.em))+'</span><span class="rit"><b>'+esc(p.name)+"</b><small>"+esc(p.com)+" · "+esc(c.tipo||"")+"</small></span></button>"}).join("")+(r.length>n?'<button class="altri" id="altriR">Mostra altri</button>':"");
     var o=document.getElementById("ovunque");if(o)o.onclick=function(){stato.zona="tutti";vista0();cerca()};
-    R.querySelectorAll(".risultato").forEach(function(b){b.onclick=function(){vistaScorri(r,+b.dataset.i)}})}
-  I.oninput=cerca;cerca();
+    var a=document.getElementById("altriR");if(a)a.onclick=function(){n+=60;cerca()};
+    R.querySelectorAll(".riscom").forEach(function(b){b.onclick=function(){apriComune(b.dataset.c)}});
+    R.querySelectorAll(".risultato").forEach(function(b){b.onclick=function(){var p=r[+b.dataset.i];apriScheda(p,r)}})}
+  I.oninput=function(){n=40;cerca()};cerca();
 }
 /* ---------- tutto insieme ---------- */
 function segnaBasso(){if(stato.vista!=="mappa"&&document.body.classList.contains("mappagrande"))document.body.classList.remove("mappagrande");document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="elenco")||(stato.vista==="comuni"&&b.dataset.v==="elenco"))})}

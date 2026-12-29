@@ -72,8 +72,8 @@ async def numeri_guida(b, zona):
 
 
 LEGGI_SCHEDA = """()=>{const S=document.querySelector('#sheet'),t=q=>[...S.querySelectorAll(q)].map(e=>e.textContent.replace(/\\s+/g,' ').trim());
-  return {titolo:t('h2')[0]||'',lead:t('.lead')[0]||'',why:t('.why')[0]||'',note:t('.cnote'),
-    righe:[...S.querySelectorAll('.srow')].filter(r=>r.querySelector('span').textContent!=='Comune').map(r=>r.querySelector('span').textContent+': '+r.querySelector('div').textContent.replace(/\\s+/g,' ').trim()),
+  return {titolo:t('h2')[0]||'',lead:t('.lead')[0]||'',why:t('.why')[0]||'',note:t('.cnote').map(x=>x.replace(/^[^A-Za-zÀ-ÿ0-9«]+/,'')),
+    righe:[...S.querySelectorAll('.srow')].filter(r=>r.querySelector('span').textContent!=='Comune'&&r.querySelector('span').textContent!=='Ingresso').map(r=>r.querySelector('span').textContent+': '+r.querySelector('div').textContent.replace(/\\s+/g,' ').trim()),
     fonti:[...S.querySelectorAll('.srcd li a')].map(a=>a.href),
     tasti:[...S.querySelectorAll('.sgb')].map(b=>(b.querySelector('span:not(.waic):not(.evqlogo)')||b).firstChild.textContent.trim())}}"""
 
