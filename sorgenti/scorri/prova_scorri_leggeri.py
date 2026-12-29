@@ -45,7 +45,7 @@ a = json.loads((RADICE / man["dati"]).read_text(encoding="utf-8"))
 b = json.loads((RADICE / "scorri" / L["s"]).read_text(encoding="utf-8"))
 xa, xb = a["k"].pop("x"), b["k"].pop("x")
 prova("dati leggeri: tutto uguale fuori dagli extra", a == b)
-prova("dati leggeri: extra uguali senza tf", set(xb) <= set(xa) and all({k: v for k, v in xa[i].items() if k != "tf"} == xb.get(i, {}) for i in xa))
+prova("dati leggeri: extra uguali senza tf (e senza «borgo: no»)", set(xb) <= set(xa) and all({k: v for k, v in xa[i].items() if k != "tf" and not (k == "borgo" and not v)} == xb.get(i, {}) for i in xa))
 prova("Scorri non usa tf", not re.search(r"(\.|\[\s*[\"']|[\"'])tf\b", pagina))
 
 JS = r"""

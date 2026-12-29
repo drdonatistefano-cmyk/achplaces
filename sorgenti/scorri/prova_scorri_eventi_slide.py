@@ -82,35 +82,11 @@ def uno():
                 prova(f"{s['id']}: link a Events, sezione {m}", "achevents.com" in s["href"] and f"modo={m}" in s["href"], s["href"])
             else:
                 prova(f"{s['id']}: senza eventi, niente pulsante", s["n"] == 0, s)
-        # posizione: una foto finta al posto di quella vera (qui le foto non si scaricano), poi tre schermi
-        i = next(k for k, s in enumerate(schede) if s["id"] in evq)
+        # 29/12/2026: «Eventi qui» sta nella riga dei fatti della slide
         for w, h in ((393, 793), (430, 900), (375, 667)):
-            pg.set_viewport_size({"width": w, "height": h})
-            pg.wait_for_timeout(300)
-            r = pg.evaluate("""()=>{const out=[];for(const c of document.querySelectorAll('section.carta')){const a=c.querySelector('.evqS');if(!a)continue;
-                if(!c.querySelector('.ftondo')){const f=document.createElement('span');f.className='ftondo';c.insertBefore(f,a)}}
-                dispatchEvent(new Event('resize'));
-                for(const c of document.querySelectorAll('section.carta')){const a=c.querySelector('.evqS');if(!a)continue;
-                const b=a.getBoundingClientRect(),f=c.querySelector('.ftondo').getBoundingClientRect(),ct=c.getBoundingClientRect();
-                const sopra=(p,z)=>!(p.right<=z.left||p.left>=z.right||p.bottom<=z.top||p.top>=z.bottom);
-                const testo=[...c.querySelectorAll('.testo > *, .tasto')].map(e=>e.getBoundingClientRect()).filter(e=>e.width);
-                const alto=testo.length?Math.min(...testo.map(e=>e.top))-ct.top:999;
-                let giu=false;if(a.className!=='evqS'){const k=a.className,l=a.style.left;a.className='evqS';a.style.left='';
-                  const g=a.getBoundingClientRect();giu=testo.some(e=>sopra(g,e));a.className=k;a.style.left=l}
-                out.push({id:c._p.id,cls:a.className,h:Math.round(b.height),sotto:b.top>=f.bottom&&Math.abs(b.left-f.left)<=2,giu:giu,
-                  dentro:b.left>=ct.left&&b.right<=ct.right&&b.top>=ct.top,copre:testo.some(e=>sopra(b,e)),pieno:alto<64})}return out}""")
-            s = f"{w}x{h}"
-            for x in r:
-                if w >= 393:
-                    # 12/12/2026 (chat Cobra): sotto la foto; accanto SOLO se sotto coprirebbe il testo. Con caratteri più larghi
-                    # (telefoni Android, macchina delle prove notturne: niente Georgia) il testo sale e la pagina mette
-                    # giustamente il pulsante accanto: prima la prova lo dava per guasto solo di notte.
-                    prova(f"{s} {x['id']}: sotto la foto e allineato (accanto solo se sotto coprirebbe il testo)",
-                          (x["sotto"] and x["cls"] == "evqS") or (x["cls"] != "evqS" and x["giu"]), x)
-                    prova(f"{s} {x['id']}: grande", x["h"] >= 46, x)
-                prova(f"{s} {x['id']}: dentro la slide", x["dentro"], x)
-                if not x["pieno"]:   # slide col testo fino in cima (titolo lunghissimo): non c'è posto libero
-                    prova(f"{s} {x['id']}: non copre il testo né i tasti", not x["copre"], x)
+            pg.set_viewport_size({"width": w, "height": h}); pg.wait_for_timeout(300)
+            r = pg.evaluate("""()=>[...document.querySelectorAll('.evqS')].map(a=>{const c=a.closest('.carta'),b=a.getBoundingClientRect(),k=c.getBoundingClientRect();return {id:c._p.id,riga:!!a.closest('.fattiS'),dentro:b.width>40&&b.left>=k.left&&b.right<=k.right&&b.top>=k.top&&b.bottom<=k.bottom}})""")
+            prova(f"{w}x{h}: nella riga dei fatti, dentro la slide", r and all(x["riga"] and x["dentro"] for x in r), r[:3])
         prova("nessun errore nella pagina", not err, err)
         b.close()
 

@@ -40,7 +40,7 @@ N.agg=function(){if(!carta)return;var k=N.chiavi(),tot=k.reduce(function(s,i){re
   N.metti(".dl",N.livelli()+tempo());N.metti(".fatto",S.area==null?t("Tocca la cartina o cerca un posto"):t("Fatto: {p}",{p:e(N.nome())}));
   carta();carrello();pronti();if(!V.mio)history.replaceState(history.state,"","#"+N.stato())};
 function tasto(n,k){return '<button class="crea" data-f="crea"'+((k.length||S.area!=null)&&n?"":" disabled")+">"+t("Crea il viaggio")+"</button>"}
-function quantiTutti(){var f=N.dentro(S.liv,S.area);return N.I.luoghi.filter(function(l){return f(l[1])}).length}
+function quantiTutti(){var f=N.dentro(S.liv,S.area);return N.ci?N.I.luoghi.filter(function(l){return f(l[1])}).length:N.I.nl}
 
 /* ---- i fogli: dove e quando, carrello, giri pronti. Il tasto Indietro del telefono li chiude ---- */
 var FOGLI={carr:"#carr",pronti:"#pronti"},aperto="";

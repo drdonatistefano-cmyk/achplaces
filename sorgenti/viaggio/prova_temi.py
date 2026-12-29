@@ -19,7 +19,7 @@ FUORI = "()=>[...document.querySelectorAll('header button,header a,nav a,#main b
 PICCOLI = "()=>[...document.querySelectorAll('#main button,dialog[open] button,header a,header button')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&e.checkVisibility()&&(r.width<43.5||r.height<41.5)}).map(e=>e.className+'|'+e.dataset.f+'|'+e.textContent.slice(0,20)+Math.round(e.getBoundingClientRect().height)).join()"
 SCELTE = "[N.nome(),N.S.g,N.chiavi().map(i=>i+':'+N.S.voci[i]).join()].join()"
 def dati():
-    D = os.path.join(RAD, "viaggio", "imposta"); I = json.load(open(os.path.join(D, "indice.json"))); n = 0; b = 0
+    D = os.path.join(RAD, "viaggio", "imposta"); I = json.load(open(os.path.join(D, "indice.json"))); LU = json.load(open(os.path.join(D, "luoghi.json"))); prova("i luoghi hanno l'impronta dell'indice, e i conti di partenza tornano", LU["v"] == I["v"] and I["nl"] == len(LU["l"]) == sum(c[6] for c in I["comuni"])); I["luoghi"] = LU["l"]; n = 0; b = 0
     for f in glob.glob(os.path.join(D, "fatti", "*.json")):
         x = json.load(open(f)); n += len(x["l"]); b += x["v"] != I["v"]
     prova("i fatti hanno l'impronta dell'indice", not b, str(b)); prova("un fatto per ogni luogo", n == len(I["luoghi"]), f"{n} {len(I['luoghi'])}")
@@ -40,6 +40,11 @@ async def main():
         b = await p.chromium.launch(); B = f"http://127.0.0.1:{S.server_port}/viaggio/"
         for nome, w, h, lg in (("telefono", 390, 780, "it"), ("telefono piccolo", 360, 640, "en"), ("pc", 1280, 760, "it"), ("pc stretto", 980, 700, "en")):
             tel = w < 500; n = nome + ": "
+            # 29/12/2026 (Stefano: «il caricamento mi sembra lento»): la schermata c'è prima dei luoghi, coi conti giusti; un tocco non si perde
+            c = await b.new_context(viewport={"width": w, "height": h}, locale="it-IT"); g = await c.new_page(); via = asyncio.Event()
+            async def tieni(r): await via.wait(); await r.continue_()
+            await c.route("**/imposta/luoghi.json", tieni); await g.goto(B + "imposta/?lang=" + lg); await g.wait_for_selector(".el .riga", timeout=20000); PR = "[document.querySelector('.el').innerText,N.aree('zona').slice(0,9).join()].join()"; p0 = await g.evaluate(PR)
+            await g.click(".el .riga >> nth=0"); via.set(); await g.wait_for_function("window.N&&N.pronto", timeout=30000); prova(n + "il tocco fatto prima dei luoghi vale", await g.evaluate("N.chiavi().length") == 1); await g.evaluate("N.S.voci={};N.agg()"); prova(n + "i conti mostrati prima sono quelli veri", await g.evaluate(PR) == p0, p0[:200]); await c.close()
             c = await b.new_context(viewport={"width": w, "height": h}, has_touch=tel, is_mobile=tel, locale="it-IT"); g = await c.new_page(); err = []; g.on("pageerror", lambda e: err.append(str(e)[:200]))
             for x in ("tile.openstreetmap.org", "routing.openstreetmap.de", "upload.wikimedia.org"): await c.route(f"**/{x}/**", lambda r: r.abort())
             pronto = lambda: g.wait_for_function("window.N&&N.pronto", timeout=30000)
@@ -105,7 +110,7 @@ async def main():
             # senza temi: il meglio di un posto
             await g.evaluate("()=>{N.leggi('citta.lecce-le.1.'+N.piu(N.oggi,1)+'..giusto.');N.agg()}"); await g.click(".cr .crea"); await g.wait_for_function("window.V&&V.G", timeout=15000); await g.wait_for_timeout(300); prova(n + "un viaggio senza temi", await g.evaluate("V.G[0].righe.length>=3&&!V.S.tm&&/Lecce/.test(document.querySelector('h1').textContent)"))
             # sette giorni (Stefano 27/12): si scelgono, si creano, si aggiungono fino a sette e il link li riapre
-            await g.goto(g.url.split("viaggio/")[0] + "viaggio/imposta/"); await pronto(); await g.evaluate("()=>{N.leggi('zona.tuscia.2.'+N.piu(N.oggi,1)+'..giusto.');N.agg()}"); prova(n + "tasti da 1 a 7 giorni", await g.locator(".tempo .giorni button").count() == 7)
+            await g.goto(g.url.split("viaggio/")[0] + "viaggio/imposta/"); await pronto(); await g.evaluate("()=>{N.leggi('zona.tuscia.2.'+N.piu(N.oggi,1)+'..giusto.');N.agg()}"); x = await g.evaluate("()=>{const q=k=>document.querySelector('.tempo .giorni button:'+k),v=[];while(!q('last-child').disabled&&v.length<9){q('last-child').click();v.push(N.S.g)}while(!q('first-child').disabled&&v.length<19){q('first-child').click();v.push(N.S.g)}return v.join()}"); prova(n + "giorni da 1 a 7, col meno e il più", x == "3,4,5,6,7,6,5,4,3,2,1", x)
             await g.evaluate("()=>{N.S.g=7;N.agg()}"); await g.click(".cr .crea"); await g.wait_for_function("window.V&&V.G", timeout=15000); prova(n + "un viaggio di 7 giorni, tutti pieni", await g.evaluate("V.G.length===7&&V.G.every(x=>x.righe.length>=2)"), await g.evaluate("V.G.map(x=>x.righe.length)"))
             prova(n + "nessun luogo ripetuto in 7 giorni", await g.evaluate("(()=>{const a=V.G.flatMap(x=>x.righe.filter(r=>r.x.t==='luogo').map(r=>r.x.id));return new Set(a).size===a.length})()")); prova(n + "all'ottavo non si arriva", await g.locator("#giorni .nuovo").count() == 0)
             await g.evaluate("V.az.menogiorno()"); await g.wait_for_timeout(200); await g.evaluate("V.az.piugiorno()"); await g.wait_for_timeout(300); prova(n + "tolto e rimesso un giorno, il settimo si vede", await g.evaluate("(()=>{const b=document.querySelector('#giorni [aria-selected=true]').getBoundingClientRect();return V.G.length===7&&V.q===6&&b.left>=0&&b.right<=innerWidth+1})()"))

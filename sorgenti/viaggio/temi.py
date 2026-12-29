@@ -2,6 +2,7 @@
 """I dati della pagina «imposta il viaggio» (viaggio/imposta/; Stefano 26/12/2026: ampiezza, temi per categoria e sottocategoria, giri misti).
 
 Legge solo ciò che la guida ha già (viaggio/d, viaggio/comuni.json, le schede det.*, le zone, i contorni) e scrive in viaggio/imposta/:
+  luoghi.json   {v, l}: i luoghi (con le voci), nello stesso ordine dei fatti; stavano nell'indice fino al 29/12/2026
   indice.json   regioni con contorno, zone (quelle della guida e le zone di viaggio di zone-viaggio.json), comuni, voci dei temi, luoghi (con le voci), i primi giri pronti
   giri.json     tutti gli altri giri pronti (28/12/2026: molte più zone, argomenti e durate), che la pagina scarica dopo
   tavola.json   ristoranti segnalati dalle guide    eventi.json   mostre, spettacoli e visite con il punto
@@ -195,6 +196,12 @@ for (liv, ar), ll in AREE.items():
             a, b = NV[a], NV[b]; fa, fb = per[a][0], per[b][0]
             if len(fa) >= 4 and len(fb) >= 4: metti((a, b), sorted(set(fa) | set(fb)), [], 8)
 G.sort(key=lambda g: (-g[4], g[1], g[2], g[0], g[7]))
+def tot0(L, T, n):
+    q = [0] * n
+    for l in L:
+        for v in l[6]: q[v if v >= 0 else -v - 1] += 1
+    for r in T: q[r[5]] += 1
+    return q
 # i primi (due zone, una regione e un comune per voce) stanno nell'indice con la frase che li racconta; gli altri in giri.json
 PRIMI, u = [], collections.Counter(); resto = []
 for g in G:
@@ -204,9 +211,11 @@ for g in G:
 # l'impronta comprende anche voci e zone (28/12/2026): giri e fatti le citano per numero, e con un indice vecchio in memoria indicavano un tema sbagliato
 IMPRONTA = hashlib.md5(json.dumps([[[f[0] for f in FF[p]] for p in sorted(FF)], [v[1] for v in V], [z["nome"] for z in zone], [c[2] for c in com["comuni"]]]).encode()).hexdigest()[:10]
 out = {"v": IMPRONTA, "agg": com["agg"], "px": [rx, pr[1], pr[0] == "mercatore"], "macro": MACRO, "voci": [[v[0], v[1], v[2], conta[v[1]], INGLESE[v[1]]] for v in V],
-       "regioni": [[n, r["d"]] for n, r in zip(regs, geo["reg"])], "zone": [z["nome"] for z in zone], "comuni": C, "luoghi": L, "giri": PRIMI}
+       "regioni": [[n, r["d"]] for n, r in zip(regs, geo["reg"])], "zone": [z["nome"] for z in zone], "comuni": C, "giri": PRIMI, "nl": len(L), "conta0": tot0(L, T, len(V))}
+# 29/12/2026: i luoghi in un file a parte, così la schermata si apre con l'indice (110 KB); conta0 = quanti posti ha ogni voce in tutta Italia (eventi esclusi)
+luoghi = {"v": IMPRONTA, "l": L}
 for p, l in FF.items(): json.dump({"v": IMPRONTA, "l": l}, open(os.path.join(FUORI, "fatti", p + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-for n, o in (("giri", {"v": IMPRONTA, "g": resto}), ("voci", [[v[1], v[2], INGLESE[v[1]]] for v in V]), ("indice", out), ("tavola", T), ("eventi", E)):
+for n, o in (("giri", {"v": IMPRONTA, "g": resto}), ("voci", [[v[1], v[2], INGLESE[v[1]]] for v in V]), ("indice", out), ("luoghi", luoghi), ("tavola", T), ("eventi", E)):
     f = os.path.join(FUORI, n + ".json"); json.dump(o, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(n, os.path.getsize(f) // 1000, "KB")
 print(len(L), "luoghi,", len(T), "locali,", len(E), "eventi,", len(G), "giri"); print(dict(conta))
 # mai una pagina mezza vuota: se i dati non tornano si ferma e restano quelli di prima
