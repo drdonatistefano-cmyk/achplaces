@@ -3321,7 +3321,7 @@ function primeFoto(){if(location.hash.length>1||!V1.querySelector(".prima"))retu
   var F=[].filter.call(V1.querySelectorAll(".voce img"),function(i){return i.getBoundingClientRect().top<innerHeight});
   var n=F.length-3;   /* arrivate le prime foto i dati partono: la rete non resta mai ferma */
   return new Promise(function(o){var giu=function(){if(--n<=0)o()};if(n<1)o();F.forEach(function(i){if(i.complete)giu();else{i.addEventListener("load",giu);i.addEventListener("error",giu)}});setTimeout(o,1500)})}
-primeFoto().then(carica).then(pausa0).then(function(){vista0();try{contaC()}catch(e){}}).then(pausa0).then(function(){PRONTA=true;document.querySelectorAll("#vista img[data-src]").forEach(FOTODOPO);tutto();testate();attesa(false);document.documentElement.classList.add("pronta");carboncini();daLink();ritocca();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
+primeFoto().then(carica).then(pausa0).then(function(){vista0();try{contaC()}catch(e){}}).then(pausa0).then(function(){PRONTA=true;document.querySelectorAll("#vista img[data-src]").forEach(FOTODOPO);tutto()}).then(pausa0).then(function(){testate();attesa(false);document.documentElement.classList.add("pronta");carboncini();daLink();ritocca();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
 })();
 </script>
