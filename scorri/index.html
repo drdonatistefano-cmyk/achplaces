@@ -3152,14 +3152,24 @@ function avviso(t){var V=document.getElementById("vista"),a=document.createEleme
 var C_VUOTE=new Set("il lo la i gli le l un uno una di del dello della dei degli delle d da a ad al allo alla ai in nel nella e ed con per su sul the of in at and to".split(" ")),
   C_UGUALI=[["rocca","rocche","castello","castelli","castel","fortezza","forte","fortezze","maniero","castle","castles","fortress","fort"],["chiesa","chiese","church","churches","pieve","basilica","duomo","cattedrale","cathedral","abbazia","abbey","santuario"],["palazzo","palazzi","palace","palaces","villa","ville"],["museo","musei","museum","museums","pinacoteca","galleria"],["spiaggia","spiagge","beach","beaches","cala","mare"],["borgo","borghi","village","villages"],["torre","torri","tower","towers"],["lago","laghi","lake","lakes"],["grotta","grotte","cave","caves"]];
 function parole(t){return pianoT(t).split(/[^a-z0-9]+/).filter(Boolean)}
-function cercaLuoghi(q){var P=parole(q),W=P.filter(function(w){return !C_VUOTE.has(w)});if(!W.length)W=P;if(!W.length)return {l:[],c:[]};
-  var X=W.map(function(w){var u=null;C_UGUALI.forEach(function(g){if(g.indexOf(w)>=0)u=g});return {w:w,u:u}}),R=[],gen=X.every(function(x){return x.u});/* solo «castello», «chiesa»…: contano i più noti */
+/* 29/12/2026 (Cobra): le parole dei 22.499 luoghi si preparano a pagina ferma, a pezzi (prima alla prima lettera, tutte insieme), quelle di
+   comuni e tipi una volta per nome, e la stessa ricerca non si rifà per elenco, mappa e conti. Stessi risultati. */
+var P_NOTE=new Map();function paroleN(t){var v=P_NOTE.get(t);if(!v)P_NOTE.set(t,v=parole(t));return v}
+function preparaP(p){p._pn=parole(p.name);p._pc=paroleN(p.com);p._pt=paroleN((p.sub||"")+" "+CATS[p.cat].long);p._pi=pianoT(p.name+" "+p.com)}
+function preparaCerca(){var C=G.COMUNI,i=0;(function giro(){var t=performance.now();while(i<C.length&&performance.now()-t<8)C[i++].places.forEach(function(p){if(!p._pn)preparaP(p)});if(i<C.length)setTimeout(giro,24)})()}
+function descP(p){if(p._pd0!==p.desc){p._pd0=p.desc;p._pd=pianoT(p.desc)}return p._pd}
+var CERCATO={q:null,v:null,x:null};
+function cercaLuoghi(q){if(CERCATO.q!==q||CERCATO.v!==CUR)CERCATO={q:q,v:CUR,x:cercaLuoghi0(q)};var x=CERCATO.x;return {l:x.l.slice(),c:x.c.slice(),tutte:x.tutte}}
+function cercaLuoghi0(q){var P=parole(q),W=P.filter(function(w){return !C_VUOTE.has(w)});if(!W.length)W=P;if(!W.length)return {l:[],c:[]};
+  var X=W.map(function(w){var u=null;C_UGUALI.forEach(function(g){if(g.indexOf(w)>=0)u=g});return {w:w,u:u,c:new Map(),t:new Map()}}),R=[],gen=X.every(function(x){return x.u});/* solo «castello», «chiesa»…: contano i più noti */
   function tocca(a,w){for(var i=0,b=0;i<a.length;i++){if(a[i]===w)return 10;if(w.length>1&&a[i].indexOf(w)===0)b=Math.max(b,6)}return b}
-  CUR.forEach(function(p){if(!p._pn){p._pn=parole(p.name);p._pc=parole(p.com);p._pt=parole((p.sub||"")+" "+CATS[p.cat].long);p._pi=pianoT(p.name+" "+p.com)}
-    var v=0,ok=0,inc=0;X.forEach(function(x){var n=tocca(p._pn,x.w),c=tocca(p._pc,x.w),m=Math.max(n?n+2:0,c?c+1:0);
+  /* comune e tipo sono gli stessi per tanti luoghi: il confronto si fa una volta per ciascuno */
+  function toccaN(m,a,w){var v=m.get(a);if(v===undefined)m.set(a,v=tocca(a,w));return v}
+  CUR.forEach(function(p){if(!p._pn)preparaP(p);
+    var v=0,ok=0,inc=0;X.forEach(function(x){var n=tocca(p._pn,x.w),c=toccaN(x.c,p._pc,x.w),m=Math.max(n?n+2:0,c?c+1:0);
       if(!m&&x.u)x.u.forEach(function(u){if(p._pn.indexOf(u)>=0)m=Math.max(m,8)});
-      if(!m&&tocca(p._pt,x.w))m=5;if(!m&&x.u&&x.u.some(function(u){return p._pt.indexOf(u)>=0}))m=5;
-      if(!m&&x.w.length>3&&p._pi.indexOf(x.w)>=0)m=2;if(!m&&p.desc&&x.w.length>3&&pianoT(p.desc).indexOf(x.w)>=0)m=1;
+      if(!m&&toccaN(x.t,p._pt,x.w))m=5;if(!m&&x.u&&x.u.some(function(u){return p._pt.indexOf(u)>=0}))m=5;
+      if(!m&&x.w.length>3&&p._pi.indexOf(x.w)>=0)m=2;if(!m&&p.desc&&x.w.length>3&&descP(p).indexOf(x.w)>=0)m=1;
       if(m){ok++;v+=m+(c===10?5:0)}if(m>=5)inc++});
     if(!ok||(ok<W.length&&!inc))return;R.push([ok,v+(!gen&&p._pn.join(" ")===W.join(" ")?6:0)+(p.sub==="Castelli e fortezze"?3:0)+(gen?30:5)*(1-Math.log(1+(p.rk||22000))/Math.log(23000)),p])});
   var top=R.reduce(function(a,r){return Math.max(a,r[0])},0);
@@ -3182,7 +3192,8 @@ function vistaCerca(){
     var a=document.getElementById("altriR");if(a)a.onclick=function(){n+=60;cerca()};
     R.querySelectorAll(".riscom").forEach(function(b){b.onclick=function(){apriComune(b.dataset.c)}});
     R.querySelectorAll(".risultato").forEach(function(b){b.onclick=function(){var p=r[+b.dataset.i];apriScheda(p,r)}})}
-  I.oninput=function(){n=40;cerca()};cerca();
+  /* la lettera si vede subito; i risultati quando il dito si ferma un attimo */
+  var CT=0;I.oninput=function(){n=40;clearTimeout(CT);CT=setTimeout(function(){if(I.isConnected)cerca()},110)};cerca();
 }
 /* ---------- tutto insieme ---------- */
 function segnaBasso(){if(stato.vista!=="mappa"&&document.body.classList.contains("mappagrande"))document.body.classList.remove("mappagrande");document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="elenco")||(stato.vista==="comuni"&&b.dataset.v==="elenco"))})}
@@ -3292,7 +3303,7 @@ function primeFoto(){if(location.hash.length>1||!V1.querySelector(".prima"))retu
   var F=[].filter.call(V1.querySelectorAll(".voce img"),function(i){return i.getBoundingClientRect().top<innerHeight});
   var n=F.length-3;   /* arrivate le prime foto i dati partono: la rete non resta mai ferma */
   return new Promise(function(o){var giu=function(){if(--n<=0)o()};if(n<1)o();F.forEach(function(i){if(i.complete)giu();else{i.addEventListener("load",giu);i.addEventListener("error",giu)}});setTimeout(o,1500)})}
-pausa0().then(primeFoto).then(carica).then(pausa0).then(function(){vista0()}).then(pausa0).then(function(){try{contaC()}catch(e){}}).then(pausa0).then(function(){lista()}).then(pausa0).then(function(){PRESTO.pronta=true;document.querySelectorAll("#vista img[data-src]").forEach(FOTODOPO);tutto()}).then(pausa0).then(function(){testate();attesa(false);document.documentElement.classList.add("pronta");daLink();ritocca();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
+pausa0().then(primeFoto).then(carica).then(pausa0).then(function(){vista0()}).then(pausa0).then(function(){try{contaC()}catch(e){}}).then(pausa0).then(function(){lista()}).then(pausa0).then(function(){PRESTO.pronta=true;document.querySelectorAll("#vista img[data-src]").forEach(FOTODOPO);tutto()}).then(pausa0).then(function(){testate();attesa(false);document.documentElement.classList.add("pronta");daLink();ritocca();setTimeout(function(){inQuiete(anticipaTutto)},3000);setTimeout(preparaCerca,1200);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
 })();
 </script>
