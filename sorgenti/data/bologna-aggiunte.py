@@ -336,6 +336,16 @@ NUOVI = [
       "Una delle chiese più antiche di Bologna, affacciata sulla piazza omonima, con la forma data in gran parte nel Quattrocento. Custodisce il San Francesco che contempla il crocifisso, dipinto dal Guercino nel 1645. In sacrestia il museo parrocchiale raccoglie reliquiari, avori e una coppa bizantina.",
       "Il primo quadro del Guercino per una chiesa bolognese dopo il trasloco", "Piazza San Giovanni in Monte, Bologna", 'Gratuito', True, 'https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-guercino/chiesa-san-giovanni-in-monte',
       [["visitemiliaromagna.com, chiesa di San Giovanni in Monte", "https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-guercino/chiesa-san-giovanni-in-monte", "uff"], ["Bologna Welcome, Museo di San Giovanni in Monte", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-di-san-giovanni-in-monte", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("opificio-delle-acque-alla-grada", "Opificio delle Acque alla Grada", 'musei', 'Tematici', (44.49721, 11.32845),
+      "Centro didattico sul rapporto fra Bologna e l'acqua, in un antico edificio idraulico a cavallo del Canale di Reno, vicino al punto in cui il canale entrava in città. La prima concessione per costruirlo risale al 1580. La grata in ferro da cui viene il nome Grada, fuori dalle mura, si vede ancora su viale Vicini.",
+      "Per capire i canali nascosti di Bologna là dove entravano", "La Grada, Bologna", 'Da verificare', False, 'https://www.opificiodelleacque.it/',
+      [["Opificio delle Acque, Centro didattico documentale", "https://www.opificiodelleacque.it/", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("cimitero-ebraico-di-bologna", "Cimitero ebraico di Bologna", 'storia', 'Monumenti e memoriali', (44.49806, 11.30733),
+      "Il campo ebraico ottocentesco fa parte del cimitero comunale, con un ingresso dalla Certosa e uno da via della Certosa. Già in uso nel 1869 e ampliato fino al 1956, conserva nella sezione più antica un aspetto monumentale: le lapidi raccontano la comunità ebraica bolognese dalla sua ricostituzione ai primi decenni del Novecento.",
+      "Le lapidi che raccontano la rinascita della comunità ebraica", "Via della Certosa 18, Bologna", 'Da verificare', False, 'https://www.museoebraicobo.it/museo/percorso-ebraico-a-Bologna/cimitero-ebraico',
+      [["Museo Ebraico di Bologna, Cimitero ebraico", "https://www.museoebraicobo.it/museo/percorso-ebraico-a-Bologna/cimitero-ebraico", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
 ]
 
 # MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)

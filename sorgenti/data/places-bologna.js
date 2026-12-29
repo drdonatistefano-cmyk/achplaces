@@ -791,5 +791,21 @@ const PLACES = [
  hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
  official:"https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-guercino/chiesa-san-giovanni-in-monte",
  sources:[["visitemiliaromagna.com, chiesa di San Giovanni in Monte", "https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-guercino/chiesa-san-giovanni-in-monte", "uff"],
-          ["Bologna Welcome, Museo di San Giovanni in Monte", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-di-san-giovanni-in-monte", "uff"]]}
+          ["Bologna Welcome, Museo di San Giovanni in Monte", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-di-san-giovanni-in-monte", "uff"]]},
+
+{id:"opificio-delle-acque-alla-grada",name:"Opificio delle Acque alla Grada",cat:"musei",sub:"Tematici",lat:44.49721,lng:11.32845,
+ desc:"Centro didattico sul rapporto fra Bologna e l'acqua, in un antico edificio idraulico a cavallo del Canale di Reno, vicino al punto in cui il canale entrava in città. La prima concessione per costruirlo risale al 1580. La grata in ferro da cui viene il nome Grada, fuori dalle mura, si vede ancora su viale Vicini.",
+ why:"Per capire i canali nascosti di Bologna là dove entravano",
+ address:"La Grada, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.opificiodelleacque.it/",
+ sources:[["Opificio delle Acque, Centro didattico documentale", "https://www.opificiodelleacque.it/", "uff"]]},
+
+{id:"cimitero-ebraico-di-bologna",name:"Cimitero ebraico di Bologna",cat:"storia",sub:"Monumenti e memoriali",lat:44.49806,lng:11.30733,
+ desc:"Il campo ebraico ottocentesco fa parte del cimitero comunale, con un ingresso dalla Certosa e uno da via della Certosa. Già in uso nel 1869 e ampliato fino al 1956, conserva nella sezione più antica un aspetto monumentale: le lapidi raccontano la comunità ebraica bolognese dalla sua ricostituzione ai primi decenni del Novecento.",
+ why:"Le lapidi che raccontano la rinascita della comunità ebraica",
+ address:"Via della Certosa 18, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.museoebraicobo.it/museo/percorso-ebraico-a-Bologna/cimitero-ebraico",
+ sources:[["Museo Ebraico di Bologna, Cimitero ebraico", "https://www.museoebraicobo.it/museo/percorso-ebraico-a-Bologna/cimitero-ebraico", "uff"]]}
 ];
