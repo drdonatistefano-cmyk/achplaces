@@ -5,11 +5,11 @@ jobs:
   g:
     runs-on: ubuntu-latest
     timeout-minutes: 200
-    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3] } }
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5] } }
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p out; pip -q install requests lxml; sleep $((${{ matrix.p }}*40)); PEZZO=${{ matrix.p }} python acque/castelli.py 2>&1 | tee out/log-${{ matrix.p }}.txt
+      - run: mkdir -p out; pip -q install requests lxml; sleep $((${{ matrix.p }}*5)); PEZZO=${{ matrix.p }} python acque/castelli2.py 2>&1 | tee out/log-${{ matrix.p }}.txt
       - if: always()
         run: |
           cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Castelli ${{ matrix.p }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-castelli-${{ matrix.p }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-casticom-${{ matrix.p }}
