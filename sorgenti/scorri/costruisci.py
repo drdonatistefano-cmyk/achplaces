@@ -245,6 +245,15 @@ def main():
             vecchio.unlink()
     (dest.parent / ach_nome).write_text(ach, encoding="utf-8")
     uscita = uscita.replace("/*@@ACH@@*/", ach_nome, 1)
+    # 29/12/2026: le icone dei tipi (icone_tipi.py) e, in un file a parte, le sagome di regioni e province (sagome.py)
+    uscita = uscita.replace("/*@@ICOTIPI@@*/{}", (QUI / "icone_tipi.json").read_text(encoding="utf-8"), 1)
+    sag = "/* confini ISTAT, CC BY, da openpolis/geojson-italy */window.ACH_SAGOME=" + (QUI / "sagome.json").read_text(encoding="utf-8")
+    sag_nome = "sagome." + hashlib.sha1(sag.encode()).hexdigest()[:10] + ".js"
+    for vecchio in dest.parent.glob("sagome.*.js"):
+        if vecchio.name != sag_nome:
+            vecchio.unlink()
+    (dest.parent / sag_nome).write_text(sag, encoding="utf-8")
+    uscita = uscita.replace("/*@@SAGOME@@*/", sag_nome, 1)
     if boot.count("s.async=true;") != 1 or boot.count("prova(0);}") != 1:
         raise SystemExit("costruisci: lo script della lingua è cambiato (avvio del motore)")
     boot = boot.replace("s.async=true;", "s.async=false;").replace("prova(0);}", 'var w=document.createElement("script");w.async=false;w.src="' + nome + '";/* ACH_EN_PIU */document.head.appendChild(w);prova(0);}')

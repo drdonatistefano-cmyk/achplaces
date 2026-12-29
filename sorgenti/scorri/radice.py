@@ -126,7 +126,7 @@ def scambia(site):
     for pref in ("datis", "fotoa"):   # 7/12/2026: i file leggeri di Scorri (costruisci.py)
         for f in (site / "scorri").glob(pref + ".*.json"):
             shutil.copyfile(f, site / f.name)
-    for f in [*(site / "scorri").glob("enp.*.js"), *(site / "scorri").glob("ach.*.js")]:   # 29/12/2026: le frasi inglesi di Scorri e «Chiedi ad Ach»
+    for f in [*(site / "scorri").glob("enp.*.js"), *(site / "scorri").glob("ach.*.js"), *(site / "scorri").glob("sagome.*.js")]:   # 29/12/2026: le frasi inglesi di Scorri e «Chiedi ad Ach»
         shutil.copyfile(f, site / f.name)
     scorri.write_text(AVANTI, encoding="utf-8")
     return n

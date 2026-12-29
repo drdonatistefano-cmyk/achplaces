@@ -282,7 +282,7 @@ var INGLESE={
 "5 giorni": "5 days",
 "6 giorni": "6 days",
 "7 giorni": "7 days",
-"Quanto": "How long",
+"Quanto": "How long", "Quanti giorni": "How many days",
 "Quanto lontano per mangiare": "How far to eat",
 "Che locale": "What kind of restaurant",
 "Segnalato da": "Listed by",
