@@ -4,15 +4,17 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw,ImageFont
 K=int(sys.argv[1]);S=requests.Session();S.headers['User-Agent']="AchsPlacesGuide/1.0 (https://achplaces.com; info@achplaces.com)"
 C='https://commons.wikimedia.org/w/api.php';W='https://www.wikidata.org/w/api.php';os.makedirs('out',exist_ok=True)
-Q=[x for i,x in enumerate(json.load(open('bo/coda.json'))) if (0 if x[2]=='Bologna' else 1+i%3)==K]
+FATTI=set(json.load(open('bo/fatti.json')))
+Q=[x for i,x in enumerate(json.load(open('bo/coda.json'))) if (0 if x[2]=='Bologna' else 1+i%3)==K and x[0] not in FATTI]
 def g(u,p):
     for t in range(6):
-        try:r=S.get(u,params={**p,'format':'json','maxlag':8},timeout=50)
+        try:r=S.get(u,params={**p,'format':'json'},timeout=50)
         except Exception:time.sleep(4);continue
         if r.status_code==200:
             j=r.json()
             if 'error' not in j:return j
-        time.sleep(5*(t+1))
+        print('  attesa',r.status_code,r.text[:80].replace(chr(10),' '),r.headers.get('retry-after'),flush=True)
+        time.sleep(min(60,int(r.headers.get('retry-after') or 5*(t+1))))
     return {}
 P=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',s or ''))).strip()
 n=lambda s:re.sub(r'[^a-z0-9]+',' ',''.join(c for c in unicodedata.normalize('NFD',s.lower()) if not unicodedata.combining(c)))
@@ -43,9 +45,10 @@ def thumb(u):
         try:
             r=S.get(u,timeout=40)
             if r.status_code==200:
-                i=Image.open(BytesIO(r.content)).convert('RGB');i.thumbnail((160,170));return i
-        except Exception:pass
-        time.sleep(4*(t+1))
+                time.sleep(.15);i=Image.open(BytesIO(r.content)).convert('RGB');i.thumbnail((160,170));return i
+            print('  foto',r.status_code,r.headers.get('retry-after'),flush=True)
+        except Exception as x:print('  foto',str(x)[:60],flush=True)
+        time.sleep(min(30,int(r.headers.get('retry-after') or 3*(t+1))))
 for i,x in enumerate(Q):
     pid,nome,com,pv,la,lo,vero=x;base=re.split(r' [–(]|[«:]',nome)[0].strip();parti=[base]+[p.strip() for p in re.split(r' e | – ',nome) if len(p)>8][:3];T=[]
     for q in dict.fromkeys(parti):
@@ -65,8 +68,8 @@ for i,x in enumerate(Q):
     if vero:T+=[m['title'] for m in g(C,{'action':'query','list':'geosearch','gscoord':f'{la}|{lo}','gsradius':90 if com=='Bologna' else 250,'gsnamespace':6,'gslimit':14}).get('query',{}).get('geosearch',[])]
     T=[t for t in dict.fromkeys(T) if not NO.search(t)][:45];D=info(T);w=set(n(nome).split())-STOP-set(n(com).split())
     L=[D[t] for t in T if t in D];L.sort(key=lambda q:-len(w&set(n(q['t']+' '+q['d']).split()))*3-(q['w']>=q['h']))
-    L=L[:20]
-    with ThreadPoolExecutor(3) as ex:ims=list(ex.map(lambda q:thumb(q['u']),L))
+    L=L[:10]
+    with ThreadPoolExecutor(2) as ex:ims=list(ex.map(lambda q:thumb(q['u']),L))
     L=[(q,m) for q,m in zip(L,ims) if m][:20];R[pid]=[q for q,_ in L];print(K,i,nome,len(L),flush=True)
     for z in range(0,max(1,len(L)),10):fila.append((pid+('' if z==0 else ' +10'),x,L[z:z+10]))
     if len(fila)>=8:scrivi()
