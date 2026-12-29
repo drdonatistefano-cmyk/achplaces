@@ -29,7 +29,7 @@ try:
     if '<h1 id="m-title">Metodo e regole</h1>' not in m: male.append("metodo: titolo")
     F = json.loads((CASA / man["fonti"]).read_text(encoding="utf-8"))
     attesi = len(F["naz"]) + sum(len(L) for L in F["reg"].values()) + len(F["lav"])
-    if f.count('<div class="frow"') != attesi: male.append(f"fonti: {f.count('<div class=\"frow\"')} enti invece di {attesi}")
+    if len(re.findall(r'<p(?: data-t="[a-z]*")?><a href="http', f)) != attesi: male.append(f"fonti: {len(re.findall(r'<p(?: data-t="[a-z]*")?><a href="http', f))} enti invece di {attesi}")
     if f.count('<details class="fsec" data-r="') != len(F["reg"]) + (1 if F["lav"] else 0): male.append("fonti: regioni mancanti")
     for x in ('id="srcq"', 'id="srcr"', 'id="srct"', "q.oninput=r.onchange=t.onchange=va"):
         if x not in f: male.append(f"fonti: manca il filtro {x}")

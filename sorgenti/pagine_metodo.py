@@ -47,9 +47,9 @@ STILE = """<style>
 details.fsec{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
 details.fsec>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}details.fsec>summary small{color:var(--soft);font-weight:500;margin-left:6px}
 .fgrp{padding:0 16px 12px}.fgrp h4{margin:10px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink)}
-.frow{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}.frow .fsx{flex:1;min-width:0;overflow-wrap:anywhere}
-.frow .fc{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}.frow>b{color:var(--soft);font-size:12.5px;font-weight:400;white-space:nowrap}
-.frow[hidden],.fgrp[hidden],details.fsec[hidden]{display:none}
+.fgrp p{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}.fgrp p a{flex:1 1 0;min-width:55%;overflow-wrap:anywhere}
+.fgrp i{flex:0 0 100%;font-style:normal;color:var(--soft);font-size:13px}.fgrp p>b{color:var(--soft);font-size:13px;font-weight:400;white-space:nowrap}
+.fgrp p[hidden],.fgrp[hidden],details.fsec[hidden]{display:none}
 .btn{display:inline-block;padding:12px 20px;border-radius:14px;border:1.5px solid var(--acc);background:var(--acc-soft);color:var(--acc-ink);font-weight:700;text-decoration:none}
 </style>"""
 
@@ -116,7 +116,7 @@ def frow(v, reg, tipo_nel_gruppo=False):
     # 28/12/2026 (3.037 enti): «Comune di Offanengo · Comune: Offanengo» diceva due volte la stessa cosa
     if v.get("c") and not (v.get("nc", 0) <= 1 and v["n"].endswith(" " + v["c"][0]) and v["n"].startswith(("Comune di ", "Comune d", "Città di "))):
         altri = f" e altri {v['nc'] - len(v['c'])}" if v.get("nc", 0) > len(v["c"]) else ""
-        cs = f'<span class="fc">{"Comuni: " if v.get("nc", 0) > 1 else "Comune: "}{e(", ".join(v["c"]))}{altri}</span>'
+        cs = f'<i>{"Comuni: " if v.get("nc", 0) > 1 else "Comune: "}{e(", ".join(v["c"]))}{altri}</i>'
     n = (f"{v['l']} luoghi" if v.get("l") else "scheda del comune") if reg else f"{nf(v['nc'])} comuni · {v['nr']} regioni"
     sec = "" if v.get("u") else ' <span class="fsecd">🟠 secondaria</span>'
     # 16/12/2026 (Cobra: pagina oltre 400 KB): niente data-q (la ricerca lo ricava dal nome, dal dominio del link e dai
@@ -124,8 +124,8 @@ def frow(v, reg, tipo_nel_gruppo=False):
     # la riga non sta già in un gruppo del suo tipo (nazionali).
     # 28/12/2026 (431 Comuni nuovi, 683 KB): target=_blank lo mette CERCA al clic, il conto sta in <b>: circa 90 KB in meno.
     dt = "" if tipo_nel_gruppo else f' data-t="{e(v["t"])}"'
-    return (f'<div class="frow"{dt}><div class="fsx"><a href="https://{e(v["d"])}">'
-            f'{e(v["n"])}</a>{sec}{cs}</div><b>{n}</b></div>')
+    # 29/12/2026 (3.201 enti, 650 KB): la riga è un solo <p>, il nome non ha più una scatola sua
+    return f'<p{dt}><a href="https://{e(v["d"])}">{e(v["n"])}</a>{sec}<b>{n}</b>{cs}</p>'
 
 
 def gruppi(L, reg):
@@ -138,14 +138,14 @@ CERCA = """<script>/* filtri dell'archivio: testo, regione, tipo */
 var fold=function(s){return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")};
 /* 16/12/2026: tipo dalla riga o dal suo gruppo; testo cercato = nome, dominio del link e comuni (come il vecchio data-q) */
 var tipo=function(x){return x.dataset.t!=null?x.dataset.t:(x.parentNode.dataset.t||"")};
-var testo=function(x){if(x._q==null){var a=x.querySelector("a"),c=x.querySelector(".fc");x._q=fold((a?a.textContent+" "+a.hostname:"")+" "+(c?c.textContent:""))}return x._q};
+var testo=function(x){if(x._q==null){var a=x.querySelector("a"),c=x.querySelector("i");x._q=fold((a?a.textContent+" "+a.hostname:"")+" "+(c?c.textContent:""))}return x._q};
 function va(){var Q=fold(q.value.trim()),R=r.value,T=t.value,n=0;
  document.querySelectorAll("details.fsec").forEach(function(d){var ok=!R||d.dataset.r===R||(!d.dataset.r&&!R);var m=0;
-  d.querySelectorAll(".frow").forEach(function(x){var s=ok&&(!T||tipo(x)===T)&&(!Q||testo(x).indexOf(Q)>=0);x.hidden=!s;if(s)m++});
-  d.querySelectorAll(".fgrp").forEach(function(g){g.hidden=!g.querySelector(".frow:not([hidden])")});
+  d.querySelectorAll(".fgrp p").forEach(function(x){var s=ok&&(!T||tipo(x)===T)&&(!Q||testo(x).indexOf(Q)>=0);x.hidden=!s;if(s)m++});
+  d.querySelectorAll(".fgrp").forEach(function(g){g.hidden=!g.querySelector("p:not([hidden])")});
   d.hidden=!m;if(Q||R)d.open=m>0;n+=m});
  c.textContent=(Q||R||T)?n.toLocaleString("it")+" enti trovati":c.dataset.tutti}
-document.addEventListener("click",function(x){var a=x.target.closest&&x.target.closest(".frow a");if(a){a.target="_blank"}},true);
+document.addEventListener("click",function(x){var a=x.target.closest&&x.target.closest(".fgrp p a");if(a){a.target="_blank"}},true);
 c.dataset.tutti=c.textContent;q.oninput=r.onchange=t.onchange=va;})();</script>"""
 
 
@@ -189,10 +189,9 @@ def main():
         h += (f'<details class="fsec" data-r="{e(r)}"><summary>🗺️ {e(RN.get(r, r))} <small>{len(L)} enti · {nc} comuni</small>'
               f"</summary>{gruppi(L, True)}</details>\n")
     if F["lav"]:
-        righe = "".join(f'<div class="frow" data-t=""><div class="fsx">'
-                        f'<a href="{e(s["h"])}" target="_blank">{e(s["n"])}</a><span class="fc">'
+        righe = "".join(f'<p data-t=""><a href="{e(s["h"])}">{e(s["n"])}</a><i>'
                         f'{"🔜 da consultare" if s["uso"] == "da consultare" else "👁️ consultata, non usata"}'
-                        f'{" · " + e(s["note"]) if s.get("note") else ""}</span></div></div>' for s in F["lav"])
+                        f'{" · " + e(s["note"]) if s.get("note") else ""}</i></p>' for s in F["lav"])
         h += (f'<details class="fsec" data-r="-"><summary>🗂️ Da consultare o scartate <small>{len(F["lav"])}</small></summary>'
               f'<div class="fgrp">{righe}</div></details>\n')
     pag = (testa("Archivio delle fonti", "Gli enti ufficiali citati nelle schede di Ach's Places Guide, regione per regione: "
