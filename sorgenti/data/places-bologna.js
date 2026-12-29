@@ -807,5 +807,29 @@ const PLACES = [
  address:"Via della Certosa 18, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"ok",
  hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
  official:"https://www.museoebraicobo.it/museo/percorso-ebraico-a-Bologna/cimitero-ebraico",
- sources:[["Museo Ebraico di Bologna, Cimitero ebraico", "https://www.museoebraicobo.it/museo/percorso-ebraico-a-Bologna/cimitero-ebraico", "uff"]]}
+ sources:[["Museo Ebraico di Bologna, Cimitero ebraico", "https://www.museoebraicobo.it/museo/percorso-ebraico-a-Bologna/cimitero-ebraico", "uff"]]},
+
+{id:"porta-san-felice",name:"Porta San Felice",cat:"storia",sub:"Castelli e fortezze",lat:44.49923,lng:11.3272,
+ desc:"Porta del Duecento sulla via Emilia, verso Modena: di qui passavano gli eserciti, ed entrò prigioniero re Enzo, figlio di Federico II. Nel 1325 i modenesi vittoriosi a Zappolino si fermarono qui davanti e rubarono per scherno il secchio di un pozzo, la famosa «secchia rapita». Fu rifatta nel 1506-1508 e restaurata nel 1805 per una visita di Napoleone. I merli a coda di rondine sono del 1840.",
+ why:"Qui davanti, nel 1325, i modenesi rubarono la «secchia rapita».",
+ address:"Piazza di Porta San Felice, Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-san-felice",
+ sources:[["Bologna Welcome, Porta San Felice", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-san-felice", "uff"]]},
+
+{id:"palazzo-belloni",name:"Palazzo Belloni",cat:"storia",sub:"Palazzi e ville",lat:44.4929,lng:11.33667,
+ desc:"Da fuori sembra un palazzo semplice, all'angolo fra via de' Gombruti e via Barberia, ma dentro nasconde sale ricche e uno scalone grandioso. Lo fece costruire la famiglia Belloni alla fine del Seicento. Fra il 1717 e il 1726 vi soggiornò molte volte Giacomo III Stuart, e Giacomo Angelo Belloni volle una lapide di marmo per ricordare le visite.",
+ why:"Una lapide ricorda i lunghi soggiorni bolognesi di Giacomo III Stuart.",
+ address:"Via de' Gombruti 13, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-belloni",
+ sources:[["Bologna Welcome, Palazzo Belloni", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-belloni", "uff"]]},
+
+{id:"villa-guastavillani",name:"Villa Guastavillani",cat:"storia",sub:"Palazzi e ville",lat:44.46682,lng:11.34656,
+ desc:"Villa del 1575 sul Monte di Barbiano, nella collina di Bologna, voluta dal cardinale Filippo Guastavillani. Nel Novecento cambiò vita più volte: dal 1927 accolse bambini poveri e gracili, fu colpita dalle bombe nel 1944 e divenne poi un sanatorio. Passata all'università nel 1996, oggi ospita le aule e gli uffici della Bologna Business School.",
+ why:"Una villa di cardinale che è stata colonia per bambini, sanatorio e scuola.",
+ address:"Via degli Scalini 18, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/villa-guastavillani",
+ sources:[["Bologna Welcome, Villa Guastavillani", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/villa-guastavillani", "uff"]]}
 ];

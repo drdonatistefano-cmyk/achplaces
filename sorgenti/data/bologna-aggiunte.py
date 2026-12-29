@@ -346,6 +346,21 @@ NUOVI = [
       "Il campo ebraico ottocentesco fa parte del cimitero comunale, con un ingresso dalla Certosa e uno da via della Certosa. Già in uso nel 1869 e ampliato fino al 1956, conserva nella sezione più antica un aspetto monumentale: le lapidi raccontano la comunità ebraica bolognese dalla sua ricostituzione ai primi decenni del Novecento.",
       "Le lapidi che raccontano la rinascita della comunità ebraica", "Via della Certosa 18, Bologna", 'Da verificare', False, 'https://www.museoebraicobo.it/museo/percorso-ebraico-a-Bologna/cimitero-ebraico',
       [["Museo Ebraico di Bologna, Cimitero ebraico", "https://www.museoebraicobo.it/museo/percorso-ebraico-a-Bologna/cimitero-ebraico", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("porta-san-felice", "Porta San Felice", 'storia', 'Castelli e fortezze', (44.49923, 11.3272),
+      "Porta del Duecento sulla via Emilia, verso Modena: di qui passavano gli eserciti, ed entrò prigioniero re Enzo, figlio di Federico II. Nel 1325 i modenesi vittoriosi a Zappolino si fermarono qui davanti e rubarono per scherno il secchio di un pozzo, la famosa «secchia rapita». Fu rifatta nel 1506-1508 e restaurata nel 1805 per una visita di Napoleone. I merli a coda di rondine sono del 1840.",
+      "Qui davanti, nel 1325, i modenesi rubarono la «secchia rapita».", "Piazza di Porta San Felice, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-san-felice',
+      [["Bologna Welcome, Porta San Felice", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/porta-san-felice", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("palazzo-belloni", "Palazzo Belloni", 'storia', 'Palazzi e ville', (44.4929, 11.33667),
+      "Da fuori sembra un palazzo semplice, all'angolo fra via de' Gombruti e via Barberia, ma dentro nasconde sale ricche e uno scalone grandioso. Lo fece costruire la famiglia Belloni alla fine del Seicento. Fra il 1717 e il 1726 vi soggiornò molte volte Giacomo III Stuart, e Giacomo Angelo Belloni volle una lapide di marmo per ricordare le visite.",
+      "Una lapide ricorda i lunghi soggiorni bolognesi di Giacomo III Stuart.", "Via de' Gombruti 13, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-belloni',
+      [["Bologna Welcome, Palazzo Belloni", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/palazzo-belloni", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("villa-guastavillani", "Villa Guastavillani", 'storia', 'Palazzi e ville', (44.46682, 11.34656),
+      "Villa del 1575 sul Monte di Barbiano, nella collina di Bologna, voluta dal cardinale Filippo Guastavillani. Nel Novecento cambiò vita più volte: dal 1927 accolse bambini poveri e gracili, fu colpita dalle bombe nel 1944 e divenne poi un sanatorio. Passata all'università nel 1996, oggi ospita le aule e gli uffici della Bologna Business School.",
+      "Una villa di cardinale che è stata colonia per bambini, sanatorio e scuola.", "Via degli Scalini 18, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/villa-guastavillani',
+      [["Bologna Welcome, Villa Guastavillani", "https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/villa-guastavillani", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
 ]
 
 # MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)

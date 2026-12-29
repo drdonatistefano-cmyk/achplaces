@@ -101,7 +101,7 @@ async def aggregati_guida(b, zona, liv):
     await pg.wait_for_timeout(1500)
     await pg.evaluate(f"document.querySelector('.topnav .aggr .agg[data-grp={liv}]').click()")
     await pg.wait_for_timeout(800)
-    r = await pg.evaluate("()=>[...document.querySelectorAll('#grid .acard')].slice(0,30).map(a=>[a.querySelector('.an').textContent,a.querySelector('.ac b').textContent])")
+    r = await pg.evaluate("()=>[...document.querySelectorAll('#grid .acard')].slice(0,30).map(a=>[a.querySelector('.an').textContent,a.querySelector('.ac b').textContent.replace('.','')])")
     await pg.close()
     return r
 
@@ -244,7 +244,7 @@ async def main():
             for liv in livelli:
                 g = await aggregati_guida(b, zona, liv)
                 m = await pr.evaluate(f"""()=>{{SCORRI.cambiaZona({zona!r});SCORRI.stato.grp={liv!r};SCORRI.stato.drill=[];SCORRI.stato.tanti=30;SCORRI.tutto();
-                    return [...document.querySelectorAll('.acard')].map(a=>[a.querySelector('.an').textContent,a.querySelector('.ac b').textContent])}}""")
+                    return [...document.querySelectorAll('.acard')].map(a=>[a.querySelector('.an').textContent,a.querySelector('.ac b').textContent.replace('.','')])}}""")
                 prova(f"aggregatore {zona} {liv}: stessi riquadri della guida", m[:len(g)] == g and len(g) > 0, f"guida {g[:4]} · prototipo {m[:4]}")
         await pr.evaluate("SCORRI.stato.grp='p';SCORRI.stato.drill=[];SCORRI.tutto()")
         # 5. la scheda completa: le stesse informazioni della scheda della guida, luogo per luogo
