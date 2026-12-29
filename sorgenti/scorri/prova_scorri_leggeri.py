@@ -38,7 +38,7 @@ L = json.loads(m.group(1))
 prova("i file leggeri sono per i dati del manifest", L["d"] == man["dati"], "(rilanciare sorgenti/scorri/costruisci.py)")
 for k in ("s", "f"):
     prova(f"{L[k]} esiste", (RADICE / "scorri" / L[k]).exists())
-    prova(f"{L[k]} non toglie banda alle prime foto (niente preload, si chiede dopo: 29/12/2026)", f'crossorigin href="{L[k]}"' not in pagina and "primeFoto().then(carica)" in pagina)
+    prova(f"{L[k]} non toglie banda alle prime foto (niente preload, si chiede dopo: 29/12/2026)", f'crossorigin href="{L[k]}"' not in pagina and "then(primeFoto).then(carica)" in pagina)
 prova("non si anticipano più dati e fotom interi", f'href="../{man["dati"]}"' not in pagina and f'href="../{man["fotom"]}"' not in pagina)
 
 a = json.loads((RADICE / man["dati"]).read_text(encoding="utf-8"))
@@ -52,7 +52,7 @@ JS = r"""
 const fs=require('fs');const [pag,dati,foto,fotom]=process.argv.slice(1);const t=fs.readFileSync(pag,'utf8');
 function prendi(inizio){const a=t.indexOf(inizio);if(a<0)throw new Error(inizio);let i=t.indexOf('{',a),d=0;
   for(;i<t.length;i++){if(t[i]=='{')d++;else if(t[i]=='}'){d--;if(!d)break}}return t.slice(a,i+1)}
-const f=new Function([prendi('function DECODIFICA(D)'),prendi('function COLONNE(D)'),prendi('function fotoDaA(D,A)')].join('\n')+';return {DECODIFICA,COLONNE,fotoDaA}')();
+const f=new Function([prendi('function DECODIFICA(D)'),prendi('function COLONNE(D)'),prendi('function*fotoPassi(D,A)'),prendi('function fotoDaA(D,A)')].join('\n')+';return {DECODIFICA,COLONNE,fotoDaA}')();
 const D=JSON.parse(fs.readFileSync(dati));const A=JSON.parse(fs.readFileSync(foto));const M=JSON.parse(fs.readFileSync(fotom));
 f.COLONNE(D);f.DECODIFICA(D);const F=f.fotoDaA(D,A);let diff=-1;
 if(F){diff=Object.keys(F).length===Object.keys(M).length?0:1;for(const k in M)if(F[k]!==M[k])diff++}

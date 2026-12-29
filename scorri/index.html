@@ -927,7 +927,12 @@ function misura(){var s=screen,f=window.screenX+window.outerWidth-((s.availLeft|
 misura();addEventListener("resize",misura);addEventListener("focus",misura);document.addEventListener("visibilitychange",misura);if(app()&&matchMedia("(hover:hover)").matches)setInterval(misura,2000)})()</script>
 <style>html.stretta body{position:relative;width:calc(100% - var(--fuori))!important;height:100vh;height:100dvh;transform:translateX(0)}html.stretta dialog[open]{right:var(--fuori)!important}html.stretta .dock{left:calc(var(--lato,0px) + (100% - var(--lato,0px))/2)!important}</style>
 </head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="gesso" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.5" result="b"/><feComposite in="d" in2="b" operator="in"/></filter><filter id="carbon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.35" result="buchi"/><feComposite in="d" in2="buchi" operator="in" result="c"/><feGaussianBlur in="c" stdDeviation=".35"/></filter><pattern id="trat" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 4.5h9" stroke="#2a2a28" stroke-width="1.5"/></pattern><radialGradient id="sfg" cx=".62" cy=".33" r=".3"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="msf" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#sfg)"/></mask></defs></svg>
+<body><script>/* 29/12/2026 (Cobra): il primo tocco si ricorda da quando la pagina si vede, non da quando è arrivato il programma in fondo
+   (400 KB dopo: chi toccava «Mappa» nel primo mezzo secondo non otteneva niente). Lo esegue ritocca(). */
+window.PRESTO={pronta:false,t:null};document.addEventListener("click",function(e){if(PRESTO.pronta)return;var b=e.target.closest("button,.voce");if(!b||e.target.closest("a"))return;
+  e.preventDefault();e.stopPropagation();var v=b.closest(".voce");
+  PRESTO.t=v?[v,b.classList.contains("vcom")?".vcom":e.target.closest(".corpo")?".apri":".cop"]:b.closest("#sezioni")?["#sezioni",Array.prototype.indexOf.call(b.parentNode.children,b)]:b;
+  if(PRESTO.attesa)PRESTO.attesa()},true)</script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="gesso" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.5" result="b"/><feComposite in="d" in2="b" operator="in"/></filter><filter id="carbon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.35" result="buchi"/><feComposite in="d" in2="buchi" operator="in" result="c"/><feGaussianBlur in="c" stdDeviation=".35"/></filter><pattern id="trat" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 4.5h9" stroke="#2a2a28" stroke-width="1.5"/></pattern><radialGradient id="sfg" cx=".62" cy=".33" r=".3"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="msf" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#sfg)"/></mask></defs></svg>
 <header>
   <div class="riga1">
     <a class="marchio" href="../" aria-label="Ach's Places, torna alla guida"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Ach's <i>Places</i></span></a>
@@ -2069,12 +2074,15 @@ var MAN=null,G=null,FOTOM={},DETOK={},DETP={},CR={},SCHEDE=null;
    Foto compatte: un valore per luogo nell'ordine dei dati (id = comune--luogo), più i luoghi fuori dai dati (r); l'impronta
    degli id (FNV-1a) dice se l'ordine è lo stesso con cui è stato scritto: se no, fotoDaA dà null e si usa fotom. */
 var LEGGERI={"s": "datis.66bbdbb142.json", "f": "fotoa.d58cccb2d4.json", "d": "dati.61ef81100d.json"};
-function fotoDaA(D,A){if(!A||!A.a)return null;var F={},g=0,h=2166136261,v,id,i,j,k,c;
+function*fotoPassi(D,A){if(!A||!A.a)return null;var F={},g=0,h=2166136261,v,id,i,j,k,c;
   for(i=0;i<D.c.length;i++){c=D.c[i];for(j=0;j<c.places.length;j++,g++){id=c.slug+"--"+c.places[j][0];
     for(k=0;k<id.length;k++){h^=id.charCodeAt(k);h=Math.imul(h,16777619)}h^=10;h=Math.imul(h,16777619);
-    v=A.a[g];if(v)F[id]="#"+v}}
+    v=A.a[g];if(v)F[id]="#"+v}if(i%8===7)yield}
   if(g!==A.a.length||(h>>>0)!==A.h)return null;
   for(k in A.r)F[k]=A.r[k];return F}
+function fotoDaA(D,A){var P=fotoPassi(D,A),x;do x=P.next();while(!x.done);return x.value}
+/* 29/12/2026 (Cobra): un lavoro lungo all'apertura si fa a pezzi di 12 ms, così il telefono risponde sempre al dito */
+function aPezzi(P){return new Promise(function(ok,no){(function giro(){try{var t=performance.now(),x;do x=P.next();while(!x.done&&performance.now()-t<12);if(x.done)ok(x.value);else setTimeout(giro,0)}catch(e){no(e)}})()})}
 function pausa0(v){return new Promise(function(ok){setTimeout(function(){ok(v)},0)})}
 function carica(){
   /* 29/12/2026: i file leggeri partono insieme al manifest (un giro di rete in meno); se il manifest dice altri dati non si usano */
@@ -2086,14 +2094,13 @@ function carica(){
       (leg?pres.f:fetch("../"+(m.fotom||m.foto))).then(function(r){return r.json()}).catch(function(){return {}})
       ]).then(function(a){a.push(0,leg);return a})})
   .then(function(a){var D=a[0];
-    COLONNE(D);DECODIFICA(D);return pausa0([D,a])}).then(function(da){var D=da[0],a=da[1];
+    COLONNE(D);return pausa0([D,a])}).then(function(da){DECODIFICA(da[0]);return pausa0(da)}).then(function(da){var D=da[0],a=da[1];
     if(!a[3]){FOTOM=a[1]||{};return D}
-    var F=fotoDaA(D,a[1]);if(F){FOTOM=F;return D}
-    return fetch("../"+(MAN.fotom||MAN.foto)).then(function(r){return r.json()}).catch(function(){return {}}).then(function(f){FOTOM=f||{};return D})})
+    return aPezzi(fotoPassi(D,a[1])).then(function(F){if(F){FOTOM=F;return pausa0(D)}
+    return fetch("../"+(MAN.fotom||MAN.foto)).then(function(r){return r.json()}).catch(function(){return {}}).then(function(f){FOTOM=f||{};return D})})})
   .then(function(D){
-    return AVVIO_LUOGHI(D).then(function(){
-      var RKALL=ORDINA(D,D.c);
-      G=COSTRUISCI(D.c,D.g,RKALL);
+    return AVVIO_LUOGHI(D).then(pausa0).then(function(){return pausa0(ORDINA(D,D.c))}).then(function(RKALL){
+      G=COSTRUISCI(D.c,D.g,RKALL);return pausa0()}).then(function(){
       var L=D.l||{};G.COMUNI.forEach(function(c){c.places.forEach(function(p){var l=L[p.id];if(l){p.hoursUrl=l.orari||"";p.ticketUrl=l.biglietti||"";if(l.off)p.official=l.off}
         if(D.tb&&D.tb[p.id])p.tq=D.tb[p.id];if(D.gb&&D.gb[p.id])p.gy=D.gb[p.id]})});
       fetch("../eventi-qui.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}}).then(function(j){EVQ=j||{};evqTutte()}).catch(function(){});
@@ -2153,7 +2160,11 @@ function nomeZona(v){if(!v||!v.coms||v.coms.length<2)return;var key=v.coms.slice
 function vista0(){if(String(stato.zona).indexOf("regione:")===0)stato.zona=slugRegione(stato.zona.slice(8));V0=G.parseView(stato.zona);if(V0.slug!==stato.zona&&!V0.isProv)stato.zona=V0.slug;nomeZona(V0);CUR=V0.places;window.CUR=CUR;
   PID={};G.COMUNI.forEach(function(c){c.places.forEach(function(p){PID[p.id]=p})})}
 /* ---------- l'elenco: gli stessi filtri e lo stesso ordine della guida ---------- */
-function lista(){var l=CUR.filter(function(p){return pass(p)});
+/* 29/12/2026 (Cobra): la stessa lista serviva cinque volte all'apertura (elenco, conti, tasti, gruppi della mappa) e ogni volta si
+   rifiltravano e riordinavano 22.499 luoghi: si calcola una volta per ogni scelta di zona e filtri; chi la chiede ne ha una copia */
+var LISTA={v:null,k:"",l:[]};
+function lista(){var k=chiaveL();if(LISTA.v!==CUR||LISTA.k!==k)LISTA={v:CUR,k:k,l:listaVera()};return LISTA.l.slice()}
+function listaVera(){var l=CUR.filter(function(p){return pass(p)});
   if(S.near)l.sort(function(a,b){return distOf(a,S.near)-distOf(b,S.near)});
   else{var P0=stato.zona==="tutti";l.sort(function(a,b){if(P0){var x=PRIMI[a.id],y=PRIMI[b.id];if(x||y)return (x?x.i:1e6)-(y?y.i:1e6)}return (a.rk||1e9)-(b.rk||1e9)})}return l}
 function nFiltri(){return S.sub.size+S.price.size+S.ideal.size+S.time.size}
@@ -2270,7 +2281,8 @@ function tipiTutti(k,t){if(!CACHE_TIPI||CACHE_TIPI.v!==CUR||CACHE_TIPI.f!==chiav
   S.cat.clear();sal.forEach(function(x){S.cat.add(x)});CACHE_TIPI={v:CUR,f:chiaveF(),o:o}}return CACHE_TIPI.o[k+"|"+t]||0}
 /* velocità (3/12): i conteggi della testata si calcolano una volta per stato dei filtri, non a ogni disegno */
 var CONTA={k:null,v:null,N:null};
-function contaC(){var k=[Array.from(S.cat),Array.from(S.sub),chiaveF(),S.near?S.near.lat+","+S.near.lng:"",S.q||"",COORD?1:0].join("|");
+function chiaveL(){return [Array.from(S.cat),Array.from(S.sub),chiaveF(),S.near?S.near.lat+","+S.near.lng:"",S.q||"",COORD?1:0,S.alerts?1:0,CERCA.ok?1:0].join("|")}
+function contaC(){var k=chiaveL();
   if(CONTA.v!==CUR||CONTA.k!==k){CONTA={k:k,v:CUR,N:contaFiltri()}}return CONTA.N}
 function chiaveF(){return [Array.from(S.price),Array.from(S.ideal),Array.from(S.time),S.near?S.near.km:""].join("/")}
 function sceltaTipo(k,t,b){var x=k+"|"+t;if(!S.cat.has(k))S.cat.add(k);tog(S.sub,x);if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=24;subito(b)}
@@ -3073,7 +3085,7 @@ function gruppiMappa(l){var k=chiaveG(l);if(GMC.k===k)return GMC.v;
 function gruppiInQuiete(fatto,svelto){if(!COORD)return fatto&&fatto();var l=lista(),k=chiaveG(l);if(GMC.k===k)return fatto&&fatto();
   if(!GMQ||GMQ.k!==k)GMQ={k:k,g:nuoviG(l)};var mio=GMQ;
   (function giro(d){if(GMQ!==mio)return fatto&&fatto();var g=mio.g,t=performance.now();
-    while(g.i<l.length&&(svelto?performance.now()-t<12:(!d||d.timeRemaining()>3)))passoG(g,Math.min(l.length,g.i+(svelto?400:120)));
+    do passoG(g,Math.min(l.length,g.i+(svelto?400:120)));while(g.i<l.length&&(svelto?performance.now()-t<12:!!d&&d.timeRemaining()>3&&performance.now()-t<20));
     if(g.i>=l.length){GMC={k:k,v:fineG(g)};GMQ=null;fatto&&fatto()}else if(svelto)setTimeout(giro,0);else inQuiete(giro)})()}
 /* v17 (Stefano 3/12 18:09 «la mappa è lentissima»): i punti si preparano una volta sola e si disegnano solo quelli dentro lo
    schermo, raggruppati secondo lo zoom: da lontano un cerchio per provincia, poi uno per comune, da vicino i singoli luoghi */
@@ -3175,11 +3187,11 @@ function vistaCerca(){
 /* ---------- tutto insieme ---------- */
 function segnaBasso(){if(stato.vista!=="mappa"&&document.body.classList.contains("mappagrande"))document.body.classList.remove("mappagrande");document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="elenco")||(stato.vista==="comuni"&&b.dataset.v==="elenco"))})}
 /* v10: prima l'elenco (ciò che si guarda), le due righe in alto con i loro conteggi subito dopo, nel fotogramma seguente */
-var TESTATE=0;function testate(){if(TESTATE){cancelAnimationFrame(TESTATE);TESTATE=0}disegnaSezioni();disegnaRighe();strumenti()}
+var TESTATE=0,TESTATET=0;function testate(){clearTimeout(TESTATET);if(TESTATE){cancelAnimationFrame(TESTATE);TESTATE=0}disegnaSezioni();disegnaRighe();strumenti()}
 function tutto(){
   document.getElementById("zonan").textContent=V0.all?"Tutta Italia":V0.name;try{tondiContesto()}catch(e){}
   compatta(false);SC_EL=null;ricordaPasso();segnaBasso();
-  if(TESTATE)cancelAnimationFrame(TESTATE);TESTATE=requestAnimationFrame(function(){TESTATE=0;setTimeout(testate,0)});
+  if(TESTATE)cancelAnimationFrame(TESTATE);TESTATE=requestAnimationFrame(function(){TESTATE=0;clearTimeout(TESTATET);TESTATET=setTimeout(testate,0)});
   /* v22: cambiati zona o filtri, i gruppi della mappa si rifanno a pagina ferma (se le posizioni sono già arrivate) */
   if(COORD&&stato.vista!=="mappa")setTimeout(function(){inQuiete(function(){gruppiInQuiete()})},600);
   document.body.classList.toggle("inluogo",stato.vista==="luogo");document.body.classList.toggle("inmappa",stato.vista==="mappa");
@@ -3273,17 +3285,14 @@ window.addEventListener("hashchange",function(){if(G&&G.COMUNI)daLink()});
 /* 29/12/2026 «un po' più di velocità»: le prime schede sono già nella pagina; i dati (circa 600 KB) si chiedono quando le loro
    foto sono arrivate. Un tocco fatto prima si ricorda e si esegue appena i dati ci sono. */
 sistemaLato();
-var PRONTA=false,TOCCO=null,V1=document.getElementById("vista");
-document.addEventListener("click",function(e){if(PRONTA)return;var b=e.target.closest("button,.voce");if(!b||e.target.closest("a"))return;
-  e.preventDefault();e.stopPropagation();var v=b.closest(".voce");
-  TOCCO=v?[v,b.classList.contains("vcom")?".vcom":e.target.closest(".corpo")?".apri":".cop"]:b.closest("#sezioni")?["#sezioni",Array.prototype.indexOf.call(b.parentNode.children,b)]:b;
-  attesa(true,"Carico i luoghi della guida…")},true);
-function ritocca(){var t=TOCCO;TOCCO=null;if(!t)return;if(t[0]==="#sezioni")document.getElementById("sezioni").children[t[1]].click();else if(t.length)t[0].querySelector(t[1]).click();else t.click()}
+var V1=document.getElementById("vista");
+PRESTO.attesa=function(){attesa(true,"Carico i luoghi della guida…")};if(PRESTO.t)PRESTO.attesa();
+function ritocca(){var t=PRESTO.t;PRESTO.t=null;if(!t)return;if(t[0]==="#sezioni")document.getElementById("sezioni").children[t[1]].click();else if(t.length)t[0].querySelector(t[1]).click();else t.click()}
 function primeFoto(){if(location.hash.length>1||!V1.querySelector(".prima"))return Promise.resolve();
   var F=[].filter.call(V1.querySelectorAll(".voce img"),function(i){return i.getBoundingClientRect().top<innerHeight});
   var n=F.length-3;   /* arrivate le prime foto i dati partono: la rete non resta mai ferma */
   return new Promise(function(o){var giu=function(){if(--n<=0)o()};if(n<1)o();F.forEach(function(i){if(i.complete)giu();else{i.addEventListener("load",giu);i.addEventListener("error",giu)}});setTimeout(o,1500)})}
-primeFoto().then(carica).then(pausa0).then(function(){vista0();try{contaC()}catch(e){}}).then(pausa0).then(function(){PRONTA=true;document.querySelectorAll("#vista img[data-src]").forEach(FOTODOPO);tutto()}).then(pausa0).then(function(){testate();attesa(false);document.documentElement.classList.add("pronta");daLink();ritocca();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
+pausa0().then(primeFoto).then(carica).then(pausa0).then(function(){vista0()}).then(pausa0).then(function(){try{contaC()}catch(e){}}).then(pausa0).then(function(){lista()}).then(pausa0).then(function(){PRESTO.pronta=true;document.querySelectorAll("#vista img[data-src]").forEach(FOTODOPO);tutto()}).then(pausa0).then(function(){testate();attesa(false);document.documentElement.classList.add("pronta");daLink();ritocca();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
 })();
 </script>

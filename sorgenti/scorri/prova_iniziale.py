@@ -58,6 +58,17 @@ async def main():
                 await g.click("#gruppob"); await g.click("#foglio [data-g=r]"); await g.wait_for_timeout(400); prova(n + "raggruppa per regioni", await g.locator(".acard").count() == 20)
                 await g.click(".attivi [data-azz]"); await g.wait_for_timeout(300); r = await g.evaluate(VEDE, ".voce a.vfoto"); prova(n + "tasto Foto su ogni scheda, comodo da toccare", r[1] >= 44 and r[2] >= 44 and await g.evaluate("[...document.querySelectorAll('.voce')].every(v=>/tbm=isch/.test((v.querySelector('a.vfoto')||{}).href)&&/^(Foto di|Photos? of)/.test(v.querySelector('a.vfoto').getAttribute('aria-label')))"), r); await g.click("#cercab"); await g.fill("#q", "castel del monte"); await g.wait_for_timeout(700); prova(n + "la ricerca trova", "Castel del Monte" in await g.evaluate("document.getElementById('vista').innerText"))
                 prova(n + "nessun errore", not err, err[:2]); await c.close()
+        # 29/12/2026 (Cobra): chi tocca appena la pagina si vede, prima che arrivi il programma in fondo (400 KB dopo), viene ascoltato
+        for q, fatto in (("nav.basso [data-v=mappa]", "!!document.querySelector('#carta')"), ("#cercab", "!!document.querySelector('#vista #q')")):
+            c = await b.new_context(viewport={"width": 390, "height": 844}, locale="it-IT"); g = await c.new_page()
+            await c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
+            await (await c.new_cdp_session(g)).send("Emulation.setCPUThrottlingRate", {"rate": 4}) if b.browser_type.name == "chromium" else None
+            await g.add_init_script("new MutationObserver(function(x,o){var e=document.querySelector(%s);if(e&&!window.TOCCATO){window.TOCCATO=!window.SCORRI;o.disconnect();e.click()}}).observe(document,{childList:true,subtree:true})" % json.dumps(q))
+            await g.goto(U); await g.wait_for_selector("html.pronta", state="attached", timeout=60000); await g.wait_for_timeout(2500)
+            r = await g.evaluate(f"[window.TOCCATO,{fatto}]"); prova(f"il tocco su {q} fatto prima del programma non si perde", r == [True, True], r); await c.close()
+        # e l'apertura non rifà cinque volte lo stesso elenco né raggruppa la mappa in un colpo solo
+        h = (R / "scorri" / "index.html").read_text(encoding="utf-8")
+        prova("l'elenco filtrato si calcola una volta per scelta; i gruppi della mappa a pezzi", "function listaVera(" in h and "(!d||d.timeRemaining()" not in h)
         c = await b.new_context(viewport={"width": 390, "height": 844}, locale="it-IT"); g = await c.new_page(); await c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
         await g.goto(U + "#siena-si"); prova("un link a un comune non fa vedere prima l'elenco", await g.locator(".prima").count() == 0); await g.wait_for_selector(".profilo h2", timeout=60000); prova("e apre il comune", "Siena" in await g.inner_text(".profilo h2"))
         await b.close()
