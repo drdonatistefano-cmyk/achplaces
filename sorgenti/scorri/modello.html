@@ -926,9 +926,9 @@ body.inluogo #strum{display:none}
 .voce .cop{position:relative;display:block;aspect-ratio:4/5!important;width:100%;border-radius:18px!important;overflow:hidden}
 .voce .cop::after{display:none!important}
 .voce .cop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.voce .vcuore{position:absolute!important;z-index:2;top:4px!important;right:4px!important;width:44px!important;height:44px!important;border-radius:50%;background:none!important;display:grid!important;place-items:center}
-.voce .vcuore::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(16,28,21,.42)}
-.voce .vcuore svg{position:relative;width:21px;height:21px;fill:none!important;stroke:#fff;stroke-width:1.9;stroke-linejoin:round}.voce .vcuore.salvato svg{fill:#ff5a7a!important;stroke:#ff5a7a}
+.voce a.vfoto{position:absolute;z-index:2;top:4px;right:4px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.voce a.vfoto::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(16,28,21,.46)}.voce a.vfoto:hover::before{background:rgba(16,28,21,.72)}
+.voce a.vfoto svg{position:relative;width:22px;height:22px}
 .voce .corpo{padding:10px 1px 0!important}
 .voce h4{margin:0!important;font-size:17px!important;line-height:1.22!important;color:var(--ink)}
 .voce h4 .apri{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;min-height:24px;padding:1px 0;text-align:left;font:700 1em/1.22 var(--serif);letter-spacing:-.015em}
@@ -1467,17 +1467,17 @@ function pillDi(p){var a=[],pr=prezzoDi(p);a.push('<span class="pill '+pr.cl+'">
   if(p.status&&p.status!=="ok")a.push('<span class="pill arancio">⚠️ '+(p.status==="closed"?"Chiuso":"Avviso")+"</span>");
   return '<div class="pills">'+a.join("")+"</div>"}
 /* 29/12/2026 (Stefano: videata iniziale «più elegante, in sintonia con quella dei viaggi», sì al prototipo «Elenco»): la scheda
-   dell'elenco ha foto, cuore, nome, comune e una riga; Invia, Mappa, Biglietti, Sito e Foto sono nella scheda del luogo.
+   dell'elenco ha foto, tasto Foto (Stefano, riquadro: «metti almeno il bottone delle foto al posto del cuore»), nome, comune e una riga; Salva, Invia,
+   Mappa, Biglietti e Sito sono nella scheda del luogo.
    Le prime schede (primi.json) costruisci.py le scrive già nella pagina con lo stesso disegno: se cambia questo, cambia anche quello (prova_iniziale.py). */
 var PRIMI={},NPRIMI=0;(/*@@PRIMI@@*/[]).forEach(function(x){PRIMI[x[0]]={n:x[1],p:x[2],t:x[3],i:NPRIMI++}});
 function voce(p,i){
   var P=PRIMI[p.id],c=catDi(p),col=colCat(c.k),f=P?"../primi/"+p.id+".webp":fotoSrc(p.id),n=P?P.n:p.name;
   return '<article class="voce" data-i="'+i+'" data-pid="'+esc(p.id)+'" style="--cc:'+col+'">'+
     '<div class="cop'+(f?"":" senzafoto")+'" style="background:'+(f?(P&&P.t)||fotoCol(p.id)||col:fondoGraf(50,col,p.id))+'">'+(f?'<img '+(i<4?'fetchpriority="high"':'loading="lazy"')+' decoding="async" alt=""'+(P?' srcset="../primi/'+p.id+'-p.webp 352w, '+f+' 480w" sizes="(max-width:699px) 30vw, (max-width:1099px) 31vw, 270px"':"")+' src="'+esc(f)+'" onerror="this.remove()">':disegno(c,0,p.id))+
-      '<button class="vcuore salva'+(eSalvato(p)?" salvato":"")+'" aria-label="Salva tra i miei luoghi">'+CUORE+"</button></div>"+
+      '<a class="vfoto" href="'+esc(fotoUrl(p))+'" target="_blank" rel="noopener" aria-label="Foto di '+esc(n)+'" title="Foto">'+IC_FOTO+"</a></div>"+
     '<div class="corpo"><h4><button class="apri">'+esc(n)+'</button></h4><div class="vl"><button class="vcom">'+esc(p.com)+"</button>"+(S.near?" · "+fmtKm(distOf(p,S.near))+" km":"")+"</div>"+
       (P?'<p class="vd">'+esc(P.p)+"</p>":p.desc?'<p class="vd">'+esc(p.desc)+"</p>":'<p class="vd attesa" data-desc="'+esc(p.id)+'">…</p>')+"</div></article>"}
-var CUORE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C7 16.500 4 13.500 4 9.800A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 8 2.200c0 3.700-3 6.700-8 10.200z"/></svg>';
 /* v32 (Stefano 4/12 15:06 «sulle schede nella ricerca, all'esterno, è fondamentale che ci sia il bottoncino foto, in tutte,
    accanto al sito ufficiale, sempre»): un tasto «Foto» su ogni scheda dell'elenco apre le immagini del luogo (ricerca
    immagini nome + comune), in una scheda nuova. È solo un collegamento: nella guida non entra nessuna immagine. */
@@ -1901,7 +1901,7 @@ function vistaGruppi(gg,h){
 var L0=[];
 function vistaElenco(l,salvPag){
   var V=document.getElementById("vista");L0=l;
-  if(!l.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvPag?"Niente di salvato.<br>Tocca il cuore su un luogo per ritrovarlo qui.":"Nessun luogo con questi filtri.")+(salvPag?"":'<button id="vuotoTutto">Togli i filtri</button>')+"</div></div>";
+  if(!l.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvPag?"Niente di salvato.<br>Apri un luogo e tocca il cuore per ritrovarlo qui.":"Nessun luogo con questi filtri.")+(salvPag?"":'<button id="vuotoTutto">Togli i filtri</button>')+"</div></div>";
     var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();esciZona();tutto()};return}
   var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
@@ -1917,7 +1917,7 @@ function vistaElenco(l,salvPag){
   /* le prime schede, già scritte nella pagina: restano le stesse (le foto non si riprendono) e la pagina non si muove */
   var gia=!V._dopo&&V.querySelector(".prima")?V.firstElementChild:null;V._dopo=1;if(gia)pos=gia.scrollTop;
   if(gia){var t0=document.createElement("template"),nv;t0.innerHTML=h;nv=t0.content.firstElementChild;
-    gia.querySelectorAll(".voce").forEach(function(o){var w=nv.querySelector('.voce[data-pid="'+o.dataset.pid+'"]');if(w){o.dataset.i=w.dataset.i;if(w.querySelector(".salvato"))o.querySelector(".salva").classList.add("salvato");w.replaceWith(o)}});
+    gia.querySelectorAll(".voce").forEach(function(o){var w=nv.querySelector('.voce[data-pid="'+o.dataset.pid+'"]');if(w){o.dataset.i=w.dataset.i;w.replaceWith(o)}});
     V.replaceChildren(nv)}else V.innerHTML=h;
   V.querySelector(".pagina").scrollTop=pos;osservaDesc(V);
   /* le schede successive si aggiungono in fondo, senza ridisegnare la pagina */
@@ -1934,7 +1934,6 @@ function vistaElenco(l,salvPag){
     if(ev.target.closest(".apri")){var vv=ev.target.closest(".voce");apriScheda(l[+vv.dataset.i],l);return}
     if(ev.target.closest("#altri")){altriVoci();return}
     var a=ev.target.closest(".voce");if(!a)return;var p=l[+a.dataset.i];
-    if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alterna(p));return}
     if(ev.target.closest("a"))return;
     if(ev.target.closest(".vcom")){apriComune(p.comSlug);return}
     if(ev.target.closest(".corpo")){apriScheda(p,l);return}
@@ -2266,7 +2265,7 @@ sistemaLato();
 var PRONTA=false,TOCCO=null,V1=document.getElementById("vista");
 document.addEventListener("click",function(e){if(PRONTA)return;var b=e.target.closest("button,.voce");if(!b||e.target.closest("a"))return;
   e.preventDefault();e.stopPropagation();var v=b.closest(".voce");
-  TOCCO=v?[v,b.classList.contains("salva")?".salva":b.classList.contains("vcom")?".vcom":e.target.closest(".corpo")?".apri":".cop"]:b.closest("#sezioni")?["#sezioni",Array.prototype.indexOf.call(b.parentNode.children,b)]:b;
+  TOCCO=v?[v,b.classList.contains("vcom")?".vcom":e.target.closest(".corpo")?".apri":".cop"]:b.closest("#sezioni")?["#sezioni",Array.prototype.indexOf.call(b.parentNode.children,b)]:b;
   attesa(true,"Carico i luoghi della guida…")},true);
 function ritocca(){var t=TOCCO;TOCCO=null;if(!t)return;if(t[0]==="#sezioni")document.getElementById("sezioni").children[t[1]].click();else if(t.length)t[0].querySelector(t[1]).click();else t.click()}
 function primeFoto(){if(location.hash.length>1||!V1.querySelector(".prima"))return Promise.resolve();

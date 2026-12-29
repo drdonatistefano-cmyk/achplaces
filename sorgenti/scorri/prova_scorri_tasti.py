@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prova dei tasti che non escono dal loro posto (27/12/2026): cuore, nome e comune dentro la card, tondo «Eventi» dentro il suo cerchio, tasti scritti alti
+"""Prova dei tasti che non escono dal loro posto (27/12/2026): tasto Foto, nome e comune dentro la card, tondo «Eventi» dentro il suo cerchio, tasti scritti alti
 almeno 24 punti, Archivio delle fonti senza sbordi. uso: python3 sorgenti/scorri/prova_scorri_tasti.py [cartella immagini]"""
 import asyncio, functools, http.server, os, sys, threading
 from playwright.async_api import async_playwright
@@ -24,7 +24,7 @@ async def main():
                 await c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
                 n = f"{w}{' inglese' if q else ''}: "
                 await g.goto(U + "scorri/index.html" + q); await g.wait_for_selector("html.pronta", state="attached", timeout=60000)
-                x = await g.evaluate("[...document.querySelectorAll('.voce')].flatMap(v=>{const R=v.getBoundingClientRect();return [...v.querySelectorAll('button')].map(b=>b.getBoundingClientRect()).filter(r=>r.width&&(r.right>R.right+1||r.left<R.left-1||r.width<24||r.height<24)).map(r=>Math.round(r.right-R.right))})")
+                x = await g.evaluate("[...document.querySelectorAll('.voce')].flatMap(v=>{const R=v.getBoundingClientRect();return [...v.querySelectorAll('button,a')].map(b=>b.getBoundingClientRect()).filter(r=>r.width&&(r.right>R.right+1||r.left<R.left-1||r.width<24||r.height<24)).map(r=>Math.round(r.right-R.right))})")
                 prova(n + "i tasti stanno dentro le card", not x, x[:5]); d = await g.evaluate("(()=>{const r=document.getElementById('zonab').getBoundingClientRect();return r.height})()"); prova(n + "«Tutta la guida» si tocca bene", d >= 24, d)
                 if F and not q: await g.screenshot(path=f"{F}/tasti-card-{w}.png")
                 await g.goto("about:blank"); await g.goto(U + "scorri/index.html" + q + "#luogo=roma-rm--villa-di-livia-a-prima-porta"); await g.wait_for_selector(".sch .evqlogo", timeout=20000); await g.wait_for_timeout(400)
