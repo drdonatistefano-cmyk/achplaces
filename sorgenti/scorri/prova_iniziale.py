@@ -33,15 +33,15 @@ async def main():
                     await r.continue_()
                 await c.route("**/*", rete)
                 await g.goto(U + q); await g.wait_for_selector(".prima .voce"); await g.wait_for_timeout(1500)
-                x = await g.evaluate("({n:document.querySelectorAll('.voce').length,velo:document.getElementById('carica').hidden,foto:[...document.querySelectorAll('.voce img')].filter(i=>i.getBoundingClientRect().top<innerHeight).every(i=>i.complete&&i.naturalWidth>90),pronta:document.documentElement.classList.contains('pronta')})")
-                prova(n + "prima dei dati si vedono già le schede con le foto, senza velo", x["n"] == len(primi) and x["velo"] and x["foto"] and not x["pronta"], x)
+                x = await g.evaluate("({n:document.querySelectorAll('.voce').length,velo:document.getElementById('carica').hidden,foto:[...document.querySelectorAll('.voce img')].filter(i=>i.getBoundingClientRect().top<innerHeight).every(i=>i.complete&&i.naturalWidth>90),dopo:document.querySelectorAll('.voce img[data-src]').length,pronta:document.documentElement.classList.contains('pronta')})")
+                prova(n + "prima dei dati si vedono già le schede con le foto, senza velo", x["n"] == len(primi) and x["velo"] and x["foto"] and x["dopo"] > 15 and not x["pronta"], x)
                 y0 = await g.evaluate("()=>{const v=document.querySelector('.voce');v._mia=1;return [v.getBoundingClientRect().top,document.querySelector('#strum').getBoundingClientRect().top]}")
                 if q.endswith("it"): await g.click(".voce h4 .apri >> nth=1")
                 via.set(); await g.wait_for_selector("html.pronta", state="attached", timeout=60000); await g.wait_for_timeout(900)
                 if q.endswith("it"):
                     prova(n + "il tocco fatto prima dei dati apre la scheda giusta", await g.evaluate("!document.getElementById('scheda').hidden&&document.querySelector('#scheda h2').textContent.includes('Valle dei Templi')&&document.getElementById('carica').hidden")); await g.keyboard.press("Escape")
                 y1 = await g.evaluate("()=>{const v=document.querySelector('.voce');return [v.getBoundingClientRect().top,document.querySelector('#strum').getBoundingClientRect().top,v._mia]}")
-                prova(n + "arrivati i dati niente si muove e le foto restano le stesse", abs(y0[0] - y1[0]) < 2 and abs(y0[1] - y1[1]) < 2 and y1[2] == 1, (y0, y1))
+                prova(n + "arrivati i dati niente si muove e le foto restano le stesse", abs(y0[0] - y1[0]) < 2 and abs(y0[1] - y1[1]) < 2 and y1[2] == 1, (y0, y1)); prova(n + "poi arrivano anche le altre foto", await g.locator(".voce img[data-src]").count() == 0)
                 for k in ("#cercab", "#filtrib", "#zonab", "nav.basso [data-v=mappa]", "nav.basso [data-v=viaggio]", "nav.basso [data-v=salvati]", "#langbtn"):
                     r = await g.evaluate(VEDE, k); prova(n + f"{k} si vede e si tocca bene", bool(r) and r[0] and r[1] >= 36 and r[2] >= 36, r)
                 r = await g.evaluate("()=>({alt:[...document.querySelectorAll('.guide .tondo[data-g]')].filter(a=>a.offsetWidth>=30).length,sost:document.querySelectorAll('.sostP').length,sotto:(()=>{const e=document.querySelector('.strum');return e.scrollWidth-e.clientWidth})(),oriz:document.documentElement.scrollWidth-innerWidth,h:document.querySelector('header').offsetHeight/innerHeight,su:document.querySelector('.voce').getBoundingClientRect().top-document.querySelector('header').getBoundingClientRect().bottom})")

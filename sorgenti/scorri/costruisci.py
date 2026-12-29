@@ -228,7 +228,7 @@ def main():
     prima = json.loads((QUI / "prima.json").read_text(encoding="utf-8")) if (QUI / "prima.json").exists() else {"schede": [], "sezioni": ""}
     uscita = uscita.replace("/*@@PRIMI@@*/[]", json.dumps(primi, ensure_ascii=False, separators=(",", ":")), 1)
     uscita = uscita.replace("<!--SEZIONI-->", prima["sezioni"], 1)
-    uscita = uscita.replace("<!--PRIMI-->", '<div class="pagina elenco-pag prima">' + "".join(prima["schede"]) + "</div>", 1)
+    uscita = uscita.replace("<!--PRIMI-->", '<div class="pagina elenco-pag prima">' + "".join(x if i < 4 else x.replace(" srcset=", " data-srcset=").replace(" src=", " data-src=") for i, x in enumerate(prima["schede"])) + "</div>", 1)
     # 29/12/2026: le frasi inglesi (97 KB) in un file a parte, chiesto solo da chi legge in inglese, prima del motore e nello stesso momento
     frasi, boot = lingua(guida).split("</script>\n", 1)
     frasi = frasi.split("<script>", 1)[1]
