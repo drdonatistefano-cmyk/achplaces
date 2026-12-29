@@ -2,7 +2,6 @@
 var INGLESE={
 "Storia, curiosità e dettagli di ogni tappa": "History, stories and details for every stop",
 "Continua a leggere": "Continue reading",
-"Un momento": "One moment",
 "Invia o salva il PDF": "Send or save the PDF",
 "Scarica il PDF": "Download the PDF",
 "Preparo il PDF": "Preparing the PDF",

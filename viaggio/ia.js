@@ -122,14 +122,14 @@ V.az.iafile=function(){testo();var a=document.createElement("a");a.href=URL.crea
 if(/[?&]scheda=ia\b/.test(location.search))(function aspetta(n){if(V.G&&V.G.length&&V.O&&V.D)V.az.ia();else if(n<100)setTimeout(aspetta,200,n+1)})(0);
 /* ---- «La guida della tua vacanza» (Stefano 29/12/2026): in cima al riepilogo. Si crea al tocco e si legge qui, a tutto schermo (libretto/lettore.js);
    il PDF si compone solo se lo si vuole salvare. Programmi, stile e caratteri si scaricano solo al tocco ---- */
-var IMP="2e87ed44",LB={chiave:""},PD={};
+var IMP="0ffdd6c0",LB={chiave:""},PD={};
 function copione(f){return new Promise(function(ok,no){if(document.querySelector('[data-lb="'+f+'"]'))return ok();var c=/css$/.test(f),s=document.createElement(c?"link":"script");if(c){s.rel="stylesheet";s.href="libretto/"+f+"?v="+IMP}else s.src="libretto/"+f+"?v="+IMP;s.dataset.lb=f;s.onload=ok;s.onerror=function(){s.remove();no(new Error(f))};document.head.appendChild(s)})}
 /* il viaggio com'è adesso: tappe, ore e lingua (le strade vere possono arrivare dopo e spostare una tappa) */
 function chiave(){return V.S.c+(V.EN?"en":"it")+V.G.map(function(g){return g.giorno+V.tappeOra(g).map(function(k){return k.x.id+k.a}).join()}).join("|")}
 function invito(){var x=luoghi(),f=x.filter(function(p){return V.foto(p)}).sort(function(a,b){return a.rk-b.rk})[0];if(!x.length)return "";
   return '<button class="lb" id="lb" data-az="libretto">'+(f?V.img(f,"",false):"")+"<span><b>"+t("La guida della tua vacanza")+"</b><small>"+t("Storia, curiosità e dettagli di ogni tappa")+"</small><i>"+etichetta()+"</i></span></button>"}
-function etichetta(){return t(LB.wk&&LB.chiave===chiave()?"Continua a leggere":"Crea la guida")}
-function ridisegna(x){var b=document.querySelector("#lb i");if(b)b.textContent=x?t(x):etichetta()}
+function etichetta(){return t(LB.pronta&&LB.chiave===chiave()?"Continua a leggere":"Crea la guida")}
+function ridisegna(){var b=document.querySelector("#lb i");if(b)b.textContent=etichetta()}
 /* i dati del viaggio per il libretto: solo quelli della guida */
 function datiLibretto(){var G=V.G,num,lede="",Z=null;
   var giorni=G.map(function(g){num=0;return {data:nudo(V.data(g.giorno)),tempi:V.tappeOra(g).length?nudo(V.tempi(g)):"",mappa:g.righe.length?V.gmaps(g):"",tappe:V.tappeOra(g).map(function(k,i){var x=k.x,s=SCH[x.id]||{},f=x.t==="luogo"&&V.foto(x),ap=x.t==="luogo"?M.aperto(x,g.giorno):null,fo=(s.sources||[]).filter(function(z){return /^https/.test(z[1])&&!/wikipedia/.test(z[1])})[0],pr=x.prezzo||s.price||"";
@@ -139,12 +139,13 @@ function datiLibretto(){var G=V.G,num,lede="",Z=null;
   if(!V.EN)Z=SCH["_c"+V.S.c];if(Z)lede=Z.lede||"";
   return {en:V.EN,titolo:V.titolo(V.O.nome),zona:V.O.nome,base:V.O.base,lede:lede,date:nudo(V.data(G[0].giorno))+(G.length>1?" - "+nudo(V.data(G[G.length-1].giorno)):"")+" "+G[G.length-1].giorno.slice(0,4),giorni:giorni,temi:V.TM&&V.S.tm?V.S.vi.map(function(v){return t(V.TM.n[v][1])}).join(", "):"",
    piatti:V.piatti().slice(0,10).map(function(z){return {n:z.p.n,desc:V.EN?"":z.p.desc,vino:z.p.vino||"",u:V.pagDis(z.p)}}),url:sito+"viaggio/"+location.hash}}
-V.az.libretto=function(){if(LB.wk&&LB.chiave===chiave())return LETTORE.mostra();if(LB.fa)return;LB={chiave:chiave(),fa:1};PD={};var mio=LB;ridisegna("Un momento");
-  function raccogli(ancora){mio.x=datiLibretto();mio.chiave=chiave();if(!ancora)LETTORE.apri(mio.x,{salva:salvaPdf,chiudi:function(){ridisegna()}});return GUIDA_PDF.raccogli(mio.x,LETTORE.avanza).then(function(w){return !ancora&&chiave()!==mio.chiave?raccogli(1):w})}
-  Promise.all([copione("lettore.css"),copione("guida.js"),copione("lettore.js"),schede()]).then(function(){return raccogli()}).then(function(w){mio.wk=w;mio.fa=0;LETTORE.pronta(w,mio.x);ridisegna()}).catch(function(x){LB={chiave:""};if(window.console)console.warn("guida",x);ridisegna();V.detto(t("Non sono riuscito a crearla: controlla la connessione e riprova."))})};
+V.az.libretto=function(){if(LB.pronta&&LB.chiave===chiave())return LETTORE.mostra();if(LB.fa)return;var mio=LB={chiave:chiave(),fa:1};PD={};
+  Promise.all([copione("lettore.css"),copione("guida.js"),copione("lettore.js")]).then(function(){LETTORE.apri(datiLibretto(),{salva:salvaPdf,chiudi:function(){ridisegna()}});return schede()}).then(function(){
+    mio.x=datiLibretto();mio.chiave=chiave();mio.pronta=1;mio.fa=0;LETTORE.pronta(mio.x);ridisegna();
+    mio.pr=GUIDA_PDF.raccogli(mio.x,function(id,v){if(LB===mio)LETTORE.arriva(id,v)}).then(function(w){return mio.wk=w})}).catch(function(x){LB={chiave:""};if(window.console)console.warn("guida",x);ridisegna();var g=V.$("#gv");if(g&&g.open)g.close();V.detto(t("Non sono riuscito a crearla: controlla la connessione e riprova."))})};
 /* l'ultima pagina: salvare il PDF, o chiederne uno più ricco all'intelligenza artificiale */
 function salvaPdf(){var q=LETTORE.testi();return (PD.u?(navigator.canShare&&navigator.canShare({files:[PD.f]})?'<button class="gv-b gv-pieno" data-az="librettodai">'+t("Invia o salva il PDF")+"</button>":'<a class="gv-b gv-pieno" href="'+PD.u+'" download="'+e(PD.f.name)+'">'+t("Scarica il PDF")+"</a>"):'<button class="gv-b gv-pieno" data-az="librettopdf"'+(PD.fa?" disabled":"")+">"+(PD.fa?t("Preparo il PDF"):q.salva)+"</button>")+'<button class="gv-b" data-az="ia">'+q.piu+"</button>"}
-V.az.librettopdf=function(){if(PD.fa||!LB.wk)return;var p=PD={fa:1},l=LB;LETTORE.salva();copione("jspdf.js").then(function(){return GUIDA_PDF.crea(l.x,l.wk)}).then(function(d){p.f=new File([d.output("blob")],"Ach-Guide-"+V.O.nome.replace(/[^A-Za-zÀ-ú0-9]+/g,"-")+".pdf",{type:"application/pdf"});p.u=URL.createObjectURL(p.f);p.fa=0;V.ultimoLibretto=d;LETTORE.salva()}).catch(function(x){p.fa=0;if(window.console)console.warn("pdf",x);LETTORE.salva();V.detto(t("Non sono riuscito a creare il PDF: riprova."))})};
+V.az.librettopdf=function(){if(PD.fa||!LB.pr)return;var p=PD={fa:1},l=LB;LETTORE.salva();Promise.all([l.pr,copione("jspdf.js")]).then(function(){return GUIDA_PDF.crea(l.x,l.wk)}).then(function(d){p.f=new File([d.output("blob")],"Ach-Guide-"+V.O.nome.replace(/[^A-Za-zÀ-ú0-9]+/g,"-")+".pdf",{type:"application/pdf"});p.u=URL.createObjectURL(p.f);p.fa=0;V.ultimoLibretto=d;LETTORE.salva()}).catch(function(x){p.fa=0;if(window.console)console.warn("pdf",x);LETTORE.salva();V.detto(t("Non sono riuscito a creare il PDF: riprova."))})};
 V.az.librettodai=function(){navigator.share({files:[PD.f],title:V.titolo(V.O.nome)}).catch(function(){})};
 V.guidaPronta=function(){return LB.wk};V.invitoLibretto=invito;V.datiLibretto=function(){return schede().then(datiLibretto)};
 V.promptIA=function(g){return schede().then(function(){return prompt(g===true)})};

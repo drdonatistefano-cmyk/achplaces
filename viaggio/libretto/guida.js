@@ -58,13 +58,16 @@ function voce(titolo,en){return (en?chiedi("it",{prop:"langlinks",lllang:"en",ti
 function fila(l,n,f){var i=0;function uno(){if(i>=l.length)return Promise.resolve();var k=i++;return f(l[k],k).then(uno,uno)}var o=[];for(var j=0;j<n;j++)o.push(uno());return Promise.all(o)}
 
 function luoghiDi(X){var l=[];X.giorni.forEach(function(g){g.tappe.forEach(function(k){if(k.t==="luogo")l.push(k)})});return l}
-/* storia e curiosità di ogni tappa: {id: voce}. Servono alla lettura nella pagina e al PDF */
-function raccogli(X,avanza){var en=!!X.en,WK={},tutti=luoghiDi(X),tot=tutti.length+1,fatti=0;
- var passo=function(n){fatti++;avanza(Math.min(fatti,tot),tot,n)};
- return fila([{id:"_zona",n:X.zona,c:X.zona,q:X.base,solo:1}].concat(tutti),4,function(k){var r=k.r||(LARGO.test(k.sub||"")?5000:450);
-   return (k.solo?zona(k.n,k.q):k.q?cerca(k.n,k.c,k.q,r):Promise.resolve(null)).then(function(t){return t?voce(t,en):null}).then(function(v){if(v)WK[k.id]=v;passo(k.n)},function(){passo(k.n)})}).then(function(){
-  /* la stessa voce una volta sola: due tappe nello stesso monumento non ripetono lo stesso testo */
-  var usate={};tutti.forEach(function(k){var v=WK[k.id];if(!v)return;if(usate[v.t])delete WK[k.id];else usate[v.t]=1});if(WK._zona&&usate[WK._zona.t])delete WK._zona;return WK})}
+/* storia e curiosità di ogni tappa: {id: voce}. Arrivano una per volta, nell'ordine del viaggio: arriva(id, voce o null).
+   Chi legge non aspetta (Stefano 29/12/2026 11:13: «quello di Dishes è molto più veloce e stabile»); prima(id) fa passare davanti il capitolo aperto */
+var FILA=[];
+function prima(id){for(var i=0;i<FILA.length;i++)if(FILA[i].id===id)return FILA.unshift(FILA.splice(i,1)[0])}
+function raccogli(X,arriva){var en=!!X.en,WK={},usate={},tutti=luoghiDi(X),mia=FILA=[{id:"_zona",n:X.zona,c:X.zona,q:X.base,solo:1}].concat(tutti);
+ function uno(){var k=mia.shift();if(!k)return Promise.resolve();var r=k.r||(LARGO.test(k.sub||"")?5000:450);
+  return (k.solo?zona(k.n,k.q):k.q?cerca(k.n,k.c,k.q,r):Promise.resolve(null)).then(function(t){return t?voce(t,en):null}).catch(function(){return null}).then(function(v){
+   /* la stessa voce una volta sola: due tappe nello stesso monumento non ripetono lo stesso testo */
+   if(v&&usate[v.t])v=null;if(v){usate[v.t]=1;WK[k.id]=v}if(arriva)arriva(k.id,v)}).then(uno)}
+ return Promise.all([uno(),uno(),uno()]).then(function(){return WK})}
 
 /* ---- le pagine del PDF ---- */
 function crea(X,WK){var en=!!X.en,D=en?EN:IT,FO={},tutti=luoghiDi(X);
@@ -142,4 +145,4 @@ function crea(X,WK){var en=!!X.en,D=en?EN:IT,FO={},tutti=luoghiDi(X);
   for(var n=2;n<=N;n++){d.setPage(n);car("g",11.500);col(VE);d.text("Ach's Places",M,10.500);car("o",11);col(MU);d.text(n+D.di+N,M+L,10.500,{align:"right"});tasto(M,"‹ "+D.ie,n-1);if(n>pInd+nInd-1)tasto(M+L/3+.7,D.ind,pInd);tasto(M+2*L/3+1.400,n<N?D.av+" ›":D.cop,n<N?n+1:1,1)}
   poi.forEach(function(v){d.setPage(v[0]);d.link(v[1],v[2],v[3],v[4],{pageNumber:v[5]==="ind"?pInd:VAI[v[5]],magFactor:"Fit"})});
   voci.forEach(function(v){d.outline.add(null,puro(v.t),{pageNumber:VAI[v.k]})});d.conta={pagine:N,voci:fonti.length,luoghi:tutti.length,foto:Object.keys(FO).length};return d})}
-return {raccogli:raccogli,crea:crea,luoghi:luoghiDi,parole:function(en){return en?EN:IT},uguale:uguale,frasi:frasi,sezioni:sezioni}})();
+return {raccogli:raccogli,prima:prima,crea:crea,luoghi:luoghiDi,parole:function(en){return en?EN:IT},uguale:uguale,frasi:frasi,sezioni:sezioni}})();
