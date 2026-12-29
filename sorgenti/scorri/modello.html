@@ -289,8 +289,6 @@ nav.basso small{font-size:10px;background:var(--terra);color:#fff;border-radius:
 .ttipo{grid-template-columns:34px 1fr auto!important}
 .tcat .tic{width:26px;height:26px;font-size:14px;background:var(--cc)}
 .tcat.on .tic{background:rgba(255,255,255,.25)}
-.ptabs .tic{width:22px;height:22px;font-size:11px;margin-right:0}
-.ctile .ce{width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;font-size:13px!important}
 /* ---------- 3/12 v8: «Luoghi», pagina del comune come un profilo TikTok, icone nuove ---------- */
 nav.basso button{gap:3px!important}
 nav.basso .nbi{display:flex;align-items:center;justify-content:center;width:46px;height:28px;border-radius:999px;transition:background .15s}
@@ -301,46 +299,8 @@ nav.basso button.on svg circle,nav.basso button[data-v=mappa].on svg path+path{f
 nav.basso button[data-v=cerca].on svg{fill:none;stroke-width:2.6!important}
 @media (min-width:1100px){nav.basso .nbi{width:32px;height:32px}nav.basso button.on .nbi{background:none}}
 .profilo{padding:0 0 110px!important;display:block!important}
-.pcov{position:relative;height:150px;background-size:cover;background-position:center}
-.pcov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.05) 50%,var(--bg) 100%)}
-.pind{position:absolute;z-index:2;top:12px;left:12px;font-weight:800;font-size:14.5px;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border-radius:999px;padding:8px 14px}
-.ptag{position:absolute;z-index:2;top:18px;right:14px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.ptesta{position:relative;z-index:2;margin-top:-52px;padding:0 16px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.pav{width:96px;height:96px;border-radius:50%;border:4px solid var(--bg);box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:40px;background-size:cover;background-position:center}
-.ptesta h2{font-family:var(--serif);font-size:28px;line-height:1.1;margin:8px 0 2px;color:var(--ink)}
-.psub{font-size:13px;color:var(--mute);font-weight:650}
-.pstat{display:flex;justify-content:center;gap:4px;margin:12px 0 10px;width:100%;max-width:440px}
-.pstat button{flex:1;display:flex;flex-direction:column;align-items:center;padding:4px 2px;border-radius:12px}
-.pstat button:hover{background:var(--paper)}
-.pstat b{font-size:20px;font-weight:850;color:var(--ink);line-height:1.1}.pstat span{font-size:11.5px;color:var(--mute);font-weight:650}
-.pazi{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:12px}
-.pazi button,.pazi a{height:40px;min-width:40px;border-radius:12px;background:#ebe7de;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:14.5px;text-decoration:none}
-.pazi svg{width:19px;height:19px;fill:var(--ink)}
-.pazi .ppr{padding:0 26px;background:#2f6fb7;color:#fff}.pazi .ppr svg{fill:#fff}
-.pazi .pii{font-family:var(--serif);font-size:19px;font-weight:800}
-.plede{font-size:14.5px;line-height:1.5;color:#3d423b;max-width:560px;margin:0 0 8px}
-.pavv{font-size:13px;line-height:1.45;background:#fff4e2;border-radius:12px;padding:8px 12px;max-width:560px;margin:0 0 8px;color:#6b3d00}
-.paw{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:8px}.paw span{font-size:12px;font-weight:700;background:var(--terra-soft);color:var(--terra-ink);border-radius:999px;padding:3px 9px}
-.pguide{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;color:var(--mute);margin-bottom:6px}
-.pguide a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:750;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px}.pguide svg{width:24px;height:24px}
-.ptabs{position:sticky;top:0;z-index:3;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line);padding:4px 8px 0;margin-top:6px}
-.ptabs::-webkit-scrollbar{display:none}
-.ptabs button{flex:none;display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:750;color:var(--mute);padding:10px 12px;border-bottom:3px solid transparent}
-.ptabs button small{font-size:11px;font-weight:700;color:var(--faint)}
-.ptabs button.on{color:var(--ink);border-bottom-color:var(--cc,var(--ink))}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px}
-@media (min-width:700px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px 16px}.pcov{height:200px}.ptesta h2{font-size:34px}}
-@media (min-width:1100px){.pgrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;padding:6px 28px}.pcov{height:240px}.profilo .piede{margin:26px 28px 0}}
-.ctile{position:relative;aspect-ratio:9/14;overflow:hidden;color:#fff;cursor:pointer;background-size:cover}
-.ctile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.ctile:hover img{transform:scale(1.05)}
-.ctile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.8) 100%)}
+@media (min-width:1100px){.profilo .piede{margin:26px 28px 0}}
 .ctile>*:not(img){position:absolute;z-index:1}
-.ctile .ce{top:6px;left:6px;font-size:16px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.ctile .cinf{top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);color:#fff;font-family:var(--serif);font-weight:800;font-size:14px}
-.ctile .cn{left:7px;right:7px;bottom:22px;font-family:var(--serif);font-size:14px;line-height:1.12;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.ctile .ct{left:7px;right:7px;bottom:6px;font-size:10.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (min-width:700px){.ctile .cn{font-size:16px}}
 /* ---------- 3/12 v7: stile TikTok per le righe in alto e le schede; scendendo restano ferme solo le due righe ---------- */
 /* categorie come «storie»: cerchio con l'icona, nome e numero sotto */
 .sezioni{gap:2px!important;padding:4px 8px 4px!important}
@@ -536,12 +496,12 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 @media (min-width:1600px){.elenco-pag,.luogo-pag{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ---------- v9 (3/12 11:15): scheda più ordinata, informazioni in alto; velocità ---------- */
 /* sui telefoni il vetro sfocato su ogni scheda dell'elenco rallenta lo scorrimento: colore pieno, stesso aspetto */
-.voce .vcuore,.tiles .acard .ac,.tiles .acard .aplay,.ctile .ce,.ctile .cinf,.pind{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.tiles .acard .ac,.ctile .ce,.ctile .cinf{background:rgba(0,0,0,.5)!important}.voce .vcuore{background:rgba(0,0,0,.42)!important}.tiles .acard .aplay{background:rgba(255,255,255,.32)!important}
+.voce .vcuore,.tiles .acard .ac,.tiles .acard .aplay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tiles .acard .ac{background:rgba(0,0,0,.5)!important}.voce .vcuore{background:rgba(0,0,0,.42)!important}.tiles .acard .aplay{background:rgba(255,255,255,.32)!important}
 /* il browser disegna solo le schede vicine allo schermo */
 .voce{content-visibility:auto;contain-intrinsic-size:auto 520px}
-.tiles .acard,.ctile{content-visibility:auto;contain-intrinsic-size:auto 240px}
-.cop img,.acard img,.ctile img{background:transparent}
+.tiles .acard{content-visibility:auto;contain-intrinsic-size:auto 240px}
+.cop img,.acard img{background:transparent}
 /* testa della scheda più bassa: il nome sulla foto, e subito sotto le informazioni */
 .shero{min-height:168px!important;margin-bottom:0!important}
 .shero h2{font-size:26px!important;margin-bottom:4px!important}
@@ -578,7 +538,6 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 #vista>.pagina::before{content:"";display:block;height:var(--h1,0px);grid-column:1/-1;flex:none}
 body.compatta header{box-shadow:none}
 /* ciò che resta attaccato in cima alla pagina (filtri attivi, titoli dei gruppi, linguette del comune) si ferma sotto la testata */
-.ptabs{top:var(--h1,0px)!important}body.compatta .ptabs{top:0!important}
 .attivi,.gruppo{top:calc(var(--h1,0px) - 8px)!important}body.compatta .attivi,body.compatta .gruppo{top:-8px!important}
 @media (max-width:1099px){
  #vista:has(>.pagina){bottom:env(safe-area-inset-bottom)!important}
@@ -814,7 +773,7 @@ body.mappagrande .mfil{display:inline-flex!important}
 .sfondo.graf::before{content:"";position:absolute;inset:0;opacity:.22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E")}
 .carta .dis{top:calc(10px + env(safe-area-inset-top));height:100%;opacity:.9}
 .shero .dis{opacity:.85;-webkit-mask-image:linear-gradient(#000 30%,transparent 85%);mask-image:linear-gradient(#000 30%,transparent 85%)}
-.cop .dis,.shero .dis,.ctile .dis,.atop .dis{z-index:0}
+.cop .dis,.shero .dis,.atop .dis{z-index:0}
 .cop .ftondo{left:auto;right:10px;top:48px;width:64px;height:64px;position:absolute!important}
 .shero .ftondo{left:14px;right:auto;top:12px;width:58px;height:58px;position:absolute!important}
 .shero .shtx{position:relative;z-index:1}
@@ -829,8 +788,6 @@ body.mappagrande .mfil{display:inline-flex!important}
 #scheda .sch.due .sgb .evqlogo{padding:0!important}
 /* tasti scritti: almeno 24 punti da toccare */
 button.dove,button.flink{padding-block:4px!important;margin-block:-4px!important;min-height:24px}
-.ctile .cfoto{position:absolute;z-index:3;top:5px;right:36px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center}
-.ctile .cfoto svg{width:15px;height:15px}
 /* v34 (Stefano 4/12 18:05 «la palla in alto è troppo grande, copre la scritta, farla un po' più piccola»): la bolla scelta
    non si ingrandisce più e il suo anello è più sottile; tutte le bolle un po' più piccole e staccate dalla scritta */
 #sezioni button .bub{width:40px!important;height:40px!important;margin-bottom:6px}
@@ -958,6 +915,28 @@ html.fitto #filtri .chip.tip{width:auto!important;flex-direction:row!important;g
 .vuoto{color:var(--mute)}
 @media (min-width:1000px){#schermo{background:#eef1ee!important}.frecce button{background:#fff!important;color:var(--ink)!important;box-shadow:0 2px 10px rgba(16,30,22,.15)}.aiuto{color:var(--mute)!important}.aiuto kbd{border-color:#b9c1bb!important}}
 @media (max-height:520px){.carta{flex-direction:row}.carta .sfondo{flex:0 0 42%;min-height:0}#schermo .testo{flex:1;max-height:100%;margin:0 0 0 -18px;border-radius:22px 0 0 22px}}
+/* la pagina del comune */
+.profilo{padding:0 0 110px!important;display:block!important}
+.ptesta{position:relative}.pcov{position:relative;height:min(34vh,270px);overflow:hidden}.pcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pind{position:absolute;z-index:2;left:14px;top:14px;height:42px;padding:0 16px;border-radius:21px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;box-shadow:0 2px 10px rgba(16,30,22,.22)}
+.ptesto{position:relative;margin-top:-22px;padding:20px 20px 0;border-radius:22px 22px 0 0;background:#fff}.ptesta>.pind:first-child{position:static;margin:14px 20px 0}.ptesta>.pind:first-child+.ptesto{margin-top:0}
+.ptesto h2{font:700 34px/1.08 var(--serif);letter-spacing:-.025em}.psub{margin-top:3px;font-size:16px;color:var(--mute)}.ptesto .paw{margin-top:7px}.plede{margin-top:10px;font-size:16px;line-height:1.52;max-width:64ch}
+.pavv{margin-top:10px;font-size:15px;line-height:1.5;max-width:64ch}.pavv summary{min-height:32px;display:inline-flex;align-items:center;cursor:pointer;font-weight:600;color:#8a4b12;text-decoration:underline;text-underline-offset:3px;list-style:none}.pavv summary::-webkit-details-marker{display:none}
+.ptesto .rotaia{position:static;display:flex;flex-direction:row;justify-content:space-between;gap:0;margin:14px -8px 12px;max-width:460px}.ptesto .tasto{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink);font-size:12.5px;font-weight:400;text-decoration:none}.ptesto .tasto:hover{color:var(--terra)}.ptesto .tasto svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pguide{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding:8px 0 4px}.pguide a{display:inline-flex;align-items:center;gap:7px;min-height:40px;color:var(--ink);font-weight:600;text-decoration:none}.pguide a:hover{text-decoration:underline;text-underline-offset:3px}.pguide svg{width:24px;height:24px}
+.ptabs{position:sticky;z-index:3;top:var(--h1,0px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--line);padding:8px 14px 10px}.ptabs::-webkit-scrollbar{display:none}body.compatta .ptabs{top:0}
+.ptabs button{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border:1px solid #c3cbc5;border-radius:20px;font-size:14.5px;font-weight:600}.ptabs small{font-size:13px;font-weight:400;color:var(--mute)}.ptabs [aria-pressed=true]{background:var(--cc,var(--terra));border-color:var(--cc,var(--terra));color:#fff}.ptabs [aria-pressed=true] small{color:#ffffffd9}.ptabs .pforma{padding:0 11px}.pforma svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.pforma .fg{display:none}html.fitto .pforma .fe{display:none}html.fitto .pforma .fg{display:block}
+@media (max-width:699px){.plede{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.plede.tutta{display:block}.pguide{gap:0 14px;font-size:14px}.pguide svg{width:22px;height:22px}}
+#pgrid .vl{display:none!important}html.fitto #pgrid .vinfo::before{content:none}
+#pgrid.elenco-pag{padding-top:14px!important;padding-bottom:30px!important}html.fitto #pgrid.elenco-pag{padding-top:2px!important}
+@media (min-width:700px){.ptesta{display:flex;flex-direction:row-reverse;gap:44px;align-items:stretch;padding:22px 24px 18px}.pcov{flex:0 0 42%;max-width:520px;height:auto;min-height:290px;border-radius:22px}.ptesto{flex:1;margin:0!important;padding:0;border-radius:0}.pind,.ptesta>.pind:first-child{position:static;order:3;display:none}.ptesto h2{font-size:clamp(38px,4vw,54px)}.ptabs{padding-left:24px;padding-right:24px}
+ .ptesta .pind{display:block;position:absolute;left:auto;right:38px;top:36px}}
+@media (min-width:1100px){.ptesta,.ptabs{padding-left:max(40px,calc(50vw - 710px));padding-right:max(40px,calc(50vw - 710px))}.ptesta .pind{right:calc(max(40px,calc(50vw - 710px)) + 14px)}.profilo .piede{margin:26px 40px 0}}
+/* il tasto dell'assistente, in basso a destra come in Events e Dinners; scorrendo resta solo il tondo */
+.chiedi{position:fixed;z-index:19;right:14px;bottom:calc(var(--basso) + env(safe-area-inset-bottom) + 14px);display:flex;align-items:center;gap:9px;height:50px;padding:0 18px 0 6px;border-radius:25px;background:#fff;color:var(--ink);font-size:15.5px;font-weight:600;box-shadow:0 4px 20px rgba(16,30,22,.24);transition:transform .25s ease}.chiedi .sig{width:38px;height:38px;flex:none}.chiedi:hover{box-shadow:0 6px 26px rgba(16,30,22,.32)}
+body.compatta .chiedi{padding-right:6px;transform:translateY(calc(var(--basso) - 2px))}body.compatta .chiedi span{display:none}body.inmappa .chiedi,body.inscorri .chiedi,body.inach .chiedi{display:none}
+@media (min-width:1100px){.chiedi,body.compatta .chiedi{right:28px;bottom:24px;height:54px;padding:0 22px 0 8px;transform:none}body.compatta .chiedi span{display:inline}}
+#scheda,#schermo{z-index:60}
 /* viste: in basso sul telefono, nella testata sul PC */
 nav.basso{background:#fff;border-top:1px solid var(--line)}nav.basso button{font-size:12px!important;font-weight:600!important}
 nav.basso button.on{color:var(--terra)}nav.basso button.on .nbi{background:none!important}nav.basso button.on svg{fill:none!important;stroke:var(--terra)!important}nav.basso button.on svg path+path,nav.basso button.on svg circle{fill:none!important}
@@ -1017,6 +996,7 @@ function tutti(){document.querySelectorAll("a[href]").forEach(fx)}tutti();docume
 var FOTODOPO=function(i){if(!i.dataset.src)return;i.srcset=i.dataset.srcset||"";i.src=i.dataset.src;i.removeAttribute("data-src");i.removeAttribute("data-srcset")};
 (function(){var F=document.querySelectorAll("#vista img[data-src]");if(!("IntersectionObserver" in window))return F.forEach(FOTODOPO);
 var o=new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);FOTODOPO(e.target)}})},{root:document.querySelector("#vista .pagina"),rootMargin:"120px"});F.forEach(function(i){o.observe(i)})})()</script>
+<button class="chiedi" id="chiediAch"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Chiedi ad Ach</span></button>
 <div class="carica" id="carica" hidden><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span id="caricaT">Carico i luoghi della guida…</span></div>
 <script>if(location.hash.length>1){document.getElementById("carica").hidden=false;document.getElementById("vista").innerHTML='<div class="pagina"></div>'}</script>
 <div id="schermo" hidden></div>
@@ -1213,15 +1193,24 @@ function disegnaRighe(){
 /* la riga sotto le categorie: quanti luoghi, Filtri, zona, raggruppamento (29/12/2026: al posto della barretta che copriva le schede) */
 var LSCORRI=[];
 function strumenti(){
-  var n=lista().length,t=n.toLocaleString("it-IT"),z=V0.all?"Tutta Italia":V0.name,f=nFiltri(),L=LVv(),g=L.indexOf(stato.grp)<0?"p":stato.grp,nl=n===1?"luogo":"luoghi";
+  var cl=stato.vista==="luogo"&&G.COMUNI.find(function(x){return x.slug===stato.comAperto}),n=cl?cl.places.length:lista().length,t=n.toLocaleString("it-IT"),z=cl?cl.name:V0.all?"Tutta Italia":V0.name,f=nFiltri(),L=LVv(),g=L.indexOf(stato.grp)<0?"p":stato.grp,nl=n===1?"luogo":"luoghi";
   document.getElementById("pzona").textContent=z;document.getElementById("pconta").innerHTML="<span>"+t+"</span> <span>"+nl+"</span>";
   document.getElementById("nconta").innerHTML="<span>"+t+"</span> <span>"+nl+"</span>";
   var F=document.getElementById("nfiltri");F.hidden=!f;F.textContent=f||"";
   var B=document.getElementById("gruppob");B.hidden=L.length<2;B.classList.toggle("on",g!=="p");document.getElementById("zonab").classList.toggle("on",!V0.all);
   document.getElementById("grupn").textContent=NOMI_LV[g][1]}
+/* 29/12/2026 (Stefano 18:24): «Chiedi ad Ach», l'assistente per filtri; ach.js arriva al primo tocco */
+var ACHJS="/*@@ACH@@*/";
+function apriAch(){if(!window.ACH_CHIEDI){attesa(true,"Un momento…");var s=document.createElement("script");s.src=ACHJS;s.onload=function(){attesa(false);apriAch()};s.onerror=function(){s.remove();attesa(false);avviso("Non riesco a scaricare l'assistente: controlla la rete.")};document.head.appendChild(s);return}
+  ACH_CHIEDI.apri({esc:esc,S:S,stato:stato,G:function(){return G},V0:function(){return V0},CUR:function(){return CUR},FVM:FVM,FVMM:FVMM,ZONE:window.ZONE_ACH||{n:{}},azzera:azzera,vista0:vista0,lista:lista,conta:contaC,colCat:colCat,ico:ico,slugZona:slugZona,slugRegione:slugRegione,infoCom:infoCom,provLong:function(c){return G.provLong(c)},fatti:function(p){return fattiDi(p)},
+    miniatura:function(p){var P=PRIMI[p.id],c=catDi(p),f=P?"../primi/"+p.id+"-p.webp":fotoSrc(p.id);return '<span class="mn" style="background:'+(fotoCol(p.id)||"#e6ece8")+'">'+(f?'<img alt="" decoding="async" src="'+esc(f)+'" onerror="this.remove()">':disegno(c,0,p.id))+"</span>"},
+    apri:function(p,l){apriScheda(p,l)},cerca:function(t){S.q=t;stato.vista="cerca";S.q=t;tutto();var I=document.getElementById("q");if(I){I.value=t;I.oninput()}},mostra:function(){stato.vista="elenco";stato.grp="p";stato.drill=[];stato.tanti=24;ricorda();tutto()},
+    conCoord:function(fa){if(COORD)return fa();if(!window.__coordP)window.__coordP=scaricaCoord().then(function(t){try{COORD=JSON.parse(t)}catch(e){COORD={}}});window.__coordP.then(fa)},sigillo:document.querySelector(".marchio .sig").outerHTML})}
+document.getElementById("chiediAch").onclick=apriAch;
 document.getElementById("gruppob").onclick=function(){stato.vista="elenco";apriLivelli()};
 /* 29/12/2026 (Stefano 18:05 «una modalità anche elenco con delle foto piccole … quante più cose possibili … info in linea»): si ricorda la scelta */
-document.getElementById("formab").onclick=function(){var on=document.documentElement.classList.toggle("fitto");try{localStorage.setItem("ach-forma",on?"fitto":"")}catch(e){}if(stato.vista!=="mappa"&&stato.vista!=="cerca")tutto()};
+function cambiaForma(){var on=document.documentElement.classList.toggle("fitto");try{localStorage.setItem("ach-forma",on?"fitto":"")}catch(e){}}
+document.getElementById("formab").onclick=function(){cambiaForma();if(stato.vista!=="mappa"&&stato.vista!=="cerca")tutto()};
 document.getElementById("filtrib").onclick=function(){apriFiltri()};
 /* la barra dei filtri attivi: Indietro (il passo precedente), ogni filtro con la sua ✕, Azzera tutto */
 function barraAttivi(){
@@ -1520,7 +1509,7 @@ function carta(p){
   evqCarta(el);
   return el}
 /* tasti a linee sottili della slide */
-var LIN=(function(){var L=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'};return {cuore:L("M12 20C7 16.500 4 13.500 4 9.800A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 8 2.200c0 3.700-3 6.700-8 10.200z"),mappa:L("M12 21s-6.500-6.200-6.500-11.300a6.500 6.500 0 0 1 13 0C18.500 14.800 12 21 12 21zM12 7.500a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600z"),strada:L("M20.500 3.500 3.500 10.500l7 3 3 7z"),invia:L("M12 15V3.500M8 7l4-3.500L16 7M5 12v7.500h14V12")}})();
+var LIN=(function(){var L=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'};return {cuore:L("M12 20C7 16.500 4 13.500 4 9.800A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 8 2.200c0 3.700-3 6.700-8 10.200z"),mappa:L("M12 21s-6.500-6.200-6.500-11.300a6.500 6.500 0 0 1 13 0C18.500 14.800 12 21 12 21zM12 7.500a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600z"),strada:L("M20.500 3.500 3.500 10.500l7 3 3 7z"),sfoglia:L("M7 3.500h10v17H7zM3.500 7v10M20.500 7v10"),viaggio:L("M6 21a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM18 8a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8.500 18.500H16a3.300 3.300 0 0 0 0-6.600H8a3.300 3.300 0 0 1 0-6.400h7.500"),info:L("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.500M12 7.500h.01"),invia:L("M12 15V3.500M8 7l4-3.500L16 7M5 12v7.500h14V12")}})();
 /* 9/12/2026 (Stefano: «il pulsante di Events se ci sono eventi nel luogo che si sta scorrendo», in alto a destra;
    12:11 «mettilo in linea con il simbolo di Ach's Places»): lo stesso collegamento del pulsante «Eventi qui» della scheda
    (evqBtn: la sezione con più eventi); 12:26 «un po' più grande, sotto la foto, allineato con la foto»: sotto il tondo
@@ -1942,37 +1931,36 @@ function vistaComune(){
   var tutti=c.places.slice().sort(function(a,b){return (a.rk||1e9)-(b.rk||1e9)}),per={};
   tutti.forEach(function(p){var k=FVG(p)[0];per[k]=(per[k]||0)+1});
   var ordine=[];FVM.forEach(function(m){tutti.forEach(function(p){if(FVG(p)[0]===m.k)ordine.push(p)})});
-  var fp=tutti.find(function(p){return FOTOM[p.id]}),foto=fotoComune(c)||(fp?fotoQualsiasi(fp.id):""),fav=fp?fotoQualsiasi(fp.id):foto,aw=(c.aw||[]).map(function(a){return AWARDS[a]?AWARDS[a][0]+" "+AWARDS[a][1]:""}).filter(Boolean);
+  var fp=tutti.find(function(p){return FOTOM[p.id]&&fotoSrc(p.id)&&!aerea(p.id)})||tutti.find(function(p){return fotoSrc(p.id)}),foto=fp?(PRIMI[fp.id]?"../primi/"+fp.id+".webp":fotoSrc(fp.id)):fotoComune(c),aw=(c.aw||[]).map(function(a){return AWARDS[a]?AWARDS[a][1]:""}).filter(Boolean);
   var cats=FVM.filter(function(m){return per[m.k]}).sort(function(a,b){return per[b.k]-per[a.k]});
   if(stato.comCat&&!per[stato.comCat])stato.comCat="";
-  var V=document.getElementById("vista"),h='<div class="pagina profilo">'+
-    '<div class="pcov" style="background:'+(foto?"url('"+esc(foto)+"') center/cover,":"")+sfondoCol("#3a6a48")+'"><button class="pind" id="lind">‹ Indietro</button><span class="ptag">Sei dentro a</span></div>'+
-    '<div class="ptesta"><div class="pav" style="background:'+(fav?"url('"+esc(fav)+"') center/cover,":"")+'#3a6a48">'+(fav?"":"🏘️")+'</div>'+
-      "<h2>"+esc(c.name)+'</h2><div class="psub">'+esc(G.provLong(c))+" · "+esc(G.REGN(c.regione))+"</div>"+
-      '<div class="pstat"><button data-ctab=""><b>'+tutti.length+"</b><span>"+(tutti.length===1?"cosa":"cose")+" da vedere</span></button>"+cats.slice(0,3).map(function(m){return '<button data-ctab="'+m.k+'"><b>'+per[m.k]+"</b><span>"+esc(m.l.toLowerCase())+"</span></button>"}).join("")+"</div>"+
-      '<div class="pazi"><button id="lscorri" class="ppr"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Sfoglia</button><button id="lmappa" aria-label="Mappa">'+IC2.mappa+'</button><button id="linvia" aria-label="Invia">'+IC2.invia+'</button><a href="'+esc(urlComune(c.slug))+'" target="_blank" rel="noopener" aria-label="Scheda del comune" class="pii">i</a></div>'+
-      (c.lede?'<p class="plede">'+esc(c.lede)+"</p>":"")+(c.notice?'<p class="pavv">⚠️ '+esc(c.notice)+"</p>":"")+
-      (aw.length?'<div class="paw">'+aw.map(function(a){return "<span>"+esc(a)+"</span>"}).join("")+"</div>":"")+
-      '<div class="pguide"><span>Qui anche</span><a href="'+dinnersUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg>Ristoranti</a><a href="'+dishesUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/></g></svg>Ricette</a><a href="'+eventsUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg>Eventi</a></div></div>'+
-    '<div class="ptabs"><button data-ctab="" class="'+(stato.comCat?"":"on")+'"><span><svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Tutti <small>'+tutti.length+"</small></button>"+cats.map(function(m){return '<button data-ctab="'+m.k+'" style="--cc:'+colCat(m.k)+'" class="'+(stato.comCat===m.k?"on":"")+'"><span class="tic" style="background:'+colCat(m.k)+'">'+ico(m.e)+"</span>"+esc(m.l)+" <small>"+per[m.k]+"</small></button>"}).join("")+"</div>"+
-    '<div class="pgrid" id="pgrid"></div>'+PIEDE+"</div>";
+  /* 29/12/2026 (Stefano 18:46 «anche questa videata va resa molto più elegante, in stile del sito»): foto, nome e poche righe a sinistra, tasti a linee,
+     e i luoghi con le stesse schede della guida (anche in elenco) */
+  var V=document.getElementById("vista"),tab=function(k,t,n,col){return '<button data-ctab="'+k+'"'+(col?' style="--cc:'+col+'"':"")+' aria-pressed="'+(stato.comCat===k)+'">'+t+" <small>"+n+"</small></button>"},h='<div class="pagina profilo">'+
+    '<div class="ptesta">'+(foto?'<div class="pcov" style="background:'+(fp&&fotoCol(fp.id)||"#dfe7e1")+'"><img alt="" decoding="async" src="'+esc(foto)+'" onerror="this.remove()"></div>':"")+
+      '<button class="pind" id="lind">‹ Indietro</button><div class="ptesto"><h2>'+esc(c.name)+'</h2><p class="psub"><span>'+esc(G.provLong(c))+"</span>, <span>"+esc(G.REGN(c.regione))+"</span></p>"+
+      (aw.length?'<p class="fattiS paw">'+aw.map(function(a){return "<span>"+esc(a)+"</span>"}).join("")+"</p>":"")+
+      (c.lede?'<p class="plede">'+esc(c.lede)+"</p>":"")+(c.notice?'<details class="pavv"><summary>Da sapere prima di andare</summary><p>'+esc(c.notice)+"</p></details>":"")+
+      '<div class="rotaia pazi"><button id="lscorri" class="tasto">'+LIN.sfoglia+'<span>Sfoglia</span></button><button id="lmappa" class="tasto">'+LIN.mappa+'<span>Mappa</span></button><a class="tasto" href="../viaggio/#dove='+esc(c.slug)+'">'+LIN.viaggio+'<span>Viaggio</span></a><a class="tasto" href="'+esc(urlComune(c.slug))+'" target="_blank" rel="noopener">'+LIN.info+'<span>Scheda</span></a><button id="linvia" class="tasto">'+LIN.invia+"<span>Invia</span></button></div>"+
+      '<div class="pguide"><span>Qui anche</span><a href="'+dinnersUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg>Ristoranti</a><a href="'+dishesUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/></g></svg>Ricette</a><a href="'+eventsUrl(c)+'" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg>Eventi</a></div></div></div>'+
+    '<div class="ptabs"><button class="pforma" data-forma aria-label="Cambia fra foto grandi ed elenco">'+document.getElementById("formab").innerHTML.replace(/<span.*$/,"")+"</button>"+tab("","Tutti",tutti.length)+cats.map(function(m){return tab(m.k,esc(m.l),per[m.k],colCat(m.k))}).join("")+"</div>"+
+    '<div class="pgrid elenco-pag" id="pgrid"></div>'+PIEDE+"</div>";
   V.innerHTML=h;
-  function vis(){return stato.comCat?ordine.filter(function(p){return FVG(p)[0]===stato.comCat}):ordine}
-  function griglia(){var l=vis();document.getElementById("pgrid").innerHTML=l.map(function(p,i){var k=catDi(p),f=fotoSrc(p.id);
-      return '<div class="ctile" data-i="'+i+'" role="button" tabindex="0" aria-label="'+esc(p.name)+'" style="background:'+(f?sfondoCol(fotoCol(p.id)||colCat(k.k)):fondoGraf(50,colCat(k.k),p.id))+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.remove()">':disegno(k,0,p.id))+
-        '<span class="ce">'+ico(k.em)+'</span><button class="cinf apri" aria-label="Scheda completa di '+esc(p.name)+'">i</button><a class="cfoto" href="'+fotoUrl(p)+'" target="_blank" rel="noopener" aria-label="Foto di '+esc(p.name)+'" title="Foto">'+IC_FOTO+'</a><span class="cn">'+esc(p.name)+'</span><span class="ct">'+esc(k.tipo||"")+(p.free===true?" · gratis":"")+"</span></div>"}).join("");
-    V.querySelectorAll(".ptabs button").forEach(function(b){b.classList.toggle("on",b.dataset.ctab===stato.comCat)})}
+  function vis(){return stato.comCat?ordine.filter(function(p){return FVG(p)[0]===stato.comCat}):tutti}
+  function griglia(){document.getElementById("pgrid").innerHTML=vis().map(voce).join("");osservaDesc(V);
+    V.querySelectorAll(".ptabs [data-ctab]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.ctab===stato.comCat)})}
   griglia();
   document.getElementById("lind").onclick=esciComune;
   document.getElementById("lscorri").onclick=function(){vistaScorri(vis(),0)};
   document.getElementById("lmappa").onclick=function(){fuoco=c;stato.vista="mappa";tutto()};
   document.getElementById("linvia").onclick=function(){var u=urlComune(c.slug),t=c.name+": cosa vedere su Ach's Places";if(navigator.share)navigator.share({title:c.name,text:t,url:u}).catch(function(){});else copia(t+" "+u,this)};
   V.querySelector(".pagina").addEventListener("click",function(ev){
-    var tb=ev.target.closest("[data-ctab]");if(tb){stato.comCat=tb.dataset.ctab;griglia();var pt=V.querySelector(".ptabs");if(ev.target.closest(".pstat"))V.querySelector(".pagina").scrollTo({top:pt.offsetTop-4,behavior:"smooth"});return}
-    var a=ev.target.closest(".ctile");if(!a)return;var l=vis(),p=l[+a.dataset.i];
-    if(ev.target.closest(".apri")){apriScheda(p,l);return}
-    /* v17 (Stefano 3/12 18:09): sul PC niente Scorri a tutto schermo, si apre direttamente la scheda */
-    if(MQ_PC.matches){apriScheda(p,l);return}
+    var le=ev.target.closest(".plede");if(le){le.classList.toggle("tutta");return}
+    if(ev.target.closest("[data-forma]")){cambiaForma();griglia();return}
+    var tb=ev.target.closest("[data-ctab]");if(tb){stato.comCat=tb.dataset.ctab;griglia();return}
+    if(ev.target.closest("a"))return;
+    var a=ev.target.closest(".voce");if(!a)return;var l=vis(),p=l[+a.dataset.i];
+    if(ev.target.closest(".corpo")||MQ_PC.matches){apriScheda(p,l);return}
     vistaScorri(l,+a.dataset.i)});
 }
 /* ---------- «Luoghi» (barra in basso): i comuni della zona con i luoghi che passano i filtri, a riquadri con foto ---------- */
@@ -2161,7 +2149,7 @@ function tutto(){
   if(TESTATE)cancelAnimationFrame(TESTATE);TESTATE=requestAnimationFrame(function(){TESTATE=0;setTimeout(testate,0)});
   /* v22: cambiati zona o filtri, i gruppi della mappa si rifanno a pagina ferma (se le posizioni sono già arrivate) */
   if(COORD&&stato.vista!=="mappa")setTimeout(function(){inQuiete(function(){gruppiInQuiete()})},600);
-  document.body.classList.toggle("inluogo",stato.vista==="luogo");
+  document.body.classList.toggle("inluogo",stato.vista==="luogo");document.body.classList.toggle("inmappa",stato.vista==="mappa");
   if(stato.vista!=="cerca"&&S.q){S.q=""}
   if(stato.vista==="luogo")return vistaComune();
   if(stato.vista==="comuni")return vistaComuni();

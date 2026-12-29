@@ -89,10 +89,11 @@ async def misura(b, nome, w, h, esiti):
     # v33 (Stefano 4/12 15:24 «il bottoncino delle foto dappertutto… e non c'è nemmeno dentro»)
     await pg.evaluate("SCORRI.apriComune('napoli-na')")
     await pg.wait_for_timeout(1500)
-    r = await pg.evaluate("(()=>{const t=[...document.querySelectorAll('.ctile')];return {n:t.length,f:t.filter(x=>{const a=x.querySelector('a.cfoto');return a&&/tbm=isch/.test(a.href)}).length}})()")
-    ok(r["n"] > 0 and r["f"] == r["n"], f"pagina del comune: tasto Foto in tutti i riquadri ({r['f']} su {r['n']})")
-    await pg.click(".ctile .cfoto >> nth=0", modifiers=[]) if False else None
-    await pg.click(".ctile .cinf >> nth=0")
+    # 29/12/2026 (Stefano 18:46 «molto più elegante, in stile del sito»): il comune usa le stesse schede della guida
+    r = await pg.evaluate("(()=>{const t=[...document.querySelectorAll('#pgrid .voce')];return {n:t.length,f:t.filter(x=>/tbm=isch/.test((x.querySelector('a.vfoto')||{}).href)).length,tasti:document.querySelectorAll('.ptesto .tasto').length,su:document.getElementById('pzona').textContent,q:+document.getElementById('pconta').textContent.replace(/\\D/g,'')}})()")
+    ok(r["n"] > 0 and r["f"] == r["n"] and r["tasti"] == 5, f"pagina del comune: schede della guida col tasto Foto, e i suoi tasti ({r})")
+    ok(r["su"] == "Napoli" and r["q"] == r["n"], f"pagina del comune: in alto il suo nome e i suoi luoghi ({r})")
+    await pg.click("#pgrid .voce .apri >> nth=0")
     await pg.wait_for_timeout(900)
     r = await pg.evaluate("!!document.querySelector('#scheda a.sgb.sfoto[href*=\"tbm=isch\"]')")
     ok(r, "scheda completa: tasto Foto")

@@ -237,6 +237,14 @@ def main():
         if vecchio.name != nome:
             vecchio.unlink()
     (dest.parent / nome).write_text(frasi, encoding="utf-8")
+    # 29/12/2026: l'assistente «Chiedi ad Ach», chiesto al primo tocco
+    ach = (QUI / "ach.js").read_text(encoding="utf-8")
+    ach_nome = "ach." + hashlib.sha1(ach.encode()).hexdigest()[:10] + ".js"
+    for vecchio in dest.parent.glob("ach.*.js"):
+        if vecchio.name != ach_nome:
+            vecchio.unlink()
+    (dest.parent / ach_nome).write_text(ach, encoding="utf-8")
+    uscita = uscita.replace("/*@@ACH@@*/", ach_nome, 1)
     if boot.count("s.async=true;") != 1 or boot.count("prova(0);}") != 1:
         raise SystemExit("costruisci: lo script della lingua è cambiato (avvio del motore)")
     boot = boot.replace("s.async=true;", "s.async=false;").replace("prova(0);}", 'var w=document.createElement("script");w.async=false;w.src="' + nome + '";/* ACH_EN_PIU */document.head.appendChild(w);prova(0);}')

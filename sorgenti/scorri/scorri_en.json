@@ -150,7 +150,51 @@
   "Foto grandi": "Large photos",
   "Cambia fra foto grandi ed elenco": "Switch between large photos and list",
   "Scheda completa": "Full details",
-  "Orari": "Opening hours"
+  "Orari": "Opening hours",
+  "Da sapere prima di andare": "Good to know before you go",
+  "Scheda": "Details",
+  "Chiedi ad Ach": "Ask Ach",
+  "Da dove partiamo?": "Where shall we start?",
+  "Dal posto": "From the place",
+  "So dove andare, cerco che cosa vedere": "I know where to go, I want to know what to see",
+  "Da quello che mi piace": "From what I like",
+  "Castelli, musei, natura: poi scelgo dove": "Castles, museums, nature: then I choose where",
+  "Quello che c'è qui intorno": "What is around here",
+  "Dai filtri di adesso": "From the current filters",
+  "Oppure lo scrivi con parole tue": "Or write it in your own words (in Italian)",
+  "Castelli in Toscana, gratis": "Castelli in Toscana, gratis",
+  "Dove?": "Where?",
+  "Comune, zona, provincia o regione": "Town, area, province or region",
+  "Non trovo questo posto: prova con un comune vicino.": "I can't find this place: try a nearby town.",
+  "regione": "region",
+  "provincia": "province",
+  "zona": "area",
+  "Tutta la regione": "The whole region",
+  "Che cosa ti va di vedere?": "What would you like to see?",
+  "Di tutto un po'": "A bit of everything",
+  "Anche più di uno, oppure avanti così.": "You can pick more than one, or just go on.",
+  "Avanti": "Next",
+  "Mostra": "Show",
+  "Qualche preferenza?": "Any preferences?",
+  "Con panorama": "With a view",
+  "Al coperto": "Indoors",
+  "Beni del FAI": "FAI properties",
+  "Fino a 45 minuti": "Up to 45 minutes",
+  "Circa un'ora": "About an hour",
+  "Due ore e oltre": "Two hours or more",
+  "Che cosa": "What",
+  "Preferenze": "Preferences",
+  "Ne facciamo un viaggio?": "Shall we make a trip of it?",
+  "Luogo e temi sono già impostati, i giorni li scegli qui.": "Place and themes are already set, choose the days here.",
+  "Organizza il viaggio": "Plan the trip",
+  "Un giorno in meno": "One day less",
+  "Un giorno in più": "One day more",
+  "1 giorno": "1 day",
+  "Con tutte queste scelte non resta niente. Provo a toglierne una:": "Nothing is left with all these choices. Let me drop one:",
+  "In tutta Italia": "Anywhere in Italy",
+  "Si riparte da capo": "Start again",
+  "Cerco la posizione…": "Finding your position…",
+  "Posizione non disponibile: scrivi il nome del posto.": "Position not available: type the name of the place."
  },
  "PAT": [
   [
@@ -252,6 +296,22 @@
   [
    "^Circa (\\d+) € \\(stima\\)$",
    "About $1 € (estimate)"
+  ],
+  [
+   "^(\\d) giorni$",
+   "$1 days"
+  ],
+  [
+   "^(.+): tutta o una parte\\?$",
+   "$1: all of it or a part?"
+  ],
+  [
+   "^(.+): quali\\?$",
+   "$1: which ones?"
+  ],
+  [
+   "^Senza «(.+)»$",
+   "Without “$1”"
   ]
  ]
 }
