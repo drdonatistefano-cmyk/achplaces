@@ -2,6 +2,7 @@
 """Prova di «La guida della tua vacanza» (Stefano 29/12/2026): il PDF creato nel telefono dal riepilogo del viaggio.
 Senza rete usa un'enciclopedia finta (stesso formato di Wikipedia); con --vero chiede a Wikipedia davvero e scrive quali voci ha preso (nell'officina di GitHub).
 uso: python3 sorgenti/viaggio/prova_libretto.py [--vero] [--cartella DOVE]"""
+import time
 import asyncio, base64, functools, http.server, json, re, sys, threading
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -28,6 +29,7 @@ async def main():
         for n, w, h, lin, dove in VIAGGI:
             c = await b.new_context(viewport={"width": w, "height": h}, accept_downloads=True, has_touch=w < 700, device_scale_factor=2 if w < 700 else 1); g = await c.new_page(); err, pesi, chiesti = [], [], []
             g.on("pageerror", lambda e: err.append(str(e))); g.on("request", lambda r: chiesti.append(r.url)); stati = []; g.on("response", lambda r: stati.append(r.status) if "wikipedia.org" in r.url else None); g.on("requestfailed", lambda r: stati.append("rotta") if "wikipedia.org" in r.url else None)
+            via = asyncio.Event()
             if not VERO:
                 async def finta(rt):
                     q = {k: v[0] for k, v in parse_qs(urlparse(rt.request.url).query).items()}; A = await g.evaluate("[].concat.apply([],V.G.map(g=>V.tappeOra(g).filter(k=>k.x.t==='luogo').map(k=>[k.x.n,k.x.q])))")
@@ -36,20 +38,27 @@ async def main():
                     elif q.get("prop") == "coordinates": r = {"pages": [{"title": q["titles"].split("|")[0], "coordinates": [dict(zip(("lat", "lon"), await g.evaluate("V.O.base")))]}]}
                     elif q.get("prop") == "langlinks": r = {"pages": [{"title": q["titles"], "langlinks": [{"lang": "en", "title": "English " + q["titles"]}]}]}
                     else: r = {"pages": [{"title": q["titles"], "extract": FRASE * 6 + "\n\n== Storia ==\n" + FRASE * 14 + "\n== Descrizione ==\n" + FRASE * 9 + "\n== Curiosità ==\n" + FRASE * 5 + "\n== Note ==\nNON DEVE USCIRE " + FRASE}]}
-                    await asyncio.sleep(.25); await rt.fulfill(json={"query": r}, headers={"access-control-allow-origin": "*"})
+                    await via.wait(); await asyncio.sleep(.1); await rt.fulfill(json={"query": r}, headers={"access-control-allow-origin": "*"})
                 await g.route("**/*wikipedia.org/**", finta)
             await g.goto(f"http://127.0.0.1:{S.server_port}/viaggio/?lang={lin}#{dove}"); await g.wait_for_function("window.V&&V.G&&V.G.length", timeout=60000); await g.wait_for_timeout(1500)
             await g.evaluate("V.az.riepilogo()"); prova(not [u for u in chiesti if "libretto/" in u or "wikipedia.org" in u], n + ": prima del tocco non si scarica niente")
             prova(await g.evaluate("(()=>{var a=document.querySelector('#riepilogo #lb'),r=a.getBoundingClientRect();return a.previousElementSibling.className==='cima'&&r.top<innerHeight*.5&&r.height>=150&&r.right<=innerWidth})()"), n + ": il bottone è in cima, tutto nello schermo")
-            await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-1.png")); await g.click("#lb"); await g.wait_for_selector("#gv[open]", timeout=20000)
-            prova(await g.evaluate("!!document.querySelector('#gv .gv-a i')||!!document.querySelector('#gv .gv-via')"), n + ": la copertina si apre subito e dice a che punto è")
+            await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-1.png")); T0 = time.time(); await g.click("#lb"); await g.wait_for_selector("#gv[open]", timeout=20000)
+            prova(await g.evaluate("!!document.querySelector('#gv .gv-a i')||!!document.querySelector('#gv .gv-via')"), n + ": la copertina si apre subito")
             try: await g.wait_for_selector("#gv .gv-via", timeout=400000)
             except Exception: pass
-            ok = await g.query_selector("#gv .gv-via"); prova(ok, n + ": la guida è pronta"); await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-2.png"))
+            ok = await g.query_selector("#gv .gv-via"); prova(ok, n + ": la guida è pronta"); T0 = time.time() - T0; prova(T0 < 2.5, f"{n}: si legge subito, senza aspettare Wikipedia ({T0:.1f} s)"); await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-2.png"))
             if not ok: print(err); continue
             # la lettura: tutti i capitoli in ordine, col tasto Avanti; niente si muove di lato, niente resta tagliato
             tocca = g.tap if w < 700 else g.click
-            await tocca(".gv-via"); K = await g.evaluate("LETTORE.capitoli()"); male = []; LETTI = []
+            await tocca(".gv-via")
+            # la storia arriva mentre si legge: ciò che si sta leggendo non si sposta
+            dove_e = "(()=>{const d=document.querySelector('#gv'),r=d.querySelector('h2').getBoundingClientRect();return [Math.round(r.top),Math.round(r.left)]})()"
+            if not VERO:
+                await g.evaluate("LETTORE.vai(3)"); prova(await g.is_visible("#gv .gv-at") or await g.evaluate("!!document.querySelector('#gv .gv-at')"), n + ": senza storia il capitolo si legge già e lo dice"); prima = await g.evaluate(dove_e); await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-attesa.png"))
+                via.set(); await g.wait_for_function("!document.querySelector('#gv .gv-at')", timeout=20000); prova(await g.evaluate(dove_e) == prima, n + ": la storia arriva e la pagina resta ferma"); 
+            await g.wait_for_function("V.guidaPronta()", timeout=400000); prova(await g.evaluate("(LETTORE.vai(0),!document.querySelector('#gv .gv-at'))"), n + ": tutte le storie sono arrivate")
+            K = await g.evaluate("LETTORE.capitoli()"); male = []; LETTI = []
             for i, k in enumerate(K):
                 await g.wait_for_timeout(60)
                 r = await g.evaluate("""()=>{const d=document.querySelector('#gv'),m=d.querySelector('main'),b=d.getBoundingClientRect(),v=[...d.querySelectorAll('button,a')].filter(x=>x.offsetParent);return {n:d.querySelector('header b').textContent,lato:Math.max(d.scrollWidth-d.clientWidth,m.scrollWidth-m.clientWidth,document.documentElement.scrollWidth-innerWidth),pag:scrollY,cima:m.scrollTop,x:b.left,fuori:v.filter(x=>{const r=x.getBoundingClientRect();return r.right>b.right+1||r.left<b.left-1}).length,piccoli:v.filter(x=>x.tagName==='BUTTON'&&x.offsetHeight<44).length,t:m.innerText,piede:Math.round(b.bottom-d.querySelector('footer').getBoundingClientRect().bottom)}}""")
@@ -82,6 +91,6 @@ async def main():
                 for a, t in await g.evaluate("V.datiLibretto().then(d=>[].concat.apply([['_zona',(V.guidaPronta()._zona||{}).t]],d.giorni.map(g=>g.tappe.filter(k=>k.t==='luogo').map(k=>[k.n+' ('+k.c+')',(V.guidaPronta()[k.id]||{}).t]))))"): print("   ", a, "→", t or "-")
             await tocca("#gv header [data-x]"); await g.wait_for_timeout(200); prova(await g.is_visible("#riepilogo #lb") and (await g.inner_text("#lb i")) in ("Continua a leggere", "Continue reading"), n + ": chiudendo si torna al riepilogo"); await tocca("#lb"); await g.wait_for_timeout(200); prova(await g.is_visible("#gv footer"), n + ": riaprendo si riprende da dov'era"); prova(not err, n + ": nessun errore " + " ".join(err)[:200]); await c.close()
         if not VERO:   # senza rete: la guida si fa lo stesso, coi soli testi della guida
-            g = await b.new_page(viewport={"width": 390, "height": 844}); await g.route("**/*wikipedia.org/**", lambda r: r.abort()); await g.goto(f"http://127.0.0.1:{S.server_port}/viaggio/?lang=it#c=matera-mt&d=2027-04-10&g=1&m=p"); await g.wait_for_function("window.V&&V.G&&V.G.length", timeout=60000); await g.wait_for_timeout(1000); await g.evaluate("V.az.riepilogo()"); await g.click("#lb"); await g.wait_for_selector("#gv .gv-via", timeout=60000); prova(await g.evaluate("Object.keys(V.guidaPronta()).length") == 0, "Wikipedia ferma: la guida si crea lo stesso")
+            g = await b.new_page(viewport={"width": 390, "height": 844}); await g.route("**/*wikipedia.org/**", lambda r: r.abort()); await g.goto(f"http://127.0.0.1:{S.server_port}/viaggio/?lang=it#c=matera-mt&d=2027-04-10&g=1&m=p"); await g.wait_for_function("window.V&&V.G&&V.G.length", timeout=60000); await g.wait_for_timeout(1000); await g.evaluate("V.az.riepilogo()"); await g.click("#lb"); await g.wait_for_selector("#gv .gv-via", timeout=60000); await g.wait_for_function("V.guidaPronta()", timeout=60000); prova(await g.evaluate("Object.keys(V.guidaPronta()).length") == 0, "Wikipedia ferma: la guida si crea lo stesso")
         await b.close()
 asyncio.run(main()); print(f"prova libretto: {sum(esiti)}/{len(esiti)}"); sys.exit(0 if all(esiti) else 1)
