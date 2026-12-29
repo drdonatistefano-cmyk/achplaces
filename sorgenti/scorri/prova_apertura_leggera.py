@@ -12,8 +12,8 @@ def prova(n, c):
 m = open(os.path.join(RADICE, "sorgenti", "scorri", "modello.html"), encoding="utf-8").read()
 s = open(os.path.join(RADICE, "scorri", "index.html"), encoding="utf-8").read()
 prova("il modello apre in compiti separati (dati, foto, conteggi, disegno)",
-      all(k in m for k in ("function pausa0(", "carica().then(pausa0)", "return pausa0([D,a])")))
-prova("la pagina pubblicata è rifatta dal modello (stessi pezzi)", all(k in s for k in ("function pausa0(", "carica().then(pausa0)")))
+      all(k in m for k in ("function pausa0(", ".then(carica).then(pausa0)", "return pausa0([D,a])")))
+prova("la pagina pubblicata è rifatta dal modello (stessi pezzi)", all(k in s for k in ("function pausa0(", ".then(carica).then(pausa0)")))
 PORTA = 8798
 srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 try:
@@ -32,7 +32,7 @@ try:
             c.new_cdp_session(pg).send("Emulation.setCPUThrottlingRate", {"rate": 4})
             pg.add_init_script("window.__LT=[];new PerformanceObserver(l=>{for(const e of l.getEntries())__LT.push(e.duration)}).observe({type:'longtask',buffered:true});")
             pg.goto(f"http://localhost:{PORTA}/scorri/index.html")
-            pg.wait_for_function("document.querySelectorAll('#vista .voce').length>5", timeout=90000); pg.wait_for_timeout(1500)
+            pg.wait_for_function("document.documentElement.classList.contains('pronta')", timeout=90000); pg.wait_for_timeout(1500)
             peggio.append(max(pg.evaluate("__LT") or [0])); c.close()
         b.close()
     prova(f"nessun compito oltre 250 ms all'apertura (il migliore di tre aperture: {round(min(peggio))} ms)", min(peggio) <= 250)

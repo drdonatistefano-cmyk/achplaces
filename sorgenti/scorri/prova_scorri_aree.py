@@ -52,7 +52,7 @@ async def main():
             await scheda(cod)
             await pg.click("#scheda [data-av=elenco]")
             await pg.wait_for_timeout(1200)
-            r = await pg.evaluate("({n:CUR.length,g:SCORRI.stato.grp,dove:(document.querySelector('.dove b, [data-dove] b')||{}).textContent||document.body.innerText.slice(0,200)})")
+            r = await pg.evaluate("({n:CUR.length,g:SCORRI.stato.grp,dove:document.getElementById('zonan').textContent})")
             ok(r["n"] == info["n"], f"{cod}: «Vedi i luoghi» mostra solo i {info['n']} luoghi dell'area ({r['n']})")
             ok(r["g"] == "p", f"{cod}: si vedono i luoghi, le attrazioni ({r['g']})")
             ok(info["nome"].split()[0] in r["dove"] or info["nome"] in await pg.evaluate("document.body.innerText"), f"{cod}: «Dove» dice {info['nome']}")
@@ -73,7 +73,7 @@ async def main():
 
         # dall'elenco per zone: entrare nella Tuscia
         await pg.evaluate("SCORRI.stato.zona='tutti';SCORRI.stato.grp='z';SCORRI.stato.drill=[];SCORRI.stato.vista='elenco'")
-        await pg.evaluate("(()=>{const b=[...document.querySelectorAll('[data-lvl]')].find(x=>x.dataset.lvl==='z');if(b)b.click()})()")
+        await pg.evaluate("document.getElementById('gruppob').click();document.querySelector('#foglio [data-g=z]').click()")
         await pg.wait_for_timeout(1200)
         t = await pg.evaluate("(()=>{const a=[...document.querySelectorAll('.acard')].find(x=>/Tuscia/.test(x.textContent));if(!a)return false;a.querySelector('h4,b,h3')?a.click():a.click();return true})()")
         ok(t, "elenco per zone: c'è il riquadro della Tuscia")
@@ -81,7 +81,7 @@ async def main():
         r = await pg.evaluate("({z:SCORRI.stato.zona,g:SCORRI.stato.grp,n:CUR.length})")
         tus = await pg.evaluate("SCORRI.areaTutta('z:tuscia').ps.length")
         ok(r["n"] == tus and r["g"] == "c", f"entrando nella Tuscia si vedono i suoi comuni e la vista è la Tuscia ({r['g']}, {r['n']} luoghi)")
-        await pg.evaluate("(()=>{const b=[...document.querySelectorAll('[data-lvl]')].find(x=>x.dataset.lvl==='p');if(b)b.click()})()")
+        await pg.evaluate("document.getElementById('gruppob').click();document.querySelector('#foglio [data-g=p]').click()")
         await pg.wait_for_timeout(800)
         r = await pg.evaluate("({g:SCORRI.stato.grp,n:CUR.length})")
         ok(r["g"] == "p" and r["n"] == tus, f"poi «Luoghi»: tutte le attrazioni della Tuscia ({r['n']})")

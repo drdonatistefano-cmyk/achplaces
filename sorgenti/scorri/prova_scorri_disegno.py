@@ -81,10 +81,10 @@ async def misura(b, nome, w, h, esiti):
     ok(ic and "<img" not in hc and 'class="dis"' in hc and "/f/@" not in hc, f"elenco: con la sola foto del comune c'è il ritratto a carboncino ({ic})")
     ok(ip and "<img" in hp, f"elenco: con la foto sua il luogo la tiene ({ip})")
 
-    # v32 (Stefano 4/12 15:06): tasto «Foto» su ogni scheda dell'elenco, accanto al sito ufficiale
+    # 29/12/2026 (prototipo «Elenco»): nell'elenco solo foto, cuore, nome, comune e una riga; il tasto «Foto» è nella scheda (sotto)
     r = await pg.evaluate("""()=>{const v=[...document.querySelectorAll('.voce')].slice(0,30);
-      return {n:v.length,foto:v.filter(x=>{const a=x.querySelector('.vazioni a.vfoto');return a&&/tbm=isch/.test(a.href)&&a.target==='_blank'&&/Foto/.test(a.textContent)}).length}}""")
-    ok(r["n"] > 0 and r["foto"] == r["n"], f"elenco: tasto «Foto» su tutte le schede ({r['foto']} su {r['n']})")
+      return {n:v.length,giuste:v.filter(x=>x.querySelectorAll('button').length===3&&!x.querySelector('a')&&x.querySelector('.salva')&&x.querySelector('h4 .apri').textContent&&x.querySelector('.vcom').textContent&&x.querySelector('.vd').textContent).length}}""")
+    ok(r["n"] > 0 and r["giuste"] == r["n"], f"elenco: schede con foto, cuore, nome, comune e una riga ({r['giuste']} su {r['n']})")
 
     # v33 (Stefano 4/12 15:24 «il bottoncino delle foto dappertutto… e non c'è nemmeno dentro»)
     await pg.evaluate("SCORRI.apriComune('napoli-na')")
@@ -104,7 +104,7 @@ async def misura(b, nome, w, h, esiti):
 
     # scorrimento
     if w < 700:
-        await pg.click(".voce .play >> nth=0")
+        await pg.click(".voce .cop >> nth=0")
         await pg.wait_for_timeout(1500)
         r = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.carta')].slice(0,5);
           return {n:c.length, dis:c.filter(x=>x.querySelector('.sfondo svg.dis, .sfondo canvas.schizzo')).length,

@@ -67,7 +67,7 @@ async def main():
         prova("file della sola classica non pubblicati (ricerca, testi, mappe, luoghi, meta, fonti)",
               {"cerca", "testi", "luoghi", "mappa", "meta", "fonti"} <= set(_via) and not any(k in _mp for k in _via)
               and all((site / _m[k]).exists() for k in ("dati", "fotom")), str(_via))
-        prova("principale: inglese dentro Scorri (script della lingua e frasi di Scorri)", 'id="en-boot"' in nuovo and "ACH_EN_PIU" in nuovo and "/classica/" not in testa)
+        prova("principale: inglese dentro Scorri (script della lingua e frasi di Scorri)", 'id="en-boot"' in nuovo and len(list(site.glob("enp.*.js"))) == 1 and "/classica/" not in testa)
         prova("memoria locale e posizioni alla radice", (site / "sw.js").read_text() == (RADICE / "scorri" / "sw.js").read_text() and (site / "coord.json").exists())
         try:
             radice.scambia(site)
@@ -101,7 +101,7 @@ async def main():
 
             # italiano: la pagina principale è Scorri
             ctx, pg, err = await pagina("it-IT", "http://prova.locale/")
-            await pg.wait_for_function("document.querySelectorAll('.voce').length>0", timeout=90000)
+            await pg.wait_for_function("document.documentElement.classList.contains('pronta')", timeout=90000)
             prova("principale in italiano: si apre Scorri, senza errori", "/" == await pg.evaluate("location.pathname") and not err, str(err[:2]))
             await ctx.close()
             # i vecchi link delle 17.000 pagine: /#comune apre il comune in Scorri
@@ -118,13 +118,13 @@ async def main():
             # inglese: Scorri stessa, tradotta. Il browser di prova si dichiara automatico (navigator.webdriver) e per i
             # programmi automatici vale l'italiano, come per Google: qui l'inglese si chiede con ?lang=en
             ctx, pg, err = await pagina("en-US", "http://prova.locale/?lang=en")
-            await pg.wait_for_function("document.querySelectorAll('.voce').length>0&&document.documentElement.lang==='en'", timeout=90000)
+            await pg.wait_for_function("document.documentElement.classList.contains('pronta')&&document.documentElement.lang==='en'", timeout=90000)
             await pg.wait_for_timeout(2500)
             nav = await pg.evaluate("[...document.querySelectorAll('nav.basso button')].map(b=>b.innerText.trim()).join('|')")
-            prova("inglese: resta in Scorri (niente classica), pulsanti in inglese", await pg.evaluate("location.pathname") == "/" and "List" in nav and "Search" in nav and not err, f"{nav} {err[:2]}")
+            prova("inglese: resta in Scorri (niente classica), pulsanti in inglese", await pg.evaluate("location.pathname") == "/" and "Guide" in nav and "Map" in nav and not err, f"{nav} {err[:2]}")
             prova("inglese: il tondo dice IT", await pg.evaluate("document.querySelector('#langbtn text').textContent") == "IT")
             await pg.click("#langbtn")
-            await pg.wait_for_function("document.documentElement.lang!=='en'&&document.querySelectorAll('.voce').length>0", timeout=90000)
+            await pg.wait_for_function("document.documentElement.lang!=='en'&&document.documentElement.classList.contains('pronta')", timeout=90000)
             prova("tondo IT: torna all'italiano sulla stessa pagina", await pg.evaluate("location.pathname") == "/" and await pg.evaluate("document.querySelector('#langbtn text').textContent") == "EN")
             await ctx.close()
             # vecchi indirizzi della guida classica

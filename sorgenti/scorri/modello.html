@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#ffffff">
 <title>Ach's Places · Guida</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../font/space-grotesk-700.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../font/inter-400.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../font/inter-600.woff2">
 <link rel="stylesheet" href="../lib/mappa/leaflet.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="../lib/mappa/leaflet.css"></noscript>
 <!-- 3/12/2026. Stefano 00:18: «Vedi le regole per fare il nuovo prototipo su events e procedi al prototipo».
      Regole: coordinamento/MODELLO-SCORRI.md (ristoranti-archivio), punto 4.1 Places. Partenza: scorri/index.html di Events v14
@@ -299,7 +300,6 @@ nav.basso small{font-size:10px;background:var(--terra);color:#fff;border-radius:
 .tic{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;flex:none;font-size:12px;vertical-align:-6px;margin-right:6px}
 .tipi .chip{display:inline-flex;align-items:center;padding:5px 11px 5px 5px!important}
 .tipi .chip.on .tic{box-shadow:0 0 0 2px #fff}
-.tipi .tipib{padding:7px 12px!important}
 .sezioni button .bub{background:var(--cc)!important;box-shadow:none!important;font-size:20px!important}
 .sezioni button.on .bub{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--cc)!important}
 .sezioni button:not(.on) .bub{opacity:.82}
@@ -374,7 +374,6 @@ nav.basso button[data-v=cerca].on svg{fill:none;stroke-width:2.6!important}
 .tipi .chip{border:0!important;background:#ebe7de!important;border-radius:10px!important;font-weight:700;padding:7px 11px!important}
 .tipi .chip .pt{display:none}
 .tipi .chip.on{background:var(--ink)!important;color:#fff!important}.tipi .chip.on small{color:rgba(255,255,255,.75)!important}
-.tipi .tipib{background:var(--terra)!important;color:#fff!important}
 /* scendendo: sparisce la riga del marchio (scorre via insieme alla pagina, senza salti); restano ferme le due righe */
 header{transition:transform .25s ease}
 #vista{transition:top .25s ease,bottom .25s ease}
@@ -388,27 +387,13 @@ body.compatta #vista{top:calc(var(--alto) - var(--h1,0px))}
 .voce{flex-direction:column;gap:0!important;padding:0!important;border-radius:16px!important;overflow:hidden;margin-top:8px!important;border:0!important;background:var(--paper)}
 .voce .cop{flex:none!important;width:100%;aspect-ratio:9/13;border-radius:0!important;align-self:stretch!important;justify-content:flex-end}
 .voce .cop::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 48%,rgba(0,0,0,.82) 100%)!important}
-.voce .vchip{position:absolute!important;top:8px;left:8px;max-width:calc(100% - 52px);font-size:11.5px;font-weight:800;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);color:#fff;padding:3px 9px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .voce .vcuore{position:absolute!important;top:6px;right:6px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.3);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
 .voce .vcuore svg{width:18px;height:18px;fill:#fff}.voce .vcuore.salvato svg{fill:#ff5a7a}
-.voce .play{bottom:auto!important;top:46px;right:8px!important;width:26px!important;height:26px!important}
-.voce .vsu{position:relative;z-index:1;width:100%;padding:0 10px 10px;text-align:left}
-.voce .vsu h4{font-family:var(--serif);font-size:17px;line-height:1.12;color:#fff;margin:0 0 4px;text-shadow:0 1px 8px rgba(0,0,0,.5);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .voce .vl{font-size:12.5px;color:rgba(255,255,255,.92);margin:0;font-weight:650}
-.voce .vl .entra{color:#fff}
 .voce .corpo{padding:8px 10px 10px}
 .voce .vd{font-size:12.5px;line-height:1.38;-webkit-line-clamp:2!important}
-.voce .pills{margin-top:6px}
-.voce .vazioni{margin-top:8px;gap:5px!important}
-.voce .va{width:30px!important;height:30px!important}
-.voce .va.apri{padding:0 10px!important;font-size:12.5px}
-@media (min-width:700px){.voce .vsu h4{font-size:19px}}
 /* l'aggregatore anche in cima all'elenco */
 .testa-r{margin:2px 0 2px}
-.aggin{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
-.aggin::-webkit-scrollbar{display:none}
-.aggin button{flex:none;font-size:12.5px;font-weight:750;padding:6px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--terra-ink);white-space:nowrap}
-.aggin button.on{background:var(--terra-soft);border-color:var(--terra);color:var(--terra-ink)}
 .zsez{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 6px 2px}
 /* ---------- 3/12 v6: chiusure chiare, doppia selezione, sottomenu a riquadri ---------- */
 .fx{font-size:13.5px!important;font-weight:800!important;color:var(--ink)!important;background:var(--bg);border:1px solid var(--line)!important;border-radius:999px;padding:7px 13px!important}
@@ -445,7 +430,6 @@ body.compatta #vista{top:calc(var(--alto) - var(--h1,0px))}
 .va{width:32px!important;height:32px!important}.va svg{width:16px!important;height:16px!important}
 .va.tk{background:var(--terra);border-color:var(--terra)}.va.tk svg{fill:#fff!important}
 .va.apri{margin-left:auto;height:32px!important;width:auto!important;padding:0 12px!important;background:var(--terra-soft);border-color:transparent}
-.voce .pills{gap:4px}.voce .pill{font-size:11px;padding:2px 7px}
 /* scheda completa: foto grande in testa */
 .sch{padding:0 0 18px!important}
 .sch>*:not(.shero){margin-left:16px;margin-right:16px}
@@ -509,21 +493,8 @@ body.compatta #vista{top:calc(var(--alto) - var(--h1,0px))}
 body.compatta header{box-shadow:0 2px 10px rgba(40,50,30,.12)}
 nav.basso{transition:transform .25s ease}
 #vista{transition:bottom .25s ease}
-.dock{transition:bottom .25s ease}
-@media (max-width:1099px){body.compatta nav.basso{transform:translateY(100%)}body.compatta #vista{bottom:env(safe-area-inset-bottom)}body.compatta .dock{bottom:calc(env(safe-area-inset-bottom) + 12px)}}
+@media (max-width:1099px){body.compatta nav.basso{transform:translateY(100%)}body.compatta #vista{bottom:env(safe-area-inset-bottom)}}
 /* ---------- 3/12 v3: barra in basso (Filtri · aggregatore · Scorri) e barra dei filtri attivi con Indietro e Azzera ---------- */
-.dock{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(var(--basso) + env(safe-area-inset-bottom) + 10px);display:flex;align-items:stretch;gap:6px;padding:6px;border-radius:20px;background:rgba(255,253,249,.96);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 8px 28px rgba(30,40,25,.22);max-width:calc(100vw - 16px)}
-.dock[hidden]{display:none}
-.dock .dfil{display:flex;align-items:center;gap:5px;padding:0 12px;border-radius:14px;background:var(--terra);color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
-.dock .dfil .nb{background:#fff;color:var(--terra-ink);border-radius:999px;padding:0 6px;font-size:12px}
-.dock .aggpm{gap:2px;align-items:center;border:0;border-radius:999px;background:var(--terra-soft);padding:3px 4px}
-.dock .aggpm .pm{width:26px;height:26px;flex:none;border-radius:50%;border:0;background:#fff;color:var(--terra-ink);font-size:16px;font-weight:700;line-height:1;box-shadow:0 1px 3px rgba(30,50,30,.15);display:flex;align-items:center;justify-content:center}
-.dock .aggpm .pm:disabled{opacity:.35;box-shadow:none}
-.dock .aggpm .liv{min-width:86px;padding:2px 6px;font-size:13px;font-weight:750;background:none;color:var(--terra-ink);border:0;border-radius:999px}
-.dock .aggpm .liv i b{background:var(--line)}.dock .aggpm .liv i b.on{background:var(--terra)}
-.dock .dsc{display:flex;align-items:center;gap:5px;padding:0 14px;border-radius:14px;background:#2f6fb7;color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
-.dock .dsc svg{width:18px;height:18px;fill:#fff}
-@media (max-width:440px){.dock{gap:5px;padding:5px}.dock .dfil span.t,.dock .dsc span.t{display:none}.dock .dfil{padding:0 11px}.dock .dsc{padding:0 15px}.dock .dsc svg{width:20px;height:20px}.dock .aggpm .liv{min-width:80px}}
 .attivi{grid-column:1/-1;position:sticky;top:-8px;z-index:3;display:flex;align-items:center;gap:6px;margin:-8px -10px 4px;padding:8px 10px;background:#fff4e2;border-bottom:2px solid #f0b45c;overflow-x:auto;scrollbar-width:none}
 .attivi::-webkit-scrollbar{display:none}
 .attivi .ind{flex:none;font-weight:800;font-size:14px;color:#fff;background:var(--ink);border-radius:999px;padding:8px 13px}
@@ -533,17 +504,11 @@ nav.basso{transition:transform .25s ease}
 .attivi .af b{font-weight:900;color:#c2410c}
 .attivi .lab{flex:none;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8a5a14}
 @media (min-width:700px){.attivi{margin:-10px -20px 6px;padding:9px 20px}}
-@media (min-width:1100px){.dock{left:calc(var(--lato) + (100vw - var(--lato))/2);bottom:22px}.attivi{margin:-12px -28px 6px;padding:10px 28px}}
+@media (min-width:1100px){.attivi{margin:-12px -28px 6px;padding:10px 28px}}
 .elenco-pag{padding-bottom:140px!important}
 /* ---------- 3/12 v2: aggregatore, tipi, aggregati, scheda completa ---------- */
 svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}svg.ic.f{fill:currentColor}
-.aggpm{display:inline-flex;align-items:stretch;gap:4px;flex:none}
-.aggpm .pm{width:34px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:20px;font-weight:800;color:var(--terra-ink)}
-.aggpm .pm:disabled{opacity:.3}
-.aggpm .liv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:118px;padding:4px 10px;border-radius:12px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:800;white-space:nowrap}
-.aggpm .liv i{display:flex;gap:4px}.aggpm .liv i b{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.35)}.aggpm .liv i b.on{background:#fff}
 .tipi .lab{flex:none;align-self:center;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-right:2px}
-.tipib{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
 .gcrumb{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 2px 2px;font-size:13.5px}
 .gcrumb button{font-weight:750;color:var(--terra);padding:4px 6px;border-radius:8px}.gcrumb button[aria-current]{color:var(--ink)}.gcrumb span{color:var(--faint)}
 .acard{display:flex;align-items:stretch;gap:10px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;box-shadow:0 1px 2px rgba(40,50,30,.06),0 4px 14px rgba(40,50,30,.06);cursor:pointer}
@@ -590,8 +555,8 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 @media (min-width:1600px){.elenco-pag,.luogo-pag{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ---------- v9 (3/12 11:15): scheda più ordinata, informazioni in alto; velocità ---------- */
 /* sui telefoni il vetro sfocato su ogni scheda dell'elenco rallenta lo scorrimento: colore pieno, stesso aspetto */
-.voce .vchip,.voce .vcuore,.tiles .acard .ac,.tiles .acard .aplay,.ctile .ce,.ctile .cinf,.pind{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.voce .vchip,.tiles .acard .ac,.ctile .ce,.ctile .cinf{background:rgba(0,0,0,.5)!important}.voce .vcuore{background:rgba(0,0,0,.42)!important}.tiles .acard .aplay{background:rgba(255,255,255,.32)!important}
+.voce .vcuore,.tiles .acard .ac,.tiles .acard .aplay,.ctile .ce,.ctile .cinf,.pind{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tiles .acard .ac,.ctile .ce,.ctile .cinf{background:rgba(0,0,0,.5)!important}.voce .vcuore{background:rgba(0,0,0,.42)!important}.tiles .acard .aplay{background:rgba(255,255,255,.32)!important}
 /* il browser disegna solo le schede vicine allo schermo */
 .voce{content-visibility:auto;contain-intrinsic-size:auto 520px}
 .tiles .acard,.ctile{content-visibility:auto;contain-intrinsic-size:auto 240px}
@@ -637,12 +602,10 @@ body.compatta header{box-shadow:none}
 @media (max-width:1099px){
  #vista:has(>.pagina){bottom:env(safe-area-inset-bottom)!important}
  #vista>.pagina::after{content:"";display:block;height:var(--basso);grid-column:1/-1;flex:none}
- .dock{transition:transform .25s ease!important}
- body.compatta .dock{bottom:calc(var(--basso) + env(safe-area-inset-bottom) + 10px)!important;transform:translateX(-50%) translateY(calc(var(--basso) - 2px))}
 }
 /* la pagina che scorre ha il suo strato grafico: scorrere non ridisegna niente */
 #vista>.pagina{will-change:scroll-position;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-header,nav.basso,.dock{will-change:transform}
+header,nav.basso{will-change:transform}
 /* Scorri a tutto schermo: la barretta di avanzamento e il suggerimento «Scorri in su» si muovevano cambiando larghezza e
    margine (il telefono ricalcolava la pagina per 9 secondi a ogni scheda): ora solo transform */
 .barra i{width:100%!important;transform:scaleX(0);transform-origin:left center}
@@ -702,15 +665,8 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 .genere,.shero .skick{background:rgba(0,0,0,.34)!important}
 .luogoS{background:rgba(0,0,0,.36)!important}
 .tasto .icona{background:rgba(0,0,0,.34)!important}
-.dock{background:#fffdf9!important}
 /* ---------- v13 ---------- */
 /* menu in basso: solo il centro, un pallino per livello */
-.dock .aggpm.solo{padding:0;background:none;border:0}
-.dock .aggpm.solo .liv{min-width:0;display:flex!important;flex-flow:row wrap!important;align-items:center;justify-content:center;column-gap:7px;row-gap:3px;padding:7px 20px 6px!important;height:auto!important;line-height:1.1;font-size:15px}
-.dock .aggpm.solo .liv svg{width:17px;height:17px;margin:0!important}
-.dock .aggpm.solo .liv i{flex-basis:100%;display:flex;justify-content:center;gap:4px;margin:0!important}
-.dock:has(.aggpm.solo){border-radius:999px!important;padding:4px!important}
-.dock{padding:5px!important}
 /* tasti della scheda eleganti (Stefano 16:37 «troppo colorati … tipo quella di TikTok su Events»): tutti uguali, scuri, icona bianca */
 .sch .sgb svg.ic,.sch .sgb .waic,.sch .sgb .evqlogo,.sch .sgb.pri svg.ic{background:#222b26!important;box-shadow:0 3px 10px rgba(20,28,24,.18)!important}
 .sch .sgb.pri svg.ic{background:var(--terra)!important}
@@ -772,10 +728,6 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 #filtri .chip.tip.on b{color:color-mix(in srgb,var(--cc) 75%,#000)}
 #filtri{align-items:stretch;gap:7px!important}
 /* menu centrale in basso: più e meno ai lati, pillola stretta */
-.dock .aggpm.solo{display:flex;align-items:center;gap:4px}
-.dock .aggpm.solo .pm{width:30px;height:30px;flex:none;border-radius:50%;background:var(--bg);color:var(--terra-ink);font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);padding:0}
-.dock .aggpm.solo .pm:disabled{opacity:.35}
-.dock .aggpm.solo .liv{padding:5px 10px 4px!important;font-size:14px!important;min-width:0}
 /* scheda: la pagina nuova arriva scorrendo */
 @keyframes daDestra{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
 @keyframes daSinistra{from{transform:translateX(-70px);opacity:0}to{transform:none;opacity:1}}
@@ -785,13 +737,6 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
  header{left:var(--lato)!important}
  nav.basso{top:0!important;padding-top:14px!important}
  .sezioni,.filtri{padding-left:24px!important}
- #latotesta{display:flex;flex-direction:column;gap:10px;padding:0 2px 14px;margin-bottom:8px;border-bottom:1px solid var(--line)}
- #latotesta .marchio{padding:4px 4px 2px}
- #latotesta .zonab{max-width:100%!important;width:100%}
- #latotesta .latofil{display:flex;flex-direction:row;align-items:center;gap:14px;font-size:16px;font-weight:700;padding:12px 14px;border-radius:12px;background:var(--terra-soft);color:var(--terra-ink)}
- #latotesta .latofil .nbi{display:flex;width:32px;height:32px;align-items:center;justify-content:center}
- #latotesta .latofil .isv{width:20px;height:20px}
- #filtri .tipib{display:none!important}
  #filtri.senzatipi{display:none!important}
  .riga1{justify-content:flex-end}
 }
@@ -802,16 +747,10 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 .carica.breve{background:rgba(246,243,236,.82)}
 @keyframes pulsaLogo{50%{transform:scale(.9);opacity:.7}}
 /* dove c'è spazio il logo è più grande: sul PC nella colonna di sinistra */
-@media (min-width:1100px){#latotesta .marchio .sig{width:58px!important;height:58px!important}#latotesta .marchio{font-size:24px!important;gap:12px}}
 /* v16 ritocchi */
-.dock:has(.aggpm.solo){background:#fff!important;border:1px solid var(--line)!important;padding:4px 6px!important;box-shadow:0 6px 20px rgba(30,40,30,.14)!important;width:auto!important;max-width:calc(100vw - 32px)}
-.dock .aggpm.solo .liv{background:none!important;border:0!important;box-shadow:none!important;width:auto!important}
-.dock .aggpm.solo{width:auto!important}
-.dock:has(.aggpm.solo){right:auto!important;width:max-content!important}
 #filtri .chip.tip.on,#filtri .chip.tip.on *{color:inherit}
 #filtri .chip.tip.on small{color:color-mix(in srgb,var(--cc) 60%,#555)!important}
 #filtri .chip.tip.on b{color:color-mix(in srgb,var(--cc) 75%,#000)!important}
-#filtri .tipib{align-self:center}
 .zonab .ztx small{background:none!important;padding:0!important;color:var(--mute)!important;border:0!important;height:auto!important;width:auto!important}
 /* ---------- v17 (Stefano 3/12 18:09) ---------- */
 /* la barra dei filtri attivi copre lo spazio sopra di sé: nessuna foto passa fra la testata e la barra (PC, iPad, telefono) */
@@ -819,7 +758,7 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 .gruppo{box-shadow:0 -40px 0 0 var(--bg)}
 /* sul PC niente Scorri a tutto schermo: via i tasti play e «Sfoglia da qui» (9/12/2026: Stefano non vuole più il nome «Scorri», la guida si chiama «la guida»; i pulsanti «Sfoglia», come su Dinners) */
 @media (min-width:1100px) and (hover:hover){
- .voce .play,.tiles .acard .aplay,#lscorri,#scheda [data-scorri]{display:none!important}
+.tiles .acard .aplay,#lscorri,#scheda [data-scorri]{display:none!important}
  .voce{cursor:pointer}
 }
 .leaflet-tooltip.mnum{background:none;border:0;box-shadow:none;color:#fff;font-weight:800;font-size:10.5px;padding:0}.leaflet-tooltip.mnum::before{display:none}
@@ -879,9 +818,6 @@ body.mappagrande .mgrande{top:calc(12px + env(safe-area-inset-top))!important}
 #sezioni .ricsep{margin:14px 6px 40px!important}
 @media (min-width:1000px){#sezioni{gap:10px!important}#sezioni button{flex:0 0 96px!important;width:96px!important}#sezioni .bl{font-size:13.5px!important}}
 /* i livelli (Luoghi, Comuni, Province, Zone, Regioni, Nord-Sud): stessa larghezza, testo centrato, e la riga piccola allineata */
-.aggin{gap:6px!important}
-.aggin button{flex:0 0 auto;min-width:96px;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:5px}
-@media (min-width:1000px){.aggin button{min-width:118px}}
 .elenco-pag>.testa,.luogo-pag>.testa{margin-top:6px}
 /* v20 (Stefano 19:00): nella mappa allargata i fogli (filtri, livelli, zona, scheda) stanno sopra la mappa;
    il tasto Filtri della mappa c'è solo quando la mappa è allargata (altrimenti ci sono quelli in alto) */
@@ -916,14 +852,8 @@ body.mappagrande .mfil{display:inline-flex!important}
    nel telefono dalla miniatura 168×168. */
 .carta img.schizzo{object-fit:cover}
 .carta img.schizzo.pronto{opacity:.96}
-.voce .va.vfoto{width:auto!important;padding:0 10px 0 8px;gap:4px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink,#222)}
-.voce .va.vfoto svg{width:16px!important;height:16px!important}
 /* 27/12/2026: sui telefoni il tasto «Foto» arrivava oltre il bordo della card e il tondo «Eventi» della scheda usciva dal suo cerchio */
-.voce .vazioni{container-type:inline-size}
-@container (max-width:250px){.voce .va{margin-right:-2px}.voce .va.vfoto{padding:0 7px 0 5px;gap:3px;font-size:11.5px;flex:none;white-space:nowrap}}
-@container (max-width:226px){.voce .va.apri{display:none!important}}   /* la card intera apre già la scheda */
-@container (max-width:158px){.voce .va.vfoto{width:30px!important;padding:0;font-size:0!important;gap:0;justify-content:center}}
-@container (max-width:172px){html[lang=en] .voce .va.vfoto{width:30px!important;padding:0;font-size:0!important;gap:0;justify-content:center}}
+   /* la card intera apre già la scheda */
 .sch .sgb .evqlogo{padding:0!important;background:none!important;display:block!important;overflow:hidden}.sch .sgb .evqlogo svg,.sch .sgb .evqlogo img{width:100%!important;height:100%!important;display:block;margin:0!important;padding:0!important}
 #scheda .sch.due .sgb .evqlogo{padding:0!important}
 /* tasti scritti: almeno 24 punti da toccare */
@@ -941,6 +871,96 @@ button.dove,button.flink{padding-block:4px!important;margin-block:-4px!important
 html[lang="en"] #sezioni .bl{-webkit-line-clamp:3!important}
 @container categorie (min-width:700px){#sezioni button{flex:1 1 0!important;width:auto!important;max-width:96px}#sezioni button+button{margin-left:0}#sezioni .bl{font-size:clamp(10px,1.32cqw,13.5px)!important}#sezioni .ricsep{margin-left:2px!important;margin-right:2px!important}}
 @media (min-width:700px){#sezioni{gap:clamp(0px,.5vw,10px)!important}}
+/* ================= 29/12/2026: videata iniziale nuova (Stefano: «più elegante, in sintonia con quella dei viaggi»; sì al prototipo «Elenco») =================
+   Pagina bianca, caratteri e verde di «Organizza il viaggio», una ricerca in alto, categorie in tinta tenue, schede con foto, nome e una riga. */
+@font-face{font-family:Titoli;src:url(../font/space-grotesk-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Testo;src:url(../font/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Testo;src:url(../font/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#fff;--paper:#fff;--ink:#16211b;--mute:#58635c;--faint:#8b968f;--line:#e1e6e2;--terra:#1f6b4f;--terra-soft:#eaf2ed;--terra-ink:#164f3a;
+ --serif:Titoli,"Avenir Next",sans-serif;--sans:Testo,system-ui,-apple-system,"Segoe UI",sans-serif;--lato:0px!important;--basso:62px;--alto:208px;--h1:62px}
+h2,h3,h4{letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.solovoce{position:absolute!important;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* testata */
+header{left:0!important;background:#fff}
+.riga1{gap:10px!important;padding:9px 14px 7px!important;justify-content:flex-start!important}
+.marchio{padding:0!important;flex:none}.marchio>span{display:none}.marchio .sig{width:40px!important;height:40px!important;filter:none}
+.pillc{flex:1 1 auto;min-width:0;max-width:520px;height:46px;display:flex;align-items:center;gap:8px;padding:0 4px 0 18px;border:1px solid var(--line);border-radius:23px;background:#fff;box-shadow:0 2px 10px rgba(16,30,22,.09);text-align:left}
+.pillc:hover{box-shadow:0 3px 14px rgba(16,30,22,.16)}
+.ptx{flex:1;min-width:0}.ptx b,.ptx small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.3}.ptx b{font-size:15px;font-weight:600}.ptx small{font-size:13px;color:var(--mute)}
+.ptx small i{font-style:normal}.ptx small i:not(:empty)::before{content:" · "}
+.plente{flex:none;width:38px;height:38px;border-radius:50%;background:var(--terra);display:grid;place-items:center}
+.plente svg,.strum svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.plente svg{stroke:#fff;stroke-width:2.3}
+.guide{margin-left:auto;gap:8px!important;flex:none}
+.tondo span{display:none!important}.tondo svg{width:32px!important;height:32px!important;filter:none!important}
+a.tondo#langbtn.lingua{min-width:40px;min-height:44px;justify-content:center;align-self:center;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:var(--ink)}
+#langbtn svg{display:none!important}#langbtn::after{content:"EN";font:600 15px var(--sans)}html[lang=en] #langbtn::after{content:"IT"}
+.sostP,.sostP.sostAlto{position:static!important;transform:none!important;margin:0!important;display:inline-flex!important;align-items:center;gap:6px;min-height:36px;padding:0 13px 0 10px;border:0;border-radius:18px;background:#fbeec2;color:#5b4300;font-size:13.5px;font-weight:600;box-shadow:none;text-decoration:none;white-space:nowrap;flex:none}
+.sostP svg{width:18px;height:18px}
+/* categorie */
+.sezioni,#sezioni{gap:4px!important;padding:6px 10px 2px!important}
+#sezioni button{flex:0 0 74px!important;width:74px!important;gap:6px!important;padding:2px 0 4px!important;color:var(--mute)!important}
+#sezioni button .bub,#sezioni button.ric .bub{width:52px!important;height:52px!important;margin:0 auto;background:color-mix(in srgb,var(--cc) 11%,#fff)!important;color:var(--cc)!important;box-shadow:none!important;opacity:1!important}
+#sezioni button .bub .isv{width:25px!important;height:25px!important;stroke:currentColor!important;fill:none;stroke-width:1.7}
+#sezioni button.on .bub,#sezioni button.ric.on .bub{background:var(--cc)!important;color:#fff!important;box-shadow:none!important}
+#sezioni button:hover:not(.on) .bub{background:color-mix(in srgb,var(--cc) 20%,#fff)!important}
+#sezioni .bl{font-size:12.5px!important;font-weight:600!important;min-height:0!important;-webkit-line-clamp:2!important}#sezioni button.on .bl{color:var(--ink)}
+#sezioni small,#sezioni .tx{display:none!important}
+#sezioni .ricsep{display:none!important}
+/* filtri, zona, raggruppamento */
+.strum{display:flex;align-items:center;gap:8px;padding:8px 14px 10px;overflow-x:auto;scrollbar-width:none}.strum::-webkit-scrollbar{display:none}
+.nconta{display:none;font:700 24px/1.2 var(--serif);letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+#strum>button{flex:none;display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;min-height:40px;max-width:210px!important;padding:0 15px 0 12px!important;border:1px solid #c3cbc5!important;border-radius:20px!important;background:#fff!important;color:var(--ink)!important;box-shadow:none!important;font-size:14.5px;font-weight:600;line-height:1.2;white-space:nowrap}
+#strum>button[hidden]{display:none!important}#strum>button:hover{border-color:var(--ink)!important}
+#strum>button span{overflow:hidden;text-overflow:ellipsis;font-size:inherit;font-weight:inherit}
+#strum>button svg{flex:none}#strum>button.on{border-color:var(--terra)!important;background:var(--terra-soft)!important;color:var(--terra-ink)!important}
+#nfiltri{font-style:normal;min-width:20px;padding:1px 6px;border-radius:10px;background:var(--terra);color:#fff;font-size:12.5px;text-align:center}#nfiltri[hidden]{display:none}
+.altre:empty{display:none}.altre{display:flex;margin:0!important;padding-left:4px}
+body.inluogo #strum{display:none}
+#filtri{padding:0 14px 10px!important}#filtri.senzatipi{display:none!important}
+#filtri .chip.tip{border-color:var(--line)!important}
+/* elenco */
+.elenco-pag{padding:4px 14px 120px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:14px!important;row-gap:24px}
+#vista>.elenco-pag::before{margin-bottom:-24px}.elenco-pag>.attivi,.elenco-pag>.alede{margin-bottom:-10px!important}
+.voce{display:block;margin:0!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;transform:none!important;contain-intrinsic-size:auto 320px}
+.voce .cop{position:relative;display:block;aspect-ratio:4/5!important;width:100%;border-radius:18px!important;overflow:hidden}
+.voce .cop::after{display:none!important}
+.voce .cop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.voce .vcuore{position:absolute!important;z-index:2;top:4px!important;right:4px!important;width:44px!important;height:44px!important;border-radius:50%;background:none!important;display:grid!important;place-items:center}
+.voce .vcuore::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(16,28,21,.42)}
+.voce .vcuore svg{position:relative;width:21px;height:21px;fill:none!important;stroke:#fff;stroke-width:1.9;stroke-linejoin:round}.voce .vcuore.salvato svg{fill:#ff5a7a!important;stroke:#ff5a7a}
+.voce .corpo{padding:10px 1px 0!important}
+.voce h4{margin:0!important;font-size:17px!important;line-height:1.22!important;color:var(--ink)}
+.voce h4 .apri{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;min-height:24px;padding:1px 0;text-align:left;font:700 1em/1.22 var(--serif);letter-spacing:-.015em}
+.voce .vl{font-size:14px!important;font-weight:400!important;color:var(--mute)!important}.voce .vcom{min-height:24px;text-align:left}.voce .vcom:hover{text-decoration:underline}
+.voce .vd{margin-top:2px;font-size:14px!important;line-height:1.42!important;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2!important;-webkit-box-orient:vertical;overflow:hidden}
+.attivi{background:#fff!important;border-bottom:0!important;box-shadow:0 -40px 0 0 #fff,0 1px 0 0 var(--line)!important}
+.attivi .af{background:var(--terra-soft)!important;border-color:transparent!important;color:var(--terra-ink)!important;font-weight:600!important;min-height:32px}.attivi .af b{color:inherit!important}
+.attivi .azz{background:none!important;color:var(--ink)!important;border:1px solid #c3cbc5!important;font-weight:600!important}
+.altri{border-radius:24px!important}
+/* viste: in basso sul telefono, nella testata sul PC */
+nav.basso{background:#fff;border-top:1px solid var(--line)}nav.basso button{font-size:12px!important;font-weight:600!important}
+nav.basso button.on{color:var(--terra)}nav.basso button.on .nbi{background:none!important}nav.basso button.on svg{fill:none!important;stroke:var(--terra)!important}nav.basso button.on svg path+path,nav.basso button.on svg circle{fill:none!important}
+nav.basso .nbi{height:26px!important}
+@media (max-width:699px){#sezioni button{flex:0 0 auto!important;width:auto!important;min-width:74px!important;padding-inline:3px!important}#sezioni .bl{display:block!important;white-space:nowrap!important}}
+@media (min-width:700px){.riga1{padding:11px 24px 9px!important}.elenco-pag{padding:6px 24px 120px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:20px!important;row-gap:30px}#vista>.elenco-pag::before{margin-bottom:-30px}
+ .sezioni,#sezioni{justify-content:safe center!important;padding:8px 20px 4px!important}.strum{padding:8px 24px 12px}.nconta{display:block}.attivi{margin:-6px -24px 0!important;padding:8px 24px!important}
+ .voce h4{font-size:18px!important}.voce .vl,.voce .vd{font-size:14.5px!important}#filtri{justify-content:safe center!important}}
+@container categorie (min-width:700px){#sezioni button{flex:1 1 0!important;width:auto!important;max-width:104px!important}#sezioni .bl{font-size:clamp(10.5px,1.3cqw,14px)!important}}
+@container categorie (min-width:700px) and (max-width:800px){#sezioni .bl{letter-spacing:-.035em}}
+@media (min-width:1000px){#sezioni button .bub,#sezioni button.ric .bub{width:58px!important;height:58px!important}#sezioni button .bub .isv{width:27px!important;height:27px!important}}
+@media (min-width:1100px){header{border-bottom:0!important}.riga1{border-bottom:1px solid var(--line)}.pillc{flex:0 1 440px;margin-left:4px}
+ #vista{left:0!important;bottom:0!important}
+ nav.basso{position:static!important;width:auto!important;height:auto!important;flex-direction:row!important;gap:2px!important;margin-left:auto;padding:0!important;border:0!important;transform:none!important;will-change:auto}
+ nav.basso button{min-height:44px;gap:7px!important;padding:0 13px!important;border-radius:22px!important;font-size:15px!important;color:var(--ink)}nav.basso button.on{background:none!important;color:var(--terra)!important}nav.basso button:hover{background:var(--terra-soft)!important}
+ nav.basso .nbi{width:auto!important;height:auto!important}.lato-piede{display:none!important}
+ .riga1 .guide{margin-left:4px}
+ .sezioni,#sezioni{padding:14px 40px 2px!important}
+ .strum{padding:8px max(40px,calc(50vw - 710px)) 14px}
+ .elenco-pag{padding:4px max(40px,calc(50vw - 710px)) 100px!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;column-gap:22px!important;row-gap:32px}#vista>.elenco-pag::before{margin-bottom:-32px}
+ .attivi{margin:-4px 0 0!important;padding:8px 0!important}
+ .voce .cop img{transition:transform .35s}.voce:hover .cop img{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.voce .cop img{transition:none!important;transform:none!important}}
 </style>
 <script>/* finestra più larga dello schermo (Stefano 28/12/2026: sul Mac ingrandisce lo schermo, la finestra dell'app resta com'era e il lato destro, coi suoi bottoni, finisce fuori): la pagina si stringe alla parte che si vede */
 (function(){var R=document.documentElement,p=0,app=function(){return navigator.standalone===true||matchMedia("(display-mode:standalone),(display-mode:minimal-ui)").matches};
@@ -952,7 +972,7 @@ misura();addEventListener("resize",misura);addEventListener("focus",misura);docu
 <header>
   <div class="riga1">
     <a class="marchio" href="../" aria-label="Ach's Places, torna alla guida"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Ach's <i>Places</i></span></a>
-    <button class="zonab" id="zonab" aria-label="Dove: cambia la zona"><i class="zpin"><svg class="isv" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></i><span class="ztx"><small>Dove</small><b id="zonan">Bologna</b></span><svg class="zfr" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="pillc" id="cercab" data-v="cerca" aria-label="Cerca un luogo o un comune"><span class="ptx"><b>Che cosa vuoi vedere?</b><small><span id="pzona">Tutta Italia</span><i id="pconta"></i></small></span><i class="plente"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7"/></svg></i></button>
     <nav class="guide" aria-label="Le altre guide di Ach"><a class="sostP sostAlto" href="https://achplaces.com/sostenitori/" title="I nostri Sostenitori: lavorano con noi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-w="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span>Sostenitori</span></a><a class="tondo" data-g="e" href="https://achevents.com/" title="Ach's Events: spettacoli, mostre, cinema" aria-label="Ach's Events"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#3d5f7d"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 29) scale(.42)" stroke="#3d5f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16Z"/><path d="M60 32v6M60 47v6M60 62v6"/></g></svg><span>Events</span></a><a class="tondo" data-g="d" href="https://achdinners.com/" title="Ach's Dinners: dove mangiare" aria-label="Ach's Dinners"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#8a6d1f"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe3" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe3"/><g transform="translate(29 29) scale(.42)" stroke="#8a6d1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M34 22v18c0 6 4 9 9 9s9-3 9-9V22M43 22v56"/><path d="M66 78V22c-7 6-10 16-10 28h10"/></g></svg><span>Dinners</span></a><a class="tondo" data-g="s" href="https://achdishes.com/" title="Ach's Dishes: cosa cucinare" aria-label="Ach's Dishes"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#a4462b"/><circle cx="50" cy="50" r="44" fill="none" stroke="#f6efe4" stroke-width="1.6"/><circle cx="50" cy="50" r="33" fill="#f6efe4"/><g transform="translate(29 30) scale(.42)" stroke="#a4462b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 62 C14 60 10 40 24 34 C24 20 40 14 50 22 C60 14 76 20 76 34 C90 40 86 60 70 62"/><path d="M30 62 V80 H70 V62"/><path d="M30 71 H70"/></g></svg><span>Dishes</span></a><a class="tondo lingua" id="langbtn" data-noen href="?lang=en" hreflang="en" lang="en" title="English version" aria-label="EN, English version"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#f6efe4" stroke="#2f7a5c" stroke-width="5"/><text x="50" y="62" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="34" font-weight="800" fill="#2f7a5c" letter-spacing="1">EN</text></svg><span>English</span></a></nav>
 <script>/* 9/12/2026 (Stefano: la guida classica si cancella, l'inglese sta in Scorri): il tondo cambia lingua sulla stessa pagina.
    La lingua la sceglie lo script «en-boot» in testa alla pagina (copiato dalla guida da costruisci.py): ?lang=, scelta salvata, browser. */
@@ -967,19 +987,19 @@ b.onclick=function(e){e.preventDefault();try{localStorage.setItem("lang",n)}catc
 function fx(a){var h=a.getAttribute("href");if(h&&R.test(h))a.setAttribute("href",h.replace(R,"https://achplaces.com/en/$1/"))}
 function tutti(){document.querySelectorAll("a[href]").forEach(fx)}tutti();document.addEventListener("DOMContentLoaded",tutti);addEventListener("load",tutti);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)fx(a)},true)})();</script>
   </div>
-  <nav class="sezioni" id="sezioni" aria-label="Categoria"></nav>
-  <div class="filtri tipi" id="filtri" role="group" aria-label="Tipi e filtri"></div>
+  <nav class="sezioni" id="sezioni" aria-label="Categoria"><!--SEZIONI--></nav>
+  <div class="strum" id="strum" role="group" aria-label="Zona, raggruppa e filtri"><b class="nconta" id="nconta"></b><button class="tipib" id="filtrib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg><span>Filtri</span><i id="nfiltri" hidden></i></button><button class="zonab" id="zonab" aria-label="Dove: cambia la zona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s-6.500-6.200-6.500-11.300a6.500 6.500 0 0 1 13 0c0 5.100-6.500 11.300-6.500 11.300z"/><circle cx="12" cy="10" r="2.400"/></svg><span id="zonan">Tutta Italia</span></button><button id="gruppob" aria-label="Scegli come raggruppare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/></svg><span id="grupn">Luoghi</span></button><span class="guide altre" id="altre"></span></div>
+  <div class="filtri tipi senzatipi" id="filtri" role="group" aria-label="Tipi e filtri"></div>
 </header>
-<div id="vista" role="main"><div class="pagina"></div></div>
-<div class="carica" id="carica"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span id="caricaT">Carico i luoghi della guida…</span></div>
-<div class="dock" id="dock" role="toolbar" aria-label="Filtri, raggruppa e scorri"></div>
+<script>/* l'altezza vera della testata subito, prima delle foto */(function(){var d=document.documentElement;d.style.setProperty("--alto",document.querySelector("header").offsetHeight+"px");d.style.setProperty("--h1",document.querySelector(".riga1").offsetHeight+"px")})()</script>
+<div id="vista" role="main"><!--PRIMI--></div>
+<div class="carica" id="carica" hidden><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span id="caricaT">Carico i luoghi della guida…</span></div>
+<script>if(location.hash.length>1){document.getElementById("carica").hidden=false;document.getElementById("vista").innerHTML='<div class="pagina"></div>'}</script>
 <div id="schermo" hidden></div>
 <nav class="basso" aria-label="Viste">
-  <button data-v="elenco" class="on"><span class="nbi"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="10" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="6" rx="2.2"/><rect x="3.5" y="15.5" width="7.5" height="5" rx="2.2"/><rect x="13" y="11.5" width="7.5" height="9" rx="2.2"/></svg></span>Elenco</button>
-  <button data-v="comuni"><span class="nbi"><svg viewBox="0 0 24 24"><path d="M12 21.5s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11.3-6.5 11.3z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Luoghi</button>
+  <button data-v="elenco" class="on"><span class="nbi"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="10" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="6" rx="2.2"/><rect x="3.5" y="15.5" width="7.5" height="5" rx="2.2"/><rect x="13" y="11.5" width="7.5" height="9" rx="2.2"/></svg></span>Guida</button>
   <button data-v="mappa"><span class="nbi"><svg viewBox="0 0 24 24"><path d="M9 4.5 3.5 6.6v13l5.5-2.1 6 2.1 5.5-2.1v-13L15 6.6l-6-2.1z"/><path d="M9 4.5v13M15 6.6v13"/></svg></span>Mappa</button>
   <button data-v="viaggio"><span class="nbi"><svg viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H16a3.3 3.3 0 0 0 0-6.6H8a3.3 3.3 0 0 1 0-6.4h7.5"/></svg></span>Viaggio</button>
-  <button data-v="cerca"><span class="nbi"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.4-4.4"/></svg></span>Cerca</button>
   <button data-v="salvati"><span class="nbi"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.5-9.4-9C1.2 8 3.2 4.6 6.6 4.6c2.1 0 3.6 1.2 5.4 3 1.8-1.8 3.3-3 5.4-3 3.4 0 5.4 3.4 4 6.7-2 4.5-9.4 9-9.4 9z"/></svg></span><span>Salvati<small id="nSalvati" hidden></small></span></button>
   <div class="lato-piede"><a href="https://achplaces.com/chi-siamo/">Chi siamo</a> · <a href="https://achplaces.com/privacy/">Privacy</a><br><a href="https://achplaces.com/sostenitori/">Sostenitori</a></div>
 </nav>
@@ -1114,15 +1134,10 @@ function vista0(){if(String(stato.zona).indexOf("regione:")===0)stato.zona=slugR
 /* ---------- l'elenco: gli stessi filtri e lo stesso ordine della guida ---------- */
 function lista(){var l=CUR.filter(function(p){return pass(p)});
   if(S.near)l.sort(function(a,b){return distOf(a,S.near)-distOf(b,S.near)});
-  else l.sort(function(a,b){return (a.rk||1e9)-(b.rk||1e9)});return l}
+  else{var P0=stato.zona==="tutti";l.sort(function(a,b){if(P0){var x=PRIMI[a.id],y=PRIMI[b.id];if(x||y)return (x?x.i:1e6)-(y?y.i:1e6)}return (a.rk||1e9)-(b.rk||1e9)})}return l}
 function nFiltri(){return S.sub.size+S.price.size+S.ideal.size+S.time.size}
-/* 9/12/2026 (Stefano 17:35 «I sostenitori lavorano con noi, mettiamolo un po' più in vista all'inizio»): una riga in cima all'elenco */
-/* 9/12/2026 18:17 (Stefano: «Prendi solo il tondino, rendi giallo con le mani che si intrecciano e piazzalo da qualche parte che non dia fastidio»):
-   un tondo giallo con la stretta di mano (Lucide «handshake», ISC) a destra della riga del conteggio, in cima all'elenco */
-var SOSTENITORI='<a class="sostP" href="https://achplaces.com/sostenitori/" title="I nostri Sostenitori: lavorano con noi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-w="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span>Sostenitori</span></a>'; /* 21:07 «Metti meglio quel bollino … più gradevole e piazzalo meglio»: pillola gialla a destra di Filtri */
 /* 18/12/2026: in inglese le pagine Chi siamo, Privacy e Sostenitori sono quelle sotto /en/ */
 function enInfo(s){return window.ACH_LANG==="en"?s.replace(/achplaces\.com\/(chi-siamo|privacy|sostenitori)\//g,"achplaces.com/en/$1/"):s}
-SOSTENITORI=enInfo(SOSTENITORI);
 function catSola(){return S.cat.size===1?[].concat(Array.from(S.cat))[0]:""}
 /* ---------- testata ---------- */
 function disegnaSezioni(){
@@ -1159,8 +1174,6 @@ function disegnaRighe(){
      tessere tutte uguali, col simbolo sopra e sotto il nome col numero, nel colore della categoria */
   var el=document.getElementById("filtri");el.innerHTML="";
   function chip(dove,t,on,fn,cls){var b=document.createElement("button");b.className="chip"+(on?" on":"")+(cls?" "+cls:"");b.innerHTML=t;b.onclick=fn;dove.appendChild(b);return b}
-  chip(el,'<svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true">'+ICOSVG["🗂"]+"</svg> Filtri ▾",false,function(){apriFiltri()},"tipib");
-  el.insertAdjacentHTML("beforeend",SOSTENITORI);
   el.classList.toggle("senzatipi",!S.cat.size);
   if(!S.cat.size)return;
   var N=contaC(),voci=[],tot=0;
@@ -1171,20 +1184,17 @@ function disegnaRighe(){
     var b=chip(el,'<span class="tic" style="background:'+colCat(v[0])+'">'+ico(m.s[v[1]])+"</span><b>"+esc(v[1])+"</b><small>"+v[2].toLocaleString("it-IT")+"</small>",S.sub.has(v[0]+"|"+v[1]),function(){sceltaTipo(v[0],v[1],this)},"tip");
     b.style.setProperty("--cc",colCat(v[0]))});
 }
-/* la barra in basso: Filtri, aggregatore, Scorri */
+/* la riga sotto le categorie: quanti luoghi, Filtri, zona, raggruppamento (29/12/2026: al posto della barretta che copriva le schede) */
 var LSCORRI=[];
-function disegnaDock(){
-  /* v13: solo il menu centrale; v16 (Stefano 17:48): col più e il meno accanto, più stretto; anche nella vista «Luoghi»
-     (lì il livello è «Comuni»: il più e il meno portano all'elenco a livello più alto o più basso) */
-  var D=document.getElementById("dock"),vis=stato.vista==="elenco"||stato.vista==="comuni";D.hidden=!vis;if(!vis)return;
-  var L=LVv(),g=stato.vista==="comuni"?"c":stato.grp,i=L.indexOf(g);if(i<0)i=L.length-1;
-  D.innerHTML='<div class="aggpm solo" role="group" aria-label="Raggruppa i luoghi"><button class="pm" data-d="1" aria-label="Disaggrega: più dettaglio"'+(i>=L.length-1?" disabled":"")+'>−</button>'+
-    '<button class="liv" title="Scegli come raggruppare">'+NOMI_LV[g][0]+" "+NOMI_LV[g][1]+" ▾<i>"+L.map(function(x,k){return '<b class="'+(k===i?"on":"")+'"></b>'}).join("")+"</i></button>"+
-    '<button class="pm" data-d="-1" aria-label="Aggrega: più in grande"'+(i<=0?" disabled":"")+">+</button></div>";
-  D.querySelector(".liv").onclick=apriLivelli;
-  D.querySelectorAll(".pm").forEach(function(b){b.onclick=function(){var j=i+(+b.dataset.d);if(j<0||j>=L.length)return;stato.vista="elenco";stato.grp=L[j];stato.drill=[];stato.tanti=24;tutto()}});
-}
-function aggInline(){var L=LVv();if(L.length<2)return "";return '<div class="aggin" role="group" aria-label="Raggruppa">'+L.slice().reverse().map(function(g){return '<button data-lvl="'+g+'" class="'+(stato.grp===g?"on":"")+'">'+NOMI_LV[g][0]+" "+NOMI_LV[g][1]+"</button>"}).join("")+"</div>"}
+function strumenti(){
+  var n=lista().length,t=n.toLocaleString("it-IT"),z=V0.all?"Tutta Italia":V0.name,f=nFiltri(),L=LVv(),g=L.indexOf(stato.grp)<0?"p":stato.grp,nl=n===1?"luogo":"luoghi";
+  document.getElementById("pzona").textContent=z;document.getElementById("pconta").innerHTML="<span>"+t+"</span> <span>"+nl+"</span>";
+  document.getElementById("nconta").innerHTML="<span>"+t+"</span> <span>"+nl+"</span>";
+  var F=document.getElementById("nfiltri");F.hidden=!f;F.textContent=f||"";
+  var B=document.getElementById("gruppob");B.hidden=L.length<2;B.classList.toggle("on",g!=="p");document.getElementById("zonab").classList.toggle("on",!V0.all);
+  document.getElementById("grupn").textContent=NOMI_LV[g][1]}
+document.getElementById("gruppob").onclick=function(){stato.vista="elenco";apriLivelli()};
+document.getElementById("filtrib").onclick=function(){apriFiltri()};
 /* la barra dei filtri attivi: Indietro (il passo precedente), ogni filtro con la sua ✕, Azzera tutto */
 function barraAttivi(){
   var v=[];
@@ -1448,21 +1458,18 @@ function pillDi(p){var a=[],pr=prezzoDi(p);a.push('<span class="pill '+pr.cl+'">
   var t=tempoDi(p);if(t)a.push('<span class="pill grigio">⏱ '+esc(t)+"</span>");
   if(p.status&&p.status!=="ok")a.push('<span class="pill arancio">⚠️ '+(p.status==="closed"?"Chiuso":"Avviso")+"</span>");
   return '<div class="pills">'+a.join("")+"</div>"}
-/* scheda dell'elenco in stile TikTok: foto verticale grande con nome e comune sopra, sotto poche righe e i tasti */
+/* 29/12/2026 (Stefano: videata iniziale «più elegante, in sintonia con quella dei viaggi», sì al prototipo «Elenco»): la scheda
+   dell'elenco ha foto, cuore, nome, comune e una riga; Invia, Mappa, Biglietti, Sito e Foto sono nella scheda del luogo.
+   Le prime schede (primi.json) costruisci.py le scrive già nella pagina con lo stesso disegno: se cambia questo, cambia anche quello (prova_iniziale.py). */
+var PRIMI={},NPRIMI=0;(/*@@PRIMI@@*/[]).forEach(function(x){PRIMI[x[0]]={n:x[1],p:x[2],t:x[3],i:NPRIMI++}});
 function voce(p,i){
-  var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),b=bigliettoDi(p),s=sitoDi(p),pr=prezzoDi(p),t=tempoDi(p);
+  var P=PRIMI[p.id],c=catDi(p),col=colCat(c.k),f=P?"../primi/"+p.id+".webp":fotoSrc(p.id),n=P?P.n:p.name;
   return '<article class="voce" data-i="'+i+'" data-pid="'+esc(p.id)+'" style="--cc:'+col+'">'+
-    '<div class="cop'+(f?"":" senzafoto")+'" style="background:'+(f?sfondoCol(fotoCol(p.id)||col):fondoGraf(50,col,p.id))+'">'+(f?'<img '+(i<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async" alt="" src="'+esc(f)+'" onerror="this.remove()">':disegno(c,0,p.id))+
-      '<span class="vchip">'+ico(c.em)+" "+esc(c.tipo||(c.m&&c.m.l)||"")+"</span>"+
-      '<button class="vcuore salva'+(eSalvato(p)?" salvato":"")+'" aria-label="Salva tra i miei luoghi">'+IC2.cuore+"</button>"+
-      '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>'+
-      '<div class="vsu"><h4>'+esc(p.name)+'</h4><div class="vl">📍 '+esc(p.com)+(cm.prov&&cm.provName!==p.com?" · "+esc(cm.prov):"")+(S.near?" · "+fmtKm(distOf(p,S.near))+" km":"")+' <span class="entra">›</span></div></div></div>'+
-    '<div class="corpo">'+(p.desc?'<p class="vd">'+esc(p.desc)+"</p>":'<p class="vd attesa" data-desc="'+esc(p.id)+'">…</p>')+
-      '<div class="pills"><span class="pill '+pr.cl+'">'+(p.free===true?"🆓 Gratis":p.free===false?"🎟️ A pagamento":"🎟️ Da verificare")+"</span>"+ricPill(p)+(t?'<span class="pill grigio">⏱ '+esc(t)+"</span>":"")+"</div>"+
-      '<div class="vazioni"><button class="va invia" aria-label="Invia">'+IC2.invia+'</button><button class="va suMappa" aria-label="Mappa">'+IC2.mappa+"</button>"+
-      (b?'<a class="va tk" href="'+esc(b)+'" target="_blank" rel="noopener sponsored" aria-label="Biglietti" title="Biglietti">'+IC2.biglietti+"</a>":s?'<a class="va" href="'+esc(s)+'" target="_blank" rel="noopener" aria-label="Sito ufficiale" title="Sito ufficiale">'+IC2.sito+"</a>":"")+fotoBtn(p)+
-      '<button class="va apri" aria-label="Apri la scheda completa di '+esc(p.name)+'">Apri ›</button></div>'+
-    "</div></article>"}
+    '<div class="cop'+(f?"":" senzafoto")+'" style="background:'+(f?(P&&P.t)||fotoCol(p.id)||col:fondoGraf(50,col,p.id))+'">'+(f?'<img '+(i<4?'fetchpriority="high"':'loading="lazy"')+' decoding="async" alt=""'+(P?' srcset="../primi/'+p.id+'-p.webp 352w, '+f+' 480w" sizes="(max-width:699px) 30vw, (max-width:1099px) 31vw, 270px"':"")+' src="'+esc(f)+'" onerror="this.remove()">':disegno(c,0,p.id))+
+      '<button class="vcuore salva'+(eSalvato(p)?" salvato":"")+'" aria-label="Salva tra i miei luoghi">'+CUORE+"</button></div>"+
+    '<div class="corpo"><h4><button class="apri">'+esc(n)+'</button></h4><div class="vl"><button class="vcom">'+esc(p.com)+"</button>"+(S.near?" · "+fmtKm(distOf(p,S.near))+" km":"")+"</div>"+
+      (P?'<p class="vd">'+esc(P.p)+"</p>":p.desc?'<p class="vd">'+esc(p.desc)+"</p>":'<p class="vd attesa" data-desc="'+esc(p.id)+'">…</p>')+"</div></article>"}
+var CUORE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C7 16.500 4 13.500 4 9.800A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 8 2.200c0 3.700-3 6.700-8 10.200z"/></svg>';
 /* v32 (Stefano 4/12 15:06 «sulle schede nella ricerca, all'esterno, è fondamentale che ci sia il bottoncino foto, in tutte,
    accanto al sito ufficiale, sempre»): un tasto «Foto» su ogni scheda dell'elenco apre le immagini del luogo (ricerca
    immagini nome + comune), in una scheda nuova. È solo un collegamento: nella guida non entra nessuna immagine. */
@@ -1890,15 +1897,20 @@ function vistaElenco(l,salvPag){
     var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();esciZona();tutto()};return}
   var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
-  if(!salvPag)h+='<div class="testa-r">'+aggInline()+'</div><div class="testa"><b>'+(gg?gg.list:l).length.toLocaleString("it-IT")+"</b> "+((gg?gg.list:l).length===1?"luogo":"luoghi")+' in <button class="dove" data-dove>'+esc(V0.name)+" ▾</button>"+(k?" · "+esc(FVMM[k].l):"")+(nFiltri()?" · "+nFiltri()+(nFiltri()===1?" filtro":" filtri"):"")+(stato.grp!=="p"?" · per "+NOMI_LV[stato.grp][1].toLowerCase():"")+"</div>";
+  if(!salvPag)h+='<p class="testa solovoce" role="status">'+(gg?gg.list:l).length.toLocaleString("it-IT")+" "+((gg?gg.list:l).length===1?"luogo":"luoghi")+" in "+esc(V0.name)+(k?" · "+esc(FVMM[k].l):"")+"</p>";
   if(!salvPag)h+=ledeArea();
   if(gg){if(gg.liv!=="p")return vistaGruppi(gg,h);h+=gg.crumb}
   LSCORRI=l;var mostra=Math.min(l.length,stato.tanti);
+  if(!salvPag&&stato.zona==="tutti"&&mostra===24&&!nFiltri()&&!S.cat.size&&!S.near)stato.tanti=mostra=Math.min(l.length,NPRIMI+2);
   for(var i=0;i<mostra;i++)h+=voce(l[i],i);
   if(mostra<l.length)h+='<button class="altri" id="altri">Mostra altri '+Math.min(24,l.length-mostra)+" · ne restano "+(l.length-mostra).toLocaleString("it-IT")+"</button>";
   h+=PIEDE+"</div>";
   var sc=V.querySelector(".pagina"),pos=sc&&sc.classList.contains("elenco-pag")&&stato._piu?sc.scrollTop:0;stato._piu=false;
-  V.innerHTML=h;
+  /* le prime schede, già scritte nella pagina: restano le stesse (le foto non si riprendono) e la pagina non si muove */
+  var gia=!V._dopo&&V.querySelector(".prima")?V.firstElementChild:null;V._dopo=1;if(gia)pos=gia.scrollTop;
+  if(gia){var t0=document.createElement("template"),nv;t0.innerHTML=h;nv=t0.content.firstElementChild;
+    gia.querySelectorAll(".voce").forEach(function(o){var w=nv.querySelector('.voce[data-pid="'+o.dataset.pid+'"]');if(w){o.dataset.i=w.dataset.i;if(w.querySelector(".salvato"))o.querySelector(".salva").classList.add("salvato");w.replaceWith(o)}});
+    V.replaceChildren(nv)}else V.innerHTML=h;
   V.querySelector(".pagina").scrollTop=pos;osservaDesc(V);
   /* le schede successive si aggiungono in fondo, senza ridisegnare la pagina */
   function altriVoci(){var b=document.getElementById("altri");if(!b)return;var da=stato.tanti,a=Math.min(l.length,da+24),x="";for(var i=da;i<a;i++)x+=voce(l[i],i);stato.tanti=a;
@@ -1915,11 +1927,9 @@ function vistaElenco(l,salvPag){
     if(ev.target.closest("#altri")){altriVoci();return}
     var a=ev.target.closest(".voce");if(!a)return;var p=l[+a.dataset.i];
     if(ev.target.closest(".salva")){ev.target.closest(".salva").classList.toggle("salvato",alterna(p));return}
-    if(ev.target.closest(".invia")){condividi(p,ev.target.closest(".invia"));return}
-    if(ev.target.closest(".suMappa")){mostraSuMappa(p);return}
     if(ev.target.closest("a"))return;
-    if(ev.target.closest(".vl")){apriComune(p.comSlug);return}
-    var vd=ev.target.closest(".vd");if(vd&&!vd.classList.contains("aperta")){vd.classList.add("aperta");return}
+    if(ev.target.closest(".vcom")){apriComune(p.comSlug);return}
+    if(ev.target.closest(".corpo")){apriScheda(p,l);return}
     /* v17 (Stefano 3/12 18:09): sul PC niente Scorri a tutto schermo, si apre direttamente la scheda */
     if(MQ_PC.matches){apriScheda(p,l);return}
     vistaScorri(l,+a.dataset.i)});
@@ -2145,12 +2155,12 @@ function vistaCerca(){
   I.oninput=cerca;cerca();
 }
 /* ---------- tutto insieme ---------- */
-function segnaBasso(){if(stato.vista!=="mappa"&&document.body.classList.contains("mappagrande"))document.body.classList.remove("mappagrande");document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="comuni"))})}
+function segnaBasso(){if(stato.vista!=="mappa"&&document.body.classList.contains("mappagrande"))document.body.classList.remove("mappagrande");document.querySelectorAll("nav.basso button").forEach(function(b){b.classList.toggle("on",b.dataset.v===stato.vista||(stato.vista==="luogo"&&b.dataset.v==="elenco")||(stato.vista==="comuni"&&b.dataset.v==="elenco"))})}
 /* v10: prima l'elenco (ciò che si guarda), le due righe in alto con i loro conteggi subito dopo, nel fotogramma seguente */
-var TESTATE=0;function testate(){if(TESTATE){cancelAnimationFrame(TESTATE);TESTATE=0}disegnaSezioni();disegnaRighe()}
+var TESTATE=0;function testate(){if(TESTATE){cancelAnimationFrame(TESTATE);TESTATE=0}disegnaSezioni();disegnaRighe();strumenti()}
 function tutto(){
-  document.getElementById("zonan").textContent=V0.name;try{tondiContesto()}catch(e){}
-  compatta(false);SC_EL=null;ricordaPasso();segnaBasso();disegnaDock();
+  document.getElementById("zonan").textContent=V0.all?"Tutta Italia":V0.name;try{tondiContesto()}catch(e){}
+  compatta(false);SC_EL=null;ricordaPasso();segnaBasso();
   if(TESTATE)cancelAnimationFrame(TESTATE);TESTATE=requestAnimationFrame(function(){TESTATE=0;setTimeout(testate,0)});
   /* v22: cambiati zona o filtri, i gruppi della mappa si rifanno a pagina ferma (se le posizioni sono già arrivate) */
   if(COORD&&stato.vista!=="mappa")setTimeout(function(){inQuiete(function(){gruppiInQuiete()})},600);
@@ -2164,7 +2174,7 @@ function tutto(){
   vistaElenco(lista());
   if(window.__pronto)window.__pronto();
 }
-document.querySelectorAll("nav.basso button").forEach(function(b){b.onclick=function(){if(b.dataset.v==="viaggio"){/* 25/12/2026: «Organizza il viaggio», pagina a parte: parte dal comune scelto */location.href="../viaggio/"+(/-[a-z]{2}$/.test(stato.zona||"")?"#dove="+stato.zona:"");return}chiudiScorri();stato.vista=b.dataset.v;stato.tanti=24;tutto()}});
+document.querySelectorAll("nav.basso button,#cercab").forEach(function(b){b.onclick=function(){if(b.dataset.v==="viaggio"){/* 25/12/2026: «Organizza il viaggio», pagina a parte: parte dal comune scelto */location.href="../viaggio/"+(/-[a-z]{2}$/.test(stato.zona||"")?"#dove="+stato.zona:"");return}chiudiScorri();stato.vista=b.dataset.v;stato.tanti=24;tutto()}});
 document.getElementById("zonab").onclick=apriZona;
 /* chi sta per toccare Invia: la mappa del sito parte subito, così il link vero è pronto */
 document.addEventListener("pointerdown",function(e){if(!SCHEDE&&e.target.closest&&e.target.closest(".invia,#linvia"))schede()},true);
@@ -2177,13 +2187,14 @@ document.getElementById("vista").addEventListener("scroll",function(e){var el=e.
   if(d>28){compatta(true);SC_Y=y}else if(d<-28){compatta(false);SC_Y=y}},true);
 function compatta(on){if(document.body.classList.contains("compatta")===on)return;document.body.classList.toggle("compatta",on)}
 var MQ_LATO=matchMedia("(min-width:1100px)");
-function sistemaLato(){var N=document.querySelector("nav.basso"),R=document.querySelector(".riga1"),m=document.querySelector(".marchio"),z=document.getElementById("zonab");
-  var T=document.getElementById("latotesta");
-  if(MQ_LATO.matches){if(!T){T=document.createElement("div");T.id="latotesta";N.insertBefore(T,N.firstChild);
-      var f=document.createElement("button");f.className="latofil";f.innerHTML='<span class="nbi"><svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true">'+ICOSVG["🗂"]+"</svg></span>Filtri";f.onclick=function(){apriFiltri()};T.appendChild(f)}
-    T.insertBefore(z,T.firstChild);T.insertBefore(m,T.firstChild)}
-  else if(T){R.insertBefore(z,R.firstChild);R.insertBefore(m,R.firstChild);T.remove()}
+var MQ_TEL=matchMedia("(max-width:699px)");
+/* sul PC le viste stanno nella testata; sul telefono le altre guide e i Sostenitori stanno in coda alla riga di Filtri e zona */
+function sistemaLato(){var N=document.querySelector("nav.basso"),R=document.querySelector(".riga1"),G0=document.querySelector("nav.guide"),A=document.getElementById("altre"),L0=document.getElementById("langbtn");
+  if(MQ_LATO.matches){if(N.parentNode!==R)R.insertBefore(N,G0)}else if(N.parentNode===R)document.getElementById("schermo").after(N);
+  var T=document.querySelectorAll(".guide .tondo[data-g],.guide .sostP");if(MQ_TEL.matches)T.forEach(function(x){if(x.dataset.g)A.appendChild(x)}),T.forEach(function(x){if(!x.dataset.g)A.appendChild(x)});
+  else T.forEach(function(x){if(!x.dataset.g)G0.insertBefore(x,G0.firstChild)}),T.forEach(function(x){if(x.dataset.g)G0.insertBefore(x,L0)});
   altezzaTestata()}
+MQ_TEL.addEventListener("change",sistemaLato);
 MQ_LATO.addEventListener("change",sistemaLato);
 function altezzaTestata(){document.documentElement.style.setProperty("--alto",document.querySelector("header").offsetHeight+"px");document.documentElement.style.setProperty("--h1",document.querySelector(".riga1").offsetHeight+"px")}
 window.addEventListener("resize",altezzaTestata);new ResizeObserver(altezzaTestata).observe(document.querySelector("header"));
@@ -2206,7 +2217,7 @@ function modernizza(radice){
   mo.observe(document.body,{childList:true,subtree:true});modernizza(document.body)})();
 /* v20: memoria locale (sw.js): dalla seconda apertura i file grandi non si riscaricano */
 if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
-window.SCORRI_T=true;window.SCORRI={cartaDi:function(id){var p=PID[id];return p?carta(p).outerHTML:""},scorriSu:function(ids){vistaScorri(ids.map(function(i){return PID[i]}).filter(Boolean),0)},CARB:function(){return CARB},fotoGrande:function(i){return fotoGrande(i)},fonteFoto:function(u){return fonteFoto(u)},CRED:function(){return CRED},caricaCred:function(p){return caricaCred(p)},carta:function(){return carta_},areaTutta:function(c){return areaInfo(c)},LVv:function(){return LVv()},tipoDis:tipoDis,DIS:DIS,usaSchizzo:usaSchizzo,voce:function(id){return voce(PID[id],0)},senzaFoto:function(){for(var k in PID)if(!FOTOM[k])return k;return ""},fotoComune1:function(){for(var k in PID)if(FOTOM[k]&&FOTOM[k].split(" ")[1])return k;return ""},fotoPropria1:function(){for(var k in PID)if(FOTOM[k]&&!FOTOM[k].split(" ")[1])return k;return ""},apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},idStrati:function(){var r=[];if(strato)strato.eachLayer(function(x){r.push(L.stamp(x))});return r},sposta:function(x,y){if(carta_){carta_.panBy([x,y],{animate:false});disegnaVisibili()}},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
+window.SCORRI_T=true;window.SCORRI={cartaDi:function(id){var p=PID[id];return p?carta(p).outerHTML:""},scorriSu:function(ids){vistaScorri(ids.map(function(i){return PID[i]}).filter(Boolean),0)},CARB:function(){return CARB},fotoGrande:function(i){return fotoGrande(i)},fonteFoto:function(u){return fonteFoto(u)},CRED:function(){return CRED},caricaCred:function(p){return caricaCred(p)},carta:function(){return carta_},areaTutta:function(c){return areaInfo(c)},LVv:function(){return LVv()},tipoDis:tipoDis,DIS:DIS,usaSchizzo:usaSchizzo,voce:function(id,i){return voce(PID[id],i||0)},senzaFoto:function(){for(var k in PID)if(!FOTOM[k])return k;return ""},fotoComune1:function(){for(var k in PID)if(FOTOM[k]&&FOTOM[k].split(" ")[1])return k;return ""},fotoPropria1:function(){for(var k in PID)if(FOTOM[k]&&!FOTOM[k].split(" ")[1])return k;return ""},apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},idStrati:function(){var r=[];if(strato)strato.eachLayer(function(x){r.push(L.stamp(x))});return r},sposta:function(x,y){if(carta_){carta_.panBy([x,y],{animate:false});disegnaVisibili()}},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
 /* 3/12/2026 (Stefano 20:09 «adesso c'è il nuovo sito, rivedi tutti i link»): i link delle lettere aprono direttamente
    il comune (#san-giovanni-in-persiceto-bo) o il luogo (#luogo-ID); un link sconosciuto apre la pagina come sempre */
 function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)).trim().toLowerCase()}catch(e){return false}
@@ -2241,7 +2252,19 @@ function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)
 window.addEventListener("hashchange",function(){if(G&&G.COMUNI)daLink()});
 /* 18/12/2026 (Cobra, indice di efficienza: «blocco» giallo all'apertura): lettura dei dati, foto e primo disegno in compiti
    separati da una pausa (pausa0), e i conteggi delle categorie fatti prima del disegno (contaC ha la sua cache). Stesso risultato. */
-carica().then(pausa0).then(function(){vista0();try{contaC()}catch(e){}}).then(pausa0).then(function(){tutto();sistemaLato();attesa(false);daLink();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
+/* 29/12/2026 «un po' più di velocità»: le prime schede sono già nella pagina; i dati (circa 600 KB) si chiedono quando le loro
+   foto sono arrivate. Un tocco fatto prima si ricorda e si esegue appena i dati ci sono. */
+sistemaLato();
+var PRONTA=false,TOCCO=null,V1=document.getElementById("vista");
+document.addEventListener("click",function(e){if(PRONTA)return;var b=e.target.closest("button,.voce");if(!b||e.target.closest("a"))return;
+  e.preventDefault();e.stopPropagation();var v=b.closest(".voce");
+  TOCCO=v?[v,b.classList.contains("salva")?".salva":b.classList.contains("vcom")?".vcom":e.target.closest(".corpo")?".apri":".cop"]:b.closest("#sezioni")?["#sezioni",Array.prototype.indexOf.call(b.parentNode.children,b)]:b;
+  attesa(true,"Carico i luoghi della guida…")},true);
+function ritocca(){var t=TOCCO;TOCCO=null;if(!t)return;if(t[0]==="#sezioni")document.getElementById("sezioni").children[t[1]].click();else if(t.length)t[0].querySelector(t[1]).click();else t.click()}
+function primeFoto(){if(location.hash.length>1||!V1.querySelector(".prima"))return Promise.resolve();
+  var F=[].filter.call(V1.querySelectorAll(".voce img"),function(i){return i.getBoundingClientRect().top<innerHeight});
+  return Promise.race([Promise.all(F.map(function(i){return i.complete?0:new Promise(function(o){i.addEventListener("load",o);i.addEventListener("error",o)})})),new Promise(function(o){setTimeout(o,2500)})])}
+primeFoto().then(carica).then(pausa0).then(function(){vista0();try{contaC()}catch(e){}}).then(pausa0).then(function(){PRONTA=true;tutto();testate();attesa(false);document.documentElement.classList.add("pronta");daLink();ritocca();setTimeout(function(){inQuiete(anticipaTutto)},3000);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
 })();
 </script>

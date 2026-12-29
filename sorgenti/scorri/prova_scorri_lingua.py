@@ -29,7 +29,9 @@ else:
     manca = [n for n in nomi if not os.path.exists(os.path.join(CASA, n.replace("../", "")))]
     if manca: male.append(f"scorri/index.html: file inglesi che non esistono: {manca[:3]}")
     if len(d["det"]) < 100: male.append(f"scorri/index.html: traduzioni di solo {len(d['det'])} province")
-p = re.search(r"window\.ACH_EN_PIU=(\{.*?\});</script>", s)
+enp = re.findall(r'"(enp\.[0-9a-f]{10}\.js)"', s)   # 29/12/2026: le frasi inglesi stanno in un file a parte, chiesto solo in inglese
+enpf = os.path.join(CASA, "scorri", enp[0]) if len(enp) == 1 else ""
+p = re.search(r"window\.ACH_EN_PIU=(\{.*\});$", open(enpf, encoding="utf-8").read()) if os.path.exists(enpf) else None
 if not p: male.append("scorri/index.html: mancano le frasi di Scorri (ACH_EN_PIU)")
 else:
     piu = json.loads(p.group(1))

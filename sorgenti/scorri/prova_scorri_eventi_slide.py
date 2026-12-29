@@ -66,7 +66,7 @@ def uno():
                 route.fulfill(response=r, body=t, headers={**r.headers, "content-type": "text/html; charset=utf-8"})
             pg.route("**/scorri/", _largo)
         pg.goto(f"http://127.0.0.1:{srv.server_port}/scorri/#bologna-bo")
-        pg.wait_for_function("document.getElementById('carica').hidden", timeout=120000)
+        pg.wait_for_function("document.documentElement.classList.contains('pronta')", timeout=120000)
         pg.get_by_text("Sfoglia", exact=True).first.click()   # 9/12/2026: il pulsante non si chiama più «Scorri» (Stefano: «Non la chiamare più scorri»)
         pg.wait_for_function("document.querySelectorAll('section.carta').length>3", timeout=30000)
         pg.wait_for_timeout(1500)

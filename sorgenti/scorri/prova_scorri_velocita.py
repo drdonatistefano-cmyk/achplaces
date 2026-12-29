@@ -38,7 +38,7 @@ async def main():
         await pg.route("**/*", P.dal_disco)
         t0 = await pg.evaluate("performance.now()") if False else None
         await pg.goto(P.URL)
-        await pg.wait_for_function("document.querySelectorAll('.voce').length>0", timeout=90000)
+        await pg.wait_for_function("document.documentElement.classList.contains('pronta')", timeout=90000)
         primo = await pg.evaluate("performance.now()/1000")
         await pg.wait_for_timeout(2500)
 
@@ -49,9 +49,10 @@ async def main():
         await pg.wait_for_timeout(500)
         await tocco("#sezioni button:nth-child(1)")
         await pg.wait_for_timeout(500)
-        agg = await tocco(".aggin button:nth-child(2)")
+        await pg.click("#gruppob")
+        agg = await tocco("#foglio [data-g=c]")
         await pg.wait_for_timeout(500)
-        await tocco(".aggin button:nth-child(1)")
+        await pg.click("#gruppob"); await tocco("#foglio [data-g=p]")
         await pg.wait_for_timeout(800)
         lenti = await pg.evaluate("""()=>new Promise(r=>{const el=document.querySelector('.pagina');let n=0,l=0,ult=performance.now(),t0=ult;
             function f(){const ora=performance.now();if(ora-ult>34)l++;n++;ult=ora;el.scrollTop+=40;if(ora-t0<4000)requestAnimationFrame(f);else r(100*l/n)}requestAnimationFrame(f)})""")

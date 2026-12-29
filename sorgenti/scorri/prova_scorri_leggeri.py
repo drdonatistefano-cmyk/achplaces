@@ -2,7 +2,7 @@
 """Prova dei file leggeri di Scorri (7/12/2026, Stefano «Velocizza il sito»; costruisci.py, fotoDaA in modello.html).
 
 Controlla che:
-1. scorri/index.html dica i file leggeri dei dati del manifest e che esistano, con le anteprime (preload) giuste;
+1. scorri/index.html dica i file leggeri dei dati del manifest e che esistano, chiesti dopo le prime foto (niente preload);
 2. i dati leggeri siano i dati della guida, uguali salvo i link agli uffici turistici (tf), che Scorri non usa;
 3. le foto compatte, lette con le funzioni della pagina (COLONNE, DECODIFICA, fotoDaA), ridiano fotom esattamente;
 4. con un'impronta sbagliata fotoDaA dia null (la pagina torna allora a fotom);
@@ -38,7 +38,7 @@ L = json.loads(m.group(1))
 prova("i file leggeri sono per i dati del manifest", L["d"] == man["dati"], "(rilanciare sorgenti/scorri/costruisci.py)")
 for k in ("s", "f"):
     prova(f"{L[k]} esiste", (RADICE / "scorri" / L[k]).exists())
-    prova(f"{L[k]} è anticipato (preload)", f'rel="preload" as="fetch" crossorigin href="{L[k]}"' in pagina)
+    prova(f"{L[k]} non toglie banda alle prime foto (niente preload, si chiede dopo: 29/12/2026)", f'crossorigin href="{L[k]}"' not in pagina and "primeFoto().then(carica)" in pagina)
 prova("non si anticipano più dati e fotom interi", f'href="../{man["dati"]}"' not in pagina and f'href="../{man["fotom"]}"' not in pagina)
 
 a = json.loads((RADICE / man["dati"]).read_text(encoding="utf-8"))

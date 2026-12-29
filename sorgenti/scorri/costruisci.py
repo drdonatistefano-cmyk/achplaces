@@ -195,7 +195,6 @@ def main():
     aree.pop("_nota", None)
     uscita = uscita.replace("/*@@DINNERS@@*/[]", (QUI / "dinners-citta.json").read_text(encoding="utf-8").strip())
     uscita = uscita.replace("/*@@AREE@@*/{}", json.dumps(aree, ensure_ascii=False, separators=(",", ":")))
-    # 3/12/2026 19:00: i due file grandi dell'avvio partono subito, mentre la pagina si legge
     man = json.loads((RADICE / "manifest.json").read_text())
     dest = RADICE / "scorri" / "index.html"
     dest.parent.mkdir(exist_ok=True)
@@ -223,12 +222,25 @@ def main():
             leggeri[chiave] = nome
         leggeri["d"] = man["dati"]
         uscita = uscita.replace("/*@@LEGGERI@@*/null", json.dumps(leggeri), 1)
-    if leggeri:
-        pre = "".join(f'<link rel="preload" as="fetch" crossorigin href="{leggeri[k]}">' for k in ("s", "f"))
-    else:
-        pre = "".join(f'<link rel="preload" as="fetch" crossorigin href="../{man[k]}">' for k in ("dati", "fotom") if man.get(k))
-    uscita = uscita.replace("<head>", "<head>" + pre, 1)
-    uscita = uscita.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + lingua(guida), 1)
+    # 29/12/2026 (Stefano: videata iniziale più elegante e più veloce): le prime schede e le categorie sono già scritte nella
+    # pagina (prima.json, preso da prima.py dalla pagina stessa); i dati si chiedono dopo le loro foto, senza preload
+    primi = json.loads((QUI / "primi.json").read_text(encoding="utf-8"))["l"]
+    prima = json.loads((QUI / "prima.json").read_text(encoding="utf-8")) if (QUI / "prima.json").exists() else {"schede": [], "sezioni": ""}
+    uscita = uscita.replace("/*@@PRIMI@@*/[]", json.dumps(primi, ensure_ascii=False, separators=(",", ":")), 1)
+    uscita = uscita.replace("<!--SEZIONI-->", prima["sezioni"], 1)
+    uscita = uscita.replace("<!--PRIMI-->", '<div class="pagina elenco-pag prima">' + "".join(prima["schede"]) + "</div>", 1)
+    # 29/12/2026: le frasi inglesi (97 KB) in un file a parte, chiesto solo da chi legge in inglese, prima del motore e nello stesso momento
+    frasi, boot = lingua(guida).split("</script>\n", 1)
+    frasi = frasi.split("<script>", 1)[1]
+    nome = "enp." + hashlib.sha1(frasi.encode()).hexdigest()[:10] + ".js"
+    for vecchio in dest.parent.glob("enp.*.js"):
+        if vecchio.name != nome:
+            vecchio.unlink()
+    (dest.parent / nome).write_text(frasi, encoding="utf-8")
+    if boot.count("s.async=true;") != 1 or boot.count("prova(0);}") != 1:
+        raise SystemExit("costruisci: lo script della lingua è cambiato (avvio del motore)")
+    boot = boot.replace("s.async=true;", "s.async=false;").replace("prova(0);}", 'var w=document.createElement("script");w.async=false;w.src="' + nome + '";/* ACH_EN_PIU */document.head.appendChild(w);prova(0);}')
+    uscita = uscita.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + boot, 1)
     dest.write_text(uscita, encoding="utf-8")
     # 3/12/2026 19:00: le posizioni dei luoghi per la mappa, compatte (4 decimali ≈ 11 m, raggruppate per comune):
     # la fonte è sorgenti/data/coord-luoghi.json, scritta da sorgenti/geolocalizza.py (ramo claude/places-geo)

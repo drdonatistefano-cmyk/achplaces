@@ -53,7 +53,7 @@ def main():
             pg.route("**/f/**", lambda r: r.abort())
             pg.route("**/c/**", lambda r: r.abort())
             pg.goto(url)
-            pg.wait_for_function("document.getElementById('carica').hidden", timeout=120000)
+            pg.wait_for_function("document.documentElement.classList.contains('pronta')", timeout=120000)
             s = f"{w}x{h}"
 
             def guarda(id_, nome, mostra=True):
@@ -93,13 +93,13 @@ def main():
                 pg.evaluate("document.querySelector('#filtrifoglio .ftesta [data-su]').click()")
             pg.tap("#filtrifoglio .fpiede .fvedi")
             prova(f"{s} Filtri: «Mostra» chiude il foglio", pg.evaluate("document.getElementById('filtrifoglio').hidden"))
-            # Raggruppa (tasto .liv della vista a elenco)
-            if not pg.evaluate("!!document.querySelector('.liv')"):
+            # Raggruppa (tasto della riga dei filtri)
+            if not pg.evaluate("!!document.querySelector('#gruppob')"):
                 pg.evaluate("(()=>{const b=document.getElementById('lind')||document.querySelector('[data-vista=\"elenco\"]');b&&b.click()})()")
                 pg.wait_for_timeout(400)
-            prova(f"{s} Raggruppa: il tasto c'è", pg.evaluate("!!document.querySelector('.liv')"))
-            if pg.evaluate("!!document.querySelector('.liv')"):
-                pg.evaluate("document.querySelector('.liv').click()")
+            prova(f"{s} Raggruppa: il tasto c'è", pg.evaluate("!!document.querySelector('#gruppob')"))
+            if pg.evaluate("!!document.querySelector('#gruppob')"):
+                pg.evaluate("document.querySelector('#gruppob').click()")
                 guarda("foglio", "Raggruppa")
                 pg.tap("#foglio .fpiede .fvedi")
                 prova(f"{s} Raggruppa: «Mostra» chiude il foglio", pg.evaluate("document.getElementById('foglio').hidden"))

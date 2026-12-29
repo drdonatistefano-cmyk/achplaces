@@ -102,7 +102,7 @@ async def giro(b, nome, w, h, errori):
         await pg.screenshot(path=f"/tmp/scorri-{nome}-2-scheda-pc.png")
         await pg.evaluate("document.getElementById('scheda').hidden=true")
     else:
-        await pg.click(".voce .play >> nth=0")      # v13: lo Scorri parte toccando una scheda
+        await pg.click(".voce .cop >> nth=0")      # v13: lo Scorri parte toccando una scheda
         await pg.wait_for_timeout(1200)
         await spia("scorri")
         await pg.screenshot(path=f"/tmp/scorri-{nome}-2-scorri.png")
@@ -110,7 +110,7 @@ async def giro(b, nome, w, h, errori):
         await pg.wait_for_timeout(700)
         await pg.keyboard.press("Escape")
     # dentro il comune
-    await pg.click(".voce .vl >> nth=0")
+    await pg.click(".voce .vcom >> nth=0")
     await pg.wait_for_timeout(1500)
     await spia("comune")
     await pg.screenshot(path=f"/tmp/scorri-{nome}-3-comune.png")
@@ -142,7 +142,7 @@ async def giro(b, nome, w, h, errori):
         errori.append(f"{nome}: la scheda non ha Chiudi e Torna indietro scritti ({t})")
     await pg.keyboard.press("Escape")
     # tutti i tipi (il sottomenu completo)
-    await pg.click(".tipib:visible, .latofil:visible")
+    await pg.click("#filtrib")
     await pg.wait_for_timeout(400)
     await pg.click("#filtrifoglio [data-m=sub]")   # v13: i tipi stanno dentro «Filtri»
     await pg.wait_for_timeout(400)
@@ -151,7 +151,7 @@ async def giro(b, nome, w, h, errori):
     await pg.keyboard.press("Escape")
     # aggregatore: + fino alle province, poi dentro un riquadro
     await pg.evaluate("SCORRI.cambiaZona('provincia-bo')")
-    await pg.click(".aggpm .liv")              # v13: i livelli si scelgono dal menu centrale
+    await pg.click("#gruppob")              # v13: i livelli si scelgono dal menu centrale
     await pg.wait_for_timeout(300)
     await pg.click("#foglio [data-g=c]")
     await pg.wait_for_timeout(500)
@@ -170,7 +170,7 @@ async def giro(b, nome, w, h, errori):
     await pg.screenshot(path=f"/tmp/scorri-{nome}-10-zone.png")
     await pg.evaluate("SCORRI.stato.grp='p';SCORRI.stato.drill=[];SCORRI.cambiaZona('bologna-bo')")
     # filtri
-    await pg.click(".tipib:visible, .latofil:visible")                    # v13: «Filtri» in alto apre il menu dei filtri
+    await pg.click("#filtrib")                    # v13: «Filtri» in alto apre il menu dei filtri
     await pg.wait_for_timeout(400)
     await pg.screenshot(path=f"/tmp/scorri-{nome}-4-filtri.png")
     await spia("filtri")
@@ -207,10 +207,10 @@ async def giro(b, nome, w, h, errori):
     c2 = await pg.evaluate("()=>document.querySelector('.leaflet-map-pane').style.transform")
     if c1 != c2:
         errori.append(f"{nome}: la mappa si è spostata cambiando categoria")
-    await pg.click("nav.basso button[data-v=comuni]")
+    await pg.evaluate("SCORRI.stato.vista='comuni';SCORRI.tutto()")      # 29/12/2026: ai comuni si va da «Luoghi» (raggruppa) o dal link #comuni
     await pg.wait_for_timeout(500)
     await spia("comuni")
-    await pg.click("nav.basso button[data-v=cerca]")
+    await pg.click("#cercab")
     await pg.fill("#q", "castello")
     await pg.wait_for_timeout(600)
     await spia("cerca")
