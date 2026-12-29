@@ -5,11 +5,11 @@ jobs:
   g:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { k: [0, 1, 2, 3] } }
+    strategy: { fail-fast: false, matrix: { k: [s, 0, 1, 2] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip -q install requests pillow; mkdir -p out; python bo/cerca.py ${{ matrix.k }} 2>&1 | tee out/log${{ matrix.k }}.txt
+      - run: pip -q install requests pillow; mkdir -p out; if [ ${{ matrix.k }} = s ]; then python bo/scarica.py; else python acque/foto4.py ${{ matrix.k }}/3; fi 2>&1 | tee out/log${{ matrix.k }}.txt
       - if: always()
         run: |
           cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Foto mancanti"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-foto-bb-${{ matrix.k }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-foto-bc-${{ matrix.k }}
