@@ -374,6 +374,8 @@ def _eur(t):
     if not m: return None
     v = float((m.group(1) or m.group(2)).replace(',', '.'))
     return v if 0 < v < 60 else None
+def senza_stima(sub, prezzo):
+    return sub in ("Castelli e fortezze", "Palazzi e ville", "Torri") and not re.search(r"bigliett|pagament|€|\beuro\b", prezzo or "", re.I)
 _campioni = {}
 for _c in comuni:
     for _p in _c["places"]:
@@ -389,6 +391,9 @@ for _c in comuni:
         cs = _campioni.get((_p["sub"], _c.get("regione")), [])
         if len(cs) < 8: cs = _campioni.get((_p["sub"], None), [])
         if len(cs) < 5: continue
+        # 29/12/2026 (Stefano «Sì» nel riquadro): castelli, palazzi, ville e torri sono spesso privati o uffici: niente prezzo stimato
+        # («Ingresso: vedi sito») se la fonte non parla di biglietto. Prova: sorgenti/prova_prezzo_stimato.py
+        if senza_stima(_p["sub"], _p.get("price")): continue
         # un museo o una salita dentro un luogo all'aperto non è «probabilmente gratis» (27/12/2026: il Torrazzo di Cremona, che si paga)
         if sum(1 for v in cs if v == 0) / len(cs) >= 0.75:
             # 28/12/2026: castelli, palazzi, ville, torri e teatri sono spesso privati o a pagamento: «vedi sito», mai «probabilmente gratis»
