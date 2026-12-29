@@ -185,4 +185,4 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:var(--su);back
 .ia-o-guida{--f:#1f6b4f;--k:#fff}.ia-o-menu{--f:#a4462b;--k:#fff}.ia-o-bimbi{--f:#f7e6c0;--k:#7a5207}.ia-o-diario{--f:#dbe7f0;--k:#234f6e}.ia-o-audio{--f:#e6e0f1;--k:#4f3f7a}.ia-o-regalo{--f:#f6dcdf;--k:#8f2f48}
 .ia-o [aria-pressed=true] i,.ia-o button:focus-visible i{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--verde)}.ia-o [aria-pressed=true] b{color:var(--verde)}.ia-o button:focus-visible{outline:0}.ia-o button:active i{transform:scale(.95)}
 @media (hover:hover){.ia-o button:hover i{transform:translateY(-3px);box-shadow:0 6px 14px rgba(40,30,15,.18)}.ia-o [aria-pressed=true]:hover i{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--verde)}}@media (min-width:700px){.ia-sei .ia-o{grid-template-columns:repeat(6,minmax(0,1fr))}.ia-sei .ia-o i{width:72px;height:72px}}@media (prefers-reduced-motion:reduce){.ia-o i{transition:none}}
-@media (max-width:360px){#ia .ia-o i{width:58px;height:58px}.ia-sei .ia-o i{width:76px;height:76px}}
+@media (max-width:360px){#ia .ia-o{grid-template-columns:1fr 1fr}.ia-sei .ia-o i{width:76px;height:76px}}
