@@ -1,4 +1,4 @@
-name: Sesto giro: foto
+name: Sesto giro, foto
 on: { push: { branches: [claude/places-sesto] } }
 permissions: { contents: write }
 jobs:
