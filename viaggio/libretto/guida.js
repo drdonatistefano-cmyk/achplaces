@@ -57,16 +57,20 @@ function voce(titolo,en){return (en?chiedi("it",{prop:"langlinks",lllang:"en",ti
 /* al massimo quattro domande insieme, e si dice a che punto si è */
 function fila(l,n,f){var i=0;function uno(){if(i>=l.length)return Promise.resolve();var k=i++;return f(l[k],k).then(uno,uno)}var o=[];for(var j=0;j<n;j++)o.push(uno());return Promise.all(o)}
 
-/* ---- le pagine ---- */
-function crea(X,avanza){var en=!!X.en,D=en?EN:IT,WK={},FO={},tutti=[];X.giorni.forEach(function(g){g.tappe.forEach(function(k){if(k.t==="luogo")tutti.push(k)})});var tot=tutti.length+1,fatti=0;
+function luoghiDi(X){var l=[];X.giorni.forEach(function(g){g.tappe.forEach(function(k){if(k.t==="luogo")l.push(k)})});return l}
+/* storia e curiosità di ogni tappa: {id: voce}. Servono alla lettura nella pagina e al PDF */
+function raccogli(X,avanza){var en=!!X.en,WK={},tutti=luoghiDi(X),tot=tutti.length+1,fatti=0;
  var passo=function(n){fatti++;avanza(Math.min(fatti,tot),tot,n)};
- var testi=fila([{id:"_zona",n:X.zona,c:X.zona,q:X.base,solo:1}].concat(tutti),4,function(k){var r=k.r||(LARGO.test(k.sub||"")?5000:450);
-   return (k.solo?zona(k.n,k.q):k.q?cerca(k.n,k.c,k.q,r):Promise.resolve(null)).then(function(t){return t?voce(t,en):null}).then(function(v){if(v)WK[k.id]=v;passo(k.n)},function(){passo(k.n)})});
- /* la stessa voce una volta sola: due tappe nello stesso monumento non ripetono lo stesso testo */
- var figure=fila(tutti,4,function(k){return foto(k.foto,900,500).then(function(x){if(x)FO[k.id]=x})}),conFoto=tutti.filter(function(k){return k.foto})[0];
+ return fila([{id:"_zona",n:X.zona,c:X.zona,q:X.base,solo:1}].concat(tutti),4,function(k){var r=k.r||(LARGO.test(k.sub||"")?5000:450);
+   return (k.solo?zona(k.n,k.q):k.q?cerca(k.n,k.c,k.q,r):Promise.resolve(null)).then(function(t){return t?voce(t,en):null}).then(function(v){if(v)WK[k.id]=v;passo(k.n)},function(){passo(k.n)})}).then(function(){
+  /* la stessa voce una volta sola: due tappe nello stesso monumento non ripetono lo stesso testo */
+  var usate={};tutti.forEach(function(k){var v=WK[k.id];if(!v)return;if(usate[v.t])delete WK[k.id];else usate[v.t]=1});if(WK._zona&&usate[WK._zona.t])delete WK._zona;return WK})}
+
+/* ---- le pagine del PDF ---- */
+function crea(X,WK){var en=!!X.en,D=en?EN:IT,FO={},tutti=luoghiDi(X);
+ var figure=fila(tutti,4,function(k){return foto(k.foto,900,500).then(function(x){if(x)FO[k.id]=x})}),conFoto=tutti.filter(function(k){return k.foto}).sort(function(a,b){return a.rk-b.rk})[0];
  var cop=conFoto?foto(conFoto.foto,900,980):Promise.resolve(null);
- return Promise.all([carattere("g"),carattere("o"),carattere("b"),cop,testi,figure]).then(function(F){
-  var usate={};tutti.forEach(function(k){var v=WK[k.id];if(!v)return;if(usate[v.t])delete WK[k.id];else usate[v.t]=1});if(WK._zona&&usate[WK._zona.t])delete WK._zona;
+ return Promise.all([carattere("g"),carattere("o"),carattere("b"),cop,figure]).then(function(F){
   var J=window.jspdf.jsPDF,d=new J({unit:"mm",format:[W,H],compress:true,putOnlyUsedFonts:true});
   ["g","o","b"].forEach(function(n,i){d.addFileToVFS(n+".ttf",F[i]);d.addFont(n+".ttf",n,"normal")});
   d.setProperties({title:puro(X.titolo)+" - Ach's Places",author:"Ach's Places",creator:"achplaces.com"});try{d.setLanguage(en?"en-GB":"it")}catch(e){/* muto: la lingua del PDF è un di più */}
@@ -133,9 +137,9 @@ function crea(X,avanza){var en=!!X.en,D=en?EN:IT,WK={},FO={},tutti=[];X.giorni.f
   /* indice, tasti in fondo, segnalibri */
   var N=d.getNumberOfPages();for(var a=0;a<nInd;a++){d.setPage(pInd+a);y=18;if(!a){titolo(D.ind);scrivi(D.tocca,"o",12.500,MU);y+=2}var fe=voci.slice(a*per,(a+1)*per),ah=Math.min(11,(GIU-2-y)/fe.length);
    fe.forEach(function(v){var p=VAI[v.k];if(v.g!=null||!v.n){car("b",13.500);col(VE)}else{pie(VE);d.circle(M+4,y+ah/2,3.300,"F");col([255,255,255]);car("b",10);d.text(String(v.n),M+4,y+ah/2+1.250,{align:"center"});car("o",13);col(IN)}
-    var x=v.n?M+10:M,l=righe(v.t,v.n?"o":"b",v.n?13:13.500,L-(v.n?21:11));d.text(l[0]+(l.length>1?"…":""),x,y+ah/2+1.600);car("o",11);col(MU);d.text(String(p),M+L,y+ah/2+1.500,{align:"right"});d.link(M,y,L,ah,{pageNumber:p});y+=ah;filo()})}
-  function tasto(x,t,p,pieno){var w=L/3-1.400;trat(pieno?VE:LN,.3);pie(pieno?VE:[255,255,255]);d.roundedRect(x,GIU+2,w,11,3,3,"FD");col(pieno?[255,255,255]:VE);car("b",12.500);d.text(t,x+w/2,GIU+9,{align:"center"});d.link(x,GIU+2,w,11,{pageNumber:p})}
+    var x=v.n?M+10:M,l=righe(v.t,v.n?"o":"b",v.n?13:13.500,L-(v.n?21:11));d.text(l[0]+(l.length>1?"…":""),x,y+ah/2+1.600);car("o",11);col(MU);d.text(String(p),M+L,y+ah/2+1.500,{align:"right"});d.link(M,y,L,ah,{pageNumber:p,magFactor:"Fit"});y+=ah;filo()})}
+  function tasto(x,t,p,pieno){var w=L/3-1.400;trat(pieno?VE:LN,.3);pie(pieno?VE:[255,255,255]);d.roundedRect(x,GIU+2,w,11,3,3,"FD");col(pieno?[255,255,255]:VE);car("b",12.500);d.text(t,x+w/2,GIU+9,{align:"center"});d.link(x,GIU+2,w,11,{pageNumber:p,magFactor:"Fit"})}
   for(var n=2;n<=N;n++){d.setPage(n);car("g",11.500);col(VE);d.text("Ach's Places",M,10.500);car("o",11);col(MU);d.text(n+D.di+N,M+L,10.500,{align:"right"});tasto(M,"‹ "+D.ie,n-1);if(n>pInd+nInd-1)tasto(M+L/3+.7,D.ind,pInd);tasto(M+2*L/3+1.400,n<N?D.av+" ›":D.cop,n<N?n+1:1,1)}
-  poi.forEach(function(v){d.setPage(v[0]);d.link(v[1],v[2],v[3],v[4],{pageNumber:v[5]==="ind"?pInd:VAI[v[5]]})});
-  voci.forEach(function(v){d.outline.add(null,puro(v.t),{pageNumber:VAI[v.k]})});d.conta={pagine:N,voci:fonti.length,luoghi:tutti.length,foto:Object.keys(FO).length};d.wk=WK;return d})}
-return {crea:crea,uguale:uguale,frasi:frasi,sezioni:sezioni}})();
+  poi.forEach(function(v){d.setPage(v[0]);d.link(v[1],v[2],v[3],v[4],{pageNumber:v[5]==="ind"?pInd:VAI[v[5]],magFactor:"Fit"})});
+  voci.forEach(function(v){d.outline.add(null,puro(v.t),{pageNumber:VAI[v.k]})});d.conta={pagine:N,voci:fonti.length,luoghi:tutti.length,foto:Object.keys(FO).length};return d})}
+return {raccogli:raccogli,crea:crea,luoghi:luoghiDi,parole:function(en){return en?EN:IT},uguale:uguale,frasi:frasi,sezioni:sezioni}})();
