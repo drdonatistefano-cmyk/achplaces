@@ -41,6 +41,6 @@ async def main():
             await g.click('[data-v="cosa|bimbi"]'); x = await g.evaluate("V.promptIA()"); prova("CACCIA AL TESORO" in x and "un foglio A4 per giorno" in x and "Niente foto" in x and "Sigillo in SVG" not in x, n + ": la caccia al tesoro è un foglio per giorno, nero su bianco")
             for z, frase in (("diario", "UN FOGLIO PER GIORNO"), ("regalo", "DUE FOGLI IN TUTTO"), ("audio", "150-200 parole"), ("menu", "QUADERNO DI CUCINA")):
                 await g.click(f'[data-v="cosa|{z}"]'); x = await g.evaluate("V.promptIA()"); prova(frase in x and ("Sigillo in SVG" in x) == (z == "menu"), f"{n}: {z}, testo giusto")
-             await g.click("[data-az=chiudiia]"); prova(not err, n + ": nessun errore " + " ".join(err)); await c.close()
+            await g.click("[data-az=chiudiia]"); prova(not err, n + ": nessun errore " + " ".join(err)); await c.close()
         await b.close()
 asyncio.run(main()); print(f"{sum(esiti)}/{len(esiti)}"); sys.exit(0 if all(esiti) else 1)

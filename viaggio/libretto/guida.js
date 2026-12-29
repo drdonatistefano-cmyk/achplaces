@@ -33,19 +33,25 @@ function uguale(nome,titolo,comune){var a=parole(nome),b=parole(titolo),k=set(pa
   if(!x.length||!y.length)return 0;
   var c=x.filter(function(w){return y.indexOf(w)>=0}).length;if(c===x.length&&c===y.length)return 2.5;
   if(c===Math.min(x.length,y.length)&&ta.length&&tb.length&&c/Math.max(x.length,y.length)>=.5)return 2;return 0}
-function chiedi(lin,p){var u="https://"+lin+".wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&"+Object.keys(p).map(function(k){return k+"="+encodeURIComponent(p[k])}).join("&"),c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},9000);
-  return fetch(u,c?{signal:c.signal}:{}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()}).then(function(j){return j.query||{}}).catch(function(){clearTimeout(t);return {}})}
+/* Wikipedia è di tutti: due domande insieme al massimo, e se dice «aspetta» si aspetta e si riprova */
+var CODA=[],VIVE=0,PAUSA=0,GIA={};/* GIA: le risposte già avute, se la guida si rifà */
+function avvia(){while(VIVE<2&&CODA.length){VIVE++;CODA.shift()()}}
+function chiedi(lin,p){var u="https://"+lin+".wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&"+Object.keys(p).map(function(k){return k+"="+encodeURIComponent(p[k])}).join("&");
+  function una(n){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},9000);
+    return new Promise(function(ok){setTimeout(ok,Math.max(0,PAUSA-Date.now()))}).then(function(){return fetch(u,c?{signal:c.signal}:{})}).then(function(r){clearTimeout(t);if(r.ok)return r.json();var s=+r.headers.get("retry-after")||0;throw {s:r.status===429||r.status>=500?Math.min(s||2<<n,12):0}}).catch(function(e){clearTimeout(t);var s=e&&e.s!=null?e.s:n<1?1:0;if(!s||n>=4)return {};PAUSA=Date.now()+s*1000;return una(n+1)})}
+  if(GIA[u])return Promise.resolve(GIA[u]);return new Promise(function(ok){CODA.push(function(){una(0).then(function(j){VIVE--;avvia();if(j&&j.query)GIA[u]=j.query;ok(j&&j.query||{})})});avvia()})}
 var LARGO=/Parchi|Laghi|spiagge|Montagna|Mare|Oasi|Paesaggi|sentieri|riserve/i;
-function cerca(nome,comune,punto,raggio,solo){return chiedi("it",{list:"geosearch",gscoord:punto[0]+"|"+punto[1],gsradius:raggio,gslimit:60}).then(function(r){
-  var parti=[nome].concat(nome.split(/\s+[–—-]\s+|[:(),]/)).map(q).filter(function(x,i,a){return x.length>3&&a.indexOf(x)===i}),m=null;
-  (r.geosearch||[]).forEach(function(g){parti.forEach(function(n,i){var v=solo?(pia(g.title.replace(/\s*\(.*/,""))===pia(n)?3:0):uguale(n,g.title,comune);if(!v)return;if(i&&v<2.5)return;v-=g.dist/raggio*.6+(i?.3:0);if(v<=.7)return;if(!m||v>m.v)m={v:v,t:g.title}})});return m&&m.t})}
+function cerca(nome,comune,punto,raggio){return chiedi("it",{list:"geosearch",gscoord:punto[0]+"|"+punto[1],gsradius:raggio,gslimit:raggio>1000?300:120}).then(function(r){
+  var parti=[nome].concat(nome.split(/\s+[–—-]\s+|[:(),]|\s+(?:e|ed|and)\s+/)).map(q).filter(function(x,i,a){return x.length>3&&a.indexOf(x)===i}),m=null;
+  (r.geosearch||[]).forEach(function(g){parti.forEach(function(n,i){var v=uguale(n,g.title,comune);if(!v)return;if(i&&v<2.5)return;v-=g.dist/raggio*.6+(i?.3:0);if(v<=.7)return;if(!m||v>m.v)m={v:v,t:g.title}})});return m&&m.t})}
 /* taglia alla fine di una frase, saltando le abbreviazioni */
 function frasi(s,mx){s=q(s);if(s.length<=mx)return s;var r=/[.!?»”"]\s+(?=[A-ZÀ-Ý«“"0-9])/g,m,f=0;while((m=r.exec(s))&&m.index<mx){if(/(?:^|[\s(])(?:[A-Za-z]|sec|secc|ca|cfr|arch|mons|pag|pp|fig|ss|St|Mr|Dr|Prof|ing|dott|vol|nr|art|a\.C|d\.C|c)\.$/.test(s.slice(0,m.index+1)))continue;f=m.index+1}
   return f>mx*.35?s.slice(0,f):""}
-var SEZ={storia:/^(la )?(storia|cenni storici|origini|vicende|fondazione|history|origins|background|historical|foundation)/i,guarda:/^(descrizione|architettura|interno|interni|esterno|esterni|facciata|struttura|opere|collezion|percorso|la chiesa|il castello|il palazzo|description|architecture|interior|exterior|layout|art|collection|works|overview)/i,curio:/(curiosit|leggend|aneddot|miti|folclore|cultura di massa|nel cinema|filmografia|tradizion|legend|popular culture|trivia|folklore|film|ghost)/i};
-function sezioni(x){var o={intro:""},ora="intro",liv=2;String(x||"").split("\n").forEach(function(r){var m=/^(=+)\s*(.*?)\s*=+$/.exec(r.trim());if(m){var n=m[1].length;if(ora&&ora!=="intro"&&n>liv)return;ora=null;liv=n;for(var k in SEZ)if(!(k in o)&&SEZ[k].test(m[2])){ora=k;o[k]="";break}return}
-    if(!ora||!r.trim()||/displaystyle|^\W*$/.test(r)||ora!=="intro"&&r.trim().length<45)return;o[ora]+=(o[ora]?" ":"")+r.trim()});
-  Object.keys(o).forEach(function(k){o[k]=puro(o[k].replace(/\[[^\]]{0,30}\]/g,"").replace(/\((?:IPA|AFI|pronuncia)[^)]*\)/gi,""))});return o}
+var SEZ={storia:/^(la )?(storia|cenni storici|origini|vicende|fondazione|history|origins|background|historical|foundation)/i,guarda:/^(descrizione|architettura|interno|interni|esterno|esterni|facciata|struttura|opere|collezion|percorso|la chiesa|il castello|il palazzo|description|architecture|interior|exterior|layout|art|collection|works|overview)/i,curio:/(curiosit|leggend|aneddot|miti|folclore|tradizion|legend|trivia|folklore|ghost)/i};
+function sezioni(x){var o={intro:""},ora="intro",liv=2,salta=false;String(x||"").split("\n").forEach(function(r){var m=/^(=+)\s*(.*?)\s*=+$/.exec(r.trim());if(m){var n=m[1].length;if(ora&&ora!=="intro"&&n>liv){salta=/\b(nome|etimolog|toponim|etymolog|name|note|bibliograf)/i.test(m[2]);return}ora=null;salta=false;liv=n;for(var k in SEZ)if(!(k in o)&&SEZ[k].test(m[2])&&!/\b(nome|etimolog\w*|toponim\w*|etymology|name)\b/i.test(m[2])){ora=k;o[k]="";break}return}
+    if(!ora||salta||!r.trim()||/displaystyle|^\W*$/.test(r)||ora!=="intro"&&r.trim().length<45)return;o[ora]+=(o[ora]?" ":"")+r.trim()});
+  Object.keys(o).forEach(function(k){o[k]=puro(o[k].replace(/\[[^\]]{0,30}\]/g,"").replace(/\((?:IPA|AFI|pronuncia)[^)]*\)/gi,"").replace(/\s*\([^()]*\/[^()\/]+\/[^()]*\)/g,""))});return o}
+function zona(nome,punto){var T=[nome,nome+" (Italia)"];return chiedi("it",{prop:"coordinates",titles:T.join("|"),redirects:1}).then(function(r){var p=(r.pages||[]).filter(function(x){var c=x.coordinates&&x.coordinates[0];return c&&Math.abs(c.lat-punto[0])<.15&&Math.abs(c.lon-punto[1])<.2})[0];return p?p.title:null})}
 function voce(titolo,en){return (en?chiedi("it",{prop:"langlinks",lllang:"en",titles:titolo,redirects:1}).then(function(r){var l=((r.pages||[])[0]||{}).langlinks;return l&&l[0]?l[0].title:null}):Promise.resolve(titolo)).then(function(t){if(!t)return null;
   return chiedi(en?"en":"it",{prop:"extracts",explaintext:1,exsectionformat:"wiki",titles:t,redirects:1}).then(function(r){var p=(r.pages||[])[0];if(!p||!p.extract||/può riferirsi a:|may refer to:/.test(p.extract.slice(0,300)))return null;var s=sezioni(p.extract);s.t=p.title;s.u="https://"+(en?"en":"it")+".wikipedia.org/wiki/"+encodeURIComponent(p.title.replace(/ /g,"_"));return s})})}
 /* al massimo quattro domande insieme, e si dice a che punto si è */
@@ -54,8 +60,8 @@ function fila(l,n,f){var i=0;function uno(){if(i>=l.length)return Promise.resolv
 /* ---- le pagine ---- */
 function crea(X,avanza){var en=!!X.en,D=en?EN:IT,WK={},FO={},tutti=[];X.giorni.forEach(function(g){g.tappe.forEach(function(k){if(k.t==="luogo")tutti.push(k)})});var tot=tutti.length+1,fatti=0;
  var passo=function(n){fatti++;avanza(Math.min(fatti,tot),tot,n)};
- var testi=fila([{id:"_zona",n:X.zona,c:X.zona,q:X.base,r:10000,solo:1}].concat(tutti),4,function(k){var r=k.r||(LARGO.test(k.sub||"")?5000:450);
-   return (k.q?cerca(k.n,k.c,k.q,r,k.solo):Promise.resolve(null)).then(function(t){return t?voce(t,en):null}).then(function(v){if(v)WK[k.id]=v;passo(k.n)},function(){passo(k.n)})});
+ var testi=fila([{id:"_zona",n:X.zona,c:X.zona,q:X.base,solo:1}].concat(tutti),4,function(k){var r=k.r||(LARGO.test(k.sub||"")?5000:450);
+   return (k.solo?zona(k.n,k.q):k.q?cerca(k.n,k.c,k.q,r):Promise.resolve(null)).then(function(t){return t?voce(t,en):null}).then(function(v){if(v)WK[k.id]=v;passo(k.n)},function(){passo(k.n)})});
  /* la stessa voce una volta sola: due tappe nello stesso monumento non ripetono lo stesso testo */
  var figure=fila(tutti,4,function(k){return foto(k.foto,900,500).then(function(x){if(x)FO[k.id]=x})}),conFoto=tutti.filter(function(k){return k.foto})[0];
  var cop=conFoto?foto(conFoto.foto,900,980):Promise.resolve(null);
@@ -81,7 +87,7 @@ function crea(X,avanza){var en=!!X.en,D=en?EN:IT,WK={},FO={},tutti=[];X.giorni.f
   function pratiche(k){return [[D.ore,k.chiuso?D.ch:k.ore?D.ap+k.ore:D.nn,0,k.chiuso?TE:0],[D.ing,k.gratis?D.gra:k.prezzo||D.dv],[D.tempo,k.durata],[D.dove,k.dove],[D.att,k.nota,0,TE],[D.sito,k.fonte&&k.fonte[0],k.fonte&&k.fonte[1]]].filter(function(z){return z[1]})}
   function misura(t,f,s,w){return t?righe(t,f,s,w||L).length*alt(s):0}
   function altePrat(P){return P.reduce(function(a,z){return a+Math.max(5,misura(z[1],"o",12,L-33))+3.300},alt(13)+2)}
-  function wiki(v){if(!v)return;scrivi(D.voce+"«"+v.t+"». "+D.altro,"o",10,VE,{u:v.u});y+=3}
+  function wiki(v){if(!v)return;scrivi(D.voce+(en?"“"+v.t+"”":"«"+v.t+"»")+". "+D.altro,"o",10,VE,{u:v.u});y+=3}
   /* copertina */
   pie(VE);d.rect(0,0,W,H,"F");if(F[3])d.addImage(F[3].d,"JPEG",0,0,W,W*980/900,"cop","FAST");var yc=W*980/900;pie(VE);d.rect(0,yc,W,H-yc,"F");
   pie(VE);d.roundedRect(M,M,38,10,5,5,"F");car("g",13);col([255,255,255]);d.text("Ach's Places",M+19,M+6.6,{align:"center"});
@@ -94,15 +100,15 @@ function crea(X,avanza){var en=!!X.en,D=en?EN:IT,WK={},FO={},tutti=[];X.giorni.f
   var per=16,nInd=Math.ceil(voci.length/per);for(var z1=1;z1<nInd;z1++)nuova();
   /* la zona */
   if(conZona){nuova();VAI.zona=d.getNumberOfPages();capo="";titolo(X.zona);capo=X.zona;if(X.lede)scrivi(X.lede,"o",14.500,IN);y+=X.lede?4:0;
-  if(z){if(z.intro)scrivi(frasi(z.intro,X.lede?420:650),"o",13,IN);y+=4;blocco(D.storia,frasi(z.storia||"",1300));blocco(D.curio,frasi(z.curio||"",700));wiki(z);fonti.push(z)}
+  if(z){if(z.intro&&!X.lede){scrivi(frasi(z.intro,650),"o",13,IN);y+=4}blocco(D.storia,frasi(z.storia||"",1300));blocco(D.curio,frasi(z.curio||"",700));wiki(z);fonti.push(z)}
   if(X.temi)blocco(en?"Your themes":"I tuoi temi",X.temi)}
   /* i giorni */
-  X.giorni.forEach(function(g,i){nuova();VAI["g"+i]=d.getNumberOfPages();capo="";scrivi(D.giorno+(i+1),"b",13,MU);titolo(g.data.charAt(0).toUpperCase()+g.data.slice(1),24);capo=D.giorno+(i+1);if(g.tempi)scrivi(g.tempi,"o",12.500,MU);y+=3;
+  X.giorni.forEach(function(g,i){nuova();VAI["g"+i]=d.getNumberOfPages();capo="";scrivi(D.giorno+(i+1),"b",13,MU);titolo(g.data.charAt(0).toUpperCase()+g.data.slice(1),24);capo=D.giorno+(i+1);if(g.tempi)scrivi(g.tempi,"o",12.500,MU);y+=3;/* il percorso sta in cima: mai un tasto da solo a pagina nuova */if(g.mappa){trat(VE,.4);pie([255,255,255]);d.roundedRect(M,y,L,11,3,3,"FD");car("b",12.500);col(VE);d.text(D.mappa,W/2,y+7,{align:"center"});d.link(M,y,L,11,{url:g.mappa});y+=15}
    g.tappe.forEach(function(k){var ln=righe(k.n,"b",13.500,L-31),so=[k.cibo||"",k.sotto||""].filter(Boolean).join(", "),ls=so?righe(so,"o",11,L-31):[],h=ln.length*alt(13.500,1.25)+ls.length*alt(11,1.3)+4.500;if(y+h>GIU-2){nuova();continua()}
      filo();car("b",13);col(VE);d.text(k.ora,M,y+6.300);if(k.num){pie(VE);d.circle(M+21.500,y+4.900,3.400,"F");col([255,255,255]);car("b",10.500);d.text(String(k.num),M+21.500,y+6.200,{align:"center"})}
      var yy=y+2;ln.forEach(function(s){car("b",13.500);col(IN);d.text(s,M+28,yy+4.300);yy+=alt(13.500,1.25)});ls.forEach(function(s){car("o",11);col(MU);d.text(s,M+28,yy+3.700);yy+=alt(11,1.3)});
      if(k.t==="luogo")poi.push([d.getNumberOfPages(),M,y,L,h,k.id]);else if(k.u)d.link(M,y,L,h,{url:k.u});y+=h});
-   if(!g.tappe.length)scrivi(en?"A free day.":"Giornata libera.","o",13,IN);filo();y+=4;if(g.mappa){if(y+14>GIU){nuova();continua()}trat(VE,.4);pie([255,255,255]);d.roundedRect(M,y,L,11,3,3,"FD");car("b",12.500);col(VE);d.text(D.mappa,W/2,y+7,{align:"center"});d.link(M,y,L,11,{url:g.mappa});y+=15}
+   if(!g.tappe.length)scrivi(en?"A free day.":"Giornata libera.","o",13,IN);filo();y+=4;
    /* una tappa: foto, nome, perché, storia, che cosa guardare, curiosità, dati pratici */
    g.tappe.forEach(function(k){if(k.t!=="luogo")return;nuova();VAI[k.id]=d.getNumberOfPages();capo="";var f=FO[k.id],v=WK[k.id];
      /* se il testo è corto, la foto si abbassa quanto basta perché la tappa stia in una pagina sola */
@@ -110,8 +116,8 @@ function crea(X,avanza){var en=!!X.en,D=en?EN:IT,WK={},FO={},tutti=[];X.giorni.f
      if(f){if(f.n>=320){ha=W*500/900;if(!v){var st2=23;while(st2>16&&righe(k.n,"g",st2,L).length>3)st2--;var hc=alt(11.500)+righe(k.n,"g",st2,L).length*alt(st2,1.12)+2.500+(k.desc?misura(k.desc,"o",14)+4:0)+(pq?alt(13)+.6+misura(pq,"o",13)+4:0)+hp+3;ha=Math.max(30,Math.min(ha,GIU-21-hc))}
         d.saveGraphicsState();d.rect(0,15,W,ha,null);d.clip();d.discardPath();d.addImage(f.d,"JPEG",0,15-(W*500/900-ha)/2,W,W*500/900,k.id,"FAST");d.restoreGraphicsState();y=15+ha+6}else{d.addImage(f.d,"JPEG",M,16,50,50*500/900,k.id,"FAST");y=16+50*500/900+6}if(k.foto.cred)cred.push([k.n,k.foto.cred,k.foto.pag])}
      scrivi(D.giorno+(i+1)+", "+(en?"at ":"ore ")+k.ora,"b",11.500,MU);titolo(k.n,23);capo=k.n;
-     if(k.desc)scrivi(k.desc,"o",14,IN);y+=k.desc?4:0;blocco(D.perche,pq);
-     if(v){var in2=k.desc&&k.desc.length>220?"":frasi(v.intro||"",420);if(in2&&!v.storia)blocco(D.storia,in2);blocco(D.storia,frasi(v.storia||"",900));blocco(D.guarda,frasi(v.guarda||"",700));blocco(D.curio,frasi(v.curio||"",500));if(v.storia||v.guarda||v.curio||in2){wiki(v);fonti.push(v)}}
+     if(k.desc)scrivi(k.desc,"o",14,IN);y+=k.desc?4:0;if(k.desc||!v)blocco(D.perche,pq);
+     if(v){var in2=k.desc&&v.storia?"":frasi(v.intro||"",420);if(in2){if(k.desc)blocco(D.storia,in2);else{scrivi(in2,"o",14,IN);y+=4}}if(!k.desc)blocco(D.perche,pq);blocco(D.storia,frasi(v.storia||"",900));blocco(D.guarda,frasi(v.guarda||"",700));blocco(D.curio,frasi(v.curio||"",500));if(v.storia||v.guarda||v.curio||in2){wiki(v);fonti.push(v)}}
      if(y+hp>GIU){nuova();continua()}scrivi(D.pratico,"b",13,VE);y+=1;PR.forEach(function(z){data(z[0],z[1],z[2],z[3])});filo()})});
   /* a tavola */
   if(X.piatti.length){nuova();VAI.tav=d.getNumberOfPages();capo="";titolo(D.tav);capo=D.tav;scrivi(D.tavs,"o",12.500,MU);y+=4;X.piatti.forEach(function(p){if(y+22>GIU){nuova();continua()}scrivi(p.n,"b",14,VE,{u:p.u});if(p.desc)scrivi(frasi(p.desc,260)||p.desc,"o",12.500,IN);if(p.vino)scrivi(D.bere+p.vino,"o",12,MU);y+=4})}

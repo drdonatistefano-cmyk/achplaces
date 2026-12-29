@@ -23,16 +23,17 @@ async def main():
         for n, t, c, v in (("Duomo di Siena", "Duomo di Siena", "Siena", 1), ("Palazzo Spada", "Galleria Spada", "Roma", 0), ("Chiesa di San Rocco", "Chiesa di San Pietro", "Lenna", 0), ("Castello di Thiene", "Castello di Thiene", "Thiene", 1), ("Chiesa di San Giovanni Battista", "Battistero di San Giovanni", "Pisa", 0), ("Museo Civico", "Museo civico (Siena)", "Siena", 1), ("Villa Giulia", "Palazzo Giulia", "Bellagio", 1), ("Torre del Mangia", "Piazza del Campo", "Siena", 0), ("Basilica di San Francesco", "Chiesa di San Francesco (Ferrara)", "Ferrara", 1)):
             r = await g.evaluate("a=>GUIDA_PDF.uguale(a[0],a[1],a[2])", [n, t, c]); prova(bool(r) == bool(v), f"nomi: «{n}» e «{t}» {'sono' if v else 'non sono'} lo stesso ({r})")
         r = await g.evaluate("GUIDA_PDF.frasi('Fu voluta da S. Rocco nel sec. XII. Poi venne il resto della storia, lunga e noiosa.',50)"); prova(r == "Fu voluta da S. Rocco nel sec. XII.", "il taglio finisce sempre a fine frase: " + r)
-        r = await g.evaluate("GUIDA_PDF.sezioni('Intro qui.\\n\\n== Storia ==\\nUna riga di storia abbastanza lunga da restare nel testo.\\n=== Medioevo ===\\nUn\\'altra riga di storia abbastanza lunga da restare nel testo.\\n== Note ==\\nNiente di utile, ma lungo abbastanza da poter finire per sbaglio nel testo.')"); prova("Medioevo" not in r["storia"] and "altra riga" in r["storia"] and "Niente" not in str(r), "sezioni di una voce: storia sì, note no")
+        r = await g.evaluate("GUIDA_PDF.sezioni('Intro qui.\\n\\n== Origini del nome ==\\nIl nome antico è una riga lunga abbastanza da poter finire per sbaglio nel testo.\\n== Storia ==\\nUna riga di storia abbastanza lunga da restare nel testo.\\n=== Medioevo ===\\nUn\\'altra riga di storia abbastanza lunga da restare nel testo.\\n=== Origine del nome ===\\nIl nome antico è una riga lunga abbastanza da poter finire per sbaglio nel testo.\\n== Note ==\\nNiente di utile, ma lungo abbastanza da poter finire per sbaglio nel testo.')"); prova("Medioevo" not in r["storia"] and "nome antico" not in r["storia"] and "altra riga" in r["storia"] and "Niente" not in str(r), "sezioni di una voce: storia sì, note no")
         await g.close()
         for n, w, h, lin, dove in VIAGGI:
             c = await b.new_context(viewport={"width": w, "height": h}, accept_downloads=True); g = await c.new_page(); err, pesi, chiesti = [], [], []
-            g.on("pageerror", lambda e: err.append(str(e))); g.on("request", lambda r: chiesti.append(r.url))
+            g.on("pageerror", lambda e: err.append(str(e))); g.on("request", lambda r: chiesti.append(r.url)); stati = []; g.on("response", lambda r: stati.append(r.status) if "wikipedia.org" in r.url else None); g.on("requestfailed", lambda r: stati.append("rotta") if "wikipedia.org" in r.url else None)
             if not VERO:
                 async def finta(rt):
                     q = {k: v[0] for k, v in parse_qs(urlparse(rt.request.url).query).items()}; A = await g.evaluate("[].concat.apply([],V.G.map(g=>V.tappeOra(g).filter(k=>k.x.t==='luogo').map(k=>[k.x.n,k.x.q])))")
                     if q.get("list") == "geosearch":
                         la, lo = map(float, q["gscoord"].split("|")); r = {"geosearch": [{"title": a[0], "dist": 12} for i, a in enumerate(A) if abs(a[1][0] - la) + abs(a[1][1] - lo) < 1e-6 and i % 3] + [{"title": "Fontana Finta", "dist": 3}]}
+                    elif q.get("prop") == "coordinates": r = {"pages": [{"title": q["titles"].split("|")[0], "coordinates": [dict(zip(("lat", "lon"), await g.evaluate("V.O.base")))]}]}
                     elif q.get("prop") == "langlinks": r = {"pages": [{"title": q["titles"], "langlinks": [{"lang": "en", "title": "English " + q["titles"]}]}]}
                     else: r = {"pages": [{"title": q["titles"], "extract": FRASE * 6 + "\n\n== Storia ==\n" + FRASE * 14 + "\n== Descrizione ==\n" + FRASE * 9 + "\n== Curiosità ==\n" + FRASE * 5 + "\n== Note ==\nNON DEVE USCIRE " + FRASE}]}
                     await asyncio.sleep(.25); await rt.fulfill(json={"query": r}, headers={"access-control-allow-origin": "*"})
@@ -41,7 +42,7 @@ async def main():
             await g.evaluate("V.az.riepilogo()"); prova(not [u for u in chiesti if "libretto/" in u or "wikipedia.org" in u], n + ": prima del tocco non si scarica niente")
             prova(await g.evaluate("(()=>{var a=document.querySelector('#riepilogo #lb'),r=a.getBoundingClientRect();return a.previousElementSibling.className==='cima'&&r.top<innerHeight*.5&&[...a.querySelectorAll('button,a')].every(b=>b.offsetHeight>=43&&b.getBoundingClientRect().right<=innerWidth)})()"), n + ": il bottone è in cima, tutto nello schermo")
             await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-1.png")); await g.click("[data-az=libretto]"); await g.wait_for_timeout(300); prova(await g.is_visible("#lb progress"), n + ": si vede a che punto è")
-            try: await g.wait_for_selector("#lb a.pieno, #lb p[role=status]+button.pieno", timeout=170000)
+            try: await g.wait_for_selector("#lb a.pieno, #lb p[role=status]+button.pieno", timeout=400000)
             except Exception: pass
             ok = await g.query_selector("#lb a.pieno"); prova(ok, n + ": la guida è pronta"); await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-2.png"))
             if not ok: print(err); continue
@@ -49,7 +50,7 @@ async def main():
             import pymupdf as fitz
             D = fitz.open(f); T = [x.get_text() for x in D]; tutto = " ".join(" ".join(T).split()); nomi = await g.evaluate("[].concat.apply([],V.G.map(g=>V.tappeOra(g).map(k=>k.x.n)))")
             prova(len(D) == k["pagine"] and 6 < len(D) < 140, f"{n}: {len(D)} pagine, {k['luoghi']} luoghi, {k['voci']} voci, {k['foto']} foto, {f.stat().st_size // 1024} KB")
-            sp = lambda s: re.sub(r"[^a-z0-9]", "", s.lower()); prova(all(sp(re.sub(r"[^\x00-\xff]", "", x))[:30] in sp(tutto) for x in nomi), f"{n}: tutte le {len(nomi)} tappe ci sono")
+            sp = lambda s: re.sub(r"[^a-z0-9]", "", s.lower()); manca = [x for x in nomi if sp(re.sub(r"[^\x00-\xff]", "", x))[:30] not in sp(tutto)]; prova(not manca, f"{n}: tutte le {len(nomi)} tappe ci sono {manca}")
             prova("NON DEVE USCIRE" not in tutto and not re.search(r"undefined|NaN|\[object|<span|&amp;|google\.com/search", tutto), n + ": testo pulito")
             prova(all(x["page"] < len(D) for y in D for x in y.get_links() if x["kind"] == 1) and all(len([x for x in D[i].get_links() if x["kind"] == 1]) >= 2 for i in range(1, len(D))), n + ": indice e tasti portano a pagine vere")
             fuori = [i + 1 for i, y in enumerate(D) for bl in y.get_text("blocks") if bl[0] < 5 or bl[2] > y.rect.width - 5 or bl[3] > y.rect.height]; prova(not fuori, f"{n}: niente fuori dai bordi {fuori[:5]}")
@@ -57,6 +58,7 @@ async def main():
             prova((k["voci"] == 0) or "Wikipedia" in tutto and "CC BY-SA 4.0" in tutto, n + ": Wikipedia citata con la licenza")
             if lin == "en": prova("Il testo della guida" not in tutto and "Contents" in tutto and "Perché" not in tutto, n + ": in inglese")
             if VERO:
+                print("    risposte di Wikipedia:", {x: stati.count(x) for x in set(stati)})
                 for a, t in await g.evaluate("V.datiLibretto().then(d=>[].concat.apply([['_zona',(V.ultimoLibretto.wk._zona||{}).t]],d.giorni.map(g=>g.tappe.filter(k=>k.t==='luogo').map(k=>[k.n+' ('+k.c+')',(V.ultimoLibretto.wk[k.id]||{}).t]))))"): print("   ", a, "→", t or "-")
             await g.evaluate("V.az.piudata&&0;V.az.riepilogo()"); prova(await g.is_visible("#lb a.pieno"), n + ": riaprendo il riepilogo la guida è ancora lì"); prova(not err, n + ": nessun errore " + " ".join(err)[:200]); await c.close()
         if not VERO:   # senza rete: la guida si fa lo stesso, coi soli testi della guida

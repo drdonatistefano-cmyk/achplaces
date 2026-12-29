@@ -121,9 +121,10 @@ V.az.iafile=function(){testo();var a=document.createElement("a");a.href=URL.crea
 /* ?scheda=ia: il link che apre il viaggio con questa scheda già davanti */
 if(/[?&]scheda=ia\b/.test(location.search))(function aspetta(n){if(V.G&&V.G.length&&V.O&&V.D)V.az.ia();else if(n<100)setTimeout(aspetta,200,n+1)})(0);
 /* ---- «La guida della tua vacanza» (Stefano 29/12/2026): in cima al riepilogo, un PDF creato al momento nel telefono. Il programma e i caratteri si scaricano solo al tocco ---- */
-var IMP="75cc116a",LB={chiave:"",stato:"",n:0,tot:1,che:"",u:"",file:null,det:""};
+var IMP="2ed68380",LB={chiave:"",stato:"",n:0,tot:1,che:"",u:"",file:null,det:""};
 function copione(f){return new Promise(function(ok,no){if(document.querySelector('script[data-lb="'+f+'"]'))return ok();var s=document.createElement("script");s.src="libretto/"+f+"?v="+IMP;s.dataset.lb=f;s.onload=ok;s.onerror=function(){s.remove();no(new Error(f))};document.head.appendChild(s)})}
-function chiave(){return location.hash+(V.EN?"en":"it")}
+/* il viaggio com'è adesso: tappe, ore e lingua (le strade vere possono arrivare dopo e spostare una tappa) */
+function chiave(){return V.S.c+(V.EN?"en":"it")+V.G.map(function(g){return g.giorno+V.tappeOra(g).map(function(k){return k.x.id+k.a}).join()}).join("|")}
 function invito(){var x=luoghi(),f=x.filter(function(p){return V.foto(p)})[0];if(!x.length)return "";if(LB.chiave!==chiave()&&LB.stato!=="fa")LB={chiave:"",stato:"",n:0,tot:1,che:"",u:"",file:null,det:""};
   return '<section class="lb" id="lb">'+(f?'<span class="ia-cop">'+V.img(f,"",false)+"<em>"+e(V.titolo(V.O.nome))+"</em></span>":"")+'<div><h3>'+t("La guida della tua vacanza")+"</h3>"+corpo()+"</div></section>"}
 function corpo(){return LB.stato==="fa"?'<p role="status">'+e(LB.che)+'</p><progress max="'+LB.tot+'" value="'+LB.n+'" aria-label="'+t("Sto creando la guida")+'"></progress>':
@@ -139,9 +140,9 @@ function datiLibretto(){var G=V.G,num,lede="",Z=null;
   if(!V.EN)Z=SCH["_c"+V.S.c];if(Z)lede=Z.lede||"";
   return {en:V.EN,titolo:V.titolo(V.O.nome),zona:V.O.nome,base:V.O.base,lede:lede,date:nudo(V.data(G[0].giorno))+(G.length>1?" - "+nudo(V.data(G[G.length-1].giorno)):"")+" "+G[G.length-1].giorno.slice(0,4),giorni:giorni,temi:V.TM&&V.S.tm?V.S.vi.map(function(v){return t(V.TM.n[v][1])}).join(", "):"",
    piatti:V.piatti().slice(0,10).map(function(z){return {n:z.p.n,desc:V.EN?"":z.p.desc,vino:z.p.vino||"",u:V.pagDis(z.p)}}),url:sito+"viaggio/"+location.hash}}
-V.az.libretto=function(){if(LB.stato==="fa")return;if(LB.u)URL.revokeObjectURL(LB.u);LB={chiave:chiave(),stato:"fa",n:0,tot:luoghi().length+1,che:t("Raccolgo i dati del viaggio"),u:"",file:null,det:""};ridisegna();var mio=LB;
-  Promise.all([copione("jspdf.js"),copione("guida.js"),schede()]).then(function(){return GUIDA_PDF.crea(datiLibretto(),function(n,tot,che){mio.n=n;mio.tot=tot;mio.che=n<tot?t("Cerco la storia: {n}",{n:che}):t("Compongo le pagine");if(LB===mio)ridisegna()})}).then(function(d){
-    var b=d.output("blob"),nome="Ach-Guide-"+V.O.nome.replace(/[^A-Za-zÀ-ú0-9]+/g,"-")+".pdf";mio.file=new File([b],nome,{type:"application/pdf"});mio.u=URL.createObjectURL(mio.file);mio.stato="ok";mio.det=t("{p} pagine, {f} foto. Storia e curiosità per {v} voci.",{p:d.conta.pagine,f:d.conta.foto,v:d.conta.voci});V.ultimoLibretto=d;ridisegna();var a=document.querySelector("#lb .pieno");if(a)a.focus({preventScroll:true})}).catch(function(x){mio.stato="no";if(window.console)console.warn("libretto",x);ridisegna()})};
+V.az.libretto=function(ancora){if(LB.stato==="fa"&&ancora!==true)return;if(LB.u)URL.revokeObjectURL(LB.u);LB={chiave:chiave(),stato:"fa",n:0,tot:luoghi().length+1,che:t("Raccolgo i dati del viaggio"),u:"",file:null,det:""};ridisegna();var mio=LB;
+  Promise.all([copione("jspdf.js"),copione("guida.js"),schede()]).then(function(){return GUIDA_PDF.crea(datiLibretto(),function(n,tot,che){mio.n=n;mio.tot=tot;mio.che=n<tot?t("Cerco la storia: {n}",{n:che}):t("Compongo le pagine");if(LB===mio)ridisegna()})}).then(function(d){if(chiave()!==mio.chiave&&ancora!==true)return V.az.libretto(true);
+    var b=d.output("blob"),nome="Ach-Guide-"+V.O.nome.replace(/[^A-Za-zÀ-ú0-9]+/g,"-")+".pdf";mio.file=new File([b],nome,{type:"application/pdf"});mio.u=URL.createObjectURL(mio.file);mio.stato="ok";mio.det=t(d.conta.voci?"{p} pagine, {f} foto, storia e curiosità.":"{p} pagine, {f} foto. La storia di Wikipedia ora non arriva: riprova più tardi.",{p:d.conta.pagine,f:d.conta.foto});V.ultimoLibretto=d;ridisegna();var a=document.querySelector("#lb .pieno");if(a)a.focus({preventScroll:true})}).catch(function(x){mio.stato="no";if(window.console)console.warn("libretto",x);ridisegna()})};
 V.az.librettodai=function(){navigator.share({files:[LB.file],title:V.titolo(V.O.nome)}).catch(function(){})};
 V.invitoLibretto=invito;V.datiLibretto=function(){return schede().then(datiLibretto)};
 V.promptIA=function(g){return schede().then(function(){return prompt(g===true)})};
