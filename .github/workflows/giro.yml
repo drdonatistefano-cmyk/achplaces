@@ -1,14 +1,15 @@
-name: Catalogo del Ministero, comune per comune
-on: { push: { branches: [claude/places-ministero] } }
+name: Foto del quinto giro
+on: { push: { branches: [claude/places-quinto-foto] } }
 permissions: { contents: write }
 jobs:
   g:
     runs-on: ubuntu-latest
-    timeout-minutes: 345
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { c: [0, 1] } }
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p out; pip -q install requests; python acque/arco2.py
+      - run: mkdir -p out; pip -q install requests pillow; python acque/foto4.py ${{ matrix.c }}/2
       - if: always()
         run: |
-          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Ministero"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-ministero-dati
+          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "foto quinto ${{ matrix.c }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-quinto-foto-a${{ matrix.c }}
