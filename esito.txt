@@ -1,0 +1,352 @@
+ok   320 it: filtri, tutti i tipi
+ok   320 it: filtri, cat
+ok   320 it: filtri, price
+ok   320 it: filtri, ideal
+ok   320 it: filtri, time
+ok   320 it: la scelta si vede
+ok   320 it: zona, regioni
+ok   320 it: zona, province
+ok   320 it: assistente, regioni
+ok   320 it: assistente, province
+ok   320 it: assistente, tipi
+ok   320 it: assistente, preferenze
+ok   320 it: nessun errore
+ok   390 it: filtri, tutti i tipi
+ok   ogni tipo ha la sua icona, tutte diverse
+ok   390 it: filtri, cat
+ok   390 it: filtri, price
+ok   390 it: filtri, ideal
+ok   390 it: filtri, time
+ok   390 it: la scelta si vede
+ok   390 it: zona, regioni
+ok   390 it: zona, province
+ok   390 it: assistente, regioni
+ok   ogni provincia della guida ha la sua sagoma
+ok   390 it: assistente, province
+ok   390 it: assistente, tipi
+ok   390 it: assistente, preferenze
+ok   390 it: nessun errore
+ok   390 en: filtri, tutti i tipi
+ok   390 en: filtri, cat
+ok   390 en: filtri, price
+ok   390 en: filtri, ideal
+ok   390 en: filtri, time
+ok   390 en: la scelta si vede
+ok   390 en: zona, regioni
+ok   390 en: zona, province
+ok   390 en: assistente, regioni
+ok   390 en: assistente, province
+ok   390 en: assistente, tipi
+ok   390 en: assistente, preferenze
+ok   390 en: nessun errore
+ok   820 it: filtri, tutti i tipi
+ok   820 it: filtri, cat
+ok   820 it: filtri, price
+ok   820 it: filtri, ideal
+ok   820 it: filtri, time
+ok   820 it: la scelta si vede
+ok   820 it: zona, regioni
+ok   820 it: zona, province
+ok   820 it: assistente, regioni
+ok   820 it: assistente, province
+ok   820 it: assistente, tipi
+ok   820 it: assistente, preferenze
+ok   820 it: nessun errore
+ok   1440 en: filtri, tutti i tipi
+ok   1440 en: filtri, cat
+ok   1440 en: filtri, price
+ok   1440 en: filtri, ideal
+ok   1440 en: filtri, time
+ok   1440 en: la scelta si vede
+ok   1440 en: zona, regioni
+ok   1440 en: zona, province
+ok   1440 en: assistente, regioni
+ok   1440 en: assistente, province
+ok   1440 en: assistente, tipi
+ok   1440 en: assistente, preferenze
+ok   1440 en: nessun errore
+TUTTO OK
+ok   le schede scritte nella pagina sono uguali a quelle vere (se no: prima.py, poi costruisci.py)
+ok   le categorie scritte nella pagina sono uguali a quelle vere
+ok   ogni prima foto c'è, grande e piccola
+ok   320: prima dei dati si vedono già le schede con le foto, senza velo
+ok   320: il tocco fatto prima dei dati apre la scheda giusta
+ok   320: arrivati i dati niente si muove e le foto restano le stesse
+ok   320: poi arrivano anche le altre foto
+ok   320: #cercab si vede e si tocca bene
+ok   320: #filtrib si vede e si tocca bene
+ok   320: #zonab si vede e si tocca bene
+ok   320: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   320: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   320: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   320: #langbtn si vede e si tocca bene
+ok   320: tre guide sorelle e Sostenitori ci sono
+ok   320: la pagina non sborda e la testata lascia spazio alle schede
+ok   320: la testata è nella lingua giusta
+ok   320: una categoria: il numero in alto è quello dell'elenco
+ok   320: elenco: righe basse, foto piccole, informazioni in linea
+ok   320: la scelta dell'elenco si ricorda
+ok   320: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   320: si torna alle foto grandi
+ok   320: raggruppa per regioni
+ok   320: tasto Foto su ogni scheda, comodo da toccare
+ok   320: la ricerca trova
+ok   320: nessun errore
+ok   320 inglese: prima dei dati si vedono già le schede con le foto, senza velo
+ok   320 inglese: arrivati i dati niente si muove e le foto restano le stesse
+ok   320 inglese: poi arrivano anche le altre foto
+ok   320 inglese: #cercab si vede e si tocca bene
+ok   320 inglese: #filtrib si vede e si tocca bene
+ok   320 inglese: #zonab si vede e si tocca bene
+ok   320 inglese: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   320 inglese: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   320 inglese: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   320 inglese: #langbtn si vede e si tocca bene
+ok   320 inglese: tre guide sorelle e Sostenitori ci sono
+ok   320 inglese: la pagina non sborda e la testata lascia spazio alle schede
+ok   320 inglese: la testata è nella lingua giusta
+ok   320 inglese: una categoria: il numero in alto è quello dell'elenco
+ok   320 inglese: elenco: righe basse, foto piccole, informazioni in linea
+ok   320 inglese: la scelta dell'elenco si ricorda
+ok   320 inglese: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   320 inglese: si torna alle foto grandi
+ok   320 inglese: raggruppa per regioni
+ok   320 inglese: tasto Foto su ogni scheda, comodo da toccare
+ok   320 inglese: la ricerca trova
+ok   320 inglese: nessun errore
+ok   390: prima dei dati si vedono già le schede con le foto, senza velo
+ok   390: il tocco fatto prima dei dati apre la scheda giusta
+ok   390: arrivati i dati niente si muove e le foto restano le stesse
+ok   390: poi arrivano anche le altre foto
+ok   390: #cercab si vede e si tocca bene
+ok   390: #filtrib si vede e si tocca bene
+ok   390: #zonab si vede e si tocca bene
+ok   390: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   390: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   390: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   390: #langbtn si vede e si tocca bene
+ok   390: tre guide sorelle e Sostenitori ci sono
+ok   390: la pagina non sborda e la testata lascia spazio alle schede
+ok   390: la testata è nella lingua giusta
+ok   390: una categoria: il numero in alto è quello dell'elenco
+ok   390: elenco: righe basse, foto piccole, informazioni in linea
+ok   390: la scelta dell'elenco si ricorda
+ok   390: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   390: si torna alle foto grandi
+ok   390: raggruppa per regioni
+ok   390: tasto Foto su ogni scheda, comodo da toccare
+ok   390: la ricerca trova
+ok   390: nessun errore
+ok   390 inglese: prima dei dati si vedono già le schede con le foto, senza velo
+ok   390 inglese: arrivati i dati niente si muove e le foto restano le stesse
+ok   390 inglese: poi arrivano anche le altre foto
+ok   390 inglese: #cercab si vede e si tocca bene
+ok   390 inglese: #filtrib si vede e si tocca bene
+ok   390 inglese: #zonab si vede e si tocca bene
+ok   390 inglese: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   390 inglese: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   390 inglese: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   390 inglese: #langbtn si vede e si tocca bene
+ok   390 inglese: tre guide sorelle e Sostenitori ci sono
+ok   390 inglese: la pagina non sborda e la testata lascia spazio alle schede
+ok   390 inglese: la testata è nella lingua giusta
+ok   390 inglese: una categoria: il numero in alto è quello dell'elenco
+ok   390 inglese: elenco: righe basse, foto piccole, informazioni in linea
+ok   390 inglese: la scelta dell'elenco si ricorda
+ok   390 inglese: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   390 inglese: si torna alle foto grandi
+ok   390 inglese: raggruppa per regioni
+ok   390 inglese: tasto Foto su ogni scheda, comodo da toccare
+ok   390 inglese: la ricerca trova
+ok   390 inglese: nessun errore
+ok   820: prima dei dati si vedono già le schede con le foto, senza velo
+ok   820: il tocco fatto prima dei dati apre la scheda giusta
+ok   820: arrivati i dati niente si muove e le foto restano le stesse
+ok   820: poi arrivano anche le altre foto
+ok   820: #cercab si vede e si tocca bene
+ok   820: #filtrib si vede e si tocca bene
+ok   820: #zonab si vede e si tocca bene
+ok   820: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   820: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   820: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   820: #langbtn si vede e si tocca bene
+ok   820: tre guide sorelle e Sostenitori ci sono
+ok   820: la pagina non sborda e la testata lascia spazio alle schede
+ok   820: filtri e zona stanno in una riga sola
+ok   820: la testata è nella lingua giusta
+ok   820: una categoria: il numero in alto è quello dell'elenco
+ok   820: elenco: righe basse, foto piccole, informazioni in linea
+ok   820: la scelta dell'elenco si ricorda
+ok   820: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   820: si torna alle foto grandi
+ok   820: raggruppa per regioni
+ok   820: tasto Foto su ogni scheda, comodo da toccare
+ok   820: la ricerca trova
+ok   820: nessun errore
+ok   820 inglese: prima dei dati si vedono già le schede con le foto, senza velo
+ok   820 inglese: arrivati i dati niente si muove e le foto restano le stesse
+ok   820 inglese: poi arrivano anche le altre foto
+ok   820 inglese: #cercab si vede e si tocca bene
+ok   820 inglese: #filtrib si vede e si tocca bene
+ok   820 inglese: #zonab si vede e si tocca bene
+ok   820 inglese: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   820 inglese: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   820 inglese: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   820 inglese: #langbtn si vede e si tocca bene
+ok   820 inglese: tre guide sorelle e Sostenitori ci sono
+ok   820 inglese: la pagina non sborda e la testata lascia spazio alle schede
+ok   820 inglese: filtri e zona stanno in una riga sola
+ok   820 inglese: la testata è nella lingua giusta
+ok   820 inglese: una categoria: il numero in alto è quello dell'elenco
+ok   820 inglese: elenco: righe basse, foto piccole, informazioni in linea
+ok   820 inglese: la scelta dell'elenco si ricorda
+ok   820 inglese: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   820 inglese: si torna alle foto grandi
+ok   820 inglese: raggruppa per regioni
+ok   820 inglese: tasto Foto su ogni scheda, comodo da toccare
+ok   820 inglese: la ricerca trova
+ok   820 inglese: nessun errore
+ok   1280: prima dei dati si vedono già le schede con le foto, senza velo
+ok   1280: il tocco fatto prima dei dati apre la scheda giusta
+ok   1280: arrivati i dati niente si muove e le foto restano le stesse
+ok   1280: poi arrivano anche le altre foto
+ok   1280: #cercab si vede e si tocca bene
+ok   1280: #filtrib si vede e si tocca bene
+ok   1280: #zonab si vede e si tocca bene
+ok   1280: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   1280: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   1280: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   1280: #langbtn si vede e si tocca bene
+ok   1280: tre guide sorelle e Sostenitori ci sono
+ok   1280: la pagina non sborda e la testata lascia spazio alle schede
+ok   1280: filtri e zona stanno in una riga sola
+ok   1280: la testata è nella lingua giusta
+ok   1280: una categoria: il numero in alto è quello dell'elenco
+ok   1280: elenco: righe basse, foto piccole, informazioni in linea
+ok   1280: la scelta dell'elenco si ricorda
+ok   1280: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   1280: si torna alle foto grandi
+ok   1280: raggruppa per regioni
+ok   1280: tasto Foto su ogni scheda, comodo da toccare
+ok   1280: la ricerca trova
+ok   1280: nessun errore
+ok   1280 inglese: prima dei dati si vedono già le schede con le foto, senza velo
+ok   1280 inglese: arrivati i dati niente si muove e le foto restano le stesse
+ok   1280 inglese: poi arrivano anche le altre foto
+ok   1280 inglese: #cercab si vede e si tocca bene
+ok   1280 inglese: #filtrib si vede e si tocca bene
+ok   1280 inglese: #zonab si vede e si tocca bene
+ok   1280 inglese: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   1280 inglese: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   1280 inglese: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   1280 inglese: #langbtn si vede e si tocca bene
+ok   1280 inglese: tre guide sorelle e Sostenitori ci sono
+ok   1280 inglese: la pagina non sborda e la testata lascia spazio alle schede
+ok   1280 inglese: filtri e zona stanno in una riga sola
+ok   1280 inglese: la testata è nella lingua giusta
+ok   1280 inglese: una categoria: il numero in alto è quello dell'elenco
+ok   1280 inglese: elenco: righe basse, foto piccole, informazioni in linea
+ok   1280 inglese: la scelta dell'elenco si ricorda
+ok   1280 inglese: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   1280 inglese: si torna alle foto grandi
+ok   1280 inglese: raggruppa per regioni
+ok   1280 inglese: tasto Foto su ogni scheda, comodo da toccare
+ok   1280 inglese: la ricerca trova
+ok   1280 inglese: nessun errore
+ok   1470: prima dei dati si vedono già le schede con le foto, senza velo
+ok   1470: il tocco fatto prima dei dati apre la scheda giusta
+ok   1470: arrivati i dati niente si muove e le foto restano le stesse
+ok   1470: poi arrivano anche le altre foto
+ok   1470: #cercab si vede e si tocca bene
+ok   1470: #filtrib si vede e si tocca bene
+ok   1470: #zonab si vede e si tocca bene
+ok   1470: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   1470: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   1470: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   1470: #langbtn si vede e si tocca bene
+ok   1470: tre guide sorelle e Sostenitori ci sono
+ok   1470: la pagina non sborda e la testata lascia spazio alle schede
+ok   1470: filtri e zona stanno in una riga sola
+ok   1470: la testata è nella lingua giusta
+ok   1470: una categoria: il numero in alto è quello dell'elenco
+ok   1470: elenco: righe basse, foto piccole, informazioni in linea
+ok   1470: la scelta dell'elenco si ricorda
+ok   1470: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   1470: si torna alle foto grandi
+ok   1470: raggruppa per regioni
+ok   1470: tasto Foto su ogni scheda, comodo da toccare
+ok   1470: la ricerca trova
+ok   1470: nessun errore
+ok   1470 inglese: prima dei dati si vedono già le schede con le foto, senza velo
+ok   1470 inglese: arrivati i dati niente si muove e le foto restano le stesse
+ok   1470 inglese: poi arrivano anche le altre foto
+ok   1470 inglese: #cercab si vede e si tocca bene
+ok   1470 inglese: #filtrib si vede e si tocca bene
+ok   1470 inglese: #zonab si vede e si tocca bene
+ok   1470 inglese: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   1470 inglese: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   1470 inglese: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   1470 inglese: #langbtn si vede e si tocca bene
+ok   1470 inglese: tre guide sorelle e Sostenitori ci sono
+ok   1470 inglese: la pagina non sborda e la testata lascia spazio alle schede
+ok   1470 inglese: filtri e zona stanno in una riga sola
+ok   1470 inglese: la testata è nella lingua giusta
+ok   1470 inglese: una categoria: il numero in alto è quello dell'elenco
+ok   1470 inglese: elenco: righe basse, foto piccole, informazioni in linea
+ok   1470 inglese: la scelta dell'elenco si ricorda
+ok   1470 inglese: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   1470 inglese: si torna alle foto grandi
+ok   1470 inglese: raggruppa per regioni
+ok   1470 inglese: tasto Foto su ogni scheda, comodo da toccare
+ok   1470 inglese: la ricerca trova
+ok   1470 inglese: nessun errore
+ok   1920: prima dei dati si vedono già le schede con le foto, senza velo
+ok   1920: il tocco fatto prima dei dati apre la scheda giusta
+ok   1920: arrivati i dati niente si muove e le foto restano le stesse
+ok   1920: poi arrivano anche le altre foto
+ok   1920: #cercab si vede e si tocca bene
+ok   1920: #filtrib si vede e si tocca bene
+ok   1920: #zonab si vede e si tocca bene
+ok   1920: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   1920: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   1920: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   1920: #langbtn si vede e si tocca bene
+ok   1920: tre guide sorelle e Sostenitori ci sono
+ok   1920: la pagina non sborda e la testata lascia spazio alle schede
+ok   1920: filtri e zona stanno in una riga sola
+ok   1920: la testata è nella lingua giusta
+ok   1920: una categoria: il numero in alto è quello dell'elenco
+ok   1920: elenco: righe basse, foto piccole, informazioni in linea
+ok   1920: la scelta dell'elenco si ricorda
+ok   1920: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   1920: si torna alle foto grandi
+ok   1920: raggruppa per regioni
+ok   1920: tasto Foto su ogni scheda, comodo da toccare
+ok   1920: la ricerca trova
+ok   1920: nessun errore
+ok   1920 inglese: prima dei dati si vedono già le schede con le foto, senza velo
+ok   1920 inglese: arrivati i dati niente si muove e le foto restano le stesse
+ok   1920 inglese: poi arrivano anche le altre foto
+ok   1920 inglese: #cercab si vede e si tocca bene
+ok   1920 inglese: #filtrib si vede e si tocca bene
+ok   1920 inglese: #zonab si vede e si tocca bene
+ok   1920 inglese: nav.basso [data-v=mappa] si vede e si tocca bene
+ok   1920 inglese: nav.basso [data-v=viaggio] si vede e si tocca bene
+ok   1920 inglese: nav.basso [data-v=salvati] si vede e si tocca bene
+ok   1920 inglese: #langbtn si vede e si tocca bene
+ok   1920 inglese: tre guide sorelle e Sostenitori ci sono
+ok   1920 inglese: la pagina non sborda e la testata lascia spazio alle schede
+ok   1920 inglese: filtri e zona stanno in una riga sola
+ok   1920 inglese: la testata è nella lingua giusta
+ok   1920 inglese: una categoria: il numero in alto è quello dell'elenco
+ok   1920 inglese: elenco: righe basse, foto piccole, informazioni in linea
+ok   1920 inglese: la scelta dell'elenco si ricorda
+ok   1920 inglese: foto medie: quadrate, almeno tre per riga, dentro lo schermo, e la scelta resta
+ok   1920 inglese: si torna alle foto grandi
+ok   1920 inglese: raggruppa per regioni
+ok   1920 inglese: tasto Foto su ogni scheda, comodo da toccare
+ok   1920 inglese: la ricerca trova
+ok   1920 inglese: nessun errore
+ok   un link a un comune non fa vedere prima l'elenco
+ok   e apre il comune
+TUTTO OK
