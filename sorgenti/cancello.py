@@ -39,7 +39,7 @@ def una(f):
         os.killpg(p.pid, signal.SIGKILL)
         u, _ = p.communicate()
         ok, u = False, (u or "") + f"\noltre {TEMPO} secondi"
-    return f, ok, time.time() - t0, [x for x in (u or "").splitlines() if x.strip()][-6:]
+    return f, ok, time.time() - t0, [x for x in (u or "").splitlines() if x.strip().startswith(("MALE", "KO", "NO "))][:8] + [x for x in (u or "").splitlines() if x.strip()][-4:]
 
 
 def main():
