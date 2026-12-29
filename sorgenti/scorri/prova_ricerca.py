@@ -20,7 +20,7 @@ async def main():
             for q, vuole, entro in CASI if w == 390 else CASI[:1]:
                 await g.fill("#q", q); await g.wait_for_timeout(150); l = await g.evaluate("[...document.querySelectorAll('.risultato')].slice(0,5).map(x=>x.innerText)"); prova(f"{w}: «{q}» trova {vuole}", any(vuole.lower() in x.lower() for x in l[:entro]), l)
             await g.fill("#q", "lugo"); await g.wait_for_timeout(200); prova(f"{w}: il comune in cima", "Lugo" in await g.inner_text(".riscom >> nth=0")); prova(f"{w}: i risultati hanno la foto", await g.locator(".rif img").count() >= 4)
-            await g.screenshot(path=f"/tmp/ricerca-{w}.png")
+            await g.screenshot(path=f"/tmp/ricerca-{w}.png"); await g.fill("#q", "la rocca di Lugo"); await g.wait_for_timeout(200); prova(f"{w}: l'elenco e i conti usano la stessa ricerca", await g.evaluate("SCORRI.lista().length") == 1 and "1 risultato in" in await g.inner_text("#ris .testa")); await g.fill("#q", "lugo"); await g.wait_for_timeout(200)
             await g.click(".risultato >> nth=0"); await g.wait_for_selector("#scheda .stx h2"); await g.wait_for_timeout(500)
             x = await g.evaluate("""()=>{const S=document.querySelector('#scheda>div'),R=S.getBoundingClientRect();return {fuori:[...S.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>R.right+1||r.left<R.left-1)&&!e.closest('svg,.shero')}).length,
               piccoli:[...S.querySelectorAll('.sgb,.sx')].filter(e=>e.offsetWidth&&(e.offsetHeight<40||e.offsetWidth<40)).length,tit:S.querySelector('h2').textContent}}"""); prova(f"{w}: la scheda si apre, niente fuori dai bordi, tasti grandi", not x["fuori"] and not x["piccoli"] and x["tit"] == "Rocca di Lugo", x)

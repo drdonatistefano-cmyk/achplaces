@@ -51,7 +51,7 @@
   "Spento": "Off",
   "Tempo di visita": "Visit time",
   "Tocca il cuore su un luogo per ritrovarlo qui.": "Tap the heart on a place to find it here.",
-  "Tutta la guida": "Whole guide",
+  "Tutta la guida": "The whole guide",
   "Tutte le categorie": "All categories",
   "Vicino a me": "Near me",
   "Zone": "Areas",
@@ -194,7 +194,13 @@
   "In tutta Italia": "Anywhere in Italy",
   "Si riparte da capo": "Start again",
   "Cerco la posizione…": "Finding your position…",
-  "Posizione non disponibile: scrivi il nome del posto.": "Position not available: type the name of the place."
+  "Posizione non disponibile: scrivi il nome del posto.": "Position not available: type the name of the place.",
+  "Niente di salvato": "Nothing saved yet",
+  "Apri un luogo e tocca il cuore: lo ritrovi qui.": "Open a place and tap the heart: you will find it here.",
+  "Sfoglia la guida": "Browse the guide",
+  "Azzera tutto": "Clear all",
+  "cerca in tutta la guida": "search the whole guide",
+  "Mostra altri": "Show more"
  },
  "PAT": [
   [
@@ -312,6 +318,14 @@
   [
    "^Senza «(.+)»$",
    "Without “$1”"
+  ],
+  [
+   "^(\\d[\\d.]*) risultat[io] in Tutta la guida$",
+   "$1 results in the whole guide"
+  ],
+  [
+   "^(\\d[\\d.]*) risultat[io] in (.+)$",
+   "$1 results in $2"
   ]
  ]
 }

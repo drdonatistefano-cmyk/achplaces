@@ -2022,6 +2022,8 @@ function cercaLuoghi(q){var P=parole(q),W=P.filter(function(w){return !C_VUOTE.h
   var com=[],voglio=W.join(" "),testo=P.join(" ");G.COMUNI.forEach(function(c){if(!c.places.length)return;var n=parole(c.name).join(" ");if(n===testo||n===voglio)com.push([0,c]);else if(voglio.length>2&&n.indexOf(voglio)===0)com.push([1,c])});
   com.sort(function(a,b){return a[0]-b[0]||b[1].places.length-a[1].places.length});
   return {l:R.map(function(r){return r[2]}),c:com.slice(0,3).map(function(x){return x[1]}),tutte:top===W.length}}
+/* la stessa ricerca filtra anche elenco, mappa e conti: prima «la rocca di lugo» trovava la Rocca ma in alto diceva «0 luoghi» */
+var QS={};QOK=function(p){var k=S.q+"|"+stato.zona;if(QS.k!==k){QS={k:k,s:new Set(cercaLuoghi(S.q).l.map(function(x){return x.id}))}}return QS.s.has(p.id)};
 function vistaCerca(){
   var V=document.getElementById("vista"),n=40;
   V.innerHTML='<div class="pagina cercapag"><label class="cerca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></svg><input id="q" type="search" placeholder="Luogo, comune, castello, museo…" value="'+esc(S.q)+'" autocomplete="off"></label><div id="ris"></div></div>';
@@ -2029,7 +2031,7 @@ function vistaCerca(){
   function cerca(){var R=document.getElementById("ris");if(I.value.trim().length<2){S.q="";R.innerHTML='<p class="testa">In '+esc(V0.name)+": scrivi almeno due lettere.</p>";return}
     S.q=I.value.trim();var x=cercaLuoghi(S.q),r=x.l;
     R.innerHTML=x.c.map(function(c){return '<button class="riscom" data-c="'+esc(c.slug)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><b>'+esc(c.name)+"</b><span>"+c.places.length.toLocaleString("it-IT")+" "+(c.places.length===1?"luogo":"luoghi")+"</span></button>"}).join("")+
-      '<p class="testa">'+r.length.toLocaleString("it-IT")+" risultati in "+esc(V0.name)+(V0.all?"":' · <button id="ovunque">cerca in tutta la guida</button>')+"</p>"+
+      '<p class="testa">'+r.length.toLocaleString("it-IT")+(r.length===1?" risultato in ":" risultati in ")+esc(V0.name)+(V0.all?"":' · <button id="ovunque">cerca in tutta la guida</button>')+"</p>"+
       r.slice(0,n).map(function(p,i){var c=catDi(p),f=fotoSrc(p.id);return '<button class="risultato" data-i="'+i+'"><span class="rif" style="background:'+(fotoCol(p.id)||colCat(c.k))+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'">':ico(c.em))+'</span><span class="rit"><b>'+esc(p.name)+"</b><small>"+esc(p.com)+" · "+esc(c.tipo||"")+"</small></span></button>"}).join("")+(r.length>n?'<button class="altri" id="altriR">Mostra altri</button>':"");
     var o=document.getElementById("ovunque");if(o)o.onclick=function(){stato.zona="tutti";vista0();cerca()};
     var a=document.getElementById("altriR");if(a)a.onclick=function(){n+=60;cerca()};
