@@ -208,7 +208,7 @@ def main():
         comp = foto_compatte(dati, json.loads((RADICE / man["fotom"]).read_text(encoding="utf-8")))
         x = {}
         for k, v in dati["k"]["x"].items():
-            v = {a: b for a, b in v.items() if a != "tf"}
+            v = {a: b for a, b in v.items() if a != "tf" and not (a == "borgo" and not b)}   # 29/12/2026: «borgo: no» era scritto 22.000 volte
             if v:
                 x[k] = v
         dati["k"]["x"] = x

@@ -3,7 +3,7 @@ var FRASI={
 "Imposta il viaggio":"Set up your trip","Che viaggio ti va?":"What kind of trip?","Dove andiamo?":"Where to?","Quando, come":"When, how","Guida":"Guide","Viaggio":"Trip",
 "Comune":"Town","Dintorni":"Nearby","Zona":"Area","Regione":"Region","Un paese o una città, a piedi":"One town or city, on foot","Una città e 20 km intorno, in auto":"A town and 20 km around, by car","Tuscia, Chianti, Salento…, in auto":"Tuscia, Chianti, Salento…, by car","Una regione intera, in auto":"A whole region, by car",
 "Quanto è grande il viaggio":"How wide the trip is","Scegli dove":"Choose where","Tutta Italia":"All of Italy","tutta Italia":"all of Italy","{n} luoghi in guida":"{n} places in the guide","a piedi":"on foot","in auto":"by car",
-"1 giorno":"1 day","{n} giorni":"{n} days","Giorni":"Days","Quanti giorni":"How many days","Dal":"From","il {d}":"on {d}","dal {d}":"from {d}",
+"1 giorno":"1 day","{n} giorni":"{n} days","Giorni":"Days","Quanti giorni":"How many days","Un giorno in meno":"One day less","Un giorno in più":"One day more","Un momento, arrivano i luoghi…":"One moment, the places are on their way…","Dal":"From","il {d}":"on {d}","dal {d}":"from {d}",
 "Storia":"History","Arte":"Art","Sacro":"Sacred","Borghi":"Villages","Natura":"Nature","A tavola":"Food","Eventi":"Events","Famiglie di temi":"Theme groups",
 "1 posto":"1 place","{n} posti":"{n} places","1 luogo":"1 place","{n} luoghi":"{n} places","{n} locali":"{n} restaurants","{n} appuntamenti":"{n} events","a {c}.":"in {c}.",
 "poco":"some","medio":"more","molto":"most","Meno":"Less","Più":"More","Aggiungi":"Add",

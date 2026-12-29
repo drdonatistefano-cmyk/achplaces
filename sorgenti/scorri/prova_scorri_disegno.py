@@ -4,7 +4,7 @@ una foto sfocata», 08:18 «Pubblica»).
 
 Le foto della guida sono 168×168: a tutto schermo erano sfocate. Controlla, in un browser vero (telefono e PC):
 - l'elenco: ogni scheda ha il disegno (.dis) e nessuna foto allargata come sfondo; dove c'è la foto, sta nel tondo;
-- lo scorrimento (.carta): disegno nello sfondo, nessun url('../f/…') come sfondo, foto nel tondo;
+- la slide (.carta, 29/12/2026): foto vera in alto, foglio bianco sotto; il disegno solo dove manca la foto del luogo;
 - la scheda completa (.shero): disegno, nessuna foto come sfondo;
 - ogni tipo di disegno usato esiste (nessun DIS[...] vuoto) e i tipi di luogo principali hanno il disegno giusto.
 Uso: python3 sorgenti/scorri/prova_scorri_disegno.py   (legge i file dalla cartella di achplaces, nessun server)
@@ -106,34 +106,15 @@ async def misura(b, nome, w, h, esiti):
     if w < 700:
         await pg.click(".voce .cop >> nth=0")
         await pg.wait_for_timeout(1500)
-        r = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.carta')].slice(0,5);
-          return {n:c.length, dis:c.filter(x=>x.querySelector('.sfondo svg.dis, .sfondo canvas.schizzo')).length,
-                  foto:c.filter(x=>/url\\(/.test(x.querySelector('.sfondo').getAttribute('style')||'')).length,
-                  tondi:c.filter(x=>x.querySelector('.ftondo img')).length}}""")
-        ok(r["n"] > 0 and r["dis"] == r["n"], f"scorrimento: disegno in {r['dis']} schede su {r['n']}")
-        ok(r["foto"] == 0, f"scorrimento: nessuna foto come sfondo ({r['foto']})")
-        nf = await pg.evaluate("[...document.querySelectorAll('.carta')].slice(0,5).filter(c=>c.querySelector('.rotaia a.tasto[href*=\"tbm=isch\"]')).length")
-        ok(nf == r["n"], f"scorrimento: tasto Foto in tutte le schede ({nf} su {r['n']})")
-        r2 = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.carta')].slice(0,5);const b=c.map(x=>x.querySelector('.fblur')).filter(Boolean);
-          return {aloni:b.length, chiari:b.filter(x=>{const s=getComputedStyle(x),f=s.filter;const m=/brightness\\(([\\d.]+)\\)/.exec(f),z=/blur\\(([\\d.]+)px/.exec(f),k=/matrix\\(([\\d.]+)/.exec(s.transform);
-                    /* 9/12/2026 (velocità): l'alone si disegna in piccolo e si ingrandisce (scale 8, blur 3.75px): conta la sfocatura vista, blur × scala */
-                    return m&&+m[1]>=1.1&&z&&(+z[1])*(k?+k[1]:1)>=20}).length,
-                  scuro:c.filter(x=>{const g=x.querySelector('svg.dis g[stroke]');return g&&g.getAttribute('stroke')!=='#fff'}).length, n:c.length}}""")
-        ok(r2["aloni"] > 0 and r2["chiari"] == r2["aloni"], f"scorrimento: colori della foto chiari e sfocati ({r2['chiari']} su {r2['aloni']})")
-        nsvg = await pg.evaluate("document.querySelectorAll('.carta .sfondo svg.dis').length")
-        ok(r2["scuro"] == nsvg, f"scorrimento: disegno scuro ({r2['scuro']} su {nsvg})")
-        # v29 (Stefano 4/12 10:10 «carboncino»): schizzo ricavato dalla foto, disegnato davvero (pixel scuri) e visibile
-        await pg.wait_for_timeout(800)
-        r3 = await pg.evaluate("""()=>[...document.querySelectorAll('.carta canvas.schizzo')].slice(0,5).map(cv=>{
-            const d=cv.getContext('2d').getImageData(0,0,168,168).data;let sc=0;for(let i=0;i<d.length;i+=4)if(d[i]<150)sc++;
-            return {scuri:sc/(168*168),pronto:cv.classList.contains('pronto'),op:+getComputedStyle(cv).opacity}})""")
-        ok(r3, f"scorrimento: schizzi dalla foto presenti ({len(r3)})")
-        ok(all(x["pronto"] and x["op"] > .5 for x in r3), f"scorrimento: schizzi pronti e visibili {r3[:2]}")
-        ok(all(.02 < x["scuri"] < .45 for x in r3), f"scorrimento: schizzi con tratti, né vuoti né pieni {[round(x['scuri'],3) for x in r3]}")
-        tipi = await pg.evaluate("[SCORRI.usaSchizzo({tipo:'Laghi',k:'nat'},'x.webp'),SCORRI.usaSchizzo({tipo:'Castelli',k:'mon'},'x.webp'),SCORRI.usaSchizzo({tipo:'Castelli',k:'mon'},'')]")
-        ok(tipi == [False, True, False], f"scorrimento: paesaggi e luoghi senza foto tengono il disegno per tipo {tipi}")
+        # 29/12/2026 (Stefano 18:04 «più eleganza, più leggibilità, più sobrietà»): foto vera in alto, foglio bianco sotto, tutti i tasti
+        await pg.wait_for_timeout(2500)
+        r = await pg.evaluate("""()=>[...document.querySelectorAll('.carta')].slice(0,5).map(c=>{const g=s=>c.querySelector(s),q=s=>g(s)&&g(s).getBoundingClientRect(),C=c.getBoundingClientRect(),i=g('.sfondo img'),t=[...c.querySelectorAll('.tasto,.fondoS>*')].map(x=>x.getBoundingClientRect());
+          return {foto:!!i&&!/url\\(/.test(g('.sfondo').getAttribute('style')),sotto:q('.testo').top>=q('.sfondo').top+C.height*.25&&Math.abs(q('.testo').bottom-C.bottom)<2,bianco:getComputedStyle(g('.testo')).backgroundColor,nome:g('h2').textContent,tasti:c.querySelectorAll('.tasto').length,scheda:!!g('.info'),comune:!!g('.vaiComune'),gfoto:/tbm=isch/.test((g('a.tasto')||{}).href),dentro:t.every(x=>x.height>=44&&x.left>=C.left&&x.right<=C.right+1&&x.bottom<=C.bottom+1),nera:getComputedStyle(g('.descrS')).color}})""")
+        ok(len(r) == 5 and all(x["foto"] and x["sotto"] and x["bianco"] == "rgb(255, 255, 255)" and x["nera"] == "rgb(22, 33, 27)" for x in r), f"slide: foto vera in alto e testo scuro su bianco sotto ({r[:1]})")
+        ok(all(x["tasti"] == 5 and x["scheda"] and x["comune"] and x["gfoto"] and x["dentro"] for x in r), f"slide: tutti i tasti, comodi e dentro lo schermo ({r[:1]})")
+        d = await pg.evaluate("(()=>{const d=document.createElement('div');d.innerHTML=SCORRI.cartaDi(SCORRI.senzaFoto());return [!!d.querySelector('.sfondo svg.dis'),!!d.querySelector('.sfondo img')]})()")
+        ok(d == [True, False], f"slide: senza foto del luogo c'è il disegno ({d})")
         await pg.screenshot(path=f"/tmp/scorri-disegno-{nome}-carta.png")
-        esiti.append((True, f"{nome}: scorrimento, {r['tondi']} foto nel tondo su {r['n']}"))
         await pg.keyboard.press("Escape")
         await pg.goto(URL)
         await pg.wait_for_function("window.SCORRI&&window.SCORRI.V0&&window.SCORRI.V0()", timeout=40000)

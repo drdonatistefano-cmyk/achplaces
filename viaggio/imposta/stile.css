@@ -98,3 +98,20 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:var(--su);back
 @media(min-width:1100px){.tempo{flex-wrap:nowrap}}
 /* la barra di ricerca e dei giorni non copre il Nord sulla carta (Stefano 28/12 21:28: la vista secondo lo schermo). Prova: sorgenti/scorri/prova_larghezze.py */
 @media(min-width:960px) and (max-width:1099px){.ca,.concarta .ca{top:206px}}
+
+/* 29/12/2026 (Stefano 18:04: la cartina «non è molto elegante, vorrei qualcosa di un po' più elegante»): nomi scritti sulla cartina senza cornici, i Paesi
+   intorno appena accennati, e in alto una riga sola: dove, quanti giorni, da quando, vicino a me */
+:root{--mare:#edf2f3}
+.cart .int{fill:#f7f8f6;stroke:#e3e8e4;stroke-width:1px;pointer-events:none}.cart .riva{fill:none;stroke:#fff;stroke-width:7px;stroke-linejoin:round;pointer-events:none}
+.rg path{fill:#9cc7b0;stroke:#fff;stroke-width:.9;transition:fill .15s}
+.eti rect{fill:transparent;stroke:none}.eti text{paint-order:stroke;stroke:#ffffffd9;stroke-linejoin:round}.eti tspan{fill:#5a6b61}
+.eti:hover text{fill:var(--verde)}.eti.on rect{fill:var(--verde)}.eti.on text{stroke:none}
+.giorni{align-items:center;gap:0!important}.giorni b{min-width:66px;text-align:center;font-weight:600;font-size:15px;white-space:nowrap}.giorni button{width:44px;height:44px;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--verde)}.giorni button:hover{background:var(--soft)}.giorni button:disabled{color:#b5beb8;background:none}.giorni .ic{width:20px;height:20px}
+.tempo{flex-wrap:nowrap;justify-content:space-between;padding:4px 4px 0!important;gap:4px}.tempo>span{display:none}.quando{flex:0 1 auto!important;margin:0!important}.quando>span{color:var(--mute);font-weight:400}.quando input{width:auto;border:0;padding:0 4px;font-weight:600;font-size:15px;background:none}
+.concarta .ca{top:calc(150px + var(--su))}
+@media(min-width:960px){.ds{gap:0;flex-wrap:nowrap;background:#fff;border-radius:18px;box-shadow:0 4px 22px rgba(22,33,27,.1);padding:4px}.ds .cerca{flex:1 1 auto!important;min-width:0}.ds .cerca input,.vic,.dl{box-shadow:none!important;background:none}.ds .cerca input{height:52px;text-overflow:ellipsis}.cerca>.ic{top:15px}.sugg{top:64px;min-width:340px}
+ .dl,.vic{position:relative;flex:none;border-radius:0;padding:0 6px}.dl{order:1}.vic{order:2;min-height:52px;padding:0 16px 0 14px;border-radius:14px}.vic:hover{background:var(--soft)}
+ .dl::before,.vic::before,.quando::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:var(--line)}.quando{position:relative;padding:0 8px 0 14px}.quando::before{top:8px;bottom:8px}.tempo{padding:4px 0!important;gap:6px}
+ .ca,.concarta .ca{inset:92px 14px 16px!important}}
+@media(min-width:960px) and (max-width:1240px){.vic{font-size:0;gap:0;padding:0 12px}.ds .cerca input{font-size:15px;padding:0 4px 0 38px}.cerca>.ic{left:10px}.giorni button{width:38px}.giorni b{min-width:58px;font-size:14.5px}.dl{padding:0 2px}.quando{padding:0 4px 0 8px}.quando input{font-size:14.5px;padding:0;width:116px}.quando>span{display:none!important}}
+@media(max-width:560px){.quando input{flex:0 1 auto}.giorni{flex:none}}
