@@ -4,6 +4,9 @@ quello nuovo e non mescola mai pezzi vecchi e nuovi (25/12/2026). Da lanciare do
 Vale anche per viaggio/imposta/ (26/12/2026). uso: python3 sorgenti/viaggio/versioni.py"""
 import hashlib, os, re
 V = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "viaggio")
+# il libretto (29/12/2026) si carica solo al tocco: la sua impronta sta dentro ia.js, e va messa prima di quella di ia.js
+q = os.path.join(V, "ia.js"); s = open(q, encoding="utf-8").read(); imp = hashlib.md5(b"".join(open(os.path.join(V, "libretto", f), "rb").read() for f in ("guida.js", "jspdf.js", "g.ttf", "o.ttf", "b.ttf"))).hexdigest()[:8]
+s, n = re.subn(r'var IMP="\w*"', f'var IMP="{imp}"', s); assert n == 1; open(q, "w", encoding="utf-8").write(s)
 for cartella, file in (("", ("stile.css", "inglese.js", "motore.js", "base.js", "foto.js", "elenco.js", "vista.js", "ia.js")), ("imposta", ("stile.css", "frasi.js", "cuore.js", "imposta.js"))):
     p = os.path.join(V, cartella, "index.html"); s = open(p, encoding="utf-8").read()
     for f in file:
