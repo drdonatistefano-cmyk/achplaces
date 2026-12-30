@@ -299,8 +299,9 @@ def gc_partner(u, p, nome):
 
 
 def ricco(p):
-    """Ha una pagina propria solo il luogo con abbastanza contenuto da reggerla da solo."""
-    return p.get("ps") not in ("", None) or p.get("pagamento") or p.get("unesco")
+    """Ha una pagina propria solo il luogo con abbastanza contenuto da reggerla da solo. Una pagina già online resta viva finché il luogo c'è (30/12/2026:
+    2.050 pagine, dal Castello di Itri in giù, avevano perso il punteggio: restavano online ferme e fuori dalla mappa del sito, in inglese no)."""
+    return p.get("ps") not in ("", None) or p.get("pagamento") or p.get("unesco") or os.path.exists(os.path.join(OUT, "luogo", p["id"], "index.html"))
 
 
 def etichette(p):
@@ -330,7 +331,7 @@ def fatti(p, breve):
 def blocco_breve(p, c):
     """Scheda corta nella pagina del comune: il testo lungo sta solo nella pagina del luogo."""
     nome = (f'<a href="/luogo/{e(p["id"])}/">{e(p["name"])}</a>') if (ap["luoghi"] and ricco(p)) else e(p["name"])
-    t = [f'<h3 id="{e(slug(p["id"], 80))}">{nome}</h3>', etichette(p)]
+    t = [f'<h3 id="{e(slug(p["id"], 80))}" aria-level="2">{nome}</h3>', etichette(p)]
     if p.get("desc"): t.append(f"<p>{e(p['desc'])}</p>")
     if p.get("statusNote"): t.append(f'<p class="avviso">{e(p["statusNote"])}</p>')
     elif p.get("stato") == "closed": t.append('<p class="avviso">Luogo attualmente chiuso: verifica prima di partire.</p>')

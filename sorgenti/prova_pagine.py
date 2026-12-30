@@ -64,6 +64,10 @@ def main():
         else: print(f"1. giro senza cambiamenti: 0 file riscritti su {len(prima)} — ok")
 
         luoghi = sorted(k for k in dopo if k.startswith("luogo" + os.sep))
+        # 30/12/2026: 2.050 pagine italiane erano online ma ferme e fuori dalla mappa del sito
+        mappa = "".join(dopo[x] for x in dopo if re.fullmatch(r"sitemap-\d+\.xml", x)); fuori = [x for x in luoghi if "/" + os.path.dirname(x).replace(os.sep, "/") + "/<" not in mappa]
+        if len(fuori) > len(luoghi) // 200: errori.append(f"3. {len(fuori)} pagine di luoghi fuori dalla mappa del sito (es. {fuori[:3]})")
+        else: print(f"3. {len(luoghi)} pagine di luoghi, tutte nella mappa del sito — ok")
         k = luoghi[0]
         f = os.path.join(rad, k)
         t = open(f, encoding="utf-8").read()

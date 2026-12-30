@@ -43,7 +43,7 @@ STILE = """<style>
 .w th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}.tab{overflow-x:auto}
 .qcp.ok{color:#1d7a4a;font-weight:700}.qcp.mid{color:#a66a00;font-weight:700}.qcp.low{color:#b3261e;font-weight:700}
 .fbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.fbar input,.fbar select{height:42px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;padding:0 12px}
-.fbar input{flex:1 1 220px}.fbar select{max-width:100%;min-width:0}.conta{color:var(--soft);font-size:14px;margin:4px 0 10px}
+.fbar input{flex:1 1 220px}.fbar select{max-width:100%;min-width:0}@media(min-width:760px){.fbar{flex-wrap:nowrap}.fbar input{min-width:0}}.conta{color:var(--soft);font-size:14px;margin:4px 0 10px}
 details.fsec{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
 details.fsec>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}details.fsec>summary small{color:var(--soft);font-weight:500;margin-left:6px}
 /* 30/12/2026: «luoghi» scritto una volta qui e non 3.000 volte nella pagina (e «1 luogo», non «1 luoghi») */

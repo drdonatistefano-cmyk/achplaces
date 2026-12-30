@@ -40,7 +40,7 @@ async def main():
                 for k in range(1, 7): await T("touchMove", [(cx - k * 14, cy + k * 5)]); await g.wait_for_timeout(20)
                 await T("touchEnd", [])
             else:
-                await g.mouse.move(cx, cy); await g.mouse.wheel(0, -300); await g.wait_for_timeout(350); v2 = await g.evaluate(VISTA); prova(n + "la rotella avvicina", v2[2] < v1[2] * .9, str((v1, v2)))
+                v1 = await g.evaluate(VISTA); await g.mouse.move(cx, cy); await g.mouse.wheel(0, -300); await g.wait_for_timeout(350); v2 = await g.evaluate(VISTA); prova(n + "la rotella avvicina", v2[2] < v1[2] * .9, str((v1, v2)))
                 fermo = lambda v: ((v[0] + (cx - r[0]) * v[2] / r[2]), (v[1] + (cy - r[1]) * v[3] / r[3])); a, z = fermo(v1), fermo(v2); prova(n + "e il punto sotto il cursore resta fermo", abs(a[0] - z[0]) < 1 and abs(a[1] - z[1]) < 1, str((a, z)))
                 await g.mouse.move(cx, cy); await g.mouse.down(); await g.mouse.move(cx - 60, cy + 20, steps=6); await g.mouse.move(cx - 84, cy + 30, steps=3); await g.mouse.up()
             await g.wait_for_timeout(400); v3 = await g.evaluate(VISTA); prova(n + "trascinando si sposta, senza cambiare misura", v3[0] > v2[0] and abs(v3[2] - v2[2]) < .01, str((v2, v3))); prova(n + "trascinare non sceglie un posto", await g.evaluate("N.S.area===null"))

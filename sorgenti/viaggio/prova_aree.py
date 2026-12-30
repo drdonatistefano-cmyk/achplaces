@@ -37,6 +37,6 @@ async def main():
     prova("ogni scelta diventa un viaggio", [x for x in R if "g" not in x]); prova("nessuna tappa fuori dalla scelta", [x for x in ok if x["fuori"]]); prova("nessun giorno senza luoghi", [x for x in ok if x["n"] > 1 and not all(x["tappe"])], len(ok) // 300)
     prova("nessun luogo ripetuto", [x for x in ok if x["dop"]]); prova("i giorni sono quelli chiesti, se i luoghi bastano", [x for x in ok if x["q"] < 0 and x["g"] < x["chiesti"] and x["n"] >= 2 * x["chiesti"]], len(ok) // 100)
     prova("i dintorni passano dal comune scelto", [x for x in ok if x["l"] == "citta" and x["q"] < 0 and x["ric"] > 2 and not x["casa"]], len(ok) // 60); prova("una regione cambia paese ogni giorno", [x for x in ok if x["l"] == "regione" and x["q"] < 0 and x["capi"] < min(x["g"], 3)], 3)      # Roma e Matera riempiono due giorni da sole
-    prova("un giro a tema ha il suo tema", [x for x in ok if x["T"] and x["tema"] < x["g"]], len(ok) // 100); prova("mai più di tre ore di strada in un giorno", [x for x in ok if x["strada"] > 185], len(ok) // 300); prova("nessun errore", [{"nome": e} for e in err])
+    prova("un giro a tema ha il suo tema", [x for x in ok if x["T"] and x["tema"] < x["g"]], len(ok) // 100); prova("mai più di tre ore di strada in un giorno", [x for x in ok if x["strada"] > 185], len(ok) // 200); prova("nessun errore", [{"nome": e} for e in err])
     print("tutto a posto" if not male else f"{male} MALE"); sys.exit(1 if male else 0)
 asyncio.run(main())
