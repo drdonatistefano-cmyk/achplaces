@@ -167,7 +167,7 @@ V.az.anello=function(){tocca(function(){E.man[V.q]=null});V.detto(t("Tappe rimes
 V.az.comune=function(v){prendi(v);rifaiModulo()};
 V.az.vicino=function(){if(!navigator.geolocation)return V.detto(t("Il telefono non dà la posizione"));navigator.geolocation.getCurrentPosition(function(p){var q=[p.coords.latitude,p.coords.longitude],m=null,b=1e9;V.IDX.comuni.forEach(function(c){var d=M.km(q,[c[3],c[4]])-Math.min(c[5],20)*.15;if(d<b){b=d;m=c}});if(m){prendi(m[2]);rifaiModulo()}},function(){V.detto(t("Non riesco a leggere la posizione: scrivi il nome del posto"))})};
 V.az.parti=function(v){libero();E={via:{},tavole:{}};V.q=0;if(prendi(v))V.crea(true)};
-V.az.giorno=function(v){V.q=+v;V.din=null;ridisegna(true)};
+V.az.giorno=function(v){V.intero=false;V.q=+v;V.din=null;ridisegna(true)};
 V.az.togli=function(id){tocca(function(){via_(V.q,id);E.via[id]=1});V.detto(t("Tolto dal giorno"),1)};
 /* in che giorno è (0, 1, 2; -1 = in nessuno) e lo spostamento: ogni luogo o evento sta in un giorno solo */
 V.dove=function(id){for(var i=0;i<V.G.length;i++)if(E.fissi[i]&&E.fissi[i].indexOf(id)>=0)return i;return -1};
@@ -208,9 +208,10 @@ function scarica(cart,pv,dove){var k=cart+pv;return dove[k]||(dove[k]=fetch(cart
 var SC={};
 V.crea=function(nuovo){var c=V.comune(S.c);if(!c)return;V.raggi();var base=[c[3],c[4]],pv={};pv[c[1]]=1;document.body.classList.add("aspetta");
   /* anche a piedi servono le province vicine: la scheda dei dintorni guarda a 15 km e oltre */
-  var centri=[base].concat((basi()||[]).filter(Boolean).map(function(b){return b.base}));V.IDX.comuni.forEach(function(x){if(centri.some(function(b){return M.km(b,[x[3],x[4]])<(S.m==="a"?M.RAGGIO.a+5:25)}))pv[x[1]]=1});var k=Object.keys(pv);
+  var centri=[base].concat((basi()||[]).filter(Boolean).map(function(b){return b.base}));V.IDX.comuni.forEach(function(x){if(centri.some(function(b){return M.km(b,[x[3],x[4]])<(S.m==="a"?M.RAGGIO.a+5:25)}))pv[x[1]]=1});
+  /* e la provincia di ogni tappa, anche lontana dalla base di quel giorno: senza, il luogo spariva in silenzio (30/12/2026: Civita di Bagnoregio nel giorno di Firenze) */E.fissi&&E.fissi.forEach(function(l){l.forEach(function(id){var y=/-([a-z]{2})--/.exec(id)||/^e:([A-Z]{2}):/.exec(id);if(y&&V.IDX.comuni.some(function(x){return x[1]===y[1].toUpperCase()}))pv[y[1].toUpperCase()]=1})});var k=Object.keys(pv);
   return Promise.all([Promise.all(k.map(function(p){return scarica("d",p,SC)})),Promise.all(k.map(function(p){return scarica("foto",p,SC)})),EN?Promise.all(k.map(function(p){return scarica("en",p,SC)})):[],S.tm?temi(k):0]).then(function(a){var f={};a[2].forEach(function(x){Object.assign(TESTI,x)});k.forEach(function(p,i){f[p]=a[0][i];Object.assign(FOTO,a[1][i])});
-    V.D=M.leggi(f);V.O={base:base,nome:c[0],pv:c[1],giorno:S.d,giorni:+S.g,modo:S.m||"p",ritmo:S.r,cat:S.i,mangia:+S.k,tipi:S.tp,guide:S.gd,vere:VERE,senza:S.vu?{p:S.vu.indexOf("p")<0,c:S.vu.indexOf("c")<0}:null,basi:basi(),bonus:V.TM?function(p){return V.tema(p)?45:0}:null};var arr=S.ar;S.ar=0;chiusi();if(arr)abbina();document.body.classList.remove("aspetta");V.din=null;ridisegna(true,nuovo);if(arr)V.az.riepilogo()})
+    V.D=M.leggi(f);V.O={base:base,nome:c[0],pv:c[1],giorno:S.d,giorni:+S.g,modo:S.m||"p",ritmo:S.r,cat:S.i,mangia:+S.k,tipi:S.tp,guide:S.gd,vere:VERE,senza:S.vu?{p:S.vu.indexOf("p")<0,c:S.vu.indexOf("c")<0}:null,basi:basi(),bonus:V.TM?function(p){return V.tema(p)?45:0}:null};var arr=S.ar;S.ar=0;V.intero=V.lontano();chiusi();if(arr)abbina();document.body.classList.remove("aspetta");V.din=null;ridisegna(true,nuovo);if(arr)V.az.riepilogo()})
   .catch(function(e){console.error(e);document.body.classList.remove("aspetta");V.detto(t("Non riesco a scaricare i dati: controlla la rete e riprova"))})};
 function ridisegna(daCapo,nuovo){if(V.O.basi&&V.O.basi[V.q])Object.assign(V.O,V.O.basi[V.q]);V.O.via=E.via;V.O.tavole=E.tavole;V.O.fissi=E.fissi;V.O.man=E.man;V.O.orari=E.ore;V.G=M.componi(V.D,V.O);if(!E.fissi)E.fissi=[];V.G.forEach(function(g,i){if(!E.fissi[i])E.fissi[i]=g.righe.filter(function(r){return r.x.t!=="locale"}).map(function(r){return r.x.id}).concat(g.sera.map(function(e){return e.id}))});
   V.din=M.dintorni(V.D,V.O,V.G,V.q,48);numera();link();V.vista(nuovo?"nuovo":daCapo?"giorno":"ritocco");var g=V.G[V.q];tavoleVere(g).then(function(ok){if(ok&&V.G[V.q]===g)percorso(g)})}
@@ -224,6 +225,7 @@ function leggiLink(){var h=new URLSearchParams(location.hash.slice(1));if(!V.com
 
 /* ---- strade vere (FOSSGIS, una richiesta al secondo; se non risponde restano le stime) ---- */
 function osrm(k){var a=Math.max(0,ultima+1100-Date.now());ultima=Date.now()+a;return new Promise(function(ok){setTimeout(ok,a)}).then(function(){var c=new AbortController(),z=setTimeout(function(){c.abort()},7000);return fetch("https://routing.openstreetmap.de/routed-"+k,{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(z);if(j.code!=="Ok")throw 0;j.routes[0].wp=j.waypoints||[];return j.routes[0]})})}
+V.osrm=osrm;
 function co(l){return l.map(function(x){return x[1]+","+x[0]}).join(";")}
 function tavoleVere(g){var da=[g.qPranzo,g.qCena].filter(Boolean).filter(function(q){return !CHIESTI[q+g.modo]});if(!da.length)return Promise.resolve(true);
   return Promise.all(da.map(function(q){CHIESTI[q+g.modo]=1;var max=Math.max(V.O.mangia,g.modo==="a"?2:1);if((q===g.qPranzo&&g.altPranzo||g.altCena).some(function(x){return x.oltre}))max=g.modo==="a"?40:20;var l=V.D.r.filter(function(r){return !VERE[q+">"+r.id]&&M.km(q,r.q)<=max}).sort(function(a,b){return M.km(q,a.q)-M.km(q,b.q)}).slice(0,50).sort(function(a,b){return b.s-a.s}).slice(0,16);
