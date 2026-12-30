@@ -1,0 +1,24 @@
+name: Ottavo giro (etruschi, nuraghi, musei)
+on: { push: { branches: [claude/places-ottavo], paths: ['acque/**', '.github/**'] } }
+permissions: { contents: write }
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        c:
+          - { n: foto, r: "python acque/foto5.py 0/1" }
+          - { n: alto, r: "python acque/actions_aeree.py acque/coda-aeree.json out --parte 0/1" }
+          - { n: siti, r: "python acque/siti4.py" }
+          - { n: osm, r: "curl -sSfL -o f.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf && python acque/osm8.py" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail; mkdir -p out; pip -q install requests pillow trafilatura osmium
+          ( ${{ matrix.c.r }} ) 2>&1 | tee out/log.txt
+      - if: always()
+        run: |
+          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "Ottavo giro: ${{ matrix.c.n }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/places-ottavo-${{ matrix.c.n }}

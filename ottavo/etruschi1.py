@@ -1,0 +1,63 @@
+import json
+L=json.load(open('/home/claude/lavoro/ottavo/etr.json')); G=json.load(open('/home/claude/lavoro/ottavo/cand1.json'))
+V='https://www.visitlazio.com/'; IT='https://www.italia.it/it/lazio/roma/'
+S=[
+("Necropoli di Caiolo","Barbarano Romano","056004","VT","mid","",[42.26307,12.08219],'o',"VisitLazio, Scoperta tomba etrusca a Barbarano Romano",V+"scoperta-tomba-etrusca-a-barbarano-romano/","Q130217792",
+ "Fa parte dell'area etrusca di San Giuliano. Qui si trovano la grande Tomba della Regina, del V secolo a.C., la Tomba del Cervo e la Tomba dei Letti, con quattro letti funebri: due per adulti e due per bambini. Gli scavi della Baylor University con la Soprintendenza hanno aperto una tomba mai violata della fine del VII secolo a.C., con vasi dipinti e bronzi ancora al loro posto.",
+ "Qui si è trovata intatta una tomba etrusca di 2.600 anni fa","Area archeologica di San Giuliano, Barbarano Romano","",
+ "Part of the Etruscan area of San Giuliano. Here are the large Tomb of the Queen, from the 5th century BC, the Tomb of the Deer and the Tomb of the Beds, with four funeral couches: two for adults and two for children. Digs by Baylor University and the heritage office opened an unlooted tomb from the late 7th century BC, its painted vases and bronzes still in place.",
+ "An Etruscan tomb 2,600 years old was found intact here",""),
+("Area archeologica di Narce e Pizzo Piede","Mazzano Romano","058058","RM","mid","",[42.21249,12.41743],'m',"VisitLazio, Riserva Naturale Valle del Treja",V+"riserva-naturale-valle-del-treja/","Q3336046",
+ "Un'antica città falisca ed etrusca su tre colline sopra il Treja: Narce, Monte Li Santi e Pizzo Piede. I primi abitanti arrivarono lungo il fiume intorno al 1400 a.C. A Pizzo Piede si vedono le mura di un tempio e una tomba a camera, forse di una famiglia: sulla parete di fondo c'è ancora il piccolo letto funebre di un bambino. Era legata alla vicina Veio.",
+ "Tre colline abitate dall'età del Bronzo agli Etruschi","Riserva Naturale Valle del Treja, fra Mazzano Romano e Calcata","",
+ "An ancient Faliscan and Etruscan town on three hills above the Treja: Narce, Monte Li Santi and Pizzo Piede. The first people settled by the river around 1400 BC. At Pizzo Piede you can see the walls of a temple and a chamber tomb, perhaps a family's: a child's small funeral bed still stands against the far wall. The town had ties with nearby Veii.",
+ "Three hills lived on from the Bronze Age to the Etruscans",""),
+("Tomba delle Anatre","Roma","058091","RM","short","",[42.02549,12.38288],'w',"Italia.it, Tomba delle Anatre",IT+"tomba-delle-anatre","",
+ "Una piccola camera nel tufo appena fuori dall'antica Veio, fra le più antiche tombe dipinte degli Etruschi, del 675-650 a.C. circa. Sulla parete di fondo cinque anatre camminano in fila verso il posto del defunto. I colori, rosso, giallo, nero e bianco, sono stesi direttamente sulla roccia. Gli uccelli d'acqua accompagnavano l'anima nell'aldilà.",
+ "Cinque anatre dipinte sulla roccia nel VII secolo a.C.","Necropoli di Riserva del Bagno, Via Formellese 121, Roma","",
+ "A small chamber in the tufa just outside ancient Veii, among the oldest painted Etruscan tombs, from about 675-650 BC. On the back wall five ducks walk in line towards the place of the dead. The colours, red, yellow, black and white, were laid straight onto the rock. Water birds escorted the soul to the afterlife.",
+ "Five ducks painted on the rock in the 7th century BC",""),
+("Tomba Campana","Roma","058091","RM","short","w",[42.03308,12.40595],'w',"Italia.it, Tomba Etrusca Campana, Parco di Veio",IT+"tomba-etrusca--campana--parco-di-veio-","",
+ "Scoperta nel 1842-43 dal marchese Campana, che la trovò già svuotata e per darle più prestigio vi mise dentro oggetti arrivati da Orte. Un corridoio scavato nel tufo porta a due camere con banchine. Era dipinta: nella prima c'erano due giovani cavalieri fra animali e motivi vegetali, nella seconda sei grandi scudi. È fra le prime tombe dipinte con figure nel territorio di Veio.",
+ "Una tomba etrusca vera con un falso dell'Ottocento dentro","Necropoli di Monte Michele, Parco di Veio, Roma","Italia.it avverte che le pitture sono quasi del tutto scomparse: della decorazione restano solo tracce.",
+ "Discovered in 1842-43 by Marquis Campana, who found it already emptied and, to make it look grander, placed inside objects brought from Orte. A passage cut into the tufa leads to two chambers with benches. It was painted: the first room had two young horsemen among animals and plant motifs, the second six large shields. It is among the first tombs in the Veii area painted with figures.",
+ "A real Etruscan tomb with a 19th-century hoax inside","Italia.it warns that the paintings have almost entirely vanished: only traces of the decoration remain."),
+("Necropoli dei Quattro Fontanili","Roma","058091","RM","short","",[42.03172,12.40427],'w',"Italia.it, Necropoli Quattro Fontanili",IT+"necropoli-quattro-fontanili","",
+ "Fuori da una porta dell'antica Veio, su uno sperone di tufo, si scavarono fra il 1963 e il 1976 circa 2.000 tombe. Le più antiche, del IX secolo a.C., contenevano urne a due coni chiuse da una ciotola o, per i guerrieri, da un elmo di terracotta. Le sepolture vecchie stanno in cima, le recenti sui pendii: così si è potuta datare la cultura villanoviana, all'origine degli Etruschi.",
+ "Il colle che ha insegnato a datare i primi Etruschi","Parco di Veio, fuori dalla Porta Capena di Veio, Roma","",
+ "Outside a gate of ancient Veii, on a tufa spur, some 2,000 tombs were excavated between 1963 and 1976. The oldest, from the 9th century BC, held two-coned urns closed with a bowl or, for warriors, with a terracotta helmet. The earlier burials are at the top, the later ones on the slopes: this made it possible to date the Villanovan culture, from which the Etruscans arose.",
+ "The hill that taught archaeologists to date the first Etruscans",""),
+("Parco archeologico di Crustumerium","Roma","058091","RM","mid","",[42.01583,12.54977],'w',"Soprintendenza Speciale di Roma, Parco archeologico di Crustumerium","https://soprintendenzaspecialeroma.it/luoghi/parco-archeologico-di-crustumerium/","Q1142110",
+ "Colline ancora intatte alle porte di Roma, dove fra X e IX secolo a.C. nacque una città latina affacciata sul Tevere. Fu al suo massimo nel VII e VI secolo a.C., poi cedette all'espansione di Roma. La leggenda la lega al ratto delle Sabine. È l'unico centro dell'antica civiltà laziale rimasto fuori dalla città moderna: si cammina soprattutto nel paesaggio, con pochi scavi.",
+ "La città del ratto delle Sabine, mai coperta dal cemento","Via Salaria, vicino al casello Roma Nord, Roma","",
+ "Hills still untouched at the gates of Rome, where a Latin town overlooking the Tiber was born between the 10th and 9th centuries BC. It peaked in the 7th and 6th centuries BC, then gave way to Rome's expansion. Legend ties it to the abduction of the Sabine women. It is the only centre of ancient Latial culture left outside the modern city: you walk mostly through landscape, with few digs.",
+ "The town of the Sabine women, never built over",""),
+("Area archeologica di Civitalba","Arcevia","042003","AN","short","",[43.47313,12.89549],'o',"Let's Marche, Complesso di terrecotte architettoniche di Civitalba","https://letsmarche.it/-/complesso-di-terrecotte-architettoniche-dell-area-archeologica-di-civitalba-2","Q124289979",
+ "Nella valle fra il Misa e l'Esino, verso Sassoferrato, c'era un santuario d'altura con un tempio di tipo etrusco italico. Restano visitabili alcuni resti. Le terrecotte che lo decoravano, della prima metà del II secolo a.C., mostrano i Galli che saccheggiano un santuario e Dioniso che scopre Arianna addormentata: oggi sono al Museo archeologico nazionale delle Marche, ad Ancona.",
+ "Il tempio che raccontava la fuga dei Galli","Località Civitalba, Arcevia","",
+ "In the valley between the Misa and the Esino, towards Sassoferrato, stood a hilltop sanctuary with an Etruscan-Italic temple. Some remains can be visited. The terracottas that decorated it, from the first half of the 2nd century BC, show Gauls looting a sanctuary and Dionysus finding the sleeping Ariadne: they are now in the National Archaeological Museum of the Marche in Ancona.",
+ "The temple that told of the Gauls and their looting",""),
+("Tumulo di Corvaro","Borgorose","057007","RI","short","",[42.19276,13.26121],'o',"VisitLazio, Museo archeologico del Cicolano",V+"museo-archeologico-del-cicolano/","Q127667481",
+ "Un grande tumulo di 50 metri di diametro, alzato dagli Equicoli sulla tomba di una giovane donna di circa 22 anni, sepolta nel VII secolo a.C. con collane di elettro e una stola di cuoio a placche di bronzo. Nel secolo seguente uomini e donne vollero essere sepolti intorno a lei, a raggiera. I corredi sono nel Museo archeologico del Cicolano.",
+ "Una collina costruita per una donna di ventidue anni","Corvaro, Borgorose","",
+ "A great mound 50 metres across, raised by the Aequicoli over the grave of a young woman of about 22, buried in the 7th century BC with electrum necklaces and a leather stole with bronze plates. In the following century men and women asked to be buried around her, in a radial pattern. The grave goods are in the Cicolano archaeological museum.",
+ "A hill built for a woman of twenty-two",""),
+("Fortezza etrusca di Poggio Civitella","Montalcino","052037","SI","mid","",[43.03541,11.48263],'o',"Musei Senesi, Poggio Civitella","https://www.museisenesi.org/vis-a-vis/2025/vis-a-vis-arti-visive-2025-una-call-per-raccontare-poggio-civitella-tra-fotografia-e-grafica-contemporanea-montalcino/","Q3393187",
+ "Sulle alture a nord di Montalcino, i resti di un insediamento etrusco fortificato del IV secolo a.C.: mura di pietra, torri e ambienti dove si viveva. Gli scavi, cominciati negli anni Settanta, hanno rivelato un sistema di difesa complesso, segno di quanto contasse questo punto in età ellenistica. Molti degli oggetti trovati sono esposti nei Musei di Montalcino.",
+ "Mura e torri etrusche nascoste sopra Montalcino","Poggio Civitella, Montalcino","",
+ "On the heights north of Montalcino are the remains of a fortified Etruscan settlement of the 4th century BC: stone walls, towers and living quarters. Excavations that began in the 1970s revealed a complex defensive system, a sign of how much this spot mattered in the Hellenistic age. Many of the finds are on display in the Montalcino museums.",
+ "Etruscan walls and towers hidden above Montalcino",""),
+("Castellaccio dei Monteroni","Ladispoli","058116","RM","short","w",[41.94293,12.13142],'o',"VisitLazio, Ladispoli",V+"ladispoli/","Q3862338",
+ "Un edificio del Trecento con quattro torri merlate agli angoli, lungo l'antica via Aurelia. Per secoli vi si fermarono pellegrini, viandanti e cavalli. Sotto c'è una cisterna. I monteroni del nome sono i tumuli della necropoli etrusca accanto, legata all'antica Alsium. Nel 1959 Mario Monicelli vi girò le ultime scene di La grande guerra, con Alberto Sordi e Vittorio Gassman.",
+ "Torri medievali accanto ai tumuli etruschi, e un film famoso","Via dell'Acquedotto Statua, Ladispoli","Il portale regionale avverte che si visita solo dall'esterno.",
+ "A 14th-century building with four battlemented corner towers on the ancient Via Aurelia. For centuries pilgrims, travellers and horses stopped here. Beneath it is a cistern. The 'monteroni' of its name are the mounds of the Etruscan necropolis next to it, linked to ancient Alsium. In 1959 Mario Monicelli shot the last scenes of 'La grande guerra' here, with Alberto Sordi and Vittorio Gassman.",
+ "Medieval towers beside Etruscan mounds, and a famous film","The regional website says it can only be visited from outside."),
+]
+O=[];P=[]
+for n,c,i,pv,d,fl,q,p,t,u,w,de,pe,ind,no,ed,ep,en in S:
+    f=[{'t':t,'u':u}]
+    if 'Monteroni' in n: f.append({'t':'Italy for Movies, Castellaccio dei Monteroni','u':'https://italyformovies.it/location/detail/17471/castellaccio-dei-monteroni-ladispoli'})
+    O.append({'nome':n,'com':c,'istat':i,'pv':pv,'cat':'storia/Castelli e fortezze' if 'Castellaccio' in n else 'storia/Archeologia','dur':d,'flag':fl,'prezzo':'Da verificare','desc':de,'perche':pe,'ind':ind,'q':q,'p':p,'fonti':f,'wd':w,'note':no,'lede':'','en':{'desc':ed,'perche':ep,'note':en,'lede':''}})
+open('/home/claude/lavoro/acque/schede/etr1.jsonl','w').write('\n'.join(json.dumps(o,ensure_ascii=False) for o in O)+'\n')
+T=[{'fonti':[{'u':f[1],'x':f[3]} for f in y['f']]} for y in L.values()]+[{'fonti':[{'u':f[0],'x':f[1]} for f in y['f']]} for y in G if y['k']!='mus']
+json.dump(T,open('/home/claude/lavoro/acque/pacchi/etr1-candidati.json','w'),ensure_ascii=False)
