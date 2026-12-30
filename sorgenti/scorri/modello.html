@@ -323,8 +323,6 @@ body.compatta #vista{top:calc(var(--alto) - var(--h1,0px))}
 .voce{flex-direction:column;gap:0!important;padding:0!important;border-radius:16px!important;overflow:hidden;margin-top:8px!important;border:0!important;background:var(--paper)}
 .voce .cop{flex:none!important;width:100%;aspect-ratio:9/13;border-radius:0!important;align-self:stretch!important;justify-content:flex-end}
 .voce .cop::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 48%,rgba(0,0,0,.82) 100%)!important}
-.voce .vcuore{position:absolute!important;top:6px;right:6px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.3);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
-.voce .vcuore svg{width:18px;height:18px;fill:#fff}.voce .vcuore.salvato svg{fill:#ff5a7a}
 .voce .vl{font-size:12.5px;color:rgba(255,255,255,.92);margin:0;font-weight:650}
 .voce .corpo{padding:8px 10px 10px}
 .voce .vd{font-size:12.5px;line-height:1.38;-webkit-line-clamp:2!important}
@@ -418,7 +416,6 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 @media (min-width:1600px){.elenco-pag,.luogo-pag{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ---------- v9 (3/12 11:15): scheda più ordinata, informazioni in alto; velocità ---------- */
 /* sui telefoni il vetro sfocato su ogni scheda dell'elenco rallenta lo scorrimento: colore pieno, stesso aspetto */
-.voce .vcuore{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.voce .vcuore{background:rgba(0,0,0,.42)!important}
 /* il browser disegna solo le schede vicine allo schermo */
 .voce{content-visibility:auto;contain-intrinsic-size:auto 520px}
 .cop img{background:transparent}
@@ -678,6 +675,10 @@ body.inluogo #strum{display:none}
 .voce a.vfoto{position:absolute;z-index:2;top:4px;right:4px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
 .voce a.vfoto::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(16,28,21,.46)}.voce a.vfoto:hover::before{background:rgba(16,28,21,.72)}
 .voce a.vfoto svg{position:relative;width:22px;height:22px}
+/* 30/12/2026 (Stefano 15:06): il cuore sulla foto, a sinistra, trasparente come il tasto delle foto */
+.voce .vcuore{position:absolute;z-index:2;top:4px;left:4px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}.voce .vcuore::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(16,28,21,.46)}.voce .vcuore:hover::before{background:rgba(16,28,21,.72)}.voce .vcuore svg{position:relative;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:transform .18s ease}.voce .vcuore:active svg{transform:scale(.82)}.voce .vcuore.salvato svg{fill:#ff5a7a;stroke:#ff5a7a}
+.fav{position:fixed;z-index:19;left:14px;bottom:calc(var(--basso) + env(safe-area-inset-bottom) + 14px);display:flex;align-items:center;gap:11px;height:50px;padding:0 20px 0 7px;border-radius:25px;background:var(--terra);color:#fff;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 4px 20px rgba(16,30,22,.28);transition:transform .25s ease}.fav[hidden]{display:none!important}.fav i{display:flex;font-style:normal}.fav i img,.fav i b{width:36px;height:36px;border-radius:50%;border:2px solid var(--terra);object-fit:cover;background:#fff}.fav i>*+*{margin-left:-15px}.fav i b{display:grid;place-items:center;color:var(--terra);font-size:14px;font-weight:700}
+body.compatta .fav{transform:translateY(calc(var(--basso) - 2px))}body.inmappa .fav,body.inscorri .fav,body.inach .fav{display:none}@media(max-width:1099px){body.confav .chiedi{padding-right:6px}body.confav .chiedi span{display:none}}@media(min-width:1100px){.fav,body.compatta .fav{left:28px;bottom:24px;height:54px;transform:none}}
 .voce .corpo{padding:10px 1px 0!important}
 .voce h4{margin:0!important;font-size:17px!important;line-height:1.22!important;color:var(--ink)}
 .voce h4 .apri{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;min-height:24px;padding:1px 0;text-align:left;font:700 1em/1.22 var(--serif);letter-spacing:-.015em}
@@ -687,11 +688,11 @@ body.inluogo #strum{display:none}
 .attivi .af{background:var(--terra-soft)!important;border-color:transparent!important;color:var(--terra-ink)!important;font-weight:600!important;min-height:32px}.attivi .af b{color:inherit!important}
 .attivi .azz{background:none!important;color:var(--ink)!important;border:1px solid #c3cbc5!important;font-weight:600!important}
 .altri{border-radius:24px!important}
-.invsal{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:14px 0 6px;padding:10px 16px;min-height:66px;border-radius:18px;background:var(--verde-f,#1e6b4f);color:#fff;text-decoration:none}.invsal svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}@media(min-width:700px){.invsal{justify-self:start;padding-right:34px}}.invsal b{display:block;font-size:17px;line-height:1.25}.invsal small{font-size:14px;opacity:.9}
 /* elenco con foto piccole: una riga sottile per luogo, le informazioni in fila */
 .vinfo{display:none}.vinfo span+span::before{content:" · "}.vinfo .chiuso,.fattiS .chiuso{color:#a3341a;font-weight:600}
 html.fitto .elenco-pag{grid-template-columns:minmax(0,1fr)!important;row-gap:0!important}html.fitto #vista>.elenco-pag::before{margin-bottom:0}
-html.fitto .voce{display:flex!important;flex-direction:row!important;align-items:center;gap:12px!important;padding:4px 44px 4px 0!important;border-bottom:1px solid var(--line)!important;position:relative;contain-intrinsic-size:auto 46px;overflow:hidden!important}
+html.fitto .voce .vcuore{left:auto;right:42px;top:50%;transform:translateY(-50%);color:var(--terra)}html.fitto .voce .vcuore::before{background:none!important}
+html.fitto .voce{display:flex!important;flex-direction:row!important;align-items:center;gap:12px!important;padding:4px 88px 4px 0!important;border-bottom:1px solid var(--line)!important;position:relative;contain-intrinsic-size:auto 46px;overflow:hidden!important}
 html.fitto .voce .cop{position:static!important;flex:0 0 46px!important;width:46px!important;height:46px;aspect-ratio:auto!important;border-radius:12px!important}
 html.fitto .voce .cop img,html.fitto .voce .cop .dis{position:static;display:block;width:46px;height:46px;border-radius:12px;transform:none!important;-webkit-mask-image:none;mask-image:none}
 html.fitto .voce .corpo{flex:1;min-width:0;padding:0!important}html.fitto .rigaV{display:flex;min-width:0}
@@ -800,7 +801,7 @@ html.medio .elenco-pag{grid-template-columns:repeat(3,minmax(0,1fr))!important;c
 html.medio .voce{contain-intrinsic-size:auto 190px}html.medio .voce .cop,html.medio .acard>img,html.medio .acard:not(:has(>img))::before{aspect-ratio:1!important;border-radius:14px!important}
 html.medio .voce .corpo,html.medio .acard .ab{padding-top:7px!important}html.medio .voce h4,html.medio .acard .an{font-size:14.5px!important;line-height:1.25!important}html.medio .voce h4 .apri{min-height:24px}
 html.medio .acard .as{font-size:13px!important;line-height:1.35}html.medio .voce .vl{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.medio .voce .vcom{max-width:100%;overflow:hidden;text-overflow:ellipsis}html.medio .voce .vd{display:none}
-html.medio .voce a.vfoto{top:0;right:0}html.medio .voce a.vfoto::before{inset:7px}html.medio .voce a.vfoto svg{width:18px;height:18px}
+html.medio .voce .vcuore{top:0;left:0}html.medio .voce .vcuore::before{inset:7px}html.medio .voce .vcuore svg{width:17px;height:17px}html.medio .voce a.vfoto{top:0;right:0}html.medio .voce a.vfoto::before{inset:7px}html.medio .voce a.vfoto svg{width:18px;height:18px}
 html.medio .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 10px!important}html.medio .acard{contain-intrinsic-size:auto 180px}
 @media (max-width:699px){html.medio .acard .ainfo,html.medio .acard .aentra{display:none}}
 @media (min-width:700px){html.medio .elenco-pag,html.medio .tiles{grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:14px!important;row-gap:20px!important}html.medio #vista>.elenco-pag::before{margin-bottom:-20px!important}}
@@ -943,6 +944,7 @@ function tutti(){document.querySelectorAll("a[href]").forEach(fx)}tutti();docume
 var FOTODOPO=function(i){if(!i.dataset.src)return;i.srcset=i.dataset.srcset||"";i.src=i.dataset.src;i.removeAttribute("data-src");i.removeAttribute("data-srcset")};
 (function(){var F=document.querySelectorAll("#vista img[data-src]");if(!("IntersectionObserver" in window))return F.forEach(FOTODOPO);
 var o=new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);FOTODOPO(e.target)}})},{root:document.querySelector("#vista .pagina"),rootMargin:"120px"});F.forEach(function(i){o.observe(i)})})()</script>
+<a class="fav" id="fav" href="../viaggio/imposta/" hidden><i></i><span>Crea il viaggio</span></a>
 <button class="chiedi" id="chiediAch"><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span>Chiedi ad Ach</span></button>
 <div class="carica" id="carica" hidden><svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2f7a5c"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efe4" stroke-width="2.4"/><g transform="translate(17 15) scale(.66)" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 86C50 86 24 58 24 40a26 26 0 0 1 52 0C76 58 50 86 50 86Z"/><circle cx="50" cy="40" r="5" fill="#f6efe4"/></g></svg><span id="caricaT">Carico i luoghi della guida…</span></div>
 <script>if(location.hash.length>1){document.getElementById("carica").hidden=false;document.getElementById("vista").innerHTML='<div class="pagina"></div>'}</script>
@@ -1343,7 +1345,12 @@ function cambiaZona(slug){stato.zona=slug;S.near=null;stato.tanti=24;if(stato.vi
 function salvati(){try{return JSON.parse(localStorage.getItem("fav")||"[]")}catch(e){return []}}
 function eSalvato(p){return salvati().indexOf(p.id)>=0}
 function alterna(p,solo){var l=salvati(),i=l.indexOf(p.id);if(solo&&i>=0)return true;if(i>=0)l.splice(i,1);else l.push(p.id);try{localStorage.setItem("fav",JSON.stringify(l))}catch(e){}contaSalvati();return i<0}
-function contaSalvati(){var n=salvati().length,el=document.getElementById("nSalvati");el.hidden=!n;el.textContent=n}
+function contaSalvati(){var l=salvati(),n=l.length,el=document.getElementById("nSalvati");el.hidden=!n;el.textContent=n;
+  document.querySelectorAll(".vcuore").forEach(function(b){var on=l.indexOf(b.closest(".voce").dataset.pid)>=0;b.classList.toggle("salvato",on);b.setAttribute("aria-pressed",on)});
+  /* 30/12/2026 (Stefano 15:06 «dovresti semplificare»): un gesto solo. Cuore sulle foto, poi «Crea il viaggio» */
+  var f=document.getElementById("fav"),u=l.slice(-40).map(function(id){return id.indexOf("--")>0?id:"bologna-bo--"+id});f.hidden=!n;document.body.classList.toggle("confav",n>0);if(!n)return;
+  f.href="../viaggio/imposta/#zona..1...giusto.."+u.join("_");f.firstElementChild.innerHTML=l.slice(-2).reverse().map(function(id){var s="";try{s=fotoSrc(id)}catch(e){}return s?'<img alt="" src="'+esc(s)+'">':""}).join("")+"<b>"+n+"</b>"}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".vcuore");if(!b)return;ev.preventDefault();ev.stopPropagation();alterna({id:b.closest(".voce").dataset.pid})},true);
 /* ---------- le carte ---------- */
 var IC2={cuore:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4h3.2C14.4 5.7 15.8 4.5 18 4.5c3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>',
  invia:'<svg viewBox="0 0 24 24"><path d="M14 4l8 7-8 7v-4.5c-5.5 0-9 1.6-12 6 1-6 4-11 12-12z"/></svg>',
@@ -1434,6 +1441,7 @@ function voce(p,i){
   var P=PRIMI[p.id],c=catDi(p),col=colCat(c.k),f=P?"../primi/"+p.id+".webp":fotoSrc(p.id),n=P?P.n:p.name;
   return '<article class="voce" data-i="'+i+'" data-pid="'+esc(p.id)+'" style="--cc:'+col+'">'+
     '<div class="cop'+(f?"":" senzafoto")+'" style="background:'+(f?(P&&P.t)||fotoCol(p.id)||col:fondoGraf(50,col,p.id))+'">'+(f?'<img '+(i<4?'fetchpriority="high"':'loading="lazy"')+' decoding="async" alt=""'+(P?' srcset="../primi/'+p.id+'-p.webp 352w, '+f+' 480w" sizes="(max-width:699px) 30vw, (max-width:1099px) 31vw, 270px"':"")+' src="'+esc(f)+'" onerror="this.remove()">':disegno(c,0,p.id))+
+      '<button class="vcuore'+(eSalvato(p)?" salvato":"")+'" aria-pressed="'+eSalvato(p)+'" aria-label="Salva '+esc(n)+'">'+LIN.cuore+"</button>"+
       '<a class="vfoto" href="'+esc(fotoUrl(p))+'" target="_blank" rel="noopener" aria-label="Foto di '+esc(n)+'" title="Foto">'+IC_FOTO+"</a></div>"+
     '<div class="corpo"><h4 aria-level="2"><button class="apri">'+esc(n)+'</button></h4><div class="rigaV"><div class="vl"><button class="vcom">'+esc(p.com)+"</button>"+(S.near?" · "+fmtKm(distOf(p,S.near))+" km":"")+"</div>"+'<p class="vinfo">'+fattiDi(p)+"</p>"+
       (P?'<p class="vd">'+esc(P.p)+"</p>":p.desc?'<p class="vd">'+esc(p.desc)+"</p>":'<p class="vd attesa" data-desc="'+esc(p.id)+'">…</p>')+"</div></div></article>"}
@@ -1844,14 +1852,12 @@ function vistaGruppi(gg,h){
 }
 var L0=[];
 var CUORE_V='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.300S4 15.300 4 9.600A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8 2.600c0 5.700-8 10.700-8 10.700z"/></svg>';
-/* 30/12/2026 (Stefano 14:26): dai luoghi salvati si parte subito per il viaggio; l'indirizzo è quello di «Imposta il viaggio», coi luoghi già scelti */
-function invitoSalvati(l){return '<a class="invsal" href="../viaggio/imposta/#zona..1...giusto..'+l.slice(0,40).map(function(p){return p.id.indexOf("--")>0?p.id:p.comSlug+"--"+p.id}).join("_")+'">'+LIN.viaggio+"<span><b>Fanne un viaggio</b><small>Con la guida da sfogliare</small></span></a>"}
 function vistaElenco(l,salvPag){
   var V=document.getElementById("vista");L0=l;
   if(!l.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvPag?CUORE_V+"<b>Niente di salvato</b><p>Apri un luogo e tocca il cuore: lo ritrovi qui.</p>":"Nessun luogo con questi filtri.")+(salvPag?'<button id="vuotoGuida">Sfoglia la guida</button>':'<button id="vuotoTutto">Togli i filtri</button>')+"</div></div>";
     var bg=document.getElementById("vuotoGuida");if(bg)bg.onclick=function(){document.querySelector('nav.basso [data-v="elenco"]').click()};
     var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();esciZona();tutto()};return}
-  var h='<div class="pagina elenco-pag">'+(salvPag?invitoSalvati(l):barraAttivi()),k=catSola(),gg=null;
+  var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
   if(!salvPag)h+='<p class="testa solovoce" role="status">'+(gg?gg.list:l).length.toLocaleString("it-IT")+" "+((gg?gg.list:l).length===1?"luogo":"luoghi")+" in "+esc(V0.name)+(k?" · "+esc(FVMM[k].l):"")+"</p>";
   if(!salvPag)h+=ledeArea();
@@ -1874,7 +1880,7 @@ function vistaElenco(l,salvPag){
     if(a>=l.length)b.remove();else b.textContent="Mostra altri "+Math.min(24,l.length-a)+" · ne restano "+(l.length-a).toLocaleString("it-IT");ossFondo()}
   function ossFondo(){var b=document.getElementById("altri");if(!b||!("IntersectionObserver" in window))return;if(V._of)V._of.disconnect();
     V._of=new IntersectionObserver(function(v){if(v[0].isIntersecting)altriVoci()},{root:V.querySelector(".pagina"),rootMargin:"900px 0px"});V._of.observe(b)}
-  ossFondo();
+  ossFondo();contaSalvati();
   V.querySelector(".pagina").addEventListener("click",function(ev){
     if(clicAttivi(ev))return;if(ev.target.closest("[data-dove]")){apriZona();return}
     var lv=ev.target.closest("[data-lvl]");if(lv){stato.grp=lv.dataset.lvl;stato.drill=[];stato.tanti=24;tutto();return}

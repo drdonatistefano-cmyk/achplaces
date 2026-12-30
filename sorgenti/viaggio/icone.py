@@ -78,8 +78,8 @@ C = {
  "rcalmo": "L:coffee", "rgiusto": "L:scale", "rpieno": "L:zap", "mp": "L:footprints", "ma": "L:car",
  "gdmichelin": "L:star", "gdslowfood": "L:wine", "gdgambero": "L:utensils-crossed", "gdespresso": "L:chef-hat", "gdtop50": "L:pizza", "gdgolosario": "L:shopping-basket", "gdaltre": "L:ellipsis",
  "fgra": "L:tag", "ftem": "L:sparkle", "fs": I["spettacoli"], "fm": I["mostre"], "fv": I["visite"],
- "zproposta": "L:undo-2", "zanello": "L:repeat", "zriepilogo": "L:clipboard-list", "zpiatti": "L:soup", "zmenogiorno": "L:trash-2",
- "luoghi": "L:map-pin-plus-inside", "cuore": "L:heart", "fatto": "L:check", "guida": "L:book-open-text",
+ "zproposta": "L:undo-2", "zanello": "L:repeat", "zriepilogo": "L:clipboard-list", "zguida": "L:book-open-text", "zavanti": "L:chevron-right", "zpiatti": "L:soup", "zmenogiorno": "L:trash-2",
+ "luoghi": "L:map-pin-plus-inside", "cuore": "L:heart", "fatto": "L:check",
  "lungbreve": "L:file-text", "lungcompleta": "L:book-open",
  "pref": "L:sliders-horizontal", "elenco": "L:layout-list", "scorri": "L:gallery-vertical-end", "meglio": "L:sparkles", "strada": "L:route", "italia": "S:<path fill='currentColor' stroke-width='.5' d='M3.1 5.5L3.7 6.2L3.5 6.7L3.7 7.2L4.6 7.6L4.5 8.2L5.3 7.9L6.3 6.9L8.3 7.7L8.9 9.2L8.9 9.9L9.6 10.3L9.8 10.9L10.6 11.1L12.7 13.3L13.8 13.3L14.2 14.2L14.7 14.2L14.6 14.6L15.3 14.5L15.5 15.3L16.0 15.7L16.6 15.7L17.4 18.0L16.9 18.5L17.0 18.8L16.6 19.3L16.7 19.9L17.2 19.9L18.0 18.9L18.0 18.2L18.7 18.0L18.9 17.7L18.8 17.0L17.9 16.2L18.5 14.8L18.8 14.7L19.4 15.2L19.9 15.2L20.2 15.9L20.7 16.1L20.9 15.5L20.1 14.5L17.1 12.8L17.0 12.6L17.4 12.1L17.2 11.9L15.9 11.9L15.3 11.6L14.2 10.5L13.6 8.6L11.7 7.3L11.5 6.3L12.0 5.8L11.6 5.5L11.7 4.9L12.9 4.3L14.0 4.4L13.6 4.0L13.6 3.3L13.3 3.1L13.7 2.7L11.8 2.3L11.4 1.5L9.9 1.8L9.6 2.2L8.9 2.0L8.2 2.9L7.6 3.1L7.4 2.7L7.1 2.7L7.1 3.1L6.6 3.6L6.1 3.4L5.7 2.8L4.9 3.8L3.4 4.0L3.9 5.0zM11.8 20.2L12.1 20.7L12.9 20.8L13.8 21.5L14.6 21.7L14.9 22.2L15.7 22.5L16.1 21.8L15.8 20.8L16.6 19.2L13.8 19.8L13.1 19.3L12.5 19.7L12.2 19.4zM5.4 14.3L5.9 15.2L5.8 17.8L6.4 18.0L7.0 17.3L7.4 17.6L7.8 15.6L7.6 15.2L7.9 14.7L7.5 13.5L6.9 13.3L6.0 14.1L5.5 13.8z'/>",
 }

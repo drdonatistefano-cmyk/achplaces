@@ -83,7 +83,7 @@ async def misura(b, nome, w, h, esiti):
 
     # 29/12/2026 (prototipo «Elenco»): nell'elenco solo foto, tasto «Foto», nome, comune e una riga
     r = await pg.evaluate("""()=>{const v=[...document.querySelectorAll('.voce')].slice(0,30);
-      return {n:v.length,giuste:v.filter(x=>x.querySelectorAll('button').length===2&&/tbm=isch/.test((x.querySelector('.cop a.vfoto')||{}).href)&&x.querySelector('h4 .apri').textContent&&x.querySelector('.vcom').textContent&&x.querySelector('.vd').textContent).length}}""")
+      return {n:v.length,giuste:v.filter(x=>x.querySelectorAll('button').length===3&&/tbm=isch/.test((x.querySelector('.cop a.vfoto')||{}).href)&&x.querySelector('h4 .apri').textContent&&x.querySelector('.vcom').textContent&&x.querySelector('.vd').textContent).length}}""")
     ok(r["n"] > 0 and r["giuste"] == r["n"], f"elenco: schede con foto, tasto «Foto», nome, comune e una riga ({r['giuste']} su {r['n']})")
 
     # v33 (Stefano 4/12 15:24 «il bottoncino delle foto dappertutto… e non c'è nemmeno dentro»)

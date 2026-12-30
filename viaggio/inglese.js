@@ -149,6 +149,7 @@ var INGLESE={
 "A quest'ora fa buio: il sole tramonta alle {o}.": "It will be dark by then: sunset is at {o}.",
 "Molte chiese chiudono tra le 12 e le 15:30.": "Many churches close between 12:00 and 15:30.",
 "Quel giorno è chiuso: cambia tappa o giorno.": "Closed that day: change the stop or the day.",
+"Sfoglia la guida del viaggio": "Browse your trip guide",
 "A quest'ora è chiuso.": "Closed at this time.",
 "Chiude alle {o}: hai {m} minuti.": "Closes at {o}: you have {m} minutes.",
 "Spesso l'ultimo ingresso è un'ora prima della chiusura: controlla l'orario.": "Last entry is often an hour before closing: check the hours.",
