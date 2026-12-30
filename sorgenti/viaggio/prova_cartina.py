@@ -46,14 +46,15 @@ async def main():
             await g.wait_for_timeout(400); v3 = await g.evaluate(VISTA); prova(n + "trascinando si sposta, senza cambiare misura", v3[0] > v2[0] and abs(v3[2] - v2[2]) < .01, str((v2, v3))); prova(n + "trascinare non sceglie un posto", await g.evaluate("N.S.area===null"))
             q = await nomi.count(); prova(n + "nomi anche da vicino", q >= 5, q); await nomi.nth(q // 2).click(); await g.wait_for_timeout(500); v4 = await g.evaluate(VISTA); prova(n + "toccare un nome lo sceglie e la cartina resta lì", await g.evaluate("N.S.area!==null") and v4 == v3, str((v3, v4)))
             prova(n + "il posto scelto si vede", await g.locator(".eti.on").count() == 1); await g.evaluate("N.fai('voce',0)"); await g.wait_for_timeout(300); prova(n + "aggiungere un tema non sposta la cartina", await g.evaluate(VISTA) == v3); await g.evaluate("N.fai('voce',0)")
+            # il tasto può spegnersi mentre lo si preme (lo zoom è al limite): il tocco si dà senza aspettare che sia acceso
             for _ in range(9):
                 if await g.locator("[data-z='1']").is_disabled(): break
-                await g.click("[data-z='1']"); await g.wait_for_timeout(400)
+                await g.evaluate("document.querySelector(\"[data-z='1']\").click()"); await g.wait_for_timeout(500)
             prova(n + "c'è un limite, e non è troppo lontano", await g.locator("[data-z='1']").is_disabled() and min((await g.evaluate(VISTA))[2:]) < 24); prova(n + "i comuni senza spazio restano puntini da toccare", await g.evaluate("document.querySelectorAll('.eti,.solo').length") >= 1)
             await g.click(".tutta"); await g.wait_for_timeout(600); v5 = await g.evaluate(VISTA); prova(n + "«Tutta Italia» torna all'inizio", max(abs(a - z) for a, z in zip(v0, v5)) < 1 and await g.evaluate("N.S.area===null") and not await g.locator(".tutta").is_visible(), str((v0, v5)))
             for _ in range(4):
                 if await g.locator("[data-z='-1']").is_disabled(): break
-                await g.click("[data-z='-1']"); await g.wait_for_timeout(400)
+                await g.evaluate("document.querySelector(\"[data-z='-1']\").click()"); await g.wait_for_timeout(500)
             v6 = await g.evaluate(VISTA); prova(n + "non si va oltre l'Italia", v6[2] <= max(v0[2] * 1.2, 1040 * r[2] / r[3] * 1.4), str(v6))
             x = await g.evaluate("()=>{const t0=performance.now();for(let i=0;i<20;i++)N.agg();return (performance.now()-t0)/20}"); prova(n + "si ridisegna in fretta", x < 120, f"{x:.0f} ms")
             if tel: await g.go_back(); await g.wait_for_timeout(300)
