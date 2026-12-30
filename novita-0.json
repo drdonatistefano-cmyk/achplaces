@@ -8,16 +8,6 @@
 "giorno": "2026-12-30"
 },
 {
-"u": "https://www.abmc.gov/cemeteries-memorials/about-sicily-rome-american-cemetery/",
-"tipo": "testo",
-"giorno": "2026-12-30"
-},
-{
-"u": "https://www.abmc.gov/plan/plan-your-visit-to-sicily-rome-american-cemetery/",
-"tipo": "testo",
-"giorno": "2026-12-30"
-},
-{
 "u": "https://www.arcidiocesibaribitonto.it/curia-old/museo-diocesano",
 "tipo": "testo",
 "giorno": "2026-12-30"
@@ -89,11 +79,6 @@
 },
 {
 "u": "https://www.italia.it/en/friuli-venezia-giulia/udine/tarvisio",
-"tipo": "testo",
-"giorno": "2026-12-30"
-},
-{
-"u": "https://www.italia.it/en/italy/things-to-do/nature/islands",
 "tipo": "testo",
 "giorno": "2026-12-30"
 },
@@ -798,16 +783,6 @@
 "giorno": "2026-12-30"
 },
 {
-"u": "https://www.italia.it/it/calabria/caccuri",
-"tipo": "testo",
-"giorno": "2026-12-30"
-},
-{
-"u": "https://www.italia.it/it/calabria/reggio-calabria/arena-dello-stretto",
-"tipo": "testo",
-"giorno": "2026-12-30"
-},
-{
 "u": "https://www.italia.it/it/calabria/reggio-calabria/palmi",
 "tipo": "testo",
 "giorno": "2026-12-30"
@@ -853,11 +828,6 @@
 "giorno": "2026-12-30"
 },
 {
-"u": "https://www.italia.it/it/emilia-romagna/bologna/sala-borsa",
-"tipo": "testo",
-"giorno": "2026-12-30"
-},
-{
 "u": "https://www.italia.it/it/emilia-romagna/parma/palazzo-dei-congressi",
 "tipo": "testo",
 "giorno": "2026-12-30"
@@ -874,11 +844,6 @@
 },
 {
 "u": "https://www.italia.it/it/friuli-venezia-giulia/cosa-fare/polcenigo-caneva-barcis-cosa-vedere-fare",
-"tipo": "testo",
-"giorno": "2026-12-30"
-},
-{
-"u": "https://www.italia.it/it/friuli-venezia-giulia/duino-aurisina-devin-nabrezina/luoghi-della-cultura/castello-di-duino",
 "tipo": "testo",
 "giorno": "2026-12-30"
 },
@@ -1343,11 +1308,6 @@
 "giorno": "2026-12-30"
 },
 {
-"u": "https://www.italia.it/it/marche/ascoli-piceno/san-benedetto-del-tronto",
-"tipo": "testo",
-"giorno": "2026-12-30"
-},
-{
 "u": "https://www.italia.it/it/marche/cosa-fare/itinerario-dalle-sorgenti-dell-esino-ai-piani-di-montelago-marche",
 "tipo": "testo",
 "giorno": "2026-12-30"
@@ -1398,11 +1358,6 @@
 "giorno": "2026-12-30"
 },
 {
-"u": "https://www.italia.it/it/marche/urbino/cosa-fare/urbino-centro-storico",
-"tipo": "testo",
-"giorno": "2026-12-30"
-},
-{
 "u": "https://www.italia.it/it/molise/campobasso",
 "tipo": "testo",
 "giorno": "2026-12-30"
@@ -1439,11 +1394,6 @@
 },
 {
 "u": "https://www.italia.it/it/sardegna/luras",
-"tipo": "testo",
-"giorno": "2026-12-30"
-},
-{
-"u": "https://www.italia.it/it/sardegna/sassari",
 "tipo": "testo",
 "giorno": "2026-12-30"
 },
@@ -2103,7 +2053,27 @@
 "https://comune.tradate.va.it/luogo/osservatorio-astronomico/",
 "https://lombardiabeniculturali.it/architetture/schede-complete/7q030-00013",
 "https://lombardiabeniculturali.it/architetture/schede-complete/PV110-00018",
-"https://santuariodigraglia.com"
+"https://santuariodigraglia.com",
+"https://www.comune.avigliano.pz.it/schedaluogo/127",
+"https://www.comune.bellino.cn.it/novita/news/88/Le-Meridiane-di-Bellino",
+"https://www.museibologna.it/archeologico/",
+"https://www.museibologna.it/daviabargellini/",
+"https://www.museibologna.it/mambo/",
+"https://www.museibologna.it/medievale/",
+"https://www.museibologna.it/musica/",
+"https://www.museibologna.it/patrimonioindustriale/",
+"https://www.museibologna.it/ustica/"
 ],
-"instabili": []
+"instabili": [
+"https://www.abmc.gov/cemeteries-memorials/about-sicily-rome-american-cemetery/",
+"https://www.abmc.gov/plan/plan-your-visit-to-sicily-rome-american-cemetery/",
+"https://www.italia.it/en/italy/things-to-do/nature/islands",
+"https://www.italia.it/it/calabria/caccuri",
+"https://www.italia.it/it/calabria/reggio-calabria/arena-dello-stretto",
+"https://www.italia.it/it/emilia-romagna/bologna/sala-borsa",
+"https://www.italia.it/it/friuli-venezia-giulia/duino-aurisina-devin-nabrezina/luoghi-della-cultura/castello-di-duino",
+"https://www.italia.it/it/marche/ascoli-piceno/san-benedetto-del-tronto",
+"https://www.italia.it/it/marche/urbino/cosa-fare/urbino-centro-storico",
+"https://www.italia.it/it/sardegna/sassari"
+]
 }
