@@ -21,6 +21,7 @@ RAD = Path(__file__).resolve().parents[1]
 CARTELLE = ("sorgenti/scorri", "sorgenti/viaggio")
 # non guardano le pagine da pubblicare, o vogliono altri archivi che qui non ci sono: le fa il giro della notte
 FUORI = {"prova_scorri_velocita", "prova_apertura_leggera"}   # le velocità dipendono dalla macchina
+DA_SOLE = {"prova_blocco_apertura"}   # misura il tempo: con altre prove accanto conta anche il lavoro loro (30/12/2026: 205 ms contro 92-112)
 TEMPO = 420
 # il carattere dei dispositivi veri: con quello di riserva della macchina le scritte sono più larghe e sembrano toccarsi
 CARATTERI = Path(__file__).resolve().parent / "caratteri.conf"
@@ -46,7 +47,8 @@ def main():
     prove = sorted(f for c in CARTELLE for f in glob.glob(str(RAD / c / "prova_*.py")) if Path(f).stem not in FUORI)
     t0 = time.time()
     with ThreadPoolExecutor(int(os.environ.get("PROVE_INSIEME") or 3)) as ex:
-        esiti = list(ex.map(una, prove))
+        esiti = list(ex.map(una, [f for f in prove if Path(f).stem not in DA_SOLE]))
+    esiti += [una(f) for f in prove if Path(f).stem in DA_SOLE]
     male = []
     for f in [e[0] for e in esiti if not e[1]]:
         _, ok, _, righe = una(f)

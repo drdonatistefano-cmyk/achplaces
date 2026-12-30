@@ -196,6 +196,7 @@ var INGLESE={
 "Guida": "Guide",
 "Viaggio": "Trip",
 "{m} a piedi": "{m} on foot",
+"{m} in vaporetto": "{m} by water bus",
 "{m} in auto": "{m} by car",
 "Togli tipo e guida": "Clear type and guide",
 "Scegli": "Choose",

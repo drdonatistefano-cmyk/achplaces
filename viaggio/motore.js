@@ -8,7 +8,14 @@ var PRANZO=75,CENA=90;
 
 function km(a,b){var r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.sqrt(x*x+y*y)*6371}
 /* minuti di strada: stima dalla linea d'aria (a piedi +30%, in auto +35%), finché non arriva il percorso vero */
-function strada(a,b,modo){var d=km(a,b);
+/* dove le auto non arrivano (Stefano 30/12/2026 13:35: «con la riga retta in pieno centro Venezia … poco credibili»): nella laguna si va a piedi, fra le isole
+   in vaporetto, e chi arriva da fuori lascia l'auto a Piazzale Roma. Per gli altri posti senza auto se ne accorge il calcolo delle strade (percorso, base.js) */
+var LAGUNA=[[45.4265,12.3205,45.4475,12.3680],[45.4215,12.3050,45.4290,12.3470],[45.4500,12.3420,45.4640,12.3620],[45.4800,12.4080,45.5020,12.4240],[45.3400,12.3050,45.4240,12.4000]],PIAZZALE=[45.4381,12.3190];
+function isola(q){for(var i=0;i<LAGUNA.length;i++){var r=LAGUNA[i];if(q[0]>=r[0]&&q[0]<=r[2]&&q[1]>=r[1]&&q[1]<=r[3])return i+1}return 0}
+function strada(a,b,modo){var d=km(a,b),x=isola(a),y=isola(b);
+  if(x&&y&&x===y&&(x!==5||d<1.1)&&d<6)return {m:Math.max(1,Math.round(d*1.35/4.5*60)),k:d*1.35,piedi:true};
+  if(x&&y&&x!==y)return {m:Math.round(d*1.3/11*60)+15,k:d*1.3,piedi:true,barca:true};
+  if(!x!==!y&&(modo!=="p"||d>=4)){var u=strada(x?a:b,[45.4382,12.3207],"p"),z=strada(PIAZZALE,x?b:a,modo);return {m:u.m+z.m,k:u.k+z.k,piedi:z.piedi,nodo:PIAZZALE}}
   if((modo==="p"&&d<4)||d<1.1)return {m:Math.round(d*1.3/4.5*60),k:d*1.3,piedi:true};
   var s=d*1.35;return {m:Math.round(s/(s<5?25:s<30?45:65)*60)+5,k:s,piedi:false}}
 
@@ -290,6 +297,6 @@ function mappe(punti,modo){if(!punti.length)return "";var f=function(q){return q
 /* gli orari rifatti con la strada vera (tratti), stesse tappe nello stesso ordine */
 function rifai(G,o,tratti){if(G.modo==="a"&&o.modo==="p")o=inAuto(o);var T=orologio(G.righe.map(function(r){return r.x}),o,G.giorno,tratti,G.pin,G.pausa);avvisa(T.righe,G.giorno,G.sole,G.sera);G.righe=T.righe;G.fine=T.fine;avvisaCena(G)}
 
-var M={restano:restano,colloca:function(seq,x,o,G,pin){return colloca(seq,x,G.modo==="a"&&o.modo==="p"?inAuto(o):o,G.giorno,pin,G.sera)},oreBuone:oreBuone,ferma:ferma,diGiorno:diGiorno,posto:posto,allaLuce:allaLuce,scuro:scuro,LUCE:LUCE,dintorni:dintorni,GUIDE:GUIDE,TIPI:TIPI,DOVE:DOVE,piace:piace,t:frase,frase:frase,rifai:rifai,aperto:aperto,chiuso:chiuso,km:km,cinque:cinque,strada:strada,tramonto:tramonto,piu:piu,settimana:settimana,festa:festa,pasqua:pasqua,leggi:leggi,componi:componi,orologio:orologio,ordina:ordina,cambia:cambia,mappe:mappe,hhmm:hhmm,RAGGIO:RAGGIO,RITMO:RITMO,PRANZO:PRANZO,giorniEvento:giorniEvento,minutiOra:minutiOra};
+var M={restano:restano,isola:isola,colloca:function(seq,x,o,G,pin){return colloca(seq,x,G.modo==="a"&&o.modo==="p"?inAuto(o):o,G.giorno,pin,G.sera)},oreBuone:oreBuone,ferma:ferma,diGiorno:diGiorno,posto:posto,allaLuce:allaLuce,scuro:scuro,LUCE:LUCE,dintorni:dintorni,GUIDE:GUIDE,TIPI:TIPI,DOVE:DOVE,piace:piace,t:frase,frase:frase,rifai:rifai,aperto:aperto,chiuso:chiuso,km:km,cinque:cinque,strada:strada,tramonto:tramonto,piu:piu,settimana:settimana,festa:festa,pasqua:pasqua,leggi:leggi,componi:componi,orologio:orologio,ordina:ordina,cambia:cambia,mappe:mappe,hhmm:hhmm,RAGGIO:RAGGIO,RITMO:RITMO,PRANZO:PRANZO,giorniEvento:giorniEvento,minutiOra:minutiOra};
 if(typeof module!=="undefined")module.exports=M;else fuori.VIAGGIO=M;
 })(typeof window!=="undefined"?window:this);

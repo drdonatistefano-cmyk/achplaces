@@ -29,7 +29,7 @@ V.data=function(g,breve){var s=GG[M.settimana(g)],m=MM[+g.slice(5,7)-1];return (
 V.minuti=function(m){return m<60?m+" min":(m/60|0)+" h"+(m%60?" "+m%60:"")};
 V.dist=function(k){return k<.95?Math.max(50,Math.round(k*20)*50)+" m":(k<10&&k%1?V.num(k):Math.round(k))+" km"};
 V.num=function(k){return EN?k.toFixed(1):k.toFixed(1).replace(".",",")};
-V.strada=function(s){return s.m<1?t("lì accanto"):t(s.piedi?"{m} a piedi":"{m} in auto",{m:V.minuti(s.m)})+", "+V.dist(s.k)};
+V.strada=function(s){return s.m<1?t("lì accanto"):t(s.barca?"{m} in vaporetto":s.piedi?"{m} a piedi":"{m} in auto",{m:V.minuti(s.m)})+", "+V.dist(s.k)};
 V.testo=function(p){return EN&&TESTI[p.id]&&TESTI[p.id][0]||p.perche};V.nota=function(p){return EN&&TESTI[p.id]&&TESTI[p.id][1]||p.nota};
 V.comune=function(s){return V.IDX&&V.IDX.comuni.find(function(c){return c[2]===s})};
 V.detto=function(x,annulla){var e=$("#detto")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"detto"}));e.setAttribute("role","status");e.textContent=x;if(annulla&&PRIMA){var k=document.createElement("button");k.type="button";k.dataset.az="annulla";k.textContent=t("Annulla");e.appendChild(k)}
@@ -203,7 +203,7 @@ function leggiLink(){var h=new URLSearchParams(location.hash.slice(1));if(!V.com
   if(h.get("t")){E={via:{},tavole:{},toccato:true,fissi:h.get("t").split("|").map(function(x){return x?x.split("~"):[]})};while(E.fissi.length<+S.g)E.fissi.push([]);(h.get("v")||"").split("|").forEach(function(x){if(x)E.tavole[x.slice(0,2)]=x.slice(2)});E.prop=h.get("p")?h.get("p").split("|").map(function(x){return x?x.split("~"):[]}):h.get("s")||!S.n?null:E.fissi.map(function(l){return l.slice()});if(h.get("h"))E.ore=h.get("h").split("|").map(function(x){var y={};x.split("~").forEach(function(z){var w=/^(.+)@(\d{1,4})$/.exec(z);if(w&&+w[2]<1440)y[w[1]]=+w[2]});return y});if(/^[\d.]+$/.test(h.get("o")||""))E.man=h.get("o").split(".").map(function(x){return x===""?null:Math.min(+x,12)})}return true}
 
 /* ---- strade vere (FOSSGIS, una richiesta al secondo; se non risponde restano le stime) ---- */
-function osrm(k){var a=Math.max(0,ultima+1100-Date.now());ultima=Date.now()+a;return new Promise(function(ok){setTimeout(ok,a)}).then(function(){var c=new AbortController(),z=setTimeout(function(){c.abort()},7000);return fetch("https://routing.openstreetmap.de/routed-"+k,{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(z);if(j.code!=="Ok")throw 0;return j.routes[0]})})}
+function osrm(k){var a=Math.max(0,ultima+1100-Date.now());ultima=Date.now()+a;return new Promise(function(ok){setTimeout(ok,a)}).then(function(){var c=new AbortController(),z=setTimeout(function(){c.abort()},7000);return fetch("https://routing.openstreetmap.de/routed-"+k,{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(z);if(j.code!=="Ok")throw 0;j.routes[0].wp=j.waypoints||[];return j.routes[0]})})}
 function co(l){return l.map(function(x){return x[1]+","+x[0]}).join(";")}
 function tavoleVere(g){var da=[g.qPranzo,g.qCena].filter(Boolean).filter(function(q){return !CHIESTI[q+g.modo]});if(!da.length)return Promise.resolve(true);
   return Promise.all(da.map(function(q){CHIESTI[q+g.modo]=1;var max=Math.max(V.O.mangia,g.modo==="a"?2:1);if((q===g.qPranzo&&g.altPranzo||g.altCena).some(function(x){return x.oltre}))max=g.modo==="a"?40:20;var l=V.D.r.filter(function(r){return !VERE[q+">"+r.id]&&M.km(q,r.q)<=max}).sort(function(a,b){return M.km(q,a.q)-M.km(q,b.q)}).slice(0,50).sort(function(a,b){return b.s-a.s}).slice(0,16);
@@ -216,10 +216,18 @@ function chiusa(g){var q=V.punti(g);return q.length>2?q.concat([q[0]]):q}
 V.torna=function(g){var q=V.punti(g);return q.length>2?g.torna||M.strada(q[q.length-1],q[0],g.modo):null};
 /* la linea del ritorno: la parte finale, lunga k chilometri */
 function dividi(l,k){var i=l.length-1,s=0;while(i>0&&s<k){s+=M.km(l[i],l[i-1]);i--}return i}
-function percorso(g){var q=chiusa(g),P=[],anello=V.punti(g).length>2;for(var i=0;i+1<q.length;i++){var pie=M.strada(q[i],q[i+1],g.modo).piedi,u=P[P.length-1];if(u&&u.pie===pie)u.q.push(q[i+1]);else P.push({pie:pie,q:[q[i],q[i+1]]})}
+/* ogni tratto si divide in pezzi: a piedi, in auto, o tutti e due quando l'auto si ferma prima. LASCIA[punto] = dove si ferma l'auto, scoperto dalla
+   risposta delle strade: se la strada più vicina è a più di 150 metri dal luogo, l'ultimo pezzo si fa a piedi e non con una riga dritta */
+var LASCIA={};
+function pezzi(a,b,modo){var s=M.strada(a,b,modo);if(s.piedi)return [[1,a,b]];var x=LASCIA[a],y=LASCIA[b];
+  if(s.nodo){var qui=M.isola(a);return qui?[[1,a,s.nodo],[0,s.nodo,y||b]].concat(y?[[1,y,b]]:[]):(x?[[1,a,x]]:[]).concat([[0,x||a,s.nodo],[1,s.nodo,b]])}
+  if((x||y)&&M.km(a,b)<3)return [[1,a,b]];return (x?[[1,a,x]]:[]).concat([[0,x||a,y||b]],y?[[1,y,b]]:[])}
+function percorso(g,ancora){var q=chiusa(g),P=[],anello=V.punti(g).length>2;for(var i=0;i+1<q.length;i++)pezzi(q[i],q[i+1],g.modo).forEach(function(z){var pie=!!z[0],u=P[P.length-1];if(u&&u.pie===pie)u.q.push(z[2]);else P.push(u={pie:pie,q:[z[1],z[2]],di:[]});P[P.length-1].di.push(i)});
   g.auto=P.some(function(p){return !p.pie});if(!P.length||g.linea)return;
-  Promise.all(P.map(function(p){var k=(p.pie?"foot":"car")+"/route/v1/driving/"+co(p.q)+"?overview=full&geometries=geojson";return memoria[k]||(memoria[k]=osrm(k).catch(function(e){delete memoria[k];throw e}))})).then(function(R){if(V.G[V.q]!==g)return;var tr=[],l=[];
-    R.forEach(function(r,i){r.legs.forEach(function(x){tr.push({m:Math.round(x.duration/60)+(P[i].pie?0:5),k:x.distance/1000,piedi:P[i].pie,vero:1})});l=l.concat(r.geometry.coordinates.map(function(c){return [c[1],c[0]]}))});if(anello){g.torna=tr.pop();var kk=dividi(l,g.torna.k);g.rit=l.slice(kk);l=l.slice(0,kk+1)}g.linea=l;M.rifai(g,V.O,tr);numera();V.vista("strade")}).catch(function(){})}
+  Promise.all(P.map(function(p){var k=(p.pie?"foot":"car")+"/route/v1/driving/"+co(p.q)+"?overview=full&geometries=geojson";return memoria[k]||(memoria[k]=osrm(k).catch(function(e){delete memoria[k];throw e}))})).then(function(R){if(V.G[V.q]!==g)return;var tr=[],l=[],nuovi=0;
+    if(!ancora)R.forEach(function(r,i){if(!P[i].pie)(r.wp||[]).forEach(function(w,j){var p=P[i].q[j];if(w.distance>150&&w.distance<4000&&!LASCIA[p]&&q.indexOf(p)>=0){LASCIA[p]=[w.location[1],w.location[0]];nuovi++}})});if(nuovi)return percorso(g,1);
+    R.forEach(function(r,i){r.legs.forEach(function(x,j){var n=P[i].di[j],y=tr[n]||(tr[n]={m:0,k:0,piedi:true,vero:1});y.m+=Math.round(x.duration/60)+(P[i].pie?0:5);y.k+=x.distance/1000;if(!P[i].pie)y.piedi=false});l=l.concat(r.geometry.coordinates.map(function(c){return [c[1],c[0]]}))});
+    tr.forEach(function(y,n){if(M.strada(q[n],q[n+1],g.modo).barca)y.barca=true});if(anello){g.torna=tr.pop();var kk=dividi(l,g.torna.k);g.rit=l.slice(kk);l=l.slice(0,kk+1)}g.linea=l;M.rifai(g,V.O,tr);numera();V.vista("strade")}).catch(function(){})}
 V.gmaps=function(g){var q=chiusa(g),a=false;for(var i=0;i+1<q.length;i++)if(!M.strada(q[i],q[i+1],g.modo).piedi)a=true;return M.mappe(q,a?"a":"p")};
 V.tempi=function(g){var m=0,k=0,v=true;g.righe.forEach(function(r){if(r.s){m+=r.s.m;k+=r.s.k;if(!r.s.vero)v=false}});return t("{m} di strada, {k}",{m:V.minuti(m),k:V.dist(k)})+(V.torna(g)?", "+t("{m} per tornare",{m:V.minuti(V.torna(g).m)}):"")+(v?"":" ("+t("stima")+")")};
 V.avvia=function(vuota){fetch("comuni.json").then(function(r){return r.json()}).then(function(j){V.IDX=j;var dv=new URLSearchParams(location.hash.slice(1)).get("dove");if(leggiLink())V.crea(true);else if(dv&&prendi(dv))V.crea(true);else vuota()}).catch(function(e){console.error(e);V.detto(t("Non riesco a scaricare l'elenco dei comuni"))})};
