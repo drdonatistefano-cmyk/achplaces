@@ -18,6 +18,7 @@ for (const c of C.filter((_, i) => i % 9 === 0)) for (const modo of ["p", "a"]) 
 }
 prova("nessun luogo due volte nello stesso viaggio", !doppi, tot + " viaggi");
 prova("gli orari vanno sempre avanti", !orari, orari); prova("nessuna tappa fuori dal raggio scelto", !lontani, lontani); prova("le giornate non sforano", !lunghi, lunghi);
+const tor = viaggio("torriglia-ge", { modo: "a", giorni: 2, giorno: "2027-01-08" }), tl = tor.G.map(luoghi); prova("Torriglia in auto: il primo giorno passa da Torriglia, e più di metà delle tappe è entro 15 km (30/12/2026)", tl[0].some(p => p.c === "Torriglia") && tl.flat().filter(p => M.km(tor.o.base, p.q) < 15).length > tl.flat().length / 2, tl.map(l => l.map(p => p.n + " (" + p.c + ")").join(", ")).join(" / "));
 const mor = viaggio("morcone-bn", { giorno: "2026-12-27", giorni: 3 }); prova("paese piccolo a piedi: finiti i luoghi vicini il giorno si fa in auto, e lo dice", mor.G.every(g => luoghi(g).length > 1) && mor.G.some(g => g.modo === "a" && g.avvisi.some(a => /serve l'auto/.test(a))), mor.G.map(g => g.modo + luoghi(g).length).join(" "));
 const ces = viaggio("cesena-fc", { giorno: "2026-12-27", giorni: 3, mangia: 1 }); prova("Cesena: finiti i locali vicini, la cena propone i più vicini oltre e lo segna", ces.G.every(g => g.cena && (!g.altCena[0].oltre || g.altCena[0].k > 1)) && ces.G.some(g => g.altCena[0].oltre));
 /* col buio non si va per scavi, castelli all'aperto e natura (27/12/2026: Castel d'Asso alle 18:05 del 28 dicembre) */

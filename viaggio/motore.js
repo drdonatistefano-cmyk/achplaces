@@ -40,6 +40,7 @@ function leggi(file){var D={l:[],r:[],p:[],e:[],ev:{}};
 /* periodi di chiusura (lavori, inverno): date intere, o [MMGG, MMGG] ogni anno */
 function inPausa(x,g){var d=+g.slice(5,7)*100+ +g.slice(8);return (x||[]).some(function(c){return typeof c[0]==="string"?g>=c[0]&&g<=c[1]:c[0]<=c[1]?d>=c[0]&&d<=c[1]:d>=c[0]||d<=c[1]})}
 function aperto(p,g){if(!p.ore)return null;if(p.ore.no&&p.ore.no.indexOf(g)>=0||inPausa(p.ore.x,g))return [];var w=p.ore.w;if(!w){var d=+g.slice(5,7)*100+ +g.slice(8);p.ore.s.some(function(s){if(s[0]<=s[1]?d>=s[0]&&d<=s[1]:d>=s[0]||d<=s[1]){w=s[2];return true}});if(!w)return p.ore.s.length?[]:null}return w[settimana(g)]}
+function diurno(p,g){var o=aperto(p,g);return !o||o.some(function(f){return f[0]<1020})}/* aperto almeno prima delle 17 */
 function chiuso(p,g){var o=aperto(p,g);return !!o&&!o.length}
 /* i luoghi all'aperto che col buio non si vedono: natura, scavi, ruderi, castelli all'aperto (27/12/2026: Castel d'Asso finiva alle 18:05 di dicembre).
    Comanda il sole anche dove abbiamo gli orari: spesso sono quelli estivi, scritti senza stagione (Ferento «fino alle 19» a dicembre).
@@ -53,13 +54,13 @@ function entra(p,g,a,d){var o=aperto(p,g);if(!o)return a;for(var i=0;i<o.length;
 /* ---- quanto vale una tappa: notorietà nella guida, UNESCO, vicinanza; di lunedì i musei scendono ---- */
 function valore(p,o,giorno){var v=100-13*Math.log(1+(p.rk||18000)/150)/Math.LN2;
   if(p.unesco)v+=10;if(p.foto)v+=3;if(p.avviso)v-=8;if(!p.vero)v-=12;
-  v-=km(o.base,p.q)*(o.modo==="p"?5:.7);if(ROCCA(p))v+=8;
+  v-=km(o.base,p.q)*(o.modo==="p"?5:2.4)/* prima ciò che è vicino (30/12/2026: da Torriglia si andava tutto a Genova) */;if(ROCCA(p))v+=8;
   if(settimana(giorno)===1&&p.cat===1&&!p.ore)v-=22;if(o.bonus)v+=o.bonus(p);
   return v}
 /* rocche, castelli, torri e palazzi storici: quello che si cerca in un borgo (Stefano 29/12/2026: «la rocca di Lugo come fai a non averla?») */
 function ROCCA(p){return p.t==="luogo"&&(p.sub==="Castelli e fortezze"||/^(rocca|castel|castello|fortezza|forte|torre|palazzo)\b/i.test(p.n))}
 /* il luogo da cui comincia il viaggio: il migliore del comune scelto. Due giorni a Lugo in auto finivano tutti a Ravenna */
-function diCasa(D,o,giorno,usati){var b=null,bv=-1e9;D.l.forEach(function(p){if(p.c!==o.nome||p.pv!==o.pv||!p.vero||!p.foto||usati[p.id]||o.via&&o.via[p.id]||o.cat&&o.cat.length&&o.cat.indexOf(p.cat)<0||km(o.base,p.q)>6||chiuso(p,giorno))return;var v=valore(p,o,giorno)+(ROCCA(p)?25:0);if(v>bv){bv=v;b=p}});return b}
+function diCasa(D,o,giorno,usati){var b=null,bv=-1e9;D.l.forEach(function(p){if(p.c!==o.nome||p.pv!==o.pv||!p.vero||!p.foto||usati[p.id]||o.via&&o.via[p.id]||o.cat&&o.cat.length&&o.cat.indexOf(p.cat)<0||km(o.base,p.q)>6||!diurno(p,giorno))return;var v=valore(p,o,giorno)+(ROCCA(p)?25:0);if(v>bv){bv=v;b=p}});return b}
 function adatti(D,o){return D.l.filter(function(p){
   if(o.cat&&o.cat.length&&o.cat.indexOf(p.cat)<0)return false;
   if(o.modo==="p"&&!p.vero)return false;
@@ -170,14 +171,16 @@ function eventiDi(D,o,g){var max=o.modo==="p"?3:20;return D.e.map(function(e){va
 /* ---- il viaggio intero. o={base,nome,pv,giorno,giorni,modo,ritmo,cat,via,fissi} ; fissi = tappe già scelte per ogni giorno (ids) ---- */
 /* chi va a piedi e ha finito i luoghi vicini: quel giorno si fa in auto nei dintorni, invece di una pagina vuota */
 function inAuto(o){return Object.assign({},o,{modo:"a",raggio:Math.min(RAGGIO.a,20),mangia:Math.max(o.mangia||0,DOVE.a[1])})}
-function modoGiorno(o,l){return o.modo==="p"&&l.some(function(p){return p.q&&km(o.base,p.q)>RAGGIO.p})?inAuto(o):o}
+/* a piedi solo se si cammina davvero: oltre 4 km in linea d'aria fra le tappe (più di un'ora di strada) quel giorno si va in auto (30/12/2026, Zola Predosa) */
+function modoGiorno(o,l){if(o.modo!=="p")return o;var s=0,q=l.filter(function(p){return p.q});ordinaVeloce(q,o).forEach(function(p,i,a){if(i)s+=km(a[i-1].q,p.q)});return s>4||q.some(function(p){return km(o.base,p.q)>RAGGIO.p})?inAuto(o):o}
 function componi(D,o){return componiDa(D,o)}
 function componiDa(D,o0){var o=o0,usati={},scarti={},G=[],piatti={},cene={};var cand=adatti(D,o);for(var kt in (o.tavole||{}))cene[o.tavole[kt]]=1;      // scelti a mano: non si ripropongono altrove
   var candP=cand;for(var i=0;i<o0.giorni;i++){o=o0.basi&&o0.basi[i]?Object.assign({},o0,o0.basi[i]):o0;cand=candP;var casa=null,g=piu(o.giorno,i),gia=((o.fissi||[])[i]||[]).map(function(id){return D.id[id]}).filter(Boolean),l;
     if(o.fissi&&o.fissi[i])l=gia.filter(function(p){return p.t==="luogo"});
     else{var lib=cand.filter(function(p){return !usati[p.id]&&!((o.fissi||[]).some(function(f){return f&&f.indexOf(p.id)>=0}))});l=scegli(lib,o,g,[]);
       /* in auto, se il comune scelto non è entrato nel primo giorno, il giorno si rifà partendo da lì */
-      if(!i&&o.modo==="a"&&!o.bonus&&!l.some(function(p){return p.c===o.nome})){casa=diCasa(D,o,g,usati);if(casa)l=scegli(lib,o,g,[casa])}}
+      if(!i&&o.modo==="a"&&!o.bonus)casa=l.filter(function(p){return p.c===o.nome&&p.pv===o.pv&&!scuro(p,g)&&diurno(p,g)})[0]||null;
+      if(!i&&o.modo==="a"&&!o.bonus&&!casa){casa=diCasa(D,o,g,usati);if(casa)l=scegli(lib,o,g,[casa])}}
     if(o0.modo==="p"){if(o0.fissi&&o0.fissi[i])o=modoGiorno(o0,l);
       else if(l.length<2){var ca=adatti(D,inAuto(o0)).filter(function(p){return !usati[p.id]}),la=scegli(ca,inAuto(o0),g,[]);if(la.length>l.length){l=la;o=inAuto(o0);cand=ca}}}
     var ev=gia.filter(function(p){return p.t==="evento"});
@@ -204,7 +207,7 @@ function allaLuce(D,o,fissi,riserve,quante){var presi={};return fissi.map(functi
       x=nuovo?senza.concat(nuovo):senza}
     /* finite le riserve: altri luoghi dei temi scelti, finché la giornata torna lunga com'era */
     if(x.length<vuole){var o2=o1.basi&&o1.basi[0]?Object.assign({},o1,o1.basi[0]):o1,gia=x.map(function(y){return D.id[y]}).filter(function(p){return p&&p.t==="luogo"}),
-        cand=adatti(D,o2).filter(function(p){return (!o.bonus||o.bonus(p)>0)&&!fissi.some(function(f){return f.indexOf(p.id)>=0})&&x.indexOf(p.id)<0&&!presi[p.id]});
+        cand=adatti(D,o2).filter(function(p){return (!o.bonus||o.bonus(p)>0)&&(!o.entro||o.entro[p.id.split("--")[0]])&&!fissi.some(function(f){return f.indexOf(p.id)>=0})&&x.indexOf(p.id)<0&&!presi[p.id]});
       scegli(cand,o2,o1.giorno,gia,1).slice(gia.length).forEach(function(p){if(x.length<vuole&&!buie(x.concat(p.id)).length)x.push(p.id)})}
     x.forEach(function(y){presi[y]=1});return x})}
 /* le frasi per chi legge: la pagina inglese cambia M.t */
@@ -246,7 +249,7 @@ function giornata(D,l,o,g,cene,piatti,sera,i,mano,pin){pin=pin||{};var alle=pin.
   var sole=tramonto(g,o.base),av=[],f=festa(g);
   if(f)av.push(dici("{f}: molti luoghi e ristoranti hanno orari diversi o sono chiusi. Controlla prima di partire.",{f:dici(f)}));
   if(settimana(g)===1&&l.some(function(p){return p.cat===1&&p.t==="luogo"&&!p.ore}))av.push(dici("È lunedì: tanti musei sono chiusi. Controlla gli orari delle tappe senza «Aperto»."));
-  if(o.modo==="a"&&o.raggio&&l.length)av.push(dici("Questo giorno tocca luoghi dei dintorni: serve l'auto."));
+  if(o.modo==="a"&&o.raggio&&l.length)av.push(dici(l.every(function(p){return p.c===o.nome})?"I luoghi di questo giorno sono lontani fra loro: serve l'auto.":"Questo giorno tocca luoghi dei dintorni: serve l'auto."));
   avvisa(T.righe,g,sole,sera);
   var oraCena=pin.c!=null?pin.c:Math.max(1170,Math.min(mano==null?1200:1410,Math.ceil((T.fine+(mano==null?30:0))/15)*15));if(pin.c==null&&ce)(aperto(ce,g)||[]).some(function(f){if(f[1]-oraCena<45)return false;if(f[0]>oraCena&&f[0]-oraCena<=90)oraCena=f[0];return true});
   var esce={giorno:g,modo:o.modo,righe:T.righe,fine:T.fine,viaggio:T.viaggio,pausa:pr?null:(l.length?dove:null),pranzo:pr,altPranzo:alt,cena:ce,altCena:altC,cenaAlle:oraCena,pin:pin,piatto:pi,piattoCena:pi2,daPranzo:qui||null,daCena:o.modo==="a"||!l.length?null:l[l.length-1],qPranzo:qui?qui.q:null,qCena:qc,sera:sera||[],avvisi:av,eventi:eventiDi(D,o,g),sole:sole};avvisaCena(esce);return esce}
