@@ -157,6 +157,7 @@ N.entra=function(pv){return fatti(pv).then(function(l){if(OFF[pv]!=null)l.forEac
 N.trovali=function(l){var p={};l.forEach(function(id){if(NP[id]==null)p[pvDi(id)]=1});p=Object.keys(p).filter(function(k){return OFF[k]!=null});return Promise.all(p.map(N.entra)).then(function(){return l.filter(function(id){return NP[id]!=null}).map(function(id){return NP[id]})})};
 N.risolvi=function(){return N.trovali(S.pl.slice()).then(function(){S.pl=S.pl.filter(function(id){return NP[id]!=null})})};
 N.idDi=function(i){var l=I.luoghi[i],pv=I.comuni[l[1]][1],f=N.FL[pv];return f?f[i-OFF[pv]][0]:null};N.fatto=function(i){var pv=I.comuni[I.luoghi[i][1]][1],f=N.FL[pv];return f?f[i-OFF[pv]]:null};
+N.posto=function(id){return NP[id]};
 N.scelti_=function(){return S.pl.filter(function(id){return NP[id]!=null}).map(function(id){return NP[id]})};
 N.apiedi=function(){if(S.area!=null||!S.pl.length)return S.liv==="comune";var c=S.pl[0].split("--")[0];return S.pl.every(function(id){return id.split("--")[0]===c})};
 function tappa(i){var l=I.luoghi[i];return {t:"l",i:i,n:l[0],c:l[1],la:l[2],lo:l[3],m:l[4],s:l[5],m_:0,q:-1,fermo:1}}
