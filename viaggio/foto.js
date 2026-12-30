@@ -21,7 +21,7 @@ function file(n){var r=Math.ceil(n/3),f=[],i;for(i=0;i<r;i++)f.push(Math.floor(n
 function tutte(){var r=[];V.G.forEach(function(g,i){var n=0;g.righe.forEach(function(k){if(k.x.t!=="luogo")return;n++;var v=voce(k.x,{ora:M.hhmm(k.a),num:n,g:i});if(v.f)r.push(v)})});return r}
 V.fotoTutte=function(){TUTTE=tutte();return TUTTE.length>1?'<button class="ftutte" data-az="fototutte" data-v="0">'+IC+"<span>"+t("Tutte le foto dell'itinerario")+"</span><b>"+TUTTE.length+"</b></button>":""};
 V.fotoGiorno=function(i){var l=[],k=0,h="";TUTTE.forEach(function(v,j){if(v.g===i)l.push([v,j])});if(!l.length)return "";
-  file(l.length).forEach(function(n){for(var j=0;j<n;j++,k++)h+='<button data-az="fototutte" data-v="'+l[k][1]+'" style="grid-column:span '+12/n+'" aria-label="'+e(l[k][0].num+", "+l[k][0].n)+'">'+img(l[k][0].f,l[k][0].mini,"",true)+'<i class="n">'+l[k][0].num+"</i></button>"});
+  file(l.length).forEach(function(n){for(var j=0;j<n;j++,k++)h+='<button data-az="fototutte" data-v="'+l[k][1]+'" style="grid-column:span '+12/n+";--f:"+(n===1?"16/8.5":n===2?"4/3":"1")+'" aria-label="'+e(l[k][0].num+", "+l[k][0].n)+'">'+img(l[k][0].f,l[k][0].mini,"",true)+"</button>"});
   return '<div class="fgiorno">'+h+"</div>"};
 V.az.fototutte=function(i){TUTTE=tutte();LISTA=TUTTE;if(LISTA.length)apri(Math.min(+i,LISTA.length-1))};
 

@@ -3,6 +3,7 @@ var INGLESE={
 "Copia il link": "Copy link",
 "Link copiato": "Link copied",
 "dal {d}": "from {d}",
+"Dal {a} al {b}": "{a} to {b}",
 "Altre idee per questo viaggio": "More ideas for this trip",
 "Le scrive l'intelligenza artificiale che usi già": "Written by the AI assistant you already use",
 "Storia, curiosità e dettagli di ogni tappa": "History, stories and details for every stop",
