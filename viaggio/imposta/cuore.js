@@ -48,31 +48,70 @@ N.centro=function(liv,area){var f=N.dentro(liv,area),a=[1e9,1e9,-1e9,-1e9];if(ar
 /* i colori chiari dei puntini sulla cartina scura di Scorri: scritti qui perché Safari non applica «filter» dentro un disegno */
 var CHIARI={storia:"#ff7f4d",arte:"#dd90f2",sacro:"#9dabff",borghi:"#e6bb6e",natura:"#74e6b4",gusto:"#ffd23a",eventi:"#63bcff"};
 var strade=function(m,passo,col){return Object.keys(m).map(function(k){var v={};m[k]=passo?m[k].filter(function(p){var q=p.split(" "),c=Math.round(q[0]/passo)+"|"+Math.round(q[1]/passo);return v[c]?0:(v[c]=1)}):m[k];return '<path class="pt" style="stroke:'+(col||COL)[k]+'" d="'+m[k].map(function(p){return "M"+p+"h0"}).join("")+'"/>'}).join("")};
-/* l'iconcina di una voce (icone.js) */
+/* l'iconcina di una scelta e di una voce (icone.js) */
+N.icoScelta=function(k){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICOSCELTE[k]+"</svg>"};
 N.icoVoce=function(i){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICOVOCI[I.voci[i][1]]+"</svg>"};
 N.mini=function(liv,area,voci,intera){var b=N.centro(liv,area),v=b.map(function(x){return x.toFixed(1)}).join(" ");return '<svg class="mini'+(area==null?" ita":"")+'" viewBox="'+v+'" preserveAspectRatio="xMidYMid '+(intera?"meet":"slice")+'" aria-hidden="true">'+(intera?'<use class="int" href="intorno.svg?v=1#intorno"/><use class="alone" href="#italia"/><use class="alone al2" href="#italia"/><use class="costa" href="#italia"/>':"")+'<use href="#italia"/>'+strade(N.punti(liv,area,voci).m,Math.max(b[2],b[3])/(intera?90:30),intera&&CHIARI).replace(/^.*$/,function(p){return (intera?p.replace(/class="pt"/g,'class="pt om"'):"")+p})+"</svg>"};
 
 /* ---- la cartina: si toccano regioni, zone o comuni; i puntini sono i posti dei temi scelti ---- */
 var corto=function(s){return /^Emilia/.test(s)?s:s.replace(/-.*|, .*/,"")};
-N.cartina=function(el){el.innerHTML='<svg class="cart" preserveAspectRatio="xMidYMid meet" role="group" aria-label="'+t("Cartina d'Italia")+'"><use class="int" href="intorno.svg?v=1#intorno"/><use class="riva" href="#italia"/><g class="rg">'+I.regioni.map(function(r,i){return '<path data-r="'+i+'" d="'+r[1]+'"/>'}).join("")+'</g><g class="ptt"></g><g class="et"></g></svg><button class="tutta" data-f="italia" hidden>'+t("Tutta Italia")+'</button>';
-  var sv=$("svg",el),v=null,an=0,K="";
-  function etichette(){var l=S.liv==="citta"?"comune":S.liv,w=el.clientWidth||360,h=el.clientHeight||300,k=Math.max(v[2]/w,v[3]/h),fs=(l==="regione"?14.500:13.500)*k,ox=v[0]+v[2]/2-w*k/2,oy=v[1]+v[3]/2-h*k/2,occ=[],o="",a=N.aree(l).slice(0,l==="comune"?90:60);
-    if(S.area!=null&&(S.liv==="comune"||S.liv==="citta"))a=a.filter(function(x){return x[0]===S.area}).concat(a.filter(function(x){return x[0]!==S.area}));
-    a.forEach(function(x){var c=N.cen[l]&&N.cen[l][x[0]];if(!c){var b=N.centro(l,x[0]);c=[b[0]+b[2]/2,b[1]+b[3]/2];(N.cen[l]=N.cen[l]||{})[x[0]]=c}
-      var tx=corto(N.nome(l,x[0]))+" "+num(x[1]),tw=tx.length*7*k+12*k,th=26*k,bx=[c[0]-tw/2,c[1]-th/2,c[0]+tw/2,c[1]+th/2];if(bx[0]<ox+4*k||bx[1]<oy+4*k||bx[2]>ox+w*k-4*k||bx[3]>oy+h*k-4*k)return;
-      if(occ.some(function(q){return bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1]}))return;occ.push([bx[0]-3*k,bx[1]-5*k,bx[2]+3*k,bx[3]+5*k]);var on=S.area===x[0]&&l===(S.liv==="citta"?"comune":S.liv);
-      o+='<g class="eti'+(on?" on":"")+'" data-f="area" data-v="'+x[0]+'" role="button" tabindex="0" aria-label="'+esc(tx)+'"><rect x="'+bx[0]+'" y="'+bx[1]+'" width="'+tw+'" height="'+th+'" rx="'+th/2+'"/><text x="'+c[0]+'" y="'+(c[1]+fs*.350)+'" font-size="'+fs+'" stroke-width="'+3.200*k+'" text-anchor="middle">'+esc(corto(N.nome(l,x[0])))+' <tspan font-size="'+fs*.86+'">'+num(x[1])+"</tspan></text></g>"});$(".et",sv).innerHTML=o}
-  function va(b){cancelAnimationFrame(an);var da=v||b,t0=performance.now(),d=v&&!matchMedia("(prefers-reduced-motion:reduce)").matches?320:0;$(".et",sv).innerHTML="";(function f(t){var p=d?Math.min(1,(t-t0)/d):1;p=1-Math.pow(1-p,3);v=b.map(function(x,i){return da[i]+(x-da[i])*p});sv.setAttribute("viewBox",v.join(" "));if(p<1)an=requestAnimationFrame(f);else etichette()})(t0)}
-  function agg(){var b=S.area!=null?N.centro(S.liv,S.area):[0,0,903,1066],k=b.join();$(".ptt",sv).innerHTML=strade(N.punti().m,S.area==null?5:0);var ar=N.aree("regione"),mx=ar.length?ar[0][1]:1,q={};ar.forEach(function(x){q[x[0]]=x[1]});T(".rg path",sv).forEach(function(p,i){p.style.fillOpacity=N.chiavi().length?.15+.85*Math.sqrt((q[i]||0)/mx):.5;p.classList.toggle("on",S.liv==="regione"&&S.area===i)});$(".tutta",el).hidden=S.area==null;sv.classList.toggle("ita",S.area==null);if(k!==K){K=k;va(b)}else etichette()}
-  new ResizeObserver(function(){if(v)etichette()}).observe(el);
-  sv.addEventListener("click",function(e){var p=e.target.closest("path[data-r]");if(p&&!e.target.closest("[data-f]")){if(S.liv==="regione")fai("area",p.dataset.r);else{/* si avvicina alla regione toccata */va(N.centro("regione",+p.dataset.r));K="";$(".tutta",el).hidden=false}}});
+/* 30/12/2026 (Stefano 11:11: «dovrebbe essere possibile zoomarla e ci dovrebbero essere un po' più di comuni, pur mantenendo estremamente elegante il tutto»):
+   si ingrandisce con la rotella, con due dita e coi tasti, si sposta trascinando. I nomi si diradano da soli: prima i posti più ricchi, avvicinandosi tutti gli altri;
+   chi non ha spazio per il nome resta un puntino da toccare. Da vicino arrivano i confini precisi (contorni.json) */
+N.cartina=function(el){var IT=[0,0,903,1066],MIN=22;
+  el.innerHTML='<svg class="cart" preserveAspectRatio="xMidYMid meet" role="group" aria-label="'+t("Cartina d'Italia")+'"><use class="int" href="intorno.svg?v=1#intorno"/><path class="riva" d="'+I.regioni.map(function(r){return r[1]}).join("")+'"/><g class="rg">'+I.regioni.map(function(r,i){return '<path data-r="'+i+'" d="'+r[1]+'"/>'}).join("")+'</g><path class="pv" d=""/><g class="ptt"></g><g class="et"></g></svg><small class="cred" hidden>'+t("Confini ISTAT")+'</small><div class="zoom" role="group" aria-label="'+t("Cartina d'Italia")+'"><button data-z="1" aria-label="'+t("Avvicina")+'">'+ico("piu")+'</button><button data-z="-1" aria-label="'+t("Allontana")+'">'+ico("meno")+'</button><button class="tutta" data-f="italia" aria-label="'+t("Tutta Italia")+'" title="'+t("Tutta Italia")+'" hidden>'+N.icoScelta("italia")+"</button></div>";
+  var sv=$("svg",el),host=el.parentNode,v=null,an=0,K="",mano=0,fine=0,passo=-1,PT=null;
+  /* quanto vale un punto dello schermo sulla cartina, e dove comincia il disegno */
+  function mis(){var w=el.clientWidth||360,h=el.clientHeight||300,k=Math.max(v[2]/w,v[3]/h);return {w:w,h:h,k:k,x:v[0]+v[2]/2-w*k/2,y:v[1]+v[3]/2-h*k/2}}
+  function centro(l,i){var m=N.cen[l]||(N.cen[l]={}),c=m[i];if(!c){if(l==="comune"){var q=I.comuni[i];c=[X(q[3]),Y(q[2])]}else{var b=N.centro(l,i);c=[b[0]+b[2]/2,b[1]+b[3]/2]}m[i]=c}return c}
+  /* i nomi non finiscono sotto la barra di ricerca, «Vicino a me» e i tasti */
+  function coperti(m){var a=el.getBoundingClientRect();return T(".ds>*,.ch,.zoom,.cred",host).map(function(x){return x.getBoundingClientRect()}).filter(function(r){return r.width}).map(function(r){return [m.x+(r.left-a.left-6)*m.k,m.y+(r.top-a.top-6)*m.k,m.x+(r.right-a.left+6)*m.k,m.y+(r.bottom-a.top+6)*m.k]})}
+  function etichette(){var l=S.liv==="citta"?"comune":S.liv,com=l==="comune",m=mis(),k=m.k,ox=m.x,oy=m.y,w=m.w*k,h=m.h*k,occ=coperti(m),o="",p="",soli=[],n=0,tetto=Math.max(14,Math.min(64,m.w*m.h/9500));
+    var a=N.aree(l).filter(function(x){var c=centro(l,x[0]);return c[0]>ox&&c[0]<ox+w&&c[1]>oy&&c[1]<oy+h});if(S.area!=null)a=a.filter(function(x){return x[0]===S.area}).concat(a.filter(function(x){return x[0]!==S.area}));
+    a.forEach(function(x,j){var c=centro(l,x[0]),on=S.area===x[0],nome=corto(N.nome(l,x[0])),g=on||!com||n<tetto*.36,fs=(l==="regione"?14.500:g?13.500:12)*k,q=num(x[1]),tw=((nome.length+q.length+1)*(g?7:6.100)+(on?14:6))*k,th=(on?26:20)*k,bx=[c[0]-tw/2,c[1]-th/2,c[0]+tw/2,c[1]+th/2];
+      /* al bordo il nome scelto rientra, gli altri si tolgono */
+      if(n>=tetto||bx[0]<ox+4*k||bx[1]<oy+4*k||bx[2]>ox+w-4*k||bx[3]>oy+h-4*k||occ.some(function(z){return bx[0]<z[2]&&bx[2]>z[0]&&bx[1]<z[3]&&bx[3]>z[1]})){if(com)soli.push([x,c]);return}
+      n++;occ.push([bx[0]-(g?9:6)*k,bx[1]-(g?7:5)*k,bx[2]+(g?9:6)*k,bx[3]+(g?7:5)*k]);
+      /* l'area da toccare è più alta del nome */
+      o+='<g class="eti'+(on?" on":g?"":" min")+'" data-f="area" data-v="'+x[0]+'" role="button" tabindex="0" aria-label="'+esc(nome+" "+q)+'"><rect x="'+bx[0]+'" y="'+bx[1]+'" width="'+tw+'" height="'+th+'" rx="'+th/2+'"/><text x="'+c[0]+'" y="'+(c[1]+fs*.350)+'" font-size="'+fs+'" stroke-width="'+3.200*k+'" text-anchor="middle">'+esc(nome)+' <tspan font-size="'+fs*.86+'">'+q+"</tspan></text></g>"});
+    if(com&&soli.length<240)soli.forEach(function(s){var c=s[1];if(occ.some(function(z){return c[0]>z[0]&&c[0]<z[2]&&c[1]>z[1]&&c[1]<z[3]}))return;p+='<g class="solo" data-f="area" data-v="'+s[0][0]+'"><title>'+esc(N.nome(l,s[0][0]))+" "+num(s[0][1])+'</title><circle class="tocca" cx="'+c[0]+'" cy="'+c[1]+'" r="'+9*k+'"/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+2.200*k+'"/></g>'});
+    $(".et",sv).innerHTML=p+o}
+  function mostra(){sv.setAttribute("viewBox",v.join(" "));var k=mis().k;sv.classList.toggle("vicina",k<.8);$(".cred",el).hidden=k>=.8;if(k<.8)precisi();$(".tutta",el).hidden=S.area==null&&!mano;$('[data-z="1"]',el).disabled=Math.min(v[2],v[3])<=MIN*1.02;$('[data-z="-1"]',el).disabled=v[2]>=IT[2]*1.15||v[3]>=IT[3]*1.15;etichette()}
+  /* i confini precisi si scaricano una volta sola, la prima volta che ci si avvicina */
+  function precisi(){if(fine)return;fine=1;fetch("contorni.json?v=1").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){T(".rg path",sv).forEach(function(p,i){p.setAttribute("d",d.r[i])});$(".riva",sv).setAttribute("d",d.r.join(""));$(".pv",sv).setAttribute("d",d.p);var q=document.createElementNS("http://www.w3.org/2000/svg","path");q.setAttribute("class","int");q.setAttribute("fill-rule","evenodd");q.setAttribute("d",d.n);sv.replaceChild(q,$(".int",sv))}).catch(function(){setTimeout(function(){fine=0},8000)})}
+  /* i puntini dei temi: più ci si avvicina, più sono fitti */
+  function puntini(nuovi){var p=v&&mis().k<.8?0:S.area==null?5:0;if(!nuovi&&p===passo)return;passo=p;if(nuovi||!PT)PT=N.punti().m;var m={};Object.keys(PT).forEach(function(x){m[x]=PT[x]});$(".ptt",sv).innerHTML=strade(m,p)}
+  function va(b){cancelAnimationFrame(an);var da=v||b,t0=performance.now(),d=v&&!matchMedia("(prefers-reduced-motion:reduce)").matches?320:0;(function f(ora){var p=d?Math.max(0,Math.min(1,(ora-t0)/d)):1;p=1-Math.pow(1-p,3);v=b.map(function(x,i){return da[i]+(x-da[i])*p});mostra();if(p<1)an=requestAnimationFrame(f);else puntini()})(t0)}
+  /* la vista ferma nei limiti: mai più larga dell'Italia, mai lontana da lei */
+  function limiti(b){var m=mis(),w=m.w*b.k,h=m.h*b.k,k=b.k,cx=Math.max(0,Math.min(IT[2],b.x+w/2)),cy=Math.max(0,Math.min(IT[3],b.y+h/2));return [cx-w/2,cy-h/2,w,h]}
+  function stretta(k){var m=mis(),hi=Math.max(IT[2]/m.w,IT[3]/m.h)*1.150;return Math.max(MIN/Math.min(m.w,m.h),Math.min(hi,k))}
+  /* ingrandisce tenendo fermo il punto sotto le dita o il cursore */
+  function zoom(f,px,py,dolce){var m=mis(),k=stretta(m.k*f),b;if(px==null){px=m.w/2;py=m.h/2}b=limiti({k:k,x:m.x+px*(m.k-k),y:m.y+py*(m.k-k)});mano=1;if(dolce)va(b);else{cancelAnimationFrame(an);v=b;fermo()}}
+  var at=0,qz=0;function fermo(){if(!at)at=requestAnimationFrame(function(){at=0;mostra()});clearTimeout(qz);qz=setTimeout(puntini,160)}
+  function agg(){var b=S.area!=null?N.centro(S.liv,S.area):IT,k=b.join();PT=null;var ar=N.aree("regione"),mx=ar.length?ar[0][1]:1,q={};ar.forEach(function(x){q[x[0]]=x[1]});T(".rg path",sv).forEach(function(p,i){p.style.fillOpacity=N.chiavi().length?.15+.85*Math.sqrt((q[i]||0)/mx):.5;p.classList.toggle("on",S.liv==="regione"&&S.area===i)});sv.classList.toggle("ita",S.area==null);
+    /* chi si è già avvicinato e tocca un posto che vede resta dov'è */
+    if(!v||N.intera||k!==K&&!(mano&&resta())){mano=0;va(b)}else mostra();N.intera=0;K=k;puntini(1)}
+  function resta(){if(S.area==null)return true;if(S.liv!=="comune"&&S.liv!=="citta")return false;var m=mis(),c=centro("comune",S.area);return m.k<.45*Math.max(IT[2]/m.w,IT[3]/m.h)&&c[0]>m.x&&c[0]<m.x+m.w*m.k&&c[1]>m.y&&c[1]<m.y+m.h*m.k}
+  new ResizeObserver(function(){if(v)mostra()}).observe(el);
+  /* dita, mouse e rotella valgono su tutta la parte della cartina, anche sul mare e dietro la barra di ricerca */
+  var D={},nd=0,mosso=0,U=null,fuori=function(x){return x.closest&&x.closest(".ds,.ch,.fatto,.zoom")};
+  function dita(){var l=Object.keys(D).map(function(i){return D[i]}),r=el.getBoundingClientRect(),x=0,y=0;l.forEach(function(q){x+=q[0]/l.length;y+=q[1]/l.length});return {x:x-r.left,y:y-r.top,d:l.length>1?Math.hypot(l[0][0]-l[1][0],l[0][1]-l[1][1]):0}}
+  host.addEventListener("pointerdown",function(e){if(!v||fuori(e.target)||e.button)return;if(!nd)mosso=0;if(!D[e.pointerId])nd++;D[e.pointerId]=[e.clientX,e.clientY];U=dita();U.x0=U.x;U.y0=U.y});
+  window.addEventListener("pointermove",function(e){if(!D[e.pointerId])return;if(e.pointerType==="mouse"&&!e.buttons)return via(e);D[e.pointerId]=[e.clientX,e.clientY];var q=dita();if(!mosso&&nd<2&&Math.hypot(q.x-U.x0,q.y-U.y0)<6)return;if(!mosso){mosso=1;host.classList.add("trascina");cancelAnimationFrame(an)}
+    var m=mis(),k=U.d&&q.d?stretta(m.k*U.d/q.d):m.k;mano=1;v=limiti({k:k,x:m.x+U.x*m.k-q.x*k,y:m.y+U.y*m.k-q.y*k});q.x0=U.x0;q.y0=U.y0;U=q;fermo()});
+  function via(e){if(!D[e.pointerId])return;delete D[e.pointerId];nd--;if(nd){U=dita();U.x0=U.x;U.y0=U.y}else{host.classList.remove("trascina");if(mosso)setTimeout(function(){mosso=0},60)}}
+  window.addEventListener("pointerup",via);window.addEventListener("pointercancel",via);
+  host.addEventListener("click",function(e){if(mosso&&!fuori(e.target)){e.stopPropagation();e.preventDefault()}},true);
+  host.addEventListener("wheel",function(e){if(!v||fuori(e.target))return;e.preventDefault();var r=el.getBoundingClientRect(),d=e.deltaY*(e.deltaMode===1?18:1);zoom(Math.exp(Math.max(-90,Math.min(90,d))*(e.ctrlKey?.011:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  el.addEventListener("click",function(e){var z=e.target.closest("[data-z]");if(z)zoom(z.dataset.z>0?.5:2,null,null,1)});
+  sv.addEventListener("click",function(e){var p=e.target.closest("path[data-r]");if(p&&!e.target.closest("[data-f]")){if(S.liv==="regione")fai("area",p.dataset.r);else if(mis().k>.8){/* si avvicina alla regione toccata */mano=1;va(N.centro("regione",+p.dataset.r))}}});
   return agg};
 N.cen={};
 
 /* ---- scelte ---- */
 var az=N.az;
 az.liv=function(v){if(S.liv===v)return;var da=S.liv,a=S.area;S.liv=v;if(a==null&&S.base!=null&&(da==="zona"||da==="regione")){a=S.base;da="comune"}if(a!=null){/* si allarga o si stringe restando lì; un comune senza zona si ricorda per il passo dopo */var c=da==="comune"||da==="citta"?a:N.aree("comune").map(function(x){return x[0]}).filter(N.dentro(da,a))[0];S.base=c;S.area=c==null?null:v==="regione"?I.comuni[c][4]:v==="zona"?(I.comuni[c][5].length?I.comuni[c][5][0]:null):c;if(c!=null&&S.area==null)N.detto(t("{p} non sta in una delle zone della guida: scegline una",{p:I.comuni[c][0]}))}};
-az.area=function(v){v=+v;S.base=null;S.area=S.area===v?null:v};az.italia=function(){S.area=S.base=null};
+az.area=function(v){v=+v;S.base=null;S.area=S.area===v?null:v};az.italia=function(){S.area=S.base=null;N.intera=1};
 az.vicino=function(){if(!navigator.geolocation)return N.detto(t("Il telefono non dà la posizione"));navigator.geolocation.getCurrentPosition(function(p){var m=null,b=1e9;I.comuni.forEach(function(c,i){if(!c[6])return;var d=km(p.coords.latitude,p.coords.longitude,c[2],c[3])-Math.min(c[6],20)*.15;if(d<b){b=d;m=i}});if(m!=null){S.liv="citta";S.area=m;S.base=null;N.agg()}},function(){N.detto(t("Non riesco a leggere la posizione: scrivi il nome del posto"))},{timeout:9000});return false};
 az.voce=function(v){if(S.voci[v])delete S.voci[v];else S.voci[v]=2};
 az.piu=function(v){S.voci[v]=S.voci[v]?Math.min(3,S.voci[v]+1):2};az.meno=function(v){S.voci[v]=(S.voci[v]||0)-1;if(S.voci[v]<1)delete S.voci[v]};
@@ -95,7 +134,7 @@ az.vaia=function(v){v=v.split("|");S.base=null;S.liv=v[0];S.area=+v[1]};az.trova
 N.cerca=function(){return '<div class="cerca">'+ico("cerca")+'<input data-cerca type="search" autocomplete="off" enterkeyhint="search" aria-label="'+t("Cerca un posto")+'" placeholder="'+t("Comune, zona o regione")+'"><div class="sugg" hidden></div></div>'};
 /* Invio prende il primo suggerimento */
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.matches&&e.target.matches("[data-cerca]")){var b=e.target.parentNode.querySelector(".sugg button");if(b){e.preventDefault();e.target.blur();b.click()}}});
-N.livelli=function(){return '<div class="livelli" role="group" aria-label="'+t("Quanto è grande il viaggio")+'">'+LIV.map(function(l){return '<button data-f="liv" data-v="'+l[0]+'" aria-pressed="'+(S.liv===l[0])+'">'+t(l[1])+"</button>"}).join("")+"</div>"};
+N.livelli=function(){return '<div class="livelli" role="group" aria-label="'+t("Quanto è grande il viaggio")+'">'+LIV.map(function(l){return '<button data-f="liv" data-v="'+l[0]+'" aria-pressed="'+(S.liv===l[0])+'">'+N.icoScelta("l"+l[0])+t(l[1])+"</button>"}).join("")+"</div>"};
 /* 29/12/2026 (Stefano 18:04 «quei giorni tondi non sono molto eleganti»): meno, quanti, più */
 N.giorni=function(){var b=function(n,k,l){return '<button data-f="g" data-v="'+n+'" aria-label="'+t(l)+'"'+(n<1||n>7?" disabled":"")+">"+ico(k)+"</button>"};return '<div class="giorni" role="group" aria-label="'+t("Quanti giorni")+'">'+b(S.g-1,"meno","Un giorno in meno")+'<b aria-live="polite">'+t(S.g===1?"1 giorno":"{n} giorni",{n:S.g})+"</b>"+b(S.g+1,"piu","Un giorno in più")+"</div>"};
 N.quando=function(){return '<label class="quando"><span>'+t("Dal")+'</span><input type="date" data-data value="'+S.d+'" min="'+N.oggi+'"></label>'};
