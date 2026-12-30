@@ -687,6 +687,7 @@ body.inluogo #strum{display:none}
 .attivi .af{background:var(--terra-soft)!important;border-color:transparent!important;color:var(--terra-ink)!important;font-weight:600!important;min-height:32px}.attivi .af b{color:inherit!important}
 .attivi .azz{background:none!important;color:var(--ink)!important;border:1px solid #c3cbc5!important;font-weight:600!important}
 .altri{border-radius:24px!important}
+.invsal{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:14px 0 6px;padding:10px 16px;min-height:66px;border-radius:18px;background:var(--verde-f,#1e6b4f);color:#fff;text-decoration:none}.invsal svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}@media(min-width:700px){.invsal{justify-self:start;padding-right:34px}}.invsal b{display:block;font-size:17px;line-height:1.25}.invsal small{font-size:14px;opacity:.9}
 /* elenco con foto piccole: una riga sottile per luogo, le informazioni in fila */
 .vinfo{display:none}.vinfo span+span::before{content:" · "}.vinfo .chiuso,.fattiS .chiuso{color:#a3341a;font-weight:600}
 html.fitto .elenco-pag{grid-template-columns:minmax(0,1fr)!important;row-gap:0!important}html.fitto #vista>.elenco-pag::before{margin-bottom:0}
@@ -1843,12 +1844,14 @@ function vistaGruppi(gg,h){
 }
 var L0=[];
 var CUORE_V='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.300S4 15.300 4 9.600A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8 2.600c0 5.700-8 10.700-8 10.700z"/></svg>';
+/* 30/12/2026 (Stefano 14:26): dai luoghi salvati si parte subito per il viaggio; l'indirizzo è quello di «Imposta il viaggio», coi luoghi già scelti */
+function invitoSalvati(l){return '<a class="invsal" href="../viaggio/imposta/#zona..1...giusto..'+l.slice(0,40).map(function(p){return p.id.indexOf("--")>0?p.id:p.comSlug+"--"+p.id}).join("_")+'">'+LIN.viaggio+"<span><b>Fanne un viaggio</b><small>Con la guida da sfogliare</small></span></a>"}
 function vistaElenco(l,salvPag){
   var V=document.getElementById("vista");L0=l;
   if(!l.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvPag?CUORE_V+"<b>Niente di salvato</b><p>Apri un luogo e tocca il cuore: lo ritrovi qui.</p>":"Nessun luogo con questi filtri.")+(salvPag?'<button id="vuotoGuida">Sfoglia la guida</button>':'<button id="vuotoTutto">Togli i filtri</button>')+"</div></div>";
     var bg=document.getElementById("vuotoGuida");if(bg)bg.onclick=function(){document.querySelector('nav.basso [data-v="elenco"]').click()};
     var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();esciZona();tutto()};return}
-  var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
+  var h='<div class="pagina elenco-pag">'+(salvPag?invitoSalvati(l):barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
   if(!salvPag)h+='<p class="testa solovoce" role="status">'+(gg?gg.list:l).length.toLocaleString("it-IT")+" "+((gg?gg.list:l).length===1?"luogo":"luoghi")+" in "+esc(V0.name)+(k?" · "+esc(FVMM[k].l):"")+"</p>";
   if(!salvPag)h+=ledeArea();
