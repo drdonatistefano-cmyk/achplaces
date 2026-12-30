@@ -161,12 +161,14 @@ N.posto=function(id){return NP[id]};
 N.scelti_=function(){return S.pl.filter(function(id){return NP[id]!=null}).map(function(id){return NP[id]})};
 N.apiedi=function(){if(S.area!=null||!S.pl.length)return S.liv==="comune";var c=S.pl[0].split("--")[0];return S.pl.every(function(id){return id.split("--")[0]===c})};
 function tappa(i){var l=I.luoghi[i];return {t:"l",i:i,n:l[0],c:l[1],la:l[2],lo:l[3],m:l[4],s:l[5],m_:0,q:-1,fermo:1}}
-/* i luoghi scelti in giornate: un giro solo che li tocca tutti, tagliato dove conviene; mai più di sette al giorno, mai più ore di quelle che ha */
+/* i luoghi scelti in giornate: un giro solo che li tocca tutti, tagliato dove conviene; mai più di sette al giorno, mai più ore di quelle che ha,
+   e mai due luoghi lontani nello stesso giorno se i giorni bastano (30/12/2026: Colosseo e Pompei insieme erano nove ore di auto col rientro) */
+var VICINI=90;
 function spartisci(L,max,oreg){var n=L.length;if(!n)return [];var D=L.map(function(a){return L.map(function(b){return a===b?0:strada(a,b).m})}),o=[0],r=L.map(function(_,i){return i}).slice(1);
   while(r.length){var u=o[o.length-1],k=0;r.forEach(function(x,j){if(D[u][x]<D[u][r[k]])k=j});o.push(r.splice(k,1)[0])}
   for(var gi=0,mig=true;mig&&gi<30;gi++){mig=false;for(var a=0;a<n-1;a++)for(var b=a+1;b<n;b++){var p=o[a],q=o[b],pr=a?o[a-1]:o[n-1],su=b<n-1?o[b+1]:o[0];if(pr===q||su===p)continue;if(D[pr][q]+D[p][su]<D[pr][p]+D[q][su]-.5){o=o.slice(0,a).concat(o.slice(a,b+1).reverse(),o.slice(b+1));mig=true}}}
   var best=null;for(var st=0;st<n;st++){var w=o.slice(st).concat(o.slice(0,st)),F=[[0]],B=[[]];
-    for(var g=1;g<=max;g++){F[g]=[];B[g]=[];for(var j=1;j<=n;j++){var t=0,f=1e12,bi=0;for(var i=j-1;i>=0&&j-i<=7;i--){t+=(L[w[i]].m||60)+(i<j-1?D[w[i]][w[i+1]]:0);var pre=F[g-1][i];if(pre==null)continue;var c=pre+t+Math.max(0,t-oreg)*20+Math.max(0,j-i-5)*60+15*(j-i-n/max)*(j-i-n/max);if(c<f){f=c;bi=i}}if(f<1e12){F[g][j]=f;B[g][j]=bi}}}
+    for(var g=1;g<=max;g++){F[g]=[];B[g]=[];for(var j=1;j<=n;j++){var t=0,f=1e12,bi=0;for(var i=j-1;i>=0&&j-i<=7;i--){t+=(L[w[i]].m||60)+(i<j-1?D[w[i]][w[i+1]]+Math.max(0,D[w[i]][w[i+1]]-VICINI)*20:0);var pre=F[g-1][i];if(pre==null)continue;var c=pre+t+Math.max(0,t-oreg)*20+Math.max(0,j-i-5)*60+15*(j-i-n/max)*(j-i-n/max);if(c<f){f=c;bi=i}}if(f<1e12){F[g][j]=f;B[g][j]=bi}}}
     for(g=1;g<=max;g++)if(F[g][n]!=null&&(!best||F[g][n]<best.f)){var x=[],e=n;for(var h=g;h>0;h--){x.unshift(w.slice(B[h][e],e).map(function(y){return L[y]}));e=B[h][e]}best={f:F[g][n],x:x}}}
   return best?best.x:[]}
 var OREG=function(){return {calmo:400,giusto:480,pieno:560}[S.ri]||480};
@@ -192,7 +194,7 @@ function piano(L,g){var D=spartisci(L,g,OREG()),n=D.length;if(n<2)return D.map(f
     if(tr&&(tr.m>330||tr.m+D[j].reduce(function(s,y,k){return s+(y.m||60)+(k?strada(D[j][k-1],y).m:0)},0)>600)){/* oltre cinque ore e mezza si arriverebbe tardi, d'inverno col buio: quel giorno ci si sposta e basta */for(var z=Math.max(1,Math.round(tr.a/540));z>0;z--)o.push({v:1,tr:tr});tr=null}o.push({l:D[j],tr:tr})});
   return o}
 /* quanti giorni servono perché ogni luogo scelto ci stia, spostamenti compresi */
-var minimo=function(L){for(var g=1;g<7;g++){var x=spartisci(L,g,OREG());if(x.length&&x.every(function(l){return l.length<7&&l.reduce(function(s,y,i){return s+(y.m||60)+(i?strada(l[i-1],y).m:0)},0)<=OREG()+30}))return g}return 7};
+var minimo=function(L){for(var g=1;g<7;g++){var x=spartisci(L,g,OREG());if(x.length&&x.every(function(l){return l.length<7&&l.every(function(y,i){return !i||strada(l[i-1],y).m<=VICINI})&&l.reduce(function(s,y,i){return s+(y.m||60)+(i?strada(l[i-1],y).m:0)},0)<=OREG()+30}))return g}return 7};
 N.conto=function(){var L=N.scelti_().map(tappa);if(!L.length)return {giorni:1,visite:1,via:0,k:0,a:0,nave:[],lungo:false};var ch=S.pl.join()+S.ri+N.ci;if(N.conto.k===ch)return N.conto.v;var p=N.apiedi()?[{l:L}]:piano(L,minimo(L)),quanti=N.apiedi()?minimo(L):p.length,c={giorni:quanti,via:0,k:0,a:0,nave:[],lungo:false},u=null;
   if(!N.apiedi())p=giornate(L,Math.min(7,quanti));p.forEach(function(x){if(x.v)c.via++;if(x.tr&&x.tr!==u){u=x.tr;c.k+=x.tr.k;c.a+=x.tr.a}});c.visite=c.giorni-c.via;c.lungo=c.a>=180;
   /* le isole da raggiungere: tutte tranne quella (o la terraferma) dove stanno più luoghi */var g={};L.forEach(function(x,i){var z=N.isola(x.c);(g[z]=g[z]||[]).push(S.pl[i])});var k=Object.keys(g).sort(function(p,q){return g[q].length-g[p].length||(p===""?-1:q===""?1:0)});k.slice(1).forEach(function(z){if(z!=="")c.nave=c.nave.concat(g[z])});if(k.length>1&&!c.nave.length)c.nave=g[k[0]];
