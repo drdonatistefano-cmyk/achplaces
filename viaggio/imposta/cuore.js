@@ -237,7 +237,7 @@ function raggruppa(){var L=N.scelti_().map(function(i,k){var l=I.luoghi[i];retur
   if(N.gruppi.length<2)N.gruppi=[];else if(lon>350)S.pl=N.gruppi[0][1].slice()}
 az.reg=function(v){S.pl=[];N.gruppi.forEach(function(x){if(v==="tutti"||x[0]===v)S.pl=S.pl.concat(x[1])});S.g=N.servono()};
 /* chi arriva dai Salvati della guida non ha ancora una data: i giorni si contano sui luoghi e si apre subito «Il tuo viaggio» */
-N.arrivo=function(){N.risolvi().then(function(){var n=N.nuovi&&S.pl.length;N.nuovi=false;if(n){N.dritto=1;document.body.classList.add("dritto");S.solo=true;S.vu="";raggruppa();S.g=N.servono()}N.agg();if(n&&az.apri){az.apri("carr");N.agg()}})};
+N.arrivo=function(){N.risolvi().then(function(){var n=N.nuovi&&S.pl.length;N.nuovi=false;if(!n&&!N.dritto&&!S.pl.length)document.documentElement.classList.remove("dritto");if(n){N.dritto=1;document.documentElement.classList.add("dritto");S.solo=true;S.vu="";raggruppa();S.g=N.servono()}N.agg();if(n&&az.apri){az.apri("carr");N.agg()}})};
 /* ---- avvio ---- */
 N.avvia=function(ok){var J=function(f){return fetch(f).then(function(r){if(!r.ok)throw f;return r.json()})};
   /* 29/12/2026 (Stefano: «il caricamento mi sembra lento»): la schermata si apre con l'indice (110 KB); i luoghi (470 KB) arrivano subito dopo.

@@ -155,5 +155,7 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:var(--su);back
 @media(min-width:960px){.fila:not(.stretta){margin:0 -22px;padding-left:22px;padding-right:22px}}
 .vq{margin:16px 0 11px;font:600 15.5px/1.3 Testo,sans-serif}.vuoi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:0 -6px 16px}.vuoi button{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0;color:var(--ink);text-align:center}.vuoi i{position:relative;display:grid;place-items:center;width:54px;height:54px;margin-bottom:7px;border-radius:50%;background:#e9f1ec;color:var(--verde);transition:background .15s,color .15s}.vuoi .ic{width:25px;height:25px;stroke-width:1.500}.vuoi b{font-size:12.5px;font-weight:600;line-height:1.2}.vuoi [aria-pressed=true] i{background:var(--verde);color:#fff}
 /* dai cuori si arriva dritti al foglio: dietro non c'è un'altra pagina da capire */
-body.dritto>header,body.dritto>main,body.dritto>nav{visibility:hidden}body.dritto{background:#eef3f0}body.dritto dialog::backdrop{background:none}
-@media(max-width:699px){body.dritto #carr{height:100dvh;max-height:none;border-radius:0}}
+.dritto body>header,.dritto body>main,.dritto body>nav{visibility:hidden}.dritto body{background:#eef3f0}.dritto dialog::backdrop{background:none}
+@media(max-width:699px){.dritto #carr{height:100dvh;max-height:none;border-radius:0}}
+.attimo{display:none}.dritto .attimo{position:fixed;inset:0;display:grid;place-items:center}.attimo i{width:34px;height:34px;border:3px solid #cfe0d7;border-top-color:var(--verde);border-radius:50%;animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+@media(max-width:699px){.dritto body{background:#fff}}
