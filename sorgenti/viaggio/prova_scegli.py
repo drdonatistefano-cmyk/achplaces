@@ -3,6 +3,7 @@
 sia costruito il viaggio e la guida direttamente»): i luoghi scelti ci sono tutti e una volta sola, anche se chiusi quel giorno; si scelgono dalla zona, per nome,
 coi cuori sulle foto della guida; il viaggio nasce con un tasto e ha la guida in cima.  uso: python3 sorgenti/viaggio/prova_scegli.py [cartella del sito]   (FOTO=cartella per le foto)"""
 import asyncio, functools, http.server, os, sys, threading
+import json
 from playwright.async_api import async_playwright
 RAD = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 class Z(http.server.SimpleHTTPRequestHandler):
@@ -134,6 +135,15 @@ async def main():
             prova(n + "«−» e «+» dei giorni si vedono interi", await g.evaluate("[...document.querySelectorAll('.nuovo button')].every(b=>{var r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"))
             if w > 959:
                 await g.evaluate("V.az.giorno(1);V.az.filtro('luoghi')"); await g.wait_for_timeout(500); await g.click("#filtri .frec:not([hidden])"); await g.wait_for_timeout(700); await g.locator("#filtri .ff button").last.click(); await g.wait_for_timeout(500); prova(n + "l'ultima icona dei filtri si raggiunge e si tocca", await g.evaluate("(()=>{var x=document.querySelector('.ff'),p=x.querySelector('[aria-pressed=true]');if(!p)return false;var a=p.getBoundingClientRect(),b=x.getBoundingClientRect();return a.left>=b.left&&a.right<=b.right+1})()")); await foto(26)
+            # le strade vere arrivano tardi: aperto un giorno, la cartina intera non gli si ridisegna sopra (trovato dal cancello su GitHub il 30/12/2026)
+            async def strade(r):
+                await asyncio.sleep(1.2); p = [[float(z) for z in y.split(",")] for y in r.request.url.split("/driving/")[1].split("?")[0].split(";")]
+                try: await r.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body=json.dumps({"code": "Ok", "routes": [{"distance": 1000, "duration": 600, "legs": [{"distance": 1000, "duration": 600} for _ in p[1:]], "geometry": {"type": "LineString", "coordinates": p}}], "waypoints": []}))
+                except Exception: pass  # muto: la pagina è già cambiata, la strada non serve più
+            await g.route("**/routing.openstreetmap.de/**", lambda r: asyncio.create_task(strade(r)))
+            await g.goto(B + "viaggio/imposta/?lang=" + lg + "&r=34#zona..1...giusto.." + CINQUE); await g.wait_for_selector("#carr[open] .crea", timeout=30000); await g.locator("#carr .crea").click(); await g.wait_for_url("**/viaggio/#*", timeout=30000); await g.wait_for_selector(".gint", state="attached", timeout=30000)
+            await g.evaluate("document.querySelector('#riepilogo').close();V.az.giorno(0)"); await g.wait_for_timeout(3500); prova(n + "strade in ritardo: il giorno aperto resta il giorno", await g.locator("#carta .ferma").count() == 0, str(await g.locator("#carta .ferma").count()))
+            await g.evaluate("V.az.intero()"); await g.wait_for_timeout(1800); prova(n + "strade in ritardo: «Tutto» mostra le fermate", await g.locator("#carta .ferma").count() >= 3); await g.unroute("**/routing.openstreetmap.de/**")
             # Colosseo, Pompei e Agrigento: un giorno per ciascuno più lo spostamento (era Colosseo e Pompei insieme, nove ore di auto)
             await g.goto(B + "viaggio/imposta/?lang=" + lg + "&r=31#zona..1...giusto..roma-rm--colosseo-anfiteatro-flavio_pompei-na--area-archeologica-di-pompei_agrigento-ag--valle-dei-templi"); await g.wait_for_selector("#carr[open] .lont", timeout=30000)
             q = await g.evaluate("[N.conto().giorni,N.conto().via,Math.round(N.conto().k),N.componi().map(d=>d.r.filter(x=>x.t==='l').length)]"); prova(n + "Colosseo, Pompei e Agrigento: quattro giorni, uno di viaggio, almeno 900 km", q[0] == 4 and q[1] == 1 and q[2] >= 900 and max(q[3]) == 1, str(q))
