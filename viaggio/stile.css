@@ -211,3 +211,8 @@ dialog>#cmenu,#cmenu{position:fixed;z-index:3100;display:grid;gap:2px;width:220p
 
 /* «− giorno +» e la ✕ delle tappe (Stefano 30/12/2026 22:19) */
 .giorni div.nuovo{display:flex;align-items:center;justify-content:center;gap:2px;min-width:124px;border:2px dashed #8b968f;border-radius:12px;padding:0}.giorni div.nuovo button{flex:none;width:42px;min-height:44px;height:100%;border:0;padding:0;background:none}.giorni div.nuovo button b{font-size:21px;line-height:1;color:var(--ink)}.giorni div.nuovo button:disabled{opacity:.3}.r.g .r1{padding-right:2px}.r.g .rt{padding-right:0}.r.g .tv,.striscia .tv{width:40px}
+/* riepilogo: il ritorno resta in alto mentre si scorre (Stefano 30/12/2026 22:34) */
+#riepilogo>div{padding-top:0}.tornap{position:sticky;top:0;z-index:5;margin:0 -20px 6px;padding:12px 20px 10px;background:#fff;border-bottom:1px solid var(--line)}.tornap button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px 0 12px;border-radius:99px;background:#e9f1ec;color:var(--verde);font-weight:600;font-size:16px}.tornap button:hover{background:#d6e6dc}.tornap svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#rie-t{margin:10px 0 12px}@media print{.tornap{display:none}}
+.ferma i{white-space:nowrap;left:0;transform:translateX(-50%)}
+/* «− giorno +» resta fisso a destra: con tanti giorni non finisce mai fuori */
+.giorni div.nuovo{position:sticky;right:0;z-index:2;background:#fff;box-shadow:0 0 0 5px #fff}.giorni:has(.linguette>:nth-child(4)) div.nuovo{min-width:88px}.giorni:has(.linguette>:nth-child(4)) .nuovo small{display:none}

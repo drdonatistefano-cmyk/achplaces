@@ -33,6 +33,8 @@ var INGLESE={
 "È l'unico luogo del viaggio: non si può togliere.": "It's the only place in the trip: it can't be removed.",
 "Tolto {n}": "{n} removed",
 "ora il viaggio è di 1 giorno": "the trip is now 1 day",
+"Torna alla progettazione": "Back to planning",
+"{c} e dintorni": "{c} and nearby",
 "Togli questo giorno": "Remove this day",
 "Apri il giorno da togliere, oppure tocca la ✕ di un luogo.": "Open the day you want to remove, or tap the ✕ on a place.",
 "Questo giorno serve per spostarsi: per accorciare il viaggio togli un luogo lontano.": "This day is for travelling: to shorten the trip, remove a faraway place.",

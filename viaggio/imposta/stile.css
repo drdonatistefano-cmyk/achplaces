@@ -173,3 +173,5 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:var(--su);back
 .fg .quando>span{display:inline!important}
 .lont>p:first-child{display:flex;gap:11px;align-items:flex-start}.lont>p:first-child .ic{flex:none;width:22px;height:22px;margin-top:0;color:var(--verde)}.lont>p span{flex:1;min-width:0;font-weight:600}.lont .barra{margin-top:10px;background:#d5e4db}.lont .barra button{min-height:44px}.lont+.lont{margin-top:8px}
 @media(min-width:800px) and (max-height:620px){.lont .barra{margin-top:7px}}
+/* le frecce delle file (../frecce.js) stanno dentro il foglio che scorre */
+.fg,.fg>section{position:relative}
