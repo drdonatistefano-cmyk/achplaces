@@ -15,7 +15,7 @@ e li mette nel modello al posto di /*@@MOTORE@@*/. prova_scorri.py controlla che
 
 Uso: python3 sorgenti/scorri/costruisci.py   (dalla cartella di achplaces)
 """
-import json, pathlib
+import hashlib, json, pathlib
 import re
 import sys
 
@@ -182,6 +182,23 @@ def lingua(guida):
     return "<script>window.ACH_EN_PIU=" + json.dumps(piu, ensure_ascii=False, separators=(",", ":")) + ";</script>\n" + s
 
 
+def lingua_a_parte(guida, cartella, prefisso):
+    """Lo script della lingua con le frasi inglesi (circa 100 KB) in un file a parte, scritto in «cartella» e chiesto con «prefisso» davanti:
+    lo scarica solo chi legge in inglese. Lo usano la guida e, dal 30/12/2026, Metodo, Fonti e Manda una foto (pagine_metodo.py)."""
+    frasi, boot = lingua(guida).split("</script>\n", 1)
+    frasi = frasi.split("<script>", 1)[1]
+    file = "enp." + hashlib.sha1(frasi.encode()).hexdigest()[:10] + ".js"
+    for vecchio in cartella.glob("enp.*.js"):
+        if vecchio.name != file:
+            vecchio.unlink()
+    cartella.mkdir(parents=True, exist_ok=True); (cartella / file).write_text(frasi, encoding="utf-8")
+    nome = prefisso + file
+    if boot.count("s.async=true;") != 1 or boot.count("prova(0);}") != 1:
+        raise SystemExit("costruisci: lo script della lingua è cambiato (avvio del motore)")
+    boot = boot.replace("s.async=true;", "s.async=false;").replace("prova(0);}", 'var w=document.createElement("script");w.async=false;w.src="' + nome + '";/* ACH_EN_PIU */document.head.appendChild(w);prova(0);}')
+    return boot
+
+
 def cerchi_regioni(dati):
     """[[angolo, angolo], [[lat, lon, luoghi] per regione]]: quanti luoghi ha ogni regione e il loro centro, dai punti di coord-luoghi.json."""
     K, Z = dati["k"], dati["dz"]["regione"]
@@ -248,13 +265,7 @@ def main():
     uscita = uscita.replace("<!--SEZIONI-->", prima["sezioni"], 1)
     uscita = uscita.replace("<!--PRIMI-->", '<div class="pagina elenco-pag prima">' + "".join(x if i < 4 else x.replace(" srcset=", " data-srcset=").replace(" src=", " data-src=") for i, x in enumerate(prima["schede"])) + "</div>", 1)
     # 29/12/2026: le frasi inglesi (97 KB) in un file a parte, chiesto solo da chi legge in inglese, prima del motore e nello stesso momento
-    frasi, boot = lingua(guida).split("</script>\n", 1)
-    frasi = frasi.split("<script>", 1)[1]
-    nome = "enp." + hashlib.sha1(frasi.encode()).hexdigest()[:10] + ".js"
-    for vecchio in dest.parent.glob("enp.*.js"):
-        if vecchio.name != nome:
-            vecchio.unlink()
-    (dest.parent / nome).write_text(frasi, encoding="utf-8")
+    boot = lingua_a_parte(guida, dest.parent, "")
     # 29/12/2026: l'assistente «Chiedi ad Ach», chiesto al primo tocco
     ach = (QUI / "ach.js").read_text(encoding="utf-8")
     ach_nome = "ach." + hashlib.sha1(ach.encode()).hexdigest()[:10] + ".js"
@@ -274,9 +285,6 @@ def main():
     uscita = uscita.replace("/*@@SAGOME@@*/", sag_nome, 1)
     # 30/12/2026: i cerchi delle regioni per la mappa toccata appena si apre la guida (mappaPresto in modello.html)
     uscita = uscita.replace("/*@@MAPPA0@@*/[]", json.dumps(cerchi_regioni(json.loads((RADICE / man["dati"]).read_text(encoding="utf-8"))), separators=(",", ":")), 1)
-    if boot.count("s.async=true;") != 1 or boot.count("prova(0);}") != 1:
-        raise SystemExit("costruisci: lo script della lingua è cambiato (avvio del motore)")
-    boot = boot.replace("s.async=true;", "s.async=false;").replace("prova(0);}", 'var w=document.createElement("script");w.async=false;w.src="' + nome + '";/* ACH_EN_PIU */document.head.appendChild(w);prova(0);}')
     uscita = uscita.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + boot, 1)
     dest.write_text(uscita, encoding="utf-8")
     # 3/12/2026 19:00: le posizioni dei luoghi per la mappa, compatte (4 decimali ≈ 11 m, raggruppate per comune):

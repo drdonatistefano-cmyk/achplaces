@@ -19,7 +19,7 @@ import sys
 QUI = pathlib.Path(__file__).resolve().parent
 RADICE = QUI.parent
 sys.path.insert(0, str(QUI / "scorri"))
-from costruisci import lingua   # lo script della lingua della guida, con i file inglesi in «../»
+from costruisci import lingua_a_parte   # lo script della lingua della guida, con i file inglesi in «../»
 
 e = lambda s: html.escape(str(s), quote=True)
 nf = lambda n: f"{n:,}".replace(",", ".")
@@ -46,6 +46,8 @@ STILE = """<style>
 .fbar input{flex:1 1 220px}.fbar select{max-width:100%;min-width:0}.conta{color:var(--soft);font-size:14px;margin:4px 0 10px}
 details.fsec{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
 details.fsec>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}details.fsec>summary small{color:var(--soft);font-weight:500;margin-left:6px}
+/* 30/12/2026: «luoghi» scritto una volta qui e non 3.000 volte nella pagina (e «1 luogo», non «1 luoghi») */
+.fgrp b:not(.t)::after{content:" luoghi"}html[lang=en] .fgrp b:not(.t)::after{content:" places"}.fgrp b:empty::after{content:"1 luogo"!important}html[lang=en] .fgrp b:empty::after{content:"1 place"!important}
 .fgrp{padding:0 16px 12px}.fgrp h4{margin:10px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink)}
 .fgrp p{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}.fgrp p a{flex:1 1 0;min-width:55%;overflow-wrap:anywhere}
 .fgrp i{flex:0 0 100%;font-style:normal;color:var(--soft);font-size:13px}.fgrp p>b{color:var(--soft);font-size:13px;font-weight:400;white-space:nowrap}
@@ -65,7 +67,7 @@ def pezzi_guida():
     if a < 0 or b < 0 or 'id="arch"' not in g[a:b] or 'id="qc"' not in g[a:b]:
         raise SystemExit("pagine_metodo: nella guida la sezione Metodo è cambiata (view-metodo, arch, qc)")
     corpo = g[g.index(">", a) + 1:b]
-    return lingua(g), m.group(0), corpo
+    return lingua_a_parte(g, RADICE / "scorri", "../scorri/"), m.group(0), corpo
 
 
 def testa(titolo, descr, url, boot, conta):
@@ -117,7 +119,7 @@ def frow(v, reg, tipo_nel_gruppo=False):
     if v.get("c") and not (v.get("nc", 0) <= 1 and v["n"].endswith(" " + v["c"][0]) and v["n"].startswith(("Comune di ", "Comune d", "Città di "))):
         altri = f" e altri {v['nc'] - len(v['c'])}" if v.get("nc", 0) > len(v["c"]) else ""
         cs = f'<i>{"Comuni: " if v.get("nc", 0) > 1 else "Comune: "}{e(", ".join(v["c"]))}{altri}</i>'
-    n = (f"{v['l']} luoghi" if v.get("l") else "scheda del comune") if reg else f"{nf(v['nc'])} comuni · {v['nr']} regioni"
+    n = ((str(v['l']) if v['l'] != 1 else "") if v.get("l") else "scheda del comune") if reg else f"{nf(v['nc'])} comuni · {v['nr']} regioni"
     sec = "" if v.get("u") else ' <span class="fsecd">🟠 secondaria</span>'
     # 16/12/2026 (Cobra: pagina oltre 400 KB): niente data-q (la ricerca lo ricava dal nome, dal dominio del link e dai
     # comuni scritti nella riga), niente rel="noopener" (i browser lo mettono da soli con target=_blank), data-t solo dove
@@ -125,7 +127,7 @@ def frow(v, reg, tipo_nel_gruppo=False):
     # 28/12/2026 (431 Comuni nuovi, 683 KB): target=_blank lo mette CERCA al clic, il conto sta in <b>: circa 90 KB in meno.
     dt = "" if tipo_nel_gruppo else f' data-t="{e(v["t"])}"'
     # 29/12/2026 (3.201 enti, 650 KB): la riga è un solo <p>, il nome non ha più una scatola sua
-    return f'<p{dt}><a href="https://{e(v["d"])}">{e(v["n"])}</a>{sec}<b>{n}</b>{cs}</p>'
+    return f'<p{dt}><a href="https://{e(v["d"])}">{e(v["n"])}</a>{sec}<b{"" if n.isdigit() or not n else " class=t"}>{n}</b>{cs}'   # </p> lo mette il browser
 
 
 def gruppi(L, reg):
