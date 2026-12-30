@@ -273,6 +273,10 @@ az.reg=function(k){var tutti=S.pl.concat(N.fuori.zona);N.gruppi.forEach(function
 az.nave=function(v){S.pl=S.pl.concat(N.fuori.nave);N.fuori.nave=[];if(v==="no"){var n=N.conto().nave;N.fuori.nave=n;S.pl=S.pl.filter(function(id){return n.indexOf(id)<0})}riconta()};
 /* chi arriva dai Salvati della guida non ha ancora una data: i giorni si contano sui luoghi e si apre subito «Il tuo viaggio» */
 N.arrivo=function(){N.risolvi().then(function(){var n=N.nuovi&&S.pl.length;N.nuovi=false;if(!n&&!N.dritto&&!S.pl.length)document.documentElement.classList.remove("dritto");if(n){N.dritto=1;document.documentElement.classList.add("dritto");S.solo=true;S.vu="";S.g=N.servono()}N.agg();if(n&&az.apri){az.apri("carr");N.agg()}})};
+/* il viaggio rifatto con altri luoghi, chiesto dalla schermata del viaggio (Stefano 30/12/2026 21:29: «togliere dei luoghi … e conseguentemente ridurre e rimodulare velocemente il viaggio») */
+function metti(o){S.liv="zona";S.area=null;S.base=null;S.voci={};S.pl=o.pl.slice();S.solo=true;S.d=o.d||S.d;S.ri=o.r||"giusto";S.gd=o.gd||[];S.vu=o.vu||"";N.gm=0}
+N.senza=function(o,l){return N.trovali(o.pl).then(function(){metti(o);var c=function(pl){S.pl=pl;var x=N.conto();return {g:x.giorni,a:x.a,nave:x.nave.length>0}},r={tutti:c(o.pl)};l.forEach(function(id){r[id]=c(o.pl.filter(function(y){return y!==id}))});return r})};
+N.rifai=function(o){metti(o);return N.risolvi().then(function(){S.g=N.servono();return N.collega(N.stato())})};
 /* ---- avvio ---- */
 N.avvia=function(ok){var J=function(f){return fetch(f).then(function(r){if(!r.ok)throw f;return r.json()})};
   /* 29/12/2026 (Stefano: «il caricamento mi sembra lento»): la schermata si apre con l'indice (110 KB); i luoghi (470 KB) arrivano subito dopo.

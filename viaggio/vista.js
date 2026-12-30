@@ -155,7 +155,7 @@ var dopo=0;V.vista=function(perche){pill();if(perche==="dintorni")return V.filtr
   V.elenco(perche,V.guide("strette")+'<p class="nota">'+t("I tempi di visita sono stime. Gli orari vengono dai gestori, dal Ministero della Cultura e da OpenStreetMap e possono cambiare: dove non vedi «Aperto» non li conosciamo. Controlla prima di partire.")+" "+t("Dati del {d}.",{d:V.EN?V.IDX.agg:V.IDX.agg.split("-").reverse().join("/")})+' <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">'+t("Segnala un errore della mappa")+"</a></p>");
   /* prima l'elenco, che è quello che si è toccato; la cartina nel fotogramma dopo */
   if(carta){cancelAnimationFrame(dopo);dopo=requestAnimationFrame(function(){dopo=requestAnimationFrame(mappa)})}else mappa();if(rie.open){rie.firstElementChild.innerHTML=riepilogo();V.accendiRiepilogo()}if(sch.open){if(V.aperta&&V.D.id[V.aperta]){var sy=sch.firstElementChild.scrollTop;sch.firstElementChild.innerHTML=scheda(V.aperta);sch.firstElementChild.scrollTop=sy}else sch.close()}
-  if(perche==="nuovo")scrollTo(0,0)};
+  if(perche==="nuovo")scrollTo(0,0);if(V.intero)setTimeout(V.pesaLuoghi,perche==="nuovo"?600:0)};
 V.az.vai=function(){if(V.intero)V.az.giorno(V.q);if(document.body.classList.contains("grande"))V.az.grande();V.aggiungi()};
 document.title=t("Organizza il viaggio")+" · Ach's Places";document.querySelectorAll("[data-t]").forEach(function(x){x.textContent=t(x.textContent)});
 (function(){var b=$("#lingua"),n=V.EN?"it":"en";b.textContent=n.toUpperCase();b.lang=n;b.title=V.EN?"Versione italiana":"English version";b.onclick=function(x){x.preventDefault();try{localStorage.setItem("lang",n)}catch(y){}location.href=location.pathname+"?lang="+n+location.hash}})();
