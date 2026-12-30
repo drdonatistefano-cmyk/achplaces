@@ -678,6 +678,7 @@ body.inluogo #strum{display:none}
 /* 30/12/2026 (Stefano 15:06): il cuore sulla foto, a sinistra, trasparente come il tasto delle foto */
 .voce .vcuore{position:absolute;z-index:2;top:4px;left:4px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}.voce .vcuore::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(16,28,21,.46)}.voce .vcuore:hover::before{background:rgba(16,28,21,.72)}.voce .vcuore svg{position:relative;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:transform .18s ease}.voce .vcuore:active svg{transform:scale(.82)}.voce .vcuore.salvato svg{fill:#ff5a7a;stroke:#ff5a7a}
 .fav{position:fixed;z-index:19;left:14px;bottom:calc(var(--basso) + env(safe-area-inset-bottom) + 14px);display:flex;align-items:center;gap:11px;height:50px;padding:0 20px 0 7px;border-radius:25px;background:var(--terra);color:#fff;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 4px 20px rgba(16,30,22,.28);transition:transform .25s ease}.fav[hidden]{display:none!important}.fav i{display:flex;font-style:normal}.fav i img,.fav i b{width:36px;height:36px;border-radius:50%;border:2px solid var(--terra);object-fit:cover;background:#fff}.fav i>*+*{margin-left:-15px}.fav i b{display:grid;place-items:center;color:var(--terra);font-size:14px;font-weight:700}
+.svuota{justify-self:start;min-height:44px;padding:0;color:var(--terra);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 body.compatta .fav{transform:translateY(calc(var(--basso) - 2px))}body.inmappa .fav,body.inscorri .fav,body.inach .fav{display:none}@media(max-width:1099px){body.confav .chiedi{padding-right:6px}body.confav .chiedi span{display:none}}@media(min-width:1100px){.fav,body.compatta .fav{left:28px;bottom:24px;height:54px;transform:none}}
 .voce .corpo{padding:10px 1px 0!important}
 .voce h4{margin:0!important;font-size:17px!important;line-height:1.22!important;color:var(--ink)}
@@ -911,7 +912,10 @@ misura();addEventListener("resize",misura);addEventListener("focus",misura);docu
 </head>
 <body><script>/* 29/12/2026 (Cobra): il primo tocco si ricorda da quando la pagina si vede, non da quando è arrivato il programma in fondo
    (400 KB dopo: chi toccava «Mappa» nel primo mezzo secondo non otteneva niente). Lo esegue ritocca(). */
-window.PRESTO={pronta:false,t:null};document.addEventListener("click",function(e){if(PRESTO.pronta)return;var b=e.target.closest("button,.voce");if(!b||e.target.closest("a"))return;
+window.PRESTO={pronta:false,t:null};document.addEventListener("click",function(e){if(PRESTO.pronta)return;
+  /* il cuore vale subito, anche prima dei dati */
+  var c=e.target.closest(".vcuore");if(c){e.preventDefault();e.stopImmediatePropagation();try{var id=c.closest(".voce").dataset.pid,l=JSON.parse(localStorage.getItem("fav")||"[]"),i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);localStorage.setItem("fav",JSON.stringify(l));c.classList.toggle("salvato",i<0);if(window.contaSalvati)contaSalvati()}catch(x){}return}
+  var b=e.target.closest("button,.voce");if(!b||e.target.closest("a"))return;
   e.preventDefault();e.stopPropagation();var v=b.closest(".voce");
   PRESTO.t=v?[v,b.classList.contains("vcom")?".vcom":e.target.closest(".corpo")?".apri":".cop"]:b.closest("#sezioni")?["#sezioni",Array.prototype.indexOf.call(b.parentNode.children,b)]:b;
   if(PRESTO.attesa)PRESTO.attesa()},true)</script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="gesso" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.5" result="b"/><feComposite in="d" in2="b" operator="in"/></filter><filter id="carbon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.35" result="buchi"/><feComposite in="d" in2="buchi" operator="in" result="c"/><feGaussianBlur in="c" stdDeviation=".35"/></filter><pattern id="trat" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 4.5h9" stroke="#2a2a28" stroke-width="1.5"/></pattern><radialGradient id="sfg" cx=".62" cy=".33" r=".3"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="msf" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#sfg)"/></mask></defs></svg>
@@ -1209,6 +1213,10 @@ function ricordaPasso(){var x=istantanea();if(x===ORA)return;if(ORA&&!INDIETRO){
 function indietro(){if(!PASSI.length)return;var x=JSON.parse(PASSI.pop());
   S.cat=new Set(x.c);S.sub=new Set(x.s);S.price=new Set(x.p);S.ideal=new Set(x.i);S.time=new Set(x.t);S.near=x.n;stato.grp=x.g;stato.drill=x.d;stato.vista=x.v;stato.comAperto=x.a;stato.tanti=24;
   if(x.z!==stato.zona){stato.zona=x.z;vista0()}INDIETRO=true;tutto()}
+/* chi va a creare il viaggio e torna indietro ritrova filtri, elenco e punto dov'era (Stefano 30/12/2026 18:27: deve funzionare su tutti i filtri) */
+document.addEventListener("click",function(e){if(!e.target.closest("#fav"))return;var p=document.querySelector("#vista .pagina");try{sessionStorage.setItem("torno",JSON.stringify([istantanea(),stato.tanti,p?p.scrollTop:0,Date.now()]))}catch(x){}});
+function ripresa(){var t;try{t=JSON.parse(sessionStorage.getItem("torno"));sessionStorage.removeItem("torno")}catch(e){}var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!t||Date.now()-t[3]>36e5||!(n&&n.type==="back_forward"||/\/viaggio\//.test(document.referrer))||t[0]===istantanea()&&!t[2])return;
+  PASSI.push(t[0]);indietro();INDIETRO=false;if(t[1]>stato.tanti){stato.tanti=t[1];tutto()}var p=document.querySelector("#vista .pagina");if(p)p.scrollTop=t[2]}
 window.addEventListener("popstate",function(){var aperto=["scheda","filtrifoglio","zonafoglio","foglio"].find(function(id){return !document.getElementById(id).hidden});
   if(aperto){document.getElementById(aperto).hidden=true;return}if(!document.getElementById("schermo").hidden){chiudiScorri();return}if(PASSI.length)indietro()});
 /* in «Tutto» il numero di un tipo è quello che la guida mostrerebbe scegliendo la sua categoria (contaFiltri con quella categoria) */
@@ -1857,7 +1865,7 @@ function vistaElenco(l,salvPag){
   if(!l.length){V.innerHTML='<div class="pagina"><div class="vuoto chiaro">'+(salvPag?CUORE_V+"<b>Niente di salvato</b><p>Apri un luogo e tocca il cuore: lo ritrovi qui.</p>":"Nessun luogo con questi filtri.")+(salvPag?'<button id="vuotoGuida">Sfoglia la guida</button>':'<button id="vuotoTutto">Togli i filtri</button>')+"</div></div>";
     var bg=document.getElementById("vuotoGuida");if(bg)bg.onclick=function(){document.querySelector('nav.basso [data-v="elenco"]').click()};
     var b=document.getElementById("vuotoTutto");if(b)b.onclick=function(){S.cat.clear();azzera();esciZona();tutto()};return}
-  var h='<div class="pagina elenco-pag">'+(salvPag?"":barraAttivi()),k=catSola(),gg=null;
+  var h='<div class="pagina elenco-pag">'+(salvPag?'<button class="svuota" id="svuota">Togli tutti i cuori</button>':barraAttivi()),k=catSola(),gg=null;
   if(!salvPag&&stato.grp!=="p"){gg=gruppi(l);if(gg.liv==="p"){l=gg.list;L0=l}}
   if(!salvPag)h+='<p class="testa solovoce" role="status">'+(gg?gg.list:l).length.toLocaleString("it-IT")+" "+((gg?gg.list:l).length===1?"luogo":"luoghi")+" in "+esc(V0.name)+(k?" · "+esc(FVMM[k].l):"")+"</p>";
   if(!salvPag)h+=ledeArea();
@@ -1881,6 +1889,7 @@ function vistaElenco(l,salvPag){
   function ossFondo(){var b=document.getElementById("altri");if(!b||!("IntersectionObserver" in window))return;if(V._of)V._of.disconnect();
     V._of=new IntersectionObserver(function(v){if(v[0].isIntersecting)altriVoci()},{root:V.querySelector(".pagina"),rootMargin:"900px 0px"});V._of.observe(b)}
   ossFondo();contaSalvati();
+  var sv=document.getElementById("svuota");if(sv)sv.onclick=function(){var l0=localStorage.getItem("fav");localStorage.setItem("fav","[]");contaSalvati();sv.textContent="Annulla";sv.onclick=function(){localStorage.setItem("fav",l0);contaSalvati();tutto()}};
   V.querySelector(".pagina").addEventListener("click",function(ev){
     if(clicAttivi(ev))return;if(ev.target.closest("[data-dove]")){apriZona();return}
     var lv=ev.target.closest("[data-lvl]");if(lv){stato.grp=lv.dataset.lvl;stato.drill=[];stato.tanti=24;tutto();return}
@@ -2274,7 +2283,7 @@ function primeFoto(){if(location.hash.length>1||!V1.querySelector(".prima"))retu
   var F=[].filter.call(V1.querySelectorAll(".voce img"),function(i){return i.getBoundingClientRect().top<innerHeight});
   var n=F.length-3;   /* arrivate le prime foto i dati partono: la rete non resta mai ferma */
   return new Promise(function(o){var giu=function(){if(--n<=0)o()};if(n<1)o();F.forEach(function(i){if(i.complete)giu();else{i.addEventListener("load",giu);i.addEventListener("error",giu)}});setTimeout(o,1500)})}
-pausa0().then(primeFoto).then(carica).then(pausa0).then(function(){vista0()}).then(pausa0).then(function(){try{contaC()}catch(e){}}).then(pausa0).then(function(){lista()}).then(pausa0).then(function(){PRESTO.pronta=true;document.querySelectorAll("#vista img[data-src]").forEach(FOTODOPO);tutto()}).then(pausa0).then(function(){testate();attesa(false);document.documentElement.classList.add("pronta");daLink();ritocca();setTimeout(function(){inQuiete(anticipaTutto)},3000);setTimeout(preparaCerca,1200);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
+pausa0().then(primeFoto).then(carica).then(pausa0).then(function(){vista0()}).then(pausa0).then(function(){try{contaC()}catch(e){}}).then(pausa0).then(function(){lista()}).then(pausa0).then(function(){PRESTO.pronta=true;document.querySelectorAll("#vista img[data-src]").forEach(FOTODOPO);tutto()}).then(pausa0).then(function(){testate();attesa(false);document.documentElement.classList.add("pronta");daLink();if(!location.hash)ripresa();ritocca();setTimeout(function(){inQuiete(anticipaTutto)},3000);setTimeout(preparaCerca,1200);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
  .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
 })();
 </script>

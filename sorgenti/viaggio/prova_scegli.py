@@ -25,6 +25,10 @@ CASO = """async([n,seme])=>{let s=seme;const r=m=>{s=(s*1103515245+12345)&0x7fff
   const z=N.stato();N.leggi(z);if(N.stato()!==z)o.male.push(nomi+' indirizzo')}
  return o}"""
 FAV = ["siena-si--piazza-del-campo", "siena-si--torre-del-mangia"]
+async def tardi(r):
+    await asyncio.sleep(1.5)
+    try: await r.continue_()
+    except Exception: pass  # muto: la pagina è già cambiata
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); B = f"http://127.0.0.1:{S.server_port}/"; c = await b.new_context(locale="it-IT"); g = await c.new_page()
@@ -47,7 +51,7 @@ async def main():
             await g.locator("#carr .fila [data-f=luogo]").first.click(); prova(n + "toccando la foto il luogo esce", await g.evaluate("N.S.pl.length") == 2); pl = await g.evaluate("N.S.pl")
             await g.click("#carr .crea"); await g.wait_for_url("**/viaggio/#*", timeout=30000); await g.wait_for_selector(".gd1", timeout=30000); await foto(4)
             u = await g.evaluate("new URLSearchParams(location.hash.slice(1)).get('t')||''"); prova(n + "i luoghi scelti sono nel viaggio, anche quelli chiusi", all(x in u for x in pl), u + " / " + str(pl))
-            await g.click(".gd1"); await g.wait_for_selector("#gv[open]", timeout=40000); prova(n + "la guida è in cima al viaggio, a un tocco", True)
+            await g.click("#riepilogo [data-az=chiudirie]"); await g.click(".gd1"); await g.wait_for_selector("#gv[open]", timeout=40000); prova(n + "la guida è in cima al viaggio, a un tocco", True)
             # prima: il cuore sulle foto della guida, poi un tasto (Stefano 30/12/2026 15:06)
             await g.evaluate("localStorage.setItem('fav','[]')"); await g.goto(B + "scorri/?lang=" + lg); await g.wait_for_selector("html.pronta", state="attached", timeout=60000); await g.wait_for_timeout(600); prova(n + "senza cuori nessun tasto in più", not await g.locator("#fav").is_visible())
             c1 = g.locator(".voce .vcuore"); q = await g.evaluate("(()=>{const v=document.querySelector('.voce'),c=v.querySelector('.cop').getBoundingClientRect(),h=v.querySelector('.vcuore').getBoundingClientRect(),f=v.querySelector('a.vfoto').getBoundingClientRect();return [h.left-c.left,c.right-f.right,h.top-f.top,h.width,f.left-h.right,getComputedStyle(v.querySelector('.vcuore'),'::before').backgroundColor===getComputedStyle(v.querySelector('a.vfoto'),'::before').backgroundColor&&getComputedStyle(v.querySelector('.vcuore')).backgroundColor==='rgba(0, 0, 0, 0)']})()")
@@ -59,10 +63,32 @@ async def main():
                 prova(n + forma + ": cuore e foto non si toccano", await g.evaluate("[...document.querySelectorAll('.voce')].slice(0,6).every(v=>{const a=v.querySelector('.vcuore').getBoundingClientRect(),b=v.querySelector('a.vfoto').getBoundingClientRect(),t=v.querySelector('h4').getBoundingClientRect();return (a.right<=b.left+3)&&(a.top>=t.bottom||a.bottom<=t.top||t.right<=a.left+1)})")); await foto(forma)
             await g.evaluate("f=>localStorage.setItem('fav',f)", str(FAV).replace("'", '"')); await g.reload(); await g.wait_for_selector("#fav:not([hidden])", timeout=30000); await g.click("#fav"); await g.wait_for_url("**/imposta/**"); await g.wait_for_selector("#carr[open]", timeout=30000)
             prova(n + "dai cuori si arriva coi luoghi già scelti", await g.evaluate("N.S.pl") == FAV); await foto(6)
-            await g.click("#carr .sw"); await g.locator("#carr .crea").click(); await g.wait_for_url("**/viaggio/#*", timeout=30000); await g.wait_for_function("(new URLSearchParams(location.hash.slice(1)).get('t')||'').length>5&&!location.hash.includes('so=1')", timeout=30000)
+            prova(n + "quattro domande e gli altri luoghi, tutte spente", await g.evaluate("[...document.querySelectorAll('.vuoi button')].map(b=>b.getAttribute('aria-pressed')).join()") == "false,false,false,false,false")
+            prova(n + "dietro non c'è un'altra pagina", not await g.locator("#main").is_visible()); prova(n + "scritte intere sotto le icone", await g.evaluate("[...document.querySelectorAll('.vuoi b')].every(b=>b.scrollWidth<=b.clientWidth+1)&&(()=>{const r=document.querySelector('#carr .crea').getBoundingClientRect();return r.bottom<=innerHeight+1})()"))
+            await g.locator("#carr .crea").click(); await g.wait_for_url("**/viaggio/#*", timeout=30000); await g.wait_for_function("(new URLSearchParams(location.hash.slice(1)).get('t')||'').length>5&&!location.hash.includes('so=1')", timeout=30000)
             u = await g.evaluate("new URLSearchParams(location.hash.slice(1)).get('t')"); prova(n + "senza altri posti: solo i suoi", sorted(x for x in u.replace("|", "~").split("~") if x) == sorted(FAV), u)
-            # cuori in mezza Italia: si parte dalla regione che ne ha di più
-            await g.goto(B + "viaggio/imposta/?lang=" + lg + "&r=1#zona..1...giusto..roma-rm--fontana-di-trevi_" + "_".join(FAV) + "_taormina-me--teatro-antico-di-taormina"); await g.wait_for_selector("#carr[open] .regi", timeout=30000); prova(n + "salvati lontani: prima la regione con più cuori", await g.evaluate("N.S.pl") == FAV); await foto(7)
+            await g.wait_for_selector("#riepilogo[open]", timeout=30000); q = await g.evaluate("V=>[document.querySelectorAll('#riepilogo .rg li button').length,/Pranzo|Cena|Lunch|Dinner/.test(document.querySelector('#riepilogo ol').textContent),!!document.querySelector('#riepilogo #lb')]"); prova(n + "si arriva sul riepilogo, col libretto in cima e senza pasti non chiesti", q == [2, False, True], str(q)); await foto(8)
+            await g.click("#riepilogo #lb"); await g.wait_for_selector("#gv[open]", timeout=40000); prova(n + "il libretto si apre dal riepilogo", True)
+            await g.reload(); await g.wait_for_selector("time", timeout=30000); prova(n + "riaperto il link, i pasti non tornano", not await g.evaluate("/Pranzo|Cena|Lunch|Dinner/.test([...document.querySelectorAll('#elenco time')].map(x=>x.closest('button').textContent).join())"))
+            # tutto chiesto: pranzo, cena, visita guidata, sera (Roma ha tutto)
+            await g.goto(B + "viaggio/imposta/?lang=" + lg + "&r=2#zona..1...giusto..roma-rm--fontana-di-trevi_roma-rm--galleria-borghese"); await g.wait_for_selector("#carr[open] .vuoi", timeout=30000)
+            for k in "pcvs": await g.click(f".vuoi [data-v={k}]")
+            await foto(9); await g.click("#carr .crea"); await g.wait_for_selector("#riepilogo[open]", timeout=40000); await foto(10)
+            u = await g.evaluate("[new URLSearchParams(location.hash.slice(1)).get('t'),document.querySelector('#riepilogo').textContent]"); prova(n + "pranzo e cena nel riepilogo", bool(__import__("re").search("(Pranzo|Lunch).*(Cena|Dinner)", u[1], 16)), u[1][:300]); prova(n + "visite e serate: ci sono, o si dice che mancano", u[0].count("e:RM") + len(__import__("re").findall("Non ho trovato|I found no", u[1])) >= 2, u[0]); prova(n + "una proposta appena fatta non chiede di tornare alla proposta", not await g.locator("[data-az=proposta]").count())
+            # un cuore toccato prima che arrivino i dati si salva e non apre niente
+            await g.evaluate("localStorage.setItem('fav','[]')"); await g.route("**/scorri/*.json*", lambda r: asyncio.create_task(tardi(r))); await g.goto(B + "scorri/?lang=" + lg, wait_until="commit"); await g.wait_for_selector(".voce .vcuore"); await g.locator(".voce .vcuore").first.click(); pr = await g.evaluate("!document.documentElement.classList.contains('pronta')")
+            await g.wait_for_selector("html.pronta", state="attached", timeout=60000); await g.wait_for_timeout(500); q = await g.evaluate("[JSON.parse(localStorage.fav).length,document.getElementById('scheda').hidden,document.querySelector('.vcuore').classList.contains('salvato'),document.getElementById('schermo').hidden]"); prova(n + "cuore toccato presto (" + str(pr) + ")", q == [1, True, True, True], str(q)); await g.unroute("**/scorri/*.json*")
+            # gli Etruschi: dal filtro della guida al viaggio
+            await g.evaluate("localStorage.setItem('fav','[]')"); await g.goto(B + "scorri/?lang=" + lg); await g.wait_for_selector("html.pronta", state="attached", timeout=60000)
+            await g.locator("#sezioni button", has_text=__import__("re").compile("Archeologia|Archaeology")).first.click(); await g.wait_for_timeout(500); await g.locator("#filtri button", has_text=__import__("re").compile("Etruschi|Etruscan")).first.click(); await g.wait_for_timeout(700)
+            nomi = "[...document.querySelectorAll('.voce')].slice(0,5).map(v=>v.dataset.pid)"; etr = await g.evaluate(nomi)
+            for k in (0, 2, 3): await g.locator(".voce .vcuore").nth(k).click()
+            sc = [etr[k] for k in (0, 2, 3)]; await foto(11); await g.click("#fav"); await g.wait_for_selector("#carr[open] .vuoi", timeout=30000); prova(n + "Etruschi: i tre siti scelti col filtro sono nel foglio", await g.evaluate("N.S.pl") == sc, str(sc)); await foto(12)
+            await g.click("#carr [data-f=indietro]"); await g.wait_for_url("**/scorri/**", timeout=30000); await g.wait_for_selector("html.pronta", state="attached", timeout=60000); await g.wait_for_timeout(700); prova(n + "chiudendo si torna alla guida col filtro com'era", await g.evaluate(nomi) == etr)
+            await g.click("#fav"); await g.wait_for_selector("#carr[open] .vuoi", timeout=30000); await g.click(".vuoi [data-v=v]"); await g.click("#carr .crea"); await g.wait_for_selector("#riepilogo[open]", timeout=40000)
+            u = await g.evaluate("new URLSearchParams(location.hash.slice(1)).get('t')"); prova(n + "Etruschi: nel viaggio ci sono tutti e tre", all(x in u for x in sc), u); await foto(13)
+            # cuori in mezza Italia: si parte dal gruppo che ne ha di più
+            await g.goto(B + "viaggio/imposta/?lang=" + lg + "&r=1#zona..1...giusto..roma-rm--fontana-di-trevi_" + "_".join(FAV) + "_taormina-me--teatro-antico-di-taormina"); await g.wait_for_selector("#carr[open] .regi", timeout=30000); prova(n + "salvati lontani: prima il gruppo con più cuori", await g.evaluate("N.S.pl") == FAV); await foto(7)
             await g.click(".regi [data-v=tutti]"); prova(n + "e con un tocco tutti", await g.evaluate("N.S.pl.length") == 4)
             # un luogo scelto che chiude presto passa davanti alle aggiunte (30/12/2026: la Torre del Mangia finiva alle 16:10, dopo la chiusura)
             for luoghi in ("siena-si--piazza-del-campo_siena-si--torre-del-mangia", "siena-si--torre-del-mangia", "siena-si--santa-maria-della-scala_siena-si--torre-del-mangia"):

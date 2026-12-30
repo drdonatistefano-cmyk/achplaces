@@ -136,7 +136,7 @@ function rinnova(){if(!LB.pronta||LB.chiave===chiave())return;LB.chiave=chiave()
 function raccolta(l){var p=l.pr=schede().then(function(){return GUIDA_PDF.raccogli(l.x,function(id,v){if(LB===l&&l.pr===p)LETTORE.arriva(id,v)})}).then(function(w){if(l.pr===p)l.wk=w;return w})}
 function invito(){var x=luoghi(),f=x.filter(function(p){return V.foto(p)}).sort(function(a,b){return a.rk-b.rk})[0];if(!x.length)return "";
   return '<button class="lb" id="lb" data-az="libretto">'+(f?V.img(f,"",false):"")+"<span><b>"+t("La guida della tua vacanza")+"</b><small>"+t("Storia, curiosità e dettagli di ogni tappa")+"</small><i>"+etichetta()+"</i></span></button>"}
-function etichetta(){return t(LB.pronta&&LB.dove===dove()?"Continua a leggere":"Crea la guida")}
+function etichetta(){return t(LB.pronta&&LB.dove===dove()?"Continua a leggere":"Sfoglia il libretto")}
 function ridisegna(){var b=document.querySelector("#lb i");if(b)b.textContent=etichetta()}
 /* i dati del viaggio per il libretto: solo quelli della guida */
 function datiLibretto(){var G=V.G,num,lede="",Z=null;
