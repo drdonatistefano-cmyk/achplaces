@@ -1,0 +1,17 @@
+name: Leggi le fonti delle schede corte
+# 27/12/2026: vedi sorgenti/testi/leggi_schede.py. Circa 10 minuti, gratuito; il risultato è un allegato che scade in 3 giorni.
+on:
+  push:
+    branches: [leggi-schede]
+permissions: { contents: read }
+jobs:
+  leggi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: pip install -q trafilatura
+      - run: python3 -u sorgenti/testi/leggi_schede.py sorgenti/testi/schede-corte.json brani.json
+      - uses: actions/upload-artifact@v4
+        with: { name: brani, path: brani.json, retention-days: 3 }

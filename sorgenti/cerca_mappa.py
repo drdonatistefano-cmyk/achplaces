@@ -6,6 +6,10 @@ Lo stesso strumento di Events (eventi-bologna/scripts/cerca_mappa.py): per i luo
 «n», «v») apre la ricerca della mappa in un browser vero, con calma, e legge nome, indirizzo e punto. Tiene il punto solo se il
 nome è lo stesso (stesso() di overture_luoghi.py, le regole severe dei punti di Places) e il punto è dentro il raggio del comune.
 
+27/12/2026 (Stefano 16:54: «usa … Google map … risolvi»): --domande FILE = elenco già pronto [[id, [domanda, …]], …]: per ogni
+domanda legge in un colpo tutti i risultati della lista (nome e punto), senza scegliere; chi lancia sceglie poi coi confini
+dei comuni (sorgenti/osm/abbina_punti.py). Il file delle risposte resta fuori dal repository (allegato del lavoro).
+
 Uscita: sorgenti/data/punti-cercati.json (anche i «visto ma scartato», per rivederli senza rete) e coord-luoghi.json con la
 lettera «m». Uso: python3 sorgenti/cerca_mappa.py [--minuti M] [--max N]
 """
@@ -71,6 +75,67 @@ def cerca(pg, nome, comune):
     return None
 
 
+RE_VOCE = re.compile(r"/maps/place/([^/]*)/.*?!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)")
+
+
+def voci(link):
+    """Dai link dei risultati: [[nome, lat, lon], …] senza doppioni, solo quelli col punto vero (!3d…!4d…)."""
+    out = {}
+    for h in link:
+        m = RE_VOCE.search(h or "")
+        if m:
+            out.setdefault((m.group(2), m.group(3)), [urllib.parse.unquote_plus(m.group(1)), float(m.group(2)), float(m.group(3))])
+    return list(out.values())
+
+
+def tutte(pg, domanda):
+    """Tutti i risultati di una domanda, dalla lista o dalla scheda unica."""
+    pg.goto("https://www.google.com/maps/search/" + urllib.parse.quote(domanda) + "?hl=it", timeout=45000)
+    for testo in ("Rifiuta tutto", "Reject all"):
+        b = pg.get_by_role("button", name=testo)
+        if b.count():
+            b.first.click(timeout=3000)
+            pg.wait_for_timeout(1500)
+            break
+    v = []
+    for _ in range(14):
+        pg.wait_for_timeout(600)
+        v = voci(pg.eval_on_selector_all('a[href*="/maps/place/"]', "l=>l.map(a=>a.href)"))
+        if v:
+            return v[:12]
+        r = leggi_scheda(pg)
+        if r:
+            return [[r["nome"], r["lat"], r["lon"], r["indirizzo"]]]
+    return v
+
+
+def rispondi(elenco, parte, minuti, dove):
+    """--domande: risponde alle domande della parte K/M e salva ogni 20 luoghi (un giro interrotto non perde niente)."""
+    from playwright.sync_api import sync_playwright
+    k, m = (int(x) for x in parte.split("/")) if parte else (0, 1)
+    lista = [x for i, x in enumerate(json.loads(Path(elenco).read_text())) if i % m == k]
+    out, t0, errori = {}, time.time(), 0
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_context(locale="it-IT", viewport={"width": 1280, "height": 900}).new_page()
+        for n, (pid, dd) in enumerate(lista):
+            if time.time() - t0 > minuti * 60:
+                print("tempo finito", flush=True)
+                break
+            out[pid] = []
+            for d in dd:
+                try:
+                    out[pid].append([d, tutte(pg, d)])
+                except Exception as ex:  # noqa: BLE001
+                    errori += 1
+                    print("errore", pid, str(ex)[:80], flush=True)
+                time.sleep(1.5)
+            if n % 20 == 19 or n == len(lista) - 1:
+                Path(dove).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+                print(f"{n + 1}/{len(lista)}: con risposta {sum(1 for v in out.values() if any(r for _, r in v))}, errori {errori}", flush=True)
+        b.close()
+
+
 def accorciati(nome):
     """10/12/2026: nomi più corti per un secondo tentativo: «Chiesa e chiostro di San Francesco» → «Chiesa di San Francesco»,
     «Torre e palazzo Scuderini Rossi» → «Torre Scuderini Rossi» e «Palazzo Scuderini Rossi», «X (Y)» → «X», «X - Y» → «X»."""
@@ -112,6 +177,9 @@ def main(argv):
     # 10/12/2026: l'unione gira su una macchina senza Playwright (il lavoro «unisci» era fallito per l'import)
     if "--unisci" in argv:
         return unisci()
+    if "--domande" in argv:
+        g = lambda c, d: argv[argv.index(c) + 1] if c in argv else d
+        return rispondi(g("--domande", ""), g("--parte", ""), float(g("--minuti", 100)), g("--dove", "risposte-mappa.json"))
     from playwright.sync_api import sync_playwright
     parte = argv[argv.index("--parte") + 1] if "--parte" in argv else ""   # «K/M»: solo i luoghi con indice % M == K
     minuti = float(argv[argv.index("--minuti") + 1]) if "--minuti" in argv else 100

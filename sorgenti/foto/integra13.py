@@ -46,7 +46,8 @@ if SECCO: sys.exit()
 m = json.load(open('manifest.json')); F = json.load(open(m['foto']))
 nuove = 0
 for p, v in buoni.items():
-    if p in F and len(F[p]) != 7: continue          # ha già una foto propria
+    if p in F and len(F[p]) != 7 and len(F[p][4] or '') != 4: continue          # ha già una foto propria
+    if p in F and len(F[p][4] or '') == 4 and os.path.exists('g/' + p + '.webp'): os.remove('g/' + p + '.webp')   # 27/12/2026: la foto vera prende il posto della vista dall'alto
     ch = p.split('--')[0].rsplit('-', 1)[-1]
     F[p] = [ch, v[1], v[2], v[3], v[4]]
     shutil.copyfile(R + 'img/' + v[0], 'f/' + p + '.webp'); nuove += 1

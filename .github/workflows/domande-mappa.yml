@@ -1,0 +1,41 @@
+name: Domande alla mappa (Places)
+# 27/12/2026 (Stefano 16:54: «usa … Google map … risolvi»): risponde alle domande di sorgenti/data/cerca-mappa-domande.json
+# (luoghi senza punto o col punto fuori comune) in 12 parti, circa 35 minuti. Le risposte sono un allegato del lavoro, che
+# scade in 3 giorni. Poi «scegli» (sorgenti/osm/abbina_punti.py) prende i punti coi confini dei comuni e li lascia nel ramo
+# punti-esiti con l'elenco dei dubbi da guardare a occhio. Niente si pubblica. Il ramo cerca-mappa-domande deve portare i due
+# elenchi: sorgenti/data/cerca-mappa-domande.json e sorgenti/osm/senza-punto.json.
+on:
+  push:
+    branches: [cerca-mappa-domande]
+permissions: { contents: write, actions: read }
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix: { parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium > /dev/null
+      - run: python3 -u sorgenti/cerca_mappa.py --domande sorgenti/data/cerca-mappa-domande.json --parte ${{ matrix.parte }}/12 --minuti 115 --dove r${{ matrix.parte }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r${{ matrix.parte }}', path: 'r${{ matrix.parte }}.json', retention-days: 3 }
+  scegli:
+    needs: cerca
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: risposte }
+      - run: |
+          pip install -q shapely numpy
+          git fetch -q --depth 1 origin nomi-osm; for f in $(git ls-tree --name-only FETCH_HEAD | grep nomi.tsv.xz); do git show FETCH_HEAD:$f; done > nomi.tsv.xz
+          python3 sorgenti/osm/abbina_punti.py sorgenti/osm/senza-punto.json nomi.tsv.xz esiti.json --risposte risposte/*/r*.json
+          git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com
+          git checkout -q --orphan e; git rm -rqf . ; git add -f esiti.json dubbi.json; git commit -qm "Punti scelti per i luoghi senza punto preciso"; git push -qf origin HEAD:refs/heads/punti-esiti

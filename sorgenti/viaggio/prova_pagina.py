@@ -135,4 +135,4 @@ async def main():
                 prova(k + ": nessun errore", not err, err[:2]); await c.close()
         await b.close()
     print(f"{male} MALE" if male else "tutto a posto"); sys.exit(1 if male else 0)
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

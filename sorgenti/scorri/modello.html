@@ -1076,6 +1076,9 @@ function urlComune(slug){return SCHEDE&&SCHEDE.c[slug]?baseP()+"comune/"+slug+"/
    ritratto a carboncino del luogo. La foto del comune resta per i riquadri dei comuni e delle aree (fotoQualsiasi). */
 function fotoQualsiasi(id){var m=FOTOM[id];if(!m)return "";return "../f/"+(m.split(" ")[1]||id)+".webp"}
 function fotoSrc(id){var m=FOTOM[id];if(!m||m.split(" ")[1])return "";return "../f/"+id+".webp"}
+/* 27/12/2026 (Stefano 18:19 «tutte le foto»): dove non esiste una foto libera del luogo, il ritaglio delle foto aeree AGEA (integra_aeree.py):
+   si riconosce dal colore corto (#abc). Nello scorrimento non diventa un disegno: resta quello del tipo di luogo */
+function aerea(id){var m=FOTOM[id];return !!m&&m.split(" ")[0].length===4}
 function fotoCol(id){var m=FOTOM[id];return m?m.split(" ")[0]:""}
 function fotoComune(c){return c&&c.istat&&Object.keys(FOTOM).length?"../f/@"+c.istat+".webp":""}
 /* ---------- stato ---------- */
@@ -1465,7 +1468,7 @@ function carta(p){
   var c=catDi(p),col=colCat(c.k),f=fotoSrc(p.id),cm=comuneDi(p),pr=prezzoDi(p),b=bigliettoDi(p),s=sitoDi(p),sc=urlScheda(p),t=tempoDi(p);
   if(!DETOK[provDi(p)])caricaDet(provDi(p));
   var tbreve=(TIME.find(function(x){return x[0]===p.t})||["","","",""])[3];
-  el.innerHTML='<div class="sfondo graf" style="background:'+(f?"#eeece8":fondoGraf(0,col,p.id))+'">'+alone(f)+(f&&CARB[p.id]?'<img class="schizzo carb" alt="" decoding="async" src="../c/'+esc(p.id)+'.webp" onload="this.classList.add(\'pronto\')" onerror="this.remove()">':usaSchizzo(c,f)?'<canvas class="schizzo" width="168" height="168" data-src="'+esc(f)+'" aria-hidden="true"></canvas>':disegno(c,0,p.id))+'</div>'+tondo(f)+TIMBRO+
+  el.innerHTML='<div class="sfondo graf" style="background:'+(f?"#eeece8":fondoGraf(0,col,p.id))+'">'+alone(f)+(f&&CARB[p.id]?'<img class="schizzo carb" alt="" decoding="async" src="../c/'+esc(p.id)+'.webp" onload="this.classList.add(\'pronto\')" onerror="this.remove()">':!aerea(p.id)&&usaSchizzo(c,f)?'<canvas class="schizzo" width="168" height="168" data-src="'+esc(f)+'" aria-hidden="true"></canvas>':disegno(c,0,p.id))+'</div>'+tondo(f)+TIMBRO+
    '<div class="testo">'+
      '<span class="genere">'+ico(c.em)+" "+esc(c.tipo||(c.m&&c.m.l))+"</span>"+
      "<h2>"+esc(p.name)+"</h2>"+
@@ -1618,8 +1621,8 @@ var occhioFoto=("IntersectionObserver" in window)?new IntersectionObserver(funct
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;
   (n.matches(".shero")?[n]:n.querySelectorAll(".shero")).forEach(ingrandisciSfondo);
   (n.tagName==="IMG"?[n]:n.querySelectorAll?n.querySelectorAll("img[src*='/f/']"):[]).forEach(function(i){if(/\/f\//.test(i.getAttribute("src")||"")){if(occhioFoto)occhioFoto.observe(i);else ingrandisci(i)}})})})}).observe(document.documentElement,{childList:true,subtree:true});
-function credHtml(id){var c=CRED[id];if(!fotoSrc(id)||!c)return "";var com=c[3]?"Foto del comune di "+esc(c[3])+", non del luogo · ":"";
-  return '<a class="fcred" href="'+esc(c[2])+'" target="_blank" rel="noopener">📷 '+com+"Foto: "+esc(window.ACH_LANG==="en"&&(!c[0]||c[0]==="vedi pagina del file")?"see the file page":(c[0]||"vedi pagina del file"))+" · "+esc(c[1])+" · "+esc(fonteFoto(c[2]))+" ↗</a>"}
+function credHtml(id){var c=CRED[id];if(!fotoSrc(id)||!c)return "";var com=c[3]?"Foto del comune di "+esc(c[3])+", non del luogo · ":aerea(id)?(window.ACH_LANG==="en"?"Seen from above · ":"Vista dall'alto · "):"";
+  return '<a class="fcred" href="'+esc(c[2])+'" target="_blank" rel="noopener">📷 '+com+"Foto: "+esc(window.ACH_LANG==="en"&&(!c[0]||c[0]==="vedi pagina del file")?"see the file page":window.ACH_LANG==="en"&&aerea(id)?c[0].replace("volo","flight").replace("(ritaglio, la zona)","(crop, the area)").replace("(ritaglio)","(crop)"):(c[0]||"vedi pagina del file"))+" · "+esc(c[1])+" · "+esc(fonteFoto(c[2]))+" ↗</a>"}
 /* 22/12/2026: il nome della fonte nel credito: Wikimedia Commons, oppure il sito da cui viene la foto (es. comune.x.it) */
 function fonteFoto(u){var m=/^https?:\/\/([^\/]+)/i.exec(u||"");if(!m||/(^|\.)wikimedia\.org$/i.test(m[1]))return "Wikimedia Commons";if(/(^|\.)flickr\.com$/i.test(m[1]))return "Flickr";if(/(^|\.)mapillary\.com$/i.test(m[1]))return "Mapillary";return m[1].replace(/^www\./i,"")}
 function fotoProv(id){return id.indexOf("--")>=0?id.split("--")[0].split("-").pop():"bo"}
@@ -2019,7 +2022,7 @@ function costruisciCarta(){
   strato=L.layerGroup().addTo(carta_);VIS={liv:-1,k:{}};
   carta_.on("moveend",function(){clearTimeout(MPT);MPT=setTimeout(disegnaVisibili,60)});
   carta_.on("popupopen",function(e){var b=e.popup.getElement().querySelector("button[data-c]");if(b)b.onclick=function(){apriComune(b.dataset.c)};
-    var a=e.popup.getElement().querySelector("button[data-p]");if(a)a.onclick=function(){var p=PID[a.dataset.p];if(p)apriScheda(p,[p])}});
+    e.popup.getElement().querySelectorAll("button[data-p]").forEach(function(a){a.onclick=function(){var p=PID[a.dataset.p];if(p)apriScheda(p,[p])}})});
   document.getElementById("vicino").onclick=function(){
     if(!navigator.geolocation)return avviso("Questo dispositivo non dà la posizione.");
     navigator.geolocation.getCurrentPosition(function(p){var q=[p.coords.latitude,p.coords.longitude];
@@ -2075,6 +2078,7 @@ function disegnaPunti(centra){
   if(!punti.length)avviso("Nessun luogo sulla mappa con questi filtri.");
 }
 function popLuogo(p){return "<b>"+esc(p.name)+"</b><br>"+esc(p.com)+'<br><button data-p="'+esc(p.id)+'">Apri la scheda ›</button> <button data-c="'+esc(p.comSlug)+'">Entra nel comune ›</button>'}
+function popStessoPunto(g){return "<b>"+esc(g[0][2].com)+"</b><br>"+g.map(function(u){return '<button data-p="'+esc(u[2].id)+'">'+esc(u[2].name)+"&nbsp;›</button>"}).join("<br>")}
 function mappaGrande(on){document.body.classList.toggle("mappagrande",!!on);var b=document.getElementById("mgrande");
   if(b){b.setAttribute("aria-label",on?"Riduci la mappa":"Allarga la mappa");b.innerHTML='<svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true">'+(on?'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>':'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>')+"</svg>"}
   if(carta_)setTimeout(function(){carta_.invalidateSize();disegnaVisibili()},60)}
@@ -2104,8 +2108,11 @@ function disegnaVisibili(){
        .bindPopup("<b>"+esc(c.p.com)+"</b><br>"+c.n+(c.n===1?" luogo":" luoghi")+"<br>"+c.l.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+'<br><button data-c="'+esc(k)+'">Entra nel comune ›</button>')})});
   if(livello===3){
     /* da vicino: ogni luogo col suo punto, e quelli senza punto proprio raccolti sul comune */
-    MP.uno.forEach(function(u){metti("p:"+u[2].id,u[0],u[1],function(){
-      return L.circleMarker([u[0],u[1]],{radius:8,weight:2,color:"#fff",fillColor:colCat(FVG(u[2])[0]),fillOpacity:.95}).bindPopup(popLuogo(u[2]))})});
+    /* 27/12/2026: più luoghi sullo stesso punto (una piazza, il centro di un borgo) stavano uno sopra l'altro e si apriva
+       solo l'ultimo: ora un cerchio solo, che li elenca tutti */
+    if(!MP.gr){MP.gr={};MP.uno.forEach(function(u){var k=u[0]+","+u[1];(MP.gr[k]=MP.gr[k]||[]).push(u)})}
+    Object.keys(MP.gr).forEach(function(k){var g=MP.gr[k],u=g[0];metti("p:"+u[2].id,u[0],u[1],function(){
+      return L.circleMarker([u[0],u[1]],{radius:g.length>1?11:8,weight:2,color:"#fff",fillColor:colCat(FVG(u[2])[0]),fillOpacity:.95}).bindPopup(g.length>1?popStessoPunto(g):popLuogo(u[2]))})});
     Object.keys(MP.cm).forEach(function(k){var c=MP.cm[k];if(!c.senza)return;var q=ptOf(c.senza[0]);if(!q)return;
       metti("c:"+k,q[0],q[1],function(){return L.circleMarker([q[0],q[1]],{radius:Math.min(16,6+Math.sqrt(c.senza.length)*2),weight:2,color:"#fff",fillColor:"#3a6a48",fillOpacity:.9,dashArray:"3 3"})
        .bindPopup("<b>"+esc(c.p.com)+"</b><br>"+c.senza.length+(c.senza.length===1?" luogo":" luoghi")+" senza punto preciso<br>"+c.senza.slice(0,3).map(function(y){return esc(y.name)}).join("<br>")+'<br><button data-c="'+esc(k)+'">Entra nel comune ›</button>')})});
@@ -2203,6 +2210,8 @@ function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)
     if(cc){apriComune(cc.slug);return true}
     if(Math.abs(+ch[2])<=90&&Math.abs(+ch[3])<=180){h="vicino="+ch[2]+","+ch[3]+",10,"+(ch[4]||"il comune");var NMV=ch[4]||"il comune"}}
   var m=h.match(/^luogo[-=\/](.+)$/);
+  /* 27/12/2026: i 74 luoghi di Bologna qui hanno il nome senza «bologna-bo--»: il loro link apriva il comune invece della scheda */
+  if(m&&!PID[m[1]]&&m[1].indexOf("bologna-bo--")===0&&PID[m[1].slice(12)])m[1]=m[1].slice(12);
   if(m&&PID[m[1]]){var p=PID[m[1]];apriScheda(p,[p]);return true}
   /* un luogo che il nuovo sito non ha (25 vecchie schede di Bologna): si apre il suo comune */
   if(m&&m[1].indexOf("--")>0)h=m[1].split("--")[0];

@@ -251,7 +251,7 @@ def main():
                 r = get(API, params=q); time.sleep(pausa)
                 for pg in sorted((r.json().get('query', {}).get('pages', []) if r else []), key=lambda p: p.get('index', 99)):
                     if k >= 8 or pg['title'] in visti: continue
-                    ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata', {})
+                    ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata') or {}
                     lic = pulisci(em.get('LicenseShortName', {}).get('value'))
                     if not buona(pg['title'], ii.get('width', 0), lic): continue
                     t = get(ii.get('thumburl') or ii['url'])
@@ -321,7 +321,7 @@ def main():
                 for titolo in scelti[i:i + 20]:
                     pg = pagine.get(titolo)
                     if k >= tetto or not pg: continue
-                    ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata', {})
+                    ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata') or {}
                     lic = pulisci(em.get('LicenseShortName', {}).get('value'))
                     if not buona(pg['title'], ii.get('width', 0), lic): continue
                     testo = ' '.join([pg['title']] + [c['title'] for c in pg.get('categories', [])] + [pulisci(em.get('ImageDescription', {}).get('value'))[:400]])
@@ -352,7 +352,7 @@ def main():
                 if not pi: continue
                 r = get(API, params=dict(II, titles='File:' + pi[0])); time.sleep(pausa)
                 for pg in (r.json().get('query', {}).get('pages', []) if r else []):
-                    ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata', {})
+                    ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata') or {}
                     lic = pulisci(em.get('LicenseShortName', {}).get('value'))
                     if not buona(pg['title'], ii.get('width', 0), lic): continue
                     tt = get(ii.get('thumburl') or ii['url'])
@@ -392,7 +392,7 @@ def main():
         time.sleep(pausa)
         pagine = sorted((r.json().get('query', {}).get('pages', []) if r else []), key=lambda p: p.get('index', 99))
         for pg in pagine:
-            ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata', {})
+            ii = (pg.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata') or {}
             lic = pulisci(em.get('LicenseShortName', {}).get('value'))
             if not buona(pg['title'], ii.get('width', 0), lic): continue
             testo = ' '.join([pg['title']] + [c['title'] for c in pg.get('categories', [])] + [pulisci(em.get('ImageDescription', {}).get('value'))[:400]])

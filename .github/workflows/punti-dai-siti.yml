@@ -1,0 +1,28 @@
+name: Punti dai siti
+# 27/12/2026: vedi sorgenti/osm/punti_dai_siti.py. 6 parti, circa 20 minuti, gratuito. Salva solo coordinate e indirizzi nel ramo
+# punti-siti-esiti. Parte solo dal ramo punti-siti, che porta l'elenco sorgenti/osm/senza-punto-2.json. Niente si pubblica.
+on: { push: { branches: [punti-siti] } }
+permissions: { contents: write, actions: read }
+jobs:
+  leggi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q shapely numpy
+      - run: timeout 70m python3 -u sorgenti/osm/punti_dai_siti.py sorgenti/osm/senza-punto-2.json s${{ matrix.p }}.json --parte ${{ matrix.p }}/6
+      - uses: actions/upload-artifact@v4
+        with: { name: 's${{ matrix.p }}', path: 's${{ matrix.p }}.json', retention-days: 2 }
+  unisci:
+    needs: leggi
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: a }
+      - run: |
+          python3 -c "import json,glob;r={};[r.update(json.load(open(f))) for f in glob.glob('a/*/s*.json')];json.dump(r,open('siti.json','w'),ensure_ascii=False,indent=0);print(len(r))"
+          git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com
+          git checkout -q --orphan e; git rm -rqf . ; git add -f siti.json; git commit -qm "Punti e indirizzi dai siti"; git push -qf origin HEAD:refs/heads/punti-siti-esiti
