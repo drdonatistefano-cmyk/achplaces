@@ -66,6 +66,18 @@ async def main():
             await g.add_init_script("new MutationObserver(function(x,o){var e=document.querySelector(%s);if(e&&!window.TOCCATO){window.TOCCATO=!window.SCORRI;o.disconnect();e.click()}}).observe(document,{childList:true,subtree:true})" % json.dumps(q))
             await g.goto(U); await g.wait_for_selector("html.pronta", state="attached", timeout=60000); await g.wait_for_timeout(2500)
             r = await g.evaluate(f"[window.TOCCATO,{fatto}]"); prova(f"il tocco su {q} fatto prima del programma non si perde", r == [True, True], r); await c.close()
+        # 30/12/2026 (Stefano, «mappa: velocità in rosso»): la mappa toccata subito mostra i cerchi delle regioni prima che arrivino i dati, e
+        # quando arrivano diventa quella vera senza spostarsi
+        c = await b.new_context(viewport={"width": 390, "height": 844}, locale="it-IT"); g = await c.new_page(); apri = asyncio.Event()
+        async def strada(r):
+            if "127.0.0.1" not in r.request.url: return await r.abort()
+            if "datis." in r.request.url or "coord.json" in r.request.url: await apri.wait()
+            await r.continue_()
+        await c.route("**/*", strada); await g.goto(U, wait_until="commit"); await g.click("nav.basso [data-v=mappa]")
+        await g.wait_for_selector("#carta .mbol", timeout=20000); B = "[...document.querySelectorAll('#carta .mbol')].map(e=>{const r=e.getBoundingClientRect();return [+e.innerText,r.x,r.y]}).sort((a,b)=>a[2]-b[2])"
+        p1 = await g.evaluate(B); prova("la mappa si vede prima dei dati, con le 20 regioni", len(p1) == 20 and not await g.evaluate("PRESTO.pronta"), len(p1)); apri.set()
+        await g.wait_for_selector("#mgrande", state="attached", timeout=60000); await g.wait_for_timeout(2500); p2 = await g.evaluate(B)
+        prova("quando arrivano i dati diventa quella vera, stessi numeri e stesso posto", len(p2) == 20 and all(x[0] == y[0] and abs(x[1] - y[1]) < 6 and abs(x[2] - y[2]) < 6 for x, y in zip(sorted(p1), sorted(p2))), [p1[:3], p2[:3]]); await c.close()
         # e l'apertura non rifà cinque volte lo stesso elenco né raggruppa la mappa in un colpo solo
         h = (R / "scorri" / "index.html").read_text(encoding="utf-8")
         prova("l'elenco filtrato si calcola una volta per scelta; i gruppi della mappa a pezzi", "function listaVera(" in h and "(!d||d.timeRemaining()" not in h)

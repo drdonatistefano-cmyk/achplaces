@@ -1948,14 +1948,15 @@ function vistaMappa(){
   var V=document.getElementById("vista");
   if(carta_&&document.getElementById("carta")&&mappaZona===stato.zona&&!fuoco)return disegnaPunti(false);
   if(carta_){try{carta_.remove()}catch(e){}carta_=null}
-  V.innerHTML='<div id="carta"></div><button class="mfil" id="mfil"><svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true">'+ICOSVG["🗂"]+'</svg> Filtri'+(nFiltri()+S.cat.size?' <b>'+(nFiltri()+S.cat.size)+'</b>':'')+'</button><button class="vicino" id="vicino">📍 Vicino a me</button>'+
+  if(!(MAPPA1&&!COORD&&!fuoco&&document.getElementById("carta"))){if(MAPPA1)viaMappaPresto();V.innerHTML='<div id="carta"></div><button class="mfil" id="mfil"><svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true">'+ICOSVG["🗂"]+'</svg> Filtri'+(nFiltri()+S.cat.size?' <b>'+(nFiltri()+S.cat.size)+'</b>':'')+'</button><button class="vicino" id="vicino">📍 Vicino a me</button>'+
     /* v19 (Stefano 3/12 18:37): la mappa si allarga a tutto schermo; restano il filtro e «Vicino a me» */
-    '<button class="mgrande" id="mgrande" aria-label="Allarga la mappa"><svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>';
-  document.getElementById("mfil").onclick=function(){apriFiltri()};
-  document.getElementById("mgrande").onclick=function(){mappaGrande(!document.body.classList.contains("mappagrande"))};
+    '<button class="mgrande" id="mgrande" aria-label="Allarga la mappa"><svg class="isv sc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>';}
+  if(document.getElementById("mfil"))document.getElementById("mfil").onclick=function(){apriFiltri()};
+  if(document.getElementById("mgrande"))document.getElementById("mgrande").onclick=function(){mappaGrande(!document.body.classList.contains("mappagrande"))};
   /* v22 (Stefano 3/12 19:50 «c'è uno scatto quando la apro»): libreria e posizioni arrivano insieme, di solito già in
      anticipo (preparaMappa a pagina ferma): una sola attesa, e solo se serve davvero */
-  if(!window.L||!COORD){attesa(true,"Preparo la mappa…");
+  /* 30/12/2026: la mappa in anticipo (mappaPresto) resta sotto il dito finché non arrivano le posizioni vere */
+  if(!window.L||!COORD){attesa(!MAPPA1,"Preparo la mappa…");
     preparaMappa().then(function(){if(!window.L){attesa(false);V.innerHTML='<div class="pagina"><p>La mappa non si è caricata.</p></div>';return}if(stato.vista!=="mappa")return attesa(false);gruppiInQuiete(function(){attesa(false);if(stato.vista==="mappa"){carta_=null;vistaMappa()}},true)});return}
   /* v21 (Stefano 3/12 19:37 «lento, restano videate e banner quando ti sposti»): i punti si disegnano anche un po' fuori
      dallo schermo (padding), le immagini della mappa si chiedono MENTRE il dito si muove (updateWhenIdle:false; sul telefono
@@ -1964,11 +1965,26 @@ function vistaMappa(){
   /* v22: prima si mostra la vista (tasti, fondo color carta), poi nel fotogramma dopo si costruisce la carta */
   var n=++CARTAN;requestAnimationFrame(function(){setTimeout(function(){if(n===CARTAN&&stato.vista==="mappa"&&document.getElementById("carta")&&!carta_)costruisciCarta()},0)})}
 var CARTAN=0;
+/* 30/12/2026 (Stefano, «mappa: velocità in rosso»): chi tocca «Mappa» appena la guida si apre aspettava 3,5 s, cioè tutti i dati e tutte le
+   posizioni (1,1 MB). I cerchi delle regioni sono già scritti nella pagina (MAPPA0, da costruisci.py): la carta si vede appena arriva la
+   libreria, si può spostare e ingrandire, e quando i dati ci sono diventa quella vera, nello stesso punto. */
+var MAPPA0=/*@@MAPPA0@@*/[],MAPPA1=null,MAPPA1V=null;
+function mappaPresto(){if(MAPPA1||!MAPPA0.length||(stato.zona&&stato.zona!=="tutti")||location.hash.length>1)return;
+  if(!window.__mappaP)window.__mappaP=window.L?Promise.resolve():new Promise(function(ok){var sc=document.createElement("script");sc.src="../lib/mappa/leaflet.js";sc.onload=ok;sc.onerror=ok;document.head.appendChild(sc)});
+  window.__mappaP.then(function(){if(PRESTO.pronta||!window.L||MAPPA1||!PRESTO.t||!PRESTO.t.dataset||PRESTO.t.dataset.v!=="mappa")return;
+    attesa(false);stato.vista="mappa";document.body.classList.add("inmappa");segnaBasso();document.getElementById("vista").innerHTML='<div id="carta"></div>';
+    MAPPA1=L.map("carta",{zoomControl:false});MAPPA1.attributionControl.setPrefix(false);
+    MAPPA1.fitBounds(MAPPA0[0],{padding:[40,40],maxZoom:13,animate:false});
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(MAPPA1);
+    /* la barra in basso sta ancora scendendo: il centro resta al centro */if(window.ResizeObserver){var m1=MAPPA1;new ResizeObserver(function(x,o){if(MAPPA1!==m1)return o.disconnect();m1.invalidateSize({animate:false})}).observe(document.getElementById("carta"))}
+    MAPPA0[1].forEach(function(a){bolla(a[0],a[1],Math.min(19,8+Math.sqrt(a[2])*.28),a[2]).addTo(MAPPA1).on("click",function(){MAPPA1.setView([a[0],a[1]],8)})})})}
+function viaMappaPresto(){if(!MAPPA1)return;try{MAPPA1V=[MAPPA1.getCenter(),MAPPA1.getZoom()];MAPPA1.remove()}catch(e){}MAPPA1=null}
 function costruisciCarta(){
   if(carta_){try{carta_.remove()}catch(e){}carta_=null}
   carta_=L.map("carta",{zoomControl:false,preferCanvas:true,renderer:L.canvas({padding:.3})});mappaZona=stato.zona;
   var G0=gruppiMappa(fuoco&&fuoco.places?fuoco.places:fuoco?[fuoco]:lista());
   if(G0.bb)carta_.fitBounds(G0.bb,{padding:[40,40],maxZoom:fuoco?15:13,animate:false});else carta_.setView([42.5,12.5],6);
+  if(MAPPA1V&&!fuoco)carta_.setView(MAPPA1V[0],MAPPA1V[1],{animate:false});MAPPA1V=null;
   carta_.attributionControl.setPrefix(false);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,keepBuffer:6,updateWhenIdle:false,updateWhenZooming:false,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(carta_);
   strato=L.layerGroup().addTo(carta_);VIS={liv:-1,k:{}};
@@ -2225,8 +2241,8 @@ window.addEventListener("hashchange",function(){if(G&&G.COMUNI)daLink()});
    foto sono arrivate. Un tocco fatto prima si ricorda e si esegue appena i dati ci sono. */
 sistemaLato();
 var V1=document.getElementById("vista");
-PRESTO.attesa=function(){attesa(true,"Carico i luoghi della guida…")};if(PRESTO.t)PRESTO.attesa();
-function ritocca(){var t=PRESTO.t;PRESTO.t=null;if(!t)return;if(t[0]==="#sezioni")document.getElementById("sezioni").children[t[1]].click();else if(t.length)t[0].querySelector(t[1]).click();else t.click()}
+PRESTO.attesa=function(){attesa(true,"Carico i luoghi della guida…");if(PRESTO.t.dataset&&PRESTO.t.dataset.v==="mappa")mappaPresto()};if(PRESTO.t)PRESTO.attesa();
+function ritocca(){var t=PRESTO.t;PRESTO.t=null;if(!t||MAPPA1||(stato.vista==="mappa"&&t.dataset&&t.dataset.v==="mappa"))return;if(t[0]==="#sezioni")document.getElementById("sezioni").children[t[1]].click();else if(t.length)t[0].querySelector(t[1]).click();else t.click()}
 function primeFoto(){if(location.hash.length>1||!V1.querySelector(".prima"))return Promise.resolve();
   var F=[].filter.call(V1.querySelectorAll(".voce img"),function(i){return i.getBoundingClientRect().top<innerHeight});
   var n=F.length-3;   /* arrivate le prime foto i dati partono: la rete non resta mai ferma */

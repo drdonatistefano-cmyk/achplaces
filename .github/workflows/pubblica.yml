@@ -65,7 +65,7 @@ jobs:
           pip install -q playwright pillow pymupdf shapely requests >/dev/null 2>&1 || true
           (sudo apt-get update -qq; sudo apt-get install -y -qq fonts-inter) >/dev/null 2>&1 || true
           python3 -m playwright install --with-deps chromium >/dev/null 2>&1
-          PROVE_INSIEME=4 python3 sorgenti/cancello.py
+          VIAGGIO_RIFATTO=1 PROVE_INSIEME=4 python3 sorgenti/cancello.py
           git status --short | head -5
       - name: Solo i file del sito
         run: |

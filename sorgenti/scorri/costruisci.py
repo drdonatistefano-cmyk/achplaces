@@ -182,6 +182,24 @@ def lingua(guida):
     return "<script>window.ACH_EN_PIU=" + json.dumps(piu, ensure_ascii=False, separators=(",", ":")) + ";</script>\n" + s
 
 
+def cerchi_regioni(dati):
+    """[[angolo, angolo], [[lat, lon, luoghi] per regione]]: quanti luoghi ha ogni regione e il loro centro, dai punti di coord-luoghi.json."""
+    K, Z = dati["k"], dati["dz"]["regione"]
+    punti = {}
+    for k, v in json.loads((RADICE / "sorgenti" / "data" / "coord-luoghi.json").read_text()).items():
+        punti.setdefault(k.split("--", 1)[0], []).append(v)
+    salta = set(K["cm"].get("regione", []))
+    com = [(s, Z[r], n) for i, (s, r, n) in enumerate(zip(K["ck"]["slug"], K["ck"]["regione"], K["n"])) if i not in salta]
+    com.append(("bologna-bo", "emilia-romagna", len(dati.get("rb") or [])))   # Bologna sta nel programma, non nei dati
+    reg, tutti = {}, []
+    for s, r, n in com:
+        e = reg.setdefault(r, [0, 0, 0, 0]); e[2] += n
+        for q in punti.get(s, []):
+            e[0] += q[0]; e[1] += q[1]; e[3] += 1; tutti.append(q)
+    la, lo = sorted(q[0] for q in tutti), sorted(q[1] for q in tutti)
+    return [[[round(la[0], 3), round(lo[0], 3)], [round(la[-1], 3), round(lo[-1], 3)]], [[round(e[0] / e[3], 3), round(e[1] / e[3], 3), e[2]] for e in reg.values() if e[3]]]
+
+
 def main():
     guida = (RADICE / "index.html").read_text(encoding="utf-8")
     modello = (QUI / "modello.html").read_text(encoding="utf-8")
@@ -254,6 +272,8 @@ def main():
             vecchio.unlink()
     (dest.parent / sag_nome).write_text(sag, encoding="utf-8")
     uscita = uscita.replace("/*@@SAGOME@@*/", sag_nome, 1)
+    # 30/12/2026: i cerchi delle regioni per la mappa toccata appena si apre la guida (mappaPresto in modello.html)
+    uscita = uscita.replace("/*@@MAPPA0@@*/[]", json.dumps(cerchi_regioni(json.loads((RADICE / man["dati"]).read_text(encoding="utf-8"))), separators=(",", ":")), 1)
     if boot.count("s.async=true;") != 1 or boot.count("prova(0);}") != 1:
         raise SystemExit("costruisci: lo script della lingua è cambiato (avvio del motore)")
     boot = boot.replace("s.async=true;", "s.async=false;").replace("prova(0);}", 'var w=document.createElement("script");w.async=false;w.src="' + nome + '";/* ACH_EN_PIU */document.head.appendChild(w);prova(0);}')

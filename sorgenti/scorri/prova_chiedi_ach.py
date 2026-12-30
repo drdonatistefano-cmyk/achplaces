@@ -17,6 +17,15 @@ def prova(n, ok, d=""):
     global male; male += not ok; print(("ok   " if ok else "MALE ") + n + (f"  [{d}]" if not ok else ""))
 
 
+
+def da_rifare(r):
+    """30/12/2026 (Cobra; caduta ogni notte dopo ogni comune nuovo): i dati del viaggio si rifanno a ogni pubblicazione e non si salvano nel
+    repository, quindi qui i comuni aggiunti dopo l'ultimo salvataggio mancano sempre. Nel cancello, coi dati appena rifatti
+    (VIAGGIO_RIFATTO=1), devono esserci tutti; altrove si dicono e basta, se sono comuni (non regioni o zone) e meno del 10%."""
+    if os.environ.get("VIAGGIO_RIFATTO") or not r or len(r) > 450 or any(" citta " not in f" {x} " for x in r):
+        return r[:9]
+    print(f"nota {len(r)} comuni nuovi non sono ancora nel viaggio di questa copia: li mette la pubblicazione"); return []
+
 async def main():
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(prima.Zitto, directory=str(R))); s.handle_error = lambda *a: None; threading.Thread(target=s.serve_forever, daemon=True).start(); B = f"http://127.0.0.1:{s.server_port}/"
     async with async_playwright() as p:
@@ -49,7 +58,7 @@ async def main():
                 await g.evaluate("ACH_CHIEDI.chiudi()"); await g.click("#chiediAch"); await g.fill("#ach .achF input", "Garisenda"); await g.keyboard.press("Enter"); await g.wait_for_selector(".risultato", timeout=20000); prova("un nome si cerca", "Garisenda" in await g.evaluate("document.getElementById('vista').innerText"))
                 P = await g.evaluate("ACH_CHIEDI.posti().map(p=>[p.n,...p.v])"); T = await g.evaluate("[...new Set([...Object.values(ACH_CHIEDI.TEMI),...Object.values(ACH_CHIEDI.TEMIC).flat(),'unesco','borghi'])]")
                 await g.goto(B + "scorri/" + u); await g.wait_for_function("window.N&&N.pronto", timeout=60000); r = await g.evaluate("[N.nome(),N.chiavi().map(N.voce),N.S.g,document.querySelector('.cr .crea').disabled]"); prova("il viaggio si apre col posto, il tema e i giorni", r[0] == "Toscana" and r[1] == ["Castelli e fortezze"] and r[2] == 2 and not r[3], r)
-                r = await g.evaluate("P=>P.filter(p=>N.trova(p[1],p[2])==null).map(p=>p.join(' ')).slice(0,9)", P); prova(f"tutti i {len(P)} posti esistono nel configuratore dei viaggi", len(P) > 4000 and not r, r); r = await g.evaluate("T=>T.filter(t=>N.vk[t]==null)", T); prova("tutti i temi esistono nel configuratore", not r, r)
+                r = await g.evaluate("P=>P.filter(p=>N.trova(p[1],p[2])==null).map(p=>p.join(' '))", P); r = da_rifare(r); prova(f"tutti i {len(P)} posti esistono nel configuratore dei viaggi", len(P) > 4000 and not r, r); r = await g.evaluate("T=>T.filter(t=>N.vk[t]==null)", T); prova("tutti i temi esistono nel configuratore", not r, r)
             prova(n + "nessun errore", not err, err[:2]); await c.close()
         await b.close()
     print("TUTTO OK" if not male else f"{male} prove NON riuscite"); sys.exit(1 if male else 0)
