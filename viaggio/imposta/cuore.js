@@ -176,10 +176,12 @@ var ISOLE={"Capri":"Capri Anacapri","Ischia":"Ischia Barano_d'Ischia Casamicciol
 Object.keys(ISOLE).forEach(function(k){ISOLE[k].split(" ").forEach(function(c){IS[c.replace(/_/g," ")]=k})});
 N.isola=function(c){var x=I.comuni[c];return IS[x[0]]||(/^(Sicilia|Sardegna)$/.test(I.regioni[x[4]][0])?I.regioni[x[4]][0]:"")};
 var grande=function(c){var r=I.regioni[I.comuni[c][4]][0];return r==="Sicilia"||r==="Sardegna"?r:""};
+/* le rotte per la Sardegna: Olbia da Genova, Livorno e Civitavecchia, Cagliari da Civitavecchia, Napoli e Palermo (le stesse in viaggio/intero.js) */
+var PT=function(la,lo){return {la:la,lo:lo}},ROTTE=[[PT(40.92,9.51),PT(44.41,8.91),0],[PT(40.92,9.51),PT(43.55,10.30),0],[PT(40.92,9.51),PT(42.09,11.79),0],[PT(39.21,9.11),PT(42.09,11.79),0],[PT(39.21,9.11),PT(40.84,14.27),0],[PT(39.21,9.11),PT(38.13,13.37),1]];
 /* {m minuti in tutto, k km di strada, a minuti di auto, nave} */
 function trasf(a,b){var lun=function(p,q){var k=km(p.la,p.lo,q.la,q.lo)*1.32;return [k,k/(k<30?42:k<120?65:88)*60]},A=N.isola(a.c),Z=N.isola(b.c),ga=grande(a.c),gb=grande(b.c),r,x;
   if(A===Z){r=lun(a,b);return {m:r[1],k:r[0],a:r[1],nave:0}}
-  if(ga!==gb&&(ga==="Sardegna"||gb==="Sardegna")){/* per la Sardegna la nave prende una notte o quasi una giornata; la strada è quella fino ai porti */var P=[{la:44.41,lo:8.91},{la:43.55,lo:10.30},{la:42.09,lo:11.79},{la:40.84,lo:14.27}],S1=[{la:40.92,lo:9.51},{la:39.21,lo:9.11}],sa=ga==="Sardegna"?a:b,co=ga==="Sardegna"?b:a,mi=function(p,l){return l.map(function(y){return lun(p,y)}).sort(function(u,v){return u[0]-v[0]})[0]};r=mi(co,P);x=mi(sa,S1);return {m:r[1]+x[1]+600,k:r[0]+x[0],a:r[1]+x[1],nave:1}}
+  if(ga!==gb&&(ga==="Sardegna"||gb==="Sardegna")){/* per la Sardegna la nave prende una notte o quasi una giornata; la strada è quella fino ai porti */var sa=ga==="Sardegna"?a:b,co=ga==="Sardegna"?b:a,mig=null;ROTTE.forEach(function(z){if(z[2]!==((ga==="Sicilia"||gb==="Sicilia")?1:0))return;var u=lun(sa,z[0]),v=lun(z[1],co);if(!mig||u[1]+v[1]<mig[0])mig=[u[1]+v[1],u,v]});r=mig[1];x=mig[2];return {m:r[1]+x[1]+600,k:r[0]+x[0],a:r[1]+x[1],nave:1}}
   if(ga!==gb){/* lo Stretto */var V1={la:38.22,lo:15.64},M1={la:38.19,lo:15.56};r=lun(a,ga?M1:V1);x=lun(ga?V1:M1,b);return {m:r[1]+x[1]+60+(IS[I.comuni[a.c][0]]||IS[I.comuni[b.c][0]]?120:0),k:r[0]+x[0],a:r[1]+x[1],nave:1}}
   r=lun(a,b);return {m:r[1]+120,k:r[0],a:r[1],nave:1}}
 /* le giornate coi loro spostamenti: [{l:[tappe], tr}] e, dove il viaggio non lascia il tempo di visitare, un giorno solo per spostarsi {v:1, tr} */

@@ -22,6 +22,7 @@ var INGLESE={
 "{n} giorni, circa {k} km e {o} ore di auto": "{n} days, about {k} km and {o} hours by car",
 ", più il traghetto": ", plus the ferry",
 "Tocca un giorno per vederlo da vicino.": "Tap a day to see it up close.",
+"Sulla cartina il traghetto segue una rotta possibile.": "On the map the ferry follows one possible route.",
 "In viaggio": "Travelling",
 "il viaggio": "the trip",
 "Giorni {n}": "Days {n}",

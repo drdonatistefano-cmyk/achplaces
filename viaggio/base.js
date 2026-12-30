@@ -232,7 +232,7 @@ function tavoleVere(g){var da=[g.qPranzo,g.qCena].filter(Boolean).filter(functio
     return Promise.all([true,false].map(function(pie){var L=l.filter(function(r){return M.strada(q,r.q,g.modo).piedi===pie});if(!L.length)return 0;var giro=[];L.forEach(function(r){giro.push(q,r.q)});
       return osrm((pie?"foot":"car")+"/route/v1/driving/"+co(giro)+"?overview=false").then(function(j){L.forEach(function(r,i){var x=j.legs[i*2];VERE[q+">"+r.id]={k:x.distance/1000,m:Math.max(1,Math.round(x.duration/60))+(pie?0:5),piedi:pie,vero:1}});return 1}).catch(function(){return 0})}))}))
   .then(function(x){if(V.G[V.q]===g&&JSON.stringify(x).indexOf("1")>=0){ridisegna();return false}return true})}
-V.punti=function(g){var l=g.righe.map(function(r){return r.x.q});if(g.modo==="a"&&l.length)l=[V.O.base].concat(l);return l};
+V.punti=function(g){var l=g.righe.map(function(r){return r.x.q});if(g.modo==="a"&&l.length)l=[g.base||V.O.base].concat(l);return l};
 /* il giro si chiude: dall'ultima tappa si torna alla prima (in auto, da dove si è partiti) */
 function chiusa(g){var q=V.punti(g);return q.length>2?q.concat([q[0]]):q}
 V.torna=function(g){var q=V.punti(g);return q.length>2?g.torna||M.strada(q[q.length-1],q[0],g.modo):null};
