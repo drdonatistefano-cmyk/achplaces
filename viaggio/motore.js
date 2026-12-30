@@ -195,8 +195,9 @@ function componiDa(D,o0){var o=o0,usati={},scarti={},G=[],piatti={},cene={};var 
       /* scelte nostre: una tappa che si troverebbe chiusa, o che fa sforare la giornata, lascia il posto a un'altra */
       var R=RITMO[o.ritmo]||RITMO.giusto,via=fatta.righe.filter(function(r){return (r.chiuso||r.poco||r.buio)&&r.x.t==="luogo"}).pop()||(fatta.fine>R.fine+60&&l.length>1?fatta.righe.filter(function(r){return r.x.t==="luogo"}).pop():null);
       if(via&&casa&&via.x===casa&&l.length>1)via=fatta.righe.filter(function(r){return r.x.t==="luogo"&&r.x!==casa}).pop()||via;      // il luogo del comune scelto non si toglie: cede il posto un altro
-      if((o.fissi&&o.fissi[i])||!via||++prova>8)break;var ko=via.x;scarti[g+ko.id]=1;var chiusa=via.chiuso||via.poco||via.buio;delete usati[ko.id];l=l.filter(function(p){return p!==ko});
-      if(chiusa)l=scegli(cand.filter(function(p){return (!usati[p.id]||l.indexOf(p)>=0)&&!scarti[g+p.id]}),o,g,l);l.forEach(function(p){usati[p.id]=1});l=ordina(l,o,g)}
+      if((o.fissi&&o.fissi[i])||!via||++prova>8&&(l.length<3||prova>14))break;var ko=via.x;scarti[g+ko.id]=1;var chiusa=via.chiuso||via.poco||via.buio;delete usati[ko.id];l=l.filter(function(p){return p!==ko});
+      /* dopo otto sostituzioni si toglie soltanto: la giornata si accorcia invece di sforare (30/12/2026, Arzachena) */
+      if(chiusa&&prova<=8)l=scegli(cand.filter(function(p){return (!usati[p.id]||l.indexOf(p)>=0)&&!scarti[g+p.id]}),o,g,l);l.forEach(function(p){usati[p.id]=1});l=ordina(l,o,g)}
     cene=c2;piatti=p2;G.push(fatta)}
   return G}
 /* un viaggio appena arrivato da «Imposta»: una tappa all'aperto che cadrebbe col buio lascia il posto a una riserva che ci sta, o esce dal giorno */
