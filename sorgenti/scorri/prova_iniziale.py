@@ -75,6 +75,7 @@ async def main():
             await r.continue_()
         await c.route("**/*", strada); await g.goto(U, wait_until="commit"); await g.click("nav.basso [data-v=mappa]")
         await g.wait_for_selector("#carta .mbol", timeout=20000); B = "[...document.querySelectorAll('#carta .mbol')].map(e=>{const r=e.getBoundingClientRect();return [+e.innerText,r.x,r.y]}).sort((a,b)=>a[2]-b[2])"
+        await g.wait_for_timeout(1200)   # la barra in basso finisce di scendere
         p1 = await g.evaluate(B); prova("la mappa si vede prima dei dati, con le 20 regioni", len(p1) == 20 and not await g.evaluate("PRESTO.pronta"), len(p1)); apri.set()
         await g.wait_for_selector("#mgrande", state="attached", timeout=60000); await g.wait_for_timeout(2500); p2 = await g.evaluate(B)
         prova("quando arrivano i dati diventa quella vera, stessi numeri e stesso posto", len(p2) == 20 and all(x[0] == y[0] and abs(x[1] - y[1]) < 6 and abs(x[2] - y[2]) < 6 for x, y in zip(sorted(p1), sorted(p2))), [p1[:3], p2[:3]]); await c.close()
