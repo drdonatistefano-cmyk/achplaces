@@ -85,7 +85,7 @@ function orologio(tappe,o,giorno,tratti,pin,pausa){var corte=[],persi={};
     var c=corte.slice(),manca=T.righe[j].tardi;for(var k=j-1;k>=0&&manca>0;k--){var p=tappe[k];if(p.t==="evento")break;var sp=(p.t==="locale"?15:(p.min||60)-minimo(p))-(c[k]||0),x=Math.min(manca,Math.max(0,sp));c[k]=(c[k]||0)+x;manca-=x;if(ferma(p,pin)!=null)break}
     if(manca>0||conta(tappe,o,giorno,tratti,pin,pausa,c).righe[j].tardi>=T.righe[j].tardi)persi[j]=1;else corte=c}
   return conta(tappe,o,giorno,tratti,pin,pausa,corte)}
-function conta(tappe,o,giorno,tratti,pin,pausa,corte){var R=RITMO[o.ritmo]||RITMO.giusto,ora=R.avvio,presto=ora,qui=o.modo==="a"?o.base:null,fuori=[],viaggio=0,n=0;
+function conta(tappe,o,giorno,tratti,pin,pausa,corte){var R=RITMO[o.ritmo]||RITMO.giusto,ora=R.avvio+(o.tardi||0),presto=ora,qui=o.modo==="a"?o.base:null,fuori=[],viaggio=0,n=0;
   function tratto(a,b,i){var t=tratti&&tratti[i];return t||strada(a,b,o.modo)}
   tappe.forEach(function(p,i){var s=qui?tratto(qui,p.q,n):null,f=ferma(p,pin),tardi=0;if(qui)n++;
     if(pausa!=null&&i===pausa+1){ora+=PRANZO;presto+=PRANZO}
@@ -114,7 +114,7 @@ function oreBuone(x,g,che,base){var ap=aperto(x,g),da=che==="p"?690:che==="c"?10
 /* ---- l'ordine migliore: tutte le combinazioni (al massimo 7 tappe), pranzo escluso ---- */
 function ordina(l,o,giorno,pin){if(l.length<2)return l.slice();var best=null,bv=1e9,sole=tramonto(giorno,o.base),N=l.length,D={};
   l.forEach(function(a,i){D["b"+i]=o.modo==="a"?strada(o.base,a.q,o.modo).m:0;l.forEach(function(b,j){D[i+"_"+j]=strada(a.q,b.q,o.modo).m})});
-  var avvio=(RITMO[o.ritmo]||RITMO.giusto).avvio,pz=pin&&pin.p!=null?pin.p-25:750;
+  var avvio=(RITMO[o.ritmo]||RITMO.giusto).avvio+(o.tardi||0)/* al mattino c'è uno spostamento lungo */,pz=pin&&pin.p!=null?pin.p-25:750;
   var capo=0;l.forEach(function(p,i){if((p.rk||1e9)<(l[capo].rk||1e9))capo=i});      // il luogo più noto non si lascia per ultimo
   var fisse=l.some(function(p){return ferma(p,pin)!=null});      // con ore fisse si tiene conto se si è già pranzato
   (function vai(fatti,usati,costo,ora,sazio){if(costo>=bv)return;
