@@ -6,3 +6,4 @@ Ottavo giro di Places (Stefano 30/12/2026 09:42): siti etruschi (Tuscia, Emilia-
 - I nomi delle foto sono nome-istat (acque1.sl), non l'indirizzo della scheda.
 - ottavo/musei-da-scrivere.json.gz: musei che la guida non ha, con punto, comune e testo ufficiale già letto: da scrivere (prima guardare chiusi, doppioni, privati). musei-senza-punto.json.gz: lo stesso senza punto (da cercare con la mappa della chat), da ripulire.
 - Lasciati fuori: Necropoli di Barano a Bolsena e Tomba dei Leoni Ruggenti a Veio (fonte: non aperte al pubblico), Gonfienti (punto incerto fra due fonti, apertura da verificare).
+- ottavo/foto-scelte.json: 20 foto libere scelte a vista (file in claude/places-ottavo-foto, cartella grande/). Per le altre 37 schede: vista dall alto (ramo -alto). Scartate: Civitalba (foto del museo di Ancona, non del luogo), Abbauddi e Nuracale (troppo lontani), Miuddu (specchietto), Barrancu Mannu, Goronna (modello 3D), Monteroni (carta).
