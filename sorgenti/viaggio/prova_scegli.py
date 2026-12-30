@@ -56,6 +56,10 @@ async def main():
             prova(n + "dai Salvati si arriva coi luoghi già scelti", await g.evaluate("N.S.pl") == FAV and await g.locator(".tuoi li").count() == 2); await foto(7)
             await g.click("#carr [data-f=solo][data-v='1']"); await g.locator(".due2 .crea").first.click(); await g.wait_for_url("**/viaggio/#*", timeout=30000); await g.wait_for_function("(new URLSearchParams(location.hash.slice(1)).get('t')||'').length>5&&!location.hash.includes('so=1')", timeout=30000)
             u = await g.evaluate("new URLSearchParams(location.hash.slice(1)).get('t')"); prova(n + "«Solo questi»: nient'altro", sorted(x for x in u.replace("|", "~").split("~") if x) == sorted(FAV), u); await foto(8)
+            # un luogo scelto che chiude presto passa davanti alle aggiunte (30/12/2026: la Torre del Mangia finiva alle 16:10, dopo la chiusura)
+            for luoghi in ("siena-si--piazza-del-campo_siena-si--torre-del-mangia", "siena-si--torre-del-mangia", "siena-si--santa-maria-della-scala_siena-si--torre-del-mangia"):
+                await g.goto(B + "viaggio/imposta/?lang=it&q=" + str(len(luoghi)) + "#zona..1.2027-01-14..giusto.." + luoghi); await g.wait_for_function("window.N&&N.ci&&N.scelti_().length===N.S.pl.length&&N.S.pl.length>0"); await g.evaluate("N.fai('crea')"); await g.wait_for_url("**/viaggio/#*", timeout=30000)
+                await g.wait_for_function("[...document.querySelectorAll('time')].some(x=>/Torre del Mangia/.test(x.closest('button').textContent))", timeout=30000); q = await g.evaluate("[...document.querySelectorAll('time')].map(x=>x.closest('button').parentElement.parentElement.textContent).filter(x=>/Torre del Mangia/.test(x)&&/chiuso/.test(x)).length"); prova(n + "la Torre del Mangia si trova aperta (" + luoghi[-40:] + ")", not q)
             prova(n + "nessun errore", not er, str(er[:3])); await c.close()
         await b.close()
 asyncio.run(main()); print(f"prova scegli: {ok} riuscite, {len(male)} fallite"); sys.exit(1 if male else 0)
