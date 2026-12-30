@@ -1,9 +1,103 @@
 {
 "settimana": "2026-W53",
 "giorno": "2026-12-30",
-"cambiate": [],
+"cambiate": [
+{
+"u": "https://comune.greci.av.it/it",
+"tipo": "testo",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://comune.oppidomamertina.rc.it/vivere-il-comune/luoghi/",
+"tipo": "importante",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://comune.oppidomamertina.rc.it/vivere-il-comune/luoghi/la-cattedrale-di-santa-maria-assunta/",
+"tipo": "importante",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://comune.piacenza.it/it/documenti_pubblici/disposizioni-relative-ai-mercati",
+"tipo": "testo",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://comune.scido.rc.it/vivere-il-comune/luoghi/",
+"tipo": "importante",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://comune.scido.rc.it/vivere-il-comune/luoghi/museo-della-civilta-contadina/",
+"tipo": "importante",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://fondoambiente.it/eventi/alla-scoperta-del-parco-naturale-di-monte-caloria",
+"tipo": "testo",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://fondoambiente.it/eventi/calvisano-castello-e-caviale",
+"tipo": "testo",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://fondoambiente.it/eventi/castello-di-jerago",
+"tipo": "testo",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://fondoambiente.it/eventi/il-campanile-di-san-giulio-un-simbolo-che-svetta-sulla-valle-olona",
+"tipo": "testo",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://fondoambiente.it/eventi/oratorio-di-san-giacomo",
+"tipo": "testo",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://fondoambiente.it/eventi/viaggio-nella-storia-di-villa-ricci-montevecchio",
+"tipo": "testo",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://fondoambiente.it/eventi/visita-al-tempietto-di-san-lucio-di-moncucco",
+"tipo": "testo",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://fondoambiente.it/eventi/visita-guidata-del-borgo-di-amantea",
+"tipo": "testo",
+"giorno": "2026-12-30"
+},
+{
+"u": "https://fondoambiente.it/luoghi/abbazia-di-santa-maria-di-cerrate/visita",
+"tipo": "importante",
+"giorno": "2026-12-30"
+}
+],
 "non_lette": [
-"http://biblioteca.comune.sona.vr.it/la-storia/"
+"http://biblioteca.comune.sona.vr.it/la-storia/",
+"https://borghipiubelliditalia.it/friuli-venezia-giulia/",
+"https://borghipiubelliditalia.it/project/monte-san-giovanni-campano/",
+"https://borghipiubelliditalia.it/puglia/",
+"https://borghipiubelliditalia.it/sardegna/",
+"https://borghipiubelliditalia.it/sicilia/",
+"https://borghipiubelliditalia.it/toscana/",
+"https://borghipiubelliditalia.it/trentino-alto-adige/",
+"https://borghipiubelliditalia.it/umbria/",
+"https://borghipiubelliditalia.it/veneto/",
+"https://comune.amantea.cs.it/i-monumenti/",
+"https://comune.tolfa.rm.it/vivere-la-citta/cultura-e-sport/monumenti-e-luoghi-dinteresse/",
+"https://comune.vanzago.mi.it/citta/arte/palazzo-calderara/",
+"https://dati.emilia-romagna.it/id/ibc/IT-ER-PR025",
+"https://duomo.firenze.it/",
+"https://duomo.firenze.it/it/720/brunelleschi-pass",
+"https://duomo.firenze.it/it/visita/organizza-la-tua-visita",
+"https://eventi.regione.fvg.it/Eventi/dettaglioEvento.asp?evento=28601",
+"https://filmcommission.regione.abruzzo.it/en/church-santa-maria-di-ronzano"
 ],
 "senza_testo": [],
 "instabili": []
