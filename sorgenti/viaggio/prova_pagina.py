@@ -17,6 +17,8 @@ class Zitto(http.server.SimpleHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError): pass
 
 
+import datetime
+DATA = datetime.date.today() + datetime.timedelta(7 + (2 - datetime.date.today().weekday()) % 7)  # un mercoledì, sempre futuro: con una data fissa la prova cadeva il giorno dopo (31/12/2026)
 async def main():
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Zitto, directory=RADICE)); threading.Thread(target=s.serve_forever, daemon=True).start(); U = f"http://127.0.0.1:{s.server_port}/viaggio/"; F = sys.argv[1] if len(sys.argv) > 1 else None
     async with async_playwright() as p:
@@ -28,7 +30,7 @@ async def main():
                 az = lambda a, n=0: g.evaluate("([a,n])=>{const l=[...document.querySelectorAll('[data-az='+a+']')];l[n].click()}", [a, n]); st = lambda q: g.evaluate(q)
                 giorno = lambda: st("V.G[V.q].righe.map(r=>r.x.id).concat(V.G[V.q].sera.map(e=>e.id),V.G[V.q].cena?V.G[V.q].cena.id:[])")
                 await g.goto(U); await g.wait_for_url("**/imposta/**"); prova(k + ": senza un viaggio si comincia da «imposta»", True); await g.goto(U + "#dove=lecce-le"); await g.wait_for_function("window.V&&V.G"); await g.click("[data-az=cerca]"); await g.fill("#citta", ""); prova(k + ": senza un posto il tasto è spento", await g.is_disabled("#modulo .vai"))
-                await g.click("[data-az=vicino]"); await g.wait_for_timeout(500); prova(k + ": «vicino a me» trova Siena", "Siena" in await g.input_value("#citta")); await g.fill("#citta", "ferr"); await g.click("#sugg button"); await g.click('#modulo [data-k=g][data-v="2"]'); await g.fill("#data", "2026-12-30"); await g.click("#modulo .vai")
+                await g.click("[data-az=vicino]"); await g.wait_for_timeout(500); prova(k + ": «vicino a me» trova Siena", "Siena" in await g.input_value("#citta")); await g.fill("#citta", "ferr"); await g.click("#sugg button"); await g.click('#modulo [data-k=g][data-v="2"]'); await g.fill("#data", DATA.isoformat()); await g.click("#modulo .vai")
                 await g.wait_for_function("window.V&&V.G"); await g.wait_for_timeout(400); a = await giorno(); prova(k + ": il viaggio parte dal modulo", len(a) >= 6 and not await st("document.querySelector('dialog').open"), len(a))
                 await st("V.az.cambia(V.G[0].righe[1].x.id)"); a2 = await giorno(); prova(k + ": cambia", a2 != a and len(a2) == len(a))
                 await st("V.az.togli(V.G[0].righe[0].x.id)"); prova(k + ": togli", len(await giorno()) == len(a) - 1)
@@ -47,7 +49,7 @@ async def main():
                     await g.evaluate("y=>{document.querySelector('.lista').scrollTop=y;scrollTo(0,y)}", y); await g.wait_for_timeout(120)
                     v_ = await st("['#carta','#giorni'].every(q=>{const r=document.querySelector(q).getBoundingClientRect();return r.height>40&&r.top>=-1&&r.bottom<=innerHeight+1})"); prova(f"{k}: mappa e giorni in vista a {y}", v_)
                 n0 = await st("V.G.map(g=>g.righe.length)"); i_ = await st("V.G[0].righe[0].x.id"); await st("V.az.filtro('giorno')"); await g.click(".lista .r.g .rt >> nth=0"); await g.click(f'.lista [data-az=nel][data-v="1|{i_}"]'); prova(k + ": il tasto 2 sposta la tappa nel giorno 2", await st("V.dove(" + repr(i_) + ")") == 1 and await st("V.G[1].righe.some(r=>r.x.id===" + repr(i_) + ")"), n0)
-                await st("V.az.dintorni('luoghi')"); await g.click(".lista .rt >> nth=0"); await g.wait_for_timeout(1100); prova(k + ": toccare un riquadro lo fa brillare sulla mappa, dentro la cornice", await st("(()=>{const b=document.querySelectorAll('.velo.brilla'),m=document.querySelector('#carta').getBoundingClientRect(),a=b[0]&&b[0].getBoundingClientRect();return b.length===1&&a.left>m.left&&a.right<m.right&&a.top>m.top&&a.bottom<m.bottom&&document.querySelectorAll('.r.acceso').length===1&&!document.querySelector('dialog[open]')})()")); prova(k + ": i luoghi che si leggono sono sulla mappa, sfumati", await st("document.querySelectorAll('.velo:not(.brilla)').length") >= 1)
+                await st("V.az.dintorni('luoghi')"); await g.wait_for_timeout(900); prova(k + ": i luoghi che si leggono sono sulla mappa, sfumati", await st("document.querySelectorAll('.velo').length") >= 1); await g.click(".lista .rt >> nth=0"); await g.wait_for_timeout(1100); prova(k + ": toccare un riquadro lo fa brillare sulla mappa, dentro la cornice", await st("(()=>{const b=document.querySelectorAll('.velo.brilla'),m=document.querySelector('#carta').getBoundingClientRect(),a=b[0]&&b[0].getBoundingClientRect();return b.length===1&&a.left>m.left&&a.right<m.right&&a.top>m.top&&a.bottom<m.bottom&&document.querySelectorAll('.r.acceso').length===1&&!document.querySelector('dialog[open]')})()"))
                 if F: await g.screenshot(path=f"{F}/{nome}-brilla.png")
                 for _ in range(2): await g.click(".leaflet-control-zoom-in"); await g.wait_for_timeout(500)
                 prova(k + ": con + il punto acceso resta nella mappa", await st("(()=>{const a=document.querySelector('.velo.brilla').getBoundingClientRect(),m=document.querySelector('#carta').getBoundingClientRect();return a.left>m.left&&a.right<m.right&&a.top>m.top&&a.bottom<m.bottom&&location.hash.length>5})()"))
@@ -99,7 +101,7 @@ async def main():
                 await st("V.az.filtro('giorno')"); await g.click("[data-az=tologiorno]"); prova(k + ": «Elimina questo giorno» torna a due", await st("V.G.length") == 2)
                 await g.wait_for_timeout(400); nu = await st("document.querySelectorAll('.leaflet-marker-icon .ora').length"); prova(k + ": la mappa ha tutte le tappe del giorno", nu == await st("V.G[V.q].righe.length+V.G[V.q].sera.length+(V.G[V.q].cena?1:0)"), nu)
                 await st("document.querySelector('.leaflet-marker-icon .ora').click()"); prova(k + ": un punto della mappa apre la scheda", await g.is_visible("#scheda")); await g.keyboard.press("Escape")
-                await g.evaluate("V.az.giorno(1)"); prova(k + ": secondo giorno", await st("V.q") == 1 and "31" in await g.inner_text("body"))
+                await g.evaluate("V.az.giorno(1)"); prova(k + ": secondo giorno", await st("V.q") == 1 and str((DATA + datetime.timedelta(1)).day) in await g.inner_text("#giorni [aria-selected=true]"))
                 prova(k + ": niente scorrimento di lato", await st("document.documentElement.scrollWidth<=innerWidth"), await st("document.documentElement.scrollWidth"))
                 pic = await st("[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&!b.closest('h3,b')&&b.getBoundingClientRect().height<40&&b.innerText).map(b=>b.innerText).slice(0,4)"); prova(k + ": tasti comodi", not pic, pic)
                 bad = await st("[...document.querySelectorAll('main a')].map(a=>a.href).filter(h=>!/^http/.test(h))"); prova(k + ": collegamenti buoni", not bad, bad[:2])

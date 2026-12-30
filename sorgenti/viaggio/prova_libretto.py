@@ -42,7 +42,7 @@ async def main():
                 await g.route("**/*wikipedia.org/**", finta)
             await g.goto(f"http://127.0.0.1:{S.server_port}/viaggio/?lang={lin}#{dove}"); await g.wait_for_function("window.V&&V.G&&V.G.length", timeout=60000); await g.wait_for_timeout(1500)
             await g.evaluate("V.az.riepilogo()"); prova(not [u for u in chiesti if "libretto/" in u or "wikipedia.org" in u], n + ": prima del tocco non si scarica niente")
-            prova(await g.evaluate("(()=>{var a=document.querySelector('#riepilogo #lb'),r=a.getBoundingClientRect();return a.previousElementSibling.id==='rie-t'&&r.top<innerHeight*.5&&r.height>=150&&r.right<=innerWidth})()"), n + ": il bottone è in cima, tutto nello schermo")
+            prova(await g.evaluate("(()=>{var a=document.querySelector('#riepilogo #lb'),r=a.getBoundingClientRect();return a.previousElementSibling.className==='quando'&&r.top<innerHeight*.5&&r.height>=150&&r.right<=innerWidth})()"), n + ": il bottone è in cima, tutto nello schermo")
             await g.screenshot(path=str(DOVE / f"{n.replace(' ', '-')}-1.png")); T0 = time.time(); await g.click("#lb"); await g.wait_for_selector("#gv[open]", timeout=20000)
             prova(await g.evaluate("!!document.querySelector('#gv .gv-a i')||!!document.querySelector('#gv .gv-via')"), n + ": la copertina si apre subito")
             try: await g.wait_for_selector("#gv .gv-via", timeout=400000)
