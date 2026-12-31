@@ -41,6 +41,7 @@ var INGLESE={
 " e traghetto": " plus ferry",
 "Chiuso quel giorno": "Closed that day",
 "Percorso": "Route",
+"Apri e stampa": "Open and print",
 "Stampa il libretto": "Print the booklet",
 "Stampa, invia o salva il PDF": "Print, send or save the PDF",
 "Torna alla progettazione": "Back to planning",

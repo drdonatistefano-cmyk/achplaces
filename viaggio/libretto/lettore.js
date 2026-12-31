@@ -57,4 +57,4 @@ return {
  pronta:function(x){X=x;C=capitoli();var a=d.querySelector(".gv-a");if(a)a.outerHTML='<button type="button" class="gv-via" data-via="1">'+Q.leggi+"</button>"},
  rinnova:function(x){var k=C[qui]&&C[qui].k;X=x;C=capitoli();var i=C.map(function(c){return c.k}).indexOf(k);qui=i<0?Math.min(qui,C.length-1):i;if(!d.querySelector("footer"))return;var m=d.querySelector("main"),a=m.scrollTop,t=m.querySelector("article"),b=t?t.scrollTop:0;disegna();m.scrollTop=a;t=m.querySelector("article");if(t)t.scrollTop=b},
  arriva:function(id,v){GIUNTE[id]=1;if(v)WK[id]=v;if(!d)return;var a=d.querySelector('[data-st="'+id+'"]');if(!a)return;var k=GUIDA_PDF.luoghi(X).filter(function(q){return q.id===id})[0];a.innerHTML=storia(id,k)},
- salva:salva,testi:function(){return Q},capitoli:function(){return C.map(function(c){return c.k})},vai:vai}})();
+ salva:salva,testi:function(){return Q},capitoli:function(){return C.map(function(c){return c.k})},vai:function(n){if(!d.querySelector("footer"))apparecchia();vai(n)}}})();

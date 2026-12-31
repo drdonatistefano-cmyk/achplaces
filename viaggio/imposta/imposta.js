@@ -77,7 +77,7 @@ function vuoi(){var r=function(f,v,ic,n,p,on){return '<li><button role="switch" 
 /* sopra il tasto: che cosa si sta per creare, in una riga */
 function insomma(){var n=S.pl.length,p=[["p","pranzo"],["c","cena"],["v","visite guidate"],["s","eventi la sera"]].filter(function(x){return S.vu.indexOf(x[0])>=0}).map(function(x){return t(x[1])});if(!S.solo)p.push(t("altri luoghi"));
   return '<p class="ins"><b>'+t(n===1?"1 luogo":"{n} luoghi",{n:n})+", "+t(S.g===1?"1 giorno":"{n} giorni",{n:S.g})+", "+t(MODO()?"a piedi":"in auto")+"</b>"+(p.length?", "+t("con {x}",{x:p.length>1?p.slice(0,-1).join(", ")+t(" e ")+p[p.length-1]:p[0]}):"")+". "+t("Poi vedi il riepilogo, con il libretto da sfogliare.")+"</p>"}
-function tasto(n,k,g){return '<button class="crea" data-f="crea"'+((k.length||S.area!=null)&&n||S.pl.length?"":" disabled")+">"+(g?ics("strada"):"")+t("Crea il viaggio")+"</button>"}
+function tasto(n,k,g){return '<button class="crea" data-f="crea"'+((k.length||S.area!=null)&&n||S.pl.length?"":" disabled")+">"+(g?ics("strada"):"")+t(document.body.classList.contains("va")?"Preparo il viaggio":"Crea il viaggio")+"</button>"}
 function quantiTutti(){var f=N.dentro(S.liv,S.area);return N.ci?N.I.luoghi.filter(function(l){return f(l[1])}).length:N.I.nl}
 
 /* ---- i fogli: dove e quando, carrello, giri pronti. Il tasto Indietro del telefono li chiude ---- */
@@ -89,7 +89,7 @@ function nascondi(){var n=aperto;aperto="";document.body.classList.remove("conca
 function chiudi(){if(!aperto)return;if(history.state&&history.state.foglio)history.back();else{nascondi();N.agg()}}
 window.addEventListener("popstate",function(){if(N.dritto){torna(-1);return}if(aperto){nascondi();N.agg()}});
 az.apri=function(n){if(aperto)nascondi();if(n==="luo"){V.lq=24;V.cerca="";lista.k="";$("#luo-q").value="";V.la=0;if(N.ci)N.trovali(N.salvati()).then(function(l){V.sal=l;luoghi()})}if(n==="pronti"){V.base=[S.liv,S.area];V.mio=JSON.stringify([S.liv,S.area,S.voci,S.g,S.base,S.pl,S.solo]);V.tab="";V.mix="";V.ch="";V.pg=0;V.mostra=18;V.gg=N.vuole=N.scelti?S.g:0;$(".pc").dataset.v=""}if(!(history.state&&history.state.foglio))history.pushState({foglio:1},"");mostra(n)};
-function torna(n){if(/\/scorri\//.test(document.referrer)&&history.length>-n)history.go(n);else location.href="../../scorri/"}
+function torna(n){if(/\/scorri\//.test(document.referrer)&&history.length>-n){history.go(n);/* se il ritorno non parte si va alla guida lo stesso: niente schermo fermo */var z=setTimeout(function(){location.href="../../scorri/"},900);addEventListener("pagehide",function(){clearTimeout(z)},{once:true})}else location.href="../../scorri/"}
 /* chi è partito dai cuori non è mai passato da qui: chiudendo torna alla guida com'era, coi suoi filtri */
 az.indietro=function(){if(N.dritto&&aperto==="carr"){torna(-2);return false}if(N.dritto&&aperto==="luo"){az.apri("carr");N.agg();return false}chiudi();return false};az.fam=function(v){V.fam=v;var s=$("#sx"),m=$(".mm");if(!aperto&&s.scrollTop>m.offsetTop)s.scrollTop=m.offsetTop};
 az.alt=function(){V.alt=!V.alt};az.ri=function(v){S.ri=v};az.gd=function(v){var i=S.gd.indexOf(v);if(i<0)S.gd.push(v);else S.gd.splice(i,1)};az.scorda=function(){try{localStorage.removeItem("viaggio-ultimo")}catch(x){}};
@@ -99,13 +99,13 @@ function carrello(){if(aperto!=="carr")return;var d=$(".fg"),su=d?d.scrollTop:0,
 
 /* ---- crea: se non c'è un posto si va dove i temi scelti sono più ricchi ---- */
 az.crea=function(){if(document.body.classList.contains("va"))return false;if(S.area==null&&!S.pl.length){var l=N.aree(alComune())[0];if(!l)return false;S.area=l[0]}
-  V.mio="";nascondi();var z=N.stato();history.replaceState(null,"","#"+z);document.body.classList.add("va");
-  N.collega(z).then(function(u){document.body.classList.remove("va");if(u)location.href=u;else N.detto(t("Qui non ci sono abbastanza posti: allarga il viaggio o cambia tema"))}).catch(function(x){document.body.classList.remove("va");if(x==="vecchio"){location.reload();return}console.error(x);N.detto(t("Non riesco a scaricare i dati: controlla la rete e riprova"))});N.agg();return false};
+  V.mio="";/* dai cuori il foglio resta aperto col tasto che dice «Preparo il viaggio»: chiuderlo lasciava solo una rotella su uno schermo vuoto (Stefano 31/12/2026 08:04: «gira la rotella e non va, rimane bloccato») */if(!N.dritto)nascondi();var z=N.stato(),fermo=new Promise(function(ok,no){setTimeout(no,25000,"tempo")}),pronto=function(){document.body.classList.remove("va");N.agg()};history.replaceState(null,"","#"+z);document.body.classList.add("va");
+  Promise.race([N.collega(z),fermo]).then(function(u){if(u){location.href=u;setTimeout(pronto,12000);return}pronto();N.detto(t("Qui non ci sono abbastanza posti: allarga il viaggio o cambia tema"))}).catch(function(x){pronto();if(x==="vecchio"){location.reload();return}console.error(x);N.detto(t("Non riesco a scaricare i dati: controlla la rete e riprova"))});N.agg();return false};
 /* iPhone: chiusa la tastiera la pagina può restare spostata in su, con la testata («Dove andiamo?») sbiadita sotto la barra dell'orario:
    si rimette al suo posto (Stefano 26/12/2026 23:43) */
 function rimetti0(){setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;if(scrollY||window.visualViewport&&visualViewport.offsetTop>0)scrollTo(0,0)},120)}
 document.addEventListener("focusout",rimetti0);addEventListener("pageshow",rimetti0);if(window.visualViewport)visualViewport.addEventListener("resize",rimetti0);
-window.addEventListener("pageshow",function(x){if(x.persisted){document.body.classList.remove("va");N.agg()}});
+window.addEventListener("pageshow",function(x){if(x.persisted){document.body.classList.remove("va");if(N.dritto&&!(FOGLI[aperto]&&$(FOGLI[aperto]).open)){aperto="";az.apri("carr")}N.agg()}});
 
 /* ---- giri già pronti: in elenco, o uno per schermo da scorrere ---- */
 /* 28/12/2026 (Stefano: «molti più viaggi, in molte più zone, per molti più argomenti»): i giri sono migliaia, quindi l'ordine alterna temi e regioni e cambia ogni

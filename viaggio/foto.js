@@ -18,6 +18,8 @@ V.fotoTasto=function(x){return '<a class="fpt" href="https://www.google.com/sear
 /* ---- 2. il riepilogo ---- */
 function tutte(){var r=[];V.G.forEach(function(g,i){var n=0;g.righe.forEach(function(k){if(k.x.t!=="luogo")return;n++;var v=voce(k.x,{ora:M.hhmm(k.a),num:n,g:i});if(v.f)r.push(v)})});return r}
 V.fotoTutte=function(){TUTTE=tutte();return TUTTE.length>1?'<button class="ftutte" data-az="fototutte" data-v="0">'+IC+"<span>"+t("Tutte le foto dell'itinerario")+"</span><b>"+TUTTE.length+"</b></button>":""};
+/* le foto di un giorno stanno dietro il suo bottone (Stefano 31/12/2026 08:07): [la prima, quante sono] */
+V.fotoDi=function(i){var k=0,n=0;V.G.forEach(function(g,j){g.righe.forEach(function(r){if(r.x.t==="luogo"&&V.foto(r.x)){if(j<i)k++;else if(j===i)n++}})});return [k,n]};
 V.az.fototutte=function(i){TUTTE=tutte();LISTA=TUTTE;if(LISTA.length)apri(Math.min(+i,LISTA.length-1))};
 
 /* ---- lo schermo intero: uno scatto per foto, col dito, con le frecce o dalle miniature ---- */

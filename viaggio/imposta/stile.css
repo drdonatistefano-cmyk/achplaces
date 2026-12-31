@@ -156,7 +156,7 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:var(--su);back
 /* dai cuori si arriva dritti al foglio: dietro non c'è un'altra pagina da capire */
 .dritto body>header,.dritto body>main,.dritto body>nav{visibility:hidden}.dritto body{background:#eef3f0}.dritto dialog::backdrop{background:none}
 @media(max-width:699px){.dritto #carr{height:100dvh;max-height:none;border-radius:0}}
-.attimo{display:none}.dritto .attimo{position:fixed;inset:0;display:grid;place-items:center}.attimo i{width:34px;height:34px;border:3px solid #cfe0d7;border-top-color:var(--verde);border-radius:50%;animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+.attimo{display:none}.dritto body:not(:has(dialog[open])) .attimo{position:fixed;inset:0;display:grid;place-items:center}.attimo i{width:34px;height:34px;border:3px solid #cfe0d7;border-top-color:var(--verde);border-radius:50%;animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
 @media(max-width:699px){.dritto body{background:#fff}}
 /* 30/12/2026 (Stefano 19:13): il foglio spiegato. Testata e tasto stanno fuori da quello che scorre: non coprono mai niente */
 #carr:has(.fg){padding:0;overflow:hidden}#carr:has(.fg)>div{display:flex;flex-direction:column;max-height:88dvh}#carr:has(.fg) .ft{flex:none;padding:10px 18px 4px}.fg{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 14px}.fg h4{margin:14px 0 3px;font:700 17px/1.25 Titoli,sans-serif;letter-spacing:-.01em}.fg>section:first-child>h4:first-child{margin-top:4px}.sp{font-size:14px;line-height:1.4;color:var(--mute)}.fg .fila{margin-top:8px;padding-bottom:6px}
