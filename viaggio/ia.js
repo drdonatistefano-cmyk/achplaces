@@ -135,8 +135,9 @@ function dove(){return V.S.c+(V.EN?"en":"it")+V.G[0].giorno}
 function rinnova(){if(!LB.pronta||LB.chiave===chiave())return;LB.chiave=chiave();PD={};LB.x=datiLibretto();LETTORE.rinnova(LB.x);raccolta(LB)}
 function raccolta(l){var p=l.pr=schede().then(function(){return GUIDA_PDF.raccogli(l.x,function(id,v){if(LB===l&&l.pr===p)LETTORE.arriva(id,v)})}).then(function(w){if(l.pr===p)l.wk=w;return w})}
 function invito(){var x=luoghi(),f=x.filter(function(p){return V.foto(p)}).sort(function(a,b){return a.rk-b.rk})[0];if(!x.length)return "";
-  return '<div class="lb">'+(f?V.img(f,"",false):"")+"<span><b>"+t("La guida della tua vacanza")+"</b><small>"+t("Storia, curiosità e dettagli di ogni tappa")+"</small></span><p><button id=\"lb\" data-az=\"libretto\">"+etichetta()+'</button><button class="lbs" data-az="stampalibretto">'+t("Stampa il libretto")+"</button></p></div>"}
-function etichetta(){return t(LB.pronta&&LB.dove===dove()?"Continua a leggere":"Sfoglia il libretto")}
+  /* una copertina vera accanto al titolo, su verde scuro: il riquadro della guida (Stefano 31/12/2026: «un po' più elegante, un po' più stiloso, senza esagerare») */
+  return '<div class="lb"><i class="cop">'+(f?V.img(f,"",false):"")+"</i><span><b>"+t("La guida della tua vacanza")+"</b><small>"+t("Storia, curiosità e dettagli di ogni tappa")+'</small></span><p><button id="lb" data-az="libretto">'+etichetta()+'</button><button class="lbs" data-az="stampalibretto">'+t("Stampa la guida")+"</button></p></div>"}
+function etichetta(){return t(LB.pronta&&LB.dove===dove()?"Continua a leggere":"Sfoglia la guida")}
 function ridisegna(){var b=document.querySelector("#lb");if(b)b.textContent=etichetta()}
 /* i dati del viaggio per il libretto: solo quelli della guida */
 function datiLibretto(){var G=V.G,num,lede="",Z=null;
@@ -154,7 +155,7 @@ V.az.libretto=function(){if(LB.pronta&&LB.dove===dove()){var c=LB.chiave;rinnova
 function salvaPdf(){var q=LETTORE.testi();return (PD.u?(V.TOCCO()&&navigator.canShare&&navigator.canShare({files:[PD.f]})?'<button class="gv-b gv-pieno" data-az="librettodai">'+t("Stampa, invia o salva il PDF")+"</button>":'<a class="gv-b gv-pieno gv-stampa" href="'+PD.u+'" target="_blank" rel="noopener">'+t("Apri e stampa")+'</a><a class="gv-b" href="'+PD.u+'" download="'+e(PD.f.name)+'">'+t("Scarica il PDF")+"</a>"):'<button class="gv-b gv-pieno" data-az="librettopdf"'+(PD.fa?" disabled":"")+">"+(PD.fa?t("Preparo il PDF"):q.salva)+"</button>")+'<button class="gv-b" data-az="ia">'+q.piu+"</button>"}
 V.TOCCO=function(){return matchMedia("(pointer:coarse)").matches};
 V.az.librettopdf=function(){if(PD.fa||!LB.pr)return;rinnova();var p=PD={fa:1},l=LB;LETTORE.salva();Promise.all([l.pr,copione("jspdf.js")]).then(function(){return GUIDA_PDF.crea(l.x,l.wk)}).then(function(d){p.f=new File([d.output("blob")],"Ach-Guide-"+V.O.nome.replace(/[^A-Za-zÀ-ú0-9]+/g,"-")+".pdf",{type:"application/pdf"});p.u=URL.createObjectURL(p.f);p.fa=0;V.ultimoLibretto=d;LETTORE.salva()}).catch(function(x){p.fa=0;if(window.console)console.warn("pdf",x);LETTORE.salva();V.detto(t("Non sono riuscito a creare il PDF: riprova."))})};
-/* «Stampa il libretto» dal riepilogo (Stefano 31/12/2026): si apre all'ultima pagina e intanto prepara il PDF; «Apri e stampa» lo apre nel lettore PDF del browser, da cui si stampa */
+/* «Stampa la guida» dal riepilogo (Stefano 31/12/2026): si apre all'ultima pagina e intanto prepara il PDF; «Apri e stampa» lo apre nel lettore PDF del browser, da cui si stampa */
 V.az.stampalibretto=function(){V.az.libretto();var n=0,z=setInterval(function(){var g=V.$("#gv");if(++n>600||n>20&&!(g&&g.open))return clearInterval(z);if(!LB.pronta||!LB.pr)return;clearInterval(z);LETTORE.vai(LETTORE.capitoli().length-1);if(!PD.u)V.az.librettopdf()},100)};
 V.az.librettodai=function(){navigator.share({files:[PD.f],title:V.titolo(V.O.nome)}).catch(function(){})};
 V.guidaPronta=function(){return LB.wk};V.invitoLibretto=invito;V.datiLibretto=function(){return schede().then(datiLibretto)};
