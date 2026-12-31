@@ -21,4 +21,14 @@ C = P.Cerca([x("Museo X Salvi", "Y", "Via Roma 5, Y")]); C.civico(44.001, 11.001
 ok(len(C.R["Museo X Salvi"]) == 2, "civico vicino sì, lontano no, nome sì: %r" % dict(C.R))
 ok(P.CENTRO.search("Centro storico e mura") and P.CENTRO.search("Borgo di Dozza") and not P.CENTRO.search("Chiesa del borgo"), "centri storici")
 ok(P.centro_geo({"coordinates": [[[11, 44], [13, 46]]]}) == (45, 12), "centro di una forma")
+import scegli as S
+def y(n, com, l="s", ind=""):
+    z = x(n, com, ind); z["l"] = l; z["punto"] = [44.0, 11.0, l]; return z
+ok(S.scegli(y("Castello Suardi", "Bianzano"), [[0, 44.001, 11.0, "Castello Suardi", "historic=castle", "osm"]], None)[2] == "o", "stesso nome, vicino")
+ok(S.scegli(y("Castello Suardi", "Bianzano"), [[0, 44.001, 11.0, "Cimitero del Castello Suardi", "landuse=cemetery", "osm"]], None) is None, "un'altra cosa col nome del luogo")
+ok(S.scegli(y("Duomo Nuovo", "Brescia"), [[0, 44.001, 11.0, "Nuovo Eden", "amenity=cinema", "osm"]], None) is None, "nome diverso")
+ok(S.scegli(y("Museo civico", "Boves"), [[0, 44.001, 11.0, "Piazza Borelli 6", "civico", "osm"]], None)[2] == "i", "numero civico unico")
+ok(S.scegli(y("Museo civico", "Boves"), [[0, 44.001, 11.0, "Via Roma 6", "civico", "osm"], [0, 44.03, 11.0, "Via Roma 6", "civico", "osm"]], None) is None, "due vie con lo stesso nome: non si sceglie")
+ok(S.scegli(y("Antiquarium", "Veleia"), [[0, 44.001, 11.0, "Strada Provinciale 14", "civico", "osm"]], None) is None, "il numero della strada provinciale non è un civico")
+ok(S.scegli(y("Forte Exilles", "Exilles"), [[0, 44.0, 11.0, "Forte Exilles", "historic=fort", "osm"]], [44.02, 11.0, "categoria", 1, 1, "Forte_Exilles", "Forte Exilles"])[0] == "discordi", "motori non d'accordo")
 print("prova punti: " + ("MALE " + "; ".join(male) if male else "tutto bene")); sys.exit(bool(male))

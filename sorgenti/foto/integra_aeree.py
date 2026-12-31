@@ -4,7 +4,7 @@ actions_aeree.py (ortofoto AGEA, CC BY 4.0), SOLO per i luoghi che non hanno una
 prende il suo posto: gli altri programmi trattano questa come «da sostituire» (colore corto, vedi aerea()).
 Al centro un cerchietto bianco: il luogo è lì; senza cerchietto se il punto è solo della via, della località o del paese («la zona»). Scrive f/<luogo>.webp (168), g/<luogo>.webp (500), foto.<impronta>.json e il manifest;
 poi va lanciato sorgenti/foto_split.py. Si può rilanciare: le già messe non cambiano.
-Uso: python3 sorgenti/foto/integra_aeree.py CARTELLA [--scarta ELENCO.json]   CARTELLA: info.json e f/<luogo>.webp"""
+Uso: python3 sorgenti/foto/integra_aeree.py CARTELLA [--scarta ELENCO.json] [--rifai ELENCO.json]   CARTELLA: info.json e f/<luogo>.webp"""
 import hashlib, json, os, sys
 from PIL import Image, ImageDraw
 PAGINA = "https://geoportale.agea.gov.it/legal-notes"
@@ -27,10 +27,11 @@ def cerchietto(im):
 
 def main(a):
     D = a[0]; info = json.load(open(D + "/info.json")); via = set(json.load(open(a[a.index("--scarta") + 1]))) if "--scarta" in a else set()
+    rifai = set(json.load(open(a[a.index("--rifai") + 1]))) if "--rifai" in a else set()     # 31/12/2026: il punto si è spostato, la vista di prima mostra un altro posto
     m = json.load(open("manifest.json")); F = json.load(open(m["foto"])); n = 0
     for p, x in sorted(info.items()):
         v = F.get(p); src = f"{D}/f/{p}.webp"
-        if p in via or (v and len(v) < 7) or not os.path.exists(src): continue
+        if p in via or (v and len(v) < 7 and not (p in rifai and aerea(v))) or not os.path.exists(src): continue
         im = Image.open(src).convert("RGB"); os.makedirs("g", exist_ok=True)
         q = im.crop(((im.width - im.height) // 2, 0, (im.width + im.height) // 2, im.height)).resize((168, 168), Image.LANCZOS)
         q.save(f"f/{p}.webp", "WEBP", quality=72, method=6); (im if x.get("zona") else cerchietto(im)).save(f"g/{p}.webp", "WEBP", quality=70, method=6)

@@ -1,0 +1,21 @@
+# Orchestra, viste dall'alto (ortofoto AGEA, CC BY 4.0) per i luoghi di sorgenti/orchestra/coda-alto.json (indice.py passo «alto»).
+# Parte quando su un ramo claude/places-orchestra… cambia la coda. Risultato sul ramo <ramo>-alto. Gratis.
+name: Orchestra, viste dall'alto
+on:
+  push:
+    branches: ['claude/places-orchestra*']
+    paths: [sorgenti/orchestra/coda-alto.json]
+permissions: { contents: write }
+jobs:
+  alto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti\n.github", fetch-depth: 1 }
+      - run: pip install -q pillow; python3 -u sorgenti/foto/actions_aeree.py sorgenti/orchestra/coda-alto.json out
+      - if: always()
+        env: { TOKEN: "${{ github.token }}", RAMO: "${{ github.ref_name }}-alto" }
+        run: |
+          cd out; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com
+          git add -A; git commit -qm "Orchestra: viste dall'alto"; git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$RAMO"

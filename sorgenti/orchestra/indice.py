@@ -11,6 +11,7 @@ Passi (cartella di lavoro = primo argomento, circa 10 GB di spazio):
   geo       coordinate dentro l'Italia col loro titolo → geo.tsv
   foto      candidati per i luoghi senza foto propria → coda-indice.json (formato di actions_commonstesto.py MODO=piste/file)
   prendi G/N  scarica quei candidati (serve la rete libera: officina «orchestra-foto.yml»), poi si guardano a vista
+  alto      viste dall'alto da fare o da rifare dopo aver cambiato i punti
   punti     punti proposti per i luoghi senza punto preciso → punti-indice.json (da guardare, non entrano da soli)
 Uso: python3 sorgenti/orchestra/indice.py CARTELLA passo [passo…]      Prova: sorgenti/orchestra/prova_indice.py"""
 import collections, glob, gzip, json, math, os, re, subprocess, sys, unicodedata
@@ -333,13 +334,17 @@ def centro_gruppo(P, raggio=0.2):
 
 
 def punti(L):
-    H = griglia(L); R = {}; cont = collections.Counter()
+    H = griglia(L); R = {}; cont = collections.Counter(); U = collections.Counter(tuple(r.split("\t", 3)[1:3]) for r in open(L / "geo.tsv"))
+    # coordinate «di comodo»: tante foto con lo stesso identico punto (il centro del comune messo a tutte): il 31/12/2026 il Faro
+    # della Vittoria e la Spiaggia Rosa finivano in città. Non valgono, e degli scatti contano solo i punti diversi fra loro.
+    comodo = lambda a, b: U["%.5f" % a, "%.5f" % b] > 25
     for x in luoghi():
         if lettera(x) in PRECISE or not x["centro"]: continue
         cont["luoghi"] += 1; cat, fil = [], []
         for d, ns, a, b, t in vicini(H, x["centro"], 15):
             w = parole(t); v = voto(x, w, d <= 4 or bool(x["c"]) and all(c in w for c in x["c"]))
-            if v >= 2: (cat if ns == 14 else fil).append((a, b, t))
+            if v >= 2 and not comodo(a, b): (cat if ns == 14 else fil).append((a, b, t))
+        fil = list({(round(a, 4), round(b, 4)): (a, b, t) for a, b, t in fil}.values())
         if cat:      # le coordinate di una categoria sono quelle del luogo
             a, b, n, tot = centro_gruppo(cat); R[x["p"]] = [a, b, "categoria", n, tot, cat[0][2]]
         elif fil:    # quelle di un file sono di chi fotografa: servono più scatti d'accordo
@@ -348,8 +353,23 @@ def punti(L):
     json.dump(R, open(L / "punti-indice.json", "w"), ensure_ascii=False, indent=0); print("punti", dict(cont))
 
 
+def alto(L):
+    """viste dall'alto da fare (luoghi senza niente o con la foto del comune) o da rifare (punto spostato di oltre 100 m rispetto a
+    main): coda-alto.json per l'officina «orchestra-alto.yml»; poi integra_aeree.py CARTELLA --rifai L/rifai.json"""
+    from actions_aeree import metri
+    V = json.loads(subprocess.check_output(["git", "-C", str(RAD), "show", "origin/main:sorgenti/data/coord-luoghi.json"])); C, R = [], []
+    for x in luoghi():
+        if x["foto"] == "propria" or not x["punto"]: continue
+        v = V.get(x["p"]); sposta = not v or km(*x["punto"][:2], *v[:2]) > 0.1
+        if x["foto"] == "alto" and not sposta: continue
+        z = lettera(x) not in PRECISE
+        C.append(dict(p=x["p"], n=x["n"], xy=x["punto"][:2], m=max(metri(x["n"]), 420 if z else 0), **({"zona": 1} if z else {})))
+        if x["foto"] == "alto": R.append(x["p"])
+    json.dump(C, open(RAD / "sorgenti/orchestra/coda-alto.json", "w"), ensure_ascii=False); json.dump(R, open(L / "rifai.json", "w")); print("viste dall'alto", len(C), "di cui da rifare", len(R))
+
+
 if __name__ == "__main__":
     lavoro = Path(sys.argv[1]); lavoro.mkdir(parents=True, exist_ok=True)
     if sys.argv[2] == "prendi": prendi(lavoro, *sys.argv[3:]); sys.exit()
     for passo in sys.argv[2:]:
-        {"scarica": scarica, "titoli": titoli, "geo": geo, "foto": foto, "punti": punti}[passo](lavoro)
+        {"scarica": scarica, "titoli": titoli, "geo": geo, "foto": foto, "punti": punti, "alto": alto}[passo](lavoro)
