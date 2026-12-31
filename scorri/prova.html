@@ -944,7 +944,7 @@ html.fitto .voce .vcuore::before,html.fitto .voce a.vfoto::before{-webkit-backdr
 .chiedi{padding-right:6px!important}.chiedi span{display:none!important}
 #prove{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(var(--basso) + env(safe-area-inset-bottom) + 12px);display:flex;gap:2px;padding:5px;border-radius:27px;background:#fff;box-shadow:0 4px 24px rgba(16,30,22,.24)}
 #prove button{min-width:42px;height:44px;padding:0 8px;border-radius:22px;font:600 15px var(--sans);color:var(--ink)}#prove button[aria-pressed=true]{background:var(--ink);color:#fff}
-#prove~#x{display:none}@media (min-width:1100px){#prove{bottom:22px}}body.inmappa #prove,body.inscorri #prove{display:none}
+@media (max-width:1099px){body.confav #prove{bottom:calc(var(--basso) + env(safe-area-inset-bottom) + 70px)}}@media (min-width:1100px){#prove{bottom:22px}}body.inmappa #prove,body.inscorri #prove{display:none}
 </style><style data-prova="1" media="not all">#sezioni button .bub,#sezioni button.ric .bub{background:none!important;border:1px solid var(--line);color:var(--ink)!important}#sezioni button .bub .isv{stroke-width:1.35!important}
 #sezioni .bl{font-weight:400!important}#sezioni button.on .bl{font-weight:600!important}
 #sezioni button.on .bub,#sezioni button.ric.on .bub{background:color-mix(in srgb,var(--cc) 12%,#fff)!important;color:var(--cc)!important;border-color:var(--cc)}
