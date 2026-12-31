@@ -416,6 +416,11 @@ NUOVI = [
       "La torre in laterizio che spunta dallo stadio Dall'Ara, ai piedi del colle di San Luca. La disegnò l'architetto Giulio Ulisse Arata e fu finita nel 1929, tre anni dopo l'inaugurazione dell'impianto, allora chiamato Littoriale. Lo stadio, dell'ingegnere Umberto Costanzini, conserva anche gli archi originari in mattoni e fu il primo in Italia costruito per iniziativa pubblica. Accanto passa il portico della Certosa.",
       "Lo stadio degli anni Venti con una torre di mattoni come insegna", "Via Andrea Costa, Bologna", 'Da verificare', False, 'https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-dello-sport/stadio-renato-dall-ara',
       [["Emilia-Romagna Turismo, Stadio Renato Dall'Ara", "https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-dello-sport/stadio-renato-dall-ara", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("museo-tolomeo", "Museo Tolomeo", 'musei', 'Tematici', (44.48634, 11.34821),
+      "Una sala dell'Istituto dei Ciechi Francesco Cavazza dove gli oggetti della sua storia, tecnologici e non, si toccano e si ascoltano. Il commento sonoro non solo li descrive: li mette in scena, e lega le vicende dell'istituto a quelle di Bologna. Accanto a ritratti e opere d'arte si raccolgono storie ed esperienze. Ingresso gratuito.",
+      "Un museo da ascoltare e da toccare", "Via Castiglione 71, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-tolomeo',
+      [["Bologna Welcome, Museo Tolomeo", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-tolomeo", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
 ]
 
 # MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)

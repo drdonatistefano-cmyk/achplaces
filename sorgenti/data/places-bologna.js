@@ -919,5 +919,13 @@ const PLACES = [
  address:"Via Andrea Costa, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"ok",
  hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
  official:"https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-dello-sport/stadio-renato-dall-ara",
- sources:[["Emilia-Romagna Turismo, Stadio Renato Dall'Ara", "https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-dello-sport/stadio-renato-dall-ara", "uff"]]}
+ sources:[["Emilia-Romagna Turismo, Stadio Renato Dall'Ara", "https://www.visitemiliaromagna.com/it/cosa-fare/luoghi-dello-sport/stadio-renato-dall-ara", "uff"]]},
+
+{id:"museo-tolomeo",name:"Museo Tolomeo",cat:"musei",sub:"Tematici",lat:44.48634,lng:11.34821,
+ desc:"Una sala dell'Istituto dei Ciechi Francesco Cavazza dove gli oggetti della sua storia, tecnologici e non, si toccano e si ascoltano. Il commento sonoro non solo li descrive: li mette in scena, e lega le vicende dell'istituto a quelle di Bologna. Accanto a ritratti e opere d'arte si raccolgono storie ed esperienze. Ingresso gratuito.",
+ why:"Un museo da ascoltare e da toccare",
+ address:"Via Castiglione 71, Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-tolomeo",
+ sources:[["Bologna Welcome, Museo Tolomeo", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-tolomeo", "uff"]]}
 ];
