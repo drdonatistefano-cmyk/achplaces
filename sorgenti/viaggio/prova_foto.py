@@ -35,7 +35,10 @@ async def main():
                 await g.goto(f"{U}?lang={lang}{GIRO}"); await g.wait_for_function("window.V&&V.G"); await st("V.az.giorno(1)"); await g.wait_for_timeout(500)
                 foto = lambda n: g.screenshot(path=f"{F}/{nome}-{lang}-{n}.png") if F else asyncio.sleep(0)
                 prova(k + ": aprendo la pagina non si chiede niente a Commons", not chieste, chieste)
-                ids = await st("V.G[1].righe.filter(r=>r.x.t==='luogo').map(r=>[r.x.id,!!V.foto(r.x)])"); con = [i for i, f in ids if f][0]; senza = [i for i, f in ids if not f][0]
+                ids = await st("V.G[1].righe.filter(r=>r.x.t==='luogo').map(r=>[r.x.id,!!V.foto(r.x)])"); con = [i for i, f in ids if f][0]
+                # 31/12/2026: ora tutte le tappe fisse hanno la foto; il caso «senza» si fa togliendola all'ultima, così non dipende dai dati del giorno
+                if all(f for _, f in ids): await st("i=>{V.D.id[i].foto=0;V.az.giorno(1)}", ids[-1][0]); await g.wait_for_timeout(300); ids[-1][1] = False
+                senza = [i for i, f in ids if not f][0]
                 for quale, i in (("con", con), ("senza", senza)):
                     await g.click(f'.lista [data-su="{i}"] .rt'); await g.wait_for_timeout(450)
                     prova(f"{k}, {quale}: «Foto» è l'ultimo tasto della riga", (await st("[...document.querySelectorAll('.r.ap .cmd :is(button,a)')].map(x=>x.textContent)"))[-2:] == (["Togli", "Foto"] if lang == "it" else ["Remove", "Photos"]))
