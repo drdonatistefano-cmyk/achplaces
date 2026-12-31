@@ -1,0 +1,25 @@
+# Orchestra, indice intero (Stefano 31/12/2026): scarica i candidati di sorgenti/orchestra/coda-indice.json (indice.py passo «prendi»).
+# Parte quando su un ramo claude/places-orchestra… cambia la coda. Risultati sui rami <ramo>-foto-0…4, da guardare a vista. Gratis.
+name: Orchestra, foto dall'indice
+on:
+  push:
+    branches: ['claude/places-orchestra*']
+    paths: [sorgenti/orchestra/coda-indice.json]
+permissions: { contents: write }
+jobs:
+  prendi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { g: [0, 1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti\n.github", fetch-depth: 1 }
+      - run: |
+          pip install -q requests pillow; mkdir -p out; cp sorgenti/orchestra/coda-indice.json out/
+          python3 -u sorgenti/orchestra/indice.py out prendi ${{ matrix.g }}/4
+      - if: always()
+        env: { TOKEN: "${{ github.token }}", RAMO: "${{ github.ref_name }}-foto-${{ matrix.g }}" }
+        run: |
+          cd out; rm -f coda-indice.json; git init -q; git config user.name achplaces-bot; git config user.email actions@users.noreply.github.com
+          git add -A; git commit -qm "Orchestra: foto dall'indice, gruppo ${{ matrix.g }}"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$RAMO"
