@@ -214,6 +214,8 @@ def gia_visti():
     for f in glob.glob(str(RAD / "sorgenti/foto/r*/meta-*.json")):
         for p, v in json.load(open(f)).items():
             if isinstance(v, list) and len(v) > 5 and v[5]: no[p.split("~")[0]].add(v[5].lower().replace("_", " "))
+    for f in glob.glob(str(RAD / "sorgenti/foto/r*/guardate-scartate.json")):
+        for p, v in json.load(open(f)).items(): no[p] |= {t.lower().replace("_", " ") for t in v}
     return no
 
 
