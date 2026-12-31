@@ -34,12 +34,12 @@ CSS[1] = LING + f"""
 {V}.gr[data-i="0"] h4 .apri{{line-height:1.02;letter-spacing:-.04em;padding:0 0 .14em}}
 {V}.gr[data-i="0"] .vl{{margin-top:7px;font-size:16px!important;color:var(--ink)!important}}{V}.gr[data-i="0"] .vd{{font-size:16px!important}}
 {V}:not([data-i="0"]) .cop{{aspect-ratio:1/1.16!important;border-radius:6px!important}}
-{MED}{{{P}{{padding:0 24px 120px!important}}{V}.gr[data-i="0"]{{grid-column:1/-1;display:grid!important;grid-template-columns:1fr minmax(0,480px);align-items:end;gap:40px!important;margin-bottom:14px!important}}
+{MED}{{{P}{{padding:0 24px 120px!important}}{V}.gr[data-i="0"]{{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end;gap:40px!important;margin-bottom:14px!important}}
 {V}.gr[data-i="0"] .cop{{order:2;aspect-ratio:480/350!important;border-radius:0 0 0 90px!important}}
-{V}.gr[data-i="0"] .corpo{{padding:0 0 30px!important}}{V}.gr[data-i="0"] h4{{font-size:clamp(56px,8.6vw,128px)!important;line-height:.94!important}}{V}.gr[data-i="0"] h4 .apri{{line-height:1;letter-spacing:-.05em;padding:0 0 .18em}}
+{V}.gr[data-i="0"] .corpo{{padding:0 0 30px!important}}{V}.gr[data-i="0"] h4{{font-size:clamp(46px,7.2vw,60px)!important;line-height:.94!important}}{V}.gr[data-i="0"] h4 .apri{{line-height:1;letter-spacing:-.05em;padding:0 0 .18em}}
 {V}.gr[data-i="0"] .vl{{margin-top:4px;font-size:20px!important}}{V}.gr[data-i="0"] .vd{{font-size:18px!important;max-width:36ch}}}}
 {MAC}{{{P}{{padding:0 max(40px,calc(50vw - 710px)) 100px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:26px!important;row-gap:40px!important}}#vista>.elenco-pag::before{{margin-bottom:-40px!important}}
-{V}.gr[data-i="0"]{{margin-right:calc(-1*max(40px,calc(50vw - 710px)))!important;grid-template-columns:1fr minmax(0,560px)}}}}
+{V}.gr[data-i="0"]{{margin-right:calc(-1*max(40px,calc(50vw - 710px)))!important;grid-template-columns:1fr minmax(0,560px)}}{V}.gr[data-i="0"] h4{{font-size:clamp(84px,8.6vw,128px)!important}}}}
 """
 # 2 · MOSAICO: foto accostate di misure diverse, il nome sopra la foto
 CSS[2] = f"""
