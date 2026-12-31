@@ -125,6 +125,8 @@ async def misura(b, nome, w, h, esiti):
     r = await pg.evaluate("""()=>[...document.querySelectorAll('#vista>.elenco-pag .voce')].filter(v=>v.getBoundingClientRect().top<innerHeight).map(v=>{const q=s=>v.querySelector(s).getBoundingClientRect(),c=q('.cop'),o=q('.corpo'),h=q('.vcuore');
       return o.left>=c.left&&o.right<=c.right&&o.bottom<=c.bottom&&o.top>=h.bottom})""")
     ok(len(r) >= 4 and all(r), f"vetro: la targhetta sta dentro la foto e non copre i tasti ({r})")
+    r = await pg.evaluate("""()=>{const b=document.querySelector('#chiediAch'),g=b.querySelector('.sig'),x=b.getBoundingClientRect(),y=g.getBoundingClientRect();return [getComputedStyle(b).backgroundColor,x.width-x.height,y.width-x.width]}""")
+    ok(r[0] == "rgba(0, 0, 0, 0)" and abs(r[1]) < 1 and 0 <= r[2] < 4, f"sigillo: riempie il tasto, niente disco bianco ({r})")
 
     # scheda completa
     # 27/12/2026: nelle card strette (due per riga sul telefono) il tasto «Apri» è nascosto apposta: lì la scheda si apre per nome

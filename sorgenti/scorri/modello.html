@@ -915,7 +915,10 @@ misura();addEventListener("resize",misura);addEventListener("focus",misura);docu
 .voce .vcuore::before,.voce a.vfoto::before{background:rgba(16,28,21,.24)!important;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
 html.fitto .voce .vcuore::before,html.fitto .voce a.vfoto::before{-webkit-backdrop-filter:none;backdrop-filter:none}
 .voce .vcuore svg,.voce a.vfoto svg{width:19px!important;height:19px!important;stroke-width:1.5!important}
-.chiedi{padding-right:6px!important}.chiedi span{display:none!important}
+.chiedi span{display:none!important}
+/* 31/12/2026 (Stefano 17:09: «anziché il tondino bianco metti il sigillo»): il sigillo riempie il tasto, niente disco bianco attorno */
+.chiedi,body.confav .chiedi,body.compatta .chiedi{width:52px;height:52px!important;padding:0!important;border-radius:50%!important;background:none!important;box-shadow:0 1px 2px rgba(16,30,22,.22),0 8px 22px rgba(16,30,22,.26)!important}.chiedi .sig{width:100%!important;height:100%!important;transform:scale(1.042)}
+@media (min-width:1100px){.chiedi,body.confav .chiedi,body.compatta .chiedi{width:58px;height:58px!important}}
 @media (max-width:699px),(min-width:1320px){#sezioni{gap:22px!important;padding:8px 20px 4px!important;justify-content:safe center!important}
 #sezioni button{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;min-height:44px;flex-direction:row!important;align-items:center;gap:7px!important}
 #sezioni button .bub,#sezioni button.on .bub,#sezioni button.ric .bub,#sezioni button:hover:not(.on) .bub{width:20px!important;height:20px!important;margin:0!important;background:none!important;border:0!important;color:var(--cc)!important}#sezioni button .bub .isv{width:19px!important;height:19px!important;stroke-width:1.5!important}
