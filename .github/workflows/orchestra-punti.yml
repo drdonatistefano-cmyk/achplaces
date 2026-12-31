@@ -1,0 +1,23 @@
+# Orchestra, punti dai dati interi d'Italia (Stefano 31/12/2026): sorgenti/orchestra/punti.py. Parte quando su un ramo
+# claude/places-orchestra… cambia l'elenco luoghi-punti.json. Candidati sul ramo <ramo>-punti, li sceglie la chat. Gratis.
+name: Orchestra, punti
+on:
+  push:
+    branches: ['claude/places-orchestra*']
+    paths: [sorgenti/orchestra/luoghi-punti.json]
+permissions: { contents: write }
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti\n.github", fetch-depth: 1 }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq osmium-tool >/dev/null; pip install -q duckdb
+          python3 -u sorgenti/orchestra/punti.py cerca lavoro
+      - if: always()
+        env: { TOKEN: "${{ github.token }}", RAMO: "${{ github.ref_name }}-punti" }
+        run: |
+          mkdir -p out; cp lavoro/candidati.json out/ && cd out && git init -q && git config user.name achplaces-bot && git config user.email actions@users.noreply.github.com
+          git add -A; git commit -qm "Orchestra: candidati per i punti"; git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$RAMO"
