@@ -421,6 +421,16 @@ NUOVI = [
       "Una sala dell'Istituto dei Ciechi Francesco Cavazza dove gli oggetti della sua storia, tecnologici e non, si toccano e si ascoltano. Il commento sonoro non solo li descrive: li mette in scena, e lega le vicende dell'istituto a quelle di Bologna. Accanto a ritratti e opere d'arte si raccolgono storie ed esperienze. Ingresso gratuito.",
       "Un museo da ascoltare e da toccare", "Via Castiglione 71, Bologna", 'Gratuito', True, 'https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-tolomeo',
       [["Bologna Welcome, Museo Tolomeo", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-tolomeo", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("museo-europeo-degli-studenti", "Museo Europeo degli Studenti", 'musei', 'Storia della città', (44.49694, 11.35238),
+      "A Bologna, più di otto secoli fa, furono gli studenti a darsi regole e riti tutti loro. Questo museo parla di loro: come sono cambiate nel tempo la vita e l'identità di chi studia, a Bologna e in tutta Europa.",
+      "Otto secoli di studenti, non di professori", "Via Zamboni 33, Bologna", 'Da verificare', False, 'https://cultura.gov.it/luogo/museo-europeo-degli-studenti',
+      [["Ministero della Cultura, Museo Europeo degli Studenti", "https://cultura.gov.it/luogo/museo-europeo-degli-studenti", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("museo-della-sanita-e-dell-assistenza", "Museo della Sanità e dell'Assistenza", 'musei', 'Storia della città', (44.4933, 11.34436),
+      "Accanto a Santa Maria della Vita, nelle stanze del vecchio ospedale di Bologna, aperto dal 1260 al 1798. Lo fondarono i Battuti, una confraternita di laici che creò la prima casa di cura della città. I loro oggetti di devozione raccontano la storia della salute e della carità.",
+      "L'ospedale di Bologna che aprì nel 1260", "Via Clavature 8, Bologna", 'Da verificare', False, 'https://cultura.gov.it/luogo/museo-della-sanita-e-dell-assistenza',
+      [["Ministero della Cultura, Museo della Sanità e dell'Assistenza", "https://cultura.gov.it/luogo/museo-della-sanita-e-dell-assistenza", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
 ]
 
 # MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)

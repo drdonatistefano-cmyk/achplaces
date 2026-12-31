@@ -927,5 +927,21 @@ const PLACES = [
  address:"Via Castiglione 71, Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
  hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
  official:"https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-tolomeo",
- sources:[["Bologna Welcome, Museo Tolomeo", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-tolomeo", "uff"]]}
+ sources:[["Bologna Welcome, Museo Tolomeo", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-tolomeo", "uff"]]},
+
+{id:"museo-europeo-degli-studenti",name:"Museo Europeo degli Studenti",cat:"musei",sub:"Storia della città",lat:44.49694,lng:11.35238,
+ desc:"A Bologna, più di otto secoli fa, furono gli studenti a darsi regole e riti tutti loro. Questo museo parla di loro: come sono cambiate nel tempo la vita e l'identità di chi studia, a Bologna e in tutta Europa.",
+ why:"Otto secoli di studenti, non di professori",
+ address:"Via Zamboni 33, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://cultura.gov.it/luogo/museo-europeo-degli-studenti",
+ sources:[["Ministero della Cultura, Museo Europeo degli Studenti", "https://cultura.gov.it/luogo/museo-europeo-degli-studenti", "uff"]]},
+
+{id:"museo-della-sanita-e-dell-assistenza",name:"Museo della Sanità e dell'Assistenza",cat:"musei",sub:"Storia della città",lat:44.4933,lng:11.34436,
+ desc:"Accanto a Santa Maria della Vita, nelle stanze del vecchio ospedale di Bologna, aperto dal 1260 al 1798. Lo fondarono i Battuti, una confraternita di laici che creò la prima casa di cura della città. I loro oggetti di devozione raccontano la storia della salute e della carità.",
+ why:"L'ospedale di Bologna che aprì nel 1260",
+ address:"Via Clavature 8, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"ok",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://cultura.gov.it/luogo/museo-della-sanita-e-dell-assistenza",
+ sources:[["Ministero della Cultura, Museo della Sanità e dell'Assistenza", "https://cultura.gov.it/luogo/museo-della-sanita-e-dell-assistenza", "uff"]]}
 ];
