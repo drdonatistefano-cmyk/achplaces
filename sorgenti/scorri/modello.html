@@ -1657,7 +1657,7 @@ function apriScheda(p,l){
   /* 31/12/2026: una casa privata che si vede solo dalla strada non ha un «ingresso gratuito» */
   var FUORI=/guarda (solo )?(da|dalla|dal) (fuori|strada)|solo dall.esterno|seen (only )?from (the )?(outside|street)|only from (the )?outside/i;
   var tk;
-  if(p.free===true)tk=p.ticketUrl?cel(p.ticketUrl,"check","Gratis · prenota"," pri"):'<div class="sgb pri" role="note">'+ic(FUORI.test(p.statusNote||"")?"camera":"check")+"<span>"+(FUORI.test(p.statusNote||"")?"Si guarda da fuori":"Ingresso gratuito")+"</span></div>";
+  if(p.free===true)tk=p.ticketUrl?cel(p.ticketUrl,"check","Gratis · prenota"," pri"):'<div class="sgb pri" role="note">'+ic(FUORI.test(p.statusNote||"")?"pin":"check")+"<span>"+(FUORI.test(p.statusNote||"")?"Si guarda da fuori":"Ingresso gratuito")+"</span></div>";
   else if(t&&t[1])tk=cel(t[0],"ticket","Biglietti<small>"+esc(t[1])+" · partner</small>"," pri par",gcPar(t[0],p,t[1]));
   else if(t)tk=cel(t[0],"ticket","Biglietti<small>"+esc(dom(t[0]))+"</small>"," pri");
   else tk=cel(p.official,"ticket","Tariffe<small>"+esc(dom(p.official))+"</small>"," pri");
