@@ -86,7 +86,8 @@ document.addEventListener("submit",function(e){if(e.target.id!=="modulo")return;
 function libero(){S.tm=null;V.TM=null;S.n="";S.b=null;S.s=null;S.rg=0;S.x=null;S.so=0;S.vu=null;S.ar=0;S.tr=null;S.z=""}libero();
 function basi(){return S.b&&S.b.map(function(x,i){var c=V.comune(x),r=S.tr&&S.tr[i];return c?{base:[c[3],c[4]],nome:c[0],pv:c[1],tardi:r&&!r.v?r.m:0}:null})}
 /* lo spostamento lungo di quel giorno, detto a parole (Stefano 30/12/2026 20:09): stima, col traghetto da controllare */
-V.sposta=function(i){var r=S.tr&&S.tr[i],b=S.b||[],da,a=V.comune(b[i]);if(!r||!a)return "";for(var j=i-1;j>=0&&!da;j--)if(!(S.tr[j]&&S.tr[j].v)&&b[j]!==b[i])da=V.comune(b[j]);if(!da)return "";var ore=Math.max(1,Math.round(r.a/60)),q={da:da[0],a:a[0],k:Math.max(10,Math.round(r.k/10)*10),n:ore};
+V.sposta=function(i,breve){var r=S.tr&&S.tr[i],b=S.b||[],da,a=V.comune(b[i]);if(!r||!a)return "";for(var j=i-1;j>=0&&!da;j--)if(!(S.tr[j]&&S.tr[j].v)&&b[j]!==b[i])da=V.comune(b[j]);if(!da)return "";var ore=Math.max(1,Math.round(r.a/60)),q={da:da[0],a:a[0],k:Math.max(10,Math.round(r.k/10)*10),n:ore};
+  if(breve)return t(r.v?"In viaggio da {da} verso {a}":"Al mattino da {da} verso {a}",q)+": "+q.k+" km, "+t(ore===1?"1 ora":"{n} ore",q)+(r.nave?t(" e traghetto"):"");
   return (r.v?t("Giorno di spostamento, da {da} verso {a}: circa {k} km",q):t("Al mattino ti sposti da {da} verso {a}: circa {k} km",q))+(ore===1?t(", 1 ora di auto"):t(", {n} ore di auto",q))+(r.nave?t(", più il traghetto: controlla orari e posti prima di partire."):".")}
 /* i luoghi scelti a mano (Stefano 30/12/2026 14:26) non si sostituiscono mai: se quel giorno sono chiusi si prova un altro giorno, altrimenti restano con l'avviso */
 function tieni(prima){if(!S.x)return;S.x.forEach(function(id){var p=V.D.id[id],q=-1;if(!p)return;prima.forEach(function(l,i){if(l.indexOf(id)>=0)q=i});if(q<0)return;E.fissi=E.fissi.map(function(l){return l.filter(function(y){return y!==id})});

@@ -1,8 +1,8 @@
 /* Le foto del viaggio (Stefano 26/12/2026). Due posti:
    1) tasto «Foto» nella riga aperta, accanto a «Togli»: apre la ricerca immagini di Google su quel posto (Stefano 27/12/2026; prima
       era una striscia di foto da Wikimedia Commons);
-   2) nel riepilogo, sotto ogni giorno, le foto di tutte le tappe in file giustificate, e in cima il tasto che le apre tutte
-      («tutte le foto dell'itinerario… sulla sintesi dell'itinerario… in modo molto ordinato»).
+   2) nel riepilogo il tasto che apre tutte le foto dell'itinerario; le file di foto sotto ogni giorno non ci sono più: facevano
+      del riepilogo un doppione del libretto (Stefano 31/12/2026).
    Ogni foto toccata si apre a schermo intero e si scorre di lato, col suo autore. Si carica prima di elenco.js e vista.js. */
 (function(){"use strict";
 var e=V.esc,M=V.M,t=V.t,LISTA=[],TUTTE=[],vis=null;
@@ -16,13 +16,8 @@ function misura(u,px){return u.replace(/\/960px-/,"/"+px+"px-")}
 V.fotoTasto=function(x){return '<a class="fpt" href="https://www.google.com/search?tbm=isch&amp;q='+e(encodeURIComponent(x.n+" "+x.c))+'" target="_blank" rel="noopener" aria-label="'+e((V.EN?"Photos of ":"Foto di ")+x.n)+'">'+IC+(V.EN?"Photos":"Foto")+"</a>"};
 
 /* ---- 2. il riepilogo ---- */
-/* file giustificate: al massimo tre per fila, e nessuna fila lasciata a metà (4 = 2+2, 5 = 3+2, 7 = 3+2+2) */
-function file(n){var r=Math.ceil(n/3),f=[],i;for(i=0;i<r;i++)f.push(Math.floor(n/r)+(i<n%r?1:0));return f}
 function tutte(){var r=[];V.G.forEach(function(g,i){var n=0;g.righe.forEach(function(k){if(k.x.t!=="luogo")return;n++;var v=voce(k.x,{ora:M.hhmm(k.a),num:n,g:i});if(v.f)r.push(v)})});return r}
 V.fotoTutte=function(){TUTTE=tutte();return TUTTE.length>1?'<button class="ftutte" data-az="fototutte" data-v="0">'+IC+"<span>"+t("Tutte le foto dell'itinerario")+"</span><b>"+TUTTE.length+"</b></button>":""};
-V.fotoGiorno=function(i){var l=[],k=0,h="";TUTTE.forEach(function(v,j){if(v.g===i)l.push([v,j])});if(!l.length)return "";
-  file(l.length).forEach(function(n){for(var j=0;j<n;j++,k++)h+='<button data-az="fototutte" data-v="'+l[k][1]+'" style="grid-column:span '+12/n+";--f:"+(n===1?"16/8.5":n===2?"4/3":"1")+'" aria-label="'+e(l[k][0].num+", "+l[k][0].n)+'">'+img(l[k][0].f,l[k][0].mini,"",true)+"</button>"});
-  return '<div class="fgiorno">'+h+"</div>"};
 V.az.fototutte=function(i){TUTTE=tutte();LISTA=TUTTE;if(LISTA.length)apri(Math.min(+i,LISTA.length-1))};
 
 /* ---- lo schermo intero: uno scatto per foto, col dito, con le frecce o dalle miniature ---- */
