@@ -223,6 +223,9 @@ def main():
     if "/*@@MOTORE@@*/" not in modello:
         raise SystemExit("costruisci: manca /*@@MOTORE@@*/ in modello.html")
     uscita = modello.replace("/*@@MOTORE@@*/", motore(guida))
+    # un dato che non risponde è un errore dopo 12 secondi, mai un'attesa senza fine: lo stesso pezzo di viaggio/ (31/12/2026)
+    assert "/*@@RETE@@*/" in uscita
+    uscita = uscita.replace("/*@@RETE@@*/", (QUI.parent / "viaggio" / "rete.js").read_text(encoding="utf-8").strip())
     # 3/12/2026: le icone moderne (Lucide, ISC) preparate da icone.py
     uscita = uscita.replace("/*@@ICONE@@*/{}", (QUI / "icone.json").read_text(encoding="utf-8").strip())
     # 3/12/2026: le descrizioni di regioni, province e zone per le loro schede

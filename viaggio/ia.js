@@ -12,7 +12,7 @@ function km(a,b){var r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(
 
 /* le schede intere della guida per le province del viaggio: danno i fatti già verificati e le fonti ufficiali */
 function schede(){var pv={};V.G.forEach(function(g){V.tappeOra(g).forEach(function(k){if(k.x.t==="luogo")pv[k.x.pv]=1})});
-  DOVE=DOVE||fetch("../manifest.json").then(function(r){return r.json()});
+  DOVE=DOVE||fetch("../manifest.json").then(function(r){return r.json()}).catch(function(x){DOVE=null;throw x});
   return DOVE.then(function(m){return Promise.all(Object.keys(pv).filter(function(p){return m.det[p]&&!SCH["_"+p]}).map(function(p){return fetch("../"+m.det[p]).then(function(r){return r.json()}).then(function(x){SCH["_"+p]=1;Object.keys(x).forEach(function(c){Object.keys(x[c]).forEach(function(k){SCH[k==="_c"?"_c"+c:k]=x[c][k]})})})}))}).catch(function(){})}
 
 /* ---- i dati del viaggio, scritti in modo che li capisca qualunque intelligenza artificiale ---- */
@@ -127,7 +127,7 @@ if(/[?&]scheda=ia\b/.test(location.search))(function aspetta(n){if(V.G&&V.G.leng
 /* ---- «La guida della tua vacanza» (Stefano 29/12/2026): in cima al riepilogo. Si crea al tocco e si legge qui, a tutto schermo (libretto/lettore.js);
    il PDF si compone solo se lo si vuole salvare. Programmi, stile e caratteri si scaricano solo al tocco ---- */
 var IMP="f1f9c41f",LB={chiave:""},PD={};
-function copione(f){return new Promise(function(ok,no){if(document.querySelector('[data-lb="'+f+'"]'))return ok();var c=/css$/.test(f),s=document.createElement(c?"link":"script");if(c){s.rel="stylesheet";s.href="libretto/"+f+"?v="+IMP}else s.src="libretto/"+f+"?v="+IMP;s.dataset.lb=f;s.onload=ok;s.onerror=function(){s.remove();no(new Error(f))};document.head.appendChild(s)})}
+function copione(f){return new Promise(function(ok,no){if(document.querySelector('[data-lb="'+f+'"]'))return ok();var c=/css$/.test(f),s=document.createElement(c?"link":"script");if(c){s.rel="stylesheet";s.href="libretto/"+f+"?v="+IMP}else s.src="libretto/"+f+"?v="+IMP;s.dataset.lb=f;var z=setTimeout(function(){s.onerror()},20000);s.onload=function(){clearTimeout(z);ok()};s.onerror=function(){s.remove();no(new Error(f))};document.head.appendChild(s)})}
 /* il viaggio com'è adesso: tappe, ore e lingua (le strade vere possono arrivare dopo e spostare una tappa) */
 function chiave(){return V.S.c+(V.EN?"en":"it")+V.G.map(function(g){return g.giorno+V.tappeOra(g).map(function(k){return k.x.id+k.a}).join()}).join("|")}
 /* lo stesso viaggio: se cambiano solo ore o tappe la guida si aggiorna e tiene il segno, non ricomincia */

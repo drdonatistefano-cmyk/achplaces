@@ -12,4 +12,8 @@ for cartella, file in (("", ("stile.css", "inglese.js", "motore.js", "base.js", 
     for f in file:
         v = hashlib.md5(open(os.path.join(V, cartella, f), "rb").read()).hexdigest()[:8]
         s, n = re.subn(r'((?:src|href)=")' + re.escape(f) + r'(?:\?v=\w+)?"', r'\g<1>' + f + "?v=" + v + '"', s); assert n == 1, f
+    # il custode contro gli schermi fermi sta dentro la pagina, prima di ogni file esterno (31/12/2026)
+    c = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "custode.js"), encoding="utf-8").read().strip()
+    c = c.replace("/*@@RETE@@*/", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rete.js"), encoding="utf-8").read().strip())
+    s, n = re.subn(r"<script id=\"custode-js\">.*?</script>", lambda m: '<script id="custode-js">' + c + "</script>", s, flags=re.S); assert n == 1, "custode"
     open(p, "w", encoding="utf-8").write(s)

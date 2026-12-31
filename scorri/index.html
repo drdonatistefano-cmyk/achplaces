@@ -29,6 +29,10 @@ if("serviceWorker" in navigator&&/(^|\.)achplaces\.com$|^localhost$/.test(locati
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <title>Ach's Places · Guida</title>
+<script>/* un dato della guida che non risponde in 12 secondi si richiede una volta; poi è un errore, mai un'attesa senza fine */
+(function(){var F=window.fetch;if(F&&window.AbortController)window.fetch=function(u,o){if(typeof u!=="string"||/^https?:/.test(u)||o&&o.signal)return F.apply(this,arguments);
+  var una=function(x){var c=new AbortController(),z=setTimeout(function(){c.abort()},12000),k={};for(var i in x)k[i]=x[i];k.signal=c.signal;return F(u,k).then(function(r){clearTimeout(z);return r},function(e){clearTimeout(z);throw e})};
+  return una(o||{}).catch(function(){return una({cache:"reload"})})};})();</script>
 <script>try{var fo=localStorage.getItem("ach-forma");if(fo==="fitto"||fo==="medio")document.documentElement.classList.add(fo)}catch(e){}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../font/space-grotesk-700.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../font/inter-400.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../font/inter-600.woff2">
 <link rel="stylesheet" href="../lib/mappa/leaflet.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="../lib/mappa/leaflet.css"></noscript>
@@ -552,7 +556,7 @@ i.ico.sc{filter:grayscale(1) brightness(0);opacity:.72;font-style:normal}
 }
 /* attesa: logo grande come Dinners */
 .carica{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--mute);font-size:16px;font-weight:600}
-.carica[hidden]{display:none}
+.carica[hidden],#caricaR[hidden]{display:none}#caricaR2{display:block;margin:0 auto}#caricaR,#caricaR2{min-height:50px;padding:0 34px;border:0;border-radius:99px;background:#1f6b4f;color:#fff;font:600 17px/1 Testo,sans-serif;cursor:pointer}
 .carica .sig{width:min(46vw,200px);height:min(46vw,200px);filter:drop-shadow(0 8px 24px rgba(30,80,50,.25));animation:pulsaLogo 1.4s ease-in-out infinite}
 .carica.breve{background:rgba(246,243,236,.82)}
 @keyframes pulsaLogo{50%{transform:scale(.9);opacity:.7}}
@@ -2773,7 +2777,10 @@ function fonteFoto(u){var m=/^https?:\/\/([^\/]+)/i.exec(u||"");if(!m||/(^|\.)wi
 function fotoProv(id){return id.indexOf("--")>=0?id.split("--")[0].split("-").pop():"bo"}
 var SCH={l:[],i:0};
 /* v16 (Stefano 3/12 17:49): in ogni attesa il logo grande, come in Dinners */
-var ATT=0;function attesa(on,t){var C=document.getElementById("carica");if(!C)return;clearTimeout(ATT);
+var ATT=0;/* mai un'attesa senza uscita (Stefano 31/12/2026: «non vorrei che qualche utente rimanesse bloccato»): dopo quindici secondi, o se i dati non sono arrivati, c'è «Riprova» */
+var ATR=0;function riprova(C){var en=window.ACH_LANG==="en",b=document.getElementById("caricaR");document.getElementById("caricaT").textContent=PRESTO.rotta?(en?"The places did not load. Check your connection.":"I luoghi non si sono caricati. Controlla la rete."):(en?"The connection is slow.":"La rete è lenta.");
+  if(!b){b=document.createElement("button");b.id="caricaR";b.type="button";b.onclick=function(){location.reload()};C.appendChild(b)}b.textContent=en?"Try again":"Riprova";b.hidden=false}
+function attesa(on,t){var C=document.getElementById("carica");if(!C)return;clearTimeout(ATT);clearTimeout(ATR);var R=document.getElementById("caricaR");if(R)R.hidden=true;if(on)ATR=setTimeout(function(){riprova(C)},PRESTO.rotta?300:15000);
   if(on){ATT=setTimeout(function(){document.getElementById("caricaT").textContent=t||"Un momento…";C.classList.add("breve");C.hidden=false},250)}else C.hidden=true}
 function apriScheda(p,l){
   if(!SCHEDE){attesa(true,"Apro la scheda…");schede().then(function(){apriScheda(p,l)});return}
@@ -3444,7 +3451,7 @@ function primeFoto(){if(location.hash.length>1||!V1.querySelector(".prima"))retu
   var n=F.length-3;   /* arrivate le prime foto i dati partono: la rete non resta mai ferma */
   return new Promise(function(o){var giu=function(){if(--n<=0)o()};if(n<1)o();F.forEach(function(i){if(i.complete)giu();else{i.addEventListener("load",giu);i.addEventListener("error",giu)}});setTimeout(o,1500)})}
 pausa0().then(primeFoto).then(carica).then(pausa0).then(function(){vista0()}).then(pausa0).then(function(){try{contaC()}catch(e){}}).then(pausa0).then(function(){lista()}).then(pausa0).then(function(){PRESTO.pronta=true;document.querySelectorAll("#vista img[data-src]").forEach(FOTODOPO);tutto()}).then(pausa0).then(function(){testate();attesa(false);document.documentElement.classList.add("pronta");daLink();if(!location.hash)ripresa();ritocca();setTimeout(function(){inQuiete(anticipaTutto)},3000);setTimeout(preparaCerca,1200);/* la mappa del sito (1,6 MB) si chiede solo quando serve: scheda completa, comune, Invia */})
- .catch(function(e){document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">I dati non si sono caricati ('+esc(e&&e.message)+").</p></div>"});
+ .catch(function(e){/* i dati non sono arrivati: al primo tocco c'è «Riprova», e quando torna la rete la pagina si ricarica da sola (31/12/2026) */if(!PRESTO.pronta){console.error(e);PRESTO.rotta=true;addEventListener("online",function(){location.reload()});if(PRESTO.t)PRESTO.attesa()}document.getElementById("vista").innerHTML='<div class="pagina"><p class="vuoto chiaro">'+(window.ACH_LANG==="en"?"The places did not load. Check your connection.":"I luoghi non si sono caricati. Controlla la rete.")+'</p><button type="button" id="caricaR2" onclick="location.reload()">'+(window.ACH_LANG==="en"?"Try again":"Riprova")+"</button></div>"});
 })();
 </script>
 </body>
