@@ -936,6 +936,22 @@ nav.basso .nbi{height:26px!important}
 function misura(){var s=screen,f=window.screenX+window.outerWidth-((s.availLeft||0)+s.availWidth);if(!(f>16&&f<window.outerWidth*.6&&window.innerWidth>700&&(app()||s.isExtended===false)))f=0;f=Math.round(f*window.innerWidth/(window.outerWidth||1));if(f===p)return;p=f;R.style.setProperty("--fuori",f+"px");R.classList.toggle("stretta",f>0);window.dispatchEvent(new Event("resize"))}
 misura();addEventListener("resize",misura);addEventListener("focus",misura);document.addEventListener("visibilitychange",misura);if(app()&&matchMedia("(hover:hover)").matches)setInterval(misura,2000)})()</script>
 <style>html.stretta body{position:relative;width:calc(100% - var(--fuori))!important;height:100vh;height:100dvh;transform:translateX(0)}html.stretta dialog[open]{right:var(--fuori)!important}html.stretta .dock{left:calc(var(--lato,0px) + (100% - var(--lato,0px))/2)!important}</style>
+<style id="vetro">/* 31/12/2026, Stefano «pubblica la due»: Vetro, il nome su una targhetta di vetro dentro la foto; categorie in riga. Solo nelle foto grandi: medie ed elenco restano com'erano */
+.voce h4 .apri{font-weight:500!important}.nconta{font-weight:500!important}
+.voce .vcuore::before,.voce a.vfoto::before{background:rgba(16,28,21,.24)!important;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+html.fitto .voce .vcuore::before,html.fitto .voce a.vfoto::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+.voce .vcuore svg,.voce a.vfoto svg{width:19px!important;height:19px!important;stroke-width:1.5!important}
+.chiedi{padding-right:6px!important}.chiedi span{display:none!important}
+#sezioni{gap:22px!important;padding:8px 20px 4px!important;justify-content:safe center!important}
+#sezioni button{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;min-height:44px;flex-direction:row!important;align-items:center;gap:7px!important}
+#sezioni button .bub,#sezioni button.on .bub,#sezioni button.ric .bub,#sezioni button:hover:not(.on) .bub{width:20px!important;height:20px!important;margin:0!important;background:none!important;border:0!important;color:var(--cc)!important}#sezioni button .bub .isv{width:19px!important;height:19px!important;stroke-width:1.5!important}
+#sezioni .bl{font-size:14.5px!important;font-weight:400!important;white-space:nowrap!important;display:block!important}#sezioni button.on .bl{font-weight:600!important;box-shadow:0 1.5px 0 var(--ink)}
+
+html:not(.medio):not(.fitto) #vista>.elenco-pag{column-gap:10px!important;row-gap:10px!important}#vista>.elenco-pag::before{margin-bottom:-10px!important}
+html:not(.medio):not(.fitto) #vista>.elenco-pag .voce{position:relative}html:not(.medio):not(.fitto) #vista>.elenco-pag .voce .cop{aspect-ratio:3/4.3!important;border-radius:24px!important}
+html:not(.medio):not(.fitto) #vista>.elenco-pag .voce .corpo{position:absolute;z-index:2;left:7px;right:7px;bottom:7px;padding:9px 12px 10px!important;border-radius:18px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+html:not(.medio):not(.fitto) #vista>.elenco-pag .voce h4{font-size:15.5px!important}html:not(.medio):not(.fitto) #vista>.elenco-pag .voce .vl{font-size:13px!important;color:#3d4842!important}html:not(.medio):not(.fitto) #vista>.elenco-pag .voce .vd{display:none}
+@media (min-width:700px){html:not(.medio):not(.fitto) #vista>.elenco-pag{column-gap:16px!important;row-gap:16px!important}#vista>.elenco-pag::before{margin-bottom:-16px!important}html:not(.medio):not(.fitto) #vista>.elenco-pag .voce .corpo{left:10px;right:10px;bottom:10px;padding:12px 16px 13px!important}html:not(.medio):not(.fitto) #vista>.elenco-pag .voce h4{font-size:17.5px!important}}</style>
 </head>
 <body><script>/* 29/12/2026 (Cobra): il primo tocco si ricorda da quando la pagina si vede, non da quando è arrivato il programma in fondo
    (400 KB dopo: chi toccava «Mappa» nel primo mezzo secondo non otteneva niente). Lo esegue ritocca(). */
@@ -2615,7 +2631,7 @@ var PRIMI={},NPRIMI=0;([["roma-rm--colosseo-anfiteatro-flavio","Colosseo","Il si
 function voce(p,i){
   var P=PRIMI[p.id],c=catDi(p),col=colCat(c.k),f=P?"../primi/"+p.id+".webp":fotoSrc(p.id),n=P?P.n:p.name;
   return '<article class="voce" data-i="'+i+'" data-pid="'+esc(p.id)+'" style="--cc:'+col+'">'+
-    '<div class="cop'+(f?"":" senzafoto")+'" style="background:'+(f?(P&&P.t)||fotoCol(p.id)||col:fondoGraf(50,col,p.id))+'">'+(f?'<img '+(i<4?'fetchpriority="high"':'loading="lazy"')+' decoding="async" alt=""'+(P?' srcset="../primi/'+p.id+'-p.webp 352w, '+f+' 480w" sizes="(max-width:699px) 30vw, (max-width:1099px) 31vw, 270px"':"")+' src="'+esc(f)+'" onerror="this.remove()">':disegno(c,0,p.id))+
+    '<div class="cop'+(f?"":" senzafoto")+'" style="background:'+(f?(P&&P.t)||fotoCol(p.id)||col:fondoGraf(50,col,p.id))+'">'+(f?'<img '+(i<4?'fetchpriority="high"':'loading="lazy"')+' decoding="async" alt=""'+(P?' srcset="../primi/'+p.id+'-p.webp 352w, '+f+' 480w" sizes="(max-width:699px) 46vw, 320px"':"")+' src="'+esc(f)+'" onerror="this.remove()">':disegno(c,0,p.id))+
       '<button class="vcuore'+(eSalvato(p)?" salvato":"")+'" aria-pressed="'+eSalvato(p)+'" aria-label="Salva '+esc(n)+'">'+LIN.cuore+"</button>"+
       '<a class="vfoto" href="'+esc(fotoUrl(p))+'" target="_blank" rel="noopener" aria-label="Foto di '+esc(n)+'" title="Foto">'+IC_FOTO+"</a></div>"+
     '<div class="corpo"><h4 aria-level="2"><button class="apri">'+esc(n)+'</button></h4><div class="rigaV"><div class="vl"><button class="vcom">'+esc(p.com)+"</button>"+(S.near?" · "+fmtKm(distOf(p,S.near))+" km":"")+"</div>"+'<p class="vinfo">'+fattiDi(p)+"</p>"+
