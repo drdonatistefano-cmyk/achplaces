@@ -58,6 +58,9 @@ function voce(titolo,en){return (en?chiedi("it",{prop:"langlinks",lllang:"en",ti
 function fila(l,n,f){var i=0;function uno(){if(i>=l.length)return Promise.resolve();var k=i++;return f(l[k],k).then(uno,uno)}var o=[];for(var j=0;j<n;j++)o.push(uno());return Promise.all(o)}
 
 function luoghiDi(X){var l=[];X.giorni.forEach(function(g){g.tappe.forEach(function(k){if(k.t==="luogo")l.push(k)})});return l}
+/* le foto d'apertura: copertina e «Prima di partire» parlano del comune scelto, quindi mostrano solo un suo luogo (Stefano 31/12/2026 17:47: «Quello non è
+   Baunei», c'era il Castello Estense). Senza una foto di lì la copertina prende la più bella del viaggio, «Prima di partire» resta senza */
+function fotoZona(X){var F=luoghiDi(X).filter(function(k){return k.foto}).sort(function(a,b){return a.rk-b.rk}),Z=F.filter(function(k){return k.c===X.zona}),V=Z.filter(function(k){return !/^AGEA/.test(k.foto.cred||"")});if(V.length)Z=V;/* le viste dall'alto solo se di lì non c'è una foto vera */return {cop:Z[0]||F[0]||null,zona:Z[1]||Z[0]||null,fine:Z[2]||Z[0]||null}}
 /* storia e curiosità di ogni tappa: {id: voce}. Arrivano una per volta, nell'ordine del viaggio: arriva(id, voce o null).
    Chi legge non aspetta (Stefano 29/12/2026 11:13: «quello di Dishes è molto più veloce e stabile»); prima(id) fa passare davanti il capitolo aperto */
 var FILA=[];
@@ -71,7 +74,7 @@ function raccogli(X,arriva){var en=!!X.en,WK={},usate={},tutti=luoghiDi(X),mia=F
 
 /* ---- le pagine del PDF ---- */
 function crea(X,WK){var en=!!X.en,D=en?EN:IT,FO={},tutti=luoghiDi(X);
- var figure=fila(tutti,4,function(k){return foto(k.foto,900,500).then(function(x){if(x)FO[k.id]=x})}),conFoto=tutti.filter(function(k){return k.foto}).sort(function(a,b){return a.rk-b.rk})[0];
+ var figure=fila(tutti,4,function(k){return foto(k.foto,900,500).then(function(x){if(x)FO[k.id]=x})}),conFoto=fotoZona(X).cop;
  var cop=conFoto?foto(conFoto.foto,900,980):Promise.resolve(null);
  return Promise.all([carattere("g"),carattere("o"),carattere("b"),cop,figure]).then(function(F){
   var J=window.jspdf.jsPDF,d=new J({unit:"mm",format:[W,H],compress:true,putOnlyUsedFonts:true});
@@ -145,4 +148,4 @@ function crea(X,WK){var en=!!X.en,D=en?EN:IT,FO={},tutti=luoghiDi(X);
   for(var n=2;n<=N;n++){d.setPage(n);car("g",11.500);col(VE);d.text("Ach's Places",M,10.500);car("o",11);col(MU);d.text(n+D.di+N,M+L,10.500,{align:"right"});tasto(M,"‹ "+D.ie,n-1);if(n>pInd+nInd-1)tasto(M+L/3+.7,D.ind,pInd);tasto(M+2*L/3+1.400,n<N?D.av+" ›":D.cop,n<N?n+1:1,1)}
   poi.forEach(function(v){d.setPage(v[0]);d.link(v[1],v[2],v[3],v[4],{pageNumber:v[5]==="ind"?pInd:VAI[v[5]],magFactor:"Fit"})});
   voci.forEach(function(v){d.outline.add(null,puro(v.t),{pageNumber:VAI[v.k]})});d.conta={pagine:N,voci:fonti.length,luoghi:tutti.length,foto:Object.keys(FO).length};return d})}
-return {raccogli:raccogli,prima:prima,crea:crea,luoghi:luoghiDi,parole:function(en){return en?EN:IT},uguale:uguale,frasi:frasi,sezioni:sezioni}})();
+return {raccogli:raccogli,prima:prima,crea:crea,fotoZona:fotoZona,luoghi:luoghiDi,parole:function(en){return en?EN:IT},uguale:uguale,frasi:frasi,sezioni:sezioni}})();

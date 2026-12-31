@@ -2199,7 +2199,7 @@ var MAN=null,G=null,FOTOM={},DETOK={},DETP={},CR={},SCHEDE=null;
    dati (pagina non ricostruita), si usano dati e fotom della guida come prima.
    Foto compatte: un valore per luogo nell'ordine dei dati (id = comune--luogo), più i luoghi fuori dai dati (r); l'impronta
    degli id (FNV-1a) dice se l'ordine è lo stesso con cui è stato scritto: se no, fotoDaA dà null e si usa fotom. */
-var LEGGERI={"s": "datis.04cc02cbc0.json", "f": "fotoa.95aaf710fa.json", "d": "dati.8033447999.json"};
+var LEGGERI={"s": "datis.04cc02cbc0.json", "f": "fotoa.e6b2814dbe.json", "d": "dati.8033447999.json"};
 function*fotoPassi(D,A){if(!A||!A.a)return null;var F={},g=0,h=2166136261,v,id,i,j,k,c;
   for(i=0;i<D.c.length;i++){c=D.c[i];for(j=0;j<c.places.length;j++,g++){id=c.slug+"--"+c.places[j][0];
     for(k=0;k<id.length;k++){h^=id.charCodeAt(k);h=Math.imul(h,16777619)}h^=10;h=Math.imul(h,16777619);

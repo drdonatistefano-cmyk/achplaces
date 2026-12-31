@@ -126,7 +126,7 @@ V.az.iafile=function(){testo();var a=document.createElement("a");a.href=URL.crea
 if(/[?&]scheda=ia\b/.test(location.search))(function aspetta(n){if(V.G&&V.G.length&&V.O&&V.D)V.az.ia();else if(n<100)setTimeout(aspetta,200,n+1)})(0);
 /* ---- «La guida della tua vacanza» (Stefano 29/12/2026): in cima al riepilogo. Si crea al tocco e si legge qui, a tutto schermo (libretto/lettore.js);
    il PDF si compone solo se lo si vuole salvare. Programmi, stile e caratteri si scaricano solo al tocco ---- */
-var IMP="f1f9c41f",LB={chiave:""},PD={};
+var IMP="d1e78fb5",LB={chiave:""},PD={};
 function copione(f){return new Promise(function(ok,no){if(document.querySelector('[data-lb="'+f+'"]'))return ok();var c=/css$/.test(f),s=document.createElement(c?"link":"script");if(c){s.rel="stylesheet";s.href="libretto/"+f+"?v="+IMP}else s.src="libretto/"+f+"?v="+IMP;s.dataset.lb=f;var z=setTimeout(function(){s.onerror()},20000);s.onload=function(){clearTimeout(z);ok()};s.onerror=function(){s.remove();no(new Error(f))};document.head.appendChild(s)})}
 /* il viaggio com'è adesso: tappe, ore e lingua (le strade vere possono arrivare dopo e spostare una tappa) */
 function chiave(){return V.S.c+(V.EN?"en":"it")+V.G.map(function(g){return g.giorno+V.tappeOra(g).map(function(k){return k.x.id+k.a}).join()}).join("|")}
