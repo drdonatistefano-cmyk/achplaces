@@ -108,8 +108,11 @@ def cerca(L):
     rel = re.findall(r"release/(\d{4}-[\d.\-]+)/", subprocess.run("aws s3 ls --no-sign-request s3://overturemaps-us-west-2/release/ | awk '{print \"release/\"$2}'", shell=True, capture_output=True, text=True).stdout)[-1]
     q = duckdb.connect(); q.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2';"); print("Overture", rel, flush=True)
     base = f"s3://overturemaps-us-west-2/release/{rel}/theme="; dove = "bbox.xmin BETWEEN 6.6 AND 18.6 AND bbox.ymin BETWEEN 35.4 AND 47.1"
+    # il campo del tipo di luogo ha cambiato nome più volte: si prende quello che c'è nell'edizione di oggi
+    col = {r[0] for r in q.execute(f"DESCRIBE SELECT * FROM read_parquet('{base}places/type=place/*') LIMIT 1").fetchall()}
+    tipo = next((v for k, v in (("categories", "categories.primary"), ("basic_category", "basic_category"), ("taxonomy", "taxonomy.primary")) if k in col), "''")
     for che, sql, fa in (("addresses", f"SELECT bbox.ymin, bbox.xmin, street, number FROM read_parquet('{base}addresses/type=address/*') WHERE {dove} AND country='IT' AND number IS NOT NULL", lambda r: C.civico(*r, "overture")),
-                         ("places", f"SELECT bbox.ymin, bbox.xmin, names.primary, categories.primary FROM read_parquet('{base}places/type=place/*') WHERE {dove} AND names.primary IS NOT NULL", lambda r: C.nome(r[0], r[1], [r[2]], str(r[3]), "overture"))):
+                         ("places", f"SELECT bbox.ymin, bbox.xmin, names.primary, {tipo} FROM read_parquet('{base}places/type=place/*') WHERE {dove} AND names.primary IS NOT NULL", lambda r: C.nome(r[0], r[1], [r[2]], str(r[3]), "overture"))):
         n = 0
         try:
             cur = q.execute(sql)
