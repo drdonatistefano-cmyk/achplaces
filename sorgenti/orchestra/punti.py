@@ -88,7 +88,9 @@ def centro_geo(g):
 
 def cerca(L):
     L = Path(L); L.mkdir(exist_ok=True); C = Cerca(json.load(open(ELENCO))); sh = lambda c: subprocess.run(c, shell=True, check=True)
-    sh(f"curl -sSfL -o {L}/i.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf")
+    # due server: il 31/12/2026 Geofabrik non rispondeva
+    sh(" || ".join(f"curl -sSfL --retry 4 --retry-all-errors --retry-delay 20 -o {L}/i.pbf {u}" for u in
+       ("https://download.geofabrik.de/europe/italy-latest.osm.pbf", "https://download.openstreetmap.fr/extracts/europe/italy-latest.osm.pbf")))
     sh(f"osmium tags-filter {L}/i.pbf nwr/name nwr/addr:housenumber -o {L}/n.pbf --overwrite && rm {L}/i.pbf")
     p = subprocess.Popen(f"osmium export {L}/n.pbf -f geojsonseq -x print_record_separator=false", shell=True, stdout=subprocess.PIPE); n = 0
     for r in p.stdout:

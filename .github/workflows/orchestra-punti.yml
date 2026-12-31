@@ -4,7 +4,7 @@ name: Orchestra, punti
 on:
   push:
     branches: ['claude/places-orchestra*']
-    paths: [sorgenti/orchestra/luoghi-punti.json]
+    paths: [sorgenti/orchestra/luoghi-punti.json, sorgenti/orchestra/punti.py]
 permissions: { contents: write }
 jobs:
   cerca:
