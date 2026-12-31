@@ -916,10 +916,14 @@ misura();addEventListener("resize",misura);addEventListener("focus",misura);docu
 html.fitto .voce .vcuore::before,html.fitto .voce a.vfoto::before{-webkit-backdrop-filter:none;backdrop-filter:none}
 .voce .vcuore svg,.voce a.vfoto svg{width:19px!important;height:19px!important;stroke-width:1.5!important}
 .chiedi{padding-right:6px!important}.chiedi span{display:none!important}
-#sezioni{gap:22px!important;padding:8px 20px 4px!important;justify-content:safe center!important}
+@media (max-width:699px),(min-width:1320px){#sezioni{gap:22px!important;padding:8px 20px 4px!important;justify-content:safe center!important}
 #sezioni button{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;min-height:44px;flex-direction:row!important;align-items:center;gap:7px!important}
 #sezioni button .bub,#sezioni button.on .bub,#sezioni button.ric .bub,#sezioni button:hover:not(.on) .bub{width:20px!important;height:20px!important;margin:0!important;background:none!important;border:0!important;color:var(--cc)!important}#sezioni button .bub .isv{width:19px!important;height:19px!important;stroke-width:1.5!important}
-#sezioni .bl{font-size:14.5px!important;font-weight:400!important;white-space:nowrap!important;display:block!important}#sezioni button.on .bl{font-weight:600!important;box-shadow:0 1.5px 0 var(--ink)}
+#sezioni .bl{font-size:14.5px!important;font-weight:400!important;white-space:nowrap!important;display:block!important}#sezioni button.on .bl{font-weight:600!important;box-shadow:0 1.5px 0 var(--ink)}}
+/* tablet e portatili piccoli: icona sopra il nome, così le categorie stanno tutte in vista (Stefano 28/12) */
+@media (min-width:700px) and (max-width:1319px){#sezioni button{gap:2px!important}
+#sezioni button .bub,#sezioni button.on .bub,#sezioni button.ric .bub,#sezioni button:hover:not(.on) .bub{width:28px!important;height:28px!important;background:none!important;border:0!important;color:var(--cc)!important}#sezioni button .bub .isv{width:22px!important;height:22px!important;stroke-width:1.5!important}
+#sezioni .bl{font-weight:400!important}#sezioni button.on .bl{font-weight:600!important}}
 
 html:not(.medio):not(.fitto) #vista>.elenco-pag{column-gap:10px!important;row-gap:10px!important}#vista>.elenco-pag::before{margin-bottom:-10px!important}
 html:not(.medio):not(.fitto) #vista>.elenco-pag .voce{position:relative}html:not(.medio):not(.fitto) #vista>.elenco-pag .voce .cop{aspect-ratio:3/4.3!important;border-radius:24px!important}

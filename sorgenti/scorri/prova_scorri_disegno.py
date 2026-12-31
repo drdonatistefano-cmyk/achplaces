@@ -121,6 +121,11 @@ async def misura(b, nome, w, h, esiti):
         await pg.wait_for_function("window.SCORRI&&window.SCORRI.V0&&window.SCORRI.V0()", timeout=40000)
         await pg.wait_for_timeout(1500)
 
+    # 31/12/2026, disegno «Vetro» scelto da Stefano: nelle foto grandi il nome sta dentro la foto, sotto i tasti
+    r = await pg.evaluate("""()=>[...document.querySelectorAll('#vista>.elenco-pag .voce')].filter(v=>v.getBoundingClientRect().top<innerHeight).map(v=>{const q=s=>v.querySelector(s).getBoundingClientRect(),c=q('.cop'),o=q('.corpo'),h=q('.vcuore');
+      return o.left>=c.left&&o.right<=c.right&&o.bottom<=c.bottom&&o.top>=h.bottom})""")
+    ok(len(r) >= 4 and all(r), f"vetro: la targhetta sta dentro la foto e non copre i tasti ({r})")
+
     # scheda completa
     # 27/12/2026: nelle card strette (due per riga sul telefono) il tasto «Apri» è nascosto apposta: lì la scheda si apre per nome
     if await pg.locator(".voce .apri").first.is_visible():
