@@ -502,5 +502,14 @@ var INGLESE={
 "Visita accorciata a {m} minuti, per arrivare in tempo alla tappa dopo.": "Visit shortened to {m} minutes, to reach the next stop on time.",
 "Alle {o} comincia «{n}»: a quest'ora si sovrappone.": "“{n}” starts at {o}: the two overlap.",
 "A quell'ora sei ancora in giro: l'ultima tappa finisce alle {o}.": "You are still out at that time: the last stop ends at {o}.",
-"Trascina una riga per cambiare l'ordine, toccala per cambiare l'ora.": "Drag a row to change the order, tap it to change the time."
+"Trascina una riga per cambiare l'ordine, toccala per cambiare l'ora.": "Drag a row to change the order, tap it to change the time.",
+"In auto e a piedi": "By car and on foot",
+"in auto e a piedi": "by car and on foot",
+"Auto e piedi": "Car and walking",
+"in vaporetto": "by vaporetto",
+"più il traghetto": "plus the ferry",
+"Ora ti muovi a piedi: orari rifatti": "Now on foot: times updated",
+"Ora ti muovi in auto: orari rifatti": "Now by car: times updated",
+"Ora ti muovi in auto e a piedi: orari rifatti": "Now by car and on foot: times updated",
+"Qui le tappe sono troppo distanti: una parte resta in auto": "The stops here are too far apart: part of the day stays by car"
 };

@@ -5,6 +5,8 @@
 var RITMO={calmo:{n:4,fine:1050,avvio:600,sosta:20},giusto:{n:5,fine:1110,avvio:570,sosta:10},pieno:{n:7,fine:1170,avvio:540,sosta:0}};
 var RAGGIO={p:2.5,a:35};          // km dal comune scelto: a piedi, in auto
 var PRANZO=75,CENA=90;
+/* fin dove si cammina anche avendo l'auto: 1,1 km nel viaggio in auto e a piedi, mezzo chilometro scarso in quello tutto in auto (Stefano 1/1/2027 18:02) */
+var PASSO=1.1;function passo(v){PASSO=v==="a"?.45:1.1}
 
 function km(a,b){var r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.sqrt(x*x+y*y)*6371}
 /* minuti di strada: stima dalla linea d'aria (a piedi +30%, in auto +35%), finché non arriva il percorso vero */
@@ -16,7 +18,7 @@ function strada(a,b,modo){var d=km(a,b),x=isola(a),y=isola(b);
   if(x&&y&&x===y&&(x!==5||d<1.1)&&d<6)return {m:Math.max(1,Math.round(d*1.35/4.5*60)),k:d*1.35,piedi:true};
   if(x&&y&&x!==y)return {m:Math.round(d*1.3/11*60)+15,k:d*1.3,piedi:true,barca:true};
   if(!x!==!y&&(modo!=="p"||d>=4)){var u=strada(x?a:b,[45.4382,12.3207],"p"),z=strada(PIAZZALE,x?b:a,modo);return {m:u.m+z.m,k:u.k+z.k,piedi:z.piedi,nodo:PIAZZALE}}
-  if((modo==="p"&&d<4)||d<1.1)return {m:Math.round(d*1.3/4.5*60),k:d*1.3,piedi:true};
+  if((modo==="p"&&d<4)||d<PASSO)return {m:Math.round(d*1.3/4.5*60),k:d*1.3,piedi:true};
   var s=d*1.35;return {m:Math.round(s/(s<5?25:s<30?45:65)*60)+5,k:s,piedi:false}}
 
 /* tramonto in minuti dalla mezzanotte, ora italiana (errore di pochi minuti) */
@@ -306,6 +308,6 @@ function mappe(punti,modo){if(!punti.length)return "";var f=function(q){return q
 /* gli orari rifatti con la strada vera (tratti), stesse tappe nello stesso ordine */
 function rifai(G,o,tratti){if(G.modo==="a"&&o.modo==="p")o=inAuto(o);var T=orologio(G.righe.map(function(r){return r.x}),o,G.giorno,tratti,G.pin,G.pausa);avvisa(T.righe,G.giorno,G.sole,G.sera);G.righe=T.righe;G.fine=T.fine;avvisaCena(G)}
 
-var M={restano:restano,isola:isola,colloca:function(seq,x,o,G,pin){return colloca(seq,x,G.modo==="a"&&o.modo==="p"?inAuto(o):o,G.giorno,pin,G.sera)},oreBuone:oreBuone,ferma:ferma,diGiorno:diGiorno,posto:posto,allaLuce:allaLuce,scuro:scuro,LUCE:LUCE,dintorni:dintorni,GUIDE:GUIDE,TIPI:TIPI,DOVE:DOVE,piace:piace,t:frase,frase:frase,rifai:rifai,aperto:aperto,chiuso:chiuso,km:km,cinque:cinque,strada:strada,tramonto:tramonto,piu:piu,settimana:settimana,festa:festa,pasqua:pasqua,leggi:leggi,componi:componi,orologio:orologio,ordina:ordina,cambia:cambia,mappe:mappe,hhmm:hhmm,RAGGIO:RAGGIO,RITMO:RITMO,PRANZO:PRANZO,giorniEvento:giorniEvento,minutiOra:minutiOra};
+var M={passo:passo,restano:restano,isola:isola,colloca:function(seq,x,o,G,pin){return colloca(seq,x,G.modo==="a"&&o.modo==="p"?inAuto(o):o,G.giorno,pin,G.sera)},oreBuone:oreBuone,ferma:ferma,diGiorno:diGiorno,posto:posto,allaLuce:allaLuce,scuro:scuro,LUCE:LUCE,dintorni:dintorni,GUIDE:GUIDE,TIPI:TIPI,DOVE:DOVE,piace:piace,t:frase,frase:frase,rifai:rifai,aperto:aperto,chiuso:chiuso,km:km,cinque:cinque,strada:strada,tramonto:tramonto,piu:piu,settimana:settimana,festa:festa,pasqua:pasqua,leggi:leggi,componi:componi,orologio:orologio,ordina:ordina,cambia:cambia,mappe:mappe,hhmm:hhmm,RAGGIO:RAGGIO,RITMO:RITMO,PRANZO:PRANZO,giorniEvento:giorniEvento,minutiOra:minutiOra};
 if(typeof module!=="undefined")module.exports=M;else fuori.VIAGGIO=M;
 })(typeof window!=="undefined"?window:this);
