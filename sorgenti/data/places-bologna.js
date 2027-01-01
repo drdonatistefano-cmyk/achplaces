@@ -943,5 +943,29 @@ const PLACES = [
  address:"Via Clavature 8, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"ok",
  hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
  official:"https://cultura.gov.it/luogo/museo-della-sanita-e-dell-assistenza",
- sources:[["Ministero della Cultura, Museo della Sanità e dell'Assistenza", "https://cultura.gov.it/luogo/museo-della-sanita-e-dell-assistenza", "uff"]]}
+ sources:[["Ministero della Cultura, Museo della Sanità e dell'Assistenza", "https://cultura.gov.it/luogo/museo-della-sanita-e-dell-assistenza", "uff"]]},
+
+{id:"collezione-di-anatomia-comparata",name:"Collezione di Anatomia Comparata",cat:"musei",sub:"Scienza e università",lat:44.4961,lng:11.35437,
+ desc:"Scheletri e organi di animali messi in fila per capire come siamo fatti noi. È una delle raccolte più note al mondo nel suo genere: ne sono esposti circa millecinquecento pezzi. Il primo percorso si può toccare con le mani, e ha le scritte in braille: fu il primo in Italia, nel 1988. Si impara molto anche solo dai denti.",
+ why:"Gli scheletri che si possono toccare",
+ address:"Via Francesco Selmi 3, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"warn",statusNote:"Chiusa in agosto, il lunedì e nei fine settimana.",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://sma.unibo.it/it/il-sistema-museale/collezione-di-anatomia-comparata/collezione-di-anatomia-comparata",
+ sources:[["Sistema Museale di Ateneo di Bologna, Collezione di Anatomia Comparata", "https://sma.unibo.it/it/il-sistema-museale/collezione-di-anatomia-comparata/collezione-di-anatomia-comparata", "uff"]]},
+
+{id:"ex-chiesa-di-san-mattia",name:"Ex chiesa di San Mattia",cat:"sacro",sub:"Chiese e pievi",lat:44.49361,lng:11.33383,
+ desc:"Una chiesa del Cinquecento che ha perso gli altari e tenuto il teatro. Le monache domenicane ci avevano tele di Tintoretto e Guido Reni, i pittori del Settecento coprirono i muri di finte colonne e finte prospettive, alla maniera dei Bibiena. Napoleone la ridusse a magazzino. Restaurata, oggi ospita arte, danza e musica.",
+ why:"Le finte architetture dipinte sui muri",
+ address:"Via Sant'Isaia, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"warn",statusNote:"Apre solo in occasione di eventi.",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://cultura.gov.it/luogo/ex-chiesa-di-san-mattia",
+ sources:[["Ministero della Cultura, Ex chiesa di San Mattia", "https://cultura.gov.it/luogo/ex-chiesa-di-san-mattia", "uff"]]},
+
+{id:"museo-anteros",name:"Museo Anteros",cat:"musei",sub:"Arte antica",lat:44.48617,lng:11.3483,
+ desc:"Qui i quadri si toccano. All'Istituto dei ciechi Cavazza hanno rifatto in rilievo una quarantina di opere famose: Giotto, Botticelli, Leonardo, Caravaggio, Hokusai. Si passano le dita sul mantello, sul viso, sulla profondità della stanza. Nacque per chi non vede, ma chi vede chiude gli occhi e scopre che certi quadri non li aveva mai guardati.",
+ why:"I quadri famosi da guardare con le dita",
+ address:"Via Castiglione 71, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"warn",statusNote:"Si visita su prenotazione.",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://cultura.gov.it/luogo/museo-tattile-di-pittura-antica-e-moderna-anteros",
+ sources:[["Ministero della Cultura, Museo Anteros", "https://cultura.gov.it/luogo/museo-tattile-di-pittura-antica-e-moderna-anteros", "uff"]]}
 ];

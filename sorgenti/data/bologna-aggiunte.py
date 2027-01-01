@@ -431,6 +431,21 @@ NUOVI = [
       "Accanto a Santa Maria della Vita, nelle stanze del vecchio ospedale di Bologna, aperto dal 1260 al 1798. Lo fondarono i Battuti, una confraternita di laici che creò la prima casa di cura della città. I loro oggetti di devozione raccontano la storia della salute e della carità.",
       "L'ospedale di Bologna che aprì nel 1260", "Via Clavature 8, Bologna", 'Da verificare', False, 'https://cultura.gov.it/luogo/museo-della-sanita-e-dell-assistenza',
       [["Ministero della Cultura, Museo della Sanità e dell'Assistenza", "https://cultura.gov.it/luogo/museo-della-sanita-e-dell-assistenza", "uff"]], indoor=False, view=False, status='ok', statusNote="", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("collezione-di-anatomia-comparata", "Collezione di Anatomia Comparata", 'musei', 'Scienza e università', (44.4961, 11.35437),
+      "Scheletri e organi di animali messi in fila per capire come siamo fatti noi. È una delle raccolte più note al mondo nel suo genere: ne sono esposti circa millecinquecento pezzi. Il primo percorso si può toccare con le mani, e ha le scritte in braille: fu il primo in Italia, nel 1988. Si impara molto anche solo dai denti.",
+      "Gli scheletri che si possono toccare", "Via Francesco Selmi 3, Bologna", 'Da verificare', False, 'https://sma.unibo.it/it/il-sistema-museale/collezione-di-anatomia-comparata/collezione-di-anatomia-comparata',
+      [["Sistema Museale di Ateneo di Bologna, Collezione di Anatomia Comparata", "https://sma.unibo.it/it/il-sistema-museale/collezione-di-anatomia-comparata/collezione-di-anatomia-comparata", "uff"]], indoor=False, view=False, status='warn', statusNote="Chiusa in agosto, il lunedì e nei fine settimana.", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("ex-chiesa-di-san-mattia", "Ex chiesa di San Mattia", 'sacro', 'Chiese e pievi', (44.49361, 11.33383),
+      "Una chiesa del Cinquecento che ha perso gli altari e tenuto il teatro. Le monache domenicane ci avevano tele di Tintoretto e Guido Reni, i pittori del Settecento coprirono i muri di finte colonne e finte prospettive, alla maniera dei Bibiena. Napoleone la ridusse a magazzino. Restaurata, oggi ospita arte, danza e musica.",
+      "Le finte architetture dipinte sui muri", "Via Sant'Isaia, Bologna", 'Da verificare', False, 'https://cultura.gov.it/luogo/ex-chiesa-di-san-mattia',
+      [["Ministero della Cultura, Ex chiesa di San Mattia", "https://cultura.gov.it/luogo/ex-chiesa-di-san-mattia", "uff"]], indoor=False, view=False, status='warn', statusNote="Apre solo in occasione di eventi.", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("museo-anteros", "Museo Anteros", 'musei', 'Arte antica', (44.48617, 11.3483),
+      "Qui i quadri si toccano. All'Istituto dei ciechi Cavazza hanno rifatto in rilievo una quarantina di opere famose: Giotto, Botticelli, Leonardo, Caravaggio, Hokusai. Si passano le dita sul mantello, sul viso, sulla profondità della stanza. Nacque per chi non vede, ma chi vede chiude gli occhi e scopre che certi quadri non li aveva mai guardati.",
+      "I quadri famosi da guardare con le dita", "Via Castiglione 71, Bologna", 'Da verificare', False, 'https://cultura.gov.it/luogo/museo-tattile-di-pittura-antica-e-moderna-anteros',
+      [["Ministero della Cultura, Museo Anteros", "https://cultura.gov.it/luogo/museo-tattile-di-pittura-antica-e-moderna-anteros", "uff"]], indoor=False, view=False, status='warn', statusNote="Si visita su prenotazione.", hours="Spazio aperto: verifica eventuali limitazioni"),
 ]
 
 # MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)
