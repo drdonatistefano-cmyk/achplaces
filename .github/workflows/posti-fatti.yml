@@ -1,0 +1,20 @@
+# I fatti dei comuni per le schede (Stefano 1/1/2027 18:37): sorgenti/posti/raccogli.py, Wikidata CC0, gratis, pochi minuti. Parte quando cambia il programma sul ramo
+# claude/posti-fatti, oppure a mano; il risultato va sul ramo claude/posti-fatti-dati.
+name: Fatti dei comuni
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/posti-fatti']
+    paths: [sorgenti/posti/raccogli.py]
+permissions: { contents: write }
+jobs:
+  raccogli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: sorgenti/posti }
+      - run: python3 sorgenti/posti/raccogli.py /tmp/comuni-fatti.json
+      - run: |
+          mkdir /tmp/d && cd /tmp/d && git init -q && cp /tmp/comuni-fatti.json . && git add . && git -c user.name=achplaces-bot -c user.email=actions@users.noreply.github.com commit -qm "Fatti dei comuni"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/claude/posti-fatti-dati
