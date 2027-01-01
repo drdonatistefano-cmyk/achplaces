@@ -106,7 +106,7 @@ async def main():
             await g.reload(); await g.wait_for_function("window.V&&V.G", timeout=15000); prova(n + "il viaggio salvato si riapre uguale", await g.evaluate("V.G.length") == 3 and await g.evaluate("!!V.TM"))
             await g.click(".pillola"); await pronto(); prova(n + "dalla testata si torna alle scelte", await g.evaluate(SCELTE) == k, await g.evaluate(SCELTE)); prova(n + "si può riprendere il viaggio", await g.locator(".ultimo a").count() == 1); await guarda("con il viaggio da riprendere")
             await g.click(".ultimo a"); await g.wait_for_function("window.V&&V.G", timeout=15000); prova(n + "riprende quello modificato", await g.evaluate("V.G.length") == 3)
-            await g.click("nav.basso a.on"); await g.wait_for_url("**/imposta/**"); await pronto(); await g.click("[data-f=scorda]"); prova(n + "e si può scordare", await g.locator(".ultimo").count() == 0)
+            await g.goto(g.url.split("#")[0]); await g.wait_for_url("**/imposta/**"); await pronto(); await g.click("[data-f=scorda]"); prova(n + "e si può scordare", await g.locator(".ultimo").count() == 0)
             # senza temi: il meglio di un posto
             await g.evaluate("()=>{N.leggi('citta.lecce-le.1.'+N.piu(N.oggi,1)+'..giusto.');N.agg()}"); await g.click(".cr .crea"); await g.wait_for_function("window.V&&V.G", timeout=15000); await g.wait_for_timeout(300); prova(n + "un viaggio senza temi", await g.evaluate("V.G[0].righe.length>=3&&!V.S.tm&&/Lecce/.test(document.querySelector('h1').textContent)"))
             # sette giorni (Stefano 27/12): si scelgono, si creano, si aggiungono fino a sette e il link li riapre

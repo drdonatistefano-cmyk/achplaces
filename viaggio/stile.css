@@ -16,7 +16,7 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:p
 .segno>*{transform:translate(-50%,-50%)}
 .aspetta main{opacity:.45}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-:root{--fascia:env(safe-area-inset-top,0px);--su:calc(var(--fascia) + min(24px,var(--fascia)*4));--ink:#16211b;--mute:#5c665f;--line:#e1e6e2;--soft:#f2f5f2;--verde:#1f6b4f}
+:root{--fascia:env(safe-area-inset-top,0px);--su:calc(var(--fascia) + min(24px,var(--fascia)*4));--ink:#16211b;--mute:#435049;--line:#e1e6e2;--soft:#f2f5f2;--verde:#1f6b4f}
 body{font:400 16px/1.5 Testo,system-ui,sans-serif;color:var(--ink);background:#fff;padding-bottom:150px}
 h1,h2,h3{font-family:Titoli,Testo,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
 header{position:sticky;top:0;z-index:1200;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:14px}
@@ -216,3 +216,17 @@ dialog>#cmenu,#cmenu{position:fixed;z-index:3100;display:grid;gap:2px;width:220p
 .ferma i{white-space:nowrap;left:0;transform:translateX(-50%)}
 /* «− giorno +» resta fisso a destra: con tanti giorni non finisce mai fuori */
 .giorni div.nuovo{position:sticky;right:0;z-index:2;background:#fff;box-shadow:0 0 0 5px #fff}.giorni:has(.linguette>:nth-child(4)) div.nuovo{min-width:88px}.giorni:has(.linguette>:nth-child(4)) .nuovo small{display:none}
+/* 1/1/2027: muoversi nel viaggio (indietro.js) e azioni della scheda; grigi più scuri, che si leggono anche al sole */
+.torna2{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);flex:none}
+.torna2 button,.tornap .alt{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:99px;font-weight:600;font-size:15.5px;white-space:nowrap;flex:0 0 auto;width:auto}.tornap button span{white-space:nowrap}
+.torna2 svg,.tornap .alt svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.torna2 .ind{background:var(--verde);color:#fff;margin-right:auto}.torna2 .alt,.tornap .alt{background:#eef3f0;color:var(--verde)}
+.tornap{display:flex;justify-content:space-between;gap:8px}
+@media (max-width:520px){.torna2 .alt{padding:0;width:44px;justify-content:center}.torna2 .alt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#scheda .cop .tondo[data-az=chiudi]{display:none}#scheda .cop.senza{display:none}#scheda .cop.senza+.testo{margin-top:0;padding-top:18px}
+.fai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.fai a,.fai button{display:flex;align-items:center;gap:9px;min-height:52px;padding:8px 13px;border:1.5px solid #9fb3a8;border-radius:14px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;line-height:1.2;text-decoration:none}
+.fai .ic{width:22px;height:22px;flex:none;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.fai a:active,.fai button:active{background:#eef3f0}
+.inviaggio nav.basso a.on[href="./"]{display:none}body:not(.inviaggio) nav.basso [data-az=vmappa],body:not(.inviaggio) nav.basso [data-az=vtappe]{display:none}
+nav.basso button.on{color:var(--verde)}
+@media (min-width:960px){nav.basso [data-az=vmappa],nav.basso [data-az=vtappe]{display:none}}

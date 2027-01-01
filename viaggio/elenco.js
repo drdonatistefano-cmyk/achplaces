@@ -76,9 +76,9 @@ function tel(){return innerWidth<960}
 function misure(){var f=$(".tela");TOT=f?Math.max(200,f.clientHeight-8):500;var b=man.offsetHeight;H=[Math.min(b,TOT),Math.min(TOT,Math.max(b+120,Math.round(TOT*.47))),TOT]}
 function porta(h){ORA=h;$("#elenco").style.transform="translate3d(0,"+(TOT-h)+"px,0)"}
 function posa(p,secco){var el=$("#elenco"),era=POS;if(!man)return;if(!tel()){el.style.cssText="";li.style.paddingBottom="";V.sotto=0;document.body.style.removeProperty("--fh");return}
-  misure();POS=p;el.style.height=TOT+"px";el.classList.toggle("fermo",!!secco);porta(H[p]);V.sotto=Math.min(H[p],H[1]);
+  misure();POS=p;if(V.barra)V.barra();el.style.height=TOT+"px";el.classList.toggle("fermo",!!secco);porta(H[p]);V.sotto=Math.min(H[p],H[1]);
   clearTimeout(posa.t);posa.t=setTimeout(function(){li.style.paddingBottom=TOT-H[POS]+16+"px";document.body.style.setProperty("--fh",Math.min(H[POS],H[1])+"px");var k=$("#ingr");if(k){k.lastChild.textContent=t(POS?"Ingrandisci":"Mostra l'elenco");k.setAttribute("aria-pressed",!POS)}if(!secco&&era!==POS&&POS<2&&V.riquadra)V.riquadra()},secco?0:300)}
-V.foglio={si:tel,alza:function(){if(POS===0)posa(1)},grande:function(si){posa(si===true||POS>0?0:1)}};
+V.foglio={si:tel,pos:function(){return POS},alza:function(){if(POS===0)posa(1)},grande:function(si){posa(si===true||POS>0?0:1)}};
 A.maniglia=function(){if(!MOSSO)posa(POS===0?1:POS===1?2:1)};
 /* il dito: tutta la fascia in alto (maniglia e filtri) alza e abbassa; la spinta decide dove si ferma */
 var T=null,MOSSO=false;
