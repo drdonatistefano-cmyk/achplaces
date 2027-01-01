@@ -2303,6 +2303,7 @@ function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)
     if(!COORD){attesa(true,"Cerco cosa c'è entro "+fmtKm(S.near.km)+" km…");if(!window.__coordP)window.__coordP=scaricaCoord().then(function(t){try{COORD=JSON.parse(t)}catch(e){COORD={}}});
       window.__coordP.then(function(){attesa(false);vista0();tutto()});return true}
     vista0();tutto();return true}
+  /* 1/1/2027: «#provincia-gr» e «#regione-toscana», dalle schede dei posti */var pr=/^(provincia-[a-z]{2}|regione-([a-z-]+))$/.exec(h);if(pr){chiudiScorri();stato.vista="elenco";cambiaZona(pr[2]?slugRegione(pr[2]):pr[1]);return true}
   if(G.COMUNI.some(function(x){return x.slug===h})){apriComune(h);return true}
   /* 13/12/2026: l'indirizzo scritto dalle altre guide col nome giusto (#chatillon-ao) per i 5 comuni con l'indirizzo storpiato
      (Châtillon «ch-tillon», Hône, Jovençan, Rhêmes): si cerca anche per nome */

@@ -12,7 +12,7 @@ import datetime, glob, os, re, shutil, subprocess, sys, tempfile
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 SITO = os.path.dirname(QUI)
-CARTELLE = ["sorgenti", "comune", "luogo", "regione", "comuni", "en"]
+CARTELLE = ["sorgenti", "comune", "luogo", "regione", "provincia", "zona", "comuni", "en", "viaggio"]
 SHIM = ("import datetime, runpy, sys\n"
         "a = datetime.date.fromisoformat(sys.argv[1])\n"
         "class F(datetime.date):\n"

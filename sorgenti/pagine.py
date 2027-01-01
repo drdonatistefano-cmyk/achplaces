@@ -252,7 +252,7 @@ PIE = ('<footer><div class="w"><p>Testi originali di Ach\'s Places Guide; le inf
 GC = '<script data-goatcounter="https://achplaces.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
 
 
-def pagina(titolo, descr, url, corpo, jsonld=None, prof=0):
+def pagina(titolo, descr, url, corpo, jsonld=None, prof=0, testa="", cl="w"):
     su = "../" * prof
     # 17/11/2026: Google taglia i titoli oltre ~65 caratteri; se il titolo è lungo si toglie il marchio in coda
     # (resta in og:site_name). Le pagine inglesi accettano il titolo con o senza marchio.
@@ -268,8 +268,8 @@ def pagina(titolo, descr, url, corpo, jsonld=None, prof=0):
             "<meta property=\"og:site_name\" content=\"Ach's Places Guide\"><meta property=\"og:locale\" content=\"it_IT\">"
             f"<meta property=\"og:image\" content=\"{SITO}/anteprima.png\"><meta property=\"og:image:width\" content=\"1200\">"
             "<meta property=\"og:image:height\" content=\"630\"><meta name=\"twitter:card\" content=\"summary_large_image\">"
-            f"<link rel=\"stylesheet\" href=\"{su}pagine.css\">{ld}{GC}</head><body>"
-            + NAV + "<main class=\"w\">" + corpo + "</main>" + PIE + "</body></html>")
+            f"<link rel=\"stylesheet\" href=\"{su}pagine.css\">{testa}{ld}{GC}</head><body>"
+            + NAV + f"<main class=\"{cl}\">" + corpo + "</main>" + PIE + "</body></html>")
 
 
 def link_biglietti(p):
@@ -419,6 +419,29 @@ EVQ_PAGINA = ('<div id="evq" data-id="__ID__"></div><style>#evq a{display:inline
               '+"<span>"+(en?"Events here":"Eventi qui")+"<small>"+(en?"exhibitions and shows on Ach\\u2019s Events":'
               '"mostre e spettacoli su Ach\\u2019s Events")+"</small></span>";b.appendChild(a)}).catch(function(){})})()</script>')
 url_reg = lambda r: f"{SITO}/regione/{r}/"
+# le schede dei posti (1/1/2027): una forma sola per comuni, province, regioni e zone, in sorgenti/posti/
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "posti")); import scheda, hashlib
+POSTI = scheda.Dati(comuni, NOMEREG, lambda p: bool(ap["luoghi"] and ricco(p)), slug)
+_imp = lambda n: hashlib.md5(open(os.path.join(scheda.QUI, n), "rb").read()).hexdigest()[:8]
+POSTI_TESTA = f'<link rel="stylesheet" href="/posti.css?v={_imp("posti.css")}"><script defer src="/posti.js?v={_imp("posti.js")}"></script>'
+for _n in ("posti.css", "posti.js"): open(os.path.join(OUT, _n), "w", encoding="utf-8").write(open(os.path.join(scheda.QUI, _n), encoding="utf-8").read())
+
+
+def dettagli(p, c):
+    """Nella scheda del comune ogni luogo si apre e dice tutto: testo, avvisi, indirizzo, prezzo, tempo, sito, biglietti, fonti."""
+    t = []
+    if p.get("desc"): t.append(f"<p>{e(p['desc'])}</p>")
+    if p.get("statusNote"): t.append(f'<p class="avviso">{e(p["statusNote"])}</p>')
+    elif p.get("stato") == "closed": t.append('<p class="avviso">Luogo attualmente chiuso: verifica prima di partire.</p>')
+    d = ([f'<p><b>Perché andarci.</b> {e(p["why"])}</p>'] if p.get("why") else []) + [fatti(p, False)]; viste = []
+    for s_ in [x for x in (p.get("sources") or []) if len(x) > 1]:
+        h = s_[1].split("/")[2].replace("www.", "")
+        if h not in [v[0] for v in viste]: viste.append((h, s_[1]))
+    if viste: d.append('<p class="fonti">Fonti: ' + " · ".join(f'<a href="{e(u)}" rel="nofollow noopener">{e(h)}</a>' for h, u in viste) + "</p>")
+    d = "".join(x for x in d if x)
+    return "".join(t) + (f"<details><summary>Informazioni</summary>{d}</details>" if d else "")
+
+
 urls = []
 nluo = 0
 
@@ -429,28 +452,13 @@ for c in sorted(comuni, key=lambda c: (c["regione"], c["prov"], c["name"])):
     titolo = f"Cosa vedere a {c['name']} ({c['prov']}): {len(pl)} luoghi da visitare"
     descr = taglia(c.get("lede") or f"I luoghi da visitare a {c['name']}, in provincia di {prov}: "
                    + ", ".join(p["name"] for p in pl[:4]) + ".")
-    corpo = [f'<p class="briciole"><a href="/">Italia</a> › <a href="/regione/{e(c["regione"])}/">{e(reg)}</a> › {e(prov)}</p>',
-             f"<h1>Cosa vedere a {e(c['name'])}</h1>"]
-    if c.get("lede"): corpo.append(f'<p class="lede">{e(c["lede"])}</p>')
-    corpo.append(f'<p>{len(pl)} luogh{"i" if len(pl) > 1 else "o"} da visitare a {e(c["name"])}, '
-                 f'in provincia di {e(prov)} ({e(reg)}). Ogni scheda è verificata su fonti ufficiali.</p>')
-    if c.get("notice"): corpo.append(f'<p class="avviso"><b>Avviso:</b> {e(c["notice"])}</p>')
-    corpo.append(f'<a class="apri" href="/#{e(c["slug"])}">Apri {e(c["name"])} nella guida con mappa e filtri</a>')
-    for p in pl:
-        corpo.append('<article class="luogo">' + blocco_breve(p, c) + "</article>")
-    vicini = [x for x in REGIONI[c["regione"]] if x["prov"] == c["prov"] and x["slug"] != c["slug"] and x["places"]][:12]
-    if vicini:
-        corpo.append(f"<h2>Altri comuni in provincia di {e(prov)}</h2><ul class=\"elenco\">" + "".join(
-            f'<li><a href="/comune/{e(x["slug"])}/">{e(x["name"])}</a></li>' for x in vicini) + "</ul>")
-    if c.get("sources"):
-        corpo.append('<h2>Fonti per questo comune</h2><p class="fonti">' + " · ".join(
-            f'<a href="{e(s[1])}" rel="nofollow noopener">{e(s[0])}</a>' for s in c["sources"] if len(s) > 1) + "</p>")
+    corpo = [scheda.di_comune(POSTI, c, lambda p: dettagli(p, c))]
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": titolo,
           "numberOfItems": len(pl),
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["name"],
                                "url": url_luogo(p) if (ap["luoghi"] and ricco(p)) else url_comune(c) + "#" + slug(p["id"], 80)}
                               for i, p in enumerate(pl[:60])]}
-    scrivi(f"comune/{c['slug']}/index.html", pagina(titolo + " | Ach's Places Guide", descr, url_comune(c), "".join(corpo), ld, 2), url_comune(c))
+    scrivi(f"comune/{c['slug']}/index.html", pagina(titolo + " | Ach's Places Guide", descr, url_comune(c), "".join(corpo), ld, 2, POSTI_TESTA, "largo"), url_comune(c))
     urls.append((url_comune(c), "0.8"))
 
     if ap["luoghi"]:
@@ -481,21 +489,25 @@ for r, cs in REGIONI.items():
     if not cs: continue
     nl = sum(len(x["places"]) for x in cs)
     titolo = f"Cosa vedere in {NOMEREG[r]}: {nl} luoghi in {len(cs)} comuni"
-    prov = {}
-    for x in cs: prov.setdefault(x.get("provName") or x["prov"], []).append(x)
-    corpo = [f'<p class="briciole"><a href="/">Italia</a></p><h1>Cosa vedere in {e(NOMEREG[r])}</h1>',
-             f'<p class="lede">{nl} luoghi da visitare in {len(cs)} comuni della {e(NOMEREG[r])}, '
-             "scelti e verificati su fonti ufficiali.</p>",
-             f'<a class="apri" href="/#{e(cs[0]["slug"])}">Apri la {e(NOMEREG[r])} nella guida con mappa e filtri</a>']
-    for pn, xs in sorted(prov.items()):
-        corpo.append(f"<h2>Provincia di {e(pn)}</h2><ul class=\"elenco\">" + "".join(
-            f'<li><a href="/comune/{e(x["slug"])}/">{e(x["name"])}</a> <span class="meta">({len(x["places"])})</span></li>'
-            for x in xs) + "</ul>")
+    corpo = [scheda.di_regione(POSTI, r)]
     scrivi(f"regione/{r}/index.html", pagina(titolo + " | Ach's Places Guide",
            taglia(f"I luoghi da visitare in {NOMEREG[r]}, comune per comune, con fonti ufficiali, orari e ingressi."),
-           url_reg(r), "".join(corpo), None, 2), url_reg(r))
+           url_reg(r), "".join(corpo), None, 2, POSTI_TESTA, "largo"), url_reg(r))
     urls.append((url_reg(r), "0.9"))
+# 1/1/2027 (Stefano 18:37: «deve valere in realtà per i comuni, le province, le regioni, le zone»): province e zone hanno la loro scheda
+for pv in sorted(POSTI.PV):
+    cs, n, u = POSTI.PV[pv], POSTI.NPV[pv], f"{SITO}/provincia/{pv.lower()}/"
+    scrivi(f"provincia/{pv.lower()}/index.html", pagina(f"Cosa vedere in provincia di {n}: {scheda.quanto(cs)} luoghi in {len(cs)} comuni | Ach's Places Guide",
+           taglia(f"I luoghi da visitare in provincia di {n}, comune per comune, con fonti ufficiali, orari e ingressi."), u, scheda.di_provincia(POSTI, pv), None, 2, POSTI_TESTA, "largo"), u)
+    urls.append((u, "0.8"))
+for z in sorted(POSTI.ZONE):
+    cs, u = POSTI.ZONE[z], f"{SITO}/zona/{scheda.sl(z)}/"
+    scrivi(f"zona/{scheda.sl(z)}/index.html", pagina(f"{z}, cosa vedere: {scheda.quanto(cs)} luoghi in {len(cs)} comuni | Ach's Places Guide",
+           taglia(f"{z}: i luoghi da visitare, comune per comune, con fonti ufficiali, orari e ingressi."), u, scheda.di_zona(POSTI, z), None, 2, POSTI_TESTA, "largo"), u)
+    urls.append((u, "0.8"))
 
+for c in comuni:
+    for p in c["places"]: p.pop("_c", None)   # il rimando al comune serviva solo alle schede dei posti
 tot = sum(len(c["places"]) for c in comuni)
 corpo = ['<h1>Tutti i comuni della guida</h1>',
          f'<p class="lede">{tot} luoghi da visitare in {len([c for c in comuni if c["places"]])} comuni italiani, '
@@ -543,7 +555,7 @@ scrivi("robots.txt", ROBOTS_AI + f"User-agent: *\nAllow: /\n\nSitemap: {SITO}/si
 # e fuori dalla mappa del sito. Paracadute: se sparirebbero piu' di 100 pagine, non si toglie nulla e si avvisa.
 import shutil
 _vive = {u[len(SITO) + 1:].rstrip("/") for u, _ in urls}
-_vecchie = [d for k in ("luogo", "comune") for d in glob.glob(os.path.join(OUT, k, "*"))
+_vecchie = [d for k in ("luogo", "comune", "provincia", "zona") for d in glob.glob(os.path.join(OUT, k, "*"))
             if os.path.isdir(d) and os.path.relpath(d, OUT).replace(os.sep, "/") not in _vive]
 if len(_vecchie) > 100:
     print(f"ATTENZIONE: {len(_vecchie)} pagine non piu' generate, non tolte (troppe: controllare i dati)")

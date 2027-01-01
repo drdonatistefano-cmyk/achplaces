@@ -43,12 +43,28 @@ FRASI = {
     "Guida completa, mappa e filtri": "Full guide, map and filters", "Tutti i comuni": "All towns",
     "Metodo e fonti": "Method and sources", "Tutti i comuni della guida": "All the towns in the guide",
     "Tutti i comuni | Ach's Places Guide": "All towns | Ach's Places Guide",
+    # le schede dei posti (1/1/2027)
+    "Cosa vedere": "What to see in", "Cosa vedere a": "What to see in", "Cosa vedere in": "What to see in", "Cosa vedere in provincia di": "What to see in the province of", "luoghi": "places", "luogo": "place", "comuni": "towns", "gratis": "free",
+    "Crea il viaggio": "Plan the trip", "Mappa": "Map", "Nella guida": "In the guide", "Da non perdere": "Not to be missed", "Comuni": "Towns", "Luoghi": "Places", "A tavola": "Food", "Viaggio": "Trip", "Dintorni": "Nearby", "In questa pagina": "On this page", "In breve": "At a glance",
+    "Abitanti": "Population", "Altitudine": "Altitude", "Superficie": "Area", "Patrono": "Patron saint", "CAP": "Postcode", "Prefisso": "Dialling code", "Sito del Comune": "Town website", "Apri": "Open", "Comuni in tutto": "Towns in all", "Capoluogo": "Main town", "Da dove partire": "Where to start", "Province": "Provinces",
+    "Il luogo": "The place", "I luoghi più importanti": "The main places", "Filtra i luoghi": "Filter the places", "Tutti": "All", "Monumenti": "Monuments", "Chiese": "Churches", "Natura": "Nature", "Tradizioni": "Traditions", "Gratis": "Free", "Al coperto": "Indoors", "Panorama": "View", "Informazioni": "Details",
+    "Sulla mappa": "On the map", "Mappa dei luoghi": "Map of the places", "Eventi nei prossimi giorni": "Events in the coming days", "Nei dintorni": "Nearby", "Zone e province vicine": "Areas and provinces nearby", "I comuni": "The towns", "Le province": "The provinces", "Le zone": "The areas", "Cerca un comune": "Search a town",
+    "giorno": "day", "giorni": "days", "Foto": "Photos", "Tappe, pranzo, cena, tempi di strada e una guida da sfogliare: scegli quanti giorni hai.": "Stops, lunch, dinner, travel times and a guide to browse: choose how many days you have.",
     "Gratuito": "Free", "Sito ufficiale del luogo": "Official website of the place", "Da verificare": "To be checked", "Da verificare con il gestore": "To be checked with the operator",
     "Testi originali di Ach's Places Guide; le informazioni pratiche sono riassunte dalle fonti ufficiali citate in ogni scheda. Alcuni link a biglietti e visite guidate sono affiliati: se acquisti, la guida riceve una commissione senza costi in più per te.":
         "Original texts by Ach's Places Guide, machine-translated from Italian (Opus-MT); practical information is summarised from the official sources cited in each entry. Some ticket and guided-tour links are affiliate links: if you buy, the guide receives a commission at no extra cost to you.",
 }
 def R(x): return T(x)
 SCHEMI = [
+    (r"^(\d{1,3}(?:\.\d{3})+)( km²| m)?$", lambda m: m[1].replace(".", ",") + (m[2] or "")), (r"^(\d+),(\d+)( km²| km)$", lambda m: f"{m[1]}.{m[2]}{m[3]}"),
+    (r"^Tutti i ([\d.]+) luoghi$", lambda m: f"All {m[1]} places"), (r"^Tutti i ([\d.]+) luoghi nella guida$", lambda m: f"All {m[1]} places in the guide"), (r"^Tutti i (\d+) comuni$", lambda m: f"All {m[1]} towns"), (r"^Tutte le (\d+) zone$", lambda m: f"All {m[1]} areas"),
+    (r"^([\d.]+) luogh([io])$", lambda m: f"{m[1]} {'places' if m[2] == 'i' else 'place'}"), (r"^Il tuo viaggio (?:a |in provincia di |in )?\s*(.+)$", lambda m: f"Your trip to {R(m[1])}"),
+    (r"^([\d.]+) luoghi da visitare in (\d+) comuni, da (.+) ai paesi più piccoli\.$", lambda m: f"{m[1]} places to visit in {m[2]} towns, from {R(m[3])} to the smallest villages."),
+    (r"^([\d.]+) luoghi da visitare in (\d+) comuni, scelti e verificati su fonti ufficiali\.$", lambda m: f"{m[1]} places to visit in {m[2]} towns, chosen and checked against official sources."),
+    (r"^Cosa vedere in provincia di (.+): (\d+) luoghi in (\d+) comuni( \| Ach's Places Guide)?$", lambda m: f"What to see in the province of {R(m[1])}: {m[2]} places in {m[3]} towns{m[4] or ''}"),
+    (r"^(.+), cosa vedere: (\d+) luoghi in (\d+) comuni( \| Ach's Places Guide)?$", lambda m: f"{R(m[1])}, what to see: {m[2]} places in {m[3]} towns{m[4] or ''}"),
+    (r"^I luoghi da visitare in provincia di (.+), comune per comune, con fonti ufficiali, orari e ingressi\.$", lambda m: f"Places to visit in the province of {R(m[1])}, town by town, with official sources, opening hours and entry."),
+    (r"^(.+): i luoghi da visitare, comune per comune, con fonti ufficiali, orari e ingressi\.$", lambda m: f"{R(m[1])}: places to visit, town by town, with official sources, opening hours and entry."),
     (r"^Cosa vedere a (.+) \((\w\w)\): (\d+) luogh[io] da visitare( \| Ach's Places Guide)?$",
      lambda m: f"What to see in {R(m[1])} ({m[2]}): {m[3]} {'place' if m[3] == '1' else 'places'} to visit{m[4] or ''}"),
     (r"^Cosa vedere (?:a|in) (.+): (\d+) luoghi in (\d+) comuni( \| Ach's Places Guide)?$",
@@ -148,9 +164,11 @@ def tr_html(h, url_it, url_en, prof):
             return m[0]
     h = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld, h, flags=re.S)
     # collegamenti interni
-    h = re.sub(r'href="/(comune|luogo|regione|comuni)/', r'href="/en/\1/', h)
+    h = re.sub(r'href="/(comune|luogo|regione|comuni|provincia|zona)/', r'href="/en/\1/', h)
     # 18/12/2026: «Chi siamo», «Privacy», «Sostenitori» hanno la loro pagina inglese (info_en.py)
     h = re.sub(r'href="(?:https://achplaces\.com)?/(chi-siamo|privacy|sostenitori)/"', r'href="/en/\1/"', h)
+    h = re.sub(r'href="/viaggio/(imposta/)?#', r'href="/viaggio/\1?lang=en#', h)   # 1/1/2027: le schede dei posti
+    h = re.sub(r'(placeholder=")([^"]*)(")', meta, h)
     h = h.replace('href="/metodo/"', 'href="/metodo/?lang=en"').replace('href="/#', 'href="/?lang=en#').replace('href="/"', 'href="/?lang=en"')
     # testi
     i = h.index("<body>")
@@ -179,7 +197,7 @@ def main():
     for f in glob.glob(os.path.join(RAD, "sitemap-en-*.xml")):
         prima.update(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", open(f).read()))
     pag = sorted(glob.glob(os.path.join(RAD, "comune", "*", "index.html")) + glob.glob(os.path.join(RAD, "luogo", "*", "index.html"))
-                 + glob.glob(os.path.join(RAD, "regione", "*", "index.html")) + [os.path.join(RAD, "comuni", "index.html")])
+                 + [f for k in ("regione", "provincia", "zona") for f in glob.glob(os.path.join(RAD, k, "*", "index.html"))] + [os.path.join(RAD, "comuni", "index.html")])
     vivi = set()
     for f in pag:
         if not os.path.exists(f): continue
