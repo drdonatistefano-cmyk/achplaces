@@ -25,7 +25,7 @@ async def main():
             x = await g.evaluate("""()=>{const S=document.querySelector('#scheda>div'),R=S.getBoundingClientRect();return {fuori:[...S.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>R.right+1||r.left<R.left-1)&&!e.closest('svg,.shero')}).length,
               piccoli:[...S.querySelectorAll('.sgb,.sx')].filter(e=>e.offsetWidth&&(e.offsetHeight<40||e.offsetWidth<40)).length,tit:S.querySelector('h2').textContent}}"""); prova(f"{w}: la scheda si apre, niente fuori dai bordi, tasti grandi", not x["fuori"] and not x["piccoli"] and x["tit"] == "Rocca di Lugo", x)
             await g.click("#scheda .sx"); await g.fill("#q", "lugo"); await g.wait_for_timeout(150); await g.click(".riscom >> nth=0"); await g.wait_for_selector(".ptesto h2"); prova(f"{w}: il comune si apre dalla ricerca", await g.inner_text(".ptesto h2") == "Lugo")
-            await g.evaluate("SCORRI.apriArea('r:toscana')"); await g.wait_for_selector(".area .stx"); prova(f"{w}: la scheda della regione non sborda", await g.evaluate("(()=>{const S=document.querySelector('#scheda .fcorpo');return S.scrollWidth<=S.clientWidth+1})()"))
+            await g.evaluate("SCORRI.apriArea('r:toscana')"); await g.wait_for_selector("#lelenco"); prova(f"{w}: la scheda della regione non sborda", await g.evaluate("(()=>{const S=document.querySelector('#vista .pagina');return S.scrollWidth<=S.clientWidth+1})()"))
             prova(f"{w}: nessun errore", not err, err); await g.close()
         await b.close()
     print("TUTTO OK" if not male else f"{male} prove NON riuscite"); sys.exit(1 if male else 0)

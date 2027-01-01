@@ -54,6 +54,10 @@ FRASI = {
     "Testi originali di Ach's Places Guide; le informazioni pratiche sono riassunte dalle fonti ufficiali citate in ogni scheda. Alcuni link a biglietti e visite guidate sono affiliati: se acquisti, la guida riceve una commissione senza costi in più per te.":
         "Original texts by Ach's Places Guide, machine-translated from Italian (Opus-MT); practical information is summarised from the official sources cited in each entry. Some ticket and guided-tour links are affiliate links: if you buy, the guide receives a commission at no extra cost to you.",
 }
+_a, _b = (json.load(open(os.path.join(os.path.dirname(QUI), "scorri", n), encoding="utf-8")) for n in ("aree.json", "aree_en.json"))  # i testi di regioni, province e zone
+for _k, _v in _a.items():
+    if isinstance(_v, str) and isinstance(_b.get(_k), str): FRASI[_v] = _b[_k]
+FRASI["Cenni storici"] = "A little history"
 def R(x): return T(x)
 SCHEMI = [
     (r"^(\d{1,3}(?:\.\d{3})+)( km²| m)?$", lambda m: m[1].replace(".", ",") + (m[2] or "")), (r"^(\d+),(\d+)( km²| km)$", lambda m: f"{m[1]}.{m[2]}{m[3]}"),

@@ -18,7 +18,7 @@ PIU_ABITANTI_NO = {"SS", "NU", "OR", "CA", "SU", "GA", "OG", "MS_"}      # Sarde
 class Dati:
     def __init__(s, comuni, nomereg, luoghi_ricchi, slug):
         s.C = [c for c in comuni if c["places"]]; s.NR = nomereg; s.ricco = luoghi_ricchi; s.slug = slug; s.per = {c["slug"]: c for c in s.C}
-        s.F = J("sorgenti", "data", "comuni-fatti.json"); s.V = J("vicini.json"); s.LIV = J("sorgenti", "data", "da-non-perdere.json")["l"]; s.X, s.FO = {}, {}
+        s.F = J("sorgenti", "data", "comuni-fatti.json"); s.V = J("vicini.json"); s.LIV = J("sorgenti", "data", "da-non-perdere.json")["l"]; s.AR = J("sorgenti", "scorri", "aree.json"); s.SAG = J("sorgenti", "scorri", "sagome.json"); s.X, s.FO = {}, {}
         for f in sorted(glob.glob(os.path.join(RAD, "viaggio", "d", "*.json"))):
             for x in json.load(open(f, encoding="utf-8"))["l"]: s.X[x[0]] = x
         for f in sorted(glob.glob(os.path.join(RAD, "viaggio", "foto", "*.json"))): s.FO.update(json.load(open(f, encoding="utf-8")))
@@ -69,7 +69,10 @@ def carta(D, p, dove, i=0):
 def riga(D, p, dove, pieno, i, corpo=""):
     """una riga dell'elenco; nel comune si apre e dà tutto: testo, indirizzo, prezzo, tempo, sito, biglietti, fonti"""
     u = D.url(p); att = f'data-c="{e(p["cat"])}" data-g="{int(bool(p.get("gratis")))}" data-i="{int(bool(p.get("coperto")))}" data-u="{int(bool(p.get("unesco")))}"'
-    nome = f'<a href="{e(u)}">{e(p["name"])}</a>' if D.ricco(p) or dove else e(p["name"])
+    nome = f'<a href="{e(u)}">{e(p["name"])}</a>' if D.ricco(p) or dove else f'<a href="#{e(D.slug(p["id"], 80))}">{e(p["name"])}</a>'
+    f = D.foto(p) if pieno else None
+    if f and f[0] != f[1]: att += f' data-foto="{e(f[0])}"'
+    if f and f[2]: att += f' data-cr="{e(f[2])}"' + (f' data-cu="{e(f[3])}"' if str(f[3]).startswith("http") else "")
     return (f'<li class="lu" id="{e(D.slug(p["id"], 80))}" {att}>' if pieno else f'<li class="lu" {att}>') + f'<div class="l1">{img(D, p, False)}<div class="l2"><h3>{nome}</h3><p class="sub"><span>{e(p.get("sub") or "")}</span>' + (f'<span>{e(p["_c"]["name"])}</span>' if dove else "") + f'</p><p class="seg">{segni(p)}</p></div></div>' + corpo + "</li>"
 def cifra(k, v, n): return f'<div>{ic(k)}<dt>{e(n)}</dt><dd>{v}</dd></div>'
 
@@ -123,8 +126,17 @@ def corpo(D, t, chi, nome, art, l_comuni, briciole, lede, breve, vicine, extra="
     h.append('<section class="fondo">' + ('<details><summary>Fonti</summary><ul>' + "".join(f'<li><a href="{e(s[1])}" rel="nofollow noopener">{e(s[0])}</a></li>' for s in fonti if len(s) > 1) + (f'<li><a href="https://www.wikidata.org/" rel="nofollow noopener">Wikidata</a></li>' if breve else "") + "</ul></details>" if fonti or breve else "") + ("<details><summary>Foto</summary><ul>" + "".join(cr) + "</ul></details>" if cr else "") + "</section></div>")
     return "".join(x for x in h if x)
 
+ZONA = "M2.500 18.500c2.800-5.800 6.700-5.800 9.500 0M9.500 14.500c3-6.300 9-6 12 4M2.500 18.500h19M7.500 6.300a1.900 1.900 0 1 0 0-.1"
+def segno(D, u):
+    """province e regioni con la loro sagoma, le zone con le colline (Stefano 1/1/2027 21:22: «più elegante, con delle iconcine stilizzate»)"""
+    t, k = u.strip("/").split("/")[:2]; d = D.SAG["p"].get(k.upper()) if t == "provincia" else D.SAG["r"].get(D.NR.get(k, "")) if t == "regione" else None
+    return f'<i class="sg"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="{d}"/></svg></i>' if d else f'<i class="sg z"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ZONA}"/></svg></i>' if t == "zona" else ""
+def storia(D, cod):
+    """i cenni storici di aree.json con le loro fonti"""
+    x = D.AR.get("st:" + cod); f = D.AR.get("fn:" + cod) or []
+    return f'<section id="storia"><h2>Cenni storici</h2><p class="st">{e(x)}</p>' + ('<p class="fonti">Fonti: ' + " · ".join(f'<a href="{e(u)}" rel="nofollow noopener">{e(n)}</a>' for n, u in f) + "</p>" if f else "") + "</section>" if x else ""
 def posto(D, c_o_url, nome, sotto, p=None):
-    return f'<a class="po" href="{e(c_o_url)}">' + (img(D, p, False) if p else f'<span class="ph" style="--c:#2f7a5c">{ic("luogo")}</span>') + f'<span><b>{e(nome)}</b>{sotto}</span></a>'
+    return f'<a class="po" href="{e(c_o_url)}">' + (segno(D, c_o_url) or img(D, p, False) if p else f'<span class="ph" style="--c:#2f7a5c">{ic("luogo")}</span>') + f'<span><b>{e(nome)}</b>{sotto}</span></a>'
 def bella(D, comuni):
     l = [p for c in comuni for p in c["places"] if D.foto(p)]; l = [p for p in l if D.vera(p)] or l; l = D.ordina(l) if len(comuni) > 1 else sorted(l, key=lambda p: min(D.liv(p)[0], 3)); return l[0] if l else None
 def nluo(n): return f'<small>{mila(n)} {"luoghi" if n != 1 else "luogo"}</small>'
@@ -166,12 +178,12 @@ def di_provincia(D, pv):
     vic = [posto(D, f"/zona/{sl(z)}/", z, nluo(quanto(D.ZONE[z])), bella(D, D.ZONE[z])) for z in zone] + [posto(D, f"/provincia/{q.lower()}/", f"Provincia di {D.NPV[q]}", nluo(quanto(D.PV[q])), bella(D, D.PV[q])) for q in altre] + [posto(D, f"/regione/{r}/", D.NR[r], nluo(quanto(D.RG[r])), bella(D, D.RG[r]))]
     br = f'<a href="/">Italia</a> › <a href="/regione/{e(r)}/">{e(D.NR[r])}</a>'
     az = {"viaggio": f'/viaggio/imposta/#citta.{cap["slug"]}.2', "guida": f"/#provincia-{pv.lower()}", "giorni": [(k, f'/viaggio/imposta/#citta.{cap["slug"]}.{k}') for k in (2, 3, 4)]}
-    return corpo(D, "provincia", pv, n, ("in provincia di", n), l, br, f'{mila(quanto(l))} luoghi da visitare in {len(l)} comuni, da {cap["name"]} ai paesi più piccoli.' if len(l) > 1 else "", b, ("Zone e province vicine", vic), blocco_comuni(D, l), azioni=az)
+    return corpo(D, "provincia", pv, n, ("in provincia di", n), l, br, D.AR.get("v:" + pv) or (f'{mila(quanto(l))} luoghi da visitare in {len(l)} comuni, da {cap["name"]} ai paesi più piccoli.' if len(l) > 1 else ""), b, ("Zone e province vicine", vic), storia(D, "v:" + pv) + blocco_comuni(D, l), azioni=az)
 def di_regione(D, r):
     l = D.RG[r]; n = D.NR[r]; pvs = sorted({c["prov"] for c in l}, key=lambda q: (-quanto(D.PV[q]), q)); pref = {c["istat"][:3] for c in l if c.get("istat")}; zone = sorted({z for c in l for z in D.ZDI.get(c["slug"], [])}, key=lambda z: (-quanto(D.ZONE[z]), z))
     ex = '<section id="province"><h2>Le province</h2><div class="posti">' + "".join(posto(D, f"/provincia/{q.lower()}/", D.NPV[q], nluo(quanto(D.PV[q])), bella(D, D.PV[q])) for q in pvs) + "</div></section>" + ('<section id="zone"><h2>Le zone</h2><div class="posti" data-taglia="12">' + "".join(posto(D, f"/zona/{sl(z)}/", z, nluo(quanto(D.ZONE[z])), bella(D, D.ZONE[z])) for z in zone) + "</div>" + (f'<button class="largo" data-tutti>Tutte le {len(zone)} zone</button>' if len(zone) > 12 else "") + "</section>" if zone else "") + blocco_comuni(D, l)
     b = numeri(D, l, pref, r != "sardegna"); az = {"viaggio": f"/viaggio/imposta/#regione.{sl(n)}.3", "guida": f"/#regione-{r}", "giorni": [(k, f"/viaggio/imposta/#regione.{sl(n)}.{k}") for k in (3, 5, 7)]}
-    return corpo(D, "regione", r, n, ("in", n), l, '<a href="/">Italia</a>', f'{mila(quanto(l))} luoghi da visitare in {len(l)} comuni, scelti e verificati su fonti ufficiali.', b, None, ex, azioni=az)
+    return corpo(D, "regione", r, n, ("in", n), l, '<a href="/">Italia</a>', D.AR.get("r:" + r) or f'{mila(quanto(l))} luoghi da visitare in {len(l)} comuni, scelti e verificati su fonti ufficiali.', b, None, storia(D, "r:" + r) + ex, azioni=az)
 def di_zona(D, z):
     l = D.ZONE[z]; rg = [x for x, _ in collections.Counter(c["regione"] for c in l).most_common()]; pvs = sorted({c["prov"] for c in l}, key=lambda q: (D.NPV[q], q)); s = sl(z)
     ce = (sum(c["lat"] for c in l if c.get("lat")) / len(l), sum(c["lng"] for c in l if c.get("lng")) / len(l)); centro = lambda y: (sum(c["lat"] or 0 for c in y) / len(y), sum(c["lng"] or 0 for c in y) / len(y))
@@ -180,4 +192,4 @@ def di_zona(D, z):
     br = '<a href="/">Italia</a> › ' + " · ".join(f'<a href="/regione/{e(r)}/">{e(D.NR[r])}</a>' for r in rg[:2])
     az = {"viaggio": f"/viaggio/imposta/#zona.{s}.3", "guida": f"/viaggio/imposta/#zona.{s}.3", "giorni": [(k, f"/viaggio/imposta/#zona.{s}.{k}") for k in (2, 3, 5)]}
     mas = max(l, key=lambda c: len(c["places"])); b = [cifra("luogo", f'<a href="/comune/{mas["slug"]}/">{e(mas["name"])}</a>', "Da dove partire"), cifra("area", " · ".join(f'<a href="/provincia/{q.lower()}/">{e(D.NPV[q])}</a>' for q in pvs[:4]), "Province")]
-    return corpo(D, "zona", s, z, ("", z), l, br, f'{mila(quanto(l))} luoghi da visitare in {len(l)} comuni, da {mas["name"]} ai paesi più piccoli.', b, ("Zone e province vicine", vic), blocco_comuni(D, l), azioni=az)
+    return corpo(D, "zona", s, z, ("", z), l, br, D.AR.get("z:" + s) or f'{mila(quanto(l))} luoghi da visitare in {len(l)} comuni, da {mas["name"]} ai paesi più piccoli.', b, ("Zone e province vicine", vic), storia(D, "z:" + s) + blocco_comuni(D, l), azioni=az)

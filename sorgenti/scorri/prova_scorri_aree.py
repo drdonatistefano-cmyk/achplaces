@@ -50,7 +50,7 @@ async def main():
             info = await pg.evaluate(f"(()=>{{const A=SCORRI.areaTutta({cod!r});const la=A.ps.map(p=>p.lat).filter(Boolean),lo=A.ps.map(p=>p.lng).filter(Boolean);"
                                      f"return {{n:A.ps.length,nome:A.nome,b:[Math.min(...la),Math.min(...lo),Math.max(...la),Math.max(...lo)]}}}})()")
             await scheda(cod)
-            await pg.click("#scheda [data-av=elenco]")
+            await pg.click("#lelenco")
             await pg.wait_for_timeout(1200)
             r = await pg.evaluate("({n:CUR.length,g:SCORRI.stato.grp,dove:document.getElementById('zonan').textContent})")
             ok(r["n"] == info["n"], f"{cod}: «Vedi i luoghi» mostra solo i {info['n']} luoghi dell'area ({r['n']})")
@@ -59,7 +59,7 @@ async def main():
             lv = await pg.evaluate("SCORRI.LVv()")
             ok("c" in lv, f"{cod}: c'è il tasto Comuni dentro l'area {lv}")
             await scheda(cod)
-            await pg.click("#scheda [data-av=mappa]")
+            await pg.click("#lmappa")
             await pg.wait_for_timeout(2500)
             m = await pg.evaluate("(()=>{const c=SCORRI.carta();if(!c)return null;const B=c.getBounds();return [B.getSouth(),B.getWest(),B.getNorth(),B.getEast()]})()")
             bb = info["b"]
@@ -90,7 +90,7 @@ async def main():
         for cod, come in (("v:SU", "azzera"), ("z:tuscia", "chip")):
             await carica()
             await scheda(cod)
-            await pg.click("#scheda [data-av=elenco]")
+            await pg.click("#lelenco")
             await pg.wait_for_timeout(1000)
             dentro = await pg.evaluate("CUR.length")
             ha = await pg.evaluate("!!document.querySelector('.attivi [data-af=zona]')")
@@ -104,7 +104,7 @@ async def main():
             ok(r["z"] == "tutti" and r["n"] > dentro, f"{cod}: con «{come}» si esce e si torna a tutta la guida ({r})")
             # anche dal pannello Filtri
             await scheda(cod)
-            await pg.click("#scheda [data-av=elenco]")
+            await pg.click("#lelenco")
             await pg.wait_for_timeout(800)
             await pg.evaluate("(()=>{const b=[...document.querySelectorAll('button')].find(x=>/Filtri/.test(x.textContent)&&x.offsetParent);if(b)b.click()})()")
             await pg.wait_for_timeout(600)
