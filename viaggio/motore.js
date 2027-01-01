@@ -36,7 +36,7 @@ function festa(g){var s=g.slice(5),F={"01-01":"Capodanno","01-06":"Epifania","04
 /* ---- lettura dei file: righe compatte in oggetti ---- */
 function leggi(file){var D={l:[],r:[],p:[],e:[],ev:{}};
   Object.keys(file).forEach(function(pv){var f=file[pv];D.ev[pv]=f.ev||"";
-    f.l.forEach(function(x){D.l.push({t:"luogo",id:x[0],n:x[1],c:x[2],pv:pv,q:[x[3],x[4]],vero:x[5],cat:x[6],sub:x[7],min:x[8],rk:x[9],unesco:!!(x[10]&1),gratis:!!(x[10]&2),avviso:!!(x[10]&4),coperto:!!(x[10]&8),foto:x[11],perche:x[12],nota:x[13],orari:x[14],prezzo:x[15]})});
+    f.l.forEach(function(x){D.l.push({t:"luogo",id:x[0],n:x[1],c:x[2],pv:pv,q:[x[3],x[4]],vero:x[5],cat:x[6],sub:x[7],min:x[8],rk:x[9],unesco:!!(x[10]&1),gratis:!!(x[10]&2),avviso:!!(x[10]&4),coperto:!!(x[10]&8),top:x[10]>>4&3,foto:x[11],perche:x[12],nota:x[13],orari:x[14],prezzo:x[15]})});
     f.r.forEach(function(x){D.r.push({t:"locale",id:"r:"+x[0]+"@"+x[1],n:x[0],c:x[1],pv:pv,q:[x[2],x[3]],s:x[4],cu:x[5],pz:x[6],gu:x[7],pag:x[8],st:x[9]||"",art:x[10]||0})});
     f.p.forEach(function(x){D.p.push({n:x[0],c:x[1],pv:pv,pag:x[2],portata:x[3],ric:x[4],curato:x[5],desc:x[6]||"",vino:x[7]||""})});
     f.e.forEach(function(x,i){D.e.push({t:"evento",id:"e:"+pv+":"+x[4]+":"+x[1],tipo:x[0],n:x[1],luogo:x[2],c:x[3],pv:pv,dal:x[4],al:x[5],ora:x[6],link:x[7],q:x[8]?[x[8],x[9]]:null,date:x[10]||null,qc:x[8]?null:x[11]?[x[11],x[12]]:null})})});
@@ -60,7 +60,7 @@ function entra(p,g,a,d){var o=aperto(p,g);if(!o)return a;for(var i=0;i<o.length;
 
 /* ---- quanto vale una tappa: notorietà nella guida, UNESCO, vicinanza; di lunedì i musei scendono ---- */
 function valore(p,o,giorno){var v=100-13*Math.log(1+(p.rk||18000)/150)/Math.LN2;
-  if(p.unesco)v+=10;if(p.foto)v+=3;if(p.avviso)v-=8;if(!p.vero)v-=12;
+  if(p.unesco)v+=10;if(p.top)v+=[0,16,8,3][p.top];/* da non perdere */if(p.foto)v+=3;if(p.avviso)v-=8;if(!p.vero)v-=12;
   v-=km(o.base,p.q)*(o.modo==="p"?5:2.4)/* prima ciò che è vicino (30/12/2026: da Torriglia si andava tutto a Genova) */;if(ROCCA(p))v+=8;
   if(settimana(giorno)===1&&p.cat===1&&!p.ore)v-=22;if(o.bonus)v+=o.bonus(p);
   return v}
@@ -287,7 +287,9 @@ function dintorni(D,o,G,i,quanti){quanti=quanti||12;var nel={},g=G[i],R=15;
    casa: i luoghi del comune scelto e quelli accanto alle tappe del giorno; rocche: rocche, castelli e palazzi nei dintorni, dai più vicini al giro.
    Un giorno che tocca posti distanti ha un gruppo per posto, col suo nome (Stefano 30/12/2026 21:56: Firenze e Bagnoregio erano mescolate) ---- */
 function restano(D,o,G,i,n){n=n||4;var nel={},g=G[i],L=g.righe.filter(function(r){return r.x.t==="luogo"&&r.x.q}),T=L.map(function(r){return r.x.q}),C=[];if(!T.length)T=[o.base];L.forEach(function(r){var c=C.filter(function(c){return km(c.q,r.x.q)<12})[0];if(c)c.p.push(r.x.q);else C.push({nome:r.x.c,q:r.x.q,p:[r.x.q]})});if(C.length<2)C=[{nome:C.length?C[0].nome:o.nome,p:T}];if(C.length>1)n=Math.min(n,C.length>2?2:3);G.forEach(function(h){h.righe.forEach(function(r){nel[r.x.id]=1})});
-  var l=D.l.filter(function(p){return p.foto&&p.vero&&!nel[p.id]&&!(o.via&&o.via[p.id])&&!chiuso(p,g.giorno)}).map(function(p){var d=Math.min.apply(null,T.map(function(q){return km(q,p.q)})),s=strada(T.reduce(function(a,q){return km(q,p.q)<km(a,p.q)?q:a},T[0]),p.q,d<1.5?"p":"a");return {x:p,d:d,k:s.k,m:s.m,piedi:s.piedi,qui:p.c===o.nome&&p.pv===o.pv,v:valore(p,Object.assign({},o,{modo:"a",base:p.q}),g.giorno)}});
+  /* i più famosi lì intorno che nel viaggio non ci sono ancora (Stefano 1/1/2027 15:52) */
+  var imp=D.l.filter(function(p){return p.top&&p.vero&&!nel[p.id]&&!(o.via&&o.via[p.id])}).map(function(p){var d=Math.min.apply(null,T.map(function(q){return km(q,p.q)})),s=strada(T.reduce(function(a,q){return km(q,p.q)<km(a,p.q)?q:a},T[0]),p.q,d<1.5?"p":"a");return {x:p,d:d,k:s.k,m:s.m,piedi:s.piedi,w:[0,300,100,0][p.top]-Math.log(1+p.rk)*12-d*(o.modo==="p"?14:5)}}).filter(function(z){return z.d<=(o.modo==="p"?4:25)&&(z.x.top<3||z.d<3)}).sort(ord).slice(0,4),gia={};imp.forEach(function(z){gia[z.x.id]=1});
+  var l=D.l.filter(function(p){return p.foto&&p.vero&&!gia[p.id]&&!nel[p.id]&&!(o.via&&o.via[p.id])&&!chiuso(p,g.giorno)}).map(function(p){var d=Math.min.apply(null,T.map(function(q){return km(q,p.q)})),s=strada(T.reduce(function(a,q){return km(q,p.q)<km(a,p.q)?q:a},T[0]),p.q,d<1.5?"p":"a");return {x:p,d:d,k:s.k,m:s.m,piedi:s.piedi,qui:p.c===o.nome&&p.pv===o.pv,v:valore(p,Object.assign({},o,{modo:"a",base:p.q}),g.giorno)}});
   function ord(a,b){return b.w-a.w}
   function suo(z){return C.reduce(function(a,c){var d=Math.min.apply(null,c.p.map(function(q){return km(q,z.x.q)}));return !a||d<a.d?{c:c,d:d}:a},null).c}
   var gr=C.map(function(c){var m=C.length>1?l.filter(function(z){return suo(z)===c}):l;
@@ -295,7 +297,7 @@ function restano(D,o,G,i,n){n=n||4;var nel={},g=G[i],L=g.righe.filter(function(r
   var rocche=m.filter(function(z){z.w=z.v+(z.x.sub==="Castelli e fortezze"?15:0)-z.d*1.6;return ROCCA(z.x)&&casa.indexOf(z)<0&&z.d<=25}).sort(ord).slice(0,n);
   return {nome:c.nome,casa:casa,rocche:rocche}});
   function insieme(k){return gr.reduce(function(a,x){return a.concat(x[k])},[])}
-  return {gruppi:gr,casa:insieme("casa"),rocche:insieme("rocche")}}
+  return {famosi:imp,gruppi:gr,casa:insieme("casa"),rocche:insieme("rocche")}}
 
 /* ---- Google Maps con tutte le tappe (collegamento libero, senza chiave: nessun dato di Google entra nella guida) ---- */
 function mappe(punti,modo){if(!punti.length)return "";var f=function(q){return q[0]+","+q[1]};var a=punti.length>1?punti[0]:null,b=punti[punti.length-1],m=punti.slice(1,-1).slice(0,9);
