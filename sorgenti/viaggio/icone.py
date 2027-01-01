@@ -93,6 +93,6 @@ manca = [v for v in voci if v not in I]; assert not manca, manca
 O = {v: dentro(I[v]) for v in voci}; assert len(set(O.values())) == len(O), "due temi con la stessa icona"
 S = {k: dentro(v) for k, v in C.items()}; assert len(set(S.values())) == len(S), "due scelte con la stessa icona"
 B = os.path.join(IMP, "..", "base.js"); s = open(B, encoding="utf-8").read(); m = re.search(r"V\.ICO=(\{.*?\});\n", s, re.S); d = json.loads(m[1])
-d.update({k: v for k, v in S.items() if re.match(r"r[cgp]|m[pa]$|gd|lung|f|z", k)}); open(B, "w", encoding="utf-8").write(s[:m.start(1)] + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + s[m.end(1):])
+d.update({k: v for k, v in S.items() if re.match(r"r[cgp]|m[pa]$|nave$|gd|lung|f|z", k)}); open(B, "w", encoding="utf-8").write(s[:m.start(1)] + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + s[m.end(1):])
 open(os.path.join(IMP, "icone.js"), "w").write("/* Le iconcine dei temi: generate da sorgenti/viaggio/icone.py. In parte Lucide (lucide.dev, licenza ISC, (c) Lucide Icons and Contributors; alcune da Feather, licenza MIT, (c) Cole Bemis), le altre disegnate per Ach's Guides */\nvar ICOVOCI=" + json.dumps(O, ensure_ascii=False, separators=(",", ":")) + ";\nvar ICOSCELTE=" + json.dumps(S, ensure_ascii=False, separators=(",", ":")) + ";\n")
 print(len(O), "icone,", os.path.getsize(os.path.join(IMP, "icone.js")) // 1024, "KB")
