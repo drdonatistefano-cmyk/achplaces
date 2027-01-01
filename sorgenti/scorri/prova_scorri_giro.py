@@ -78,7 +78,7 @@ async def giro(b, nome, w, h, errori):
         if r[1] != r[2]:
             errori.append(f"{nome}: la linguetta {r[0]!r} dice {r[1]} ma l'elenco ne ha {r[2]}")
         await spia(f"categoria {r[0]}")
-    await pg.click("#sezioni button >> nth=0")
+    await pg.click("#sezioni button >> nth=0"); await pg.wait_for_timeout(300)      # «Tutto» toglie anche i riconoscimenti: i numeri si rifanno
     # doppia selezione: due categorie insieme = la somma dei loro numeri
     n2 = await pg.evaluate("()=>[2,3].map(i=>+document.querySelectorAll('#sezioni button')[i].querySelector('small').textContent.replace(/\\./g,''))")
     await pg.click("#sezioni button >> nth=2")

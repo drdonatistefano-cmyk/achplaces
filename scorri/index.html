@@ -2362,10 +2362,10 @@ function disegnaSezioni(){
   var N=contaC(),el=document.getElementById("sezioni"),tot=0;el.innerHTML="";
   FVM.forEach(function(m){tot+=N.cat[m.k]||0});
   /* doppia selezione (Stefano 3/12 09:08): una categoria si aggiunge alle altre; «Tutto» le toglie tutte */
-  function tab(k,em,nome,n){var on=k?S.cat.has(k):!S.cat.size&&!soloCom(),b=document.createElement("button");b.setAttribute("aria-pressed",on);b.className=on?"on":"";
+  function tab(k,em,nome,n){var on=k?S.cat.has(k):!S.cat.size&&!RICONOSCIMENTI.some(function(r){return S.ideal.has(r[0])}),b=document.createElement("button");b.setAttribute("aria-pressed",on);b.className=on?"on":"";
     b.style.setProperty("--cc",k?colCat(k):"#2f7a5c");
     b.innerHTML='<span class="bub">'+ico(em)+""+(k&&on?'<i class="tx" aria-hidden="true">✓</i>':"")+'</span><span class="bl">'+esc(nome)+"</span><small>"+(n?n.toLocaleString("it-IT"):"0")+"</small>";
-    b.onclick=function(){if(!k){S.cat.clear();S.sub.clear();S.ideal.delete("borghi");S.ideal.delete("arancione")}else if(S.cat.has(k)){S.cat.delete(k);Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}else S.cat.add(k);
+    b.onclick=function(){if(!k){S.cat.clear();S.sub.clear();/* «Tutto» toglie anche i riconoscimenti */RICONOSCIMENTI.forEach(function(r){S.ideal.delete(r[0])})}else if(S.cat.has(k)){S.cat.delete(k);Array.from(S.sub).forEach(function(x){if(x.indexOf(k+"|")===0)S.sub.delete(x)})}else S.cat.add(k);
       if(stato.vista==="luogo")stato.vista="elenco";stato.tanti=24;subito(b)};el.appendChild(b)}
   tab("","✨","Tutto",tot);
   FVM.forEach(function(m){tab(m.k,m.e,m.l,N.cat[m.k]||0)});

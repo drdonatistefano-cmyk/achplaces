@@ -200,7 +200,7 @@ async def main():
         for liv in "rvz":
             t = await pr.evaluate(f"""async()=>{{SCORRI.cambiaZona('tutti');SCORRI.stato.grp='{liv}';SCORRI.stato.drill=[];SCORRI.tutto();
                 const b=document.querySelector('.acard .ainfo');if(!b)return null;const n=b.closest('.acard').querySelector('.an').textContent;b.click();
-                await new Promise(r=>setTimeout(r,400));const h=document.querySelector('#scheda:not([hidden]) h2');document.getElementById('scheda').hidden=true;return [n,h&&h.textContent]}}""")
+                await new Promise(r=>setTimeout(r,400));const h=document.querySelector('.ptesta h1,.ptesta h2');return [n,h&&h.textContent]}}""")
             prova(f"aree: il tasto Scheda sui riquadri «{liv}» apre la scheda giusta", bool(t) and t[1] and (t[0] in t[1] or t[1] in t[0]), str(t))
         await pr.evaluate("SCORRI.stato.grp='p';SCORRI.stato.drill=[];SCORRI.tutto()")
         # v17: «Qui anche · Ristoranti» porta alla città su Dinners se c'è, altrimenti alla provincia; nessun link breve («/…»)

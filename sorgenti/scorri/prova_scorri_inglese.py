@@ -21,7 +21,7 @@ def prova(nome, cond):
 m = open(os.path.join(QUI, "modello.html"), encoding="utf-8").read()
 prova("Scorri: baseP manda a /en/ in inglese", 'function baseP(){return window.ACH_LANG==="en"?"https://achplaces.com/en/"' in m)
 prova("Scorri: schede e comuni usano baseP", 'baseP()+"luogo/"' in m and 'baseP()+"comune/"' in m)
-prova("Scorri: regioni usano baseP", "baseP()+'regione/'" in m)
+prova("Scorri: regioni usano baseP", 'url:baseP()+(A.t==="v"?"provincia/"' in m and '"regione/"+A.k' in m)
 prova("Scorri: piè di pagina e Sostenitori passano da enInfo", "PIEDE=enInfo(PIEDE)" in m and m.count('class="sostP') == 1 and "(chi-siamo|privacy|sostenitori)" in m)
 prova("Scorri: nessun collegamento fisso a /luogo/ o /comune/ italiani",
       not re.search(r'"https://achplaces\.com/(luogo|comune|regione)/"', m))
