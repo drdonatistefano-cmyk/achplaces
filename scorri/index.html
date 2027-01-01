@@ -953,6 +953,11 @@ html.fitto .voce .vcuore::before,html.fitto .voce a.vfoto::before{-webkit-backdr
 @media (min-width:700px) and (max-width:1319px){#sezioni button{gap:2px!important}
 #sezioni button .bub,#sezioni button.on .bub,#sezioni button.ric .bub,#sezioni button:hover:not(.on) .bub{width:28px!important;height:28px!important;background:none!important;border:0!important;color:var(--cc)!important}#sezioni button .bub .isv{width:22px!important;height:22px!important;stroke-width:1.5!important}
 #sezioni .bl{font-weight:400!important}#sezioni button.on .bl{font-weight:600!important}}
+/* 1/1/2027 (Stefano 18:29: «non si capisce bene se è effettivamente selezionata … una cornicetta ed una lieve colorazione»): la scelta ha una cornice sottile e una tinta del suo colore */
+#sezioni button.on,#filtri .chip.tip.on,html.fitto #filtri .chip.tip.on{background:color-mix(in srgb,var(--cc) 11%,#fff)!important;box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--cc) 62%,#fff)!important;border-radius:16px!important}
+#filtri .chip.tip,html.fitto #filtri .chip.tip{padding:7px 2px 7px!important;width:78px!important;flex-basis:78px!important}#sezioni button.on .bl{color:color-mix(in srgb,var(--cc) 72%,#000)!important;box-shadow:none!important}
+@media (max-width:699px),(min-width:1320px){#sezioni{gap:4px!important}#sezioni button{padding:0 11px!important}#sezioni button.on{border-radius:22px!important}}
+@media (min-width:700px) and (max-width:1319px){#sezioni button{padding:7px 4px!important}}
 
 html:not(.medio):not(.fitto) #vista>.elenco-pag{column-gap:10px!important;row-gap:10px!important}#vista>.elenco-pag::before{margin-bottom:-10px!important}
 html:not(.medio):not(.fitto) #vista>.elenco-pag .voce{position:relative}html:not(.medio):not(.fitto) #vista>.elenco-pag .voce .cop{aspect-ratio:3/4.3!important;border-radius:24px!important}

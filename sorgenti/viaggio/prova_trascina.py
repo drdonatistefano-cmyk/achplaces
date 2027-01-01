@@ -51,16 +51,16 @@ async def main():
                     await g.wait_for_timeout(500)
                 a = await ids(); la = await linea(); oa = await num(); prova(n + ": la cartina chiude il giro col ritorno", await st("V.G[V.q].rit.length>1&&V.torna(V.G[V.q]).m>0&&/tornare|get back/.test(document.querySelector('#barra').textContent)"))
                 foto = (lambda: g.screenshot(path=f"{F}/{k}-{lang}-durante.png")) if F else None
+                if k == "tel": await st("V.az.maniglia()"); await g.wait_for_timeout(450)      # foglio alzato: ogni riga ha sopra il suo tratto di strada (1/1/2027)
                 await trascina(0, 1, k == "tel", foto); z = await ids(); prova(n + ": la prima tappa scende al secondo posto", z == [a[1], a[0]] + a[2:], [a.index(x) for x in z])
                 prova(n + ": cambiano percorso e orari", await linea() != la and sorted(await num()) == await num() and await st("[...document.querySelectorAll('.lista .r.g i.n:not(.logo)')].map(x=>+x.textContent).every((x,i)=>x===i+1)"))
                 await g.wait_for_timeout(2600); prova(n + ": la strada vera si rifà da sola", await st("!!V.G[V.q].linea&&V.G[V.q].linea.length>=V.G[V.q].righe.length"))
                 if F: await g.screenshot(path=f"{F}/{k}-{lang}-dopo.png")
                 g2 = await c.new_page(); await g2.goto(g.url); await g2.wait_for_function("window.V&&V.G"); prova(n + ": il link riapre lo stesso ordine", await g2.evaluate("[...document.querySelectorAll('.lista .r.g')].map(x=>x.dataset.su)") == z); await g2.close()
-                if k == "tel": await st("V.az.maniglia()"); await g.wait_for_timeout(450)
                 pr = await st("V.G[V.q].pranzo.id"); i = z.index(pr); await trascina(i, i - 1); y = await ids(); prova(n + ": il ristorante del pranzo sale di un posto", y.index(pr) == i - 1 and [q for q in y if q != pr] == [q for q in z if q != pr])
                 await g.click("#detto [data-az=annulla]"); await g.wait_for_timeout(300); prova(n + ": Annulla rimette com'era", await ids() == z)
                 if k == "pc":      # uno strappo in un solo movimento (27/12/2026: sul sito vero la riga restava ferma)
-                    q = await st("[...document.querySelectorAll('.lista .r.g')].map(x=>{const r=x.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})"); u = len(q) - 1
+                    q = await st("[...document.querySelectorAll('.lista .r.g')].map(x=>{const r=x.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})"); u = max(i for i, y_ in enumerate(q) if y_[1] < h - 20)
                     await g.mouse.move(*q[u]); await g.mouse.down(); await g.mouse.move(q[2][0], q[2][1] - 6); await g.mouse.up(); await g.wait_for_timeout(300); prova(n + ": anche uno strappo veloce sposta la riga", (await ids()).index(z[u]) == 2); await st("V.az.annulla()")
                 ce = await st("V.G[V.q].cena.id"); y = [q for q in z if q != ce]; y.insert(0, ce); await st("l=>V.az.ordina(l)", y); prova(n + ": la cena portata sopra il pranzo diventa il pranzo", await st("[V.G[V.q].pranzo.id,V.G[V.q].cena.id]") == [ce, pr]); await st("V.az.annulla()")
                 y = z[1:] + [z[0]]; await st("l=>V.az.ordina(l)", y); await g.wait_for_timeout(200); prova(n + ": una tappa messa sotto la cena resta l'ultima prima della cena", (await ids())[-2:] == [z[0], ce]); await st("V.az.annulla()")
