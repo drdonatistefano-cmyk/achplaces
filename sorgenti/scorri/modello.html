@@ -1966,7 +1966,7 @@ function striscia(c){var l,t;function riga(k,n,ps){var fp=ps.find(function(p){re
 function vaiProf(k){if(k==="tutti"){stato.comAperto="";stato.vista="elenco";cambiaZona("tutti");return}apriComune(k)}
 function vistaComune(){
   if(!SCHEDE)schede().then(function(){if(stato.vista==="luogo")vistaComune()});
-  var c=profilo();if(!c)return esciComune();if(vistaComune.c!==c.slug){vistaComune.c=c.slug;vistaComune.n=48}
+  var c=profilo();if(!c)return esciComune();if(vistaComune.c!==c.slug){vistaComune.c=c.slug;vistaComune.n=c.area?48:1e5}
   var tutti=c.places.slice().sort(function(a,b){return (a.rk||1e9)-(b.rk||1e9)}),per={};
   tutti.forEach(function(p){var k=FVG(p)[0];per[k]=(per[k]||0)+1});
   var ordine=[];FVM.forEach(function(m){tutti.forEach(function(p){if(FVG(p)[0]===m.k)ordine.push(p)})});
@@ -1997,7 +1997,7 @@ function vistaComune(){
     var le=ev.target.closest(".plede");if(le){le.classList.toggle("tutta");return}
     var fo=ev.target.closest("[data-fo]");if(fo){cambiaForma(fo.dataset.fo);griglia();return}
     var pf=ev.target.closest("[data-prof]");if(pf){vaiProf(pf.dataset.prof);return}if(ev.target.closest("[data-piu]")){vistaComune.n+=60;griglia();return}
-    var tb=ev.target.closest("[data-ctab]");if(tb){stato.comCat=tb.dataset.ctab;vistaComune.n=48;griglia();return}
+    var tb=ev.target.closest("[data-ctab]");if(tb){stato.comCat=tb.dataset.ctab;if(c.area)vistaComune.n=48;griglia();return}
     if(ev.target.closest("a"))return;
     var a=ev.target.closest(".voce");if(!a)return;var l=vis(),p=l[+a.dataset.i];
     if(ev.target.closest(".corpo")||MQ_PC.matches){apriScheda(p,l);return}
