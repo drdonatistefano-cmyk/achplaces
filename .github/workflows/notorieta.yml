@@ -1,0 +1,21 @@
+# I luoghi da non perdere (Stefano 1/1/2027): sorgenti/notorieta/raccogli.py. Parte quando cambia sul ramo claude/places-notorieta…
+# Il risultato va sul ramo <ramo>-dati e lo legge la chat. Gratis.
+name: Luoghi da non perdere
+on:
+  push:
+    branches: ['claude/places-notorieta*']
+    paths: [sorgenti/notorieta/raccogli.py]
+permissions: { contents: write }
+jobs:
+  raccogli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/notorieta", fetch-depth: 1 }
+      - run: python3 -u sorgenti/notorieta/raccogli.py
+      - if: always()
+        env: { TOKEN: "${{ github.token }}", RAMO: "${{ github.ref_name }}-dati" }
+        run: |
+          mkdir -p out && cd out && git init -q && git config user.name achplaces-bot && git config user.email actions@users.noreply.github.com
+          git add -A; git commit -qm "Notorietà dei luoghi" --allow-empty; git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$RAMO"
