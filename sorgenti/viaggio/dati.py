@@ -106,6 +106,8 @@ def main():
     BO = len(D["rk"]) - sum(D["k"]["n"])
     comuni, prov, nomi = [], collections.defaultdict(lambda: {"l": [], "r": [], "p": [], "e": []}), {}
     pos = 0; en, inglesi, grandi = {}, {}, {}
+    # i luoghi da non perdere (sorgenti/notorieta/scegli.py): 1 = i più famosi d'Italia, 2 = famosi, 3 = il primo del suo comune
+    fd = os.path.join(RADICE, "sorgenti", "data", "da-non-perdere.json"); DNP = json.load(open(fd, encoding="utf-8"))["l"] if os.path.exists(fd) else {}
     for c in G["comuni"]:
         bologna = c["slug"] == "bologna-bo"; pv = c.get("prov") or c["slug"][-2:].upper(); dove = COORD.get(c["slug"], {}); n = 0
         nomi[pv] = c.get("provName") or ("Bologna" if pv == "BO" else pv)
@@ -132,7 +134,7 @@ def main():
             ita, nota = p.get("why") or p.get("desc") or "", p.get("statusNote") or ""
             inglesi.setdefault(pv, {})[p["id"]] = [corto(tr.get(en_k(ita), "")), corto(tr.get(en_k(nota), "") if nota else "", 200)]
             prov[pv]["l"].append([p["id"], p["name"], c["name"], round(q[0], 5), round(q[1], 5), vero, G["CAT"].index(p["cat"]), p["sub"],
-                                  minuti(p.get("duration") or p["tempo"]), rk, (1 if p["unesco"] else 0) | (2 if p["gratis"] else 0) | (4 if p["stato"] == "warn" else 0) | (8 if p["coperto"] else 0),
+                                  minuti(p.get("duration") or p["tempo"]), rk, (1 if p["unesco"] else 0) | (2 if p["gratis"] else 0) | (4 if p["stato"] == "warn" else 0) | (8 if p["coperto"] else 0) | (DNP.get(p["id"], [0])[0] << 4),
                                   foto, corto(p.get("why") or p.get("desc")), corto(p.get("statusNote") or "", 200), p.get("hoursUrl") or p.get("official") or "", (p.get("price") or "")[:80]])
         if n: comuni.append([c["name"], pv, c["slug"], round(c["lat"], 4), round(c["lng"], 4), n])
     # Dinners: solo i locali segnalati dalle guide gastronomiche

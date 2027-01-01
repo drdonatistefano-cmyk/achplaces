@@ -213,6 +213,14 @@ IMPRONTA = hashlib.md5(json.dumps([[[f[0] for f in FF[p]] for p in sorted(FF)], 
 out = {"v": IMPRONTA, "agg": com["agg"], "px": [rx, pr[1], pr[0] == "mercatore"], "macro": MACRO, "voci": [[v[0], v[1], v[2], conta[v[1]], INGLESE[v[1]]] for v in V],
        "regioni": [[n, r["d"]] for n, r in zip(regs, geo["reg"])], "zone": [z["nome"] for z in zone], "comuni": C, "giri": PRIMI, "nl": len(L), "conta0": tot0(L, T, len(V))}
 # 29/12/2026: i luoghi in un file a parte, così la schermata si apre con l'indice (110 KB); conta0 = quanti posti ha ogni voce in tutta Italia (eventi esclusi)
+# i luoghi da non perdere (1/1/2027): ottavo campo = livello*1000 + notorietà (sorgenti/data/da-non-perdere.json); così l'indirizzo e l'ordine dei luoghi non cambiano
+fd = os.path.join(QUI, "..", "data", "da-non-perdere.json"); DNP = json.load(open(fd, encoding="utf-8"))["l"] if os.path.exists(fd) else {}; li = 0
+for p in FF:
+    for f in FF[p]:
+        d = DNP.get(f[0])
+        if d: L[li] = L[li][:7] + [d[0] * 1000 + min(999, round(d[1]))]; L[li][5] = max(L[li][5], {1: 98, 2: 84, 3: 0}[d[0]])
+        li += 1
+assert li == len(L), "luoghi e fatti non combaciano"
 luoghi = {"v": IMPRONTA, "l": L}
 for p, l in FF.items(): json.dump({"v": IMPRONTA, "l": l}, open(os.path.join(FUORI, "fatti", p + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 for n, o in (("giri", {"v": IMPRONTA, "g": resto}), ("voci", [[v[1], v[2], INGLESE[v[1]]] for v in V]), ("indice", out), ("luoghi", luoghi), ("tavola", T), ("eventi", E)):
