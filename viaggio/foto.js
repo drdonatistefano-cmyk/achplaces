@@ -16,7 +16,7 @@ function misura(u,px){return u.replace(/\/960px-/,"/"+px+"px-")}
 V.fotoTasto=function(x){return '<a class="fpt" href="https://www.google.com/search?tbm=isch&amp;q='+e(encodeURIComponent(x.n+" "+x.c))+'" target="_blank" rel="noopener" aria-label="'+e((V.EN?"Photos of ":"Foto di ")+x.n)+'">'+IC+(V.EN?"Photos":"Foto")+"</a>"};
 
 /* un ristorante si apre su Google Maps, dove ci sono le sue foto (Stefano 1/1/2027 15:40: «devono essere le foto di Google Map»): solo un collegamento */
-V.fotoMaps=function(x){return '<a href="https://www.google.com/maps/search/?api=1&amp;query='+e(encodeURIComponent(x.n+", "+x.c))+'" target="_blank" rel="noopener">'+IC+"<span>"+t("Foto su Google Maps")+"</span></a>"};
+V.fotoMaps=function(x){return '<a href="https://www.google.com/maps/search/?api=1&amp;query='+e(encodeURIComponent(x.n+", "+x.c))+'" target="_blank" rel="noopener" aria-label="'+e(t("Foto su Google Maps"))+'">'+"<i>"+IC+"</i><span>"+t("Foto")+"</span></a>"};
 
 /* ---- 2. il riepilogo ---- */
 function tutte(){var r=[];V.G.forEach(function(g,i){var n=0;g.righe.forEach(function(k){if(k.x.t!=="luogo")return;n++;var v=voce(k.x,{ora:M.hhmm(k.a),num:n,g:i});if(v.f)r.push(v)})});return r}

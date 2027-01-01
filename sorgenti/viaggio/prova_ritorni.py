@@ -43,6 +43,8 @@ async def main():
             # cambiare il viaggio con una scheda aperta: tornando indietro resta il viaggio di adesso
             await g.evaluate("V.az.scheda(%s)" % json.dumps(loc)); await at(); await g.evaluate("V.az.tavola('c0|'+%s)" % json.dumps(loc)); await at(900); h1 = await g.evaluate("location.hash"); await g.go_back(); await at(700)
             prova(n + "Indietro non perde l'ultima modifica", await g.evaluate("location.hash") == h1 and await g.evaluate("(V.G[0].cena||{}).id") == loc and (await st())[0] == "", await g.evaluate("location.hash"))
-            await g.evaluate("V.az.scheda(%s)" % json.dumps(loc)); await at(); await g.click(".torna2 .ind"); await at(); prova(n + "chiusa col bottone, non restano voci a vuoto", await g.evaluate("location.hash") == h1 and await g.evaluate("!(history.state&&history.state.finestra)")); prova(n + "nessun errore", not er, str(er)); await c.close()
+            await g.evaluate("V.az.scheda(%s)" % json.dumps(loc)); await at(); await g.click(".torna2 .ind"); await at(); prova(n + "chiusa col bottone, non restano voci a vuoto", await g.evaluate("location.hash") == h1 and await g.evaluate("!(history.state&&history.state.finestra)")); await g.click(".sele"); await g.wait_for_url("**/imposta/**"); await g.wait_for_selector("#carr[open]", timeout=30000); await at(700); prova(n + "«Selezione» riapre i luoghi scelti, coi giorni e le aggiunte", await g.evaluate("[N.S.pl.join()===%s,N.S.g,N.S.vu]" % json.dumps(",".join(vi))) == [True, 1, "pc"], str(await g.evaluate("[N.S.pl,N.S.g,N.S.vu]")))
+            if FOTO: await g.screenshot(path=os.path.join(FOTO, nome + "-selezione.png"))
+            prova(n + "nessun errore", not er, str(er)); await c.close()
         await b.close()
 asyncio.run(main()); sys.exit(1 if male else 0)
