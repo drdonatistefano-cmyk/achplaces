@@ -245,6 +245,7 @@ async def main():
                 g = await aggregati_guida(b, zona, liv)
                 m = await pr.evaluate(f"""()=>{{SCORRI.cambiaZona({zona!r});SCORRI.stato.grp={liv!r};SCORRI.stato.drill=[];SCORRI.stato.tanti=30;SCORRI.tutto();
                     return [...document.querySelectorAll('.acard')].map(a=>[a.querySelector('.an').textContent,a.querySelector('.ac b').textContent.replace('.','')])}}""")
+                if liv == "v": g = [[re.sub(r"^(Provincia|Città metropolitana) di ", "", x[0]), x[1]] for x in g]      # 1/1/2027 (Stefano 22:33): il nome senza «Provincia di» ripetuto
                 prova(f"aggregatore {zona} {liv}: stessi riquadri della guida", m[:len(g)] == g and len(g) > 0, f"guida {g[:4]} · prototipo {m[:4]}")
         await pr.evaluate("SCORRI.stato.grp='p';SCORRI.stato.drill=[];SCORRI.tutto()")
         # 5. la scheda completa: le stesse informazioni della scheda della guida, luogo per luogo

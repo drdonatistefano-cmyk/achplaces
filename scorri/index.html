@@ -737,7 +737,7 @@ html.fitto .acard .ab{position:absolute!important;inset:0 90px 0 58px!important;
 html.fitto .acard .an{display:block;font-size:16px!important;line-height:1.3;color:var(--ink)!important;text-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.fitto .acard .as{display:block;font-size:13.5px!important;color:var(--mute)!important;opacity:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.fitto .acard .ap,html.fitto .acard .aplay{display:none!important}
 html.fitto .acard .ac{position:absolute!important;left:auto!important;right:66px!important;top:50%!important;transform:translateY(-50%);background:none!important;color:var(--mute)!important;padding:0!important;text-shadow:none!important;box-shadow:none!important}html.fitto .acard .ac b{color:var(--ink)}
-html.fitto .acard .aentra,html.fitto .acard .ainfo{top:50%!important;right:0!important;bottom:auto!important;left:auto!important;transform:translateY(-50%);box-shadow:none!important;border:1px solid var(--line)!important}html.fitto .acard .aentra~.ainfo{display:none}
+html.fitto .acard .ainfo{top:5px!important;right:26px!important;color:var(--terra)!important}html.fitto .acard .ainfo::before{background:color-mix(in srgb,var(--terra) 9%,#fff)!important}html.fitto .acard .avai{top:18px;bottom:auto}
 @media (min-width:1000px){html.fitto .elenco-pag{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:44px!important}html.fitto .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:44px!important}
  html.fitto .voce .vd{display:block!important;flex:1 1 0;min-width:0;margin:0!important;font-size:13.5px!important;line-height:22px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--faint)}html.fitto .voce .vd::before{content:" · ";white-space:pre}html.fitto .voce .vl{max-width:30%}html.fitto .voce:hover{background:var(--terra-soft)}}
 @media (min-width:1700px){html.fitto .elenco-pag,html.fitto .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
@@ -817,7 +817,9 @@ html.fitto #filtri .chip.tip{width:auto!important;flex-direction:row!important;g
 .tiles{margin-top:0!important;gap:24px 14px!important}.acard{position:relative;display:block;color:var(--ink);background:none!important;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 300px}
 .acard>img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:18px;object-fit:cover}.acard:not(:has(>img))::before{content:"";display:block;aspect-ratio:4/5;border-radius:18px;background:linear-gradient(#f1f4f1,#dfe6e1)}.acard .ac,.acard .ap,.acard .aplay{display:none}.acard .ab{display:block;padding-top:10px}
 .acard .an{display:block;font:700 18px/1.22 var(--serif);letter-spacing:-.015em}.acard .as{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--mute)}
-.acard .ainfo,.acard .aentra{position:absolute;z-index:2;top:8px;right:8px;min-height:36px;padding:0 13px;border-radius:18px;background:#fff;font-size:13.5px;font-weight:600;box-shadow:0 1px 6px rgba(16,30,22,.18)}.acard .aentra~.ainfo{display:none}
+/* 1/1/2027 (Stefano 22:33: «quel bottone Entra è assai poco elegante»): si tocca la scheda; sulla foto resta solo una piccola «i» di vetro per regioni, province e zone */
+.acard .ainfo{position:absolute;z-index:2;top:2px;right:2px;display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;color:#fff}.acard .ainfo::before{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(18,30,24,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .18s}.acard .ainfo:hover::before{background:rgba(18,30,24,.62)}.acard .ainfo svg{position:relative;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.acard .avai{position:absolute;right:0;bottom:3px;width:19px;height:19px;fill:none;stroke:#9aa69f;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s,stroke .18s}.acard:hover .avai{stroke:var(--terra);transform:translateX(2px)}.acard .as{padding-right:22px}html.medio .acard .avai{display:none}html.medio .acard .as{padding-right:0}
+.acard .as span{white-space:nowrap}.acard .as i{font-style:normal}@media (max-width:699px){html.medio .acard:has(.ainfo) .as span+i,html.medio .acard:has(.ainfo) .as i+span{display:none}}.elenco-pag>.alede+.tiles,.elenco-pag>.abanner+.tiles{margin-top:10px!important}.acard>img{box-shadow:0 1px 2px rgba(16,30,22,.05)}.acard:active>img{opacity:.88}
 @media (min-width:700px){.tiles{gap:30px 20px!important}}@media (min-width:1100px){.tiles{gap:32px 22px!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}.acard>img{transition:opacity .2s}.acard:hover .an{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}}
 /* grandi, medie, elenco: tre icone in una sola pillola */
 .forme{flex:none;display:flex;align-items:center;height:40px;padding:0 3px;border:1px solid #c3cbc5;border-radius:20px;background:#fff}
@@ -831,7 +833,7 @@ html.medio .voce .corpo,html.medio .acard .ab{padding-top:7px!important}html.med
 html.medio .acard .as{font-size:13px!important;line-height:1.35}html.medio .voce .vl{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.medio .voce .vcom{max-width:100%;overflow:hidden;text-overflow:ellipsis}html.medio .voce .vd{display:none}
 html.medio .voce .vcuore{top:0;left:0}html.medio .voce .vcuore::before{inset:7px}html.medio .voce .vcuore svg{width:17px;height:17px}html.medio .voce a.vfoto{top:0;right:0}html.medio .voce a.vfoto::before{inset:7px}html.medio .voce a.vfoto svg{width:18px;height:18px}
 html.medio .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 10px!important}html.medio .acard{contain-intrinsic-size:auto 180px}
-@media (max-width:699px){html.medio .acard .ainfo,html.medio .acard .aentra{display:none}}
+@media (max-width:699px){html.medio .acard .ainfo{top:-3px;right:-3px}html.medio .acard .ainfo::before{inset:8px}html.medio .acard .ainfo svg{width:16px;height:16px}}
 @media (min-width:700px){html.medio .elenco-pag,html.medio .tiles{grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:14px!important;row-gap:20px!important}html.medio #vista>.elenco-pag::before{margin-bottom:-20px!important}}
 @media (min-width:1100px){html.medio .elenco-pag,html.medio .tiles{grid-template-columns:repeat(auto-fill,minmax(152px,1fr))!important;column-gap:16px!important;row-gap:22px!important}html.medio #vista>.elenco-pag::before{margin-bottom:-22px!important}}
 /* ricerca */
@@ -3052,7 +3054,8 @@ function vistaGruppi(gg,h){
   list.forEach(function(p){var k=KG[liv](p),a=M.get(k);if(!a){a=[];M.set(k,a)}a.push(p)});
   var GR=Array.from(M.entries());
   if(liv==="a"){var o={"Nord":0,"Centro":1,"Sud e Isole":2};GR.sort(function(x,y){return o[x[0]]-o[y[0]]})}else GR.sort(function(x,y){return y[1].length-x[1].length||String(x[0]).localeCompare(String(y[0]),"it")});
-  function nome(k,ps){var c=infoCom(ps[0]);if(liv==="z")return [(window.ZONE_ACH&&ZONE_ACH.n[k])||k,"Zona tradizionale"];if(liv==="c")return [c.name||ps[0].com,c.provName?G.provLong(c):""];if(liv==="v")return [c.provName===G.REGN(c.regione)?c.provName:G.provLong(c),G.REGN(c.regione)];if(liv==="r")return [G.REGN(k),areaDi(k)];return [k,""]}
+  var UNAP=new Set(list.map(function(p){return infoCom(p).prov})).size<2;
+  function nome(k,ps){var c=infoCom(ps[0]);if(liv==="z")return [(window.ZONE_ACH&&ZONE_ACH.n[k])||k,"Zona tradizionale"];if(liv==="c")return [c.name||ps[0].com,UNAP||!c.provName||c.provName===c.name?"":c.provName];if(liv==="v")return [c.provName||G.provLong(c),G.REGN(c.regione)];if(liv==="r")return [G.REGN(k),areaDi(k)];return [k,""]}
   function sotto(ps){if(liv==="c")return "";var nx={a:"r",r:"v",v:"c",z:"c"}[liv],st=new Set(ps.map(KG[nx]));return st.size+" "+({r:st.size===1?"regione":"regioni",v:st.size===1?"provincia":"province",c:st.size===1?"comune":"comuni"}[nx])}
   h=h.replace('<div class="testa-r"></div>','')+gg.crumb;LSCORRI=list.slice().sort(function(x,y){return (x.rk||1e9)-(y.rk||1e9)});
   if(S.ideal.has("borghi")&&liv==="c"&&!stato.drill.length)h+='<div class="abanner"><span>🏘️ <b>I Borghi più belli d\'Italia</b> · i comuni della guida che fanno parte del club</span><a href="https://borghipiubelliditalia.it/" target="_blank" rel="noopener">Sito ufficiale ↗</a></div>';
@@ -3061,9 +3064,9 @@ function vistaGruppi(gg,h){
     var ord=ps.slice().sort(function(x,y){return (x.rk||1e9)-(y.rk||1e9)}),fp=(liv==="c"&&soloCom()?ord.find(function(p){return p.borgo&&FOTOM[p.id]&&!aerea(p.id)})||ord.find(function(p){return FOTOM[p.id]&&!aerea(p.id)}):0)||ord.find(function(p){return FOTOM[p.id]})||ord[0],f=fotoQualsiasi(fp.id);
     h+='<div class="acard" data-g="'+i+'" role="button" tabindex="0" aria-label="'+esc(nn[0])+", "+ps.length+' luoghi" style="background:'+(fotoCol(fp.id)||"#3a6a48")+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.remove()">':"")+
       '<span class="ac"><b>'+ps.length.toLocaleString("it-IT")+"</b><small>"+(ps.length===1?"luogo":"luoghi")+"</small></span>"+
-      '<span class="ab"><b class="an">'+esc(nn[0])+"</b>"+'<span class="as">'+[ps.length.toLocaleString("it-IT")+" "+(ps.length===1?"luogo":"luoghi"),esc(sotto(ps)||nn[1])].filter(Boolean).join(" · ")+"</span></span>"+
-      '<button class="aplay" data-sc aria-label="Scorri '+esc(nn[0])+'"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>'+(liv==="c"?'<button class="aentra" data-in>Entra ›</button>':"")+
-      (codiceDiGruppo(liv,k,ps)?'<button class="ainfo" data-area="'+esc(codiceDiGruppo(liv,k,ps))+'" aria-label="Scheda di '+esc(nn[0])+'">Scheda</button>':"")+"</div>"}
+      '<span class="ab"><b class="an">'+esc(nn[0])+"</b>"+'<span class="as">'+[ps.length.toLocaleString("it-IT")+" "+(ps.length===1?"luogo":"luoghi"),esc(sotto(ps)||nn[1])].filter(Boolean).map(function(x){return "<span>"+x+"</span>"}).join("<i> · </i>")+"</span></span>"+
+      '<button class="aplay" data-sc aria-label="Scorri '+esc(nn[0])+'"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>'+
+      (codiceDiGruppo(liv,k,ps)?'<button class="ainfo" data-area="'+esc(codiceDiGruppo(liv,k,ps))+'" aria-label="Scheda di '+esc(nn[0])+'" title="Scheda">'+LIN.info+"</button>":"")+'<svg class="avai" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></div>'}
   h+="</div>";
   if(mostra<GR.length)h+='<button class="altri" id="altri">Mostra altri '+Math.min(60,GR.length-mostra)+" di "+(GR.length-mostra).toLocaleString("it-IT")+"</button>";
   V.innerHTML=h+PIEDE+"</div>";
@@ -3074,7 +3077,7 @@ function vistaGruppi(gg,h){
     if(ev.target.closest("#altri")){stato.tanti+=60;tutto();return}
     var a=ev.target.closest(".acard");if(!a)return;var g=GR[+a.dataset.g],ps=g[1].slice().sort(function(x,y){return (x.rk||1e9)-(y.rk||1e9)});
     if(ev.target.closest("[data-sc]")){vistaScorri(ps,0);return}
-    if(liv==="c"&&(soloCom()||ev.target.closest("[data-in]"))){apriComune(g[0]);return}
+    if(liv==="c"){apriComune(g[0],catSola());return}
     /* v30: entrare in una regione, una provincia o una zona apre la sua vista vera (come dalla scheda): così «Luoghi»,
        «Comuni» e la mappa restano lì dentro; si vedono prima i suoi gruppi del livello sotto */
     var cod=/^[rvz]$/.test(liv)?codiceDiGruppo(liv,g[0],g[1]):"",pc0=ev.target.closest(".apill[data-cat]");
@@ -3211,7 +3214,7 @@ function vistaComuni(){
     ps.forEach(function(p){var x=FVG(p)[0];cnt[x]=(cnt[x]||0)+1});
     h+='<div class="acard" data-c="'+esc(GR[i][0])+'" data-g="'+i+'" role="button" tabindex="0" aria-label="'+esc(c.name||ps[0].com)+'" style="background:'+(fotoCol(fp.id)||"#3a6a48")+'">'+(f?'<img loading="lazy" decoding="async" alt="" src="'+esc(f)+'" onerror="this.remove()">':"")+
       '<span class="ac"><b>'+ps.length+"</b><small>"+(ps.length===1?"cosa":"cose")+' da vedere</small></span><span class="ab"><b class="an">'+esc(c.name||ps[0].com)+'</b><span class="as">'+[ps.length.toLocaleString("it-IT")+" "+(ps.length===1?"luogo":"luoghi"),esc(c.provName?G.provLong(c):"")].filter(Boolean).join(" · ")+"</span></span>"+
-      '<button class="aplay" data-sc aria-label="Sfoglia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="aentra" data-in>Entra ›</button></div>'}
+      '<button class="aplay" data-sc aria-label="Sfoglia"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><svg class="avai" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></div>'}
   h+="</div>"+(mostra<GR.length?'<button class="altri" id="altri">Mostra altri '+Math.min(60,GR.length-mostra)+" · ne restano "+(GR.length-mostra).toLocaleString("it-IT")+"</button>":"")+PIEDE+"</div>";
   V.innerHTML=h;
   V.querySelector(".pagina").addEventListener("click",function(ev){
