@@ -111,15 +111,17 @@ function oreBuone(x,g,che,base){var ap=aperto(x,g),da=che==="p"?690:che==="c"?10
   for(var m=da;m<=a;m+=15)if(!ap||ap.some(function(f){return m>=f[0]&&m+d<=f[1]}))l.push(m);
   return {noto:!!ap,ap:ap,l:l}}
 
-/* ---- l'ordine migliore: tutte le combinazioni (al massimo 7 tappe), pranzo escluso ---- */
+/* ---- l'ordine migliore: tutte le combinazioni fino a 8 tappe, pranzo escluso; oltre (chi viaggia può metterne dodici in un giorno, 1/1/2027) sarebbero
+   milioni e la pagina si pianterebbe: si prova prima la tappa più vicina e ci si ferma dopo 40.000 prove ---- */
 function ordina(l,o,giorno,pin){if(l.length<2)return l.slice();var best=null,bv=1e9,sole=tramonto(giorno,o.base),N=l.length,D={};
   l.forEach(function(a,i){D["b"+i]=o.modo==="a"?strada(o.base,a.q,o.modo).m:0;l.forEach(function(b,j){D[i+"_"+j]=strada(a.q,b.q,o.modo).m})});
   var avvio=(RITMO[o.ritmo]||RITMO.giusto).avvio+(o.tardi||0)/* al mattino c'è uno spostamento lungo */,pz=pin&&pin.p!=null?pin.p-25:750;
   var capo=0;l.forEach(function(p,i){if((p.rk||1e9)<(l[capo].rk||1e9))capo=i});      // il luogo più noto non si lascia per ultimo
   var fisse=l.some(function(p){return ferma(p,pin)!=null});      // con ore fisse si tiene conto se si è già pranzato
-  (function vai(fatti,usati,costo,ora,sazio){if(costo>=bv)return;
+  var prove=0,tante=N>8;(function vai(fatti,usati,costo,ora,sazio){if(costo>=bv||tante&&best&&++prove>40000)return;
     if(fatti.length===N){var c=costo+(o.modo==="a"?D["b"+fatti[N-1]]:N>2?D[fatti[N-1]+"_"+fatti[0]]:0);/* giro ad anello: conta anche la strada per tornare all'inizio (Stefano 27/12/2026) */if(c<bv){bv=c;best=fatti.slice()}return}
-    for(var i=0;i<N;i++){if(usati>>i&1)continue;var s=fatti.length?D[fatti[fatti.length-1]+"_"+i]:D["b"+i],a=ora+s;
+    var giri=l.map(function(_,i){return i});if(tante){var da=fatti.length?fatti[fatti.length-1]+"_":"b";giri.sort(function(a,b){return (D[da+a]||0)-(D[da+b]||0)})}
+    for(var gi=0;gi<N;gi++){var i=giri[gi];if(usati>>i&1)continue;var s=fatti.length?D[fatti[fatti.length-1]+"_"+i]:D["b"+i],a=ora+s;
       var fi=ferma(l[i],pin),sz=sazio;if(fisse){if(!sz&&(fi!=null?fi>=pz&&a+PRANZO<=fi+10:a>=pz||a+l[i].min>pz+70)){a+=PRANZO;sz=true}}else if(ora<pz&&(a>=pz||a+l[i].min>pz+70))a+=PRANZO;
       var pena=i===capo?fatti.length*7:0;if(scuro(l[i],giorno)){var tardi=a+l[i].min-sole;if(a+LUCE>sole)pena+=90+Math.min(150,Math.max(0,tardi));else if(tardi>0)pena+=tardi*.5}      // col buio non si vede
       if(fi!=null){if(!fatti.length&&a>fi)a=fi;pena+=a>fi?(a-fi>30?(a-fi)*8-180:(a-fi)*2):fi-a;a=Math.max(a,fi);vai(fatti.concat(i),usati|1<<i,costo+s+pena,a+l[i].min+(RITMO[o.ritmo]||RITMO.giusto).sosta,sz);continue}      // ora fissa: scelta da chi legge, o di un evento
