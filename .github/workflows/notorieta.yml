@@ -1,0 +1,31 @@
+# I luoghi da non perdere (Stefano 1/1/2027): sorgenti/notorieta/raccogli.py, otto macchine insieme. Parte quando cambia sul ramo
+# claude/places-notorieta…; il risultato va sul ramo <ramo>-dati e lo legge la chat. Gratis.
+name: Luoghi da non perdere
+on:
+  push:
+    branches: ['claude/places-notorieta*']
+    paths: [sorgenti/notorieta/raccogli.py]
+permissions: { contents: write }
+jobs:
+  raccogli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 5, matrix: { pezzo: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sorgenti/notorieta", fetch-depth: 1 }
+      - run: python3 -u sorgenti/notorieta/raccogli.py ${{ matrix.pezzo }} 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "pezzo-${{ matrix.pezzo }}", path: out }
+  unisci:
+    needs: raccogli
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - env: { TOKEN: "${{ github.token }}", RAMO: "${{ github.ref_name }}-dati" }
+        run: |
+          cd out && git init -q && git config user.name achplaces-bot && git config user.email actions@users.noreply.github.com
+          git add -A; git commit -qm "Notorietà dei luoghi" --allow-empty; git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$RAMO"
