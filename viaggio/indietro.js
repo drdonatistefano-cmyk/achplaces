@@ -25,7 +25,7 @@ function metti(){if(!voce){history.pushState({finestra:1},"",location.href);voce
 /* l'indirizzo è il viaggio: quello di adesso vale anche dopo essere tornati alla voce di prima */
 function tieni(h){V.zitto=true;if(location.hash!==h)history.replaceState(null,"",h);clearTimeout(tieni.z);tieni.z=setTimeout(function(){V.zitto=false},250)}
 var ORA=location.hash,rs=history.replaceState;history.replaceState=function(a,b,u){var r=rs.apply(history,arguments);ORA=location.hash;return r};
-HTMLDialogElement.prototype.showModal=function(){vero.call(this);pila=aperte().filter(function(d){return d!==this},this).concat(this);metti()};
+HTMLDialogElement.prototype.showModal=function(){vero.call(this);if(D.activeElement&&D.activeElement.matches('[data-az^="chiudi"]')){this.tabIndex=-1;this.focus({preventScroll:true})}pila=aperte().filter(function(d){return d!==this},this).concat(this);metti()};
 addEventListener("beforeunload",function(){fuori=true;setTimeout(function(){fuori=false},1500)});
 D.addEventListener("close",function(){setTimeout(function(){if(voce&&!aperte().length&&!fuori){voce=false;miei=true;V.zitto=true;history.back()}},60)},true);
 addEventListener("popstate",function(){var h=ORA;if(miei){miei=false;return tieni(h)}if(!voce){ORA=location.hash;return}voce=false;var l=aperte(),d=l[l.length-1];tieni(h);if(d)d.close();if(aperte().length)metti()});

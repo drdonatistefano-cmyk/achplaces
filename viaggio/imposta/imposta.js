@@ -95,7 +95,7 @@ function quantiTutti(){var f=N.dentro(S.liv,S.area);return N.ci?N.I.luoghi.filte
 var FOGLI={carr:"#carr",pronti:"#pronti",luo:"#luo"},aperto="";
 /* a tutto schermo la cartina copre la pagina: quello che sta sotto non si deve poter toccare né leggere */
 function sotto(x){["#sx",".giu","nav.basso","header"].forEach(function(q){var y=$(q);if(y)y.inert=x})}
-function mostra(n){aperto=n;if(n==="dove"){document.body.classList.add("concarta");var largo=innerWidth>=960;sotto(!largo);if(largo)$(".ds input").focus()}else $(FOGLI[n]).showModal()}
+function mostra(n){aperto=n;if(n==="dove"){document.body.classList.add("concarta");var largo=innerWidth>=960;sotto(!largo);if(largo)$(".ds input").focus()}else{var fo=$(FOGLI[n]);fo.showModal();/* niente riquadro sulla ✕ appena aperto */if(document.activeElement&&document.activeElement.matches("[data-f=indietro]")){fo.tabIndex=-1;fo.focus({preventScroll:true})}}}
 function nascondi(){var n=aperto;aperto="";document.body.classList.remove("concarta");sotto(false);if(FOGLI[n]&&$(FOGLI[n]).open)$(FOGLI[n]).close();if(n==="pronti"){rimetti();V.mio="";N.vuole=0}}
 function chiudi(){if(!aperto)return;if(history.state&&history.state.foglio)history.back();else{nascondi();N.agg()}}
 window.addEventListener("popstate",function(){if(N.dritto){torna(-1);return}if(aperto){nascondi();N.agg()}});

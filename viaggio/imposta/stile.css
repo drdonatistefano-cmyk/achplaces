@@ -186,3 +186,4 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:var(--su);back
 .fam button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 9%,#fff);box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--c) 55%,#fff);border-radius:16px;color:color-mix(in srgb,var(--c) 75%,#000)}.fam button{padding:5px 3px 6px}
 .el li.on{margin:4px -10px;padding:0 10px;border:0;border-radius:18px;background:color-mix(in srgb,var(--c) 8%,#fff);box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--c) 50%,#fff)}.el li:has(+li.on){border-color:transparent}
 .pc .tbi button{padding:5px 2px 7px}.pc .tbi button[aria-pressed=true]{background:color-mix(in srgb,var(--c,#1f6b4f) 9%,#fff)!important;box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--c,#1f6b4f) 55%,#fff)!important;border-radius:16px}
+dialog:focus,dialog:focus-visible{outline:0}
