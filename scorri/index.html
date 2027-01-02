@@ -35,7 +35,11 @@ if("serviceWorker" in navigator&&/(^|\.)achplaces\.com$|^localhost$/.test(locati
   return una(o||{}).catch(function(){return una({cache:"reload"})})};})();</script>
 <script>try{var fo=localStorage.getItem("ach-forma");if(fo==="fitto"||fo==="medio")document.documentElement.classList.add(fo)}catch(e){}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../font/space-grotesk-700.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../font/inter-400.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../font/inter-600.woff2">
-<link rel="stylesheet" href="../lib/mappa/leaflet.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="../lib/mappa/leaflet.css"></noscript>
+<link rel="stylesheet" href="../lib/mappa/leaflet.css" media="print" onload="this.media='all'">
+<script>/* 2/1/2027: la libreria della mappa si scaricava solo al tocco su «Mappa» e i primi punti la aspettavano. La guida la prende comunque a
+pagina ferma: qui la si chiede appena arrivata la prima foto, che resta la prima a comparire */
+(function(){var fatto=0;function f(){if(fatto)return;fatto=1;var l=document.createElement("link");l.rel="preload";l.as="script";l.href="../lib/mappa/leaflet.js";document.head.appendChild(l)}
+document.addEventListener("load",function(e){if(e.target&&e.target.tagName==="IMG")f()},true);window.addEventListener("load",f)})();</script><noscript><link rel="stylesheet" href="../lib/mappa/leaflet.css"></noscript>
 <!-- 3/12/2026. Stefano 00:18: «Vedi le regole per fare il nuovo prototipo su events e procedi al prototipo».
      Regole: coordinamento/MODELLO-SCORRI.md (ristoranti-archivio), punto 4.1 Places. Partenza: scorri/index.html di Events v14
      (eventi-bologna, ramo claude/events-scorri, 31ea56c). Pagina GENERATA da sorgenti/scorri/costruisci.py + modello.html:
