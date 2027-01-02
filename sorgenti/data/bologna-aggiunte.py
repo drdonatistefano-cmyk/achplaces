@@ -446,6 +446,11 @@ NUOVI = [
       "Qui i quadri si toccano. All'Istituto dei ciechi Cavazza hanno rifatto in rilievo una quarantina di opere famose: Giotto, Botticelli, Leonardo, Caravaggio, Hokusai. Si passano le dita sul mantello, sul viso, sulla profondità della stanza. Nacque per chi non vede, ma chi vede chiude gli occhi e scopre che certi quadri non li aveva mai guardati.",
       "I quadri famosi da guardare con le dita", "Via Castiglione 71, Bologna", 'Da verificare', False, 'https://cultura.gov.it/luogo/museo-tattile-di-pittura-antica-e-moderna-anteros',
       [["Ministero della Cultura, Museo Anteros", "https://cultura.gov.it/luogo/museo-tattile-di-pittura-antica-e-moderna-anteros", "uff"]], indoor=False, view=False, status='warn', statusNote="Si visita su prenotazione.", hours="Spazio aperto: verifica eventuali limitazioni"),
+    # 29/12/2026 (Stefano 28/12 18:21: castelli, palazzi, attrazioni)
+    L("museo-della-comunicazione-mille-voci-mil", "Museo della Comunicazione Mille voci mille suoni", 'musei', 'Tematici', (44.5008, 11.31989),
+      "Duecento anni di voci e di suoni in ottocento oggetti, in una via tranquilla di Bologna. Le prime radio, i grammofoni, gli strumenti che suonano da soli, le televisioni, il cinema, la canzone italiana. Ci sono anche una biblioteca e una cineteca.",
+      "Le radio, i grammofoni e gli strumenti che suonano da soli", "Via Col di Lana 7, Bologna", 'Da verificare', False, 'https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-della-comunicazione-mille-voci-mille-suoni-',
+      [["Bologna Welcome, Museo della Comunicazione Mille voci mille suoni", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-della-comunicazione-mille-voci-mille-suoni-", "uff"]], indoor=False, view=False, status='warn', statusNote="Solo su appuntamento, per gruppi di almeno 15 persone (fonte: Bologna Welcome).", hours="Spazio aperto: verifica eventuali limitazioni"),
 ]
 
 # MiC di Bologna non inseriti, con il motivo (ISTRUZIONI: «inseriti o scartati con motivo»)

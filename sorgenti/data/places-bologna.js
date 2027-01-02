@@ -967,5 +967,13 @@ const PLACES = [
  address:"Via Castiglione 71, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"warn",statusNote:"Si visita su prenotazione.",
  hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
  official:"https://cultura.gov.it/luogo/museo-tattile-di-pittura-antica-e-moderna-anteros",
- sources:[["Ministero della Cultura, Museo Anteros", "https://cultura.gov.it/luogo/museo-tattile-di-pittura-antica-e-moderna-anteros", "uff"]]}
+ sources:[["Ministero della Cultura, Museo Anteros", "https://cultura.gov.it/luogo/museo-tattile-di-pittura-antica-e-moderna-anteros", "uff"]]},
+
+{id:"museo-della-comunicazione-mille-voci-mil",name:"Museo della Comunicazione Mille voci mille suoni",cat:"musei",sub:"Tematici",lat:44.5008,lng:11.31989,
+ desc:"Duecento anni di voci e di suoni in ottocento oggetti, in una via tranquilla di Bologna. Le prime radio, i grammofoni, gli strumenti che suonano da soli, le televisioni, il cinema, la canzone italiana. Ci sono anche una biblioteca e una cineteca.",
+ why:"Le radio, i grammofoni e gli strumenti che suonano da soli",
+ address:"Via Col di Lana 7, Bologna",price:"Da verificare",free:false,card:false,unesco:false,view:false,indoor:false,status:"warn",statusNote:"Solo su appuntamento, per gruppi di almeno 15 persone (fonte: Bologna Welcome).",
+ hours:"Spazio aperto: verifica eventuali limitazioni",booking:"No",duration:"1 h",access:"Da verificare",
+ official:"https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-della-comunicazione-mille-voci-mille-suoni-",
+ sources:[["Bologna Welcome, Museo della Comunicazione Mille voci mille suoni", "https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-della-comunicazione-mille-voci-mille-suoni-", "uff"]]}
 ];
