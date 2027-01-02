@@ -8,9 +8,14 @@ Uso: python3 sorgenti/scorri/prova_blocco_apertura.py [cartella]"""
 import functools, http.server, pathlib, statistics, sys, threading
 from playwright.sync_api import sync_playwright
 R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parents[2])
-LIMITE, PASSO = 200, 110   # ms di blocco; ms che deve durare il conto
-CONTO = """()=>{const t=performance.now();let a=[];for(let i=0;i<60000;i++)a.push({id:'comune-'+i%900+'--'+i,n:(i*7919)%60000});
- a=a.filter(x=>x.id.length>3).sort((x,y)=>x.n-y.n);const m={};for(const x of a)m[x.id]=x;return performance.now()-t}"""
+LIMITE, PASSO = 200, 750   # ms di blocco; ms che deve durare il conto
+# 2/1/2027 (Cobra): il conto è fatto come il lavoro della pagina (schede scritte, misurate e cambiate). Prima era un ordinamento, che sui
+# processori di GitHub va il doppio più veloce che altrove mentre la pagina no: il browser veniva rallentato 5-7 volte invece di 3-4 e pagine
+# giuste cadevano (11 giri in un giorno). Misurato su otto macchine di GitHub: con questo conto danno tutte lo stesso blocco. Limite invariato.
+CONTO = """()=>{const t=performance.now();for(let k=0;k<6;k++){const d=document.createElement('div');let h='';
+ for(let i=0;i<1500;i++)h+='<article class="c'+i%7+'"><h3>Luogo '+i+'</h3><p>Testo <b>breve</b> di prova</p></article>';
+ d.innerHTML=h;document.body.appendChild(d);d.offsetHeight;d.querySelectorAll('h3').forEach(x=>x.textContent+=' a');d.offsetHeight;d.remove()}
+ return performance.now()-t}"""
 ASCOLTA = "window.__l=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>__l.push(e.duration))).observe({type:'longtask',buffered:true})"
 
 
