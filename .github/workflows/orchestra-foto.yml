@@ -17,6 +17,7 @@ jobs:
       - run: |
           pip install -q requests pillow; mkdir -p out; cp sorgenti/orchestra/coda-indice.json out/
           python3 -u sorgenti/orchestra/indice.py out prendi ${{ matrix.g }}/4
+          if [ -f sorgenti/orchestra/coda-testo.json ]; then MODO=tutte CODA=sorgenti/orchestra/coda-testo.json OUT_FOTO=out/ GRUPPI=4 GRANDE=960 PAUSA=0.4 MINUTI=40 python3 -u sorgenti/foto/actions_commonstesto.py ${{ matrix.g }}; fi
       - if: always()
         env: { TOKEN: "${{ github.token }}", RAMO: "${{ github.ref_name }}-foto-${{ matrix.g }}" }
         run: |
