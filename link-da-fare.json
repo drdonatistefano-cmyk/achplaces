@@ -774,16 +774,6 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Ercolano|Parco Archeologico di Ercolano Ercolano",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-12-25",
-   "vedi": "https://achevents.com/napoli/?luogo=Parco%20Archeologico%20di%20Ercolano%20Ercolano&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Napoli|Complesso Dell'annunziata",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-30",
@@ -1134,6 +1124,16 @@
    "link": "events-places",
    "chat": "places",
    "cosa": "luogo di Events senza scheda su Places",
+   "chiave": "Rimini|Palazzi dell'Arte di Rimini (Palazzo del Podestà) Rimini",
+   "dettaglio": "1 mostra/e",
+   "dal": "2027-01-02",
+   "vedi": "https://achevents.com/rimini/?luogo=Palazzi%20dell%27Arte%20di%20Rimini%20%28Palazzo%20del%20Podest%C3%A0%29%20Rimini&modo=m",
+   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
+  },
+  {
+   "link": "events-places",
+   "chat": "places",
+   "cosa": "luogo di Events senza scheda su Places",
    "chiave": "Rimini|Palazzi dell’Arte di Rimini Rimini",
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-24",
@@ -1418,16 +1418,6 @@
    "dettaglio": "1 mostra/e",
    "dal": "2026-12-23",
    "vedi": "https://achevents.com/trento/?luogo=MITAG%20Museo%20Storico%20Italiano%20della%20Guerra&modo=m",
-   "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
-  },
-  {
-   "link": "events-places",
-   "chat": "places",
-   "cosa": "luogo di Events senza scheda su Places",
-   "chiave": "Rovereto|Palazzo Rosmini al Frassem",
-   "dettaglio": "1 mostra/e",
-   "dal": "2026-12-23",
-   "vedi": "https://achevents.com/trento/?luogo=Palazzo%20Rosmini%20al%20Frassem&modo=m",
    "come": "creare la scheda (fonti ufficiali) oppure scrivere il luogo in sorgenti/data/eventi-luoghi.json (id della scheda, o lista vuota se non è un luogo da Places)"
   },
   {
