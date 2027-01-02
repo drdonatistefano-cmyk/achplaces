@@ -312,6 +312,7 @@ def main():
             a, b = k.split("--", 1)
             g.setdefault(a, {})[b] = [round(v[0], 4), round(v[1], 4)]
         (dest.parent / "coord.json").write_text(json.dumps(g, separators=(",", ":")))
+        (dest.parent / "coordc.json").write_text(json.dumps(posizioni_compatte(g, id_della_guida((RADICE / man["dati"]).read_text(encoding="utf-8"))), separators=(",", ":")))
     # 5/12/2026: l'elenco dei luoghi col carboncino artistico (c/<luogo>.webp, sorgenti/foto/integra13.py)
     car = QUI / "carboncini.json"
     if car.exists():
@@ -319,6 +320,44 @@ def main():
     # 3/12/2026 19:00: la memoria locale del prototipo (l'anteprima risponde «no-store» a ogni file)
     (dest.parent / "sw.js").write_text((QUI / "sw.js").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"scorri/index.html scritta ({len(uscita)//1024} KB)")
+
+
+def sigla(nome, n):
+    """la sigla di un luogo dentro il suo comune: la stessa funzione sta in modello.html (siglaM)"""
+    h = 7
+    for c in nome:
+        h = (h * 31 + ord(c)) & 0xFFFFFFFF
+    s = ""
+    for _ in range(n):
+        s += "0123456789abcdefghijklmnopqrstuvwxyz"[h % 36]
+        h //= 36
+    return s
+
+
+def id_della_guida(testo):
+    """{comune: nomi dei suoi luoghi} di tutta la guida, anche quelli senza un punto preciso"""
+    out = {}
+    for a, b in re.findall(r'"([a-z0-9-]+?)--([a-z0-9-]+)"', testo):
+        out.setdefault(a, set()).add(b)
+    return out
+
+
+def posizioni_compatte(g, tutti=None):
+    """2/1/2027 (Cobra, Stefano «Ok» alle pagine pesanti): le stesse posizioni di coord.json in meno della metà dei byte, per aprire
+    prima la mappa. {comune: [sigle attaccate, latitudini, longitudini]}: gradi per 10.000, la prima intera e le altre come
+    differenza dalla precedente. Al posto del nome c'è una sigla di 2 lettere (3 oltre i 20 luoghi), più lunga dove due luoghi si
+    confonderebbero, compresi quelli senza punto, che altrimenti prenderebbero il punto di un altro:
+    se la guida e questo file non sono della stessa versione un luogo sconosciuto sta sul centro del comune, come prima."""
+    out = {}
+    for com, luoghi in g.items():
+        nomi = set(luoghi) | (tutti or {}).get(com, set())
+        n = next(k for k in range(3 if len(nomi) > 20 else 2, 8) if len({sigla(x, k) for x in nomi}) == len(nomi))
+        riga = ["".join(sigla(x, n) for x in luoghi)]
+        for i in (0, 1):
+            v = [round(q[i] * 10000) for q in luoghi.values()]
+            riga.append([v[0]] + [b - a for a, b in zip(v, v[1:])])
+        out[com] = riga
+    return {"v": 1, "c": out}
 
 
 if __name__ == "__main__":

@@ -71,7 +71,7 @@ async def main():
         c = await b.new_context(viewport={"width": 390, "height": 844}, locale="it-IT"); g = await c.new_page(); apri = asyncio.Event()
         async def strada(r):
             if "127.0.0.1" not in r.request.url: return await r.abort()
-            if "datis." in r.request.url or "coord.json" in r.request.url: await apri.wait()
+            if "datis." in r.request.url or "/coord" in r.request.url: await apri.wait()
             await r.continue_()
         await c.route("**/*", strada); await g.goto(U, wait_until="commit"); await g.click("nav.basso [data-v=mappa]")
         await g.wait_for_selector("#carta .mbol", timeout=20000); B = "[...document.querySelectorAll('#carta .mbol')].map(e=>{const r=e.getBoundingClientRect();return [+e.innerText,r.x,r.y]}).sort((a,b)=>a[2]-b[2])"

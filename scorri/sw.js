@@ -14,7 +14,7 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   await self.clients.claim();
 })()));
 const FISSO = /(\.[0-9a-f]{10}\.(json|js|css)$)|(\/(f|primi)\/[^/]+\.webp$)|(\/c\/[^/]+\.webp$)|(\/lib\/)|(\/font\/)/;
-const AGGIORNA = /(\/coord\.json$)|(\/carboncini\.json$)|(\/sitemap-1\.xml$)|(\/eventi-qui\.json$)|(\/biglietti-partner\.json$)/;
+const AGGIORNA = /(\/coordc?\.json$)|(\/carboncini\.json$)|(\/sitemap-1\.xml$)|(\/eventi-qui\.json$)|(\/biglietti-partner\.json$)/;
 self.addEventListener("fetch", (e) => {
   const r = e.request;
   if (r.method !== "GET") return;
