@@ -56,6 +56,18 @@ details.fsec>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style
 </style>"""
 
 
+def indirizzo(d):
+    """2/1/2027: il sito di un ente segue le correzioni dei link (sorgenti/data/link_correzioni.json); se è sparito si va alla copia d'archivio, quando c'è"""
+    global LC
+    try: LC
+    except NameError:
+        f = RADICE / "sorgenti" / "data" / "link_correzioni.json"; LC = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"rotti": {}, "rid": {}, "archivio": {}}   # le prove girano in una cartella vuota
+    for u in ("https://" + d, "https://www." + d, "https://" + d + "/"):
+        if u in LC["rotti"]: return LC["archivio"].get(u, "https://" + d)
+        if u in LC["rid"] and LC["rid"][u].split("/")[2].endswith(d): return "/".join(LC["rid"][u].split("/")[:3]) + "/"
+    return "https://" + d
+
+
 def pezzi_guida():
     """Dalla guida: lo script della lingua, il contatore delle visite, il testo di Metodo."""
     g = (RADICE / "index.html").read_text(encoding="utf-8")
@@ -127,7 +139,7 @@ def frow(v, reg, tipo_nel_gruppo=False):
     # 28/12/2026 (431 Comuni nuovi, 683 KB): target=_blank lo mette CERCA al clic, il conto sta in <b>: circa 90 KB in meno.
     dt = "" if tipo_nel_gruppo else f' data-t="{e(v["t"])}"'
     # 29/12/2026 (3.201 enti, 650 KB): la riga è un solo <p>, il nome non ha più una scatola sua
-    return f'<p{dt}><a href="https://{e(v["d"])}">{e(v["n"])}</a>{sec}<b{"" if n.isdigit() or not n else " class=t"}>{n}</b>{cs}'   # </p> lo mette il browser
+    return f'<p{dt}><a href="{e(indirizzo(v["d"]))}">{e(v["n"])}</a>{sec}<b{"" if n.isdigit() or not n else " class=t"}>{n}</b>{cs}'   # </p> lo mette il browser
 
 
 def gruppi(L, reg):
