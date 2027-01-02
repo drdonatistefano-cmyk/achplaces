@@ -51,7 +51,11 @@ async def main():
                 if await g.locator("[data-z='1']").is_disabled(): break
                 await g.evaluate("document.querySelector(\"[data-z='1']\").click()"); await g.wait_for_timeout(500)
             prova(n + "c'è un limite, e non è troppo lontano", await g.locator("[data-z='1']").is_disabled() and min((await g.evaluate(VISTA))[2:]) < 24); prova(n + "i comuni senza spazio restano puntini da toccare", await g.evaluate("document.querySelectorAll('.eti,.solo').length") >= 1)
-            await g.click(".tutta"); await g.wait_for_timeout(600); v5 = await g.evaluate(VISTA); prova(n + "«Tutta Italia» torna all'inizio", max(abs(a - z) for a, z in zip(v0, v5)) < 1 and await g.evaluate("N.S.area===null") and not await g.locator(".tutta").is_visible(), str((v0, v5)))
+            await g.click(".tutta"); v5 = None
+            for _ in range(12):   # la cartina scivola: su una macchina carica ci mette di più
+                await g.wait_for_timeout(300); v5 = await g.evaluate(VISTA)
+                if max(abs(a - z) for a, z in zip(v0, v5)) < 1: break
+            await g.wait_for_timeout(200); prova(n + "«Tutta Italia» torna all'inizio", max(abs(a - z) for a, z in zip(v0, v5)) < 1 and await g.evaluate("N.S.area===null") and not await g.locator(".tutta").is_visible(), str((v0, v5)))
             for _ in range(4):
                 if await g.locator("[data-z='-1']").is_disabled(): break
                 await g.evaluate("document.querySelector(\"[data-z='-1']\").click()"); await g.wait_for_timeout(500)
