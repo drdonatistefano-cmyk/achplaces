@@ -1208,7 +1208,7 @@ function apriAch(){if(!window.ACH_CHIEDI){attesa(true,"Un momento…");var s=doc
   ACH_CHIEDI.apri({esc:esc,S:S,stato:stato,G:function(){return G},V0:function(){return V0},CUR:function(){return CUR},FVM:FVM,FVMM:FVMM,ZONE:window.ZONE_ACH||{n:{}},azzera:azzera,vista0:vista0,lista:lista,conta:contaC,colCat:colCat,ico:ico,icoTipo:icoTipo,sagoma:sagoma,slugZona:slugZona,slugRegione:slugRegione,infoCom:infoCom,provLong:function(c){return G.provLong(c)},fatti:function(p){return fattiDi(p)},
     miniatura:function(p){var P=PRIMI[p.id],c=catDi(p),f=P?"../primi/"+p.id+"-p.webp":fotoSrc(p.id);return '<span class="mn" style="background:'+(fotoCol(p.id)||"#e6ece8")+'">'+(f?'<img alt="" decoding="async" src="'+esc(f)+'" onerror="this.remove()">':disegno(c,0,p.id))+"</span>"},
     apri:function(p,l){apriScheda(p,l)},cerca:function(t){S.q=t;stato.vista="cerca";S.q=t;tutto();var I=document.getElementById("q");if(I){I.value=t;I.oninput()}},mostra:function(){stato.vista="elenco";stato.grp="p";stato.drill=[];stato.tanti=24;ricorda();tutto()},
-    conCoord:function(fa){if(COORD)return fa();if(!window.__coordP)window.__coordP=scaricaCoord().then(function(t){try{COORD=JSON.parse(t)}catch(e){COORD={}}});window.__coordP.then(fa)},sigillo:document.querySelector(".marchio .sig").outerHTML})}
+    conCoord:function(fa){if(COORD)return fa();if(!window.__coordP)window.__coordP=scaricaCoord().then(leggiCoord);window.__coordP.then(fa)},sigillo:document.querySelector(".marchio .sig").outerHTML})}
 document.getElementById("chiediAch").onclick=apriAch;
 document.getElementById("gruppob").onclick=apriLivelli;
 /* 29/12/2026 (Stefano 18:05 «una modalità anche elenco con delle foto piccole … quante più cose possibili … info in linea»): si ricorda la scelta */
@@ -1297,7 +1297,7 @@ function vicinoA(km){
   navigator.geolocation.getCurrentPosition(function(p){S.near={lat:p.coords.latitude,lng:p.coords.longitude,km:km,label:"la tua posizione"};
     stato.zona="tutti";
     /* 10/12/2026: anche «Vicino a me» misura col punto della mappa, quindi aspetta coord.json */
-    if(!COORD){if(!window.__coordP)window.__coordP=scaricaCoord().then(function(t){try{COORD=JSON.parse(t)}catch(e){COORD={}}});
+    if(!COORD){if(!window.__coordP)window.__coordP=scaricaCoord().then(leggiCoord);
       attesa(true,"Cerco cosa c'è entro "+fmtKm(km)+" km…");window.__coordP.then(function(){attesa(false);vista0();tutto()});return}
     vista0();tutto()},function(){avviso("Posizione non disponibile: puoi scegliere un comune dalla zona.")},{enableHighAccuracy:true,timeout:8000})}
 /* il foglio dei filtri: tutti i gruppi della guida, a fisarmonica, con i numeri */
@@ -2018,7 +2018,7 @@ var carta_=null,strato=null,mappaZona=null,fuoco=null;
 function mostraSuMappa(p){chiudiScorri();fuoco=p;stato.vista="mappa";segnaBasso();vistaMappa()}
 var COORD=null;
 /* il punto sulla mappa: coordinate proprie del luogo se le abbiamo, altrimenti il centro del comune (come nella guida) */
-function ptM(p){var i=p.id.indexOf("--"),g=COORD&&COORD[p.id.slice(0,i)],c=g&&g[p.id.slice(i+2)];return c?[c[0],c[1],true]:ptOf(p)}
+function ptM(p){var i=p.id.indexOf("--"),g=COORD&&COORD[p.id.slice(0,i)],s=g&&p.id.slice(i+2),c=g&&g[g["#"]?siglaM(s,g["#"]):s];return c?[c[0],c[1],true]:ptOf(p)}
 /* 10/12/2026 (Stefano 15:34, foto della mappa di Modena entro 3 km con punti a Marzaglia, Villanova, Baggiovara): il filtro
    «entro N km» misurava dal centro del comune i luoghi che hanno il punto preciso solo nel file della mappa (coord.json), e
    la mappa li disegnava al loro posto vero, fuori dal raggio. Ora filtro, ordine e distanza usano lo stesso punto della mappa. */
@@ -2083,12 +2083,20 @@ function costruisciCarta(){
 /* v22: libreria (144 KB) e posizioni (coord.json) chieste insieme; a pagina ferma si preparano anche i gruppi della mappa */
 function preparaMappa(){
   if(!window.__mappaP)window.__mappaP=window.L?Promise.resolve():new Promise(function(ok){var sc=document.createElement("script");sc.src="../lib/mappa/leaflet.js";sc.onload=ok;sc.onerror=ok;document.head.appendChild(sc)});
-  if(!window.__coordP)window.__coordP=COORD?Promise.resolve():scaricaCoord().then(function(t){try{COORD=JSON.parse(t)}catch(e){COORD={}}});
+  if(!window.__coordP)window.__coordP=COORD?Promise.resolve():scaricaCoord().then(leggiCoord);
   return Promise.all([window.__mappaP,window.__coordP])}
 /* il file delle posizioni si scarica in anticipo ma si legge (JSON.parse) solo quando si apre la mappa: leggerlo prima
    bloccherebbe per un attimo lo scorrimento dell'elenco */
-var COORDB=null;function scaricaCoord(){if(!COORDB)COORDB=fetch("coord.json").then(function(r){return r.ok?r.blob():new Blob(["{}"])}).catch(function(){COORDB=null;return new Blob(["{}"])});return COORDB.then(function(b){return b.text()})}
-function anticipaMappa(){if(!COORDB)COORDB=fetch("coord.json").then(function(r){return r.ok?r.blob():new Blob(["{}"])}).catch(function(){COORDB=null;return new Blob(["{}"])});
+/* 2/1/2027: posizioni compatte (coordc.json, costruisci.py posizioni_compatte), meno della metà dei byte; se non arrivano o non si
+   leggono vale coord.json, il file di prima */
+function chiediCoord(){var b=function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()})};
+  return b("coordc.json").catch(function(){return b("coord.json")}).catch(function(){COORDB=null;return new Blob(["{}"])})}
+function siglaM(s,n){var h=7,o="",i;for(i=0;i<s.length;i++)h=(Math.imul(h,31)+s.charCodeAt(i))>>>0;for(i=0;i<n;i++){o+=(h%36).toString(36);h=Math.floor(h/36)}return o}
+function apriCoord(j){if(!j||j.v!==1)return j||{};var o={};Object.keys(j.c).forEach(function(k){var x=j.c[k],m=x[1].length,n=x[0].length/m,g={},a=0,b=0;
+  for(var i=0;i<m;i++){a+=x[1][i];b+=x[2][i];g[x[0].substr(i*n,n)]=[a/1e4,b/1e4]}g["#"]=n;o[k]=g});return o}
+function leggiCoord(t){try{COORD=apriCoord(JSON.parse(t))}catch(e){COORD={}}}
+var COORDB=null;function scaricaCoord(){if(!COORDB)COORDB=chiediCoord();return COORDB.then(function(b){return b.text()})}
+function anticipaMappa(){if(!COORDB)COORDB=chiediCoord();
   if(!window.L&&!window.__mappaP)window.__mappaP=new Promise(function(ok){var sc=document.createElement("script");sc.src="../lib/mappa/leaflet.js";sc.onload=ok;sc.onerror=ok;document.head.appendChild(sc)})}
 function anticipaTutto(){anticipaMappa();preparaMappa().then(function(){inQuiete(function(){gruppiInQuiete()})})}
 document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest('[data-v="mappa"]'))anticipaMappa()},true);
@@ -2284,7 +2292,7 @@ function modernizza(radice){
   mo.observe(document.body,{childList:true,subtree:true});modernizza(document.body)})();
 /* v20: memoria locale (sw.js): dalla seconda apertura i file grandi non si riscaricano */
 if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
-window.SCORRI_T=true;window.SCORRI={cartaDi:function(id){var p=PID[id];return p?carta(p).outerHTML:""},scorriSu:function(ids){vistaScorri(ids.map(function(i){return PID[i]}).filter(Boolean),0)},fotoGrande:function(i){return fotoGrande(i)},fonteFoto:function(u){return fonteFoto(u)},CRED:function(){return CRED},caricaCred:function(p){return caricaCred(p)},carta:function(){return carta_},areaTutta:function(c){return areaInfo(c)},LVv:function(){return LVv()},tipoDis:tipoDis,DIS:DIS,voce:function(id,i){return voce(PID[id],i||0)},senzaFoto:function(){for(var k in PID)if(!FOTOM[k])return k;return ""},fotoComune1:function(){for(var k in PID)if(FOTOM[k]&&FOTOM[k].split(" ")[1])return k;return ""},fotoPropria1:function(){for(var k in PID)if(FOTOM[k]&&!FOTOM[k].split(" ")[1])return k;return ""},apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},idStrati:function(){var r=[];if(strato)strato.eachLayer(function(x){r.push(L.stamp(x))});return r},sposta:function(x,y){if(carta_){carta_.panBy([x,y],{animate:false});disegnaVisibili()}},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
+window.SCORRI_T=true;window.SCORRI={puntoDi:function(id){return PID[id]?ptM(PID[id]):null},idLuoghi:function(){return Object.keys(PID)},posizioni:function(){return !COORD?"":(Object.values(COORD)[0]||{})["#"]?"compatte":"intere"},/* per prova_posizioni.py */cartaDi:function(id){var p=PID[id];return p?carta(p).outerHTML:""},scorriSu:function(ids){vistaScorri(ids.map(function(i){return PID[i]}).filter(Boolean),0)},fotoGrande:function(i){return fotoGrande(i)},fonteFoto:function(u){return fonteFoto(u)},CRED:function(){return CRED},caricaCred:function(p){return caricaCred(p)},carta:function(){return carta_},areaTutta:function(c){return areaInfo(c)},LVv:function(){return LVv()},tipoDis:tipoDis,DIS:DIS,voce:function(id,i){return voce(PID[id],i||0)},senzaFoto:function(){for(var k in PID)if(!FOTOM[k])return k;return ""},fotoComune1:function(){for(var k in PID)if(FOTOM[k]&&FOTOM[k].split(" ")[1])return k;return ""},fotoPropria1:function(){for(var k in PID)if(FOTOM[k]&&!FOTOM[k].split(" ")[1])return k;return ""},apriScheda:function(id){var p=PID[id];apriScheda(p,[p])},apriComune:function(s){apriComune(s)},stato:stato,lista:lista,G:function(){return G},V0:function(){return V0},contaFiltri:function(){return contaFiltri()},cambiaZona:function(z){cambiaZona(z);testate()},punti:function(){var n=0;if(strato)strato.eachLayer(function(){n++});return n},apriArea:function(c){apriArea(c)},areaInfo:function(c){var A=areaInfo(c);return {n:A.ps.length,nome:A.nome,tipo:A.tipo,desc:A.desc}},mappaGrande:function(o){mappaGrande(o)},idStrati:function(){var r=[];if(strato)strato.eachLayer(function(x){r.push(L.stamp(x))});return r},sposta:function(x,y){if(carta_){carta_.panBy([x,y],{animate:false});disegnaVisibili()}},vaiMappa:function(la,lo,z){if(carta_){carta_.setView([la,lo],z,{animate:false});disegnaVisibili()}},mappaComune:function(slug){var c=G.COMUNI.find(function(x){return x.slug===slug});fuoco=c;stato.vista="mappa";tutto()},tutto:function(){tutto();testate()}};
 /* 3/12/2026 (Stefano 20:09 «adesso c'è il nuovo sito, rivedi tutti i link»): i link delle lettere aprono direttamente
    il comune (#san-giovanni-in-persiceto-bo) o il luogo (#luogo-ID); un link sconosciuto apre la pagina come sempre */
 function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)).trim().toLowerCase()}catch(e){return false}
@@ -2309,7 +2317,7 @@ function daLink(){var h="";try{h=decodeURIComponent((location.hash||"").slice(1)
   if(v&&Math.abs(+v[1])<=90&&Math.abs(+v[2])<=180){var nm="";try{nm=typeof NMV!=="undefined"?NMV:decodeURIComponent((location.hash||"").slice(1)).split(",").slice(3).join(",").trim()}catch(e){}
     S.near={lat:+v[1],lng:+v[2],km:Math.min(+(v[3]||3),50),label:nm||"il luogo"};stato.zona="tutti";chiudiScorri();stato.vista="elenco";
     /* i punti precisi (coord.json) servono prima di contare cosa sta nel raggio */
-    if(!COORD){attesa(true,"Cerco cosa c'è entro "+fmtKm(S.near.km)+" km…");if(!window.__coordP)window.__coordP=scaricaCoord().then(function(t){try{COORD=JSON.parse(t)}catch(e){COORD={}}});
+    if(!COORD){attesa(true,"Cerco cosa c'è entro "+fmtKm(S.near.km)+" km…");if(!window.__coordP)window.__coordP=scaricaCoord().then(leggiCoord);
       window.__coordP.then(function(){attesa(false);vista0();tutto()});return true}
     vista0();tutto();return true}
   /* 1/1/2027: «#provincia-gr» e «#regione-toscana», dalle schede dei posti */var pr=/^(provincia-[a-z]{2}|regione-([a-z-]+))$/.exec(h);if(pr){chiudiScorri();stato.vista="elenco";cambiaZona(pr[2]?slugRegione(pr[2]):pr[1]);return true}

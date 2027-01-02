@@ -31,7 +31,7 @@ def prova(nome, cond, det=""):
 
 def copia_sito():
     d = pathlib.Path(tempfile.mkdtemp(prefix="radice-"))
-    scritti = {"index.html", "sw.js", "coord.json", "classica", "scorri", "filtri.html"}
+    scritti = {"index.html", "sw.js", "coord.json", "coordc.json", "classica", "scorri", "filtri.html"}
     for x in RADICE.iterdir():
         if x.name.startswith(".") or x.name in ("sorgenti", "README.md") or x.name in scritti:
             continue
