@@ -15,7 +15,7 @@ const PLACES = [
  hours:"Salita sospesa",booking:"Obbligatoria, quando riaprirà",duration:"45 min (salita)",access:"498 gradini, non accessibile a disabili motori",
  official:"https://www.bolognawelcome.com/it/esperienze/112542/Le-due-Torri---Prenotazione-salita-alla-Torre-degli-Asinelli",
  sources:[["Bologna Welcome, pagina prenotazione Torre Asinelli (avviso di chiusura)","https://www.bolognawelcome.com/it/esperienze/112542/Le-due-Torri---Prenotazione-salita-alla-Torre-degli-Asinelli","uff"],
-          ["Guida turistica con prezzi (fonte secondaria, giugno 2026)","https://bolognastationsuites-com.pages.dev/en/blog/due-torri-bologna-come-visitarle/","sec"],["il Resto del Carlino, conti di Bologna Welcome e ipotesi di riapertura (2026)","https://www.ilrestodelcarlino.it/bologna/cronaca/bologna-welcome-in-rosso-buco-c6811727","sec"],["Finestre sull'Arte, piazza delle Due Torri chiusa per anni","https://finestresullarte.info/en/news/bologna-the-two-towers-square-will-be-closed-for-a-few-years","sec"]]},
+          ["Guida turistica con prezzi (fonte secondaria, giugno 2026)","https://bolognastationsuites-com.pages.dev/en/blog/due-torri-bologna-come-visitarle/","sec"],["il Resto del Carlino, conti di Bologna Welcome e ipotesi di riapertura (2026)","https://www.ilrestodelcarlino.it/bologna/cronaca/bologna-welcome-in-rosso-buco-c6811727","sec"],["Finestre sull'Arte, piazza delle Due Torri chiusa per anni","https://www.finestresullarte.info/en/news/bologna-the-two-towers-square-will-be-closed-for-a-few-years","sec"]]},
 
 {id:"torre-orologio",name:"Torre dell'Orologio e Collezioni Comunali d'Arte",mic:"DBUnico.101936",cat:"storia",sub:"Torri",lat:44.49405,lng:11.34233,
  desc:"Dentro Palazzo d'Accursio: si sale tra il meccanismo dell'orologio fino a due terrazze con vista a 360° su Piazza Maggiore e i tetti. Il biglietto include le Collezioni Comunali d'Arte.",
@@ -35,7 +35,7 @@ const PLACES = [
  booking:"Obbligatoria per Teatro Anatomico e Stabat Mater",duration:"45 min",access:"Primo piano accessibile senza barriere",
  official:"https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/archiginnasio",
  sources:[["Bologna Welcome, scheda Archiginnasio","https://www.bolognawelcome.com/it/luoghi/torri-edifici-storici/archiginnasio","uff"],
-          ["Biblioteca dell'Archiginnasio","https://archiginnasio.it/","uff"]]},
+          ["Biblioteca dell'Archiginnasio","https://www.archiginnasio.it/","uff"]]},
 
 {id:"portici",name:"Portici di Bologna (UNESCO): il Pavaglione",cat:"storia",sub:"Portici UNESCO",lat:44.49245,lng:11.34380,
  desc:"Dal 28 luglio 2021 i portici sono Patrimonio Mondiale: 12 tratti scelti tra i 62 km della città. Il Pavaglione, accanto a San Petronio, è il tratto più centrale.",
@@ -43,8 +43,8 @@ const PLACES = [
  address:"Portico del Pavaglione, via dell'Archiginnasio, 40124 Bologna",price:"Gratuito",free:true,card:false,unesco:true,view:false,indoor:false,status:"ok",
  hours:"Sempre accessibili",booking:"No",duration:"Libera",access:"In gran parte in piano",
  official:"https://portici.comune.bologna.it/",
- sources:[["Comune di Bologna, Portici patrimonio mondiale","https://comune.bologna.it/portici-patrimonio-mondiale/en","uff"],
-          ["Bologna Welcome, comunicato UNESCO (luglio 2021)","https://www.bolognawelcome.com/it/area-stampa/porticoes-of-bologna-in-the-unesco-world-heritage-list","uff"]]},
+ sources:[["Comune di Bologna, Portici patrimonio mondiale (copia d'archivio)","https://web.archive.org/web/20241112085314/https://www.comune.bologna.it/portici-patrimonio-mondiale/en","uff"],
+          ["Bologna Welcome, comunicato UNESCO (luglio 2021)","https://www.bolognawelcome.com/it/area-stampa/i-portici-di-bologna-patrimonio-dellumanita-unesco--","uff"]]},
 
 {id:"salaborsa",name:"Biblioteca Salaborsa e scavi archeologici",cat:"storia",sub:"Archeologia",lat:44.49440,lng:11.34200,
  desc:"Sotto il pavimento di cristallo della Piazza coperta si vedono i resti dall'età villanoviana alla Bononia romana, fino all'orto botanico di Aldrovandi.",
@@ -63,7 +63,7 @@ const PLACES = [
  hours:"Vedi sito della basilica (varia con le funzioni)",booking:"Solo per gruppi da 15 persone",duration:"45 min",access:"Ingresso con rampa da via de' Pignattari",
  official:"https://www.basilicadisanpetronio.org/en/info-and-opening-hours/",
  sources:[["Basilica di San Petronio, info e orari (chiusura terrazza)","https://www.basilicadisanpetronio.org/en/info-and-opening-hours/","uff"],
-          ["Bologna Welcome, scheda San Petronio","https://www.bolognawelcome.com/home/scopri/luoghi/architettura-e-monumenti/edifici-religiosi/basilica-di-san-petronio/","uff"],
+          ["Bologna Welcome, scheda San Petronio","https://www.bolognawelcome.com/it/luoghi/edifici-religiosi/basilica-di-san-petronio","uff"],
           ["Idealista News, prezzi 2026 delle cappelle","https://www.idealista.it/news/node/446245","sec"]]},
 
 {id:"santo-stefano",name:"Complesso di Santo Stefano (Sette Chiese)",mic:"DBUnico.101962",cat:"sacro",sub:"Complessi monumentali",lat:44.49178,lng:11.34865,
@@ -79,7 +79,7 @@ const PLACES = [
  why:"Un'opera di forza drammatica unica, a due passi dalla piazza.",
  address:"Via Clavature 10, 40124 Bologna",price:"Compianto €8 intero / €5 ridotto. Gratis con BW Card e Card Cultura",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
  hours:"Mar-dom 10-18:30, lunedì chiuso",booking:"No, biglietto all'ingresso o online",duration:"40 min",access:"Complesso accessibile tranne la cappella del Compianto",
- official:"https://genusbononiae.it/palazzi/santa-maria-della-vita/",
+ official:"https://genusbononiae.it/santa-maria-della-vita-complesso-monumentale/",
  sources:[["Bologna Welcome, scheda Santa Maria della Vita","https://www.bolognawelcome.com/it/luoghi/edifici-religiosi/chiesa-di-santa-maria-della-vita","uff"]]},
 
 {id:"san-domenico",name:"Basilica di San Domenico",mic:"DBUnico.101946",cat:"sacro",sub:"Basiliche",lat:44.48955,lng:11.34385,
@@ -96,8 +96,8 @@ const PLACES = [
  why:"La passeggiata classica dei bolognesi, con vista su città e colli all'arrivo.",
  address:"Via di San Luca 36, 40135 Bologna (partenza a piedi da Porta Saragozza)",price:"Gratuito, sia il portico sia il santuario",free:true,card:false,unesco:true,view:true,indoor:false,status:"ok",
  hours:"Portico sempre percorribile. Chiesa indicativamente 7-19 (verificare sul sito del santuario)",booking:"No",duration:"3-4 h a piedi andata e ritorno",access:"Tratto collinare con gradini; si arriva anche in auto o con il trenino San Luca Express",
- official:"https://portici.comune.bologna.it/en/node/165",
- sources:[["Comune di Bologna, Portico di San Luca","https://portici.comune.bologna.it/en/node/165","uff"],
+ official:"https://portici.comune.bologna.it/en/la-serie/san-luca/portico-di-san-luca",
+ sources:[["Comune di Bologna, Portico di San Luca","https://portici.comune.bologna.it/en/la-serie/san-luca/portico-di-san-luca","uff"],
           ["FAI, Santuario della Beata Vergine di San Luca (misure del portico)","https://fondoambiente.it/luoghi/santuario-della-beata-vergine-di-san-luca","uff"],
           ["Bologna Welcome, il tratto UNESCO di San Luca","https://www.bolognawelcome.com/it/blog/allombra-dei-portici-san-luca","uff"]]},
 
@@ -106,7 +106,7 @@ const PLACES = [
  why:"Un museo all'aperto poco conosciuto dai turisti, con visite guidate a tema.",
  address:"Via della Certosa 18, 40133 Bologna",price:"Gratuito (visite guidate a pagamento in calendario)",free:true,card:false,unesco:true,view:false,indoor:false,status:"ok",
  hours:"Dal 3 novembre al 28 febbraio tutti i giorni 8-17. In estate orario più lungo.",booking:"Solo per le visite guidate",duration:"1-2 h",access:"Ingresso consigliato per carrozzine: via della Certosa 18",
- official:"https://www.storiaememoriadibologna.it/certosa",
+ official:"https://www.storiaememoriadibologna.it/la-certosa",
  sources:[["Ministero della Cultura, Certosa monumentale","https://cultura.gov.it/luogo/certosa-monumentale","uff"],
           ["Bologna Welcome, visite guidate in Certosa 2026","https://www.bolognawelcome.com/it/esperienze/330751/La-Certosa-di-Bologna---Visite-guidate","uff"]]},
 
@@ -141,7 +141,7 @@ const PLACES = [
  address:"Via Don Minzoni 14, 40121 Bologna",price:"€6 intero / €4 ridotto, Museo Morandi incluso. Gratis con BW Card e Card Cultura",free:false,card:true,unesco:false,view:false,indoor:true,status:"ok",
  hours:"Lun chiuso · mar-mer 14-19 · gio 14-20 · ven-dom: vedi sito",booking:"No",duration:"1,5 h",access:"Sostanzialmente accessibile",
  official:"https://www.museibologna.it/mambo/",
- sources:[["Bologna Welcome, scheda MAMbo","https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/mambo---museo-darte-moderna-di-bologna","uff"]]},
+ sources:[["Bologna Welcome, scheda MAMbo","https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/mambo---museo-darte-moderna-di-bologna","uff"]]},
 
 {id:"casa-morandi",name:"Casa Morandi",mic:"MiBAC.7115",cat:"musei",sub:"Arte moderna",lat:44.48930,lng:11.35350,
  desc:"La casa di via Fondazza dove Giorgio Morandi visse e lavorò dal 1933 al 1964, con lo studio ricostruito, la biblioteca e i documenti dell'artista.",
@@ -149,7 +149,7 @@ const PLACES = [
  address:"Via Fondazza 36, 40125 Bologna",price:"Gratuito (consigliato prenotare il biglietto gratuito online)",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
  hours:"Solo weekend. Inverno: sab 14-17, dom 10-13 e 14-17",booking:"Consigliata",duration:"30 min",access:"Verificare con il museo",
  official:"https://cultura.gov.it/luogo/casa-morandi",
- sources:[["Bologna Welcome, scheda Casa Morandi","https://www.bolognawelcome.com/it/luoghi/casa-museo/casa-morandi","uff"]]},
+ sources:[["Bologna Welcome, scheda Casa Morandi","https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/casa-morandi","uff"]]},
 
 {id:"pepoli",name:"Museo della Storia di Bologna (Palazzo Pepoli)",cat:"musei",sub:"Storia della città",lat:44.49243,lng:11.34649,
  desc:"Nel trecentesco Palazzo Pepoli, un percorso multimediale dalla Felsina etrusca ai giorni nostri, pensato anche per famiglie.",
@@ -166,7 +166,7 @@ const PLACES = [
  address:"Via Zamboni 33, 40126 Bologna",price:"€10 intero / €6 ridotto. Al piano terra Sala Alma Mater gratuita",free:false,card:false,unesco:false,view:false,indoor:true,status:"ok",
  hours:"Lun chiuso · mar-ven 10-16 · sab-dom-festivi 10-18",booking:"No",duration:"1,5 h",access:"Accessibile",
  official:"https://sma.unibo.it/it/il-sistema-museale/museo-di-palazzo-poggi",
- sources:[["Bologna Welcome, scheda Palazzo Poggi","https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/musei-di-palazzo-poggi","uff"],
+ sources:[["Bologna Welcome, scheda Palazzo Poggi","https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/musei-di-palazzo-poggi","uff"],
           ["Italia.it, orari","https://www.italia.it/it/emilia-romagna/bologna/musei/museo-di-palazzo-poggi","uff"]]},
 
 {id:"musica",name:"Museo internazionale e biblioteca della musica",mic:"DBUnico.101963",cat:"musei",sub:"Tematici",lat:44.49260,lng:11.35060,
@@ -176,7 +176,7 @@ const PLACES = [
  hours:"Lun chiuso · mar-gio 11-13:30 e 14:30-18:30 · ven 10-13:30 e 14:30-19 · sab-dom 10-19",booking:"No",duration:"1 h",access:"Verificare sul sito",
  official:"https://www.museibologna.it/musica/",
  sources:[["Italia.it, orari","https://www.italia.it/it/emilia-romagna/bologna/museo-della-musica","uff"],
-          ["Bologna Welcome, scheda (circuito BW Card)","https://www.bolognawelcome.com/it/luoghi/musei-e-gallerie-darte/museo-internazionale-e-biblioteca-della-musica","uff"]]},
+          ["Bologna Welcome, scheda (circuito BW Card)","https://www.bolognawelcome.com/it/luoghi/musei-e-collezioni-private/museo-internazionale-e-biblioteca-della-musica","uff"]]},
 
 {id:"ebraico",name:"Museo Ebraico e antico ghetto",mic:"DBUnico.101948",cat:"musei",sub:"Storia della città",lat:44.49580,lng:11.34720,
  desc:"Racconta la presenza ebraica a Bologna; da qui si esplorano i vicoli dell'antico ghetto, a pochi passi dalle Due Torri.",
@@ -192,7 +192,7 @@ const PLACES = [
  address:"Via Irnerio 42, 40126 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:false,indoor:false,status:"ok",
  hours:"Orari estivi e invernali diversi: verificare sul sito del Sistema Museale di Ateneo",booking:"No",duration:"45 min",access:"Cancello d'ingresso stretto (65 cm) con gradino di 8 cm",
  official:"https://sma.unibo.it/it/il-sistema-museale/orto-botanico-ed-erbario",
- sources:[["Bologna Welcome, scheda Orto Botanico","https://bolognawelcome.com/it/luoghi/parchi-e-giardini/orto-botanico","uff"]]},
+ sources:[["Bologna Welcome, scheda Orto Botanico","https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/orto-botanico","uff"]]},
 
 {id:"margherita",name:"Giardini Margherita",cat:"natura",sub:"Parchi urbani",lat:44.48350,lng:11.35330,
  desc:"Il parco più grande e frequentato della città: 26 ettari all'inglese inaugurati nel 1879, con laghetto e una tomba etrusca ritrovata durante i lavori.",
@@ -207,7 +207,7 @@ const PLACES = [
  why:"La collina bolognese a mezz'ora a piedi dal centro.",
  address:"Ingressi in via San Mamolo, via Martucci e via Gaibola (parcheggio), 40136 Bologna",price:"Gratuito",free:true,card:false,unesco:false,view:true,indoor:false,status:"ok",
  hours:"Parco pubblico",booking:"No (passeggiate guidate della Fondazione in calendario)",duration:"1,5-3 h",access:"Collinare, sentieri sterrati in salita",
- official:"http://www.fondazionevillaghigi.it",
+ official:"https://www.fondazionevillaghigi.it/",
  sources:[["Bologna Welcome, scheda Parco di Villa Ghigi","https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-di-villa-ghigi","uff"],
           ["Bologna Welcome, Camminando per i colli bolognesi","https://www.bolognawelcome.com/it/blog/camminando-per-i-colli-bolognesi","uff"]]},
 
@@ -218,7 +218,7 @@ const PLACES = [
  hours:"Botteghe in orario diurno; locali fino a sera",booking:"No",duration:"1 h",access:"Vie strette e affollate nelle ore di punta",
  official:"https://www.italia.it/it/emilia-romagna/bologna/cosa-fare/quadrilatero-del-gusto-di-bologna",
  sources:[["Italia.it, Quadrilatero del Gusto","https://www.italia.it/it/emilia-romagna/bologna/cosa-fare/quadrilatero-del-gusto-di-bologna","uff"],
-          ["Emilia-Romagna Turismo, itinerario Tasty quarter","https://emiliaromagnaturismo.it/en/itineraries/tasty-quarter","uff"]]},
+          ["Emilia-Romagna Turismo, itinerario Tasty quarter","https://www.visitemiliaromagna.com/en/itineraries/tasty-quarter","uff"]]},
 
 {id:"finestrella",name:"Finestrella di via Piella",cat:"locale",sub:"Angoli nascosti",lat:44.49770,lng:11.34470,
  desc:"Una piccola finestra nel muro si apre sul Canale delle Moline, uno dei pochi tratti d'acqua rimasti scoperti: la 'piccola Venezia' bolognese.",
@@ -354,7 +354,7 @@ const PLACES = [
  why:"Una delle gallerie storiche dell'arte contemporanea a Bologna, a ingresso libero.",
  address:"Via Val d'Aposa 4/A, 40123 Bologna",price:"Ingresso libero",free:true,card:false,unesco:false,view:false,indoor:true,status:"ok",
  hours:"Da martedì a sabato 15.30-19.30; mattina su appuntamento",booking:"Di norma no",duration:"30 min",access:"Da verificare",
- official:"https://www.galleriastudiog7.it",
+ official:"https://galleriastudiog7.it/",
  sources:[["Bologna Welcome, Galleria Studio G7", "https://www.bolognawelcome.com/it/luoghi/gallerie-darte/galleria-studio-g7", "uff"]]},
 
 {id:"otto-gallery",name:"OTTO Gallery",cat:"musei",sub:"Arte moderna",lat:44.48822,lng:11.33958,

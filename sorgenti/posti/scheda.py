@@ -34,14 +34,21 @@ class Dati:
         s.NPV = {p: (l[0].get("provName") or p) for p, l in s.PV.items()}
         for c in s.C:
             for p in c["places"]: p["_c"] = c
+    def vivo(s, u):
+        """2/1/2027: anche il sito del Comune segue le correzioni dei link; se è sparito non si mostra"""
+        if not hasattr(s, "LC"): s.LC = json.load(open(os.path.join(RAD, "sorgenti", "data", "link_correzioni.json"), encoding="utf-8"))
+        for _ in range(20):
+            if u not in s.LC["rid"] or s.LC["rid"][u] == u: break
+            u = s.LC["rid"][u]
+        return None if u in s.LC["rotti"] else u
     def xid(s, p): return s.X.get(p["id"]) or s.X.get("bologna-bo--" + p["id"])
     def liv(s, p): return (s.LIV.get(p["id"]) or s.LIV.get("bologna-bo--" + p["id"]) or [9, 0])
     def ordina(s, l): return sorted(l, key=lambda p: (s.liv(p)[0], -s.liv(p)[1], (s.xid(p) or [0] * 10)[9] or 1e9, p["name"]))
     def foto(s, p):
         """(grande, piccola, credito, pagina) oppure niente"""
         x = s.xid(p)
-        if not x or not x[5]: return None
-        i = x[0]; m = "/f/" + (i.split("--")[1] if x[5] == 3 else i) + ".webp"; f = s.FO.get(i)
+        if not x or not x[11]: return None   # 2/1/2027: la foto è la colonna 11 (0 niente, 1 f/, 2 g/, 3 Bologna); la 5 è «punto preciso»: 248 luoghi davano un riquadro vuoto
+        i = x[0]; m = "/f/" + (i.split("--")[1] if not os.path.exists(os.path.join(RAD, "f", i + ".webp")) else i) + ".webp"; f = s.FO.get(i)
         if not f: return (m, m, "", "")
         return (("https://upload.wikimedia.org/wikipedia/commons/thumb/" + f[0]) if f[0] else "/g/" + i + ".webp", m, f[1], f[2])
     def vera(s, p):
@@ -160,6 +167,7 @@ def di_comune(D, c, righe):
     if f.get("patrono"): b.append(cifra("patrono", e(" e ".join(f["patrono"])), "Patrono"))
     if f.get("cap"): b.append(cifra("posta", e(f["cap"][0] if len(f["cap"]) == 1 else f["cap"][0].split("–")[0] + "–" + re.split("[–-]", f["cap"][-1])[-1] if len(f["cap"]) > 1 and "–" not in f["cap"][0] else f["cap"][0]), "CAP"))
     if f.get("pref"): b.append(cifra("tel", e(f["pref"]), "Prefisso"))
+    f = {**f, "sito": D.vivo(f.get("sito"))}
     osp = (f.get("sito") or "").split("/")[2] if (f.get("sito") or "").count("/") > 1 else ""      # solo un indirizzo che è davvero del Comune
     if re.search(r"comun|citta|gemeinde|gov[.]it", osp) or len(sl(c["name"])) > 3 and sl(c["name"]).replace("-", "") in osp.replace("-", ""): b.append(cifra("web", f'<a href="{e(f["sito"])}" rel="nofollow noopener">Apri</a>', "Sito del Comune"))
     vic = [(D.per[x[0]], x[1]) for x in D.V.get(c["slug"], []) if x[0] in D.per]

@@ -284,8 +284,11 @@ def _fonti():
     R = _co.defaultdict(dict)
     def add(reg, comune, s, luogo):
         if not (isinstance(s, (list, tuple)) and len(s) > 1 and str(s[1]).startswith("http")): return
-        f = fam(s[1]); e = R[reg].get(f)
-        if e is None: e = R[reg][f] = dict(n=_co.Counter(), l=0, c=set(), u=False, h=s[1])
+        u = LINK_RID.get(s[1], s[1]); f = fam(s[1]); e = R[reg].get(f)   # 2/1/2027: anche la pagina Fonti segue le correzioni dei link
+        if u in LINK_ROTTI: u = LINK_ARCH.get(u) or LINK_ARCH.get(s[1])
+        if e is None:
+            if not u: return
+            e = R[reg][f] = dict(n=_co.Counter(), l=0, c=set(), u=False, h=u)
         e["n"][re.split(r",| – | - |\(", s[0])[0].strip()] += 1; e["c"].add(comune); e["l"] += 1 if luogo else 0
         e["u"] |= (len(s) > 2 and s[2] == "uff") or "wikipedia" not in f
     for c in comuni:

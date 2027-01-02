@@ -576,6 +576,7 @@ if os.path.exists(_TUTTI) and OUT == RADICE:
         elif isinstance(o, (list, tuple)): [_link(v, S) for v in o]
         return S
     _prima = json.load(open(_TUTTI, encoding="utf-8")); _ora = _link(comuni, set()) | {u for u in _prima if "wikipedia.org" in u}
+    _ora |= {f["sito"] for f in json.load(open(os.path.join(RADICE, "sorgenti", "data", "comuni-fatti.json"), encoding="utf-8")).values() if str(f.get("sito") or "").startswith("http")}   # 2/1/2027: 8.000 siti dei Comuni mai controllati
     if len(_ora) > .7 * len(_prima):
         json.dump(sorted(_ora), open(_TUTTI, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
         print(f"link da controllare: {len(_ora)} (prima {len(_prima)})")
