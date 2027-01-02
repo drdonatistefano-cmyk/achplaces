@@ -222,6 +222,8 @@ dialog>#cmenu,#cmenu{position:fixed;z-index:3100;display:grid;gap:2px;width:220p
 .torna2 button:hover,.tornap .alt:hover{background:#f0f5f2}.torna2 button:active,.tornap .alt:active{background:#e4eee8}.torna2 .ind{margin-right:auto;color:var(--ink)}.torna2 .ind svg{color:var(--verde)}
 .torna2 svg,.tornap .alt svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.torna2 .ind svg{stroke-width:2.2}
 .tornap{display:flex;justify-content:space-between;gap:8px}.tornap button span{white-space:nowrap}
+.torna2 .fot{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-right:auto;padding:0 18px 0 14px;border-radius:99px;background:#e6f0ea;color:var(--verde);font-weight:600;font-size:15px;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;transition:background .18s}.torna2 .fot:hover{background:#d8e8df}.torna2 .fot svg{width:20px;height:20px}
+@media (max-width:520px){.torna2 .fot{padding:0 14px 0 11px}}@media (max-width:350px){.torna2 .fot{padding:0;width:44px;justify-content:center}.torna2 .fot span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}@media (max-width:430px){html[lang=en] .torna2 .fot{padding:0;width:44px;justify-content:center}html[lang=en] .torna2 .fot span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (max-width:520px){.torna2 .alt{padding:0;width:44px;justify-content:center}.torna2 .alt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 #scheda .cop .tondo[data-az=chiudi]{display:none}#scheda .cop.senza{display:none}#scheda .cop.senza+.testo{margin-top:0;padding-top:18px}
 .fai{display:flex;gap:6px;margin:20px -6px 2px}

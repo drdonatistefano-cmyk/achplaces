@@ -18,6 +18,8 @@ V.fotoTasto=function(x){return '<a class="fpt" href="https://www.google.com/sear
 /* un ristorante si apre su Google Maps, dove ci sono le sue foto (Stefano 1/1/2027 15:40: «devono essere le foto di Google Map»): solo un collegamento */
 V.fotoMaps=function(x){return '<a href="https://www.google.com/maps/search/?api=1&amp;query='+e(encodeURIComponent(x.n+", "+x.c))+'" target="_blank" rel="noopener" aria-label="'+e(t("Foto su Google Maps"))+'">'+"<i>"+IC+"</i><span>"+t("Foto")+"</span></a>"};
 
+/* il tasto «Foto» in testa alla scheda, fra il ritorno e il riepilogo (Stefano 2/1/2027 14:55) */
+V.fotoTesta=function(x){var l=x.t==="locale",q=encodeURIComponent(x.n+(l?", ":" ")+(x.t==="evento"&&x.luogo&&x.luogo!==x.c?x.luogo+" ":"")+x.c);return '<a class="fot" href="https://www.google.com/'+(l?"maps/search/?api=1&amp;query=":"search?tbm=isch&amp;q=")+e(q)+'" target="_blank" rel="noopener" aria-label="'+e((V.EN?"Photos of ":"Foto di ")+x.n)+'">'+IC+"<span>"+(V.EN?"Photos":"Foto")+"</span></a>"};
 /* ---- 2. il riepilogo ---- */
 function tutte(){var r=[];V.G.forEach(function(g,i){var n=0;g.righe.forEach(function(k){if(k.x.t!=="luogo")return;n++;var v=voce(k.x,{ora:M.hhmm(k.a),num:n,g:i});if(v.f)r.push(v)})});return r}
 V.fotoTutte=function(){TUTTE=tutte();return TUTTE.length>1?'<button class="ftutte" data-az="fototutte" data-v="0">'+IC+"<span>"+t("Tutte le foto dell'itinerario")+"</span><b>"+TUTTE.length+"</b></button>":""};

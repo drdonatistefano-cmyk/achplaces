@@ -192,16 +192,19 @@ V.az.togli=function(id){tocca(function(){via_(V.q,id);E.via[id]=1});V.detto(t("T
 V.dove=function(id){for(var i=0;i<V.G.length;i++)if(E.fissi[i]&&E.fissi[i].indexOf(id)>=0)return i;return -1};
 V.az.nel=function(v){var p=v.indexOf("|"),d=+v.slice(0,p),id=v.slice(p+1),x=V.D.id[id],era=V.dove(id);if(era===d)return V.detto(t("È già nel giorno {g}",{g:d+1}));
   tocca(function(){E.fissi.forEach(function(l,i){if(l.indexOf(id)>=0)via_(i,id)});metti(d,id);delete E.via[id]});V.detto(t(era<0?"{n}: messo nel giorno {g}":"{n}: spostato nel giorno {g}",{n:x.n,g:d+1}),1)};
-V.az.leva=function(id){V.q=Math.max(0,V.dove(id)<0?V.q:V.dove(id));V.az.togli(id)};
+/* il giorno di una tappa qualunque: luogo, evento o ristorante (pranzo e cena) */
+V.giornoDi=function(id){var d=V.dove(id);return d>=0?d:V.G.map(function(g){return (g.pranzo||{}).id===id||(g.cena||{}).id===id||(g.sera||[]).some(function(x){return x.id===id})}).indexOf(true)};
+/* «Togli dal viaggio» nella scheda (Stefano 2/1/2027 14:56 e 14:57): vale per tutte le tappe, e la scheda passa alla tappa vicina, che si può togliere a sua volta */
+V.az.leva=function(id){var d=V.giornoDi(id);if(d<0)return;V.q=d;if(V.primaDiLevare)V.primaDiLevare(id);V.az.levati(id)};
 /* un locale a pranzo o a cena di un giorno: v = "p0|id" */
-V.az.tavola=function(v){var k=v.slice(0,2),id=v.slice(3);tocca(function(){for(var x in E.tavole)if(E.tavole[x]===id)delete E.tavole[x];E.tavole[k]=id});V.detto(t(k[0]==="p"?"{n}: a pranzo nel giorno {g}":"{n}: a cena nel giorno {g}",{n:V.D.id[id].n,g:+k[1]+1}),1)};
+V.az.tavola=function(v){var k=v.slice(0,2),id=v.slice(3);tocca(function(){for(var x in E.tavole)if(E.tavole[x]===id)delete E.tavole[x];E.tavole[k]=id;delete E.via[id]});V.detto(t(k[0]==="p"?"{n}: a pranzo nel giorno {g}":"{n}: a cena nel giorno {g}",{n:V.D.id[id].n,g:+k[1]+1}),1)};
 V.az.piugiorno=function(){if(+S.g>=V.MAXG)return;serba();S.g=String(+S.g+1);V.O.giorni=+S.g;E.fissi.push(null);V.q=+S.g-1;V.din=null;E.toccato=true;ridisegna(true);V.az.giorno(V.q);V.detto(t("Aggiunto il giorno {g}: cambialo come vuoi",{g:S.g}),1)};
 V.az.menogiorno=function(){if(+S.g<2)return;serba();var q=V.q;S.g=String(+S.g-1);V.O.giorni=+S.g;E.fissi.splice(q,1);if(E.prop)E.prop.splice(q,1);if(E.man)E.man.splice(q,1);if(E.ore)E.ore.splice(q,1);if(S.tr)S.tr.splice(q,1);if(S.b){S.b.splice(q,1);V.O.basi=basi()}var tv={};for(var k in E.tavole){var n=+k[1];if(n!==q)tv[k[0]+(n>q?n-1:n)]=E.tavole[k]}E.tavole=tv;V.q=Math.min(q,+S.g-1);V.din=null;E.toccato=true;ridisegna(true);V.detto(t("Giorno {g} eliminato",{g:q+1}),1)};
 /* la ✕ accanto a ogni tappa, nell'elenco e sotto la mappa grande, e il «−» accanto a «+ giorno» (Stefano 30/12/2026 22:19) */
 V.via=function(x){return '<button class="tv" data-az="levati" data-v="'+esc(x.id)+'" aria-label="'+esc(t("Togli {n} dal viaggio",{n:x.n}))+'" title="'+t("Togli")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'};
 function luoghiDi(q){return V.G[q].righe.filter(function(r){return r.x.t==="luogo"}).map(function(r){return r.x.id})}
 V.az.levati=function(id){var g=V.G[V.q],x=V.D.id[id],k=g.pranzo&&g.pranzo.id===id?"p":g.cena&&g.cena.id===id?"c":"";if(!x)return;
-  if(k){tocca(function(){E.tavole[k+V.q]="-";if(E.ore&&E.ore[V.q])delete E.ore[V.q][k]});return V.detto(t("Tolto {n}",{n:x.n}),1)}
+  if(k){tocca(function(){E.tavole[k+V.q]="-";E.via[id]=1;/* tolto a pranzo non si ripropone a cena */if(E.ore&&E.ore[V.q])delete E.ore[V.q][k]});return V.detto(t("Tolto {n}",{n:x.n}),1)}
   /* l'ultimo luogo di un giorno, in un viaggio lontano: cadono anche il giorno e lo spostamento */if(V.lontano()&&luoghiDi(V.q).join()===id)return V.az.togliluogo(id);V.az.togli(id)};
 V.az.tologiorno=function(){if(V.intero)return V.detto(t("Apri il giorno da togliere, oppure tocca la ✕ di un luogo."));if(V.G.length<2)return;if(!V.lontano())return V.az.menogiorno();
   if(S.tr&&S.tr[V.q]&&S.tr[V.q].v)return V.detto(t("Questo giorno serve per spostarsi: per accorciare il viaggio togli un luogo lontano."));var l=luoghiDi(V.q);if(!l.length)return V.az.menogiorno();V.senzaLuoghi(l,t("Giorno {g} eliminato",{g:V.q+1}))};

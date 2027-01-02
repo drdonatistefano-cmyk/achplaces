@@ -11,7 +11,8 @@ function aperto(id){var d=D.getElementById(id);return !!d&&d.open}
 function chiudiTutto(){[].slice.call(D.querySelectorAll("dialog[open]")).reverse().forEach(function(d){d.close()});V.aperta=""}
 /* da dove si è aperta la scheda: dal riepilogo, da un segno della mappa o dall'elenco */
 V.daDove=function(b){DA=aperto("riepilogo")?"r":b&&b.closest&&b.closest("#elenco")?"e":"m"};
-V.ritorno=function(){return '<div class="torna2"><button class="ind" data-az="chiudi">'+ic("dietro")+"<span>"+t(NOMI[DA])+"</span></button>"+(DA==="m"?"":'<button class="alt" data-az="vmappa">'+ic("m")+"<span>"+t("Mappa")+"</span></button>")+(DA==="r"?"":'<button class="alt" data-az="riepilogo">'+ic("r")+"<span>"+t("Riepilogo")+"</span></button>")+"</div>"};
+/* in mezzo, le foto: quelle di Google su quel posto, o su Google Maps per un ristorante (Stefano 2/1/2027 14:55) */
+V.ritorno=function(x){return '<div class="torna2"><button class="ind" data-az="chiudi">'+ic("dietro")+"<span>"+t(NOMI[DA])+"</span></button>"+(x?V.fotoTesta(x):"")+(DA==="m"?"":'<button class="alt" data-az="vmappa">'+ic("m")+"<span>"+t("Mappa")+"</span></button>")+(DA==="r"?"":'<button class="alt" data-az="riepilogo">'+ic("r")+"<span>"+t("Riepilogo")+"</span></button>")+"</div>"};
 A.vmappa=function(){chiudiTutto();if(!grande())A.grande(true);barra()};
 A.vtappe=function(){chiudiTutto();if(grande()&&!V.foglio.si())A.grande(false);A.filtro("giorno");barra()};
 /* il posto di questa scheda sulla mappa, acceso e col suo nome */
