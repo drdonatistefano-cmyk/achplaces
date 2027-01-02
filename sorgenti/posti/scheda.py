@@ -138,10 +138,20 @@ def storia(D, cod):
 def posto(D, c_o_url, nome, sotto, p=None):
     return f'<a class="po" href="{e(c_o_url)}">' + (segno(D, c_o_url) or img(D, p, False) if p else f'<span class="ph" style="--c:#2f7a5c">{ic("luogo")}</span>') + f'<span><b>{e(nome)}</b>{sotto}</span></a>'
 def bella(D, comuni):
+    """la foto migliore di un gruppo di comuni; ricordata, perché la stessa regione la chiedono centinaia di pagine (Cobra 2/1: pagine.py da 210 a meno della metà)"""
+    k = tuple(c["slug"] for c in comuni); m = D.__dict__.setdefault("_belle", {})
+    if k not in m: m[k] = _bella(D, comuni)
+    return m[k]
+def _bella(D, comuni):
     l = [p for c in comuni for p in c["places"] if D.foto(p)]; l = [p for p in l if D.vera(p)] or l; l = D.ordina(l) if len(comuni) > 1 else sorted(l, key=lambda p: min(D.liv(p)[0], 3)); return l[0] if l else None
 def nluo(n): return f'<small>{mila(n)} {"luoghi" if n != 1 else "luogo"}</small>'
 def quanto(comuni): return sum(len(c["places"]) for c in comuni)
 
+def intorno(D, c, gia, n):
+    """gli n comuni più vicini; prima si guarda entro mezzo grado, tutti solo se non bastano (stesso risultato, Cobra 2/1)"""
+    qui = (c["lat"], c["lng"]); dist = lambda l: sorted([(x, km(qui, (x["lat"], x["lng"]))) for x in l if x["slug"] not in gia and x.get("lat")], key=lambda z: z[1])[:n]
+    v = dist([x for x in D.C if x.get("lat") and abs(x["lat"] - qui[0]) < .5 and abs(x["lng"] - qui[1]) < .7])
+    return v if len(v) == n and v[-1][1] < 45 else dist(D.C)      # mezzo grado è almeno 50 km in ogni direzione
 def di_comune(D, c, righe):
     f = D.F.get(c.get("istat") or "", {}); pv, r = c["prov"], c["regione"]; b = []
     if f.get("ab"): b.append(cifra("gente", mila(f["ab"][0]), "Abitanti"))
@@ -154,7 +164,7 @@ def di_comune(D, c, righe):
     if re.search(r"comun|citta|gemeinde|gov[.]it", osp) or len(sl(c["name"])) > 3 and sl(c["name"]).replace("-", "") in osp.replace("-", ""): b.append(cifra("web", f'<a href="{e(f["sito"])}" rel="nofollow noopener">Apri</a>', "Sito del Comune"))
     vic = [(D.per[x[0]], x[1]) for x in D.V.get(c["slug"], []) if x[0] in D.per]
     if len(vic) < 8 and c.get("lat"):
-        gia = {x[0]["slug"] for x in vic} | {c["slug"]}; vic += sorted([(x, km((c["lat"], c["lng"]), (x["lat"], x["lng"]))) for x in D.C if x["slug"] not in gia and x.get("lat")], key=lambda z: z[1])[:8 - len(vic)]
+        gia = {x[0]["slug"] for x in vic} | {c["slug"]}; vic += intorno(D, c, gia, 8 - len(vic))
     vic.sort(key=lambda z: z[1])
     dint = [posto(D, f'/comune/{x["slug"]}/', x["name"], f'<small>{str(round(k, 1)).replace(".", ",") if k < 10 else round(k)} km</small>{nluo(len(x["places"]))}', bella(D, [x])) for x, k in vic[:8]]
     dint += [posto(D, f'/provincia/{pv.lower()}/', f"Provincia di {D.NPV[pv]}", nluo(quanto(D.PV[pv])), bella(D, D.PV[pv]))] + [posto(D, f"/zona/{sl(z)}/", z, nluo(quanto(D.ZONE[z])), bella(D, D.ZONE[z])) for z in D.ZDI.get(c["slug"], [])] + [posto(D, f"/regione/{r}/", D.NR[r], nluo(quanto(D.RG[r])), bella(D, D.RG[r]))]
